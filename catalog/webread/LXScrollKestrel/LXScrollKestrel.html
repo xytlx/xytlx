@@ -1,0 +1,691 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>LXScrollKestrel</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#123552;--blue:#12638e;--soft:#46647b;--line:#c7dce8;--ice:#dcf1ff;--coral:#fe7056;--mono:Consolas,"SFMono-Regular",monospace;color:var(--ink);font:16px/1.45 "Segoe UI",Arial,"Microsoft YaHei",sans-serif}
+body{margin:0;container-type:inline-size;background:linear-gradient(125deg,#e8f6ff,#f5f9fc 52%,#e8f3fa);min-height:100vh}
+header{background:#ffffffed;border-bottom:1px solid #cddeea}
+.wrap{width:min(1220px,94%);margin:auto}
+.bar,.brand,.langs,.heading,.row,.speedRow,.primaryRow,.profiles,.samples,.run,.actions,footer,li{display:flex;align-items:center;gap:12px}
+.bar{min-height:76px;gap:18px;padding:10px 0;flex-wrap:wrap}
+.brand span{display:flex}
+.brand svg{width:39px;height:39px}
+h1,h2,h3,p{margin:0}
+h1{font-size:22px;letter-spacing:-.035em}
+h2{font-size:21px;letter-spacing:-.025em;font-weight:650}
+.offline{color:var(--soft);border-left:1px solid var(--line);padding-left:18px;font-size:15px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{font-weight:600;font-size:14px;cursor:pointer;min-height:40px;padding:8px 14px;border:1px solid #a9c4d6;background:white;border-radius:10px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button svg,footer svg,li svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+button:hover,select:hover{border-color:#3c809f;background:#e7f5ff}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #b43d28;outline-offset:3px}
+#track:focus-visible{outline-offset:-3px}
+button:disabled,select:disabled{opacity:.65;cursor:default}
+#install{margin-left:auto;background:#eff8ff;color:#145479;border-color:#b8d9ec}
+#install:hover{background:#d7eefb}
+.langs,.profiles{padding:4px;background:#e8f2f9;border-radius:11px;gap:2px}
+.langs button,.profiles button,.samples button,.link{border:1px solid transparent;background:transparent;color:#416079;min-height:34px;padding:6px 12px}
+.langs button,.profiles button{border-radius:8px}
+.langs button[aria-pressed=true],.profiles button[aria-pressed=true]{background:white;color:#124b70;box-shadow:0 1px 4px #10335521;border-color:#cadae5}
+.langs button:hover,.profiles button:hover,.samples button:hover,.link:hover{background:#d9edfc;color:#104f77}
+main.wrap{display:grid;grid-template-columns:minmax(350px,36%) minmax(0,1fr);gap:24px;margin-top:clamp(20px,3.8vh,46px)}
+.panel{border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 28px #1a4a670a,0 2px 5px #1a4a6704;background:white;min-width:0;padding:24px 28px}
+.tune{background:linear-gradient(165deg,#e1f4ff 0%,#f9fcff 47%,white 75%);display:flex;flex-direction:column}
+.heading,.row{justify-content:space-between}
+.heading{min-height:36px}
+.link{padding:5px 8px;color:var(--blue)}
+.dial{width:100%;max-width:368px;margin:4px auto 0;position:relative}
+#gauge{display:block;width:100%;overflow:visible}
+.reading{position:absolute;bottom:2%;width:100%;display:grid;justify-items:center;color:var(--soft);font-weight:500;font-size:14px}
+.reading b{font:650 clamp(40px,4.2vw,56px)/1.2 "Segoe UI",Arial,sans-serif;letter-spacing:-.045em;color:#103653;font-variant-numeric:tabular-nums}
+.speedRow{margin:12px 0;gap:16px}
+.speedRow button{padding:0;width:34px;min-height:34px;flex:none;border-radius:50%;font-size:20px}
+input[type=range]{appearance:none;cursor:pointer;min-width:0;width:100%;height:26px;margin:0;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:linear-gradient(to right,var(--blue) var(--amount),#c6dce9 var(--amount));border-radius:5px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:18px;height:18px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px var(--blue),0 2px 4px #143c5825;background:var(--blue);margin-top:-6px}
+#speed::-webkit-slider-thumb{background:var(--coral);box-shadow:0 0 0 1px #b44028,0 2px 4px #143c5825}
+.profiles button,.primaryRow button{flex:1}
+.params{border-top:1px solid #d9e7ef;margin:20px 0;flex:1}
+.row{margin:16px 0 4px;font-size:15px;font-weight:600}
+.row b{font:600 15px var(--mono);color:var(--blue)}
+small{display:block;font-size:13px;color:var(--soft)}
+.primary{background:#123e60;border-color:#123e60;color:white}
+.primary:hover{background:#1d577f;color:white}
+.primaryRow button{min-height:46px;font-size:15px}
+#picon{stroke-width:3}
+.reader{display:flex;flex-direction:column}
+#status{color:#126551;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+#status:before{content:"";width:8px;height:8px;background:#168465;border-radius:100%}
+#status.paused{color:#a23d21}
+#status.paused:before{background:#c1462c}
+.samples{margin:14px 0;gap:5px;flex-wrap:wrap}
+.samples button[aria-pressed=true]{color:#0c537f;border-color:#a5d2e8;background:#def1ff}
+.samples #custom{margin-left:auto}
+.paper{flex:1;position:relative;min-height:clamp(340px,43vh,500px);border-radius:14px;background:#f9fcff}
+#track{position:absolute;inset:0;overflow:auto;border-radius:14px;border:1px solid var(--line);scrollbar-color:#91bace #eaf4fb;overflow-wrap:anywhere}
+#vista svg{width:100%;height:clamp(164px,22vh,215px);display:block}
+#copy{padding:20px 30px 35px;font:18px/1.7 Georgia,"Times New Roman","Microsoft YaHei",serif;color:#213d53}
+#copy h3{font:bold 29px/1.2 Georgia,"Microsoft YaHei",serif;margin:4px 0 12px;letter-spacing:-.02em}
+#copy p{margin:0 0 15px}
+#copy .tag{font:600 12px/1.6 "Segoe UI",sans-serif;color:#17628e;letter-spacing:.13em;text-transform:uppercase}
+#copy .literal{white-space:pre-wrap}
+#inside{height:145px;overflow:auto;background:white;border:1px solid #aacfe3;border-left:4px solid var(--blue);padding:12px 16px;margin:8px 0 14px;font:16px/1.6 "Segoe UI",sans-serif}
+.progress{position:absolute;bottom:0;left:14px;right:14px;height:3px;background:#d5e6f0;pointer-events:none}
+#fill{height:100%;width:0;background:var(--coral)}
+.telemetry{display:grid;grid-template-columns:1fr 1fr 1fr;margin:20px 0}
+.telemetry div{padding:0 20px;border-left:1px solid var(--line);min-width:0}
+.telemetry div:first-child{padding-left:0;border:none}
+.telemetry div:last-child{padding-right:0}
+.telemetry span{font-size:13px;color:var(--soft);display:block;margin-bottom:3px}
+.telemetry b{font:600 18px/1.3 var(--mono);overflow-wrap:anywhere}
+.run{flex-wrap:wrap;gap:10px}
+.run select{min-width:0;flex:1}
+.run button{flex:auto}
+#step{background:#116893;border-color:#116893}
+#step:hover{background:#08547c}
+footer.wrap{font-size:14px;color:var(--soft);padding:20px 3px 25px}
+dialog{color:var(--ink);width:min(510px,94%);border:none;box-shadow:0 20px 80px #13384f30;border-radius:18px;padding:28px}
+dialog .langs{margin:20px 0 0 auto;width:fit-content}
+dialog::backdrop{background:#0d2b4460}
+dialog p{color:var(--soft);margin:16px 0}
+dialog input,textarea{width:100%;padding:10px;border:1px solid #7da0b6;border-radius:8px;margin-top:6px}
+textarea{min-height:140px;resize:vertical}
+#code{font-family:var(--mono)}
+dialog [role=status]{color:#a2341d}
+.actions{margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
+ol{list-style:none;padding:0}
+li{padding:14px 0;border-top:1px solid var(--line);gap:18px;overflow-wrap:anywhere}
+li svg{width:38px;height:38px;color:#176998}
+[hidden]{display:none!important}
+@container (max-width:1100px){
+ main.wrap{gap:16px;grid-template-columns:minmax(320px,37%) minmax(0,1fr)}
+ .panel{padding:20px}
+ .samples button,.profiles button{padding:6px 8px}
+ .telemetry div{padding:0 10px}
+ .run button,.run select{padding:8px 10px}
+ .reading b{font-size:39px}
+ .offline{display:none}
+}
+@container (max-width:850px){
+ main.wrap{grid-template-columns:1fr;max-width:650px}
+ .bar{gap:10px}
+ .bar .brand{flex:auto}
+ #install{margin-left:0}
+ .paper{min-height:370px}
+ .reading b{font-size:44px}
+ .panel{padding:18px}
+ .run,.samples,.primaryRow{flex-wrap:wrap}
+ .telemetry b{font-size:15px}
+ .langs{margin-left:auto}
+}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight}input[type=range]{appearance:auto}}</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+ <rect x="1" y="1" width="126" height="126" rx="30" fill="#103452"/>
+ <path fill="#92e1ff" d="M15 24 73 46 112 20 83 67 47 102 53 61Z"/>
+ <path fill="#fff" d="M15 24 83 67 53 61Z"/>
+ <path fill="#ff7962" d="M86 75 104 68 81 103 64 110Z"/>
+</svg></span><h1>LXScrollKestrel</h1></div>
+<span class="offline" data-t="offline"></span>
+<button id="install"><svg viewBox="0 0 24 24"><path d="M5 20h5v-2a2.5 2.5 0 0 1 5 0v2h5v-5h1a2.5 2.5 0 0 0 0-5h-1V5h-5V4a2.5 2.5 0 0 0-5 0v1H5v5H4a2.5 2.5 0 0 0 0 5h1Z"/></svg><span data-t="install"></span></button>
+<div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+<section class="panel tune" aria-labelledby="controls">
+ <div class="heading"><h2 id="controls" data-t="controls"></h2><button id="reset" class="link"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2.3 7"/></svg><span data-t="reset"></span></button></div>
+ <div class="dial">
+   <svg id="gauge" viewBox="0 0 360 194" aria-hidden="true">
+    <path id="arc" fill="none" stroke="#c9dfea" stroke-width="8" stroke-linecap="round"/>
+    <path id="sweep" fill="none" stroke="#2689bc" stroke-width="8" stroke-linecap="round"/>
+    <g id="marks"></g><g id="needle"><path fill="#fe684e" stroke="#ba3c27" stroke-width="1" d="M180 9l6 45-6 9-6-9Z"/></g>
+   </svg>
+   <div class="reading" aria-hidden="true"><b id="face"></b><span data-t="wheel"></span></div>
+ </div>
+ <div class="speedRow"><button id="minus" data-a="slower">−</button><input type="range" min=".25" max="4" step=".25" id="speed" data-a="wheel"><button id="plus" data-a="faster">+</button></div>
+ <div class="profiles"><button id="slow" data-t="slow"></button><button id="mid" data-t="mid"></button><button id="fast" data-t="fast"></button></div>
+ <div class="params">
+  <div class="row"><label for="line" data-t="line"></label><b id="lv"></b></div>
+  <input id="line" type="range" min="8" max="64" aria-describedby="lineNote">
+  <small id="lineNote" data-t="lineNote"></small>
+  <div class="row"><label for="smooth" data-t="smooth"></label><b id="mv"></b></div>
+  <input id="smooth" type="range" min="0" max="400" step="10">
+  <small id="motion"></small>
+ </div>
+ <div class="primaryRow"><button id="pause" class="primary"><svg viewBox="0 0 24 24"><path id="picon" d="M8 5v14m8-14v14"/></svg><span id="pauseText"></span></button>
+ <button id="share"><svg viewBox="0 0 24 24"><path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4"/></svg><span data-t="share"></span></button></div>
+</section>
+<section class="panel reader" aria-labelledby="preview">
+ <div class="heading"><h2 id="preview" data-t="preview"></h2><span id="status" role="status"></span></div>
+ <div class="samples"><button id="short" data-t="short"></button><button id="long" data-t="long"></button><button id="nested" data-t="nested"></button><button id="custom"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v6h5M9 13h6m-6 4h4"/></svg><span data-t="custom"></span></button></div>
+ <div class="paper">
+  <article id="track" tabindex="0" data-a="preview">
+   <div id="vista"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#77c1ea"/><stop offset=".55" stop-color="#ffefdb"/><stop offset="1" stop-color="#ffc2a7"/></linearGradient>
+ <linearGradient id="lake" x2=".2" y2="1"><stop stop-color="#fff0ce"/><stop offset=".32" stop-color="#86cce8"/><stop offset="1" stop-color="#458bb4"/></linearGradient>
+ <linearGradient id="rock" x2="0" y2="1"><stop stop-color="#4f81a4"/><stop offset="1" stop-color="#accbd4"/></linearGradient>
+ <path id="pine" d="M0 0l-4 14 2-1-5 12 3-1-6 13 4-2-7 16 5-3-8 17 14-4v9h4v-9l14 4-8-17 5 3-7-16 4 2-6-13 3 1-5-12 2 1z"/>
+ <g id="grove"><use href="#pine" transform="translate(0 23) scale(.65)"/><use href="#pine" x="15"/><use href="#pine" transform="translate(30 12) scale(.87)"/><use href="#pine" transform="translate(42 25) scale(.58)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h900v300H0z"/>
+<circle cx="588" cy="112" r="52" fill="#ffb09a" opacity=".4"/><circle cx="588" cy="112" r="42" fill="#ff795e"/>
+<g fill="#fff" opacity=".62">
+<path d="M0 72h202l-84-6-26-9-29 5-20-7-43 9zM428 104h170l-58-4-26-5-39 4zM555 120h255l-95-7-28-12-47 12zM297 52h124l-55-7-26 4z"/>
+</g>
+<path fill="#a4b6c7" d="M0 168l120-65 108 42 131-49 38 24 37-15 65 39 20-6 40 15 87-15 47-35 35 9 57-35 115 51v94H0z"/>
+<path fill="url(#rock)" d="M0 100l72 4 54-32 34 14 22-6 70-53 18 13 26 34 20 3 30 30 11-4 90 61 17-8 100 38 64 13H0z"/>
+<path fill="#fff5e9" d="M100 87l26-15 34 14 22-6 70-53 18 13 26 34 20 3 30 30 11-4 51 35-54-23-6 9-38-33-20-4-20-27 3 24-21-32-25 28-16 3-37 39 12-30-32 7-28-19z"/>
+<path fill="#cce3e8" d="M252 27l-9 31-16 22-16 3-37 39 12-30-32 7 36-21zM248 68l-12 42-47 36 34-41zM278 103l8 29 53 33-38-36z"/>
+<path fill="#76a0bd" d="M484 204l77-38 40 2 58-39 19-1 27-29 15 5 45-39 43 29 27-14 65 23v102z"/>
+<path fill="#ffead9" d="M640 144l19-15 19-1 27-29 15 5 45-39 43 29-46-17-17 26-14 3-32 29 9-20z"/>
+<path fill="#41799b" d="M0 90l90 37 55 6 58 29 61-7 86 21 66 16 55 15H0zM900 100l-70 19-50 38-43-4-36 14-85 14-47 24h331z"/>
+<path fill="url(#lake)" d="M0 202h900v98H0z"/>
+<path fill="#ffdcbd" d="M514 204h119l-74 5 65 2-50 5-34-3 17-4zM533 224h71l-55 5zM526 241h45l-54 3z"/>
+<path fill="#245674" d="M0 145l50 4 78 23 50 4 52 22 158 19-178 3 99 18H0zM900 131l-51 19-40 29-50 7-19 15-94 12 125 3-80 17 209 3z"/>
+<g fill="#245674">
+<use href="#grove" transform="translate(16 70) scale(1.4)"/><use href="#grove" transform="translate(84 128) scale(.7)"/><use href="#grove" transform="translate(138 145) scale(.55)"/><use href="#grove" transform="translate(191 172) scale(.4)"/><use href="#grove" transform="translate(805 127) scale(.7)"/><use href="#grove" transform="translate(761 154) scale(.5)"/>
+</g>
+<g fill="#113954">
+<path d="M0 196l80 22 89 11 113 39 31-1 95 33H0zM900 172l-43 28-78 25-43 24-90 28-84 23h338z"/>
+<use href="#grove" transform="translate(0 76) scale(2.3)"/><use href="#grove" transform="translate(94 161) scale(1.2)"/><use href="#grove" transform="translate(163 196) scale(.92)"/><use href="#grove" transform="translate(219 221) scale(.66)"/><use href="#grove" transform="translate(808 71) scale(2.2)"/><use href="#grove" transform="translate(755 146) scale(1.45)"/><use href="#grove" transform="translate(702 214) scale(.82)"/>
+<path d="M407 68q23 0 32 9 6-9 28-12-19 8-27 19-13-11-33-16zM469 52q11-1 18 4 4-5 15-7-12 6-15 12zM382 91q12-2 20 3 5-6 15-8l-15 12z"/>
+</g>
+</svg></div>
+   <div id="copy"></div>
+  </article>
+  <div class="progress"><div id="fill"></div></div>
+ </div>
+ <div class="telemetry">
+  <div><span data-t="input"></span><b id="raw"></b></div>
+  <div><span data-t="travel"></span><b id="distance"></b></div>
+  <div><span id="positionLabel"></span><b id="position"></b></div>
+ </div>
+ <div class="run">
+  <select id="unit" data-a="units"><option value="0" data-t="pixels"></option><option value="1" data-t="lines"></option><option value="2" data-t="pages"></option></select>
+  <button class="primary" id="step"><svg viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg><span data-t="step"></span></button>
+  <button id="home"><svg viewBox="0 0 24 24"><path d="M5 4h14M12 21V8m-5 5 5-5 5 5"/></svg><span data-t="home"></span></button>
+ </div>
+</section>
+</main>
+<footer class="wrap"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/></svg><span id="hint"></span></footer>
+<dialog id="preset" aria-labelledby="presetTitle">
+ <h2 id="presetTitle" data-t="share"></h2><p data-t="codeHelp"></p>
+ <label for="code" data-t="presetCode"></label><input id="code" type="text" maxlength="36" spellcheck="false">
+ <p id="codeError" role="status" hidden></p>
+ <div class="actions"><button data-t="close" data-close></button><button id="selectCode" data-t="select"></button><button id="apply" class="primary" data-t="apply"></button></div>
+</dialog>
+<dialog id="text" aria-labelledby="ownTitle">
+ <h2 id="ownTitle" data-t="custom"></h2><p data-t="textHelp"></p>
+ <textarea id="draft" maxlength="100000" data-a="custom"></textarea>
+ <input id="textFile" type="file" accept=".txt,text/plain" hidden>
+ <p id="textError" role="status" hidden></p>
+ <div class="actions"><button data-t="close" data-close></button><button id="browse" data-t="browse"></button><button class="primary" id="useText" data-t="use"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <h2 id="guideTitle" data-t="install"></h2><p data-t="scope"></p>
+ <ol><li><svg viewBox="0 0 36 36"><path d="M3 10h11l4 4h15v16H3Zm20-7v16m-5-5 5 5 5-5"/></svg><span data-t="one"></span></li>
+ <li><svg viewBox="0 0 36 36"><rect x="3" y="5" width="30" height="26" rx="3"/><path d="M3 13h30M7 9h1m3 0h1M9 22h17m-4-4 4 4-4 4"/></svg><span><code>chrome://extensions</code> &nbsp; <code>edge://extensions</code><br><span data-t="two"></span></span></li>
+ <li><svg viewBox="0 0 36 36"><path d="M7 31V6l22 14-10 1 5 9-5 2-5-9Z"/></svg><span data-t="three"></span></li></ol>
+ <div class="actions"><button data-t="close" class="primary" data-close></button></div>
+</dialog>
+<script>// Shared by the offline reader and an isolated extension world.
+globalThis.ScrollKestrel = (() => {
+  const defaults=Object.freeze({speed:1.5,line:24,smooth:120});
+  const locale=value=>value==='zh-CN'?value:'en';
+  const code=p=>'SK1/'+[p.speed,p.line,p.smooth].join('/');
+  function parse(text) {
+    const m=/^SK1\/(\d(?:\.\d{1,2})?)\/(\d{1,2})\/(\d{1,3})$/.exec(String(text).trim());
+    if(!m)return null;
+    const [speed,line,smooth]=m.slice(1).map(Number);
+    return speed>=.25 && speed<=4 && Number.isInteger(speed*4) &&
+      line>=8 && line<=64 && smooth<=400 && smooth%10===0 ? {speed,line,smooth}:null;
+  }
+  function ordinary(e) {
+    return e.cancelable && !e.defaultPrevented && !e.deltaX && !e.deltaZ &&
+      Number.isFinite(e.deltaY) && !!e.deltaY && [0,1,2].includes(e.deltaMode) &&
+      !e.ctrlKey && !e.shiftKey && !e.metaKey && !e.altKey;
+  }
+  function distance(delta,mode,p,height) {
+    return delta*[1,p.line,height][mode]*p.speed;
+  }
+  function target(pos,goal,by,max) {
+    // Keep subpixel error across events but abandon queued travel on reversal.
+    const origin=(goal-pos)*by<0 && Math.abs(goal-pos)>.51 ? pos:goal;
+    return Math.max(0,Math.min(max,origin+by));
+  }
+  function scroller(root,profile,report=()=>{},exclude=null) {
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    let node=null,frame=0,goal=0,last=0,sign=0,previous=0,end=0,position=0;
+    const stop=()=>{cancelAnimationFrame(frame);frame=0;node=null};
+    function find(path,dy) {
+      const page=document.scrollingElement;
+      for(const n of path) {
+        if(!(n instanceof Element))continue;
+        const isPage=n===page;
+        const style=getComputedStyle(n);
+        if(isPage && (['hidden','clip'].includes(style.overflowY) ||
+           (style.overflowY==='visible' && ['hidden','clip'].includes(getComputedStyle(document.body).overflowY))))return;
+        const box=isPage || /^(scroll|auto|overlay)$/.test(style.overflowY);
+        if(box){
+          const max=n.scrollHeight-n.clientHeight;
+          if(max>0 && (dy>0?n.scrollTop<max-.01:n.scrollTop>0))return n;
+          if(style.overscrollBehaviorY!=='auto')return;
+        }
+        if(n===root)break;
+      }
+    }
+    function move(n,dy,mode,p) {
+      const pos=n.scrollTop, max=n.scrollHeight-n.clientHeight;
+      const by=distance(dy,mode,p,n.clientHeight);
+      if(node!==n || sign!==Math.sign(by) || Math.abs(last-pos)>.01){
+        stop();goal=pos;
+      }
+      node=n;sign=Math.sign(by);last=pos;
+      goal=target(pos,goal,by,max);
+      const ms=motion.matches?0:p.smooth;
+      const now=performance.now();
+      if(!frame){previous=now;position=pos}
+      end=now+ms;
+      // A burst extends the deadline. It must not postpone the next frame.
+      function paint(time) {
+        if(!n.isConnected || Math.abs(n.scrollTop-last)>.01){stop();return}
+        const t=time>=end || motion.matches?1:Math.max(0,(time-previous)/(end-previous));
+        position+=(goal-position)*(1-(1-t)**3);
+        n.scrollTo({top:position,behavior:'instant'});
+        previous=Math.max(previous,time);
+        last=n.scrollTop;
+        frame=t<1?requestAnimationFrame(paint):0;
+      }
+      if(!ms){cancelAnimationFrame(frame);paint(now)}
+      else if(!frame)frame=requestAnimationFrame(paint);
+      report({dy,mode,by,node:n,ms});
+    }
+    function handle(e) {
+      const p=profile();
+      if(!p || !ordinary(e))return;
+      const path=e.composedPath();
+      if(path.some(n=>n===exclude || n instanceof Element && (n.isContentEditable ||
+         n.matches('input,textarea,select,button,option,video,audio,canvas,[role="textbox"],[role="slider"],[role="spinbutton"],[role="combobox"]'))))return;
+      const n=find(path,e.deltaY);
+      if(!n){stop();return}
+      e.preventDefault();
+      if(e.defaultPrevented)move(n,e.deltaY,e.deltaMode,p);
+    }
+    root.addEventListener('wheel',handle,{passive:false});
+    motion.addEventListener('change',stop);
+    return {stop,move,destroy(){
+      stop();root.removeEventListener('wheel',handle);motion.removeEventListener('change',stop);
+    }};
+  }
+  return {defaults,parse,code,locale,ordinary,distance,target,scroller};
+})();
+if(typeof module!=='undefined')module.exports=globalThis.ScrollKestrel;</script>
+<script>const messages={
+  "en": {
+    "title": "Wheel calibration",
+    "offline": "Offline calibration",
+    "install": "Install extension",
+    "controls": "Scroll controls",
+    "reset": "Reset",
+    "wheel": "Wheel speed",
+    "slower": "Decrease speed",
+    "faster": "Increase speed",
+    "slow": "Precise",
+    "mid": "Balanced",
+    "fast": "Fast",
+    "line": "Line height",
+    "lineNote": "Used only for line-based input.",
+    "smooth": "Smoothing",
+    "ms": "Time to settle after a wheel event.",
+    "reduced": "Reduced motion is on. Travel is immediate.",
+    "pause": "Pause",
+    "resume": "Resume",
+    "share": "Presets",
+    "preview": "Reading track",
+    "live": "Active",
+    "paused": "Paused",
+    "short": "Short read",
+    "long": "Long read",
+    "nested": "Nested",
+    "custom": "Your text",
+    "input": "Wheel input",
+    "travel": "Target distance",
+    "position": "Position",
+    "innerPos": "Inner position",
+    "units": "Test input unit",
+    "pixels": "80 pixels",
+    "lines": "1 line",
+    "pages": "1 page",
+    "step": "Test scroll",
+    "home": "Back to top",
+    "hint": "Scroll over the reading track or use Test scroll. Only this track is adjusted.",
+    "pausedHint": "Tuning is paused. Scroll normally or resume to test your settings.",
+    "codeHelp": "Copy this code into the extension or another reading track. It contains only speed, line height and smoothing.",
+    "presetCode": "Preset code",
+    "close": "Close",
+    "select": "Select code",
+    "apply": "Apply",
+    "bad": "Invalid code. Paste a complete SK1 preset. Your settings are unchanged.",
+    "textHelp": "Paste plain text or open a UTF-8 .txt file up to 100 KB. Text stays in this tab until you close or reload it.",
+    "browse": "Open .txt",
+    "use": "Read text",
+    "empty": "Add some text first.",
+    "reading": "Reading file…",
+    "badFile": "Choose a UTF-8 .txt file no larger than 100 KB or paste plain text.",
+    "scope": "This offline reader adjusts only the sample. To tune a regular web page, use the separate extension.",
+    "one": "Extract LXScrollKestrel-Extension.zip into a folder you can keep.",
+    "two": "Enter the matching address in Chrome or Edge. Enable Developer mode, choose Load unpacked and select the folder containing manifest.json.",
+    "three": "Open an HTTP or HTTPS page, click LXScrollKestrel and choose “Enable on this page”. Turn it off or navigate away to stop.",
+    "tag": "Field notes   /   North ridge",
+    "shortTitle": "Above the tree line",
+    "longTitle": "A day across the high pass",
+    "nestedTitle": "Two paths through the valley",
+    "inner": "Inner track · scroll here first",
+    "ownTitle": "Your reading sample",
+    "sample": "Local text",
+    "lineUnit": "lines",
+    "pageUnit": "pages",
+    "read1": "The first light finds the snow before it reaches the lake. On the far ridge, a kestrel hangs in the wind, held in place by the rising air.",
+    "read2": "I leave the last stand of firs and follow a narrow path across the scree. Each time I stop, a few loose stones keep moving. I hear them tick against one another all the way down the slope.",
+    "read3": "From here the trail looks like a pencil mark. It crosses the shoulder of the hill, disappears behind a fold of rock and returns beside a little patch of snow.",
+    "read4": "A cloud slips over the sun. For a minute the surface of the water is as dark as slate. Then a band of silver travels from one shore to the other.",
+    "read5": "At the pass I sit with my back against a warm stone. Far below, a small boat cuts a white seam across the inlet. It takes a long time for the wake to reach the reeds.",
+    "read6": "The descent begins in a shallow gully where the air smells of wet soil. A line of tiny prints follows the edge of the stream, then turns sharply up a bank of moss.",
+    "read7": "Near the footbridge I fill my bottle and unfold the paper map. A blue line no wider than a thread is the stream I have been listening to for the past hour.",
+    "read8": "By evening the wind has gone. The tents on the opposite shore appear twice, once on the grass and once in the glassy water below.",
+    "read9": "I look up one last time. The ridge has lost its depth and become a single line against the sky. I draw its outline in the margin of my notebook."
+  },
+  "zh-CN": {
+    "title": "滚轮校准",
+    "offline": "离线校准台",
+    "install": "安装扩展",
+    "controls": "滚动调节",
+    "reset": "重置",
+    "wheel": "滚动倍率",
+    "slower": "降低倍率",
+    "faster": "提高倍率",
+    "slow": "精读",
+    "mid": "均衡",
+    "fast": "速览",
+    "line": "每行距离",
+    "lineNote": "仅用于以行为单位的滚轮输入。",
+    "smooth": "平滑时间",
+    "ms": "滚动一次后完成移动的时间。",
+    "reduced": "已开启减少动态效果，滚动立即完成。",
+    "pause": "暂停",
+    "resume": "恢复",
+    "share": "预设管理",
+    "preview": "试读滚道",
+    "live": "已启用",
+    "paused": "已暂停",
+    "short": "短文",
+    "long": "长文",
+    "nested": "嵌套滚动",
+    "custom": "自选文本",
+    "input": "滚轮输入",
+    "travel": "目标距离",
+    "position": "当前位置",
+    "innerPos": "内层位置",
+    "units": "测试输入单位",
+    "pixels": "80 像素",
+    "lines": "1 行",
+    "pages": "1 页",
+    "step": "试滚一次",
+    "home": "回到顶部",
+    "hint": "在试读滚道上滚动，或点击「试滚一次」。调速仅对滚道生效。",
+    "pausedHint": "调速已暂停。可按原速度滚动，恢复后可再测试参数。",
+    "codeHelp": "将代码复制到扩展或另一台设备的试读台。代码仅包含倍率、每行距离和平滑时间。",
+    "presetCode": "预设代码",
+    "close": "关闭",
+    "select": "选中代码",
+    "apply": "应用",
+    "bad": "代码无效。请粘贴完整的 SK1 预设。原有设置已保留。",
+    "textHelp": "粘贴纯文本或打开不超过 100 KB 的 UTF-8 .txt 文件。内容仅保留在当前标签页，关闭或重载后清除。",
+    "browse": "打开 .txt",
+    "use": "开始试读",
+    "empty": "请先输入文字。",
+    "reading": "正在读取文件…",
+    "badFile": "请选择不超过 100 KB 的 UTF-8 .txt 文件或粘贴纯文本。",
+    "scope": "离线试读台只调节样例滚道。要调整普通网页，请安装独立扩展。",
+    "one": "将 LXScrollKestrel-Extension.zip 解压到可长期保留的文件夹。",
+    "two": "在 Chrome 或 Edge 输入对应地址。开启开发者模式，选择「加载已解压的扩展程序」，选中包含 manifest.json 的文件夹。",
+    "three": "打开 HTTP 或 HTTPS 网页，点击 LXScrollKestrel，选择「在本页启用」。关闭调速或导航离开即可停止。",
+    "tag": "山野手记   /   北山脊",
+    "shortTitle": "林线之上",
+    "longTitle": "翻过垭口的一天",
+    "nestedTitle": "山谷里的两条路",
+    "inner": "内层滚道 · 从这里开始滚动",
+    "ownTitle": "自选试读内容",
+    "sample": "本地文本",
+    "lineUnit": "行",
+    "pageUnit": "页",
+    "read1": "晨光先照亮山顶的积雪，湖面仍在阴影里。远处的山脊上，一只红隼迎风悬停，山坡上升起的气流托住了它。",
+    "read2": "我走出最后一片冷杉林，沿碎石坡上的窄路前行。每次停步，总有几颗石子继续向下滚。它们一路碰撞，细小的响声沿着山坡传远。",
+    "read3": "从这里望去，小路细得像一道铅笔线。它绕过山肩，藏进岩壁的褶皱里，又在一小片残雪旁露出来。",
+    "read4": "一朵云掠过太阳，湖水暗得像一整块板岩。片刻之后，一道银光从这一岸移到了对岸。",
+    "read5": "到了垭口，我背靠一块晒暖的石头坐下。山下一条小船在湖湾里划出白线。过了很久，船尾的波纹才传到芦苇丛。",
+    "read6": "下山的路从浅沟开始，空气里有潮湿的泥土气息。一串细小的足迹沿着溪流延伸，又忽然拐上长满苔藓的河岸。",
+    "read7": "我在木桥旁灌满水壶，摊开纸地图。图上那根细如丝线的蓝线，就是过去一小时一直在我耳边作响的溪流。",
+    "read8": "傍晚风停了。对岸的帐篷有了两排，一排立在草地上，另一排落在平静如镜的水里。",
+    "read9": "我最后一次抬头。山脊失去了层次，只剩天空下的一道轮廓。我把它画在笔记本的页边。"
+  }
+};</script>
+<script>const K=ScrollKestrel,$=id=>document.getElementById(id);
+const track=$('track'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+const choices={slow:{speed:.75,line:18,smooth:80},mid:K.defaults,fast:{speed:2.5,line:32,smooth:160}};
+let lang='en',paused=false,p={...K.defaults},sample='short',last=null,own='',message='',active=track;
+try{lang=K.locale(localStorage.getItem('lxsk.lang'))}catch{}
+const t=key=>messages[lang][key];
+const dec=n=>Number(n.toFixed(3));
+const pressed=(id,on)=>$(id).setAttribute('aria-pressed',String(on));
+const svgNS='http://www.w3.org/2000/svg';
+function point(angle,r){
+  const a=angle*Math.PI/180;
+  return [180+Math.sin(a)*r,178-Math.cos(a)*r];
+}
+function arc(angle){
+  return 'M'+point(-87,151).join(' ')+' A151 151 0 0 1 '+point(angle,151).join(' ');
+}
+$('arc').setAttribute('d',arc(87));
+for(let i=0;i<=75;i++){
+  const a=-87+174*i/75,major=i%5===0;
+  const tick=document.createElementNS(svgNS,'path');
+  tick.setAttribute('d','M'+point(a,139).join(' ')+'L'+point(a,major?127:133).join(' '));
+  tick.setAttribute('stroke',major?'#315777':'#7097ae');
+  tick.setAttribute('stroke-width',major?2:1);
+  $('marks').append(tick);
+  if(!i || i%20===15){
+    const [x,y]=point(a,110),label=document.createElementNS(svgNS,'text');
+    label.setAttribute('x',x);label.setAttribute('y',y+5);
+    label.setAttribute('text-anchor','middle');label.setAttribute('fill','#365c76');
+    label.setAttribute('font-size',14);label.textContent=.25+i*.05;
+    $('marks').append(label);
+  }
+}
+function position(){
+  $('positionLabel').textContent=t(active===track?'position':'innerPos');
+  $('position').textContent=Math.round(active.scrollTop)+' px';
+  $('fill').style.width=(100*track.scrollTop/Math.max(1,track.scrollHeight-track.clientHeight))+'%';
+}
+function meters(){
+  $('raw').textContent=last?dec(last.dy)+' '+['px',t('lineUnit'),t('pageUnit')][last.mode]:'—';
+  $('distance').textContent=last?dec(last.by)+' px':'—';
+  position();
+}
+const engine=K.scroller(track,()=>paused?null:p,e=>{
+  last={dy:e.dy,mode:e.mode,by:e.by};active=e.node;meters();
+});
+track.addEventListener('scroll',()=>{active=track;position()});
+new ResizeObserver(position).observe(track);
+function tune(){
+  for(const k of ['speed','line','smooth']){
+    const r=$(k);
+    r.value=p[k];
+    r.style.setProperty('--amount',100*(p[k]-Number(r.min))/(Number(r.max)-Number(r.min))+'%');
+  }
+  const angle=-87+174*(p.speed-.25)/3.75;
+  $('needle').setAttribute('transform','rotate('+angle+' 180 178)');
+  $('sweep').setAttribute('d',arc(angle));
+  $('face').textContent=p.speed.toFixed(2)+'×';
+  $('speed').setAttribute('aria-valuetext',$('face').textContent);
+  $('minus').disabled=p.speed===.25;$('plus').disabled=p.speed===4;
+  $('lv').textContent=p.line+' px';
+  $('mv').textContent=(motion.matches?0:p.smooth)+' ms';
+  $('motion').textContent=t(motion.matches?'reduced':'ms');
+  $('smooth').disabled=motion.matches;
+  for(const key of Object.keys(choices))pressed(key,K.code(p)===K.code(choices[key]));
+  pressed('pause',paused);
+  $('pauseText').textContent=t(paused?'resume':'pause');
+  $('picon').setAttribute('d',paused?'M6 4l13 8-13 8Z':'M8 5v14m8-14v14');
+  $('step').disabled=paused;
+  $('status').textContent=t(paused?'paused':'live');
+  $('status').classList.toggle('paused',paused);
+  $('hint').textContent=t(paused?'pausedHint':'hint');
+}
+function setProfile(next){
+  engine.stop();p={...next};tune();
+}
+function add(tag,value,parent=$('copy'),cls=''){
+  const el=document.createElement(tag);el.textContent=value;el.className=cls;parent.append(el);return el;
+}
+function article(keep=false){
+  engine.stop();
+  const y=track.scrollTop,inside=$('inside')?.scrollTop||0,outer=active===track;
+  $('copy').replaceChildren();
+  $('vista').hidden=sample==='custom'||sample==='nested';
+  for(const key of ['short','long','nested','custom'])pressed(key,key===sample);
+  if(sample==='custom'){
+    add('div',t('sample'),$('copy'),'tag');add('h3',t('ownTitle'));add('p',own,$('copy'),'literal');
+  }else{
+    add('div',t('tag'),$('copy'),'tag');add('h3',t(sample+'Title'));
+    if(sample==='nested'){
+      add('strong',t('inner'));
+      const box=add('div','');box.id='inside';box.tabIndex=0;box.role='region';box.setAttribute('aria-label',t('inner'));
+      for(let i=1;i<=4;i++)add('p',t('read'+i),box);
+      box.onscroll=()=>{active=box;position()};
+      if(keep)box.scrollTop=inside;
+    }
+    const [start,end]=sample==='nested'?[5,9]:[1,sample==='short'?5:9];
+    for(let i=start;i<=end;i++)add('p',t('read'+i));
+  }
+  track.scrollTop=keep?y:0;
+  if(!keep)last=null;
+  active=keep&&!outer&&$('inside')?$('inside'):track;
+  meters();
+}
+function translate(){
+  document.documentElement.lang=lang;document.title='LXScrollKestrel · '+t('title');
+  document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.lang===lang));
+  pressed('en',lang==='en');pressed('zh',lang==='zh-CN');
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
+  document.querySelectorAll('[data-a]').forEach(n=>n.setAttribute('aria-label',t(n.dataset.a)));
+  $('codeError').textContent=t('bad');
+  $('textError').textContent=message?t(message):'';
+  article(true);tune();
+}
+for(const id of ['en','zh'])$(id).onclick=()=>{
+  lang=id==='en'?'en':'zh-CN';
+  try{localStorage.setItem('lxsk.lang',lang)}catch{}
+  translate();
+};
+for(const dialog of document.querySelectorAll('dialog')){
+  const group=document.createElement('div');group.className='langs';
+  for(const id of ['en','zh']){
+    const button=$(id).cloneNode(true);button.removeAttribute('id');button.dataset.lang=button.lang;
+    button.onclick=()=>$(id).onclick();group.append(button);
+  }
+  dialog.append(group);
+}
+window.addEventListener('storage',e=>{
+  if(e.key==='lxsk.lang'){lang=K.locale(e.newValue);translate()}
+});
+motion.addEventListener('change',tune);
+for(const key of Object.keys(choices))$(key).onclick=()=>setProfile(choices[key]);
+for(const k of ['speed','line','smooth'])$(k).oninput=()=>setProfile({...p,[k]:Number($(k).value)});
+$('minus').onclick=()=>setProfile({...p,speed:p.speed-.25});
+$('plus').onclick=()=>setProfile({...p,speed:p.speed+.25});
+$('pause').onclick=()=>{engine.stop();paused=!paused;tune()};
+$('reset').onclick=()=>{paused=false;setProfile(K.defaults);home()};
+function home(){
+  engine.stop();track.scrollTop=0;if($('inside'))$('inside').scrollTop=0;
+  active=track;last=null;meters();
+}
+$('home').onclick=home;
+$('step').onclick=()=>{
+  const mode=Number($('unit').value);
+  const n=$('inside')||track;
+  if(n.scrollTop>=n.scrollHeight-n.clientHeight-1){engine.stop();n.scrollTop=0}
+  engine.move(n,mode===0?80:1,mode,p);
+};
+for(const key of ['short','long','nested'])$(key).onclick=()=>{sample=key;article()};
+$('install').onclick=()=>$('guide').showModal();
+for(const button of document.querySelectorAll('[data-close]'))button.onclick=()=>button.closest('dialog').close();
+$('share').onclick=()=>{
+  $('codeError').hidden=true;$('code').value=K.code(p);$('preset').showModal();$('code').select();
+};
+$('selectCode').onclick=()=>{$('code').focus();$('code').select()};
+$('apply').onclick=()=>{
+  const value=K.parse($('code').value);
+  if(!value){$('codeError').hidden=false;$('code').focus();return}
+  setProfile(value);$('preset').close();
+};
+$('code').onkeydown=e=>{if(e.key==='Enter')$('apply').click()};
+function notice(key=''){
+  message=key;$('textError').textContent=key?t(key):'';$('textError').hidden=!key;
+  $('browse').disabled=$('draft').disabled=$('useText').disabled=key==='reading';
+}
+$('custom').onclick=()=>{notice();$('text').showModal()};
+$('browse').onclick=()=>$('textFile').click();
+let readId=0;
+$('text').onclose=()=>{readId++};
+$('textFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file)return;
+  if(!/\.txt$/i.test(file.name)||file.size>100000){notice('badFile');return}
+  const ticket=++readId;
+  notice('reading');
+  try{
+    const content=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    if(ticket!==readId)return;
+    if(content.includes('\0'))throw Error('binary');
+    $('draft').value=content;notice();
+  }catch{if(ticket===readId)notice('badFile')}
+};
+$('useText').onclick=()=>{
+  const value=$('draft').value;
+  if(!value.trim()){notice('empty');return}
+  own=value;sample='custom';$('text').close();article();
+};
+translate();</script>
+</body></html>

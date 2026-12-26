@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXBranchPane</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<style>*{box-sizing:border-box}
+:root{--pine:#103c31;--ink:#1c382e;--soft:#58695e;--paper:#fbfaf5;--line:#dedfd4;--lime:#d6ef91;--step:32px;--pad:clamp(24px,3.7vw,66px);font:15px/1.45 "Segoe UI","Microsoft YaHei UI",Arial,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;scrollbar-color:#a2b5a5 transparent;scrollbar-width:thin}
+body,h1,h2,h3,p,ol{margin:0}
+body{max-width:1920px;margin:auto}
+[hidden]{display:none!important}
+::selection{background:#cce878;color:#172d23}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button{display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;border:1px solid transparent;border-radius:8px;padding:8px 12px;background:none;font-weight:600;font-size:14px;transition:background-color .14s,color .14s,border-color .14s}
+button:hover:not(:disabled){background:#eaece2}
+button:disabled{opacity:.62;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #50721e;outline-offset:2px;z-index:2}
+svg,img,kbd{flex:none;display:block}
+header,nav,.identity,.languages,#mode,.heading,.toolbar,.finder,footer,footer div,#privacy,.row,.pick,.flag,.chosen,.dialoghead,.bar,.option,.hint,.source,.children h3{display:flex;align-items:center}
+header{justify-content:space-between;border-bottom:1px solid var(--line);min-height:82px;gap:16px;padding:15px var(--pad);background:#fffef9}
+.identity{gap:11px}
+.identity strong{font-size:22px;letter-spacing:-.65px;color:var(--pine)}
+#mode{margin-left:9px;padding-left:20px;border-left:1px solid #c8d0c4;gap:7px;font-size:14px;color:var(--soft)}
+nav{gap:10px}
+.languages{padding:3px;border-radius:9px;background:#eeefe8;margin-right:14px}
+.languages button{font-size:13px;font-weight:500;padding:6px 12px;border-radius:6px}
+.languages button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #1b3d2926;font-weight:650}
+.outline,.solid{padding:10px 17px}
+.outline{background:#fffef9;border-color:#bdcabe}
+.solid{background:var(--pine);color:#fff}
+.solid:hover:not(:disabled){background:#245744}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(390px,33%,580px);height:calc(100dvh - 82px);min-height:560px}
+#ledger,aside{min-height:0;min-width:0;display:flex;flex-direction:column}
+#ledger{padding:0 var(--pad)}
+.heading{gap:19px;padding:32px 0 24px}
+h1,h2{font:normal 38px/1.2 Georgia,"Times New Roman","SimSun",serif;letter-spacing:-.9px}
+:lang(zh-CN):is(h1,h2){font-family:"Microsoft YaHei UI",sans-serif;font-size:32px;font-weight:600;letter-spacing:1px}
+#counts{font-size:14px;color:var(--soft);align-self:center;margin-top:6px}
+#sample{margin-left:auto;background:#edeedd;border:1px solid #dbdec6;color:#45612f;padding:6px 11px;border-radius:18px;font-size:13px}
+#sample:hover{background:#e2e7cc}
+.toolbar{gap:8px;padding:0 0 22px;border-bottom:1px solid #cdd3c8}
+.finder{height:44px;flex:1;min-width:130px;border:1px solid #c2cbbf;border-radius:9px;background:white;gap:10px;padding:0 11px 0 14px;color:var(--soft);margin-right:10px}
+.finder:focus-within{border-color:#4e6829;box-shadow:0 0 0 3px #d8ebac}
+#search{flex:1;border:0;background:none;color:var(--ink);height:38px;outline:none;caret-color:var(--pine);padding:0}
+#search::-webkit-search-cancel-button{display:none}
+#search::placeholder{color:#6a746f;opacity:1}
+#clear{padding:4px}
+kbd{border:1px solid #d5dbd0;min-width:23px;text-align:center;padding:2px 6px;font:13px/17px "Segoe UI",sans-serif;color:#516158;border-radius:5px;background:#f5f6f0}
+.toolbar>button{font-size:13px;padding:10px 9px;gap:6px}
+#notice{padding:9px 12px;background:#e7f1d6;color:#284b2d;border-radius:6px;margin:10px 0 0;font-size:14px}
+#notice.error{background:#fce8d7;color:#863112}
+#rows{min-height:0;flex:1;overflow:auto;padding:9px 6px 12px 4px;margin:0 -8px 0 -4px;scrollbar-width:thin;scrollbar-color:#aec0ad transparent}
+.row{position:relative;min-height:50px;padding:0 10px 0 2px;border-radius:8px;isolation:isolate}
+.row+.top{margin-top:11px}
+.row+.top:before{content:"";position:absolute;left:0;right:0;top:-6px;border-top:1px solid var(--line)}
+.row:hover{background:#efefe6}
+.row.active{background:#e7f3c5;box-shadow:inset 0 0 0 1px #c3d998}
+.indent{display:flex;align-self:stretch;flex:none}
+.indent i{width:var(--step);position:relative}
+.indent i:not([class=""]):before,.indent i.fork:after{content:"";position:absolute;top:0;left:14px;height:100%;border-left:1.5px solid #b19b77}
+.indent i.fork:after,.indent i.end:before{height:50%;width:calc(100% - 13px);border-bottom:1.5px solid #b19b77;border-radius:0 0 0 7px}
+.twist,.spacer,.go,.chosen{flex:0 0 29px;height:29px;padding:0;border-radius:6px;color:#526441;justify-content:center}
+.twist:hover:not(:disabled),.go:hover:not(:disabled){background:#dce6d2}
+.twist svg{stroke-width:2.4}
+.spacer:before{content:"";display:block;width:5px;height:5px;border-radius:50%;background:#b1a689;margin:12px}
+.pick,.pick:hover:not(:disabled){display:flex;text-align:left;padding:6px 4px;gap:12px;flex:1;justify-content:flex-start;min-height:42px;background:transparent;font-size:15px;font-weight:500}
+.pick:focus-visible,.twist:focus-visible,.go:focus-visible{outline-offset:-1px}
+.stamp{width:27px;height:27px;display:inline-grid;place-items:center;flex:none;border-radius:7px;font-size:15px;font-weight:bold;color:white}
+.s0{background:#235b4d}.s1{background:#638243}.s2{background:#b26037}.s3{background:#436e87}.s4{background:#87624c}.s5{background:#966539}.s6{background:#70618d}.s7{background:#b67a1d}
+.title,.host,.kid span:not(.stamp){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title{min-width:1.6em}
+.title.match{text-decoration:underline;text-decoration-color:#7b9b3b;text-decoration-thickness:2px;text-underline-offset:3px}
+.top .title,.active .title{font-weight:650}
+.host{margin-left:auto;color:var(--soft);font-weight:400;font-size:13px;max-width:30%}
+.active .host{color:#42592b}
+#rows:has(.chosen) .pick{padding-right:33px}
+#rows:has(.chosen) .active .pick{padding-right:4px}
+.chosen{color:#406315}
+.chosen svg{stroke-width:3}
+.go{color:#49634f}
+.flag,.number,.deep{font-size:12px;gap:4px;white-space:nowrap;color:#784d21;background:#f9ebd8;padding:2px 7px;border-radius:5px}
+.number,.deep{background:#e1e9de;color:#355139}
+footer{justify-content:space-between;gap:8px;min-height:54px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+footer div,#privacy{gap:7px}
+footer kbd:last-child{margin-left:9px}
+.nothing{display:grid;justify-items:center;gap:16px;margin:70px auto;text-align:center;color:var(--soft)}
+.nothing strong{font-size:21px;color:var(--pine)}
+aside{--inset:clamp(24px,2.75vw,52px);background:var(--pine);color:#f5f5e6;scrollbar-color:#5f8c78 transparent}
+.banner{position:relative;isolation:isolate;padding:35px var(--inset) 0;min-height:143px;background:#194a3e}
+.banner h2{font-size:33px;text-shadow:0 1px 3px #163727}
+#art{position:absolute;inset:0;z-index:-1;overflow:hidden}
+#detail{overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;padding:8px var(--inset) 26px;scrollbar-width:thin}
+aside button{color:inherit}
+aside button:focus-visible{outline-color:var(--lime)}
+aside button:hover:not(:disabled){background:#245343}
+.trail{list-style:none;padding:0}
+.trail li{position:relative}
+.trail li:not(:last-child):before{position:absolute;content:"";top:50%;height:100%;left:17px;border-left:2px solid #799980}
+.step,.kid{justify-content:start;text-align:left;width:100%;gap:14px;position:relative;border:0}
+.step{min-height:74px;padding:12px 10px 12px 8px;gap:16px}
+.step:hover:not(:disabled){background:#ffffff0d}
+.point{width:20px;height:20px;background:var(--pine);border-radius:50%;border:2px solid #aac4a5;box-shadow:0 0 0 4px var(--pine);flex:none}
+.here .point{background:var(--lime);border:5px solid var(--pine);outline:2px solid var(--lime);outline-offset:-1px}
+.info{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.info b{font-weight:550;font-size:16px}
+.subtitle,.muted{color:#c0d1c5;font-size:13px;font-weight:400}
+.step>svg,.kid>svg{margin-left:auto;color:#b0cab9}
+.here,.here>svg{color:var(--lime)}
+.here .info b{font-weight:700;font-size:18px}
+.facts{font-size:13px;overflow-wrap:anywhere;padding:0 6px 22px 44px;color:#c6dcca}
+.source,.hint{gap:7px}
+.hint{color:var(--lime);margin-bottom:7px}
+.original{padding:4px 0;text-align:left;text-decoration:underline;overflow-wrap:anywhere}
+.children{border-top:1px solid #406557;padding:21px 0 22px}
+.children h3{font-size:15px;font-weight:600;gap:10px;margin-bottom:12px}
+.childCount{color:var(--lime);font-size:13px}
+.kid{padding:8px 5px;min-height:46px;font-weight:500;font-size:14px;gap:12px}
+.kid .stamp{outline:1px solid #ffffff33}
+.actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:20px;border-top:1px solid #406557}
+.actions button{padding:10px 13px;flex:auto}
+.actions .muted{width:100%;text-align:center}
+.facts p{margin-top:8px}
+.ghost{border-color:#779382;color:#f4f7e9}
+.lime{background:var(--lime);color:#173c27}
+.lime:hover:not(:disabled){background:#e1f8a8}
+dialog{padding:24px 28px 28px;width:min(530px,93vw);max-height:90vh;overflow:auto;border:1px solid #d1dbcd;background:var(--paper);color:var(--ink);border-radius:17px;box-shadow:0 18px 55px #10291c40}
+dialog::backdrop{background:#0b251e70}
+.dialoghead{justify-content:space-between;gap:20px;margin-bottom:22px}
+.dialoghead h2{font-size:29px}
+#close{padding:7px}
+#body{display:grid;gap:16px;overflow-wrap:anywhere}
+#body p{color:var(--soft)}
+.bar{justify-content:flex-end;gap:12px;margin-top:4px}
+select{border:1px solid #a0b6a5;color:var(--ink);background:white;border-radius:6px;width:100%;padding:10px}
+label{font-weight:600}
+.option{gap:9px}
+.option input{width:18px;height:18px;accent-color:var(--pine)}
+.steps{padding:0;display:grid;gap:15px;list-style:none;counter-reset:guide}
+.steps li{display:flex;align-items:center;gap:12px;counter-increment:guide}
+.steps li:before{content:counter(guide);font-weight:600;color:#527039}
+.steps svg{color:#48704f}
+@media(min-width:1550px){:root{--step:36px}.row{min-height:54px}.pick{font-size:16px}}
+@media(max-width:1190px){
+  :root{--pad:26px;--step:24px}
+  #mode{font-size:13px}
+  .toolbar{gap:3px}
+  .toolbar>button{padding-inline:7px}
+  .finder{margin-right:4px}
+  main{grid-template-columns:minmax(0,1fr) 37%}
+  aside{--inset:24px}
+  .pick{gap:8px}
+  .host{max-width:25%}
+  .languages{margin-right:3px}
+  .banner h2{font-size:28px}
+}
+@media(min-width:901px) and (max-width:1190px){
+  .identity{display:grid;grid-template-columns:40px auto;gap:0 9px}
+  .identity img{grid-row:span 2}
+  .identity strong{line-height:1.15}
+  #mode{padding:0;border:0;margin:0;gap:4px}
+}
+#showTrail{display:none}
+@media(max-width:1020px){
+  :root{--pad:20px;--step:21px}
+  .identity strong{font-size:20px}
+  nav{gap:5px}
+  .toolbar>button span{display:none}
+  .toolbar>button{padding:10px}
+  .host{display:none}
+  .flag{max-width:90px;white-space:normal}
+  .heading{gap:12px}
+  .heading h1{font-size:31px}
+  .banner{min-height:124px;padding-top:26px}
+  #art{left:10%;top:22px}
+  .step{gap:10px}
+  aside{--inset:20px}
+  .actions button{padding:9px}
+}
+@media(max-width:900px){
+  header{flex-wrap:wrap;padding-block:12px}
+  nav{width:100%;flex-wrap:wrap;gap:8px}
+  .languages{margin-right:auto}
+  #mode{display:flex}
+  main{height:calc(100dvh - 132px)}
+}
+@media(max-width:839px){
+  #showTrail{display:flex;color:var(--pine);background:#e8efdc;font-size:13px;padding:7px}
+  #privacy{display:none}
+  main{height:auto;display:block}
+  #ledger{height:max(500px,calc(86dvh - 90px))}
+  .heading{padding:18px 0;flex-wrap:wrap}
+  .toolbar{padding-bottom:12px}
+  .banner{min-height:112px}
+  #art{left:auto;width:380px;max-width:100%}
+  #detail{overflow:visible}
+  .actions{margin-top:8px}
+  .step{min-height:62px}
+  .trail .info{gap:0}
+}
+@media(max-width:600px){
+  :root{--pad:13px;--step:14px}
+  .identity{flex-wrap:wrap}
+  #mode{margin-left:0;padding-left:8px}
+  #keys{gap:4px}
+  header{gap:10px}
+  nav{gap:5px}
+  nav button,.languages button{padding:6px 8px;font-size:13px}
+  nav .outline,nav .solid{padding:8px}
+  #guide span,#export span,#mode svg,footer #privacy,.spacer:before{display:none}
+  .heading{gap:8px}
+  .heading h1{font-size:26px}
+  #counts{font-size:12px}
+  #sample{font-size:12px;padding:5px 8px}
+  .spacer{flex-basis:16px}
+  .row{padding-right:3px}
+  .pick{gap:5px}
+  .title{min-width:1em}
+  .flag{max-width:75px;overflow-wrap:anywhere;padding:2px 4px}
+  .flag svg{display:none}
+  .indent i:not([class=""]):before,.indent i.fork:after{left:7px}
+  .indent i.fork:after,.indent i.end:before{width:7px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAACx0lEQVRYhWNgQAKSxsZcAtYG+fw2BocFbAzeCNgY/qcONngDNtPaIF/GwoKTARsQtDK05Lc2fEw9S7FjfmuDR0LWRhZYLDf4TmvLkRzxHe4ISWNjLnr4HFtIgKMDFC+4FCl4W/yPaw4CY3kvc6INl3A2/W8Qaf/fOcv9v0u2+3+zOEdcaSOPAZLgMCU1g23+H7pX+//S2xYwPniv9r9GkA1eS/MmRf5fe7rk/8U3zXB9IDx5SxauUDjIIGBj+A6bZPPSZBRDQLh5SRJWg7RDbf7vuVmNoR6GmxYn4swdDAI2hv+wSU7dloVhEEgMm1qQr3FZDsKxTUG4Qu4fyAFYJWMagzAMim4IxFBnEGWP13JQdGiF4I46BlwSgrZG/3tXF/y/9q4XjLtX5oPF0NW55XrgdQCu+CfoAAEbw/+eWTH/P325A8YgNjY1VklOOC0HpQtVfyvaOkDSxfT/3pt1/y+9bYVbfOpZw/+etWkELaeKA0A4ojz9/8fPN/+/+3zxv09+2H9he8yootgBZf11/31z4zEwyPJDZ7eD1bx+f/2/hDPxBRZJDiAGt87uIslyqjkA5HOQ5eKOZrRzQBmOKLCMDSA52KmeCAUowAyjDhAYjQIb3AnEIsYfnggjyzMIJihQzbj4UAG4KAbRoFYRRYlQwtn8/8s3V8EOuHz76P+OeT3/qyY1YsU1Uxv/H3+IWhntuFr5X8TBmKAD/uFTADKcmMLozeczWGtEU5ztQUSD5C0+B4DaAMkNBf+PXdz9/xU0NLDh958vY1h+4XXzfyUfC9wOsDZ8hbNRSg6unBOL4oDyWbF41UMapXia5eRgp0z3/2ldof8dM9yIUG+QxwDqHIA6CdR0BDGY38bgIbyfCOom0bVrZmPwjdfG2Bylfwh1BM1DAuRzDMthABQkoHjhtzE4JGBt8JpqFlsbvAYlOJDZ6N1zAHIiJzMjp/u4AAAAAElFTkSuQmCC">
+</head>
+<body>
+<header>
+  <div class="identity"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAELklEQVRoge1aa0gUURTe/5E7apJQFNjDgog7bvnYmdYePmoxLC1flT0oLbfCtNXU7bE+gzAwyt4vrLDogfYwKUQqSMy0NlZT06CsNFdLzf6euKMtbe7O3lnXHYW98LEszLnn++aee2bmnCuRWBgegYs9KRYlSRlUQbGoTcqi3xRLgyMg5XyhD8O+kzAXCelw8/V1kbJ0gSMJUwSCMCfMjZe8iz89W8rQerEJU5bA0C3uAbJ5ZslPVqA5FIsMopNkrQEZ8I02EzaoSXxyNFlIMajRXe492SiAYtFRsUlRQkWwdL4x2wjZsHPXyIHZHgRzwuUiC0CDk/wWTJVQDL2bxMArzB/OVe4GXU+uEWcrVeAVFmATgfmRLGwrWAc517Zx85Q3pMFjfYYRKcUbrM7hyqJdkqFcy3+hxzIZ3HutNiH/F3fr1DBlqYyItJvCBzZqI6Cs3vxcun+w71QcSRg9xCvQbu3C6INreJ1FacKtOpuxyg9KniVbJa4bxua8SIKbglolJPGPl5nPWXbJVl5790AfuP58HzF5XU8uhOxdSbQPJCRLr7m8hddZ5sV4XvuYQ/wrqPsPDd9zYFrIYqKwJBIQpAq16OytIQcCE4N57S883SNIQOnLVOJkQCQAo/BOgllnOLys2Va3aQQJ2EwU/wIF4AxSXJ4FTb1F8K4nn/stup0Brkt8rNrWfj1CTP7J+0wu69ldAMYObQr0//pgBP5PYofzOgn5N905sCpZSczHYQJOV6iskn/VmQ3RBOlYFAE4C1U1a+FdT94I4jUdh+HYnQRYGK0QTN5hAjD2FByAvl8tYBioA0N/LaiLkgHFBRI/xUUXcLX8soltcGLsqIjbRcDFe+dBla/mBb7zmHzfQKvRrsugB88VfuILsBXHS4rsQp4SQ8CL+krwDPKfeAK6DHruztuTPOWIPRCfpYKghFi7xTwlVhYaK0icAljnCoAzhCjnJqadWYhyRBpdt3+7yXMgtVBjk9OZSj/uW7q6TQN1nVq4WZMCyhTl2AuQxYSZCCirugXuCmHv89NDfeH+23Sz1Y1N2RFjK8Bj6SL49K3BRMTHL/VQVfsAHj6/S4QXzWcsflbWdBzmBI6ZAIysk9mjeht933uK99tYKTCUiEqL/8JNIYMrZZdsFtDUe4JXwNr01cRchkuLqM2WzROlToDSymvwurEaun80EQto/3mDt6TovZYh58HQLUTldXtiwfol8PKz+UJX2tmNguYaKq+zKMmRAjACti436RHUdWph74lYrootZB4Xhk4U3GKyJxbGKLh2FWkl2myLCQ/cRBZDADUKSBmUa9pmZVDjxCFP603arBOq0c2g7hGNbuNRA7ls1jg/atBs8ajB34GXBjeR8SYZNyHDokEpQ+eNCBu+gXc47sNKWfoR7gaKcNymFft2ldM7jdnGzPgDfwcVryM3kKgAAAAASUVORK5CYII=" width="40" height="40" alt=""><strong>LXBranchPane</strong><span id="mode"></span></div>
+  <nav>
+    <button id="guide"></button>
+    <div class="languages"><button lang="en" id="en">English</button><button lang="zh-CN" id="zh">简体中文</button></div>
+    <button class="outline" id="export"></button><button class="solid" id="open"></button>
+    <input hidden id="file" type="file" accept=".json,application/json">
+  </nav>
+</header>
+<main>
+  <section id="ledger" aria-labelledby="treeTitle">
+    <div class="heading"><h1 id="treeTitle"></h1><span id="counts"></span><button id="sample"></button></div>
+    <div class="toolbar">
+      <div class="finder"><span id="glass"></span><input id="search" type="search" autocomplete="off" spellcheck="false"><kbd>/</kbd><button id="clear" hidden></button></div>
+      <button id="expand"></button><button id="collapse"></button>
+    </div>
+    <div id="notice" role="status"></div>
+    <div id="rows" role="list" aria-labelledby="treeTitle"></div>
+    <footer><div id="keys"></div><span id="privacy"></span><button id="showTrail"></button></footer>
+  </section>
+  <aside aria-labelledby="detailTitle">
+    <div class="banner"><h2 id="detailTitle" tabindex="-1"></h2><div id="art" aria-hidden="true"></div></div>
+    <div id="detail"></div>
+  </aside>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="dialoghead"><h2 id="dialogTitle"></h2><button id="close"></button></div>
+  <div id="body"></div>
+</dialog>
+<script>
+'use strict'
+// Store observed relationships separately from view edits. Neither is a browsing history.
+const Branch = (() => {
+  const valid = id => Number.isSafeInteger(id) && id >= 0
+  const check = ok => { if (!ok) throw Error('invalid') }
+  function caption(s) {
+    const value=String(s||'')
+    if(/^\s*(?:data|javascript|about|blob|chrome|edge|file):/i.test(value))return ''
+    return value.replace(/\b(?:https?|file|ftp):\/\/[^\s]+/gi, u=>{
+      try { return new URL(u).hostname } catch { return '' }
+    }).replace(/(?:\?\S+=|[?#]\S*=\S*|(?<=\S)[?#](?=\S)).*$/,'').replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,' ').trim().slice(0,512)
+  }
+  function hostOnly(h) {
+    if (h==='') return true
+    if (typeof h!=='string'||h.length>253||!/^[\w.[\]:-]+$/.test(h)) return false
+    try {return new URL('https://'+h+'/').hostname===h} catch {return false}
+  }
+  // Mark every member of a loop. An edge leading into a loop can still be valid.
+  function loops(nodes,key) {
+    const done=new Set(), bad=new Set()
+    for(const start of nodes.keys()){
+      let id=start
+      const seen=new Set()
+      while(id!=null && !done.has(id)){
+        if(seen.has(id)){
+          const first=id
+          do {bad.add(id);id=nodes.get(id)[key]} while(id!==first)
+          break
+        }
+        seen.add(id)
+        id=nodes.get(id)[key]
+      }
+      for(const x of seen) done.add(x)
+    }
+    return bad
+  }
+  function normalize(records) {
+    const nodes=new Map()
+    for(const a of records){
+      check(valid(a.id)&&!nodes.has(a.id))
+      nodes.set(a.id,a)
+    }
+    for(const a of records) if(a.parent!==null&&!nodes.has(a.parent)){
+      a.parent=null
+      a.status='missing'
+    }
+    for(const id of loops(nodes,'parent')) Object.assign(nodes.get(id),{parent:null,status:'cycle'})
+    return records
+  }
+  function observe(tabs,windowId,self,previous=[],closed=new Set()){
+    const old=new Map(previous.map(n=>[n.id,n]))
+    const local=tabs.filter(t=>t.windowId===windowId&&valid(t.id)&&t.id!==self)
+    const ids=new Set(local.map(t=>t.id))
+    return normalize(local.map(t=>{
+      let host=''
+      try {
+        const u=new URL(t.url||t.pendingUrl)
+        if(/^https?:$/.test(u.protocol)&&hostOnly(u.hostname)) host=u.hostname
+      }catch{}
+      const prior=old.get(t.id)
+      const parent=valid(t.openerTabId)?t.openerTabId:null
+      let status=parent==null?'unknown':'linked'
+      if(parent==null&&prior){
+        if(prior.parent!==null&&!ids.has(prior.parent)) status=closed.has(prior.parent)?'closed':'missing'
+        else if(['closed','missing'].includes(prior.status)) status=prior.status
+      }
+      const item={id:t.id,title:host?caption(t.title):'',host,restricted:!host,parent,status}
+      if(parent!==null&&prior&&(prior.parent===parent?prior.reassigned:closed.has(prior.parent))){
+        item.reassigned=true
+      }
+      return item
+    }))
+  }
+  function tree(records,manual=new Map()){
+    const nodes=new Map(),roots=[],rows=[]
+    for(const n of records) nodes.set(n.id,{...n,ordinal:nodes.size+1,up:manual.has(n.id)?manual.get(n.id):n.parent,children:[],count:0})
+    for(const [id,p] of manual) check(nodes.has(id)&&(p===null||nodes.has(p)))
+    check(!loops(nodes,'up').size)
+    for(const n of nodes.values()) (n.up==null?roots:nodes.get(n.up).children).push(n)
+    const stack=roots.slice().reverse()
+    while(stack.length){
+      const n=stack.pop()
+      n.depth=n.up==null?0:nodes.get(n.up).depth+1
+      rows.push(n)
+      for(let i=n.children.length-1;i>=0;i--)stack.push(n.children[i])
+    }
+    for(let i=rows.length-1;i>=0;i--){
+      const n=rows[i]
+      if(n.up!=null) nodes.get(n.up).count+=1+n.count
+    }
+    return {nodes,roots,rows}
+  }
+  function path(t,id){
+    const out=[]
+    for(let x=t.nodes.get(id);x;x=t.nodes.get(x.up))out.push(x)
+    return out.reverse()
+  }
+  function visible(t,folded,query){
+    const q=query.trim().toLowerCase()
+    if(q){
+      const found=new Set()
+      for(const n of t.rows) if(n.title.toLowerCase().includes(q)){
+        for(let x=n;x&&!found.has(x.id);x=t.nodes.get(x.up)) found.add(x.id)
+      }
+      return t.rows.filter(n=>found.has(n.id))
+    }
+    const out=[]
+    for(let i=0;i<t.rows.length;i++){
+      const n=t.rows[i]
+      out.push(n)
+      if(folded.has(n.id))i+=n.count
+    }
+    return out
+  }
+  const maxBytes=16*1024*1024
+  function save(records,manual,folded,selected,titles){
+    const ids=new Map(records.map((x,i)=>[x.id,i+1]))
+    const ref=id=>ids.get(id)??null
+    const tabs=records.map(x=>{
+      const n={id:ref(x.id),host:x.host,title:titles?x.title:'',restricted:x.restricted,parent:ref(x.parent),status:x.status}
+      if(x.reassigned&&x.parent!==null)n.reassigned=true
+      if(manual.has(x.id)) n.view=ref(manual.get(x.id))
+      return n
+    })
+    const raw=JSON.stringify({format:'LXBranchPane',version:1,tabs,folded:[...folded].filter(x=>ids.has(x)).map(ref),selected:ref(selected)},null,2)
+    check(tabs.length<=10000 && new TextEncoder().encode(raw).length<=maxBytes)
+    return raw
+  }
+  function read(raw){
+    check(typeof raw==='string'&&new TextEncoder().encode(raw).length<=maxBytes)
+    const s=JSON.parse(raw)
+    check(s?.format==='LXBranchPane'&&s.version===1&&Array.isArray(s.tabs)&&s.tabs.length<=10000)
+    const manual=new Map()
+    const records=normalize(s.tabs.map(x=>{
+      check(x&&valid(x.id)&&typeof x.title==='string'&&x.title.length<=512&&hostOnly(x.host))
+      check(typeof x.restricted==='boolean'&&x.restricted===!x.host)
+      check(x.parent===null||valid(x.parent))
+      check(x.parent!==null?x.status==='linked':['cycle','closed','unknown','missing'].includes(x.status))
+      if(Object.hasOwn(x,'view'))manual.set(x.id,x.view)
+      const item={id:x.id,title:x.restricted?'':caption(x.title),host:x.host,restricted:x.restricted,parent:x.parent,status:x.status}
+      if(x.reassigned===true&&x.parent!==null)item.reassigned=true
+      return item
+    }))
+    const t=tree(records,manual)
+    check(Array.isArray(s.folded)&&s.folded.length<=records.length&&s.folded.every(x=>t.nodes.has(x)))
+    check(s.selected===null||t.nodes.has(s.selected))
+    return {records,manual,folded:new Set(s.folded),selected:s.selected}
+  }
+  return {observe,tree,visible,path,read,save,maxBytes}
+})()
+if(typeof module!=='undefined') module.exports=Branch
+</script>
+<script>
+'use strict'
+const Art=(()=>{
+  const ns='http://www.w3.org/2000/svg'
+  function draw(tag,attrs){
+    const e=document.createElementNS(ns,tag)
+    for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v)
+    return e
+  }
+  const paths={
+    book:'M12 6Q8 3 3 5V19Q8 17 12 20Q16 17 21 19V5Q16 3 12 6V20',
+    open:'M2 18V5Q2 4 3 4H9L12 7H20V10M2 19L5 11H22L19 20H3Z',
+    export:'M12 3V15M7 10L12 15L17 10M4 15V20H20V15',
+    refresh:'M20 11A8 8 0 1 0 18 18M20 5V11H14',
+    search:'M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21',
+    expand:'M6 8L12 2L18 8M6 16L12 22L18 16',
+    collapse:'M6 3L12 9L18 3M6 21L12 15L18 21',
+    down:'M6 9L12 15L18 9',right:'M9 6L15 12L9 18',
+    x:'M6 6L18 18M18 6L6 18',
+    lock:'M6 10H18V21H6ZM8 10V7A4 4 0 0 1 16 7V10M12 15V17',
+    jump:'M5 19L19 5M7 5H19V17',
+    edit:'M4 20L5 15L17 3L21 7L9 19ZM14 6L18 10M12 20H21',
+    reset:'M4 4V10H10M4 10A8 8 0 1 1 5 17',
+    branch:'M5 3V16Q5 19 8 19H18M5 9H16M13 6L16 9L13 12M15 16L18 19L15 22',
+    leaf:'M4 20L15 9M6 17Q2 5 21 3Q21 22 6 17Z',
+    mountain:'M2 19L10 5L14 12L17 8L22 19ZM7 11L10 13L13 11',
+    map:'M3 5L9 3L15 6L21 4V19L15 21L9 18L3 20ZM9 3V18M15 6V21',
+    lines:'M5 3H19V21H5ZM9 8H15M9 12H15M9 16H13',
+    sun:'M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6 6M18 18L19 19M5 19L6 18M18 6L19 5',
+    pine:'M12 2L5 12H8L3 18H21L16 12H19ZM12 18V22',
+    ring:'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12M11 12H13',
+    globe:'M21 12A9 9 0 1 1 3 12A9 9 0 1 1 21 12M3 12H21M12 3Q4 12 12 21Q20 12 12 3',
+    window:'M3 5H21V19H3ZM3 9H21',
+    check:'M4 12L10 18L20 6'
+  }
+  function icon(name,size=18){
+    const s=draw('svg',{width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.85,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':true})
+    s.append(draw('path',{d:paths[name]}))
+    return s
+  }
+  function stamp(node){
+    const el=document.createElement('span')
+    el.className='stamp'
+    el.setAttribute('aria-hidden','true')
+    const key=node.host.split('.')[0]
+    const motif={atlas:['mountain',0],flora:['leaf',1],herbarium:['pine',2],maps:['map',3],journal:['book',4],trails:['mountain',5],notes:['lines',6],climate:['sun',7],archive:['ring',4]}
+    const pair=node.host.endsWith('.example')&&Object.hasOwn(motif,key)&&motif[key]
+    const n=[...key].reduce((s,c)=>(s*31+c.charCodeAt(0))%8,0)
+    el.classList.add('s'+(pair?pair[1]:n))
+    el.append(pair?icon(pair[0],18):node.restricted?icon('lock',16):key.slice(0,1).toUpperCase())
+    return el
+  }
+  function forest(){
+    const s=draw('svg',{viewBox:'0 0 480 146',preserveAspectRatio:'xMaxYMax slice',width:'100%',height:'100%'})
+    const add=(tag,attrs)=>s.append(draw(tag,attrs))
+    const line=(d,stroke,width=1)=>add('path',{d,stroke,'stroke-width':width,fill:'none','stroke-linecap':'round'})
+    add('circle',{cx:372,cy:54,r:22,fill:'#d6e898'})
+    for(let i=0;i<13;i++)line('M'+(332-i*4)+' '+(45+i*4)+'h'+(20+i*5),'#e6f2b4',.55)
+    const ridge='M0 133L62 123L103 124L152 107L180 111L231 81L249 88L287 56L319 81L339 77L366 93L428 65L490 92'
+    add('path',{d:ridge+'V146H0Z',fill:'#306253',stroke:'#759b7d','stroke-width':1.2})
+    for(let i=0;i<14;i++)line('M'+(287+i*2.4)+' '+(58+i*1.9)+'l-12 16 -4 -1 -17 21','#8cb08c',.7)
+    for(let i=0;i<8;i++)line('M'+(230+i*2.6)+' '+(82+i*1.15)+'l-9 13 -16 10','#719981',.7)
+    add('path',{d:'M0 142L105 119L168 123L234 103L265 111L324 89L347 100L376 94L416 69L480 79V150H0Z',fill:'#235444'})
+    function pine(x,y,h,c){
+      const pts=['M0 0']
+      for(const side of [1,-1]){
+        const half=[]
+        for(let i=1;i<=9;i++){
+          const a=i*10, w=side*(3+i*1.75)
+          half.push([w,a],[w*.44,a-3])
+        }
+        if(side<0)half.reverse()
+        pts.push(...half.map(p=>'L'+p.join(' ')))
+      }
+      add('path',{d:pts.join('')+'Z',fill:c,transform:'translate('+x+' '+(y-h)+') scale('+h/100+')'})
+      line('M'+x+' '+y+'v-'+h*.8,c,h*.028)
+    }
+    for(let i=0;i<58;i++)pine(114+i*7,139-Math.sin(i*.11)*6-31*(i/58),15+14*Math.sin(i*35)**2,'#184939')
+    add('path',{d:'M0 146Q160 136 272 122T480 85V146Z',fill:'#164536'})
+    for(let i=0;i<30;i++)pine(155+i*12,154,18+((i*13)%26)+i*.8,'#103c31')
+    for(const [x,h] of [[410,99],[431,131],[458,109],[476,145],[383,78],[219,39]])pine(x,148,h,'#103c31')
+    for(const [x,y] of [[318,32],[298,40],[317,46]])line('M'+x+' '+y+'q5 -1 7 3q3 -5 8 -5','#a4c4a2',1.4)
+    return s
+  }
+  return {icon,stamp,forest}
+})()
+</script><script>
+const messages = {
+  "en": {
+    "reassigned": "Previous parent closed. The browser reported a new parent.",
+    "relinked": "Parent changed",
+    "offline": "Offline viewer",
+    "live": "Current window",
+    "guide": "Guide",
+    "export": "Export",
+    "open": "Open snapshot",
+    "refresh": "Refresh",
+    "tree": "Tab tree",
+    "trail": "Source trail",
+    "viewTrail": "View trail",
+    "count": "{n} tabs · {r} roots",
+    "hits": "{n} matches",
+    "sample": "Sample tree",
+    "reset": "Reload sample",
+    "search": "Search by title",
+    "clear": "Clear search",
+    "collapse": "Collapse all",
+    "expand": "Expand all",
+    "fold": "Collapse {title}",
+    "unfold": "Expand {title}",
+    "navigate": "Navigate",
+    "select": "Select",
+    "privacy": "Local only",
+    "restricted": "Restricted page",
+    "untitled": "Untitled tab",
+    "manual": "Manual",
+    "linked": "Browser opener",
+    "reported": "Recorded opener",
+    "unknown": "No opener reported",
+    "missing": "Parent unavailable",
+    "cycle": "Circular link removed",
+    "closed": "Parent closed",
+    "selected": "Selected",
+    "children": "Direct children",
+    "leaf": "No child tabs",
+    "edit": "Change parent",
+    "restore": "Reset to original",
+    "jump": "Switch to tab",
+    "switch": "Switch to {title}",
+    "limited": "Details are hidden for unavailable and non-web pages. Choose a web tab to switch.",
+    "view": "Changes affect this view and its export only.",
+    "root": "Place at the top level",
+    "parent": "Parent in this view",
+    "apply": "Apply change",
+    "stale": "The tree changed. Select a tab and try again.",
+    "restored": "Original relationship restored.",
+    "changed": "View updated. Original source retained.",
+    "removed": "A manual link is no longer valid. Check the updated tree.",
+    "none": "No matching titles",
+    "empty": "No tabs to display",
+    "emptyLive": "Open a web page in this window, then return here.",
+    "emptyFile": "Open a different snapshot or reload the sample.",
+    "pick": "Select a row to see the trail.",
+    "reading": "Reading snapshot…",
+    "loading": "Reading this window…",
+    "error": "Cannot read this snapshot. Open a valid LXBranchPane JSON file up to 16 MiB.",
+    "loadFail": "Cannot read this window. Refresh to try again.",
+    "blocked": "The tab moved, closed or became unavailable. Refresh the tree.",
+    "loaded": "Snapshot loaded. Its source information is unverified.",
+    "close": "Close",
+    "cancel": "Cancel",
+    "download": "Download JSON",
+    "save": "Export snapshot",
+    "copy": "Save all {n} tabs, including hidden branches and manual links. Open the JSON in the offline viewer.",
+    "redact": "Only hostnames are kept from web addresses. Titles and hostnames can still reveal private information. Review the file before sharing.",
+    "titles": "Include page titles",
+    "saved": "JSON download requested. Check your downloads.",
+    "oversize": "Too large to export. Try fewer tabs or omit titles.",
+    "limit": "This is a view of reported openers, not a browsing history. A missing opener does not prove a tab was opened directly. Closed parents are marked only when observed.",
+    "how": "Select a title to trace a branch. Use the arrows to move between rows and Enter to select. Search shows matching paths through folded branches.",
+    "howLive": "Click a trail step or child to inspect it. Use Switch to tab to activate that page. The extension never reorders or closes your tabs.",
+    "howFile": "This viewer uses sample data or a file you choose. It cannot read or activate live tabs. Loading a new tree replaces the current view. Export edits first.",
+    "install": "Use the live extension",
+    "unzip": "Extract LXBranchPane-Extension.zip to a folder you can keep.",
+    "dev": "Open chrome://extensions or edge://extensions and enable Developer mode.",
+    "choose": "Choose Load unpacked and select the folder containing manifest.json.",
+    "click": "Click LXBranchPane in the extensions menu of the window you want to explore.",
+    "noStorage": "Language changed for this session. Local storage is unavailable.",
+    "unverified": "Snapshot · unverified",
+    "links": "Original source",
+    "item": "{title} · Level {level}",
+    "parentGone": "Another link depends on this edit. Reset that link first.",
+    "undoAll": "Reset all edits",
+    "manualHint": "The path includes a manual change.",
+    "full": "Show in tree",
+    "replace": "Replace current view?",
+    "replaceText": "This will discard manual changes in the current view. Export first to keep a copy.",
+    "proceed": "Replace tree"
+  },
+  "zh-CN": {
+    "reassigned": "原父页已关闭，浏览器随后提供了新的父页。",
+    "relinked": "父页已变化",
+    "offline": "离线查看器",
+    "live": "当前窗口",
+    "guide": "使用指南",
+    "export": "导出快照",
+    "open": "打开快照",
+    "refresh": "刷新",
+    "tree": "标签树",
+    "trail": "来源轨迹",
+    "viewTrail": "视图路径",
+    "count": "{n} 个标签 · {r} 个根节点",
+    "hits": "匹配 {n} 项",
+    "sample": "示例树",
+    "reset": "重新载入示例",
+    "search": "按标题搜索",
+    "clear": "清除搜索",
+    "collapse": "全部折叠",
+    "expand": "全部展开",
+    "fold": "折叠 {title}",
+    "unfold": "展开 {title}",
+    "navigate": "移动焦点",
+    "select": "选择",
+    "privacy": "仅限本机",
+    "restricted": "受限页面",
+    "untitled": "无标题标签",
+    "manual": "手动",
+    "linked": "浏览器提供的父页",
+    "reported": "记录的父页",
+    "unknown": "未提供来源",
+    "missing": "父页不可用",
+    "cycle": "已断开循环",
+    "closed": "父页已关闭",
+    "selected": "已选",
+    "children": "直接子页",
+    "leaf": "暂无直接子页",
+    "edit": "更改父页",
+    "restore": "还原关系",
+    "jump": "切换到标签页",
+    "switch": "切换到 {title}",
+    "limited": "无法读取的页面和非网页标签已隐藏详情。请选择普通网页进行跳转。",
+    "view": "调整仅影响当前视图及其导出的快照。",
+    "root": "设为根节点",
+    "parent": "视图中的父页",
+    "apply": "应用更改",
+    "stale": "标签树已变化。请重新选择标签再试。",
+    "restored": "已还原原有关系。",
+    "changed": "视图已更新，原始来源已保留。",
+    "removed": "手动关系已失效，请检查更新后的标签树。",
+    "none": "没有匹配的标题",
+    "empty": "没有可显示的标签",
+    "emptyLive": "请在当前窗口打开网页后再返回。",
+    "emptyFile": "请打开其他快照或重新载入示例。",
+    "pick": "选中一行查看来源轨迹。",
+    "reading": "正在读取快照…",
+    "loading": "正在读取当前窗口…",
+    "error": "无法读取快照。请打开不超过 16 MiB 的有效 LXBranchPane JSON 文件。",
+    "loadFail": "无法读取窗口。请点击刷新重试。",
+    "blocked": "此标签已移走、关闭或无法访问，请刷新标签树。",
+    "loaded": "已载入快照，来源信息未经验证。",
+    "close": "关闭",
+    "cancel": "取消",
+    "download": "下载 JSON",
+    "save": "导出快照",
+    "copy": "保存所有 {n} 个标签，包含隐藏分支和手动关系。可在离线查看器中打开 JSON 文件。",
+    "redact": "网址仅保留主机名。标题和主机名仍可能透露私人信息，分享前请检查文件。",
+    "titles": "保留页面标题",
+    "saved": "已请求下载 JSON，请查看浏览器下载记录。",
+    "oversize": "快照过大，请减少标签数量或取消保留标题。",
+    "limit": "来源依据浏览器提供的父页信息。缺少来源无法证明页面是直接打开的。仅在观察到父页关闭时标记为已关闭。",
+    "how": "选择标题查看路径。上下键移动焦点，回车选中。搜索会展开匹配项所在的路径。",
+    "howLive": "点击路径节点或直接子页查看详情，再点“切换到标签页”跳转。扩展不会重排或关闭标签。",
+    "howFile": "此查看器仅使用示例或手动选择的快照，无法读取或切换浏览器标签。载入新树会替换当前视图，请先导出更改。",
+    "install": "使用实时扩展",
+    "unzip": "将 LXBranchPane-Extension.zip 解压到可长期保留的目录。",
+    "dev": "打开 chrome://extensions 或 edge://extensions，启用开发者模式。",
+    "choose": "选择“加载已解压的扩展程序”，选中包含 manifest.json 的文件夹。",
+    "click": "在目标窗口的扩展菜单点击 LXBranchPane。",
+    "noStorage": "本次已切换语言。本地存储不可用。",
+    "unverified": "快照 · 未验证",
+    "links": "原始来源",
+    "item": "{title} · 第 {level} 层",
+    "parentGone": "其他关系依赖此更改，请先还原关联项。",
+    "undoAll": "还原所有更改",
+    "manualHint": "路径包含手动调整。",
+    "full": "在树中定位",
+    "replace": "替换当前视图？",
+    "replaceText": "当前视图的手动调整将丢失。如需保留，请先导出快照。",
+    "proceed": "替换标签树"
+  }
+}
+</script>
+
+<script>
+'use strict'
+;(()=>{
+  const $=id=>document.getElementById(id)
+  const {icon,stamp}=Art
+  const live=window.live, pref='LXBranchPane.lang'
+  let lang='en'
+  try{if(localStorage.getItem(pref)==='zh-CN') lang='zh-CN'}catch{}
+  let records=[],manual=new Map(),folded=new Set(),selected=null,mode=live?'live':'sample'
+  let model=Branch.tree(records),shown=[],notice='',failed=false,activeDialog='',pending=null,loaded=!live
+  const t=(key,obj={})=>messages[lang][key].replace(/\{(\w+)\}/g,(_,k)=>obj[k])
+  const label=n=>n.restricted?t('restricted')+' · '+n.ordinal:n.title||n.host||t('untitled')
+  function el(tag,cls,...kids){
+    const e=document.createElement(tag)
+    if(cls)e.className=cls
+    e.append(...kids)
+    return e
+  }
+  function btn(cls,action,...kids){
+    const b=el('button',cls,...kids)
+    b.type='button'
+    b.onclick=action
+    return b
+  }
+  function name(b,text){b.setAttribute('aria-label',text);b.title=text;return b}
+  function flash(key='',error=false){
+    notice=key
+    failed=error
+    $('notice').textContent=key?t(key):''
+    $('notice').className=error?'error':''
+    $('notice').hidden=!key
+  }
+  function sample(){
+    const data=[
+      ['atlas','Pacific Northwest field guide'],
+      ['flora','Old-growth forests',1],
+      ['herbarium','Western red cedar',2],
+      ['maps','Cedar range map',3],
+      ['journal','Reading annual growth rings',3],
+      ['flora','Douglas fir',2],
+      ['maps','Coastal ecoregions',1],
+      ['trails','Olympic Peninsula trails'],
+      ['notes','Hoh River field notes',8],
+      ['maps','Elevation profile',8],
+      ['climate','Seasonal rainfall',8],
+      ['archive','Natural history collection'],
+      ['journal','Forest succession studies',12],
+      ['herbarium','Tree identification key',12],
+      ['notes','Weekend reading list']
+    ]
+    const tabs=data.map(([host,title,openerTabId],i)=>({id:i+1,windowId:1,openerTabId,title,url:'https://'+host+'.example/'}))
+    replace({records:Branch.observe(tabs,1,0),manual:new Map(),folded:new Set(),selected:3},'sample')
+  }
+  function replace(a,type){
+    beforeFilter=undefined
+    mode=type
+    records=a.records
+    manual=a.manual
+    folded=a.folded
+    selected=a.selected??records[0]?.id??null
+    $('search').value=''
+    $('rows').scrollTop=0
+    flash(type==='unverified'?'loaded':'')
+    render()
+    reveal()
+  }
+  function language(code,write=true){
+    lang=code==='zh-CN'?code:'en'
+    if(write)try{localStorage.setItem(pref,lang)}catch{flash('noStorage')}
+    render()
+  }
+  window.addEventListener('storage',ev=>{if(ev.key===pref)language(ev.newValue,false)})
+  function controls(){
+    document.documentElement.lang=lang
+    document.title='LXBranchPane · '+t('tree')
+    $('en').setAttribute('aria-pressed',lang==='en')
+    $('zh').setAttribute('aria-pressed',lang==='zh-CN')
+    $('mode').classList.toggle('snapshot',mode==='unverified')
+    $('mode').replaceChildren(icon(live?'window':'book',16),t(live?'live':mode==='sample'?'offline':mode))
+    $('treeTitle').textContent=t('tree')
+    $('detailTitle').textContent=t(selected!=null&&Branch.path(model,selected).some(n=>manual.has(n.id))?'viewTrail':'trail')
+    $('showTrail').replaceChildren($('detailTitle').textContent,icon('down',16))
+    $('sample').hidden=!!live
+    $('sample').replaceChildren(icon(mode==='sample'?'leaf':'reset',16),t(mode==='sample'?'sample':'reset'))
+    $('sample').title=t('reset')
+    for(const [id,k,g] of [['guide','guide','book'],['export','export','export'],['open',live?'refresh':'open',live?'refresh':'open'],['expand','expand','expand'],['collapse','collapse','collapse']]){
+      $(id).replaceChildren(icon(g),el('span','',t(k)))
+      name($(id),t(k))
+    }
+    $('export').disabled=!records.length||!loaded
+    $('glass').replaceChildren(icon('search',20))
+    $('search').placeholder=t('search')
+    $('search').setAttribute('aria-label',t('search'))
+    $('clear').replaceChildren(icon('x'))
+    name($('clear'),t('clear'))
+    $('keys').replaceChildren(el('kbd','','↑'),el('kbd','','↓'),t('navigate'),el('kbd','','Enter'),t('select'))
+    $('privacy').replaceChildren(icon('lock',15),t('privacy'))
+    flash(notice,failed)
+  }
+  const query=()=>$('search').value.trim().toLowerCase()
+  function reveal(focus=false){
+    const row=$('rows').querySelector('.pick[aria-current="true"]')
+    if(row){
+      const box=$('rows')
+      const r=row.getBoundingClientRect(),b=box.getBoundingClientRect()
+      if(r.top<b.top||r.bottom>b.bottom)box.scrollTop+=r.top-b.top-(b.height-r.height)/2
+      if(focus)row.focus({preventScroll:true})
+    }
+  }
+  function choose(id,locate=false,focus=false){
+    if(!model.nodes.has(id))return
+    if(locate){
+      beforeFilter=undefined
+      $('search').value=''
+      for(const n of Branch.path(model,id).slice(0,-1))folded.delete(n.id)
+    }
+    selected=id
+    flash()
+    render()
+    reveal(focus)
+    if(locate&&innerWidth<840)$('ledger').scrollIntoView({block:'start'})
+  }
+  function fold(n){
+    if(folded.has(n.id))folded.delete(n.id)
+    else {
+      folded.add(n.id)
+      if(Branch.path(model,selected).some(x=>x.id===n.id))selected=n.id
+    }
+    render()
+    $('fold'+n.id)?.focus({preventScroll:true})
+  }
+  async function jump(id){
+    try{await live.jump(id)}catch{flash('blocked',true)}
+  }
+  function drawRows(){
+    const q=query()
+    const hit=n=>n.title.toLowerCase().includes(q)
+    shown=Branch.visible(model,folded,q)
+    $('clear').hidden=!q
+    document.querySelector('.finder kbd').hidden=!!q
+    const hits=q?shown.filter(hit).length:0
+    let count=q?t('hits',{n:hits}):t('count',{n:records.length,r:model.roots.length})
+    if(lang==='en'){
+      if(hits===1)count=count.replace('matches','match')
+      if(records.length===1)count=count.replace('tabs','tab')
+      if(model.roots.length===1)count=count.replace('roots','root')
+    }
+    $('counts').textContent=count
+    $('collapse').disabled=$('expand').disabled=!!q||records.length===model.roots.length
+    const frag=document.createDocumentFragment()
+    if(!shown.length){
+      const box=el('div','nothing',icon(q?'search':'branch',36),el('strong','',t(!loaded?'loading':q?'none':'empty')))
+      if(q)box.append(btn('outline',()=>clearSearch(),t('clear')))
+      else if(loaded)box.append(el('span','',t(live?'emptyLive':'emptyFile')))
+      const row=el('div','',box)
+      row.setAttribute('role','listitem')
+      frag.append(row)
+    }
+    const last=new Map()
+    for(const n of shown)last.set(n.up,n.id)
+    const continuing=[]
+    for(const [idx,n] of shown.entries()){
+      const active=selected===n.id
+      const row=el('div','row'+(active?' active':'')+(n.depth===0?' top':''))
+      row.setAttribute('role','listitem')
+      row.dataset.id=n.id
+      const indent=el('span','indent')
+      indent.setAttribute('aria-hidden','true')
+      const d=Math.min(n.depth,6)
+      for(let i=0;i<d;i++){
+        const end=i===d-1
+        indent.append(el('i',end?(last.get(n.up)===n.id?'end':'fork'):continuing[i]?'stem':''))
+      }
+      continuing[n.depth-1]=last.get(n.up)!==n.id
+      row.append(indent)
+      const open=q||!folded.has(n.id)
+      if(n.count){
+        const twist=btn('twist',()=>fold(n),icon(open?'down':'right',16))
+        twist.id='fold'+n.id
+        twist.disabled=!!q
+        name(twist,t(open?'fold':'unfold',{title:label(n)}))
+        twist.setAttribute('aria-expanded',!!open)
+        row.append(twist)
+      }else row.append(el('span','spacer'))
+      const title=el('span','title',label(n))
+      const b=btn('pick',()=>choose(n.id,false,true),stamp(n),title)
+      b.id='pick'+n.id
+      b.dataset.index=idx
+      name(b,t('item',{title:label(n),level:n.depth+1}))
+      b.setAttribute('aria-current',active)
+      if(q&&hit(n))title.classList.add('match')
+      if(n.depth>6)b.append(el('small','deep','↳ '+(n.depth+1)))
+      if(!open&&n.count)b.append(el('small','number','+'+n.count))
+      if(manual.has(n.id))b.append(el('small','flag',icon('edit',13),t('manual')))
+      else if(n.reassigned&&n.parent!==null)b.append(el('small','flag',t('relinked')))
+      else if(['missing','closed','cycle'].includes(n.status))b.append(el('small','flag',t(n.status)))
+      b.append(el('span','host',n.host))
+      row.append(b)
+      if(live&&!n.restricted){
+        const go=name(btn('go',()=>jump(n.id),icon('jump',16)),t('switch',{title:label(n)}))
+        go.id='jump'+n.id
+        row.append(go)
+      }else if(active)row.append(el('span','chosen',icon('check',16)))
+      frag.append(row)
+    }
+    $('rows').replaceChildren(frag)
+  }
+  function buildDetail(){
+    const detail=$('detail')
+    const n=model.nodes.get(selected)
+    detail.replaceChildren()
+    if(!n){detail.append(el('p','muted',t('pick')));return}
+    const path=Branch.path(model,n.id),custom=path.some(x=>manual.has(x.id))
+    const trail=el('ol','trail')
+    trail.id='trail'
+    path.forEach((item,i)=>{
+      const current=item===n
+      const node=el('span','point')
+      const info=el('span','info',el('b','',label(item)))
+      const sub=[item.host,manual.has(item.id)?t('manual'):['missing','closed','cycle'].includes(item.status)?t(item.status):''].filter(Boolean)
+      if(sub.length)info.append(el('span','subtitle',sub.join(' · ')))
+      const step=btn('step'+(current?' here':''),()=>choose(item.id,true,true),node,info,icon(current?'branch':'right',17))
+      step.id='step'+item.id
+      step.title=current?t('full'):label(item)
+      if(current)step.setAttribute('aria-current','step')
+      trail.append(el('li',i===0?'first':'',step))
+    })
+    detail.append(trail)
+    const facts=el('div','facts')
+    if(custom)facts.append(el('div','hint',icon('edit',16),t('manualHint')))
+    const original=n.parent!==null?model.nodes.get(n.parent):null
+    facts.append(el('span','source',icon('branch',16),t(original?(live?'linked':'reported'):n.status)))
+    if(original&&custom)facts.append(btn('original',()=>choose(original.id,true,true),label(original),icon('right',15)))
+    if(n.reassigned&&n.parent!==null)facts.append(el('p','muted',t('reassigned')))
+    if(n.restricted)facts.append(el('p','muted',t('limited')))
+    detail.append(facts)
+    const kids=el('div','children')
+    kids.id='children'
+    kids.append(el('h3','',t('children'),el('span','childCount',n.children.length)))
+    for(const x of n.children){
+      const child=btn('kid',()=>choose(x.id,true,true),stamp(x),el('span','',label(x)),icon('right',16))
+      child.id='child'+x.id
+      kids.append(child)
+    }
+    if(!n.children.length)kids.append(el('p','muted',t('leaf')))
+    detail.append(kids)
+    const actions=el('div','actions')
+    if(live){
+      const go=btn('lime',()=>jump(n.id),icon('jump'),t('jump'))
+      go.id='jump'
+      go.disabled=n.restricted||!loaded
+      actions.append(go)
+    }
+    const edit=btn('ghost',()=>dialog('edit'),icon('edit'),t('edit'))
+    edit.id='edit'
+    actions.append(edit)
+    if(manual.has(n.id)){
+      const reset=btn('ghost',()=>adjust(n.id,undefined),icon('reset'),t('restore'))
+      reset.id='restore'
+      actions.append(reset)
+    }
+    if(manual.size>1)actions.append(btn('plain',()=>{manual.clear();flash('restored');render();reveal()},t('undoAll')))
+    actions.append(el('p','muted',t('view')))
+    detail.append(actions)
+  }
+  function render(){
+    const focus=document.activeElement.id
+    model=Branch.tree(records,manual)
+    if(query()&&!Branch.visible(model,folded,query()).some(n=>n.id===selected)){
+      selected=model.rows.find(x=>x.title.toLowerCase().includes(query()))?.id??null
+    }
+    controls()
+    drawRows()
+    buildDetail()
+    if(focus&&$(focus)&&document.activeElement.id!==focus)$(focus).focus({preventScroll:true})
+  }
+  function adjust(id,value){
+    const n=model.nodes.get(id)
+    if(!n){flash('stale',true);return}
+    const next=new Map(manual)
+    if(value===undefined||value===n.parent)next.delete(id)
+    else next.set(id,value)
+    try{Branch.tree(records,next)}catch{flash(value===undefined?'parentGone':'stale',true);return}
+    manual=next
+    model=Branch.tree(records,next)
+    choose(id,true)
+    flash(next.has(id)?'changed':'restored')
+    $('edit')?.focus({preventScroll:true})
+  }
+  function dismiss(){
+    $('dialog').close()
+    activeDialog=''
+  }
+  function dialog(kind){
+    const body=$('body')
+    activeDialog=kind
+    const old=$('parent')?.value,withTitles=$('titles')?.checked??true
+    $('dialogTitle').textContent=t(kind==='export'?'save':kind)
+    name($('close'),t('close')).replaceChildren(icon('x'))
+    body.replaceChildren()
+    const para=k=>el('p','',t(k))
+    if(kind==='guide'){
+      body.append(para('how'),para(live?'howLive':'howFile'),para('limit'))
+      if(!live){
+        body.append(el('h3','',t('install')))
+        const list=el('ol','steps')
+        for(const [key,g] of [['unzip','open'],['dev','window'],['choose','check'],['click','branch']]){
+          list.append(el('li','',icon(g,22),el('span','',t(key))))
+        }
+        body.append(list)
+      }
+    }else{
+      const bar=el('div','bar',btn('outline',dismiss,t('cancel')))
+      if(kind==='edit'){
+        const n=model.nodes.get(selected)
+        if(!n){dismiss();return}
+        const select=el('select')
+        select.id='parent'
+        select.add(new Option(t('root'),'root'))
+        const pos=model.rows.indexOf(n)
+        for(const [i,x] of model.rows.entries())if(i<pos||i>pos+n.count){
+          select.add(new Option((i+1)+' · '+label(x)+'  '+x.host,String(x.id)))
+        }
+        select.value=old??String(n.up??'root')
+        const header=el('label','',t('parent'))
+        header.htmlFor='parent'
+        body.append(el('strong','target',label(n)),header,select,para('view'))
+        const apply=btn('solid',()=>{
+          const val=select.value
+          dismiss()
+          adjust(n.id,val==='root'?null:Number(val))
+        },t('apply'))
+        apply.id='apply'
+        bar.append(apply)
+      }else if(kind==='export'){
+        const input=el('input')
+        input.type='checkbox'
+        input.id='titles'
+        input.checked=withTitles
+        body.append(el('p','',t('copy',{n:records.length})),el('label','option',input,t('titles')),para('redact'))
+        const save=btn('solid',()=>{
+          dismiss()
+          try{
+            const json=Branch.save(records,manual,folded,selected,input.checked)
+            const a=el('a')
+            const url=URL.createObjectURL(new Blob([json],{type:'application/json'}))
+            a.href=url
+            a.download='LXBranchPane.json'
+            a.click()
+            setTimeout(()=>URL.revokeObjectURL(url),30000)
+            flash('saved')
+          }catch{flash('oversize',true)}
+        },icon('export'),t('download'))
+        save.id='save'
+        bar.append(save)
+      }else{
+        body.append(para('replaceText'))
+        bar.append(btn('solid',()=>{dismiss();pending();pending=null},t('proceed')))
+      }
+      body.append(bar)
+    }
+    if(!$('dialog').open)$('dialog').showModal()
+  }
+  function request(next){
+    if(!manual.size){next();return}
+    pending=next
+    dialog('replace')
+  }
+  let beforeFilter
+  function filter(){
+    const q=query()
+    if(q){
+      if(beforeFilter===undefined)beforeFilter=selected
+      selected=model.rows.find(x=>x.title.toLowerCase().includes(q))?.id??null
+    }else{
+      if(model.nodes.has(beforeFilter))selected=beforeFilter
+      else if(!model.nodes.has(selected))selected=model.roots[0]?.id??null
+      beforeFilter=undefined
+    }
+    render()
+    if(q)$('rows').scrollTop=0
+    reveal()
+  }
+  function clearSearch(){
+    $('search').value=''
+    filter()
+    $('search').focus()
+  }
+  $('art').append(Art.forest())
+  $('showTrail').onclick=()=>{
+    $('detailTitle').focus({preventScroll:true})
+    $('detailTitle').scrollIntoView({block:'start'})
+  }
+  $('guide').onclick=()=>dialog('guide')
+  $('close').onclick=dismiss
+  $('dialog').oncancel=()=>{activeDialog=''}
+  $('dialog').onclose=()=>{$('body').replaceChildren();activeDialog=''}
+  $('export').onclick=()=>dialog('export')
+  $('open').onclick=()=>live?live.reload():$('file').click()
+  $('sample').onclick=()=>request(sample)
+  $('file').onchange=async e=>{
+    const file=e.target.files[0]
+    e.target.value=''
+    if(!file||live)return
+    flash('reading')
+    $('open').disabled=true
+    try{
+      if(file.size>Branch.maxBytes)throw Error()
+      const input=Branch.read(await file.text())
+      flash()
+      request(()=>replace(input,'unverified'))
+    }catch{flash('error',true)}
+    finally{$('open').disabled=false}
+  }
+  $('en').onclick=()=>language('en')
+  $('zh').onclick=()=>language('zh-CN')
+  $('search').oninput=filter
+  $('clear').onclick=clearSearch
+  $('expand').onclick=()=>{folded.clear();render();reveal()}
+  $('collapse').onclick=()=>{
+    folded=new Set(model.rows.filter(x=>x.count).map(x=>x.id))
+    selected=Branch.path(model,selected)[0]?.id??null
+    render()
+  }
+  document.addEventListener('keydown',e=>{
+    if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||$('dialog').open)return
+    if(e.key==='/'&&e.target!==$('search')){e.preventDefault();$('search').focus();return}
+    if(e.target===$('search')){
+      if(e.key==='Escape')clearSearch()
+      if(e.key==='ArrowDown'||e.key==='Enter'){
+        e.preventDefault()
+        const n=shown.find(x=>x.title.toLowerCase().includes(query()))??shown[0]
+        if(n)choose(n.id,false,true)
+      }
+      return
+    }
+    if(!e.target.classList.contains('pick'))return
+    const i=Number(e.target.dataset.index),n=shown[i]
+    let next
+    switch(e.key){
+      case 'Home':next=shown[0];break
+      case 'End':next=shown.at(-1);break
+      case 'ArrowUp':next=shown[i-1];break
+      case 'ArrowDown':next=shown[i+1];break
+      case 'ArrowLeft':
+        if(n.count&&!query()&&!folded.has(n.id)){fold(n);next=n}
+        else next=model.nodes.get(n.up)
+        break
+      case 'ArrowRight':
+        if(n.count&&!query()&&folded.has(n.id)){fold(n);next=n}
+        else if(shown[i+1]?.up===n.id)next=shown[i+1]
+        break
+      default:return
+    }
+    e.preventDefault()
+    if(next)$('pick'+next.id)?.focus()
+  })
+  if(!live)sample()
+  else{
+    render()
+    live.start((data,initial,moved)=>{
+      if(loaded&&!moved&&initial===null&&JSON.stringify(records)===JSON.stringify(data))return
+      if(activeDialog==='edit'||activeDialog==='export'){dismiss();flash('stale',true)}
+      if(moved){
+        manual.clear()
+        folded.clear()
+        $('search').value=''
+      }
+      const ids=new Set(data.map(x=>x.id))
+      for(const [id,up] of manual)if(!ids.has(id)||(up!==null&&!ids.has(up))){
+        manual.delete(id)
+        flash('removed',true)
+      }
+      for(const x of folded)if(!ids.has(x))folded.delete(x)
+      try{Branch.tree(data,manual)}catch{manual.clear();flash('removed',true)}
+      records=data
+      loaded=true
+      if(notice==='loadFail')flash()
+      selected=ids.has(initial)?initial:ids.has(selected)?selected:records[0]?.id??null
+      render()
+      if(ids.has(initial))choose(initial,true)
+    },()=>{loaded=false;flash('loadFail',true);render()})
+  }
+})()
+</script>
+</body></html>

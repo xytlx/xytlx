@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LXToolMarquetry</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2262%22%20height%3D%2262%22%20rx%3D%2214%22%20fill%3D%22%23202039%22%2F%3E%0A%3Cpath%20fill%3D%22%23cad0ff%22%20d%3D%22M32%204%2046%2018%2032%2025%2018%2018Z%22%2F%3E%0A%3Cpath%20fill%3D%22%239280ee%22%20d%3D%22M4%2032%2018%2018%2025%2032%2018%2046Z%22%2F%3E%0A%3Cpath%20fill%3D%22%2378a7f6%22%20d%3D%22M60%2032%2046%2018%2039%2032%2046%2046Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23b99cfb%22%20d%3D%22M32%2060%2046%2046%2032%2039%2018%2046Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23ffcf99%22%20d%3D%22m32%2025%207%207-7%207-7-7z%22%2F%3E%0A%3Cpath%20fill%3D%22%23eac697%22%20d%3D%22M10%2010h11l-5%206-6%205zm44%200H43l5%206%206%205zM10%2054h11l-5-6-6-5zm44%200H43l5-6%206-5z%22%2F%3E%0A%3C%2Fsvg%3E">
+<style>*{box-sizing:border-box}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+:root{color-scheme:dark;--ink:#eef0ff;--soft:#b6bad5;--muted:#a2a7c4;--gold:#efbf90;--mint:#88dfc2;--accent:#b4a6ff;--blue:#95bfff;--sheet:#1c1e32;--ground:#121422;--rule:#34364f;--code:#161829;--mono:Consolas,"SFMono-Regular",monospace;--radius:10px;scrollbar-color:#50536d transparent;scrollbar-width:thin}
+body{margin:0;background:var(--ground);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif}
+::selection{background:#6556a6;color:white}
+button,select,input{font:inherit;color:inherit;border:1px solid transparent;border-radius:7px}
+button,select{cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:550;background:transparent;padding:6px 10px;min-height:32px;color:var(--soft);transition:background .15s,color .15s}
+button:hover:enabled,summary:hover{background:#343750;color:white}
+button:active:enabled{background:#424765}
+:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+i{display:inline-flex;align-items:center;flex:none;justify-content:center}
+i svg{display:block;width:17px;height:17px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,p,pre{margin:0}
+h1{font-size:21px;letter-spacing:-.6px;font-weight:680}
+h2{font-size:15px;line-height:1.4;font-weight:625}
+header,.brand,.languages,.offline,.treeHead,.modes,.route,.bar,.feedback,#status{display:flex;align-items:center}
+.spacer{flex:1}
+header{padding:0 27px;height:68px;background:#1a1b2e;border-bottom:1px solid var(--rule);gap:20px}
+.brand{gap:11px}
+.brand>svg{width:39px;height:39px}
+.subtitle{padding-left:20px;border-left:1px solid #4a4b63;color:var(--soft);font-size:14px}
+.offline{color:var(--mint);gap:7px;font-size:13px}
+.languages{border:1px solid #41435d;padding:3px;background:#131522;border-radius:9px;gap:2px}
+.languages button{font-size:13px;min-height:27px;padding:4px 12px;border-radius:5px}
+.languages [aria-pressed=true]{background:#3b365d;color:#e1daff}
+main{display:grid;grid-template-columns:clamp(210px,16.8vw,288px) minmax(0,1fr);min-height:calc(100vh - 68px)}
+aside{display:flex;min-width:0;flex-direction:column;background:linear-gradient(180deg,#1a1b2e 40%,#1f2037);border-right:1px solid var(--rule);padding:0 14px;position:relative}
+.treeHead{height:63px;gap:10px;padding:0 9px}
+.treeHead>i,.mapping .bar>i{color:var(--accent)}
+.treeHead>i svg,.mapping .bar>i svg{width:20px;height:20px}
+.treeHead h2{font-size:16px}
+.counter{color:#cbc5ff;font:13px/21px var(--mono);min-width:23px;padding:0 6px;text-align:center;border-radius:6px;background:#373454}
+#tree{overflow:auto;max-height:calc(100vh - 166px);padding:3px 1px 10px;scrollbar-width:thin}
+summary,.leaf{font:14px/1.4 var(--mono);width:100%;min-height:36px;display:flex;gap:8px;align-items:center;text-align:left;justify-content:flex-start;border-radius:6px;padding:6px 8px;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary{color:var(--ink)}
+summary i{color:var(--gold)}
+summary:before{content:"";width:6px;height:6px;flex:none;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 3px}
+details[open]>summary:before{transform:rotate(45deg) translate(-1px,-1px)}
+details div{border-left:1px solid #404159;margin-left:15px;padding-left:7px}
+summary span,.leaf span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.leaf i{font:italic 14px Georgia,serif;color:var(--blue);width:18px}
+.leaf[aria-pressed=true]{background:#343359;color:#f2edff}
+.leaf[aria-pressed=true] i{color:#d2c9ff}
+.inlay{margin:auto -14px 0;position:relative;overflow:hidden;display:grid;place-items:center;min-height:175px;padding:8px 0 24px;background:repeating-linear-gradient(118deg,#9493d700 0 27px,#9393cc0a 28px 29px),repeating-linear-gradient(62deg,#9493d700 0 27px,#9393cc0a 28px 29px);mask-image:linear-gradient(transparent,#000 18%,#000 90%,#0009)}
+.inlay svg{width:96%;max-width:252px;filter:drop-shadow(0 5px 10px #0a071e55)}
+.workspace{padding:0 clamp(18px,2vw,36px) 22px;min-width:0}
+.modes{height:60px;gap:25px;border-bottom:1px solid var(--rule)}
+.modes button{height:100%;position:relative;padding:0 4px;border-radius:0;gap:9px;font-weight:600}
+.modes button[aria-pressed=true]{color:#c9beff}
+.modes button[aria-pressed=true]:after{content:"";height:3px;position:absolute;background:var(--accent);border-radius:3px;bottom:-1px;left:0;right:0}
+.route{align-items:flex-end;gap:16px;padding:17px 0 20px}
+.route label{display:grid;gap:6px;color:var(--soft);font-size:13px;font-weight:550;flex:1;min-width:0}
+.route>i{height:40px;color:#b7aafa}
+.route>i svg{width:22px;height:22px}
+.route .chars{flex:0 0 13%}
+select,input{width:100%;background:#22243a;border:1px solid #444762;color:var(--ink);height:40px;font-size:14px;padding:0 13px}
+select:enabled:hover,input:enabled:hover{border-color:#8588b6}
+select:disabled,input:disabled{opacity:1;color:var(--soft);background:var(--sheet)}
+.primary{min-height:40px;min-width:156px;color:#1b1538;background:#b6a6ff;font-size:15px;font-weight:650;gap:10px;padding:7px 18px}
+.primary:hover:enabled{background:#d2c6ff;color:#17132e}
+.primary:focus-visible{outline-color:#151537;outline-offset:-4px}
+.editors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+section{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;min-width:0}
+.bar{gap:8px;padding:0 12px 0 17px;min-height:48px;border-bottom:1px solid var(--rule)}
+.bar>i{color:var(--blue)}
+.editors section+section .bar>i{color:var(--mint)}
+.bar button,.feedback button{font-size:13px;padding:5px 8px}
+.bar button i svg,.feedback i svg{height:16px;width:16px}
+.code{height:clamp(243px,calc(100vh - 642px),560px);background:var(--code);position:relative;overflow:hidden}
+.code:focus-within:after{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 0 2px #9d8cfb}
+.code pre,.code textarea,.lines{font:14px/22px var(--mono);tab-size:2;position:absolute;margin:0;inset:0;padding:13px 12px 16px 55px;white-space:pre;letter-spacing:0;overflow:hidden;direction:ltr}
+.code textarea{width:100%;height:100%;background:transparent;color:transparent;caret-color:var(--ink);border:0;resize:none;overflow:auto;outline:none;scrollbar-width:thin}
+.code textarea::selection{color:transparent;background:#9082fa55}
+.code textarea::placeholder{color:var(--muted)}
+.code pre{color:#d0d4ed;pointer-events:none}
+.code .lines{pointer-events:none;z-index:1;background:var(--code);width:43px;text-align:right;padding-left:0;color:#9299b8;border-right:1px solid #2b2e47}
+.key{color:#98beff}.string{color:#a6dfcf}.value{color:#fcc295}
+.feedback{justify-content:space-between;min-height:44px;gap:10px;font-size:13px;color:var(--soft)}
+#status{gap:8px;overflow-wrap:anywhere}
+#status[data-kind=ok] i{color:var(--mint)}
+#status[data-kind=error]{color:#ffb2b7}
+#notes{color:var(--gold);flex:none}
+[hidden]{display:none!important}
+.mapping .bar{min-height:49px}
+.mapping .bar .counter{margin-left:2px}
+#saveMap{color:#cec5ff;border:1px solid #504a71;background:#2b2948;padding:5px 12px}
+#saveMap:hover:enabled{background:#3e3862}
+.tablebox{overflow:auto;max-height:315px;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}
+th,td{padding:0 10px}
+th{position:sticky;top:0;background:#24263c;color:var(--soft);font-size:12px;letter-spacing:.02em;height:33px;font-weight:600;z-index:1}
+th:first-child,td:first-child{width:50px;text-align:center;color:var(--muted)}
+th:nth-child(3){width:45px}
+th:last-child{width:22%}
+td{font:14px/1.45 var(--mono);height:35px;border-top:1px solid #303249;overflow-wrap:anywhere;padding-block:2px}
+td:nth-child(3){color:#9296b6}
+td:nth-child(4){color:#b7cfff;user-select:all}
+tr[data-on=true]{background:#2d2d4d}
+tr[data-on=true] td:first-child{box-shadow:inset 3px 0 var(--accent);color:#e0dbff}
+tbody tr:hover{background:#30314e}
+.pick{display:block;text-align:left;min-height:30px;width:100%;font:inherit;padding:1px 0;color:#f1f0ff;overflow-wrap:anywhere}
+.pick span{color:#b1b6d5}
+.pick b{font-weight:400;color:#8e95b5}
+td:last-child span{display:inline-flex;gap:6px;font:500 12.5px/1.5 "Segoe UI",system-ui,sans-serif;align-items:center;color:#bdb5ff}
+td:last-child .conflict,td:last-child .cut{color:var(--gold)}
+td:last-child .same{color:var(--mint)}
+td:last-child .normalize{color:var(--blue)}
+td:last-child i svg{width:15px;height:15px}
+#empty{padding:25px;text-align:center;color:var(--soft)}
+dialog{width:min(550px,90vw);background:#24263d;color:var(--ink);padding:26px 30px;border:1px solid #535676;border-radius:14px;box-shadow:0 14px 55px #050615a8}
+dialog::backdrop{background:#060717a8}
+dialog h2{font-size:20px}
+dialog p{margin:15px 0;color:#d5d7ef;line-height:1.6;overflow-wrap:anywhere}
+dialog form{text-align:right}
+dialog button{margin-top:10px}
+@media(max-width:1150px){
+  header{gap:12px;padding:0 18px}.subtitle{display:none}
+  main{grid-template-columns:192px minmax(0,1fr)}
+  .workspace{padding-inline:15px}.bar{gap:4px;padding-inline:10px}.bar button{padding:4px 5px;gap:4px}
+  .route{gap:10px}.modes{gap:12px}.editors{gap:10px}.route .chars{flex-basis:94px}
+  th,td{padding-inline:5px}td,.code textarea,.code pre,.lines,.leaf,summary{font-size:13px}
+  .code pre,.code textarea{padding-left:43px}.code .lines{width:34px;padding-right:7px}
+  .primary{min-width:115px}.inlay{min-height:132px}
+}
+@media(max-width:930px){
+  main{display:flex;flex-direction:column}.workspace{order:-1}aside{padding-bottom:14px}
+  .inlay,.offline{display:none}.route,.modes,.bar,header{flex-wrap:wrap}
+  header,.modes{height:auto;min-height:58px;padding-block:9px}
+  .modes{gap:8px}.modes button{height:38px}.route label{min-width:156px}
+  .bar{padding-block:6px}.treeHead{height:45px}
+  th:first-child,td:first-child{width:35px}
+}
+@media(forced-colors:active){.code pre{display:none}.code textarea{color:CanvasText}.code:focus-within{outline:2px solid Highlight}.code textarea::selection{color:HighlightText;background:Highlight}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+body{container-type:inline-size}
+@container(max-width:930px){
+  main{display:flex;flex-direction:column}.workspace{order:-1}aside{padding-bottom:14px}
+  .inlay,.offline,.subtitle{display:none}header,.route,.modes,.bar{flex-wrap:wrap}
+  header,.modes{height:auto;min-height:58px;padding:8px 12px;gap:8px}
+  .modes button{height:38px}.route label{min-width:142px}.bar{padding-block:6px}
+}
+@container(max-width:760px){
+  .editors{grid-template-columns:minmax(0,1fr)}.route>i{display:none}.route .chars{flex:1}
+  .tablebox{max-height:400px}.feedback{flex-wrap:wrap;padding-block:6px}
+  .workspace{padding-inline:10px}.bar{gap:4px;padding-inline:8px}.bar button{padding-inline:5px}
+  th,td{padding-inline:4px}th:first-child,td:first-child{width:30px}th:nth-child(3){width:25px}
+  .languages button{padding-inline:7px}.brand>svg{width:32px;height:32px}h1{font-size:18px}
+}</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect x="1" y="1" width="62" height="62" rx="14" fill="#202039"/>
+<path fill="#cad0ff" d="M32 4 46 18 32 25 18 18Z"/>
+<path fill="#9280ee" d="M4 32 18 18 25 32 18 46Z"/>
+<path fill="#78a7f6" d="M60 32 46 18 39 32 46 46Z"/>
+<path fill="#b99cfb" d="M32 60 46 46 32 39 18 46Z"/>
+<path fill="#ffcf99" d="m32 25 7 7-7 7-7-7z"/>
+<path fill="#eac697" d="M10 10h11l-5 6-6 5zm44 0H43l5 6 6 5zM10 54h11l-5-6-6-5zm44 0H43l5-6 6-5z"/>
+</svg><h1>LXToolMarquetry</h1></div>
+  <span class="subtitle" data-t="title"></span>
+  <span class="spacer"></span>
+  <span class="offline"><i data-i="shield"></i><span data-t="offline"></span></span>
+  <button id="help" class="quiet"><i data-i="help"></i><span data-t="guide"></span></button>
+  <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</header>
+<main>
+  <aside>
+    <div class="treeHead"><i data-i="tree"></i><h2 data-t="tree"></h2><span class="counter" id="treeCount"></span></div>
+    <div id="tree"></div>
+    <div class="inlay" aria-hidden="true"><svg viewBox="-130 -130 260 260" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="g0" width="72" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-68)"><rect width="72" height="30" fill="#7560ad"/><path d="M-2 0 q17 2 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 1.5 q17 1.5078045086866092 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 3 q17 0.2734744364156672 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 4.5 q17 -1.0954585204485368 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 6 q17 -1.9252117326271332 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 7.5 q17 -1.8073844101830134 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 9 q17 -0.7999706299767025 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 10.5 q17 0.6011850874872742 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 12 q17 1.706440215445168 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 13.5 q17 1.9717931631650993 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 15 q17 1.2666384061725997 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 16.5 q17 -0.06195006346243292 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 18 q17 -1.3600469911746775 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 19.5 q17 -1.988734921856403 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 21 q17 -1.6385764905829185 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 22.5 q17 -0.48191809847240286 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 24 q17 0.9119382088885521 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 25.5 q17 1.8569426414781527 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 27 q17 1.8879682783046283 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 28.5 q17 0.989744440806861 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 30 q17 -0.39562714800853643 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/></pattern><pattern id="g1" width="72" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(68)"><rect width="72" height="30" fill="#464479"/><path d="M-2 0 q17 1.0806046117362795 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 1.5 q17 -0.2910000676172271 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 3 q17 -1.5193758257176426 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 4.5 q17 -1.9999216527892743 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 6 q17 -1.4961150593780008 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 7.5 q17 -0.25592737925480935 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 9 q17 1.1102266030412513 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 10.5 q17 1.9299320569842267 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 12 q17 1.7997336539383877 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 13.5 q17 0.7837144608591 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 15 q17 -0.6180454563321414 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 16.5 q17 -1.7156061864899756 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 18 q17 -1.9687532867880837 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 19.5 q17 -1.252888895820678 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 21 q17 0.0796417607862778 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 22.5 q17 1.3729731018139681 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 24 q17 1.9905332724342626 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 25.5 q17 1.6283619410531236 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 27 q17 0.46471820405931585 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 28.5 q17 -0.9276577377037434 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 30 q17 -1.8634447234870402 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/></pattern><pattern id="g2" width="72" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-68)"><rect width="72" height="30" fill="#8f91d9"/><path d="M-2 0 q17 -0.8322936730942848 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 1.5 q17 -1.8222605237693539 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 3 q17 -1.9153189606467693 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 4.5 q17 -1.065666040666795 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 6 q17 0.3085028997751681 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 7.5 q17 1.5308281038906868 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 9 q17 1.9996866172953824 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 10.5 q17 1.4843083936275652 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 12 q17 0.23836027089763856 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 13.5 q17 -1.124907702476344 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 15 q17 -1.9345011765477649 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 16.5 q17 -1.7919418935819262 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 18 q17 -0.7673968898994837 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 19.5 q17 0.6348574030394033 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 21 q17 1.7246377445753678 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 22.5 q17 1.9655591640824412 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 24 q17 1.2390412251184197 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 25.5 q17 -0.09732721840030778 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 27 q17 -1.3857916438403302 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 28.5 q17 -1.9921756702823699 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 30 q17 -1.618019813907195 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/></pattern><pattern id="g3" width="72" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(68)"><rect width="72" height="30" fill="#544aa0"/><path d="M-2 0 q17 -1.9799849932008908 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 1.5 q17 -1.6781430581529049 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 3 q17 -0.5503266761031939 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 4.5 q17 0.848358014673994 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 6 q17 1.8294847156090626 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 7.5 q17 1.9101472880945898 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 9 q17 1.0506439776354595 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 10.5 q17 -0.32598156159141095 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 12 q17 -1.5421604459516904 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 13.5 q17 -1.9992949119327 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 15 q17 -1.4723854364546318 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 16.5 q17 -0.22077448767809513 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 18 q17 1.139500668530624 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 19.5 q17 1.938918733339975 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 21 q17 1.7840097395763204 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 22.5 q17 0.7510191955340242 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 24 q17 -0.6516196104399284 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 25.5 q17 -1.7335341821039603 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 27 q17 -1.9622110452987762 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 28.5 q17 -1.2250964789921992 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 30 q17 0.11500505069824841 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/></pattern><pattern id="g4" width="72" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-68)"><rect width="72" height="30" fill="#5874b0"/><path d="M-2 0 q17 -1.3072872417272239 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 1.5 q17 0.00885139597610157 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 3 q17 1.3206334164881603 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 4.5 q17 1.9824056237269472 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 6 q17 1.6684467210130205 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 7.5 q17 0.5332858647198745 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 9 q17 -0.8643558897695566 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 10.5 q17 -1.8365655724242378 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 12 q17 -1.9048259608303126 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 13.5 q17 -1.0355395995790102 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 15 q17 0.3434346836615551 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 16.5 q17 1.5533719640432624 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 18 q17 1.9987465673902494 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 19.5 q17 1.4603471219896393 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 21 q17 0.2031714073932427 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 22.5 q17 -1.154004357885904 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 24 q17 -1.9431843812576044 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 25.5 q17 -1.775937813383711 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 27 q17 -0.734582660909393 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 28.5 q17 0.6683307652615215 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 30 q17 1.742294802064687 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/></pattern><pattern id="g5" width="72" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(68)"><rect width="72" height="30" fill="#354477"/><path d="M-2 0 q17 0.5673243709264525 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 1.5 q17 1.6877079174649843 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 3 q17 1.9774092363733384 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 4.5 q17 1.2938386446572807 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 6 q17 -0.026553494446118958 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 7.5 q17 -1.3338761233045238 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 9 q17 -1.9846709383018575 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 10.5 q17 -1.6586196657263004 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 12 q17 -0.5162032718765349 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 13.5 q17 0.8802860449920814 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 15 q17 1.8435025394494986 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 16.5 q17 1.8993553957650864 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 18 q17 1.0203540898833379 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 19.5 q17 -0.3608608985821679 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 21 q17 -1.5644617797742317 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 22.5 q17 -1.998041626629296 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 24 q17 -1.4481943934009474 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 25.5 q17 -0.18555240919532176 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 27 q17 1.1684176342185788 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 28.5 q17 1.9472977860990361 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 30 q17 1.7677267474170004 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/></pattern><pattern id="g6" width="72" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(-68)"><rect width="72" height="30" fill="#dbad82"/><path d="M-2 0 q17 1.9203405733007322 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 1.5 q17 1.8148935629003924 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 3 q17 0.8161641236267839 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 4.5 q17 -0.5842776174676724 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 6 q17 -1.6971405495692105 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 7.5 q17 -1.9746785550476529 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 9 q17 -1.2802886789383994 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 10.5 q17 0.04425351252391147 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 12 q17 1.3470143246471724 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 13.5 q17 1.9867807594445432 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 15 q17 1.6486626622151155 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 16.5 q17 0.4990802359466763 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 18 q17 -0.8961472322583404 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 19.5 q17 -1.8502950731928278 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 21 q17 -1.893736021502425 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 22.5 q17 -1.0050886382907704 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 24 q17 0.3782588410579168 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 25.5 q17 1.575429024288469 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 27 q17 1.9971801448799824 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 28.5 q17 1.435928202820944 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 30 q17 0.16791887348369694 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/></pattern><pattern id="g7" width="72" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(68)"><rect width="72" height="30" fill="#946651"/><path d="M-2 0 q17 1.5078045086866092 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 1.5 q17 0.2734744364156672 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 3 q17 -1.0954585204485368 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 4.5 q17 -1.9252117326271332 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 6 q17 -1.8073844101830134 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 7.5 q17 -0.7999706299767025 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 9 q17 0.6011850874872742 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 10.5 q17 1.706440215445168 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 12 q17 1.9717931631650993 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 13.5 q17 1.2666384061725997 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 15 q17 -0.06195006346243292 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 16.5 q17 -1.3600469911746775 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 18 q17 -1.988734921856403 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 19.5 q17 -1.6385764905829185 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 21 q17 -0.48191809847240286 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 22.5 q17 0.9119382088885521 36 0t36 0" stroke="#120f29" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 24 q17 1.8569426414781527 36 0t36 0" stroke="#ffe1c2" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 25.5 q17 1.8879682783046283 36 0t36 0" stroke="#120f29" stroke-width="0.65" opacity=".32" fill="none"/><path d="M-2 27 q17 0.989744440806861 36 0t36 0" stroke="#ffe1c2" stroke-width="0.25" opacity=".32" fill="none"/><path d="M-2 28.5 q17 -0.39562714800853643 36 0t36 0" stroke="#120f29" stroke-width="0.45" opacity=".32" fill="none"/><path d="M-2 30 q17 -1.5862728383329567 36 0t36 0" stroke="#ffe1c2" stroke-width="0.65" opacity=".32" fill="none"/></pattern></defs><g stroke="#1a192b" stroke-width="1.3"><g transform="rotate(0)"><path d="M0 0 0 -88 22 -53Z" fill="url(#g2)"/><path transform="scale(-1 1)" d="M0 0 0 -88 22 -53Z" fill="url(#g3)"/><path d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g4)"/><path transform="scale(-1 1)" d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g5)"/><path d="M0 0 0 -40 10 -24Z" fill="url(#g6)"/><path transform="scale(-1 1)" d="M0 0 0 -40 10 -24Z" fill="url(#g7)"/><path d="M0 -88 22 -53 37 -89Z" fill="url(#g5)"/></g><g transform="rotate(45)"><path d="M0 0 0 -88 22 -53Z" fill="url(#g0)"/><path transform="scale(-1 1)" d="M0 0 0 -88 22 -53Z" fill="url(#g1)"/><path d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g4)"/><path transform="scale(-1 1)" d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g5)"/><path d="M0 0 0 -40 10 -24Z" fill="url(#g6)"/><path transform="scale(-1 1)" d="M0 0 0 -40 10 -24Z" fill="url(#g7)"/><path d="M0 -88 22 -53 37 -89Z" fill="url(#g3)"/></g><g transform="rotate(90)"><path d="M0 0 0 -88 22 -53Z" fill="url(#g2)"/><path transform="scale(-1 1)" d="M0 0 0 -88 22 -53Z" fill="url(#g3)"/><path d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g4)"/><path transform="scale(-1 1)" d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g5)"/><path d="M0 0 0 -40 10 -24Z" fill="url(#g6)"/><path transform="scale(-1 1)" d="M0 0 0 -40 10 -24Z" fill="url(#g7)"/><path d="M0 -88 22 -53 37 -89Z" fill="url(#g5)"/></g><g transform="rotate(135)"><path d="M0 0 0 -88 22 -53Z" fill="url(#g0)"/><path transform="scale(-1 1)" d="M0 0 0 -88 22 -53Z" fill="url(#g1)"/><path d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g4)"/><path transform="scale(-1 1)" d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g5)"/><path d="M0 0 0 -40 10 -24Z" fill="url(#g6)"/><path transform="scale(-1 1)" d="M0 0 0 -40 10 -24Z" fill="url(#g7)"/><path d="M0 -88 22 -53 37 -89Z" fill="url(#g3)"/></g><g transform="rotate(180)"><path d="M0 0 0 -88 22 -53Z" fill="url(#g2)"/><path transform="scale(-1 1)" d="M0 0 0 -88 22 -53Z" fill="url(#g3)"/><path d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g4)"/><path transform="scale(-1 1)" d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g5)"/><path d="M0 0 0 -40 10 -24Z" fill="url(#g6)"/><path transform="scale(-1 1)" d="M0 0 0 -40 10 -24Z" fill="url(#g7)"/><path d="M0 -88 22 -53 37 -89Z" fill="url(#g5)"/></g><g transform="rotate(225)"><path d="M0 0 0 -88 22 -53Z" fill="url(#g0)"/><path transform="scale(-1 1)" d="M0 0 0 -88 22 -53Z" fill="url(#g1)"/><path d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g4)"/><path transform="scale(-1 1)" d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g5)"/><path d="M0 0 0 -40 10 -24Z" fill="url(#g6)"/><path transform="scale(-1 1)" d="M0 0 0 -40 10 -24Z" fill="url(#g7)"/><path d="M0 -88 22 -53 37 -89Z" fill="url(#g3)"/></g><g transform="rotate(270)"><path d="M0 0 0 -88 22 -53Z" fill="url(#g2)"/><path transform="scale(-1 1)" d="M0 0 0 -88 22 -53Z" fill="url(#g3)"/><path d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g4)"/><path transform="scale(-1 1)" d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g5)"/><path d="M0 0 0 -40 10 -24Z" fill="url(#g6)"/><path transform="scale(-1 1)" d="M0 0 0 -40 10 -24Z" fill="url(#g7)"/><path d="M0 -88 22 -53 37 -89Z" fill="url(#g5)"/></g><g transform="rotate(315)"><path d="M0 0 0 -88 22 -53Z" fill="url(#g0)"/><path transform="scale(-1 1)" d="M0 0 0 -88 22 -53Z" fill="url(#g1)"/><path d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g4)"/><path transform="scale(-1 1)" d="M0 -88 0 -113 37 -89 22 -53Z" fill="url(#g5)"/><path d="M0 0 0 -40 10 -24Z" fill="url(#g6)"/><path transform="scale(-1 1)" d="M0 0 0 -40 10 -24Z" fill="url(#g7)"/><path d="M0 -88 22 -53 37 -89Z" fill="url(#g3)"/></g></g></svg></div>
+  </aside>
+  <div class="workspace">
+    <div class="modes">
+      <button id="convert"><i data-i="convert"></i><span data-t="convert"></span></button>
+      <button id="calls"><i data-i="call"></i><span data-t="calls"></span></button>
+      <button id="reverse"><i data-i="back"></i><span data-t="reverse"></span></button>
+    </div>
+    <div class="route">
+      <label><span data-t="source"></span><select id="source"></select></label>
+      <i data-i="arrow"></i>
+      <label><span data-t="target"></span><select id="target"></select></label>
+      <label class="chars"><span data-t="limit"></span><input type="number" min="8" max="64" id="limit" value="64"></label>
+      <button class="primary" id="run"><i data-i="convert"></i><span></span></button>
+    </div>
+    <div class="editors">
+      <section>
+        <div class="bar">
+          <i data-i="braces"></i><h2><label for="input" id="sourceTitle"></label></h2>
+          <span class="spacer"></span>
+          <button id="sample"><i data-i="sample"></i><span data-t="example"></span></button>
+          <button id="open"><i data-i="open"></i><span data-t="open"></span></button>
+          <button id="pretty" data-label="pretty"><i data-i="format"></i></button>
+          <input type="file" accept=".json,application/json" id="openFile" hidden>
+        </div>
+        <div class="code"><div aria-hidden="true" class="lines"></div><pre aria-hidden="true"></pre><textarea id="input" spellcheck="false" wrap="off" autocomplete="off" autocapitalize="off"></textarea></div>
+      </section>
+      <section>
+        <div class="bar">
+          <i data-i="braces"></i><h2><label for="output" id="targetTitle"></label></h2>
+          <span class="spacer"></span>
+          <button id="copy"><i data-i="copy"></i><span data-t="copy"></span></button>
+          <button id="saveResult"><i data-i="down"></i><span data-t="export"></span></button>
+        </div>
+        <div class="code"><div aria-hidden="true" class="lines"></div><pre aria-hidden="true"></pre><textarea readonly id="output" spellcheck="false" wrap="off"></textarea></div>
+      </section>
+    </div>
+    <div class="feedback">
+      <div id="status" role="status"></div>
+      <button id="notes" hidden><i data-i="note"></i><span></span></button>
+    </div>
+    <section class="mapping">
+      <div class="bar">
+        <i data-i="link"></i><h2 data-t="mapping"></h2><span class="counter" id="count"></span>
+        <span class="spacer"></span>
+        <button id="loadMap"><i data-i="open"></i><span data-t="loadMap"></span></button>
+        <input id="mapFile" type="file" accept=".json,application/json" hidden>
+        <button id="saveMap"><i data-i="down"></i><span data-t="saveMap"></span></button>
+      </div>
+      <div class="tablebox">
+        <table><thead><tr>
+          <th scope="col">#</th><th scope="col" data-t="path"></th><th scope="col"><span class="sr" data-t="target"></span><i data-i="arrow"></i></th>
+          <th scope="col" data-t="flat"></th><th scope="col" data-t="changes"></th>
+        </tr></thead><tbody id="pairs"></tbody></table>
+        <p id="empty" data-t="empty" hidden></p>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog aria-labelledby="dialogTitle">
+  <h2 id="dialogTitle"></h2>
+  <div id="contents"></div>
+  <form method="dialog"><button class="primary" data-t="close"></button></form>
+</dialog>
+<script>
+'use strict'
+// Text-only transformations shared by the file UI and stdio adapter.
+const Marquetry = (() => {
+  const messages = {
+    json:['Check JSON quotes, commas and brackets.','请检查 JSON 的引号、逗号和括号。'],
+    duplicate:['Duplicate JSON key. Keep only one value.','JSON 键重复，请只保留一个值。'],
+    number:['This number would lose precision. Use a smaller exact value.','数字会损失精度，请使用可精确表示的较小数值。'],
+    size:['Reduce the data size or nesting depth.','请减小数据量或嵌套深度。'],
+    field:['Unsupported field. Remove it or choose a different format.','不支持该字段，请移除或改选格式。'],
+    object:['Expected a JSON object.','需要 JSON 对象。'],
+    format:['Choose mcp, responses or chat.','请选择 mcp、responses 或 chat。'],
+    list:['Expected a nonempty tools array. Check the source format.','需要非空工具数组，请核对源格式。'],
+    limit:['Choose a whole number from 8 to 64.','请输入 8 至 64 的整数。'],
+    type:['Check the tool type and source format. Only function tools can be converted.','请核对工具类型和源格式。仅可转换函数工具。'],
+    name:['Use a nonblank name of up to 256 characters without control characters.','请使用不超过 256 个字符的非空名称，去掉控制字符。'],
+    text:['Expected a string.','需要字符串。'],
+    strict:['Use true or false for strict.','strict 必须为 true 或 false。'],
+    schema:['Provide a JSON Schema with type "object".','请提供 type 为 "object" 的 JSON Schema。'],
+    map:['Invalid map. Load the original exported map.','映射无效，请载入原先导出的映射。'],
+    mismatch:['Definitions do not match this map. Load the unchanged output.','定义与映射不符，请载入未经改动的转换结果。'],
+    unknown:['Unknown name. Copy a target name from this map.','映射中没有此名称，请复制表内的目标名。'],
+    call:['Use a single example call in the target format with object arguments.','请按目标格式提供一条示例调用，参数须表示对象。'],
+    group:['Namespace descriptions are stored only in the map.','命名空间描述只保留在映射中。'],
+    metadata:['MCP metadata is stored only in the map.','MCP 元数据只保留在映射中。'],
+    strictMap:['MCP has no equivalent for strict. The map retains its value.','MCP 没有对应的 strict 字段，原值保留在映射中。'],
+    strictDefault:['Using strict=false for functions without an explicit strict setting.','未指定 strict 的函数已设置为 strict=false。'],
+    normalize:['Characters replaced','字符替换'], prefix:['Namespace joined','合并层级'],
+    cut:['Shortened','截短'], conflict:['Collision resolved','重名已处理'], same:['Unchanged','保持原名'],
+    unknownError:['Check the input and try again.','请检查输入并重试。']
+  }
+  function message(issue,lang) {
+    const {code,at}=typeof issue==='string'?{code:issue}:issue
+    return (at?at+' · ':'')+(Object.hasOwn(messages,code)?messages[code]:messages.unknownError)[lang==='zh-CN'?1:0]
+  }
+  function fail(code,at='') {
+    throw Object.assign(new Error(message({code,at})),{code,at})
+  }
+  const isObject=x=>x!==null && typeof x==='object' && !Array.isArray(x)
+  function keys(obj,allowed,at) {
+    if(!isObject(obj)) fail('object',at)
+    for(const key of Object.keys(obj)) {
+      if(!allowed.includes(key)) fail('field',at+'.'+key.slice(0,80))
+    }
+  }
+  // Compare decimal values before/after Number conversion without expanding exponents.
+  function decimal(token) {
+    const [mantissa,e='0']=token.toLowerCase().split('e')
+    const [whole,fraction='']=mantissa.replace('-','').split('.')
+    const digits=(whole+fraction).replace(/^0+/,'')
+    if(!digits) return '0'
+    const sig=digits.replace(/0+$/,'')
+    return sig+'e'+(Number(e)-fraction.length+digits.length-sig.length)
+  }
+  function parse(text,maxDepth=64) {
+    if(typeof text!=='string'||text.length>4194304) fail('size')
+    let data
+    try {data=JSON.parse(text)} catch {fail('json')}
+    // JSON.parse already checked the syntax. Inspect original lexemes for silent loss.
+    const frames=[]
+    const tokens=/"(?:[^"\\]|\\.)*"(?=\s*:)|"(?:[^"\\]|\\.)*"|[{}\[\]]|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g
+    for(const match of text.matchAll(tokens)) {
+      const t=match[0]
+      if(t==='{'||t==='[') {
+        frames.push(new Set())
+        if(frames.length>maxDepth) fail('size')
+      } else if(t==='}'||t===']') frames.pop()
+      else if(t[0]==='"') {
+        const frame=frames.at(-1)
+        if(frame && /^\s*:/.test(text.slice(match.index+t.length))) {
+          const k=JSON.parse(t)
+          if(frame.has(k)) fail('duplicate')
+          frame.add(k)
+        }
+      } else {
+        const n=Number(t)
+        if(!Number.isFinite(n)||(Number.isInteger(n)&&!Number.isSafeInteger(n))||decimal(t)!==decimal(String(n))) fail('number')
+      }
+    }
+    return data
+  }
+  function equal(a,b) {
+    if(a===b) return true
+    if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b)) return false
+    const ka=Object.keys(a)
+    return ka.length===Object.keys(b).length && ka.every(k=>Object.hasOwn(b,k)&&equal(a[k],b[k]))
+  }
+  function checkName(name,at) {
+    if(typeof name!=='string'||!name.trim()||name.length>256||/[\u0000-\u001f\u007f]/.test(name)) fail('name',at+'.name')
+  }
+  function checkDescription(t,at) {
+    if(Object.hasOwn(t,'description')&&typeof t.description!=='string') fail('text',at+'.description')
+  }
+  function allocate(path,limit,used) {
+    const flags=path.length>1?['prefix']:[]
+    const parts=path.map(name=>name.replace(/[^A-Za-z0-9_-]+/gu,'_'))
+    if(parts.some((p,i)=>p!==path[i])) flags.push('normalize')
+    const base=parts.join('__')
+    if(base.length>limit) flags.push('cut')
+    let flat=base.slice(0,limit)
+    if(used.has(flat)) {
+      flags.push('conflict')
+      for(let i=2;used.has(flat);i++) {
+        const suffix='_'+i
+        flat=base.slice(0,limit-suffix.length)+suffix
+      }
+    }
+    used.add(flat)
+    return {flat,flags:flags.length?flags:['same']}
+  }
+  function convert(options) {
+    keys(options,['source','target','definitions','limit'],'$')
+    const {source,target,definitions,limit=64}=options
+    for(const f of [source,target]) if(!['responses','chat','mcp'].includes(f)) fail('format')
+    if(!Number.isInteger(limit)||limit<8||limit>64) fail('limit')
+    if(!definitions) fail('list','$')
+    const raw=JSON.stringify(definitions)
+    if(raw.length>262144) fail('size')
+    const original=parse(raw,48)
+    let root=original
+    if(source==='mcp' && isObject(root)&&Object.hasOwn(root,'result')) {
+      keys(root,['jsonrpc','id','result'],'$')
+      if(root.jsonrpc!=='2.0'||!(typeof root.id==='string'||Number.isSafeInteger(root.id))) fail('type','$')
+      root=root.result
+    }
+    if(isObject(root)) {
+      keys(root,['tools'],'$')
+      root=root.tools
+    }
+    const entries=[], output=[], warnings=new Set(), used=new Set()
+    function walk(items,parents,indices,at) {
+      if(!Array.isArray(items)||items.length===0) fail('list',at)
+      if(parents.length>8||items.length>128) fail('size',at)
+      items.forEach((item,i)=>{
+        const pos=at+'['+i+']', location=[...indices,i]
+        if(!isObject(item)) fail('object',pos)
+        if(source==='responses'&&item.type==='namespace') {
+          keys(item,['type','name','description','tools'],pos)
+          checkName(item.name,pos)
+          checkDescription(item,pos)
+          if('description' in item) warnings.add('group')
+          walk(item.tools,[...parents,item.name],location,pos+'.tools')
+          return
+        }
+        let t=item
+        if(source==='mcp') {
+          const extras=['title','annotations','outputSchema','_meta','icons','execution']
+          keys(t,['name','description','inputSchema',...extras],pos)
+          if(extras.some(k=>Object.hasOwn(t,k))) warnings.add('metadata')
+        } else {
+          if(item.type!=='function') fail('type',pos)
+          const allowed=['name','description','parameters','strict']
+          if(source==='chat') {
+            keys(item,['type','function'],pos)
+            t=item.function
+            keys(t,allowed,pos+'.function')
+          } else keys(t,['type',...allowed],pos)
+        }
+        checkName(t.name,pos)
+        checkDescription(t,pos)
+        if('strict' in t && typeof t.strict!=='boolean') fail('strict',pos+'.strict')
+        const key=source==='mcp'?'inputSchema':'parameters', schema=t[key]
+        if(!isObject(schema)||schema.type!=='object') fail('schema',pos+'.'+key)
+        if(entries.length>=128) fail('size',pos)
+        const path=[...parents,t.name]
+        const {flat,flags}=allocate(path,limit,used)
+        entries.push({flat,path,indices:location,flags})
+        const f={name:flat}
+        if('description' in t) f.description=t.description
+        if(target==='mcp') {
+          if('strict' in t) warnings.add('strictMap')
+          output.push({...f,inputSchema:schema})
+        } else {
+          if(target==='responses' && !('strict' in t)) warnings.add('strictDefault')
+          f.parameters=schema
+          f.strict=t.strict??false
+          output.push(target==='chat'?{type:'function',function:f}:{type:'function',...f})
+        }
+      })
+    }
+    walk(root,[],[],'tools')
+    const map={version:1,source,target,limit,entries,original:JSON.parse(raw)}
+    return {definitions:target==='mcp'?{tools:output}:output,map,warnings:[...warnings]}
+  }
+  function checked(map) {
+    if(!isObject(map)||map.version!==1) fail('map')
+    const {source,target,limit,original}=map
+    const r=convert({source,target,limit,definitions:original})
+    if(!equal(r.map,map)) fail('map')
+    return r
+  }
+  function restore(options) {
+    keys(options,['map','definitions'],'$')
+    const expected=checked(options.map)
+    if(!equal(options.definitions,expected.definitions)) fail('mismatch')
+    return expected.map.original
+  }
+  function restoreCall(options) {
+    keys(options,['map','call'],'$')
+    const {map}=checked(options.map)
+    const {call}=options
+    if(!isObject(call)) fail('call')
+    const chat=map.target==='chat'
+    if(chat) {
+      keys(call,['id','type','function'],'call')
+      if(call.type!=='function'||!isObject(call.function)) fail('call')
+      keys(call.function,['name','arguments'],'call.function')
+    } else if(map.target==='responses') {
+      keys(call,['id','call_id','type','name','arguments','status'],'call')
+      if(call.type!=='function_call') fail('call')
+    } else keys(call,['name','arguments'],'call')
+    for(const k of ['id','call_id','status']) if(k in call&&typeof call[k]!=='string') fail('call')
+    const body=chat?call.function:call
+    const entry=map.entries.find(e=>e.flat===body.name)
+    if(!entry) fail('unknown')
+    let args=body.arguments
+    if(map.target!=='mcp') {
+      if(typeof args!=='string') fail('call')
+      args=parse(args)
+    }
+    if(!isObject(args)) fail('call')
+    const restored={...body,name:entry.path.at(-1)}
+    return {path:entry.path,indices:entry.indices,call:chat?{...call,function:restored}:restored}
+  }
+  return {convert,restore,restoreCall,parse,message}
+})()
+if(typeof module!=='undefined') module.exports=Marquetry
+const messages={
+  "en": {
+    "title": "Tool definition converter",
+    "offline": "Offline",
+    "guide": "Guide",
+    "tree": "Tool tree",
+    "convert": "Convert",
+    "calls": "Restore call",
+    "reverse": "Restore definitions",
+    "source": "Source format",
+    "target": "Target format",
+    "limit": "Name limit",
+    "open": "Open",
+    "example": "Sample",
+    "pretty": "Format JSON",
+    "copy": "Copy",
+    "export": "Export",
+    "mapping": "Name mapping",
+    "loadMap": "Load map",
+    "saveMap": "Save map",
+    "path": "Original path",
+    "flat": "Mapped name",
+    "changes": "Main change",
+    "empty": "Convert definitions or load a saved map to see the pairs.",
+    "close": "Close",
+    "input": "Source JSON",
+    "output": "Converted JSON",
+    "callIn": "Example call",
+    "callOut": "Restored call",
+    "defsIn": "Converted JSON",
+    "defsOut": "Original definitions",
+    "responses": "Responses",
+    "chat": "Chat functions",
+    "mcp": "MCP tools/list",
+    "start": "Paste tool definitions here",
+    "wait": "Run the operation to see the result",
+    "changed": "Input changed. Convert to refresh the map.",
+    "edited": "Input changed. Restore again to refresh the result.",
+    "done": "{n} tools converted",
+    "sampleDone": "Sample loaded · {n} tools converted",
+    "ok": "Definition structure restored and checked",
+    "callDone": "Name restored · Example only, nothing executed",
+    "ready": "Map loaded. Check the paired names below.",
+    "busy": "Processing locally…",
+    "notes": "Conversion notes",
+    "invalidFile": "Choose a UTF-8 JSON file up to 4 MiB.",
+    "copied": "Result copied",
+    "manual": "Result selected. Press Ctrl+C or ⌘C to copy.",
+    "noMap": "Convert first or load a map below.",
+    "backup": "Keep the map with the exported result. It includes the original definitions.",
+    "help1": "Choose the source and target formats. Paste or open a JSON file, then select Convert or press Ctrl+Enter (⌘+Enter on Mac). Sample loads a fresh example for the source format.",
+    "help2": "Use a tools/list result or an array of functions. Supply an object schema for each tool. Names use A–Z, a–z, digits, _ and - with a configurable maximum of 8–64 characters. Select a row to inspect all changes.",
+    "help3": "Select a pair, then Restore call to preview an example. Replace it with a single call in the target format. Restore definitions checks the unchanged converted JSON against the map. Indices start at zero.",
+    "help4": "Only your language choice is stored. No tool runs and no data is sent. Schema keywords are copied without validating them or fetching references. Use synthetic data.",
+    "discard": "Replace the current input and results? Save anything you need first.",
+    "saved": "JSON download requested",
+    "selected": "Selected",
+    "storage": "Language changed for this session only.",
+    "resetCall": "Select a pair to load its example."
+  },
+  "zh-CN": {
+    "title": "模型工具定义转换",
+    "offline": "离线运行",
+    "guide": "使用帮助",
+    "tree": "工具树",
+    "convert": "转换定义",
+    "calls": "还原调用",
+    "reverse": "还原定义",
+    "source": "源格式",
+    "target": "目标格式",
+    "limit": "名称上限",
+    "open": "打开",
+    "example": "示例",
+    "pretty": "格式化 JSON",
+    "copy": "复制",
+    "export": "导出",
+    "mapping": "名称映射",
+    "loadMap": "载入映射",
+    "saveMap": "保存映射",
+    "path": "原始路径",
+    "flat": "映射名称",
+    "changes": "主要变化",
+    "empty": "转换定义或载入已保存的映射，即可查看名称对照。",
+    "close": "关闭",
+    "input": "源 JSON",
+    "output": "转换结果",
+    "callIn": "示例调用",
+    "callOut": "还原的调用",
+    "defsIn": "转换结果",
+    "defsOut": "原始定义",
+    "responses": "Responses",
+    "chat": "Chat 函数",
+    "mcp": "MCP tools/list",
+    "start": "在此粘贴工具定义",
+    "wait": "执行操作后在此查看结果",
+    "changed": "输入已变更，请重新转换以更新映射。",
+    "edited": "输入已变更，请重新还原以更新结果。",
+    "done": "已转换 {n} 个工具",
+    "sampleDone": "已载入示例，已转换 {n} 个工具",
+    "ok": "已核对并还原定义结构",
+    "callDone": "名称已还原，仅展示示例，未执行工具",
+    "ready": "已载入映射，请核对下方名称。",
+    "busy": "正在本地处理…",
+    "notes": "转换说明",
+    "invalidFile": "请选择不超过 4 MiB 的 UTF-8 JSON 文件。",
+    "copied": "结果已复制",
+    "manual": "已选中结果，按 Ctrl+C 或 ⌘C 复制。",
+    "noMap": "请先转换或在下方载入映射。",
+    "backup": "请将映射和转换结果一起保存。映射包含原始定义。",
+    "help1": "选择源格式和目标格式，粘贴或打开 JSON 文件，然后选择“转换定义”或按 Ctrl+Enter（Mac 用 ⌘+Enter）。选择“示例”可载入当前源格式的新示例。",
+    "help2": "可输入 tools/list 结果或函数数组。每个工具均须提供对象架构。目标名称使用英文字母、数字、_ 和 -，长度上限可设为 8 至 64。选择映射行可查看全部变化。",
+    "help3": "选中映射行，再选“还原调用”预览示例，可替换为目标格式的单条调用。“还原定义”会对照映射检查未经改动的转换结果。序号从 0 开始。",
+    "help4": "只在本机记住语言选择。不会运行工具或发送数据。逐项保留架构关键字，不验证其含义，也不获取引用。请使用合成数据。",
+    "discard": "要替换当前输入和结果吗？请先保存所需内容。",
+    "saved": "已请求下载 JSON 文件",
+    "selected": "已选择",
+    "storage": "语言切换只在本次会话有效。",
+    "resetCall": "选择映射行以载入对应示例。"
+  }
+}
+'use strict'
+const $=id=>document.getElementById(id)
+const {convert,restore,restoreCall,parse,message}=Marquetry
+const json=x=>{
+  const pretty=JSON.stringify(x,null,2)
+  return pretty.length>950000?JSON.stringify(x):pretty
+}
+function callJSON(result) {
+  const {path,indices,call}=result
+  return '{\n  "path": '+JSON.stringify(path)+',\n  "indices": '+JSON.stringify(indices)+',\n  "call": '+json(call).replaceAll('\n','\n  ')+'\n}'
+}
+const languageKey='LXToolMarquetry.lang'
+let lang='en'
+try {if(localStorage.getItem(languageKey)==='zh-CN') lang='zh-CN'} catch {}
+const t=k=>messages[lang][k]
+const mk=(tag,text,cls)=>{
+  const el=document.createElement(tag)
+  if(text!==undefined) el.textContent=text
+  if(cls) el.className=cls
+  return el
+}
+const paths={
+  shield:'M12 2 21 6v6q-1 6-9 10-8-4-9-10V6z M8 12l3 3 5-6',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.3Q12 13 12 14M12 17v.2',
+  tree:'M3 3h6v6H3z M15 9h6v5h-6zM15 17h6v5h-6zM6 9v10.5h9M6 11.5h9',
+  convert:'M3 7h17l-4-4M21 17H4l4 4',call:'M8 5 2 12l6 7M16 5l6 7-6 7M14 3l-4 18',
+  back:'M4 4v6h6M4 10a9 9 0 1 1 1 7M12 7v5l4 2',
+  arrow:'M3 12h18m-7-7 7 7-7 7',braces:'M9 3Q5 3 6 8q1 4-4 4 5 0 4 4-1 5 3 5M15 3q4 0 3 5-1 4 4 4-5 0-4 4 1 5-3 5',
+  sample:'M9 3h6m-5 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 15h8',
+  open:'M3 20V5h7l2 3h8v4M3 20l3-8h16l-3 8z',
+  format:'M3 5h18M8 10h13M8 15h9M3 20h18M3 10v5',
+  copy:'M8 8h13v13H8zM4 16H3V3h13v1',down:'M12 3v12l-5-5m5 5 5-5M4 16v5h16v-5',
+  note:'M12 3 22 21H2zM12 10v4m0 3v.3',
+  link:'M9 15l6-6M7 12l-2 2a4 4 0 0 0 6 6l3-3M10 7l3-3a4 4 0 0 1 6 6l-2 2',
+  ok:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3.5 3.5 6-7',
+  folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v10H2z',
+  cut:'M4 4v16M20 4v16M9 8l-4 4 4 4M15 8l4 4-4 4',
+  conflict:'M3 5h3q4 0 6 7t6 7h3l-3-3m3 3-3 3M3 19h3q2 0 4-3m4-8q2-3 4-3h3l-3-3m3 3-3 3',
+  normalize:'M5 19h14M8 15l5-10h2l3 10M10 12h7',prefix:'M5 3v13q0 2 2 2h12l-4-4m4 4-4 4'
+}
+function icon(name,el=mk('i')) {
+  el.setAttribute('aria-hidden','true')
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('viewBox','0 0 24 24')
+  const p=document.createElementNS(svg.namespaceURI,'path')
+  p.setAttribute('d',paths[name])
+  svg.append(p)
+  el.replaceChildren(svg)
+  return el
+}
+document.querySelectorAll('[data-i]').forEach(el=>icon(el.dataset.i,el))
+for(const id of ['source','target']) for(const value of ['responses','chat','mcp']) {
+  const opt=mk('option')
+  opt.value=value
+  opt.dataset.t=value
+  $(id).append(opt)
+}
+$('target').value='chat'
+const modes=['convert','calls','reverse']
+let mode='convert',bundle,selected=0,notice='sampleDone',kind='ok',ticket=0
+const drafts={convert:'',calls:'',reverse:''}
+const dirty=new Set()
+const count=()=>bundle?.map.entries.length||0
+function sample(source) {
+  const fn=(name,description,key='star')=>({
+    type:'function',name,description,parameters:{
+      type:'object',properties:{[key]:{type:'string'}},required:[key],additionalProperties:false
+    },strict:false
+  })
+  const atlas=[
+    fn('find.star','Look up a star by name.'),
+    fn('find star','Search by catalog ID.','catalogId'),
+    fn('get_orbit','Read orbit parameters.')
+  ]
+  const charts=[fn('draw.map','Draw a constellation map.','region'),fn('export_png','Save a chart.','chartId')]
+  const clock=fn('get_time','Read local solar time.','station')
+  if(source==='responses') return [
+    {type:'namespace',name:'atlas',tools:atlas},
+    {type:'namespace',name:'charts',tools:[{type:'namespace',name:'night',tools:charts}]},clock
+  ]
+  const f=[...atlas,...charts,clock]
+  if(source==='mcp') return {tools:f.map(x=>({name:x.name,description:x.description,inputSchema:x.parameters}))}
+  return f.map(({type,...rest})=>({type,function:rest}))
+}
+function example() {
+  const {map,definitions}=bundle
+  const name=map.entries[selected].flat
+  const tool=map.target==='mcp'?definitions.tools[selected]:definitions[selected]
+  const schema=map.target==='mcp'?tool.inputSchema:(map.target==='chat'?tool.function:tool).parameters
+  const key=Object.keys(schema.properties||{})[0]
+  const args=key?{[key]:key==='catalogId'?'LUM-042':key==='star'?'Vega':'sample'}:{}
+  if(map.target==='mcp') return {name,arguments:args}
+  const body={name,arguments:JSON.stringify(args)}
+  if(map.target==='chat') return {id:'demo_01',type:'function',function:body}
+  return {type:'function_call',call_id:'demo_01',...body}
+}
+// Render only visible lines, keeping the native editor as the sole input.
+function paint(el) {
+  const box=el.parentElement, pre=box.querySelector('pre'), gutter=box.querySelector('.lines')
+  const lines=el.value.split('\n'), first=Math.floor(el.scrollTop/22)
+  const rows=lines.slice(first,first+Math.ceil(el.clientHeight/22)+2)
+  const offset=first*22-el.scrollTop
+  gutter.textContent=rows.map((_,i)=>first+i+1).join('\n')
+  gutter.style.transform='translateY('+offset+'px)'
+  gutter.style.minHeight=(el.clientHeight+22)+'px'
+  pre.style.transform='translate('+(-el.scrollLeft)+'px,'+offset+'px)'
+  pre.style.width='max-content'
+  pre.style.height=gutter.style.height='max-content'
+  const text=rows.join('\n')
+  if(text.length>20000) {pre.textContent=text;return}
+  const frag=document.createDocumentFragment()
+  let start=0
+  for(const m of text.matchAll(/"(?:[^"\\]|\\.)*"|true|false|null|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g)) {
+    frag.append(text.slice(start,m.index))
+    start=m.index+m[0].length
+    frag.append(mk('span',m[0],m[0][0]!=='"'?'value':/^\s*:/.test(text.slice(start))?'key':'string'))
+  }
+  frag.append(text.slice(start))
+  pre.replaceChildren(frag)
+}
+for(const id of ['input','output']) {
+  const el=$(id)
+  el.onscroll=()=>paint(el)
+  new ResizeObserver(()=>paint(el)).observe(el)
+}
+function fill(id,text) {
+  const el=$(id)
+  el.value=text
+  el.scrollTop=el.scrollLeft=0
+  paint(el)
+}
+function feedback(key=notice,state=kind) {
+  notice=key
+  kind=state
+  let text
+  if(typeof key==='object') text=message(key,lang)
+  else if(key==='selected'&&bundle) text=t(key)+' · '+bundle.map.entries[selected].flags.map(x=>message(x,lang)).join(' / ')
+  else text=t(key).replace('{n}',count())
+  $('status').dataset.kind=state
+  $('status').replaceChildren(icon(state==='ok'?'ok':state==='error'?'note':'help'),mk('span',text))
+}
+function translate() {
+  document.documentElement.lang=lang
+  document.title='LXToolMarquetry · '+t('title')
+  $('en').setAttribute('aria-pressed',lang==='en')
+  $('zh').setAttribute('aria-pressed',lang==='zh-CN')
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
+  document.querySelectorAll('[data-label]').forEach(el=>{
+    el.title=t(el.dataset.label)
+    el.setAttribute('aria-label',el.title)
+  })
+  $('input').placeholder=t('start')
+  $('output').placeholder=t('wait')
+  $('saveMap').title=t('backup')
+  $('run').title=t(mode)+' · Ctrl+Enter / ⌘+Enter'
+  $('notes').querySelector('span').textContent=t('notes')
+  for(const id of modes) $(id).setAttribute('aria-pressed',id===mode)
+  $('run').querySelector('span').textContent=t(mode)
+  icon({convert:'convert',calls:'call',reverse:'back'}[mode],$('run').querySelector('i'))
+  $('sourceTitle').textContent=t({convert:'input',calls:'callIn',reverse:'defsIn'}[mode])
+  $('targetTitle').textContent=t({convert:'output',calls:'callOut',reverse:'defsOut'}[mode])
+  for(const id of ['source','target','limit']) $(id).disabled=mode!=='convert'
+  refreshLabels()
+  feedback()
+}
+function refreshLabels() {
+  if(!bundle) return
+  document.querySelectorAll('#pairs tr').forEach((row,i)=>{
+    const e=bundle.map.entries[i]
+    const main=e.flags.at(-1)
+    const label=mk('span',undefined,main)
+    label.append(icon(main==='same'?'ok':main),message(main,lang))
+    row.lastChild.replaceChildren(label)
+    row.title=e.path.join(' › ')+' → '+e.flat+' · '+e.flags.map(k=>message(k,lang)).join(' / ')
+  })
+}
+function enable() {
+  $('copy').disabled=$('saveResult').disabled=!$('output').value
+  $('saveMap').disabled=!bundle
+  $('notes').hidden=!bundle?.warnings.length
+}
+function mark() {
+  document.querySelectorAll('.leaf,.pick').forEach(button=>{
+    const on=Number(button.dataset.row)===selected
+    button.setAttribute('aria-pressed',on)
+    const row=button.closest('tr')
+    if(row) row.dataset.on=on
+  })
+}
+function select(idx,fromTree) {
+  if(mode==='calls'&&dirty.has(mode)&&!confirm(t('discard'))) return
+  selected=idx
+  if(!dirty.has('calls')) drafts.calls=''
+  mark()
+  const dest=document.querySelector((fromTree?'.pick':'.leaf')+'[data-row="'+idx+'"]')
+  for(let p=dest.parentElement;p;p=p.parentElement) if(p.tagName==='DETAILS') p.open=true
+  dest.scrollIntoView({block:'nearest'})
+  if(mode==='calls') {
+    dirty.delete(mode)
+    fill('input',json(example()))
+    perform()
+  } else feedback('selected','ok')
+}
+function renderMap() {
+  $('tree').replaceChildren()
+  $('pairs').replaceChildren()
+  $('treeCount').textContent=$('count').textContent=count()
+  $('empty').hidden=!!bundle
+  enable()
+  if(!bundle) return
+  const groups=new Map()
+  bundle.map.entries.forEach((e,i)=>{
+    let parent=$('tree')
+    for(let j=0;j<e.path.length-1;j++) {
+      const key=e.indices.slice(0,j+1).join('/')
+      if(!groups.has(key)) {
+        const block=mk('details'), title=mk('summary'),content=mk('div')
+        block.open=true
+        title.append(icon('folder'),mk('span',e.path[j]))
+        block.append(title,content)
+        parent.append(block)
+        groups.set(key,content)
+      }
+      parent=groups.get(key)
+    }
+    const name=e.path.at(-1),leaf=mk('button',undefined,'leaf')
+    leaf.title=e.path.join(' › ')
+    const f=mk('i','ƒ')
+    f.setAttribute('aria-hidden','true')
+    leaf.append(f,mk('span',name))
+    parent.append(leaf)
+    const row=mk('tr'),path=mk('td'),arrow=mk('td'),pick=mk('button',undefined,'pick')
+    for(const part of e.path.slice(0,-1)) pick.append(mk('span',part),mk('b',' / '))
+    pick.append(name)
+    path.append(pick)
+    for(const btn of [leaf,pick]) {
+      btn.dataset.row=i
+      btn.onclick=()=>select(i,btn===leaf)
+    }
+    arrow.append(icon('arrow'))
+    row.append(mk('td',String(i+1).padStart(2,'0')),path,arrow,mk('td',e.flat),mk('td'))
+    $('pairs').append(row)
+  })
+  refreshLabels()
+  mark()
+}
+function invalidate(content=true) {
+  ++ticket
+  drafts[mode]=$('input').value
+  if(content) dirty.add(mode)
+  fill('output','')
+  if(mode==='convert') {
+    bundle=null
+    selected=0
+    drafts.calls=drafts.reverse=''
+    renderMap()
+  }
+  enable()
+  feedback(mode==='convert'?'changed':'edited','info')
+}
+function perform(done) {
+  ++ticket
+  drafts[mode]=$('input').value
+  try {
+    const value=parse($('input').value)
+    if(mode==='convert') {
+      bundle=convert({definitions:value,source:$('source').value,target:$('target').value,limit:$('limit').valueAsNumber})
+      selected=0
+      drafts.calls=drafts.reverse=''
+      dirty.delete('calls')
+      dirty.delete('reverse')
+      fill('output',json(bundle.definitions))
+      renderMap()
+      feedback(done||'done','ok')
+    } else {
+      const result=mode==='calls'?restoreCall({map:bundle.map,call:value}):restore({map:bundle.map,definitions:value})
+      if(mode==='calls') {
+        selected=bundle.map.entries.findIndex(e=>json(e.indices)===json(result.indices))
+        mark()
+      }
+      fill('output',mode==='calls'?callJSON(result):json(result))
+      feedback(mode==='calls'?'callDone':'ok','ok')
+    }
+  } catch(e) {
+    fill('output','')
+    if(mode==='convert') {bundle=null;renderMap()}
+    feedback(e,'error')
+  }
+  enable()
+}
+function run() {
+  const pending=++ticket
+  feedback('busy','info')
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(ticket===pending) perform()}))
+}
+function setMode(next) {
+  if(next===mode) return
+  if(!bundle&&next!=='convert') return feedback('noMap','error')
+  drafts[mode]=$('input').value
+  mode=next
+  translate()
+  fill('input',dirty.has(mode)?drafts[mode]:(drafts[mode]||(mode==='calls'?json(example()):json(bundle.definitions))))
+  if(mode==='convert'&&bundle) {
+    ++ticket
+    fill('output',json(bundle.definitions))
+    feedback('done','ok')
+    enable()
+  } else perform()
+}
+function showSample() {
+  if(dirty.has(mode)&&$('input').value.trim()&&!confirm(t('discard'))) return
+  dirty.delete(mode)
+  fill('input',json(mode==='convert'?sample($('source').value):mode==='calls'?example():bundle.definitions))
+  perform(mode==='convert'?'sampleDone':undefined)
+}
+function dialog(title,lines) {
+  $('dialogTitle').textContent=t(title)
+  $('contents').replaceChildren(...lines.map(line=>mk('p',line)))
+  document.querySelector('dialog').showModal()
+}
+function save(name,value) {
+  const url=URL.createObjectURL(new Blob([value+'\n'],{type:'application/json'}))
+  const a=mk('a')
+  a.href=url
+  a.download='LXToolMarquetry-'+name+'.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),4000)
+  feedback('saved','ok')
+}
+async function load(el,asMap) {
+  const file=el.files[0]
+  if(!file) return
+  el.value=''
+  if(file.size>4194304) return feedback('invalidFile','error')
+  const pending=++ticket
+  try {
+    const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+    if(ticket!==pending) return
+    if(asMap) {
+      const map=parse(text)
+      if(!map||map.version!==1) throw {code:'map'}
+      const {source,target,limit,original}=map
+      const checked=convert({source,target,limit,definitions:original})
+      restore({map,definitions:checked.definitions})
+      if(dirty.size&&$('input').value.trim()&&!confirm(t('discard'))) return
+      $('source').value=source
+      $('target').value=target
+      $('limit').value=limit
+      dirty.clear()
+      mode='convert'
+      fill('input',json(original))
+      translate()
+      perform('ready')
+    } else {
+      if(dirty.has(mode)&&$('input').value.trim()&&drafts[mode]!==json(sample($('source').value))&&!confirm(t('discard'))) return
+      fill('input',text)
+      invalidate()
+    }
+  } catch(e) {feedback(e.code?e:'invalidFile','error')}
+}
+for(const [id,value] of [['en','en'],['zh','zh-CN']]) $(id).onclick=()=>{
+  lang=value
+  translate()
+  try {localStorage.setItem(languageKey,lang)} catch {feedback('storage','info')}
+}
+for(const id of modes) $(id).onclick=()=>setMode(id)
+$('input').oninput=()=>{paint($('input'));invalidate()}
+for(const id of ['source','target','limit']) $(id).oninput=()=>invalidate(false)
+$('run').onclick=run
+$('sample').onclick=showSample
+$('pretty').onclick=()=>{
+  try {fill('input',json(parse($('input').value)))} catch(e) {feedback(e,'error')}
+}
+$('open').onclick=()=>$('openFile').click()
+$('openFile').onchange=()=>load($('openFile'),false)
+$('loadMap').onclick=()=>$('mapFile').click()
+$('mapFile').onchange=()=>load($('mapFile'),true)
+$('saveMap').onclick=()=>save('map',json(bundle.map))
+$('saveResult').onclick=()=>save(mode,$('output').value)
+$('copy').onclick=async()=>{
+  try {await navigator.clipboard.writeText($('output').value);feedback('copied','ok')}
+  catch {$('output').focus();$('output').select();feedback('manual','info')}
+}
+$('help').onclick=()=>dialog('guide',['help1','help2','backup','help3','help4'].map(t))
+$('notes').onclick=()=>dialog('notes',[...bundle.warnings.map(w=>message(w,lang)),t('backup')])
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!document.querySelector('dialog').open) {e.preventDefault();run()}
+})
+translate()
+showSample()
+</script>
+</body>
+</html>

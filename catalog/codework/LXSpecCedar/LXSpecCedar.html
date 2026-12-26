@@ -1,0 +1,1110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>LXSpecCedar</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNjIiIGhlaWdodD0iNjIiIHJ4PSIxNSIgZmlsbD0iI2ZmODg0OCIvPgogIDxwYXRoIGQ9Ik0xMyAxOWgxN2w2IDdIMjB2MTNoMTBsNiA3SDEzem0zOCAyNkg0MGwtNi03aDEwVjI1SDM0bC02LTdoMjN6IiBmaWxsPSIjMTExYzI5Ii8+CiAgPHBhdGggZD0iTTI1IDI5aDE0djZIMjV6IiBmaWxsPSIjMTExYzI5Ii8+Cjwvc3ZnPg==">
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:dark;
+  --bg:#0e151f;--panel:#151f2c;--raised:#1c2939;--focus:#ffb37e;
+  --ink:#f1f5fa;--muted:#acbcd0;--line:#304054;--soft:#263548;
+  --accent:#ff8848;--mint:#62dfaf;--blue:#8bbffc;--rose:#ff919b;
+  --mono:Consolas,"SFMono-Regular",Menlo,monospace;
+  font:15px/1.48 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+  color:var(--ink);background:var(--bg);
+}
+body,h1,h2,h3,p,pre{margin:0}
+::selection{background:#ffb589;color:#152031}
+input,textarea{caret-color:var(--focus)}
+html,textarea,pre{scrollbar-color:#596f89 #111c2b}
+body{padding-bottom:48px}
+[hidden]{display:none!important}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,input[type=search],textarea{
+  background:var(--raised);border:1px solid #405268;border-radius:7px;
+}
+button,select{font-size:14px;font-weight:550;cursor:pointer;min-height:39px;padding:7px 13px}
+button,.badge,.demo,.offline,.brand,.language,.top,.heading,.pickers,.toolbar,.filters,.toggle,.dialoghead,.bottom,.reportOptions,.actions,.warning,.sourceTitle,#stats,.notes h2{
+  display:flex;align-items:center;gap:9px;
+}
+button{justify-content:center;transition:background .14s,border-color .14s,color .14s}
+button:hover:not(:disabled),select:hover{background:#2a3b50;border-color:#69819c}
+button:active:not(:disabled){background:#34495f}
+button:disabled,select:disabled,input:disabled,.toggle:has(:disabled){opacity:.48;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#211507;font-weight:700;padding-inline:17px}
+button.primary:hover:not(:disabled){background:#ffab7b;border-color:#ffab7b}
+button.quiet{background:transparent;border-color:transparent;color:var(--muted);padding:7px 10px}
+button.quiet:hover:not(:disabled){color:var(--ink);background:#233146;border-color:transparent}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(100% - 96px,1400px);margin-inline:auto}
+header{background:#121c29;border-bottom:1px solid var(--soft)}
+.top{min-height:70px;gap:20px}
+.brand{font-weight:700;font-size:21px;letter-spacing:-.7px;gap:11px}
+.brand span{display:flex}
+.brand svg{width:35px;height:35px;stroke:none}
+.subtitle{border-left:1px solid #455269;padding-left:20px;color:var(--muted);font-size:14px}
+.offline{margin-left:auto;color:#bacbdd;font-size:13px;gap:8px}
+.offline i{width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.language{border:1px solid var(--line);background:var(--bg);border-radius:8px;gap:2px;padding:3px}
+.language button{border:0;min-height:31px;border-radius:5px;font-size:13px;color:var(--muted);padding:4px 12px;background:none}
+.language [aria-pressed=true]{color:var(--ink);background:#304158}
+.spacer{flex:1}
+.heading{margin:28px 0 18px;gap:14px}
+h1{font-size:28px;letter-spacing:-.8px;line-height:1.25;font-weight:650}
+h2{font-size:20px;line-height:1.3;font-weight:650;letter-spacing:-.3px}
+.demo{font-size:13px;color:#becbdf;background:#202d40;padding:5px 10px;border-radius:5px;gap:6px}
+.demo svg{width:15px;height:15px}
+.sources{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:center}
+.source{
+  position:relative;display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  height:100%;padding:19px 22px 20px 25px;background:#192636;border:1px solid #394c63;
+  border-radius:11px;--tint:#82bbff;
+}
+#source1{--tint:#72e2c0}
+.source:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--tint)}
+.fileinfo{flex:1 1 135px;min-width:0;overflow-wrap:anywhere}
+.side{font-size:12px;font-weight:700;letter-spacing:1.15px;text-transform:uppercase;color:var(--tint)}
+.sourceTitle{gap:12px;flex-wrap:wrap}
+.version{font:600 23px/1.25 var(--mono);letter-spacing:-.5px}
+.identity{color:#c3d1e1;font:15px/1.5 var(--mono);margin-top:5px}
+.fileinfo small{color:var(--muted)}
+.pickers{gap:8px}
+.pickers button{background:#223348}
+.pickers button:last-of-type,#quickCopy{width:40px;padding:0}
+#swap{width:42px;height:42px;border-radius:50%;padding:0;color:#d4dfef}
+#swap svg{width:21px;height:21px}
+.problem{flex-basis:100%;color:#ffabb4;font-size:14px}
+.problem:empty{display:none}
+.warning{background:#32271e;border:1px solid #755139;border-radius:8px;padding:10px 14px;margin-top:12px;color:#ffca9d}
+.workspace{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;margin-top:28px;align-items:start}
+aside,section{border:1px solid var(--line);border-radius:11px;background:var(--panel);min-width:0}
+aside{padding:20px 12px 0}
+aside h2,.labels{font-size:12px;font-weight:650;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted)}
+aside h2{margin:1px 12px 15px}
+nav{display:grid;gap:4px}
+.area{gap:12px;justify-content:start;min-height:43px;background:none;border-color:transparent;padding:7px 11px;color:#c0cde0;font-weight:500;text-align:left}
+.area .count{margin-left:auto;color:var(--muted);font:14px var(--mono)}
+.area svg{width:19px;height:19px}
+.area[aria-pressed=true]{background:#382b26;color:#ffab78;border-color:#614033;font-weight:650}
+.area[aria-pressed=true] .count{color:inherit}
+.notes{margin:18px -12px 0;border-top:1px solid var(--line);padding:19px 21px 22px}
+.notes h2{margin:0;color:#c1cee0;text-transform:none;letter-spacing:0;font-size:14px}
+.notes h2 svg{width:16px;height:16px}
+.notes p{color:var(--muted);font-size:13px;line-height:1.5;margin-top:11px;overflow-wrap:anywhere}
+.toolbar{padding:19px 22px 17px;gap:14px;flex-wrap:wrap}
+#changes{display:flex;gap:10px;align-items:baseline}
+#total{color:#b9c9dc;font:500 19px var(--mono)}
+#stats{gap:18px;border-left:1px solid var(--line);padding-left:17px;margin-left:2px}
+.badge{color:var(--tone);gap:5px;font-size:13px;font-weight:600;white-space:nowrap}
+.badge svg{width:15px;height:15px;stroke-width:2.2}
+.added{--tone:var(--mint);--wash:#17352f}
+.changed{--tone:var(--blue);--wash:#1c334d}
+.removed{--tone:var(--rose);--wash:#3a2632}
+.filters{padding:0 22px 18px;gap:12px}
+.search{position:relative;min-width:100px;flex:1}
+.search span{position:absolute;top:50%;left:13px;transform:translateY(-50%);display:flex;color:var(--muted)}
+input[type=search]{width:100%;padding:8px 10px 8px 40px;font-size:14px;min-height:40px;background:#101a26}
+input::placeholder{color:#a8b8cd;opacity:1}
+select{background-color:#192639;min-width:133px}
+.toggle{min-height:36px;cursor:pointer;font-size:14px;gap:9px;margin-left:6px;color:#dbe4ef;font-weight:500}
+.toggle input{
+  appearance:none;margin:0;border:1px solid #74879f;width:33px;height:19px;
+  border-radius:20px;background:#344459;cursor:pointer;flex:none
+}
+.toggle input:before{display:block;content:"";width:13px;height:13px;margin:2px;border-radius:50%;background:#ecf2fa}
+.toggle input:checked{background:var(--accent);border-color:var(--accent)}
+.toggle input:checked:before{transform:translateX(14px);background:#151d27}
+#reset{padding-inline:7px}
+.grid{display:grid;grid-template-columns:105px minmax(0,1.28fr) minmax(0,1fr) 22px minmax(0,1fr) 18px;gap:15px;align-items:center;padding-inline:23px}
+.labels{min-height:40px;background:#111b28;border-block:1px solid var(--line);font-size:11.5px}
+.change{position:relative;border-bottom:1px solid var(--soft)}
+.change:last-child{border-bottom:none}
+.change:before{content:"";background:var(--tone);position:absolute;left:0;top:15px;width:3px;height:36px;opacity:.9;border-radius:0 3px 3px 0}
+button.line{
+  background:transparent;min-height:68px;width:100%;text-align:left;
+  border:none;border-radius:0;font-weight:400;padding-block:11px;
+}
+button.line:hover:not(:disabled),button.line[aria-expanded=true]{background:#1b2a3b}
+button.line:focus-visible{outline-offset:-3px}
+.line .badge{background:var(--wash);padding:4px 8px;border-radius:5px;justify-self:start;font-size:12px}
+.name{display:grid;gap:3px;min-width:0}
+.name b,.value{font:14px/1.5 var(--mono);text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.name b{font-weight:600;color:#edf4ff}
+.name small{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.value{color:#d8e3f1;unicode-bidi:isolate}
+.missing,.arrow,.caret{color:#8da2bc}
+.arrow,.caret{display:flex;justify-content:center}
+.caret svg{width:16px;height:16px}
+.line[aria-expanded=true] .caret{transform:rotate(90deg)}
+.added .after{color:var(--mint)}
+.removed .before{color:var(--rose);text-decoration:line-through}
+.changed .after{color:#b1d4ff}
+.detail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 24px 22px;background:#111b29}
+.fieldNames{grid-column:1/-1;overflow-wrap:anywhere;color:var(--blue);font-size:13px}
+.detail strong{font-size:13px;color:var(--muted);font-weight:550}
+pre,textarea{font:14px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:#0d1622;border-radius:6px;padding:13px}
+pre{margin-top:6px;color:#dbe8fc;max-height:420px;overflow:auto}
+.empty{display:grid;justify-items:center;text-align:center;gap:14px;padding:65px 24px 75px;color:var(--muted);border-top:1px solid var(--line)}
+.empty svg{width:32px;height:32px}
+.empty h3{color:var(--ink)}
+#more{margin:18px auto}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+#toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);color:#152c28;background:var(--mint);font-weight:600;padding:10px 20px;border-radius:7px}
+dialog{width:min(690px,94vw);border:1px solid #485971;border-radius:14px;background:var(--panel);color:var(--ink);padding:0;max-height:92vh;box-shadow:0 30px 100px #0007}
+dialog::backdrop{background:#040b14b5}
+.dialoghead{padding:16px 24px;border-bottom:1px solid var(--line);justify-content:space-between}
+.steps,.reportBody{padding:22px 26px}
+.steps p,.reportBody p{font-size:14px;color:#bfcee0;line-height:1.6}
+.steps h3{font-size:16px;margin-bottom:5px}
+.steps p+h3,.steps .limit{margin-top:18px}
+.steps .limit{color:var(--focus)}
+.reportOptions,.bottom{flex-wrap:wrap;gap:12px}
+.reportOptions label{margin-left:auto;color:var(--muted);font-size:14px}
+#summary{color:#dce9f8;resize:vertical;width:100%;height:clamp(140px,42vh,430px);padding:16px;margin:15px 0 7px}
+.bottom{margin-top:18px;justify-content:end}
+#copyState{color:var(--mint);margin-right:auto;font-size:13px}
+:lang(zh-CN) h1,:lang(zh-CN) h2{letter-spacing:.02em}
+@media (max-width:1220px){
+  .wrap{width:calc(100% - 54px)}
+  .workspace{grid-template-columns:205px minmax(0,1fr);gap:16px}
+  .area{gap:8px;padding-inline:8px}
+  .grid{grid-template-columns:97px minmax(0,1.3fr) minmax(0,1fr) 18px minmax(0,1fr) 15px;gap:10px;padding-inline:17px}
+  .toolbar,.filters{padding-inline:17px;gap:10px}
+  #stats{gap:10px;padding-left:10px}
+}
+@media (max-width:1080px){
+  .source{padding:15px 17px;gap:10px}
+  .sources{gap:10px}
+  .workspace{grid-template-columns:minmax(0,1fr)}
+  aside{padding:10px 12px}
+  aside>h2{display:none}
+  nav{display:flex;flex-wrap:wrap}
+  .area{flex:auto;min-height:36px}
+  .notes{padding:10px 14px 3px;margin:8px -12px 0;display:flex;flex-wrap:wrap;gap:8px 16px}
+  .notes p{margin:0}
+}
+@media (max-width:860px){
+  .wrap{width:calc(100% - 32px)}
+  .subtitle,.offline{display:none}
+  .brand{margin-right:auto}
+  .top,.heading,.filters{gap:8px;flex-wrap:wrap}
+  .heading{margin-top:16px}
+  h1{font-size:23px}
+  .fileinfo{flex-basis:100%}
+  .sourceTitle{gap:6px}
+  .grid{grid-template-columns:90px minmax(0,1.4fr) minmax(0,1fr) 14px minmax(0,1fr) 14px;gap:7px;padding-inline:11px}
+  .toolbar,.filters{padding-inline:12px}
+  #stats{order:3;flex-basis:100%;border:0;padding:0}
+  .search{min-width:176px}
+  .toggle{margin-left:0}
+  .notes{display:block}
+  .notes p{margin-top:4px}
+}
+@media (max-width:620px){
+  .sources{grid-template-columns:1fr}
+  #swap{justify-self:center}
+  .labels{display:none}
+  .grid.line{grid-template-columns:auto minmax(0,1fr) 20px}
+  .name{grid-column:2}
+  .value{grid-column:1/3}
+  .value:before{content:attr(data-side) "  ";font-weight:600}
+  .arrow{display:none}
+  .caret{grid-column:3;grid-row:1}
+  .detail{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+@media (forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight}.toggle input{appearance:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="#ff8848"/>
+  <path d="M13 19h17l6 7H20v13h10l6 7H13zm38 26H40l-6-7h10V25H34l-6-7h23z" fill="#111c29"/>
+  <path d="M25 29h14v6H25z" fill="#111c29"/>
+</svg></span>LXSpecCedar</div>
+    <span class="subtitle" data-t="app"></span>
+    <span class="offline"><i></i><span data-t="offline"></span></span>
+    <button id="help" class="quiet" data-i="help" data-t="help"></button>
+    <div class="language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <h1 data-t="compare"></h1>
+    <span class="demo" id="demo" data-i="sample" data-t="demo"></span>
+    <div class="spacer"></div>
+    <button id="sample" class="quiet" data-i="sample" data-t="sample"></button>
+    <button id="clear" class="quiet" data-i="clear" data-t="clear"></button>
+  </div>
+  <div class="sources">
+    <div id="source0" class="source"></div>
+    <button id="swap" data-i="swap" data-label="swap"></button>
+    <div id="source1" class="source"></div>
+  </div>
+  <div id="alerts" role="alert"></div>
+  <div class="workspace">
+    <aside>
+      <h2 data-t="areas" id="categories"></h2>
+      <nav id="areas" aria-labelledby="categories"></nav>
+      <div class="notes">
+        <h2 data-t="notes" data-i="info"></h2>
+        <div id="notes"></div>
+      </div>
+    </aside>
+    <section aria-labelledby="changes">
+      <div class="toolbar">
+        <h2 id="changes"><span data-t="changes"></span> <span id="total"></span></h2>
+        <div id="stats"></div>
+        <div class="spacer"></div>
+        <div class="actions">
+          <button id="quickCopy" data-i="copy" data-label="copySummary"></button>
+          <button id="export" class="primary" data-i="export" data-t="export"></button>
+        </div>
+      </div>
+      <div class="filters">
+        <label class="search"><span data-i="search"></span><input id="search" type="search" autocomplete="off" data-label="search"></label>
+        <select id="kind" data-label="kind">
+          <option value="all" data-t="anyKind"></option><option value="added" data-t="added"></option>
+          <option value="changed" data-t="changed"></option><option value="removed" data-t="removed"></option>
+        </select>
+        <label class="toggle"><input type="checkbox" id="visible"><span data-t="visible"></span></label>
+        <button id="reset" class="quiet" data-i="reset" data-label="reset"></button>
+      </div>
+      <div id="labels" class="grid labels">
+        <span data-t="kind"></span><span data-t="item"></span><span data-t="before"></span><span></span><span data-t="after"></span>
+      </div>
+      <div id="results"></div>
+      <button id="more" data-t="more" hidden></button>
+    </section>
+  </div>
+  <div id="status" class="sr" role="status"></div>
+  <div id="toast" role="status" hidden></div>
+</main>
+<dialog id="guide" aria-labelledby="how">
+  <div class="dialoghead"><h2 id="how" data-t="guideTitle"></h2><button class="quiet close" data-label="close" data-i="close"></button></div>
+  <div class="steps">
+    <h3 data-t="step1"></h3><p data-t="help1"></p>
+    <h3 data-t="step2"></h3><p data-t="help2"></p>
+    <h3 data-t="step3"></h3><p data-t="help3"></p>
+    <h3 data-t="step4"></h3><p data-t="help4"></p>
+    <p class="limit" data-t="limit"></p>
+  </div>
+</dialog>
+<dialog id="report" aria-labelledby="reportHeading">
+  <div class="dialoghead"><h2 id="reportHeading" data-t="summary"></h2><button class="quiet close" data-label="close" data-i="close"></button></div>
+  <div class="reportBody">
+    <div class="reportOptions"><strong id="reportCount"></strong><label for="reportLang" data-t="reportLang"></label>
+      <select id="reportLang"><option value="en" lang="en">English</option><option value="zh-CN" lang="zh-CN">简体中文</option></select>
+    </div>
+    <textarea readonly id="summary" data-label="summary" spellcheck="false"></textarea>
+    <p data-t="reportTip"></p>
+    <div class="bottom"><span id="copyState" role="status"></span><button id="copy" data-t="copy" data-i="copy"></button>
+      <button class="primary" id="download" data-i="download" data-t="download"></button></div>
+  </div>
+</dialog>
+<script>
+'use strict';
+const UI_TEXT = {
+  "en": {
+    "title": "Extension manifest comparison",
+    "app": "VS Code extension manifest diff",
+    "offline": "Offline",
+    "help": "Guide",
+    "compare": "Compare versions",
+    "demo": "Sample data",
+    "sample": "Load sample",
+    "clear": "Clear",
+    "left": "Baseline",
+    "right": "Target",
+    "open": "Open package.json",
+    "folderButton": "Open folder",
+    "swap": "Swap versions",
+    "choose": "Choose a package.json",
+    "orFolder": "Or select an extracted extension folder",
+    "waiting": "Choose both manifests to compare",
+    "waitingTip": "Choose a package.json or folder on each side. Comparison starts automatically.",
+    "reading": "Reading manifest…",
+    "ready": "Comparison ready",
+    "all": "All changes",
+    "commands": "Commands",
+    "settings": "Settings",
+    "keys": "Keybindings",
+    "menus": "Menus",
+    "activation": "Activation events",
+    "engines": "Engines",
+    "entries": "Entry points",
+    "areas": "Categories",
+    "notes": "Comparison notes",
+    "multi": "Multiple shortcuts share a command. Check the keys and conditions.",
+    "order": "Reordered lists were kept out of the counts. Order can still affect priority.",
+    "repeat": "Repeated identifiers are kept. Inspect ambiguous pairs manually.",
+    "identity": "Publisher missing. Check that both versions belong to the same extension.",
+    "mismatch": "Different extension IDs. Check the selected manifests.",
+    "lower": "The target version is lower than the baseline.",
+    "version": "Version order is unknown. Check both version strings.",
+    "limit": "Declarations only. Runtime behavior and safety cannot be inferred.",
+    "orderTip": "Object key order and declaration list order are ignored. Shortcut priority can still change.",
+    "changes": "Changes",
+    "added": "Added",
+    "changed": "Changed",
+    "removed": "Removed",
+    "export": "Export Markdown",
+    "copySummary": "Copy summary",
+    "search": "Search changes",
+    "searchHint": "Search names and values",
+    "kind": "Change type",
+    "anyKind": "All types",
+    "visible": "User-facing only",
+    "visibleHelp": "Show commands, settings, keybindings and menus",
+    "reset": "Reset filters",
+    "item": "Contribution",
+    "before": "Before",
+    "after": "After",
+    "detail": "Compare details",
+    "noChanges": "No changes in the compared fields",
+    "empty": "No matching changes",
+    "emptyHelp": "Try another term or reset the filters.",
+    "more": "Show more changes",
+    "default": "Default",
+    "override": "Default override",
+    "unset": "Not declared",
+    "fields": "Changed fields",
+    "summary": "Version summary",
+    "scope": "Included changes",
+    "reportLang": "Summary language",
+    "reportTip": "Includes all matching changes and comparison notes. Check the text before sharing.",
+    "download": "Download .md",
+    "copy": "Copy Markdown",
+    "copied": "Copied to clipboard",
+    "manual": "Select the text and use Ctrl+C or ⌘C to copy.",
+    "close": "Close",
+    "json": "Invalid JSON. Select a valid UTF-8 package.json without comments.",
+    "manifest": "Select an extension manifest with a name, version and extension fields.",
+    "schema": "Unexpected declaration format. Check the manifest fields and try again.",
+    "folder": "Select a folder with one package.json at its root or under extension/. You can also choose the file directly.",
+    "size": "Use a smaller manifest (2 MiB, 10,000 records and 60 levels at most).",
+    "read": "Unable to read this file. Check access and choose it again.",
+    "guideTitle": "How to compare extensions",
+    "step1": "Choose the two versions",
+    "help1": "Select the older package.json on the left and the new one on the right. Selecting a file or folder clears both sample inputs. Use the arrows to reverse direction.",
+    "step2": "Read a local manifest",
+    "help2": "For folders, the browser lists files in the selected tree. Only package.json at the root or in extension/ is read. Pick the file directly to avoid listing. Use strict UTF-8 JSON up to 2 MiB. Unpack VSIX files first.",
+    "step3": "Interpret the results",
+    "help3": "Open any row to compare full declarations. User-facing includes commands, settings, keybindings and menus. Activation lists show explicit events only. Inferred events, translated labels, actual shortcuts and user preferences are outside this view.",
+    "step4": "Share a summary",
+    "help4": "Export the current results in English or Simplified Chinese. The tool keeps only your language choice locally. It never loads extension code or sends the manifests anywhere.",
+    "prev": "Earlier value",
+    "next": "Later value",
+    "rows": "Showing",
+    "group": "Menu group",
+    "key": "Key",
+    "titleField": "Title",
+    "when": "Condition",
+    "sampleLabel": "Sample comparison",
+    "show": "View details",
+    "hide": "Hide details"
+  },
+  "zh-CN": {
+    "title": "扩展版本改动核对",
+    "app": "VS Code 扩展清单对比",
+    "offline": "离线",
+    "help": "使用说明",
+    "compare": "版本对照",
+    "demo": "示例数据",
+    "sample": "载入示例",
+    "clear": "清空",
+    "left": "原版本",
+    "right": "目标版本",
+    "open": "选择 package.json",
+    "folderButton": "选择文件夹",
+    "swap": "交换版本",
+    "choose": "请选择 package.json",
+    "orFolder": "也可以选择已解压的扩展目录",
+    "waiting": "请选择两份扩展清单",
+    "waitingTip": "分别选择两边的文件或文件夹，选好后自动比较。",
+    "reading": "正在读取清单…",
+    "ready": "对照已完成",
+    "all": "全部变化",
+    "commands": "命令",
+    "settings": "设置",
+    "keys": "快捷键",
+    "menus": "菜单",
+    "activation": "激活事件",
+    "engines": "引擎",
+    "entries": "入口文件",
+    "areas": "分类",
+    "notes": "对照提示",
+    "multi": "同一命令有多个键位。请核对按键和生效条件。",
+    "order": "列表重排未计入变更数，实际优先级可能受影响。",
+    "repeat": "重复标识已保留，请人工核对存在歧义的配对。",
+    "identity": "缺少发布者，请确认两份清单属于同一扩展。",
+    "mismatch": "扩展标识不同，请核对所选清单。",
+    "lower": "目标版本低于原版本。",
+    "version": "无法判断版本先后，请核对两个版本号。",
+    "limit": "仅比较清单声明，无法据此判断运行行为或安全性。",
+    "orderTip": "忽略对象键序和声明列表顺序，快捷键优先级仍可能变化。",
+    "changes": "变更",
+    "added": "新增",
+    "changed": "修改",
+    "removed": "移除",
+    "export": "导出 Markdown",
+    "copySummary": "复制摘要",
+    "search": "搜索变更",
+    "searchHint": "搜索名称或取值",
+    "kind": "变更类型",
+    "anyKind": "所有类型",
+    "visible": "仅用户可见",
+    "visibleHelp": "仅显示命令、设置、快捷键和菜单",
+    "reset": "重置筛选",
+    "item": "声明项",
+    "before": "原值",
+    "after": "新值",
+    "detail": "对照详情",
+    "noChanges": "所比字段没有变化",
+    "empty": "没有符合条件的变更",
+    "emptyHelp": "请修改关键词或重置筛选。",
+    "more": "显示更多变更",
+    "default": "默认值",
+    "override": "默认值覆盖",
+    "unset": "未声明",
+    "fields": "修改字段",
+    "summary": "版本摘要",
+    "scope": "收录变更",
+    "reportLang": "摘要语言",
+    "reportTip": "包含全部筛选结果和对照提示。分享前请检查内容。",
+    "download": "下载 .md",
+    "copy": "复制 Markdown",
+    "copied": "已复制到剪贴板",
+    "manual": "请选择文本并按 Ctrl+C 或 ⌘C 复制。",
+    "close": "关闭",
+    "json": "JSON 无效。请选择不含注释、使用 UTF-8 编码的 package.json。",
+    "manifest": "请选择含名称、版本号和扩展字段的清单。",
+    "schema": "声明格式有误。请检查清单字段后重试。",
+    "folder": "请选择根目录或 extension/ 下只有一份 package.json 的文件夹，也可直接选择文件。",
+    "size": "请换用更小的清单，最多 2 MiB、10,000 条声明、60 层。",
+    "read": "无法读取文件。请检查权限后重新选择。",
+    "guideTitle": "如何核对扩展版本",
+    "step1": "选择两个版本",
+    "help1": "左侧选择旧版 package.json，右侧选择新版。选择文件或文件夹后会同时退出两侧示例。点击双向箭头即可对调。",
+    "step2": "读取本地清单",
+    "help2": "选择目录时浏览器会列举目录中的文件，工具只读取根目录或 extension/ 下的 package.json。直接选文件可避免列举。请使用不超过 2 MiB 的严格 UTF-8 JSON，VSIX 需先解压。",
+    "step3": "解读结果",
+    "help3": "展开各行查看完整声明。用户可见范围包括命令、设置、快捷键和菜单。仅列出显式激活事件，不推断隐式事件、翻译标签、实际生效键位或用户偏好。",
+    "step4": "分享摘要",
+    "help4": "按当前筛选结果导出英语或简体中文摘要。工具只在本地记住语言选择，不加载扩展代码，也不发送清单。",
+    "prev": "之前的值",
+    "next": "之后的值",
+    "rows": "当前显示",
+    "group": "菜单分组",
+    "key": "按键",
+    "titleField": "标题",
+    "when": "条件",
+    "sampleLabel": "示例对照",
+    "show": "查看详情",
+    "hide": "收起详情"
+  }
+};
+'use strict';
+const Manifest = (() => {
+  const groups = ['commands','settings','keys','menus','activation','engines','entries'];
+  const limit = 2 * 1024 * 1024;
+  const fail = reason => { throw new Error(reason); };
+  const isMap = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const isText = x => typeof x === 'string' && x.trim().length > 0;
+  const schema = ok => { if (!ok) fail('schema'); };
+  const list = x => x === undefined ? [] : Array.isArray(x) ? x : [x];
+  const unique = xs => [...new Set(xs)];
+  // Only sort object members. Order inside a value (e.g. a default array) matters.
+  function canonical(x) {
+    if (Array.isArray(x)) return '[' + x.map(canonical).join(',') + ']';
+    if (!isMap(x)) return JSON.stringify(x);
+    return '{' + Object.keys(x).sort().map(k => JSON.stringify(k) + ':' + canonical(x[k])).join(',') + '}';
+  }
+
+  function selectFile(files, folder) {
+    const choices = Array.from(files).filter(file => !folder ||
+      /^[^/]+\/(?:extension\/)?package\.json$/.test(file.webkitRelativePath));
+    if (choices.length !== 1) fail('folder');
+    if (choices[0].size > limit) fail('size');
+    return choices[0];
+  }
+
+  function parse(text) {
+    if (text.length > limit || new TextEncoder().encode(text).length > limit) fail('size');
+    let m;
+    try { m = JSON.parse(text.replace(/^\uFEFF/,'')); } catch { fail('json'); }
+    if (!isMap(m) || !isText(m.name) || !isText(m.version) ||
+        (!m.contributes && !m.engines?.vscode && !m.activationEvents && !m.main && !m.browser)) fail('manifest');
+    let nodes = 0;
+    function bound(x, depth) {
+      if (depth > 60 || ++nodes > 100000) fail('size');
+      if (typeof x === 'number' && !Number.isFinite(x)) fail('schema');
+      if (x && typeof x === 'object') for (const v of Object.values(x)) bound(v,depth+1);
+    }
+    bound(m,0);
+    schema(m.publisher === undefined || isText(m.publisher));
+    const records = [], c = m.contributes === undefined ? {} : m.contributes;
+    schema(isMap(c));
+    function put(group, key, value, context = '', category = '') {
+      if (records.length >= 10000 || key.length > 2048 || context.length > 2048) fail('size');
+      const id = JSON.stringify([group,context,category,key]);
+      records.push({group,key,context,category,id,value,signature:canonical(value)});
+    }
+    for (const item of list(c.commands)) {
+      schema(isMap(item) && isText(item.command));
+      put('commands',item.command,item);
+    }
+    for (const obj of list(c.configuration)) {
+      schema(isMap(obj) && isMap(obj.properties));
+      const {properties,...metadata}=obj;
+      if (Object.keys(metadata).length)
+        put('settings',isText(obj.id)?obj.id:'configuration',metadata,'configuration');
+      for (const [key,value] of Object.entries(properties)) {
+        schema(isText(key) && isMap(value));
+        put('settings',key,value);
+      }
+    }
+    if (c.configurationDefaults !== undefined) {
+      schema(isMap(c.configurationDefaults));
+      for (const [key,value] of Object.entries(c.configurationDefaults))
+        put('settings',key,{default:value},'configurationDefaults');
+    }
+    for (const item of list(c.keybindings)) {
+      schema(isMap(item) && isText(item.command) && isText(item.key));
+      put('keys',item.command,item);
+    }
+    if (c.menus !== undefined) {
+      schema(isMap(c.menus));
+      for (const [place,items] of Object.entries(c.menus)) {
+        schema(Array.isArray(items) && isText(place));
+        for (const item of items) {
+          schema(isMap(item) && (isText(item.command) || isText(item.submenu)));
+          const type = isText(item.command) ? 'command' : 'submenu';
+          put('menus',item[type],item,place,type);
+        }
+      }
+    }
+    if (m.activationEvents !== undefined) {
+      schema(Array.isArray(m.activationEvents));
+      for (const event of m.activationEvents) {
+        schema(isText(event));
+        put('activation',event,event);
+      }
+    }
+    if (m.engines !== undefined) {
+      schema(isMap(m.engines));
+      for (const [key,value] of Object.entries(m.engines)) {
+        schema(isText(value));
+        put('engines',key,value);
+      }
+    }
+    for (const key of ['main','browser']) if (m[key] !== undefined) {
+      schema(isText(m[key]) || (key === 'browser' && isMap(m[key])));
+      put('entries',key,m[key]);
+    }
+    const id = (m.publisher || '?') + '.' + m.name;
+    return {id,version:m.version,known:!!m.publisher,records};
+  }
+
+  // Compare digit strings without losing precision. Build metadata has no precedence.
+  function versionOrder(a,b) {
+    function split(s) {
+      const m = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-([\w-]+(?:\.[\w-]+)*))?(?:\+[\w-]+(?:\.[\w-]+)*)?$/.exec(s);
+      if (!m || s.includes('_')) return;
+      const pre = m[4]?.split('.') || [];
+      if (pre.some(v=>/^0\d+$/.test(v))) return;
+      return [...m.slice(1,4),...pre];
+    }
+    const x=split(a), y=split(b);
+    if (!x || !y) return null;
+    for (let i=0; i<Math.max(x.length,y.length); i++) {
+      const u=x[i], v=y[i];
+      if (u===v) continue;
+      if (u===undefined) return i===3 ? 1 : -1;
+      if (v===undefined) return i===3 ? -1 : 1;
+      const p=/^\d+$/.test(u), q=/^\d+$/.test(v);
+      if (p!==q) return p ? -1 : 1;
+      if (p && u.length!==v.length) return u.length-v.length;
+      return u<v ? -1 : 1;
+    }
+    return 0;
+  }
+
+  // Buckets and occurrence queues prevent a second binding from overwriting the first.
+  function bucket(items, key) {
+    const map=new Map();
+    for (const item of items) {
+      const k=key(item);
+      if (!map.has(k)) map.set(k,[]);
+      map.get(k).push(item);
+    }
+    return map;
+  }
+
+  function compare(left,right) {
+    const notes = new Set(), rows=[];
+    if (left.id.toLowerCase()!==right.id.toLowerCase()) notes.add('mismatch');
+    if (!left.known || !right.known) notes.add('identity');
+    const precedence=versionOrder(left.version,right.version);
+    if (precedence===null) notes.add('version');
+    else if (precedence>0) notes.add('lower');
+    const all=[...left.records,...right.records];
+    for (const group of groups) {
+      const select=m=>m.records.filter(x=>x.group===group);
+      const a=select(left), b=select(right);
+      const seq=list=>list.map(r=>r.id+' '+r.signature);
+      const x=seq(a), y=seq(b);
+      if (x.length===y.length && x.some((s,i)=>s!==y[i])) {
+        x.sort(); y.sort();
+        if (x.every((s,i)=>s===y[i])) notes.add('order');
+      }
+    }
+    const a=bucket(left.records,r=>r.id), b=bucket(right.records,r=>r.id);
+    for (const id of unique(all.map(r=>r.id))) {
+      let old=a.get(id)||[], next=b.get(id)||[];
+      const {group,key,context,category}=old[0]||next[0];
+      if (Math.max(old.length,next.length)>1) notes.add(group==='keys'?'multi':'repeat');
+      function emit(before,after) {
+        const kind = before===undefined ? 'added' : after===undefined ? 'removed' : 'changed';
+        const fields=kind==='changed' && isMap(before) && isMap(after) ?
+          unique([...Object.keys(before),...Object.keys(after)]).filter(k=>
+            canonical(Object.hasOwn(before,k)?before[k]:undefined)!==canonical(Object.hasOwn(after,k)?after[k]:undefined)) : [];
+        rows.push({group,key,context,category,kind,before,after,fields});
+      }
+      function match(by, skipExact=false) {
+        const pools=bucket([...next].reverse(),by), paired=new Set();
+        old=old.filter(r=>{
+          const partner=pools.get(by(r))?.pop();
+          if (!partner) return true;
+          paired.add(partner);
+          if (!skipExact) emit(r.value,partner.value);
+          return false;
+        });
+        next=next.filter(r=>!paired.has(r));
+      }
+      match(r=>r.signature,true);
+      if (group==='keys' || group==='menus') {
+        // Preserve the primary chord when only a platform override changed.
+        if (group==='keys') match(r=>canonical([r.value.when,r.value.key]));
+        match(r=>canonical(r.value.when));
+        if (group==='keys') match(r=>r.value.key);
+      }
+      match(()=>0);
+      old.forEach(r=>emit(r.value,undefined));
+      next.forEach(r=>emit(undefined,r.value));
+    }
+    rows.sort((a,b)=>groups.indexOf(a.group)-groups.indexOf(b.group));
+    return {left,right,rows,notes:[...notes]};
+  }
+  function filter(rows,{visible,kind,group,q}={}) {
+    const term=(q||'').trim().toLowerCase();
+    return rows.filter(r=>(!visible || groups.indexOf(r.group)<4) &&
+      (!kind || kind==='all' || kind===r.kind) && (!group || group==='all' || group===r.group) &&
+      (!term || JSON.stringify([r.key,r.context,r.before,r.after]).toLowerCase().includes(term)));
+  }
+  function markdown(diff,rows,language,sample=false) {
+    const messages = typeof module === 'undefined' ? UI_TEXT : require('./messages.json');
+    const t = messages[language] || messages.en;
+    // Use a longer code span than any run in the input. No raw multiline values.
+    function code(text) {
+      const s=String(text).replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,
+        ch=>'\\u'+ch.charCodeAt(0).toString(16).padStart(4,'0'));
+      const fence=String.fromCharCode(96).repeat(1+(s.match(/\x60+/g)||[]).reduce((n,r)=>Math.max(n,r.length),0));
+      return fence+(/^\x60|\x60$/.test(s)?' '+s+' ':s)+fence;
+    }
+    const fmt=m=>code(m.id+' @ '+m.version);
+    const counts=['added','changed','removed'].map(k=>t[k]+' '+rows.filter(r=>r.kind===k).length);
+    const out=['# '+t.summary+(sample?' · '+t.sampleLabel:''),'',fmt(diff.left)+' → '+fmt(diff.right),'',
+      t.scope+' '+rows.length+' / '+diff.rows.length+'  ·  '+counts.join('  ·  ')];
+    const important=['mismatch','lower','identity','version'];
+    for (const k of diff.notes) if (important.includes(k)) out.push('','> '+t[k]);
+    if (!rows.length) out.push('',diff.rows.length?t.empty:t.noChanges);
+    for (const area of groups) {
+      const subset=rows.filter(r=>r.group===area);
+      if (!subset.length) continue;
+      out.push('','## '+t[area],'');
+      for (const r of subset) {
+        const label=[r.context,r.category==='submenu'?'submenu':'',r.key].filter(Boolean).join(' / ');
+        out.push('- **'+t[r.kind]+'** '+code(label));
+        if (r.fields.length) {
+          const fieldValue=(obj,k)=>Object.hasOwn(obj,k)?code(JSON.stringify(obj[k])):t.unset;
+          for (const key of r.fields)
+            out.push('  - '+code(key)+'  '+fieldValue(r.before,key)+' → '+fieldValue(r.after,key));
+        } else {
+          for (const side of ['before','after']) if (r[side]!==undefined)
+            out.push('  - '+t[side]+' '+code(JSON.stringify(r[side])));
+        }
+      }
+    }
+    out.push('','## '+t.notes,'','- '+t.limit,'- '+t.orderTip);
+    for (const k of diff.notes) if (!important.includes(k) && k!=='order') out.push('- '+t[k]);
+    return out.join('\n')+'\n';
+  }
+  return {parse,selectFile,compare,groups,filter,limit,markdown};
+})();
+if (typeof module !== 'undefined') module.exports=Manifest;
+'use strict';
+(() => {
+  const $=id=>document.getElementById(id);
+  const icons={
+    help:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M9 9a3 3 0 1 1 5 2.2Q12 12.5 12 14m0 3h.01',
+    sample:'M9 3h6M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8',
+    clear:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7',
+    file:'M6 3h8l5 5v13H5V3h1m8 0v6h5M8 13h8m-8 4h5',
+    folderButton:'M3 6V4h7l2 3h9v13H3V6m0 5h18',
+    swap:'M3 8h17l-4-4m5 12H4l4 4',
+    all:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    commands:'M4 5l7 7-7 7m9-1h7',
+    settings:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0m6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+    keys:'M2 5h20v14H2zM6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8',
+    menus:'M4 5h.5M9 5h11M4 12h.5M9 12h11M4 19h.5M9 19h11',
+    activation:'M14 2L4 14h7l-1 8 10-12h-7z',
+    engines:'M6 6h12v12H6zM9 3v3m6-3v3m-6 12v3m6-3v3M3 9h3m-3 6h3m12-6h3m-3 6h3M10 10h4v4h-4z',
+    entries:'M10 4h10v16H10M3 12h12m-4-4 4 4-4 4',
+    info:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20m0-10v5m0-10h.01',
+    copy:'M8 8h12v13H8zM4 16V3h12',
+    export:'M12 15V2m-5 5 5-5 5 5M4 12v9h16v-9',
+    download:'M12 15V2m-5 8 5 5 5-5M4 16v5h16v-5',
+    search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6',
+    close:'M6 6l12 12M6 18 18 6',
+    reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+    arrow:'M4 12h15m-5-5 5 5-5 5', chevron:'M9 6l6 6-6 6',
+    added:'M5 12h14M12 5v14',removed:'M5 12h14',changed:'M4 16l12-12 4 4-12 12H4zM13 7l4 4',
+    alert:'M12 3L2 21h20zM12 10v4m0 3h.01'
+  };
+  function el(tag,cls='',text) {
+    const n=document.createElement(tag);
+    if(cls) n.className=cls;
+    if(text!==undefined)n.textContent=text;
+    return n;
+  }
+  function icon(name) {
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('aria-hidden','true');
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    path.setAttribute('d',icons[name]);
+    svg.append(path);
+    return svg;
+  }
+  function label(n,text){n.setAttribute('aria-label',text);n.title=text;}
+  const storageKey='LXSpecCedar.language';
+  let lang='en';
+  try { if(localStorage.getItem(storageKey)==='zh-CN') lang='zh-CN'; } catch {}
+  let t=UI_TEXT[lang];
+  let pair, demo, diff, shown, group='all', expanded=null, pageSize=60;
+  const faults=['',''], loading=[false,false], revision=[0,0];
+  const kinds=['added','changed','removed'];
+  function example(newer){
+    const command=(name,title)=>({command:'inkpad.'+name,title});
+    const shortcut=(key,when)=>({command:'inkpad.preview',key,when});
+    return Manifest.parse(JSON.stringify({
+      publisher:'papertrail',name:'inkpad',version:newer?'2.0.0':'1.8.2',
+      main:newer?'./dist/main.js':'./out/index.js',
+      engines:{vscode:newer?'^1.90.0':'^1.82.0'},
+      activationEvents:newer?['onLanguage:markdown','onStartupFinished']:['onLanguage:markdown'],
+      contributes:{
+        commands:[
+          command('preview',newer?'Preview document':'Open preview'),
+          ...(newer?[command('exportPdf','Export as PDF')]:[command('print','Print document')]),
+          command('outline','Toggle outline')
+        ],
+        configuration:{properties:{
+          'inkpad.autoSave':{type:'boolean',default:newer},
+          'inkpad.previewMode':{type:'string',default:newer?'side':'inline',enum:['side','inline']},
+          'inkpad.tabSize':{type:'number',default:newer?2:4},
+          ...(newer?{'inkpad.showToolbar':{type:'boolean',default:true}}:{})
+        }},
+        keybindings:[shortcut(newer?'ctrl+shift+p':'ctrl+alt+p','editorTextFocus'),shortcut('ctrl+k p','!editorTextFocus')],
+        menus:{'editor/title':[{command:'inkpad.preview',group:newer?'navigation@2':'navigation@1'}],
+          'editor/context':newer?[]:[{command:'inkpad.print',when:'editorTextFocus'}]}
+      }
+    }));
+  }
+  function translate(){
+    t=UI_TEXT[lang];
+    document.documentElement.lang=lang;
+    document.title='LXSpecCedar · '+t.title;
+    for (const n of document.querySelectorAll('[data-t],[data-i],[data-label]')) {
+      const {i,t:key,label:keyLabel}=n.dataset;
+      if(key||i) n.replaceChildren();
+      if(i) n.append(icon(i));
+      if(key) n.append(document.createTextNode(t[key]));
+      if(keyLabel) label(n,t[keyLabel]);
+    }
+    $('search').placeholder=t.searchHint;
+    $('visible').parentNode.title=t.visibleHelp;
+    $('en').setAttribute('aria-pressed',lang==='en');
+    $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+    $('toast').hidden=true;
+  }
+  function source(i) {
+    const m=pair[i], side=i?t.right:t.left;
+    const root=$('source'+i), text=el('div','fileinfo'), actions=el('div','pickers');
+    const head=el('div','sourceTitle');
+    head.append(el('span','side',side));
+    if(m) head.append(el('b','version',m.version));
+    text.append(head,el('div','identity',loading[i]?t.reading:m?m.id:t.choose));
+    if(!m && !loading[i]) text.append(el('small','',t.orFolder));
+    for(const folder of [false,true]){
+      const id=folder?'folder':'file', btn=el('button'), input=el('input');
+      input.type='file';
+      input.hidden=true;
+      if(folder) input.setAttribute('webkitdirectory','');
+      else input.accept='.json,application/json';
+      btn.id=id+i;
+      btn.append(icon(folder?'folderButton':'file'));
+      if(!folder) btn.append(document.createTextNode(t.open));
+      const name=(folder?t.folderButton:t.open)+' · '+side;
+      label(btn,name);
+      label(input,name);
+      btn.disabled=loading[i] || (folder && !('webkitdirectory' in input));
+      btn.onclick=()=>input.click();
+      input.onchange=()=>{if(input.files.length)load(i,Array.from(input.files),folder);};
+      actions.append(btn,input);
+    }
+    const err=el('div','problem',faults[i]?t[faults[i]]:'');
+    err.id='error'+i;
+    err.setAttribute('role','alert');
+    root.setAttribute('aria-busy',loading[i]);
+    root.replaceChildren(text,actions,err);
+  }
+  async function load(i,files,folder) {
+    const rev=++revision[i];
+    loading[i]=true;faults[i]='';
+    source(i);
+    refresh();
+    try {
+      const file=Manifest.selectFile(files,folder);
+      let text;
+      const bytes=await file.arrayBuffer();
+      try {text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);} catch {throw new Error('json');}
+      const m=Manifest.parse(text);
+      if (rev!==revision[i]) return;
+      if(demo){pair=[null,null];demo=false;}
+      pair[i]=m;
+    } catch(e) {
+      if(rev!==revision[i])return;
+      if(demo){pair=[null,null];demo=false;}
+      pair[i]=null;
+      faults[i]=['json','schema','manifest','folder','size'].includes(e.message)?e.message:'read';
+    }
+    loading[i]=false;
+    reset();
+    render();
+    $((folder?'folder':'file')+i).focus({preventScroll:true});
+    if(faults[i]) $('status').textContent=t[faults[i]];
+  }
+  function start(withSample) {
+    demo=withSample;
+    pair=demo?[example(false),example(true)]:[null,null];
+    for (const i of [0,1]) {revision[i]++;faults[i]='';loading[i]=false;}
+    reset();
+    render();
+  }
+  function reset(){
+    group='all';$('visible').checked=false;$('kind').value='all';$('search').value='';
+    expanded=null;pageSize=60;
+  }
+  function render(){
+    source(0);source(1);
+    $('sample').hidden=demo;$('demo').hidden=!demo;
+    refresh();
+  }
+  function refresh(){
+    const busy=loading.some(Boolean);
+    diff=!busy && pair.every(Boolean)?Manifest.compare(...pair):null;
+    $('swap').disabled=!diff;
+    $('export').disabled=$('quickCopy').disabled=!diff;
+    $('clear').disabled=!busy&&!pair.some(Boolean)&&!faults.some(Boolean);
+    $('alerts').replaceChildren();
+    $('notes').replaceChildren();
+    for (const k of diff?.notes||[]) {
+      if(['mismatch','identity','lower','version'].includes(k)){
+        const a=el('div','warning');
+        a.append(icon('alert'),el('span','',t[k]));
+        $('alerts').append(a);
+      }
+      if(!['mismatch','identity','lower','version'].includes(k)) $('notes').append(el('p','',t[k]));
+    }
+    $('notes').append(el('p','',t.limit));
+    results();
+  }
+  function badge(kind,value) {
+    const block=el('span','badge '+kind);
+    block.append(icon(kind),document.createTextNode((value===undefined?'':value+' ')+t[kind]));
+    return block;
+  }
+  function display(value){
+    if(value===undefined)return t.unset;
+    if(typeof value==='string')return value.trim().length && value.trim()===value?value:JSON.stringify(value);
+    return JSON.stringify(value);
+  }
+  function cell(row,side,field) {
+    const value=row[side], n=el('span','value '+side);
+    n.dataset.side=t[side];
+    if (value===undefined){
+      n.textContent='—';
+      n.classList.add('missing');n.title=t.unset;
+    } else {
+      const v=field?(Object.hasOwn(value,field)?value[field]:undefined):value;
+      const str=field==='default'&&typeof v==='string'?JSON.stringify(v):display(v);
+      n.textContent=str;
+      n.title=str;
+      if (field==='key') n.classList.add('chord');
+    }
+    return n;
+  }
+  function rowElement(r,index) {
+    const area=el('div','change '+r.kind), btn=el('button','grid line');
+    area.dataset.group=r.group;
+    const active=expanded===index;
+    btn.setAttribute('aria-expanded',String(active));
+    const name=el('span','name');
+    const desc=[t[r.group],r.context==='configurationDefaults'?t.override:r.context].filter(Boolean);
+    let field='';
+    if(r.kind==='changed' && r.fields.length) field=r.fields.includes('default')?'default':r.fields[0];
+    else if(r.group==='settings' && Object.hasOwn(r.after||r.before,'default')) field='default';
+    else if(r.group==='commands' && Object.hasOwn(r.after||r.before,'title'))field='title';
+    else if(r.group==='keys')field='key';
+    const fieldLabels={default:t.default,when:t.when,key:t.key,group:t.group,title:t.titleField};
+    if(field)desc.push(Object.hasOwn(fieldLabels,field)?fieldLabels[field]:field);
+    if(r.fields.length>1)desc.push('+'+(r.fields.length-1));
+    name.append(el('b','',r.key),el('small','',desc.join(' · ')));
+    const arrow=el('span','arrow');
+    if(r.kind==='changed')arrow.append(icon('arrow'));
+    const caret=el('span','caret');caret.append(icon('chevron'));
+    btn.append(badge(r.kind),name,cell(r,'before',field),arrow,cell(r,'after',field),caret);
+    btn.title=active?t.hide:t.show;
+    btn.setAttribute('aria-label',[btn.title,t[r.kind],r.key,...desc,
+      t.before,btn.children[2].title,t.after,btn.children[4].title].join(' · '));
+    btn.onclick=()=>{
+      expanded=active?null:index;
+      drawRows();
+      $('results').children[index].firstChild.focus({preventScroll:true});
+    };
+    area.append(btn);
+    if(active){
+      const detail=el('div','detail');
+      if(r.fields.length)detail.append(el('div','fieldNames',t.fields+' · '+r.fields.join(', ')));
+      for(const side of ['before','after']){
+        const box=el('div');
+        box.append(el('strong','',t[side]),el('pre','',r[side]===undefined?t.unset:JSON.stringify(r[side],null,2)));
+        detail.append(box);
+      }
+      area.append(detail);
+    }
+    return area;
+  }
+  function drawRows(){
+    const out=$('results');
+    $('labels').hidden=!shown.length;
+    $('more').hidden=pageSize>=shown.length;
+    if(shown.length){
+      out.replaceChildren(...shown.slice(0,pageSize).map(rowElement));
+      return;
+    }
+    const empty=el('div','empty');
+    empty.id='empty';
+    const has=!!diff?.rows.length;
+    empty.append(icon(diff?'search':'file'),el('h3','',loading.some(Boolean)?t.reading:!diff?t.waiting:has?t.empty:t.noChanges),
+      el('p','',!diff?t.waitingTip:has?t.emptyHelp:t.limit));
+    if(diff && has) {
+      const button=el('button','',t.reset);
+      button.onclick=()=>{$('reset').click();$('search').focus();};
+      empty.append(button);
+    }
+    out.replaceChildren(empty);
+  }
+  function results(){
+    const visible=$('visible').checked, q=$('search').value, kind=$('kind').value;
+    const list=Manifest.filter(diff?.rows||[],{visible,q,kind});
+    shown=Manifest.filter(list,{group});
+    const nav=$('areas');
+    nav.replaceChildren();
+    for(const [index,k] of ['all',...Manifest.groups].entries()){
+      const btn=el('button','area');
+      btn.dataset.area=k;
+      btn.disabled=!diff || (visible && index>4);
+      btn.setAttribute('aria-pressed',k===group);
+      btn.append(icon(k),el('span','',t[k]),el('span','count',String(k==='all'?list.length:list.filter(r=>r.group===k).length)));
+      btn.onclick=()=>{
+        group=k;expanded=null;pageSize=60;results();
+        nav.children[index].focus({preventScroll:true});
+      };
+      nav.append(btn);
+    }
+    $('total').textContent=shown.length;
+    $('stats').replaceChildren(...kinds.map(k=>badge(k,shown.filter(r=>r.kind===k).length)));
+    $('reset').disabled=!(visible||q||kind!=='all'||group!=='all');
+    for(const id of ['visible','kind','search']) $(id).disabled=!diff;
+    $('status').textContent=diff?t.rows+' '+shown.length+' / '+diff.rows.length:loading.some(Boolean)?t.reading:t.waiting;
+    drawRows();
+  }
+  function summary(){
+    const language=$('reportLang').value;
+    $('summary').lang=language;
+    $('summary').value=Manifest.markdown(diff,shown,language,demo);
+    $('copyState').textContent='';
+    $('reportCount').textContent=t.scope+'   '+shown.length+' / '+diff.rows.length;
+  }
+  function openReport(){
+    $('reportLang').value=lang;
+    summary();$('report').showModal();
+  }
+  let timer;
+  async function copy(quick){
+    const text=quick?Manifest.markdown(diff,shown,lang,demo):$('summary').value;
+    try {
+      await navigator.clipboard.writeText(text);
+      if(quick){
+        $('toast').textContent=t.copied;$('toast').hidden=false;
+        clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2400);
+      }else $('copyState').textContent=t.copied;
+    } catch {
+      if(quick)openReport();
+      $('summary').focus();$('summary').select();
+      $('copyState').textContent=t.manual;
+    }
+  }
+  $('download').onclick=()=>{
+    const a=el('a');
+    const url=URL.createObjectURL(new Blob([$('summary').value],{type:'text/markdown;charset=utf-8'}));
+    a.href=url;a.download='LXSpecCedar-'+$('reportLang').value+'.md';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  };
+  $('copy').onclick=()=>copy(false);
+  $('quickCopy').onclick=()=>copy(true);
+  $('export').onclick=openReport;
+  $('reportLang').onchange=summary;
+  $('help').onclick=()=>$('guide').showModal();
+  for (const btn of document.querySelectorAll('.close')) btn.onclick=()=>btn.closest('dialog').close();
+  for (const id of ['en','zh']) $(id).onclick=()=>{
+    lang=id==='en'?'en':'zh-CN';
+    try { localStorage.setItem(storageKey,lang); } catch {}
+    translate();render();
+  };
+  $('swap').onclick=()=>{pair.reverse();expanded=null;render();};
+  $('clear').onclick=()=>{start(false);$('file0').focus();};
+  $('sample').onclick=()=>{start(true);$('file0').focus();};
+  $('more').onclick=()=>{
+    const first=pageSize;pageSize+=60;drawRows();$('results').children[first].firstChild.focus();
+  };
+  $('reset').onclick=()=>{reset();results();$('search').focus();};
+  for(const id of ['kind','visible','search']) $(id).oninput=()=>{
+    if($('visible').checked && Manifest.groups.indexOf(group)>3)group='all';
+    expanded=null;pageSize=60;results();
+  };
+  translate();
+  start(true);
+})();
+</script>
+</body>
+</html>

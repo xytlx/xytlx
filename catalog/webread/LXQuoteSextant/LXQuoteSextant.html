@@ -1,0 +1,852 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXQuoteSextant</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#19374e;--navy:#143954;--sub:#506576;--edge:#cdd3d4;--gold:#83531e;--wash:#f4f0e7;--paper:#fffefa;--mark:#f7d591;--accent:#245677;color-scheme:light;font:15px/1.45 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--wash);scrollbar-color:#99aab3 var(--paper)}
+body,h1,h2,p,blockquote{margin:0}
+[hidden]{display:none!important}
+::selection{background:#ffdb8b;color:#132f44}
+:focus-visible{outline:3px solid #ac5706;outline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}
+button,.heading,h1,h2,.tools,.actions,.inputs,.toggle,.brand,.address,.measure,.bar,nav,.languages,.linkBox label{display:flex;align-items:center;gap:9px}
+button{border:1px solid transparent;background:transparent;border-radius:6px;cursor:pointer;min-height:36px;padding:6px 11px;font-weight:600;font-size:14px;justify-content:center;white-space:nowrap}
+button:hover:not(:disabled){background:#e1e9eb;color:#0b334c}
+button:disabled{opacity:.56;cursor:default}
+button.primary{background:var(--navy);color:white;border-color:var(--navy)}
+button.primary:hover:not(:disabled){background:#265778;color:white}
+i{display:inline-flex;flex-shrink:0}
+i svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top{background:var(--paper);border-bottom:1px solid #d8d6cb}
+.bar,main{margin:auto;max-width:1328px;padding:0 clamp(20px,4vw,60px)}
+.bar{min-height:76px;gap:20px;flex-wrap:wrap;padding-block:12px}
+.brand{font:600 20px/1 "Segoe UI",system-ui,sans-serif;letter-spacing:-.65px}
+.brand svg{width:37px;height:37px}
+.edition{font-size:13px;color:var(--sub);border-left:1px solid #ccc8bb;padding:2px 0 2px 18px}
+nav{margin-left:auto;gap:2px;flex-wrap:wrap}
+nav b{min-width:21px;line-height:21px;font-size:12px;color:var(--ink);background:#e7ecee;border-radius:4px}
+.languages{gap:2px;background:#eeeee9;padding:3px;border-radius:7px}
+.languages button{min-height:30px;font-size:13px;padding:5px 11px}
+button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 4px #34332126}
+main{padding-block:clamp(20px,3vw,40px);display:grid;grid-template-columns:minmax(0,1.62fr) minmax(365px,1fr);gap:28px;align-items:start}
+.sheet,.margin{min-width:0;border:1px solid #d7d5ca;background:var(--paper);border-radius:10px;box-shadow:0 4px 12px #36342107}
+.tools{padding:13px 22px;border-bottom:1px solid #e0dfd7;flex-wrap:wrap}
+.tools h2,.linkBox label,.field,dialog label{font-weight:650;font-size:16px}
+.tools h2{margin-right:auto}
+#edit,#locate,#adjust,dialog [data-close]{border-color:#abb9c0;background:var(--paper)}
+#edit:hover,#locate:hover,#adjust:hover{border-color:var(--ink)}
+article{padding:18px clamp(24px,3.3vw,47px) 6px}
+.address,#sourceName{font-size:13px;color:var(--sub);overflow-wrap:anywhere}
+.address{margin-bottom:17px}
+.address i svg{width:15px;height:15px}
+#feature>svg{width:100%;display:block;border-radius:3px}
+.caption,.measure,.heading,.ranges{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.caption{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.75px;color:var(--gold);margin-top:20px}
+#feature h2{font:normal clamp(32px,2.9vw,44px)/1.15 Georgia,"Songti SC",serif;letter-spacing:-1.2px;margin:7px 0 15px}
+#paper{font:19px/1.53 Georgia,"Songti SC",serif;color:#253f4f;white-space:pre-wrap;overflow-wrap:anywhere;max-height:440px;overflow:auto;margin-bottom:14px;scrollbar-width:thin;cursor:text}
+#paper:focus:not(:focus-visible){outline:none}
+mark{color:#382e21;background:var(--mark);box-shadow:0 1px #c9944c;border-radius:2px}
+.ranges{border-top:1px solid #e0dfd7;padding:16px 24px;flex-wrap:wrap}
+.ranges>div>span{display:block;font-size:13px;color:var(--sub);margin-top:3px}
+.inputs{flex-wrap:wrap;font-size:13px}
+.inputs input{margin-left:6px;width:74px;padding:7px;font-variant-numeric:tabular-nums}
+.inputs label{white-space:nowrap}
+.margin{background:#f4f7f8;border-color:#c9d2d4;position:relative;padding:22px 26px 24px}
+.margin::before{content:"";position:absolute;top:0;left:27px;width:68px;border-top:4px solid var(--navy)}
+h1{font:600 22px/1.35 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:-.55px}
+h1 i svg{width:22px;height:22px}
+#clear,#copy{padding-inline:5px;color:var(--accent)}
+#status,#memory{font-size:14px;color:#166048;margin:9px 0;overflow-wrap:anywhere}
+#status:empty,.studio #sourceName{display:none}
+#memory,#status.problem,.repeat,#sourceError{color:#874507}
+#selected{margin:18px 0 22px}
+blockquote{font:19px/1.55 Georgia,"Songti SC",serif;color:#526878;overflow-wrap:anywhere;white-space:pre-line;padding-left:17px;border-left:3px solid #bf883f;max-height:150px;overflow:auto}
+.measure{color:var(--sub);font-size:13px;margin-top:12px;font-variant-numeric:tabular-nums}
+#count{font-weight:600}
+.field,dialog label{display:block;margin-bottom:8px}
+textarea,input:not([type=checkbox]){border:1px solid #a6b5be;border-radius:5px;background:#fff;caret-color:#184c70}
+textarea{resize:vertical;width:100%;display:block;padding:12px;line-height:1.55}
+textarea::placeholder{color:#637480}
+#note{min-height:102px}
+.actions{margin:13px 0 22px}
+.actions button{min-height:43px;padding-inline:16px}
+#save{flex:1}
+.linkBox{border-top:1px solid #cdd8da;padding-top:16px}
+#link{margin-top:7px;font:13px/1.55 Consolas,monospace;color:#264861;background:#e7eef1;border-color:#cdd8dc;word-break:break-all;min-height:87px}
+.linkBox .toggle{font-size:14px;font-weight:500;margin:14px 0;cursor:pointer}
+input[type=checkbox]{accent-color:var(--ink);margin:0;width:17px;height:17px;flex:none}
+.warning{display:flex;align-items:flex-start;gap:9px;color:#495e6b;font-size:13px;line-height:1.55}
+.warning i{margin-top:2px}
+.warning i svg{width:16px;height:16px}
+dialog{border:none;border-radius:10px;background:var(--paper);color:var(--ink);padding:24px;width:min(560px,93vw);max-height:89vh;overflow:auto;box-shadow:0 15px 65px #09172436}
+dialog::backdrop{background:#102d4277}
+dialog p{font-size:14px;color:var(--sub);margin:14px 0}
+dialog h2{font-size:21px}
+#address{width:100%;padding:9px;margin-bottom:15px}
+#items>div{border-top:1px solid var(--edge);display:flex;align-items:center;padding:9px 0;gap:10px}
+.openItem{display:block;text-align:left;white-space:normal;overflow-wrap:anywhere;flex:1;min-width:0}
+.openItem>*{display:block;max-height:5em;overflow:auto}
+.openItem strong{font:18px/1.45 Georgia,serif;margin:6px 0}
+.openItem small,.openItem span{font-weight:400;color:var(--sub);white-space:pre-wrap}
+.remove{color:#9c3e25}
+ol{padding-left:24px}
+li{margin:20px 0;padding-left:46px;position:relative}
+li i{position:absolute;left:5px;color:var(--gold)}
+li i svg{width:29px;height:29px}
+@media(max-width:1150px){
+ .edition{display:none}
+ .bar,main{padding-inline:22px;gap:16px}
+ .margin{padding-inline:20px}
+ .bar nav button{padding-inline:7px}
+ #paper{font-size:18px}
+}
+@media(max-width:940px){
+ main{grid-template-columns:1fr}
+ .bar nav{order:3;width:100%}
+ .languages{margin-left:auto}
+}
+@media(max-width:560px){
+ .tools,.ranges,.heading,.actions{flex-wrap:wrap}
+ .bar,main{padding-inline:13px}
+}
+.popup{width:532px;background:#f4f7f8;font-size:14px}
+.popup .bar{padding:10px 17px 4px;gap:6px}
+.popup .brand{font-size:18px}
+.popup .brand img{width:30px;height:30px}
+.popup main{display:block;padding:0}
+.popup .margin{padding:9px 20px 15px;border:none;box-shadow:none}
+.popup .margin::before{display:none}
+.popup h1{font-size:18px}
+.popup #selected{margin:4px 0 8px}
+.popup blockquote{font-size:17px;max-height:80px;margin-top:5px}
+.popup .measure{margin-top:5px;font-size:12px}
+.popup .field,.popup .linkBox label{font-size:14px;margin-bottom:4px}
+.popup #note{min-height:60px;height:60px;padding:7px}
+.popup .actions{margin:8px 0 10px}
+.popup .actions button{min-height:36px}
+.popup .linkBox{padding-top:5px}
+.popup #link{min-height:51px;height:51px;margin-top:3px;padding:5px 8px}
+.popup .linkBox .toggle{margin:8px 0}
+.popup .warning{font-size:12px;line-height:1.35}
+.popup #status{margin:3px 0 5px}
+.popup #sourceName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.popup dialog{max-height:85vh}
+@media(forced-colors:active){mark{outline:2px solid Highlight}button[aria-pressed=true]{outline:1px solid ButtonText}}
+</style>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</head>
+<body class="studio">
+<header class="top">
+  <div class="bar">
+    <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="28" fill="#153751"/>
+<path fill="#ffda94" d="M18 66h35V32H30L18 51v15zm42 0h35V32H72L60 51v15z"/>
+<path d="M26 84a62 62 0 0 0 79-4M68 97l39-73" fill="none" stroke="#fffaf0" stroke-width="9" stroke-linecap="round"/>
+</svg>LXQuoteSextant</div>
+    <span class="edition" data-t="edition"></span>
+    <nav>
+      <button id="library"><i data-icon="book"></i><span data-t="library"></span><b id="total">0</b></button>
+      <button id="import"><i data-icon="in"></i><span data-t="import"></span></button>
+      <input type="file" id="file" hidden accept=".json,application/json">
+      <button id="export"><i data-icon="out"></i><span data-t="export"></span></button>
+      <button id="install"><i data-icon="puzzle"></i><span data-t="install"></span></button>
+    </nav>
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</header>
+<main>
+  <section class="sheet" aria-labelledby="sourceTitle">
+  <div class="tools">
+    <h2 id="sourceTitle"><i data-icon="paper"></i><span data-t="source"></span></h2>
+    <button id="sample" data-t="sample"></button>
+    <button id="edit"><i data-icon="pen"></i><span data-t="edit"></span></button>
+  </div>
+  <article>
+    <div class="address"><i data-icon="link"></i><span id="origin"></span></div>
+    <div id="feature">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 158" aria-hidden="true">
+<defs>
+  <pattern id="lines" width="37" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h23m4 3h10" stroke="#fff4d3" stroke-width="1.2"/></pattern>
+  <pattern id="stone" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M1 9 6 0M8 9 9 7" stroke="#668189" stroke-width="1"/></pattern>
+</defs>
+<rect width="800" height="158" fill="#f1e5c9"/>
+<circle cx="247" cy="70" r="47" fill="#e7a24f"/>
+<path d="M6 48h103l-22-4H63q-15-18-35 0zm274 10h166l-43-4q-26-26-60-2h-33zm-86 12h75l-14-3h-49zm459-46h95l-35-6-24 4h-24z" fill="#fff5da"/>
+<path d="m0 82 59-5 38 8 26-1 34 10 48 7h187l41-11 34-5 12-6 57-3 38 10 67 13v17H0" fill="#91aba8"/>
+<path d="m0 96 38-3 47 9 90 5 196-3 85-7 60-7 96 19h188v49H0" fill="#49818a"/>
+<path d="M0 107h471l-65 18 74 33H0" fill="url(#lines)" opacity=".76"/>
+<path d="M177 107h150l-53 4h-86l74 4-46 3 84 3-99 3 65 3-22 3 57 2-116 4 48 2-53 8 90-2-70 7h58" fill="none" stroke="#f8e4ad" stroke-width="2"/>
+<g fill="none" stroke="#24485a" stroke-width="2" stroke-linecap="round"><path d="M337 25q9-3 15 5 5-10 14-10M380 37q6 0 10 4 4-6 11-6M291 46q5-2 9 2 2-4 6-4M122 24q9-1 13 6 6-7 14-7"/></g>
+<path d="M800 61 735 71 702 85 648 80 595 73 573 78 536 81 503 95 487 118l-34 14-56 26h403" fill="#385b63"/>
+<path d="m800 74-46 2-40 16-58 9-54-8-63 12-37 29-69 24h367" fill="#173951"/>
+<path d="m735 86-53 29-60-8-45 34-53 17h276V80zm-218 23 44-17 44-5-39 9-22 9-63 32-34 7" fill="url(#stone)"/>
+<path d="m470 107 43-21 47-7 43-11 39 8 29 1 31 7-42 1-58-5-75 11zm137 29 80-18-52 23-69 8zm114-15 79-30v10" fill="#b69054"/>
+<g stroke="#173951" stroke-width="2" fill="#fff4d3">
+<path d="m560 80 7-48h14l6 45z"/>
+<path d="M564 33h20v4h-20zm3-3v-9h14v9z" fill="#e6a34e"/>
+<path d="M563 21h22l-11-8zM573 13v-5M563 29h22v4h-22" fill="#173951"/>
+<path d="m593 74 1-17 30-1v19z"/><path d="m589 58 9-10h21l11 10z" fill="#af5838"/></g>
+<path d="M573 43h4v6h-4zm-2 23h6v12h-6zm43-4h5v10h-5zm-15 0h5v6h-5z" fill="#173951"/>
+<path d="M0 104 46 115l17 10 57 6 28 15 36 12H0m320-6 21-10 23 3 8 7zm62-22 29-9 20 10zm-260-13 16-6 14 7z" fill="#20435a"/>
+<path d="m0 113 68 21 56 9 29 15H0" fill="url(#stone)"/>
+<path d="M340 154h39m-9-22h78m-340-13h56m510 10 62-29 64-15" fill="none" stroke="#f4dfb3" stroke-width="2"/>
+</svg>
+      <div class="caption"><span data-t="series"></span><span>07 / 12</span></div>
+      <h2 data-t="title"></h2>
+    </div>
+    <p id="paper" tabindex="0"></p>
+  </article>
+  <div class="ranges">
+    <div><strong data-t="range"></strong><span data-t="how"></span></div>
+    <div class="inputs">
+      <label><span data-t="start"></span><input type="number" id="start" min="1" step="1"></label>
+      <label><span data-t="end"></span><input type="number" id="end" min="1" step="1"></label>
+      <button id="adjust" data-t="adjust"></button>
+    </div>
+  </div>
+</section>
+  <section class="margin">
+    <div class="heading">
+      <h1><i data-icon="pen"></i><span data-t="heading"></span></h1>
+      <button id="clear"><i data-icon="erase"></i><span data-t="clear"></span></button>
+    </div>
+    <div id="memory" data-t="memory" hidden></div>
+    <div id="status" role="status" aria-live="polite"></div>
+    <div id="selected">
+      <div id="sourceName"></div>
+      <blockquote><span id="before"></span><mark id="quote"></mark><span id="after"></span></blockquote>
+      <div class="measure"><span id="count"></span><span id="length"></span></div>
+    </div>
+    <label class="field" for="note" data-t="note"></label>
+    <textarea id="note" rows="3" maxlength="2000" spellcheck="false"></textarea>
+    <div class="actions">
+      <button id="save" class="primary"><i data-icon="plus"></i><span data-t="save"></span></button>
+      <button id="locate"><i data-icon="target"></i><span data-t="locate"></span></button>
+    </div>
+    <div class="linkBox">
+      <div class="heading"><label for="link"><i data-icon="link"></i><span data-t="link"></span></label>
+        <button id="copy"><i data-icon="copy"></i><span data-t="copy"></span></button>
+      </div>
+      <textarea id="link" rows="2" readonly spellcheck="false"></textarea>
+      <label class="toggle"><input id="context" type="checkbox" checked><span data-t="context"></span></label>
+      <p class="warning"><i data-icon="info"></i><span data-t="warning"></span></p>
+    </div>
+  </section>
+</main>
+<dialog id="shelf" aria-labelledby="shelfTitle">
+  <div class="heading"><h2 id="shelfTitle" data-t="library"></h2><button data-close data-t="close"></button></div>
+  <p data-t="backup"></p>
+  <div id="items"></div>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+  <div class="heading"><h2 id="editTitle" data-t="edit"></h2><button data-close data-t="cancel"></button></div>
+  <p data-t="local"></p>
+  <label for="address" data-t="address"></label>
+  <input id="address" type="text" spellcheck="false" autocomplete="off">
+  <label for="text" data-t="source"></label>
+  <textarea id="text" spellcheck="false" rows="9" maxlength="100000"></textarea>
+  <p id="sourceError" role="alert"></p>
+  <button id="apply" class="primary" data-t="apply"></button>
+</dialog>
+<dialog id="guide" aria-labelledby="installTitle">
+  <div class="heading"><h2 id="installTitle" data-t="install"></h2><button data-close data-t="close"></button></div>
+  <p data-t="guideIntro"></p>
+  <ol>
+    <li><i data-icon="folder"></i><span data-t="step1"></span></li>
+    <li><i data-icon="switch"></i><span data-t="step2"></span></li>
+    <li><i data-icon="in"></i><span data-t="step3"></span></li>
+    <li><i data-icon="pen"></i><span data-t="step4"></span></li>
+  </ol>
+  <p data-t="backup"></p>
+</dialog>
+<script>
+// This function is also serialized into an isolated world by chrome.scripting.
+function quoteEngine(operation, target) {
+  'use strict';
+  function fail(code) { throw new Error(code); }
+  function base(value) {
+    if (typeof value !== 'string') fail('badUrl');
+    const address = value.split(/[?#]/,1)[0].trim();
+    if (!/^https?:\/\/[^/]/i.test(address) || /[\\\u0000-\u001f]/.test(address)) fail('badUrl');
+    let url;
+    try { url = new URL(address); } catch { fail('badUrl'); }
+    if (url.username || url.password || url.href.length > 2048) fail('badUrl');
+    return url.origin + url.pathname;
+  }
+  const flat = s => s.trim().replace(/\s+/gu,' ');
+  const encode = s => encodeURIComponent(flat(s)).replace(/[-!'()*]/g,
+    ch => '%' + ch.charCodeAt(0).toString(16).toUpperCase());
+  function fragment(item) {
+    const parts = item.quote.split('\n').filter(s=>s.trim());
+    const start = encode(parts[0]);
+    const end = parts.length > 1 ? ',' + encode(parts.at(-1)) : '';
+    const prefix = item.context && item.before ? encode(item.before)+'-,' : '';
+    const suffix = item.context && item.after ? ',-'+encode(item.after) : '';
+    return base(item.url) + '#:~:text=' + prefix + start + end + suffix;
+  }
+  // Prefer whole words; keep a small window for scripts without spaces.
+  function nearby(raw, left) {
+    const line = left ? raw.split('\n').at(-1) : raw.split('\n')[0];
+    const words = flat(line).split(' ');
+    const chosen = left ? words.slice(-3) : words.slice(0,3);
+    while (chosen.length>1 && chosen.join(' ').length>40) left ? chosen.shift() : chosen.pop();
+    if (chosen[0].length>40) return '';
+    const chars = Array.from(chosen.join(' '));
+    if (/\p{Script=Han}/u.test(line)) return (left?chars.slice(-10):chars.slice(0,10)).join('');
+    return chars.join('');
+  }
+  function extract(text,a,b) {
+    const raw = text.slice(a,b);
+    const quote = raw.trim().split(/\n+/).map(flat).filter(Boolean).join('\n');
+    if (!quote || /[\ud800-\udfff]/u.test(raw)) fail('empty');
+    if (quote.length>1200) fail('long');
+    return {quote, before:nearby(text.slice(Math.max(0,a-200),a),true),
+      after:nearby(text.slice(b,b+200),false)};
+  }
+  function matches(text,item) {
+    const escaped = flat(item.quote).replace(/[.*+?^$(){}|[\]\\]/g,'\\$&').replaceAll(' ','\\s+');
+    if (!escaped) return [];
+    const re = new RegExp(escaped,'giu'), hits = [];
+    let hit;
+    while ((hit=re.exec(text))) {
+      const start=hit.index, end=start+hit[0].length;
+      const left=flat(text.slice(Math.max(0,start-200),start)).toLowerCase();
+      const right=flat(text.slice(end,end+200)).toLowerCase();
+      const exact=(!item.before || left.endsWith(item.before.toLowerCase())) &&
+                  (!item.after || right.startsWith(item.after.toLowerCase()));
+      hits.push({start,end,exact});
+      if (hits.length>5000) fail('limit');
+      re.lastIndex = start + (text.codePointAt(start)>65535 ? 2 : 1);
+    }
+    return hits;
+  }
+  function pack(items) {
+    return JSON.stringify({format:'LXQuoteSextant/1',items},null,2);
+  }
+  function merge(existing,raw) {
+    if (raw.length>2000000) fail('limit');
+    const data=JSON.parse(raw);
+    if (data?.format!=='LXQuoteSextant/1' || !Array.isArray(data.items) || data.items.length>500) fail('badFile');
+    const result=existing.slice(), keys=new Set(existing.map(key));
+    function key(i) { return JSON.stringify([i.url,i.quote,i.before,i.after,i.note,i.context]); }
+    function field(value,max) {
+      if (typeof value!=='string' || value.length>max || /[\u0000\ud800-\udfff]/u.test(value)) fail('badFile');
+      return value;
+    }
+    for (const row of data.items) {
+      const {url,quote,before,after,note,context}=row;
+      if (base(url)!==url || !field(quote,1200).trim() || typeof context!=='boolean') fail('badFile');
+      field(before,40); field(after,40); field(note,2000);
+      const item={url,quote,before,after,note,context};
+      if (!keys.has(key(item))) { keys.add(key(item)); result.push(item); }
+    }
+    if (result.length>500 || new TextEncoder().encode(pack(result)).length>2000000) fail('limit');
+    return result;
+  }
+  if (!operation) return {base,fragment,extract,matches,merge,pack};
+
+  // Only the invoked main frame reaches this code. Never inspect tab.url, form
+  // values, attributes containing URLs, location.search or the clipboard.
+  try {
+    if (!/^https?:$/.test(location.protocol) || document.contentType!=='text/html') fail('restricted');
+    const marker='lx-quote-sextant';
+    function clear() {
+      const old=globalThis.__lxqsMarker;
+      if (!old) return;
+      if (CSS.highlights.get(marker)===old.mark) CSS.highlights.delete(marker);
+      document.adoptedStyleSheets=document.adoptedStyleSheets.filter(s=>s!==old.sheet);
+      delete globalThis.__lxqsMarker;
+    }
+    if (operation==='clear') { clear(); return {code:'cleared'}; }
+    const capture=operation==='capture';
+    const selection=getSelection();
+    const range=capture && selection?.rangeCount===1 ? selection.getRangeAt(0) : null;
+    const skip='form,input,option,textarea,select,datalist,button,label,fieldset,script,noscript,style,template,iframe,object,embed,canvas,svg,[hidden],[inert],[aria-hidden="true"],[contenteditable],[role="textbox"],[role="searchbox"],[role="combobox"],[role="form"]';
+    if (capture) {
+      if (document.activeElement?.closest(skip) || document.designMode==='on') fail('excluded');
+      if (!range || range.collapsed) fail('empty');
+      if (!document.body.contains(range.commonAncestorContainer)) fail('excluded');
+    }
+    const url=base(location.origin+location.pathname);
+    if (!capture && target.url!==url) fail('different');
+    const groups=[];
+    let group, a, b, chosen, breakLine=false, length=0, nodes=0;
+    // Barriers separate disjoint visible runs. Never read a skipped subtree.
+    function visit(node,depth) {
+      if (++nodes>50000 || depth>180 || length>500000) fail('limit');
+      if (node.nodeType===1) {
+        const css=getComputedStyle(node);
+        if (node.matches(skip) || node.isContentEditable || css.display==='none' ||
+            css.visibility!=='visible' || css.contentVisibility==='hidden' ||
+            css.opacity==='0' || css.fontSize==='0px' && !node.children.length ||
+            css.webkitTextSecurity!=='none' && css.webkitTextSecurity ||
+            (css.overflow==='hidden' && (!node.offsetWidth || !node.offsetHeight))) {
+          if (range?.intersectsNode(node)) fail('excluded');
+          group=null;
+          return;
+        }
+        const block=node.tagName==='BR'||!['inline','contents'].includes(css.display);
+        if(block) breakLine=true;
+        for(let child=node.firstChild;child;child=child.nextSibling) visit(child,depth+1);
+        if(block) breakLine=true;
+        return;
+      }
+      if(node.nodeType!==3) return;
+      if(!group) {
+        group={text:'',pieces:[]};
+        groups.push(group);
+      }
+      const raw=node.data;
+      if(breakLine && group.text.length && raw.trim()) group.text+='\n';
+      if(raw.trim()) breakLine=false;
+      const pos=group.text.length;
+      if (range?.intersectsNode(node)) {
+        chosen=group;
+        if (a===undefined) a=pos+(range.startContainer===node?range.startOffset:0);
+        b=pos+(range.endContainer===node?range.endOffset:raw.length);
+      }
+      group.pieces.push({node,pos});
+      length+=raw.length;
+      if(length>500000) fail('limit');
+      group.text+=raw;
+    }
+    visit(document.body,0);
+    if(capture&&!chosen) fail('empty');
+    const item=capture ? {...extract(chosen.text,a,b),url,note:'',context:true} : target;
+    const hits=groups.flatMap(g=>matches(g.text,item).map(hit=>({...hit,g})));
+    const exact=hits.filter(h=>h.exact);
+    if (capture) return {item,count:hits.length,unique:exact.length===1,code:'ready'};
+    if (!hits.length) fail('missing');
+    if (hits.length!==1 && exact.length!==1) fail('ambiguous');
+    const hit=hits.length===1?hits[0]:exact[0];
+    const point=pos=>hit.g.pieces.findLast(p=>p.pos<=pos);
+    const start=point(hit.start), end=point(hit.end-1);
+    const focus=new Range();
+    focus.setStart(start.node,hit.start-start.pos);
+    focus.setEnd(end.node,hit.end-end.pos);
+    const rect=focus.getBoundingClientRect();
+    if (!rect.height) fail('missing');
+    clear();
+    if (CSS.highlights.has(marker)) fail('restricted');
+    const sheet=new CSSStyleSheet();
+    sheet.replaceSync('::highlight(lx-quote-sextant){background-color:#ffd481;color:#142f45;text-decoration:underline #935415;}');
+    document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet];
+    const mark=new Highlight(focus);
+    CSS.highlights.set(marker,mark);
+    globalThis.__lxqsMarker={mark,sheet};
+    if (rect.top<0 || rect.bottom>innerHeight) {
+      start.node.parentElement.scrollIntoView({block:'center',behavior:'instant'});
+      const top=focus.getBoundingClientRect().top;
+      if(top<0 || top>innerHeight) window.scrollBy({top:top-innerHeight/3,behavior:'instant'});
+    }
+    return {code:'located',count:hits.length,unique:exact.length===1};
+  } catch(error) {return {code:error.message};}
+}
+if (typeof module!=='undefined') module.exports=quoteEngine;
+</script>
+<script>
+const words = {
+  library:['Notebook','批注本'], import:['Import','导入'], export:['Export','导出'], edition:['Offline edition','离线版'],
+  install:['Extension guide','扩展安装'], heading:['Margin note','页边批注'], clear:['Clear mark','清除标记'],
+  note:['Your note','我的批注'], placeholder:['What would you like to remember?','写下值得记住的细节…'],
+  save:['Save quote','保存引文'], update:['Update note','更新批注'], locate:['Locate','定位原文'],
+  link:['Text fragment link','文本定位链接'], copy:['Copy link','复制链接'], context:['Include nearby words in the link','链接附带前后文'],
+  warning:['Links expose the quote and any included context. Notes stay separate. Queries and anchors are omitted. Some pages or browsers may not locate the text.','链接会暴露引文和勾选的前后文，不含批注。查询参数与原锚点已省略，部分网页或浏览器可能无法定位。'],
+  source:['Source text','原文'],sample:['Use sample','恢复示例'],edit:['Change source','更换原文'],
+  series:['Sample  /  Coastal field notes','示例  /  海岸观察手记'], title:['The tide at North Head','北岬的潮汐'],
+  range:['Quote range','引文范围'],how:['Drag over the text or enter character positions.','拖选正文，或输入首尾字符序号。'],
+  start:['From','起点'],end:['To','终点'],adjust:['Apply','应用'],cancel:['Cancel','取消'],close:['Close','关闭'],
+  local:['Paste public text only. This page never loads the address. Queries and fragments will be discarded. Applying replaces the current draft.','只粘贴公开原文。不会访问网址，查询参数和片段将被丢弃。应用后将替换当前草稿。'],
+  address:['Source URL (http or https)','原文网址（http 或 https）'],apply:['Use this text','使用此原文'],
+  guideIntro:['The offline edition uses sample or pasted text. For live pages, install the separate extension in desktop Chrome or Edge.','离线版使用示例或粘贴的文本。在 Chrome 或 Edge 桌面版中安装扩展后，才可摘录网页。'],
+  step1:['Unzip LXQuoteSextant-Extension.zip into a folder you can keep.','将 LXQuoteSextant-Extension.zip 解压到可长期保留的文件夹。'],
+  step2:['Open chrome://extensions or edge://extensions in the address bar and enable Developer mode.','在地址栏打开 chrome://extensions 或 edge://extensions，启用开发者模式。'],
+  step3:['Choose Load unpacked and select the folder containing manifest.json. Pin LXQuoteSextant in Extensions.','点击“加载已解压的扩展程序”，选择含 manifest.json 的文件夹。在扩展菜单中固定 LXQuoteSextant。'],
+  step4:['Select public page text and click the toolbar icon. Save a note. Reopen the same page and use Notebook to locate or clear a mark.','选中公开网页的正文，点击扩展图标，填写并保存批注。重访同页后打开批注本，可定位或清除标记。'],
+  backup:['Export saves all quotes, contexts, addresses and notes as plain JSON. Import merges unique entries. The extension and offline edition have separate storage.','导出为明文 JSON，包含全部引文、上下文、网址和批注。导入会合并去重。扩展和离线版各自独立保存。'],
+  blank:['No saved quotes yet. Select text and save your first quote.','尚无引文。选取一段文字后点击保存引文。'],
+  remove:['Delete','删除'],confirm:['Delete this saved quote and note?','删除这条引文和批注？'],
+  replace:['Discard the unsaved note?','放弃尚未保存的批注？'],
+  memory:['Storage unavailable. Export before closing to keep changes.','无法使用本地存储，请在关闭前导出以保留更改。'],
+  empty:['Select visible article text, then click the extension icon. Or open Notebook to revisit a quote.','请先选中可见正文再点击扩展图标，也可打开批注本回看引文。'],
+  excluded:['Select ordinary text outside forms, editors and hidden sections.','请选择表单、编辑区和隐藏区域之外的普通正文。'],
+  restricted:['This page is unavailable. Select text on a regular HTTP or HTTPS page.','此页受限。请在普通 HTTP 或 HTTPS 网页上选中正文。'],
+  different:['Open the original page yourself, then try Locate again.','请手动打开原网页，再点击定位。'],
+  missing:['Text not found. Check the source or select a new passage.','未找到原文，请核对来源或重新选段。'],
+  ambiguous:['Multiple matches remain. Select a longer passage to locate it.','前后文仍无法区分多处匹配，请选择更长的引文。'],
+  long:['Select a shorter quote, up to 1,200 characters.','请缩短引文，最多 1200 个字符。'],
+  limit:['Too much data. Use a smaller source or notebook.','数据超出限制，请缩短原文或减少批注条数。'],
+  badUrl:['Enter a full HTTP or HTTPS address without credentials.','请填写完整且不含登录信息的 HTTP 或 HTTPS 网址。'],
+  badRange:['Use valid start and end positions within the text.','请输入原文范围内有效的起点与终点。'],
+  badText:['Paste nonempty plain text, up to 100,000 characters.','请粘贴非空纯文本，最多 10 万字符。'],
+  badFile:['Choose a valid LXQuoteSextant JSON export under 2 MB. Nothing was imported.','请使用 2 MB 以内的有效 LXQuoteSextant JSON 备份。未导入任何记录。'],
+  loading:['Checking the selection…','正在检查选区…'], importing:['Reading the backup…','正在读取备份…'],
+  saved:['Saved in this browser.','已在此浏览器中保存。'], session:['Kept for this session. Export before closing.','仅本次保留，请在关闭前导出。'],
+  removed:['Quote deleted.','已删除引文。'],imported:['Import complete. New entries: {n}.','导入完成，新增 {n} 条。'],
+  exported:['JSON prepared with all quotes and notes. Keep it private.','已生成含全部引文和批注的 JSON，请妥善保管。'],
+  copied:['Link copied without the note.','已复制链接，不含批注。'],manual:['Link selected. Press Ctrl+C or ⌘C to copy.','已选中链接，按 Ctrl+C 或 ⌘C 复制。'],
+  located:['Passage marked on this page.','已在本页标记原文。'],cleared:['Mark cleared. The note is unchanged.','标记已清除，批注保持不变。'],
+  single:['1 match','1 处匹配'],multiple:['{n} matches · context helps','匹配 {n} 处 · 前后文可区分'],repeat:['{n} matches · link may be ambiguous','匹配 {n} 处 · 链接可能有歧义'],
+  unknown:['Use Locate to check this page','点击定位核对当前页'],chars:['{n} characters','{n} 个字符'],
+  choose:['Select text or set the range below the article.','请拖选正文，或在原文下方设置范围。'],
+  overwrite:['Notebook changed in another window. Reopen it before editing.','其他窗口已修改批注本，请重新打开后再编辑。'],
+  test:['Offline sample only. The address will not be visited.','仅在离线样例中测试，不会访问网址。']
+};
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const kit=quoteEngine();
+const studio=document.body.classList.contains('studio');
+const KEY='lxqs.notebook', LANG='lxqs.language';
+const icons={
+  book:'M4 3h13a2 2 0 0 1 2 2v15H6a2 2 0 0 1-2-2V3Zm0 14h15M9 3v14',
+  in:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  out:'M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5',
+  paper:'M5 2h10l4 4v16H5ZM9 10h6m-6 4h6m-6 4h4',
+  plus:'M4 12h16M12 4v16',
+  pen:'M4 16 17 3l4 4L8 20l-5 1Zm10-10 4 4M13 21h8',
+  erase:'m3 14 11-11 7 7L10 21H8l-5-5Zm5-5 7 7m-5 5h11',
+  target:'M12 2v5m0 10v5M2 12h5m10 0h5M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0Zm7 0h2',
+  link:'M10 13a4.5 4.5 0 0 0 6 0l4-4a4.3 4.3 0 0 0-6-6l-2 2m2 6a4.5 4.5 0 0 0-6 0l-4 4a4.3 4.3 0 0 0 6 6l2-2',
+  copy:'M9 8h11v13H9zM5 16H3V3h11v2',
+  info:'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0ZM12 11v6m0-11v1',
+  puzzle:'M4 5h5a3 3 0 1 1 6 0h5v6a3 3 0 1 0 0 6v3h-6a3 3 0 1 0-6 0H4v-5a3 3 0 1 0 0-6z',
+  folder:'M2 5h7l2 2h11v13H2zM2 10h20',
+  switch:'M8 5h8a7 7 0 1 1 0 14H8A7 7 0 1 1 8 5Zm8 4a3 3 0 1 0 0 6 3 3 0 1 0 0-6Z'
+};
+for(const host of document.querySelectorAll('[data-icon]')){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  const path=document.createElementNS(svg.namespaceURI,'path');
+  svg.setAttribute('viewBox','0 0 24 24');
+  svg.setAttribute('aria-hidden','true');
+  path.setAttribute('d',icons[host.dataset.icon]);
+  svg.append(path);
+  host.append(svg);
+}
+
+let lang='en', items=[], current=null, editing=null, count=0, unique=false;
+let message='ready', messageN=0, dirty=false, tabId, stored=null, memory=false;
+const t=(key,n=0)=>words[key][lang==='en'?0:1].replace('{n}',String(n));
+function warnMemory(){memory=true;$('memory').hidden=false;}
+try { if(localStorage.getItem(LANG)==='zh-CN') lang='zh-CN'; } catch {warnMemory();}
+try {
+  stored=localStorage.getItem(KEY);
+  if(stored) items=kit.merge([],stored);
+} catch {warnMemory();}
+function notify(code,n=0){
+  message=code==='ready'||Object.hasOwn(words,code)?code:'restricted';
+  messageN=n;
+  $('status').dataset.code=message;
+  $('status').textContent=message==='ready'?'':t(message,n);
+  $('status').classList.toggle('problem',
+    ['empty','excluded','restricted','ambiguous','badRange','missing','different','badFile','long','limit','overwrite'].includes(message));
+}
+function render(){
+  $('total').textContent=items.length;
+  $('export').disabled=!items.length;
+  $('selected').hidden=!current;
+  for(const id of ['save','locate','note','copy','context']) $(id).disabled=!current;
+  $('save').querySelector('span').textContent=t(editing?'update':'save');
+  $('quote').textContent=current?.quote||'';
+  $('before').textContent=current?.before?'… '+current.before+' ':'';
+  $('after').textContent=current?.after?(/^[,.;:!?。！？、，；：]/.test(current.after)?'':' ')+current.after+' …':'';
+  $('sourceName').textContent=current?.url||'';
+  $('link').value=current?kit.fragment({...current,context:$('context').checked}):'';
+  $('length').textContent=t('chars',Array.from(current?.quote||'').length);
+  const repeat=count>1;
+  const key=!count?'unknown':!repeat?'single':unique&&$('context').checked?'multiple':'repeat';
+  $('count').textContent=t(key,count);
+  $('count').classList.toggle('repeat',repeat);
+}
+function translate(value){
+  lang=value==='zh-CN'?'zh-CN':'en';
+  document.documentElement.lang=lang;
+  for(const el of document.querySelectorAll('[data-t]')) el.textContent=t(el.dataset.t);
+  for(const id of ['en','zh']) $(id).setAttribute('aria-pressed',String(id===lang.slice(0,2)));
+  $('note').placeholder=t('placeholder');
+  $('export').title=t('backup');
+  $('import').title=t('backup');
+  if(studio) $('sourceError').textContent=$('sourceError').dataset.key?t($('sourceError').dataset.key):'';
+  notify(message,messageN);
+  render();
+}
+for(const [id,code] of [['en','en'],['zh','zh-CN']]) $(id).onclick=()=>{
+  translate(code);
+  try {localStorage.setItem(LANG,lang);} catch {warnMemory();}
+};
+window.addEventListener('storage',e=>{if(e.key===LANG)translate(e.newValue)});
+function selectItem(item,hits=0,isUnique=false,saved=null){
+  current=item;
+  editing=saved;
+  count=hits;
+  unique=isUnique;
+  dirty=false;
+  $('note').value=item?.note||'';
+  $('context').checked=item?.context??true;
+  render();
+  notify('ready');
+}
+$('context').onchange=render;
+$('note').oninput=()=>{dirty=$('note').value!==(editing?.note||'');notify('ready')};
+function commit(list){
+  const serialized=kit.pack(list);
+  if(!memory){
+    try {
+      if(localStorage.getItem(KEY)!==stored){notify('overwrite');return false;}
+      localStorage.setItem(KEY,serialized);
+      stored=serialized;
+    }catch{warnMemory();}
+  }
+  items=list;
+  render();
+  return true;
+}
+$('save').onclick=()=>{
+  if(!current) return;
+  const item={...current,note:$('note').value,context:$('context').checked};
+  try {
+    const next=kit.merge([],kit.pack(editing?items.map(i=>i===editing?item:i):[item,...items]));
+    const match=next.find(i=>i.url===item.url && i.quote===item.quote && i.before===item.before &&
+      i.after===item.after && i.note===item.note && i.context===item.context);
+    if(commit(next)){
+      selectItem(match,count,unique,match);
+      notify(memory?'session':'saved');
+    }
+  } catch {notify('limit');}
+};
+function fillShelf(){
+  const list=$('items');
+  list.replaceChildren();
+  if(!items.length) list.textContent=t('blank');
+  for(const item of items){
+    const row=document.createElement('div');
+    const open=document.createElement('button');
+    open.className='openItem';
+    for(const [tag,text] of [['small',item.url],['strong',item.quote],['span',item.note]]){
+      const part=document.createElement(tag);
+      part.textContent=text;
+      open.append(part);
+    }
+    open.onclick=()=>{
+      if(dirty&&!confirm(t('replace')))return;
+      $('shelf').close();
+      if(studio) draw();
+      selectItem(item,0,false,item);
+    };
+    const remove=document.createElement('button');
+    remove.className='remove';
+    remove.textContent=t('remove');
+    remove.onclick=()=>{
+      if(confirm(t('confirm')) && commit(items.filter(i=>i!==item))){
+        if(item===editing){editing=null;render();}
+        fillShelf();
+        notify('removed');
+      }
+    };
+    row.append(open,remove);
+    list.append(row);
+  }
+}
+$('library').onclick=()=>{fillShelf();$('shelf').showModal();};
+for(const button of document.querySelectorAll('[data-close]')) button.onclick=()=>button.closest('dialog').close();
+$('import').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const file=$('file').files[0];
+  if(!file)return;
+  $('file').value='';
+  notify('importing');
+  try {
+    if(file.size>2000000)throw Error();
+    const text=await file.text();
+    const next=kit.merge(items,text);
+    const added=next.length-items.length;
+    if(commit(next))notify('imported',added);
+  }catch{notify('badFile');}
+};
+$('export').onclick=()=>{
+  const a=document.createElement('a');
+  a.download='LXQuoteSextant.json';
+  a.href=URL.createObjectURL(new Blob([kit.pack(items)],{type:'application/json'}));
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  notify('exported');
+};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('link').value);notify('copied');}
+  catch{$('link').focus();$('link').select();notify('manual');}
+};
+async function invoke(action,item){
+  try{
+    const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
+    if(tabId===undefined)tabId=tab.id;
+    if(tab.id!==tabId)throw Error();
+    const [{result}]=await chrome.scripting.executeScript({
+      target:{tabId},func:quoteEngine,args:[action,item?{url:item.url,quote:item.quote,before:item.before,after:item.after}:null]
+    });
+    return result;
+  }catch{return {code:'restricted'};}
+}
+$('locate').onclick=async()=>{
+  if(!current)return;
+  if(!studio){
+    const result=await invoke('locate',current);
+    count=result.count||0;
+    unique=result.unique;
+    render();
+    notify(result.code);
+    return;
+  }
+  if(current.url!==url){notify('different');return;}
+  try{
+    const hits=kit.matches(text,current), exact=hits.filter(h=>h.exact);
+    count=hits.length;
+    unique=exact.length===1;
+    render();
+    if(!count){notify('missing');return;}
+    if(count>1&&!unique){notify('ambiguous');return;}
+    const {start,end}=unique?exact[0]:hits[0];
+    draw(start,end);
+    $('paper').querySelector('mark').scrollIntoView({block:'nearest'});
+    notify('located');
+  }catch{notify('limit');}
+};
+$('clear').onclick=async()=>{
+  if(studio){draw();notify('cleared');}
+  else notify((await invoke('clear')).code);
+};
+// Only the self-contained edition has an editable local source.
+let text='',url='';
+function draw(a,b){
+  const paper=$('paper');
+  paper.replaceChildren();
+  if(a===undefined){paper.textContent=text;return;}
+  const mark=document.createElement('mark');
+  mark.textContent=text.slice(a,b);
+  paper.append(text.slice(0,a),mark,text.slice(b));
+  $('start').value=Array.from(text.slice(0,a)).length+1;
+  $('end').value=Array.from(text.slice(0,b)).length;
+}
+function choose(a,b){
+  if(a<0 || b>text.length || b<=a){notify('badRange');return;}
+  while(a<b && /\s/.test(text[a])) a++;
+  while(b>a && /\s/.test(text[b-1])) b--;
+  if(a>=b){notify('badRange');return;}
+  try{
+    const item={...kit.extract(text,a,b),url,note:'',context:true};
+    const hits=kit.matches(text,item);
+    if(dirty&&!confirm(t('replace')))return;
+    draw(a,b);
+    selectItem(item,hits.length,hits.filter(h=>h.exact).length===1);
+  } catch(error){notify(error.message==='empty'?'badRange':error.message);}
+}
+function loadSource(raw,address,sample){
+  url=address;
+  text=raw;
+  $('origin').textContent=url;
+  $('feature').hidden=!sample;
+  $('sample').disabled=sample;
+  $('start').max=$('end').max=Array.from(raw).length;
+  $('start').value=1;
+  $('end').value=Math.min(42,Number($('end').max));
+  if(sample){
+    const phrase='the tide had climbed three steps in a single hour';
+    const a=text.indexOf(phrase);
+    choose(a,a+phrase.length);
+  }else{
+    draw();
+    selectItem(null);
+    notify('choose');
+  }
+}
+function sample(){
+  if(dirty&&!confirm(t('replace')))return;
+  dirty=false;
+  loadSource('At first light, the keeper carried a brass ruler down to the landing. The sea was still, and a narrow band of salt traced the edge of the pier.\n\nBy six, the tide had climbed three steps in a single hour. A small blue boat now floated level with the gate.\n\nBack at the tower, she drew the water line in her notebook. Beside it she marked the hour, the wind and the height of the swell.',
+    'https://coast.example/field-notes/north-head',true);
+}
+function setupStudio(){
+  $('sample').onclick=sample;
+  $('install').onclick=()=>$('guide').showModal();
+  $('edit').onclick=()=>{
+    $('text').value=text;
+    $('address').value=url;
+    $('sourceError').dataset.key='';
+    $('sourceError').textContent='';
+    $('editor').showModal();
+  };
+  $('apply').onclick=()=>{
+    try{
+      const address=kit.base($('address').value);
+      const raw=$('text').value;
+      if(!raw.trim()||raw.length>100000)throw Error('badText');
+      if(dirty&&!confirm(t('replace')))return;
+      $('editor').close();
+      loadSource(raw,address,false);
+    }catch(error){
+      const code=error.message==='badUrl'?'badUrl':'badText';
+      $('sourceError').dataset.key=code;
+      $('sourceError').textContent=t(code);
+    }
+  };
+  $('adjust').onclick=()=>{
+    const a=$('start').valueAsNumber-1, b=$('end').valueAsNumber;
+    const chars=Array.from(text);
+    if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b>chars.length||a>=b){notify('badRange');return;}
+    choose(chars.slice(0,a).join('').length,chars.slice(0,b).join('').length);
+  };
+  for(const id of ['start','end']) $(id).onkeydown=e=>{if(e.key==='Enter')$('adjust').click()};
+  $('paper').onmouseup=()=>{
+    const selection=getSelection();
+    if(!selection.rangeCount || selection.isCollapsed)return;
+    const range=selection.getRangeAt(0);
+    if(!$('paper').contains(range.commonAncestorContainer))return;
+    const leading=new Range();
+    leading.selectNodeContents($('paper'));
+    leading.setEnd(range.startContainer,range.startOffset);
+    const a=leading.toString().length, b=a+range.toString().length;
+    selection.removeAllRanges();
+    choose(a,b);
+  };
+  sample();
+}
+async function init(){
+  translate(lang);
+  if(studio) setupStudio();
+  else{
+    notify('loading');
+    const result=await invoke('capture');
+    if(result.item)selectItem(result.item,result.count,result.unique);
+    else notify(result.code);
+  }
+  document.body.dataset.ready='yes';
+}
+init();
+</script>
+</body>
+</html>

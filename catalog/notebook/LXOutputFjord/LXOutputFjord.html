@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LwT87G5NEPox6REdLL+Kk/i5gkPET89Zdxpwd2QQ+90='; style-src 'unsafe-inline'; img-src data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXOutputFjord</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiM0MTQ1YWIiLz4KPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyIDEyaDd2NDBoLTd6bTEyIDBoMjd2OUgyNHptMCAxNGgxN3Y3SDI0eiIvPgo8cGF0aCBmaWxsPSIjYTVlZGU1IiBkPSJNMjQgNTBsMTAtMTEgNiA1IDEyLTE0djEyTDQxIDUzbC02LTUtNCA0aC03eiIvPgo8L3N2Zz4K">
+<style id="printStyles">body {margin:0;background:#edf0f5;color:#20273c}
+.paper {box-sizing:border-box;background:#fff;color:#1c263c;max-width:840px;margin:32px auto;
+  padding:48px 62px 64px;border-left:5px solid #494ba8;box-shadow:0 3px 15px #1c2a4912;
+  overflow-wrap:anywhere;font:17px/1.6 Georgia,"Times New Roman","Songti SC",SimSun,serif}
+.paper .block+.block {margin-top:21px}
+.paper h1,.paper h2,.paper h3,.paper h4,.paper h5,.paper h6 {break-after:avoid;line-height:1.18;margin:26px 0 10px;letter-spacing:-.018em}
+.paper h1 {font-size:2.28em;font-weight:600;color:#192441;margin:14px 0 12px}
+.paper h2 {font-size:1.5em;border-bottom:1px solid #d9deea;padding-bottom:9px}
+.paper h3 {font-size:1.18em}
+.paper h4,.paper h5,.paper h6 {font-size:1em}
+.paper .block>p:first-child:has(+h1) {font:700 .71em/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#484fa4;letter-spacing:.13em;text-transform:uppercase}
+.paper .block:first-child>:first-child {margin-top:0}
+.paper p {white-space:pre-wrap;margin:0 0 12px}
+.paper p:last-child {margin-bottom:0}
+.paper img {display:block;margin:14px auto;max-width:100%;height:auto;break-inside:avoid}
+.paper pre,.paper .run {font:14px/1.65 Consolas,"SFMono-Regular",monospace;margin:10px 0;white-space:pre-wrap;tab-size:4}
+.paper pre {padding:14px 18px;background:#f4f6f9;border-radius:4px}
+.paper .code {color:#35378a;background:#f3f3fd;border-left:3px solid #7779c8}
+.paper .err {color:#942b31;background:#fff4f3}
+.paper .run {font-size:13px;color:#454b8c}
+@media (max-width:760px) {.paper{padding:28px 24px;font-size:16px}}
+@page {margin:16mm}
+@media print {
+ body{background:white}
+ .paper {margin:0;padding:0;max-width:none;border:0;box-shadow:none;font-size:12pt}
+ .paper img {max-height:228mm;object-fit:contain}
+ .paper p,.paper pre {orphans:3;widows:3}
+ .paper pre {font-size:10pt}
+}
+</style>
+<style>* {box-sizing:border-box}
+:root {--ink:#202941;--muted:#58637a;--rule:#dde2ec;--indigo:#4145ab;--light:#eeeffc;--panel:clamp(380px,30vw,460px);font:14px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);scrollbar-color:#b5bdcf transparent}
+body {color:inherit}
+::selection {color:#16215e;background:#dce0ff}
+[hidden]{display:none!important}
+button {font:inherit;font-weight:600;color:inherit;cursor:pointer;background:transparent;border:1px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:7px;padding:7px 12px;min-height:34px;transition:background-color .12s}
+button:hover {background:#e6eaf6}
+button:active {background:#dce0f8}
+button:disabled {cursor:default;opacity:.52}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible {outline:3px solid #2665c4;outline-offset:1px}
+[tabindex]:focus-visible {outline-offset:-3px}
+h1,h2,h3,p {margin:0}
+h2 {font-size:18px;letter-spacing:-.025em;line-height:1.4}
+svg {width:18px;height:18px;flex:none;display:block}
+#app {display:grid;height:100vh;grid-template-rows:auto auto minmax(0,1fr) auto;container-type:inline-size}
+header,footer,#tools,#filebar,.flex,.zoom,.dialogHead,.languages,footer span {display:flex;align-items:center}
+header {gap:12px;padding:16px 25px;border-bottom:1px solid var(--rule);background:white;flex-wrap:wrap}
+header h1 {display:flex;align-items:center;gap:11px;font-size:21px;letter-spacing:-.6px;margin-right:17px}
+.spacer {flex:1}
+.primary {background:var(--indigo);color:#fff;padding:9px 17px}
+.primary:hover {background:#30348d}
+.outline {background:white;border-color:#cbd1df;padding:9px 15px}
+#open {color:#393e9e;border-color:#bdc2e7}
+.languages {padding:3px;background:#f0f2f7;border-radius:8px}
+.languages button {font-size:13px;min-height:30px;padding:4px 10px;color:var(--muted);border-radius:5px}
+.languages [aria-pressed=true] {color:#343996;background:white;box-shadow:0 1px 4px #19244124}
+.divider {height:22px;border-left:1px solid #d5dae4;margin:0 5px}
+.plain,.zoom button,[data-close] {color:#46526b;padding:7px}
+#help svg {width:21px;height:21px}
+#notice {grid-row:2;background:#e4f3ee;color:#12604b;padding:9px 26px;font-weight:600}
+#notice[role=alert],#skipped {background:#fff3e1;color:#80420b}
+#workspace {grid-row:3;display:grid;grid-template-columns:var(--panel) minmax(0,1fr);min-height:0}
+#panel,#sheet {display:flex;flex-direction:column;min-height:0;min-width:0}
+#panel {background:white;border-right:1px solid #d7ddea}
+#filebar,#tools {flex:none;min-height:62px;padding:10px 24px;gap:10px;border-bottom:1px solid var(--rule)}
+#filebar {background:#fbfcfe}
+#filebar>span {color:var(--indigo)}
+#filename {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:15px}
+#sample {color:#404499;background:#e9eafb;font-size:12px;min-height:27px;padding:3px 9px;margin-left:auto;white-space:nowrap}
+#sample:hover {background:#d8dbf9}
+.sidehead {padding:16px 22px 15px}
+.flex,.dialogHead,#tools {justify-content:space-between}
+.link {color:#44489e;min-height:32px;padding:4px 6px;gap:6px;font-size:13px}
+.link svg {width:16px;height:16px}
+#filters {margin-top:12px;display:flex;gap:4px;padding:4px;background:#f0f2f7;border-radius:8px}
+#filters button {flex:1;font-size:13px;white-space:nowrap;color:#525d73;padding:5px;gap:7px;border-radius:5px}
+#filters [aria-pressed=true] {background:white;box-shadow:0 1px 5px #29386a20;color:#383ea2}
+#filters span {font-weight:500;font-variant-numeric:tabular-nums;font-size:12px}
+.matrix {display:grid;grid-template-columns:minmax(0,1fr) 54px 54px 60px;align-items:center;padding:0 15px 0 22px}
+#columns {background:#f8f9fc;color:var(--muted);border-block:1px solid var(--rule);font-size:12px;font-weight:600;min-height:39px}
+#columns button {font-size:12px;gap:3px;padding:4px 1px;border-radius:4px}
+#columns button:hover {color:var(--indigo)}
+#rows {overflow:auto;min-height:0;flex:1;scrollbar-width:thin}
+.row {position:relative;min-height:64px;border-bottom:1px solid #e9ecf2}
+.row:hover,.row:focus-within {background:#f6f7fd}
+.row label {display:grid;place-content:center;min-height:46px;cursor:pointer}
+.row input {width:17px;height:17px;accent-color:var(--indigo);cursor:pointer;margin:0}
+.na {text-align:center;color:#8d97ac}
+.cell {padding:9px 0;text-align:left;justify-content:start;overflow:hidden;gap:11px;font-weight:600}
+.cell:hover {background:transparent;color:var(--indigo)}
+.idx {font:12px Consolas,monospace;color:#65718a;min-width:17px}
+.symbol {width:30px;height:30px;flex:none;border-radius:7px;background:#edeeff;color:#4a4fab;display:grid;place-content:center}
+.markdown,.raw {color:#25685f;background:#e0f3ef}
+.error {color:#ad421e;background:#ffede3}
+.blank {color:#5c6477;background:#edf0f5}
+.celltext {min-width:0;line-height:1.4}
+.celltext small {font-size:12px;font-weight:400;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--muted);margin-top:1px}
+#skipped {padding:10px 19px;font-size:13px}
+#tools {background:#f9fafd;border-color:#d9dfeb;flex-wrap:wrap;gap:5px}
+#tools .flex {gap:10px}
+#tools h2 {font-size:15px;letter-spacing:-.01em}
+#tools svg {color:#505c77}
+#tools .flex>span:first-child {color:#4e539e}
+#counter,#size {font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+#counter {margin-left:3px}
+.zoom button {min-width:32px;padding:5px}
+#zoom {min-width:59px;font-variant-numeric:tabular-nums;font-size:13px}
+#scroll,#printArea {background:#edf0f5;overflow:auto;padding:30px clamp(24px,4vw,68px) 48px;flex:1}
+#paper,#printArea .paper {margin:0 auto}
+#empty,.noRows {padding:52px 28px;text-align:center;color:#535d77}
+footer {grid-row:4;gap:28px;background:#fff;border-top:1px solid var(--rule);padding:10px 25px;color:var(--muted);font-size:13px}
+footer span {gap:8px}
+footer span:first-child {color:#1b6c5b;font-weight:600}
+footer svg {width:16px;height:16px}
+.caution svg {color:#98621a}
+#size {margin-left:auto;white-space:nowrap}
+dialog {color:inherit;border:0;border-radius:12px;padding:0;width:min(600px,92vw);max-height:90vh;box-shadow:0 14px 70px #151b3f44}
+dialog::backdrop {background:#141a345c}
+.dialogHead {padding:14px 22px;border-bottom:1px solid var(--rule);gap:12px;flex-wrap:wrap}
+#guideBody,#detail {padding:0 26px 26px;overflow-wrap:anywhere}
+#guideBody h3,#detail h3 {margin:21px 0 6px;font-size:15px}
+#guideBody p {color:#48536a}
+#detail pre {white-space:pre-wrap;background:#f3f5fa;padding:12px;max-height:38vh;overflow:auto}
+#detail img {max-width:100%}
+#proof {width:min(1050px,94vw);height:94vh;max-height:94vh}
+#proof[open] {display:flex;flex-direction:column}
+#proof>p {padding:12px 18px;font-size:13px;color:var(--muted);text-align:center}
+#app.focus #panel {display:none}
+#app.focus #workspace {grid-template-columns:1fr}
+@container (max-width:1140px) {
+ header {padding:10px 14px;gap:6px}
+ header h1 {font-size:18px;margin-right:3px;gap:7px}
+ .outline,.primary {padding:8px 10px}
+ #tools {padding-inline:15px}
+ #scroll {padding:22px}
+ #paper {padding:32px 34px;font-size:16px}
+ .matrix {padding-left:16px;padding-right:10px}
+ #counter {font-size:12px}
+}
+@container (max-width:959px) {
+ header {padding:8px 12px}
+ header h1 {font-size:17px}
+ .spacer,header .divider {display:none}
+ header button,.languages button {font-size:12px;padding:6px}
+ #workspace {grid-template-columns:340px minmax(0,1fr)}
+ .matrix {padding-left:11px;grid-template-columns:minmax(0,1fr) 47px 47px 52px}
+ #filebar,.sidehead {padding-inline:12px}
+ .cell {gap:6px}
+ #paper {padding:20px 16px;font-size:15px}
+ footer {padding:7px 12px;gap:14px;font-size:12px}
+ #scroll {padding:14px}
+}
+@container (max-width:750px) {
+ #workspace {display:block;overflow:auto}
+ #panel {height:max(360px,58vh);border-bottom:1px solid var(--rule)}
+ #sheet {height:max(430px,88vh)}
+ #help {margin-left:auto}
+ header {gap:4px}
+ footer {flex-wrap:wrap;gap:4px 12px}
+ .caution {order:3}
+}
+@media print {
+ #app {display:block;height:auto;container-type:normal}
+ #app header,#notice,#panel,#tools,footer,dialog[open],#empty {display:none!important}
+ #app #workspace,#sheet,#scroll {display:block;overflow:visible;height:auto;padding:0;background:white}
+ #app #paper {padding:0;margin:0;font-size:12pt;zoom:1!important}
+ body:has(#proof[open]) #app {display:none}
+ body:has(#proof[open]) #proof[open] {display:block!important;position:static;margin:0;padding:0;max-height:none;max-width:none;width:100%;height:auto;overflow:visible;box-shadow:none}
+ #proof::backdrop {background:none}
+ #proof .dialogHead,#proof>p {display:none}
+ #printArea {overflow:visible;padding:0;background:white}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9IiM0MTQ1YWIiLz4KPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyIDEyaDd2NDBoLTd6bTEyIDBoMjd2OUgyNHptMCAxNGgxN3Y3SDI0eiIvPgo8cGF0aCBmaWxsPSIjYTVlZGU1IiBkPSJNMjQgNTBsMTAtMTEgNiA1IDEyLTE0djEyTDQxIDUzbC02LTUtNCA0aC03eiIvPgo8L3N2Zz4K" alt="" width="35" height="35">LXOutputFjord</h1>
+  <input type="file" id="file" accept=".ipynb,.json" hidden>
+  <button id="open" data-icon="folder" data-t="open" class="outline"></button>
+  <div class="spacer"></div>
+  <div class="languages" role="group" data-label="languages">
+    <button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button>
+  </div>
+  <button id="help" data-icon="help" data-label="help" class="plain"></button>
+  <i class="divider"></i>
+  <button id="preview" data-icon="print" data-t="preview" class="outline"></button>
+  <button id="export" data-icon="save" data-t="export" class="primary"></button>
+</header>
+<div id="notice" hidden></div>
+<main id="workspace">
+  <aside id="panel" data-label="visibility">
+    <div id="filebar"><span data-icon="book"></span><b id="filename"></b><button id="sample"></button></div>
+    <div class="sidehead">
+      <div class="flex"><h2 data-t="visibility"></h2><button class="link" id="reset" data-t="reset" data-icon="reset"></button></div>
+      <div id="filters" role="group" data-label="filters">
+        <button id="all"></button><button id="errors"></button><button id="blank"></button>
+      </div>
+    </div>
+    <div id="columns" class="matrix"></div>
+    <div id="rows" tabindex="0" role="region" data-label="cells"></div>
+    <div id="skipped" hidden></div>
+  </aside>
+  <section id="sheet">
+    <div id="tools">
+      <div class="flex"><span data-icon="page"></span><h2 data-t="report"></h2><span id="counter"></span></div>
+      <div class="zoom">
+        <button id="zoomOut" data-icon="minus" data-label="smaller"></button>
+        <button id="zoom" data-label="normal">100%</button>
+        <button id="zoomIn" data-icon="plus" data-label="larger"></button>
+        <i class="divider"></i>
+        <button id="focus" data-icon="expand" data-label="focus"></button>
+      </div>
+    </div>
+    <div id="scroll" role="region" tabindex="0" data-label="report">
+      <article class="paper" id="paper"></article>
+      <div id="empty" hidden></div>
+    </div>
+  </section>
+</main>
+<footer><span data-icon="shield" data-t="offline"></span><span class="caution" data-icon="alert" data-t="privacy"></span><span id="size"></span></footer>
+</div>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="dialogHead"><h2 id="guideTitle" data-t="help"></h2><button data-close data-icon="close" data-label="close"></button></div>
+  <div id="guideBody"></div>
+</dialog>
+<dialog id="inspect" aria-labelledby="cellTitle">
+  <div class="dialogHead"><h2 id="cellTitle"></h2><button data-close data-icon="close" data-label="close"></button></div>
+  <div id="detail"></div>
+</dialog>
+<dialog id="proof" aria-labelledby="proofTitle">
+  <div class="dialogHead">
+    <button data-close data-icon="back" data-t="back" class="link"></button>
+    <h2 id="proofTitle" data-t="preview"></h2>
+    <button id="print" data-icon="print" data-t="print" class="primary"></button>
+  </div>
+  <div id="printArea" role="region" tabindex="0" data-label="preview"><article class="paper"></article></div>
+  <p data-t="printNote"></p>
+</dialog>
+<script>
+'use strict';
+// The browser and the Node tests share this module. Nothing in a notebook
+// is interpreted as markup, CSS, an address, an attribute or a command.
+const Fjord = (() => {
+  const MiB = 1048576, maxFile = 16*MiB, maxReport = 24*MiB;
+  const size = str => new TextEncoder().encode(str).length;
+  const fail = reason => { throw new Error(reason); };
+  const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  function lines(x) {
+    if (typeof x === 'string') return x;
+    if (Array.isArray(x) && x.every(v => typeof v === 'string')) return x.join('');
+    fail('format');
+  }
+  const escape = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+  const stripANSI = s => s.replace(/\x1b\[[0-9;:]*m/g,'');
+  function dimensions(type, bytes) {
+    const view = new DataView(bytes.buffer);
+    if (type === 'image/png') {
+      if (bytes.length < 45 || view.getUint32(0)!==0x89504e47 || view.getUint32(4)!==0x0d0a1a0a ||
+          view.getUint32(8)!==13 || view.getUint32(12)!==0x49484452) return;
+      let data = false;
+      for (let i=8; i+12<=bytes.length;) {
+        const length = view.getUint32(i), tag = view.getUint32(i+4);
+        if (tag === 0x6163544c) return; // acTL (animated PNG)
+        if (tag === 0x49444154) data = true;
+        i += 12+length;
+        if (tag === 0x49454e44 && length===0 && data && i===bytes.length)
+          return [view.getUint32(16),view.getUint32(20)];
+      }
+      return;
+    }
+    if (bytes.length<12 || view.getUint16(0)!==0xffd8 || view.getUint16(bytes.length-2)!==0xffd9) return;
+    // Locate baseline or progressive JPEG frame header before scan data.
+    for (let i=2; i+8<bytes.length;) {
+      if (bytes[i++]!==255) return;
+      while (bytes[i]===255) i++;
+      const tag = bytes[i++], length = view.getUint16(i);
+      if (length<2 || i+length>bytes.length || tag===218) return;
+      if ([192,193,194].includes(tag) && length>=8)
+        return [view.getUint16(i+5),view.getUint16(i+3)];
+      i += length;
+    }
+  }
+  async function image(type, value, budget, rasterize) {
+    try {
+      const raw = lines(value).replace(/[ \t\n\r]/g,'');
+      if (!raw || raw.length>4*MiB || raw.length%4 || /[^a-zA-Z0-9+/=]/.test(raw)) return;
+      const binary = atob(raw);
+      const bytes = Uint8Array.from(binary,c=>c.charCodeAt(0));
+      const [w,h] = dimensions(type,bytes) || [];
+      if (!w || !h || w>4096 || h>4096 || w*h>8000000 || w*h>budget.pixels || !budget.slots) return;
+      budget.pixels -= w*h;
+      budget.slots--;
+      const url = await rasterize(type,bytes,w,h);
+      if (!/^data:image\/(png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(url) || url.length>budget.bytes) return;
+      budget.bytes -= url.length;
+      return {url};
+    } catch { return; } // allow a text/plain fallback
+  }
+  async function read(raw, rasterize) {
+    if (size(raw)>maxFile) fail('size');
+    let doc;
+    try { doc = JSON.parse(raw); } catch { fail('json'); }
+    if (doc?.nbformat!==4 || !Array.isArray(doc.cells)) fail('format');
+    if (doc.cells.length>1000) fail('limit');
+    const cells=[], budget={pixels:20000000,slots:100,bytes:20*MiB};
+    let total=0;
+    for (const item of doc.cells) {
+      const kind=item?.cell_type;
+      if (!['code','markdown','raw'].includes(kind)) fail('format');
+      const source=lines(item.source);
+      const code=kind==='code';
+      const outputs=code && item.outputs!==undefined ? item.outputs : [];
+      if (!Array.isArray(outputs)) fail('format');
+      total+=outputs.length;
+      if (total>3000) fail('limit');
+      const run = code && Number.isSafeInteger(item.execution_count) && item.execution_count>=0 ? item.execution_count : null;
+      const parts=[];
+      let error=false, skipped=0;
+      for (const o of outputs) {
+        if (!record(o)) fail('format');
+        let part;
+        switch (o.output_type) {
+          case 'stream':
+            part={text:stripANSI(lines(o.text))};
+            if (o.name==='stderr') error=true;
+            break;
+          case 'error': {
+            error=true;
+            const trace=o.traceback;
+            if (trace!==undefined && (!Array.isArray(trace) || trace.some(v=>typeof v!=='string'))) fail('format');
+            const message = [lines(o.ename??''),lines(o.evalue??'')].filter(Boolean).join(': ');
+            part={text:stripANSI(trace?.length?trace.join('\n'):message)};
+            break;
+          }
+          case 'execute_result':
+          case 'display_data': {
+            const data=o.data;
+            if (!record(data)) fail('format');
+            let dropped=Object.keys(data).some(k=>!['image/png','image/jpeg','text/plain'].includes(k));
+            for (const type of ['image/png','image/jpeg']) {
+              if (!(type in data)) continue;
+              part=await image(type,data[type],budget,rasterize);
+              if (part) break;
+              dropped=true;
+            }
+            if (!part && 'text/plain' in data) part={text:stripANSI(lines(data['text/plain']))};
+            if (dropped || !part) skipped++;
+            break;
+          }
+          default: skipped++;
+        }
+        if (part && (part.url || part.text.trim())) parts.push(part);
+      }
+      const blank=!source.trim() && !parts.length && !skipped && !error;
+      const can={code:code && !!source.trim(),run:run!==null && !blank,output:code?!!parts.length:!!source.trim()};
+      cells.push({kind,source,run,parts,skipped,error,blank,can,index:cells.length,
+        show:{code:false,run:false,output:can.output && !error}});
+    }
+    return cells;
+  }
+  function filter(cells, key) {
+    return cells.filter(c=>key==='errors'?c.error:key==='blank'?c.blank:true);
+  }
+  function prose(s) {
+    // Only ATX headings become markup. Keep the remainder as literal text.
+    if (s.length>100000) return '<p>'+escape(s)+'</p>';
+    const lines=s.split(/\r?\n/);
+    if (lines.length>1000) return '<p>'+escape(s)+'</p>';
+    const blocks=[], paragraph=[];
+    function flush() {
+      if (paragraph.length) blocks.push('<p>'+escape(paragraph.join('\n'))+'</p>');
+      paragraph.length=0;
+    }
+    for (const line of lines) {
+      const match=/^(#{1,6})[ \t]+(.+)$/.exec(line);
+      if (match) {
+        flush();
+        const tag='h'+match[1].length;
+        blocks.push('<'+tag+'>'+escape(match[2])+'</'+tag+'>');
+      } else if (!line.trim()) flush();
+      else paragraph.push(line);
+    }
+    flush();
+    return blocks.join('');
+  }
+  function fragment(c, zh) {
+    let body='';
+    if (c.show.run && c.run!==null) body+='<div class="run">'+(zh?'运行号':'Run')+' ['+c.run+']</div>';
+    if (c.show.code) body+='<pre class="code"><code>'+escape(c.source)+'</code></pre>';
+    if (c.show.output) {
+      if (c.kind==='markdown') body+=prose(c.source);
+      if (c.kind==='raw') body+='<pre>'+escape(c.source)+'</pre>';
+      if (c.kind==='code') for (const part of c.parts) {
+        if (part.url) body+='<img alt="'+(zh?'笔记本输出图':'Notebook figure')+'" src="'+part.url+'">';
+        else body+='<pre class="'+(c.error?'err':'result')+'">'+escape(part.text)+'</pre>';
+      }
+    }
+    return body?'<div class="block">'+body+'</div>':'';
+  }
+  function report(cells,lang,css) {
+    const zh=lang==='zh-CN';
+    const fragments=cells.map(c=>fragment(c,zh));
+    const count=fragments.filter(Boolean).length;
+    const html='<!doctype html>\n<html lang="'+(zh?'zh-CN':'en')+'"><head><meta charset="utf-8">'+
+      '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">'+
+      '<title>'+(zh?'笔记本报告':'Notebook report')+'</title><style>'+css+'</style></head>'+
+      '<body><main class="paper">'+fragments.join('')+'</main></body></html>\n';
+    const bytes=size(html);
+    if (bytes>maxReport) fail('limit');
+    return {html,fragments,count,bytes};
+  }
+  return {read,report,filter,maxFile};
+})();
+if (typeof module!=='undefined') module.exports=Fjord;
+
+'use strict';
+// A fictional one-day station comparison. The preview goes through the same
+// notebook reader, raster checks and selection rules as a user-chosen file.
+function sample(zh) {
+  const c=document.createElement('canvas');
+  c.width=1440;c.height=650;
+  const ctx=c.getContext('2d');
+  ctx.scale(2,2);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,720,325);
+  const indigo='#454bb7',teal='#138477',ink='#38435e';
+  const names=zh?['外湾','内湾']:['Outer bay','Inner bay'];
+  function label(value,x,y,align='left',bold=false) {
+    ctx.fillStyle=ink;ctx.textAlign=align;
+    ctx.font=(bold?'600 ':'')+'14px "Segoe UI", "Microsoft YaHei", sans-serif';
+    ctx.fillText(value,x,y);
+  }
+  function line(x1,y1,x2,y2,col,w) {
+    ctx.strokeStyle=col;ctx.lineWidth=w;
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  }
+  label(zh?'水位（米）':'Water level (m)',0,21,'left',true);
+  [indigo,teal].forEach((color,k)=>{
+    const x=zh?546+90*k:468+127*k;
+    ctx.setLineDash(k?[5,3]:[]);
+    line(x,16,x+24,16,color,3);ctx.setLineDash([]);
+    label(names[k],x+32,21);
+  });
+  const x=t=>42+648*t/24, y=v=>272-v*69;
+  for(let i=0;i<=6;i++){
+    line(42,y(i/2),690,y(i/2),'#dce1ef',1);
+    label((i/2).toFixed(1),30,y(i/2)+4,'right');
+    label(String(i*4).padStart(2,'0')+':00',x(i*4),300,'center');
+  }
+  function tide(t,k) {
+    const phase=(t-4.2-k*1.25)*Math.PI/6.15;
+    return 1.5+(k?.74:1.11)*Math.cos(phase)+.16*Math.sin((t-2)*Math.PI/12)+.07*Math.sin(2*phase);
+  }
+  const series=[0,1].map(k=>Array.from({length:241},(_,i)=>tide(i/10,k)));
+  [indigo,teal].forEach((col,k)=>{
+    const curve=new Path2D();
+    series[k].forEach((v,i)=>curve.lineTo(x(i/10),y(v)));
+    ctx.strokeStyle=col;ctx.lineWidth=3.1;ctx.lineJoin='round';ctx.lineCap='round';
+    ctx.setLineDash(k?[7,6]:[]);ctx.stroke(curve);ctx.setLineDash([]);
+    curve.lineTo(x(24),y(0));curve.lineTo(x(0),y(0));curve.closePath();
+    const shade=ctx.createLinearGradient(0,48,0,277);
+    shade.addColorStop(0,col+'28');shade.addColorStop(1,col+'03');
+    ctx.fillStyle=shade;ctx.fill(curve);
+    for(let t=0;t<=24;t+=2) {
+      ctx.beginPath();ctx.arc(x(t),y(series[k][t*10]),3.5,0,Math.PI*2);
+      ctx.fillStyle='#fff';ctx.fill();ctx.lineWidth=2;ctx.stroke();
+    }
+  });
+  const markdown=source=>({cell_type:'markdown',source});
+  const code=(execution_count,source,...outputs)=>({cell_type:'code',execution_count,source,outputs});
+  const summary=series.map((values,i)=>{
+    const lo=Math.min(...values),hi=Math.max(...values);
+    return (zh?names[i]+'       ':names[i].padEnd(16))+[lo,hi,hi-lo].map(v=>v.toFixed(2).padStart(9)).join('');
+  });
+  return JSON.stringify({nbformat:4,nbformat_minor:4,metadata:{},cells:[
+    markdown(zh?'海岸观测   /   2026 年 6 月\n# 奥尔德湾的潮汐变化\n两处模拟观测站记录了 24 小时内的水位变化。内湾的潮差较小，到达高潮的时间也较晚。':
+      'Coastal observations   /   June 2026\n# Tides in Alder Sound\nA 24-hour comparison of two simulated tide gauges. The inner bay has a smaller tidal range and reaches high water later than the outer bay.'),
+    code(1,'fig, ax = plot_tides(outer_bay, inner_bay)\nax.set_ylabel("Water level (m)")\nfig.show()',
+      {output_type:'display_data',data:{'image/png':c.toDataURL().split(',')[1]}}),
+    markdown(zh?'## 观测站汇总\n下表给出了每处观测站的最低水位、最高水位与潮差，单位为米。':
+      '## Station summary\nMinimum and maximum water levels and the tidal range at each station, in metres.'),
+    code(2,'print(station_summary(levels))',{output_type:'stream',name:'stdout',text:[
+      zh?'观测站         最低     最高     潮差':'Station           Minimum  Maximum    Range',...summary].join('\n')}),
+    markdown(zh?'## 采样说明\n每 6 分钟生成一个模拟读数，图中的圆点间隔为两小时。':
+      '## Sampling notes\nThe simulation uses six-minute intervals. Open circles mark every two hours.'),
+    code(3,'print(len(levels))',{output_type:'execute_result',data:{'text/plain':'241'}}),
+    code(4,'compare_wind(levels)',{output_type:'error',ename:'ValueError',evalue:zh?'缺少模拟风速序列':'No simulated wind series available'}),
+    code(null,''),
+    markdown(zh?'本例仅用于演示，所有读数均为合成数据。':'Illustrative data only. All readings in this report are synthetic.')
+  ]});
+}
+
+'use strict';
+const $=id=>document.getElementById(id);
+const key='LXOutputFjord.language';
+let lang='en';
+try { if(localStorage.getItem(key)==='zh-CN') lang='zh-CN'; } catch {}
+const words={
+  open:['Open notebook','打开笔记本'],languages:['Language','界面语言'],help:['How to use','使用说明'],
+  export:['Export HTML','导出 HTML'],preview:['Print preview','打印预览'],print:['Print','打印'],back:['Back to editing','返回编辑'],
+  visibility:['Cell visibility','单元可见性'],filters:['Filter the list only','仅筛选左侧列表'],reset:['Reset','恢复默认'],
+  cells:['Notebook cells','笔记本单元'],report:['Report preview','报告预览'],smaller:['Zoom out','缩小'],larger:['Zoom in','放大'],
+  normal:['Reset zoom','恢复原始缩放'],focus:['Expand preview','展开预览'],collapse:['Show cell list','显示单元列表'],
+  offline:['Offline · Local only','离线 · 仅在本机处理'],privacy:['Outputs can reveal private data or code. Review them before sharing.','输出可能含有隐私信息或代码，分享前请逐项检查。'],
+  close:['Close','关闭'],printNote:['Check page breaks in the print dialog. Turn off browser headers and footers to omit local paths.','请在打印对话框中核对分页，关闭浏览器页眉和页脚可避免打印本地路径。'],
+  all:['All cells','全部'],errors:['Errors','报错'],blank:['Blank','空白'],sample:['Sample','示例'],loadSample:['Load sample','载入示例'],
+  reload:['Reload the sample and reset selections','重新载入示例并重置选择'],
+  confirm:['Replace this draft with the sample? Your file will stay unchanged.','用示例替换当前草稿？原文件不会改变。'],
+  code:['Code','代码'],run:['Run #','运行号'],output:['Output','输出'],cell:['Cell','单元'],
+  bulk:['Toggle this column for listed cells','切换列表中这一列的可见性'],inspect:['Inspect cell','查看单元'],
+  raw:['Raw text','原始文本'],markdown:['Markdown','文稿'],error:['Error','报错'],emptyCell:['Empty cell','空白单元'],
+  noResults:['No output','无输出'],text:['Plain text','纯文本'],image:['Image','图片'],notes:['Text','正文'],
+  noMatch:['No matching cells. Choose All cells to see the full list.','无匹配项。选择“全部”查看完整列表。'],
+  none:['This notebook has no cells. Open another notebook or load the sample.','这个笔记本没有单元。请打开其他文件或载入示例。'],
+  noReport:['Nothing selected. Check a box in the cell list to include content.','尚未选择内容。在左侧勾选要保留的内容。'],
+  noContent:['No supported content in this cell.','此单元没有可显示的内容。'],
+  skipped:['Outputs with omitted formats or invalid images: {n}. See Help for limits.','有 {n} 项输出含跳过的格式或无效图片。限制详见使用说明。'],
+  total:['{n} of {m} cells','已选 {n} / {m} 个单元'],loading:['Reading locally…','正在本机读取…'],
+  json:['Cannot read UTF-8 JSON. Choose a valid .ipynb file.','无法读取 UTF-8 JSON，请选择有效的 .ipynb 文件。'],
+  format:['Invalid notebook structure. Choose an nbformat 4 file.','文件结构不正确，请选择 nbformat 4 笔记本。'],
+  size:['File exceeds 16 MiB. Reduce the notebook size and try again.','文件超过 16 MiB，请缩减笔记本后重试。'],
+  limit:['Size or count limit exceeded. Reduce the notebook or selection. See Help for limits.','超出大小或数量限制。请精简笔记本或减少勾选项，限制详见使用说明。'],
+  io:['Could not read the file. Reopen it or try another notebook.','读取文件失败。请重新打开或换一个笔记本。'],
+  resetDone:['Default visibility restored.','已恢复默认可见性。'],opened:['Notebook loaded. Review the selected outputs.','笔记本已载入。请检查勾选的输出。'],
+  exported:['HTML download started. Check your browser’s downloads.','已发起 HTML 下载，请查看浏览器的下载列表。'],
+  saved:['Language changed for this session. Storage is unavailable.','存储不可用，语言切换只在本次会话生效。'],
+  help1:['1. Open a local notebook','1. 打开本机笔记本'],
+  tip1:['Choose a UTF-8 .ipynb file in nbformat 4. Opening another file replaces this draft. Your original file stays unchanged. Only your language choice is saved locally.','选择 UTF-8 编码的 nbformat 4 格式 .ipynb 文件。打开其他文件会替换当前草稿，原文件保持不变。本机仅保存语言偏好。'],
+  help2:['2. Choose what readers see','2. 选择要展示的内容'],
+  tip2:['Select a cell name to inspect it. Check Code, Run # or Output to include that part. Output also controls prose. Column headings toggle the listed cells. Filters only narrow the list. Errors include stderr. Blank cells have no source or substantive output. Reset hides code, run numbers and outputs of error cells.','点击单元名称查看内容。勾选代码、运行号或输出即可保留对应部分，正文也由输出列控制。点击列名可批量切换当前列表。筛选仅影响列表。报错含标准错误流，空白指没有源码和实质输出。恢复默认会隐藏代码、运行号和报错单元的输出。'],
+  help3:['3. Review, print or export','3. 预览、打印或导出'],
+  tip3:['Only selected content enters the static HTML. A traceback or plot may repeat hidden code or show private information. Review every included result. Print preview shows the continuous draft. Your browser determines pagination.','独立 HTML 仅包含已选内容。回溯信息或图表可能重复隐藏代码或泄露隐私，请逐项检查。打印预览显示连续文稿，实际分页由浏览器决定。'],
+  help4:['Supported content and limits','内容与大小限制'],
+  tip4:['Text and simple Markdown headings, plain output, PNG and JPEG only. No execution, linked media, HTML formatting, widgets or SVG. One image per output, with plain text as fallback. Oversized or unreadable images are skipped.','仅保留文本、简单的 Markdown 标题、纯文本输出、PNG 和 JPEG。不会运行代码，不加载链接媒体、HTML 排版、组件或 SVG。每条输出优先选一张图片，失败时尝试纯文本。过大或不可读的图片会跳过。'],
+  limits:['Input up to 16 MiB, 1,000 cells and 3,000 outputs. Images up to 3 MiB, 4,096 px per side and 8 MP each. Decode budget of 100 images and 20 MP, with 20 MiB of encoded images. HTML up to 24 MiB.','输入最大 16 MiB、1,000 个单元和 3,000 项输出。单图最大 3 MiB、单边 4,096 像素、800 万像素。最多尝试解码 100 张、累计 2,000 万像素，重编码后图片共 20 MiB。HTML 最大 24 MiB。']
+};
+const t=(id,n,m)=>words[id][lang==='en'?0:1].replace('{n}',n).replace('{m}',m);
+const paths={
+ folder:'M3 18V5h7l2 3h9v3M3 19l3-8h16l-3 8Z',
+ print:'M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1',
+ save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.2c-1.5 1-2 1.2-2 2.8M12 17h.01',
+ book:'M5 3h15v18H5zM9 3v18M3 7h3M3 12h3M3 17h3M12 8h5',
+ page:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h5',
+ shield:'M12 2 4 5v6q0 6 8 11 8-5 8-11V5zM8.5 11.5l2.5 2.5 5-5',
+ alert:'M12 3 2 21h20zM12 9v5m0 3v.1',
+ reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+ focus:'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',collapse:'M10 4v6H4m10-6v6h6M4 14h6v6m4 0v-6h6',
+ plus:'M5 12h14M12 5v14',minus:'M5 12h14',close:'M5 5l14 14M5 19 19 5',back:'M20 12H4m7-7-7 7 7 7',
+ code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',markdown:'M4 8V5h16v3M12 5v14m-4 0h8',
+ raw:'M4 6h16M4 12h16M4 18h10',error:'M12 6v8m0 3v.1M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0',
+ blank:'M4 8V4h4m8 0h4v4m0 8v4h-4m-8 0H4v-4'
+};
+function icon(name){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.85,'stroke-linejoin':'round','stroke-linecap':'round','aria-hidden':'true'}))svg.setAttribute(k,v);
+  const path=document.createElementNS(svg.namespaceURI,'path');
+  path.setAttribute('d',paths[name]);svg.append(path);return svg;
+}
+function make(tag,cls,text){
+  const node=document.createElement(tag);
+  if(cls)node.className=cls;
+  if(text!==undefined)node.textContent=text;
+  return node;
+}
+function label(el,text){el.title=text;el.setAttribute('aria-label',text)}
+const columns=['code','run','output'];
+let cells=[],filename='',demo=true,filter='all',scale=100,draft,noticeTimer;
+const style=$('printStyles').textContent;
+function notice(id='',error=false){
+  clearTimeout(noticeTimer);
+  const el=$('notice');
+  el.hidden=!id;el.setAttribute('role',error?'alert':'status');
+  el.textContent=id?t(id):'';el.dataset.message=id;
+  if(!error && id && id!=='loading')noticeTimer=setTimeout(()=>notice(),4500);
+}
+
+async function rasterize(type,bytes,w,h){
+  const bitmap=await createImageBitmap(new Blob([bytes],{type}));
+  try {
+    if(bitmap.width*bitmap.height!==w*h) throw Error('dimensions');
+    const canvas=document.createElement('canvas');canvas.width=bitmap.width;canvas.height=bitmap.height;
+    canvas.getContext('2d').drawImage(bitmap,0,0);
+    return canvas.toDataURL(type,.96);
+  } finally { bitmap.close(); }
+}
+function describe(c){
+  if(c.blank)return t('emptyCell');
+  if(c.error)return t('error');
+  if(c.kind!=='code'){
+    const start=c.source.slice(0,400).trim();
+    return start.match(/^#{1,6}[ \t]+(.+)/m)?.[1] || start.split('\n')[0] || t('notes');
+  }
+  const pic=c.parts.find(p=>p.url);
+  if(pic)return (pic.url.startsWith('data:image/png')?'PNG':'JPEG')+' · '+t('image');
+  return t(c.parts.length?'text':'noResults');
+}
+function inspect(c){
+  $('cellTitle').textContent=t('cell')+' '+(c.index+1)+' · '+t(c.kind);
+  const detail=$('detail');detail.replaceChildren();
+  if(c.run!==null)detail.append(make('h3','',t('run')+' '+c.run));
+  if(c.source.trim())detail.append(make('h3','',t(c.kind==='code'?'code':'notes')),make('pre','',c.source));
+  if(c.parts.length)detail.append(make('h3','',t('output')));
+  for(const p of c.parts){
+    if(p.url){const img=make('img');img.src=p.url;img.alt=t('image');detail.append(img)}
+    else detail.append(make('pre','',p.text));
+  }
+  if(!detail.childElementCount)detail.append(make('p','',t('noContent')));
+  $('inspect').showModal();$('inspect').scrollTop=0;
+}
+function renderReport(){
+  const paper=$('paper');
+  try {draft=Fjord.report(cells,lang,style)}
+  catch {draft=null}
+  const count=draft?.count||0;
+  $('counter').textContent=t('total',count,cells.length);
+  $('size').textContent=count?'HTML · '+(draft.bytes/1024).toFixed(1)+' KiB':'';
+  $('export').disabled=$('preview').disabled=!count;
+  $('empty').hidden=!!count;paper.hidden=!count;
+  $('empty').textContent=t(!draft?'limit':cells.length?'noReport':'none');
+  // The only markup sink receives the escaped, fixed-tag report fragments.
+  paper.innerHTML=draft?draft.fragments.join(''):'';
+}
+function renderRows(){
+  const list=Fjord.filter(cells,filter);
+  const rows=$('rows'),pos=rows.scrollTop;
+  for (const name of ['all','errors','blank']){
+    const b=$(name);b.setAttribute('aria-pressed',filter===name);
+    b.replaceChildren(t(name),make('span','',Fjord.filter(cells,name).length));
+  }
+  const head=$('columns');head.replaceChildren(make('span','',t('cell')));
+  for(const name of columns){
+    const b=make('button','',t(name));b.title=t('bulk');b.setAttribute('aria-label',t(name)+' · '+t('bulk'));
+    const group=list.filter(c=>c.can[name]);
+    b.disabled=!group.length;
+    b.onclick=()=>{
+      const enable=!group.every(c=>c.show[name]);
+      for(const c of group){
+        c.show[name]=enable;
+        $('i'+c.index+'-'+name).checked=enable;
+      }
+      notice();renderReport();
+    };
+    head.append(b);
+  }
+  const frag=document.createDocumentFragment();
+  for(const c of list){
+    const row=make('div','row matrix');
+    const type=c.blank?'blank':c.error?'error':c.kind;
+    const cell=make('button','cell'),symbol=make('span','symbol '+type);
+    symbol.append(icon(type));
+    const info=make('span','celltext',t(c.kind));info.append(make('small','',describe(c)));
+    cell.append(make('span','idx',String(c.index+1).padStart(2,'0')),symbol,info);
+    label(cell,t('inspect')+' '+(c.index+1)+' · '+t(c.kind)+' · '+describe(c));
+    cell.title=t('inspect')+' '+(c.index+1);cell.onclick=()=>inspect(c);
+    row.append(cell);
+    for(const name of columns){
+      if(!c.can[name]){row.append(make('span','na','–'));continue}
+      const area=make('label'),input=make('input');
+      input.id='i'+c.index+'-'+name;input.type='checkbox';input.checked=c.show[name];
+      label(input,t('cell')+' '+(c.index+1)+' · '+t(name)+(name==='run'?' '+c.run:''));
+      area.title=input.title;
+      input.onchange=()=>{
+        c.show[name]=input.checked;
+        notice();renderReport();
+        if(!draft?.fragments[c.index])return;
+        const n=draft.fragments.slice(0,c.index).filter(Boolean).length;
+        const block=$('paper').children[n],frame=$('scroll').getBoundingClientRect();
+        const bounds=block.getBoundingClientRect();
+        if(bounds.bottom<frame.top || bounds.top>frame.bottom-24)
+          $('scroll').scrollTop+=bounds.top-frame.top-24;
+      };
+      area.append(input);row.append(area);
+    }
+    frag.append(row);
+  }
+  if(!list.length)frag.append(make('p','noRows',t(cells.length?'noMatch':'none')));
+  rows.replaceChildren(frag);rows.scrollTop=pos;
+  const skipped=cells.reduce((n,c)=>n+c.skipped,0);
+  $('skipped').hidden=!skipped;$('skipped').textContent=t('skipped',skipped);
+}
+
+function translate(){
+  document.documentElement.lang=lang;
+  document.title='LXOutputFjord · '+t('report');
+  for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
+  for(const el of document.querySelectorAll('[data-icon]')){
+    if(!el.dataset.t)el.replaceChildren();
+    el.prepend(icon(el.dataset.icon));
+  }
+  for(const el of document.querySelectorAll('[data-label]'))label(el,t(el.dataset.label));
+  $('en').setAttribute('aria-pressed',lang==='en');$('zh').setAttribute('aria-pressed',lang==='zh-CN');
+  $('filename').textContent=$('filename').title=filename;
+  $('sample').textContent=t(demo?'sample':'loadSample');
+  label($('sample'),t(demo?'reload':'loadSample'));
+  $('guideBody').replaceChildren();
+  for(let i=1;i<=4;i++)$('guideBody').append(make('h3','',t('help'+i)),make('p','',t('tip'+i)));
+  $('guideBody').append(make('p','',t('limits')));
+  if(!$('notice').hidden)$('notice').textContent=t($('notice').dataset.message);
+  renderRows();renderReport();
+}
+function zoom(value){
+  scale=value;$('paper').style.zoom=value/100;
+  $('zoom').textContent=value+'%';$('zoomIn').disabled=value>=160;$('zoomOut').disabled=value<=70;
+}
+function focusMode(on){
+  $('app').classList.toggle('focus',on);
+  const el=$('focus'),id=on?'collapse':'focus';
+  el.dataset.icon=el.dataset.label=id;el.replaceChildren(icon(id));label(el,t(id));
+}
+const examples={};
+function demoCells(retain=false) {
+  return examples[lang].map((cell,i)=>({...cell,show:retain?cells[i].show:{...cell.show}}));
+}
+async function load(file){
+  const busy=['open','sample','reset','export','preview'];
+  document.body.dataset.ready='no';
+
+  busy.forEach(id=>$(id).disabled=true);
+  $('panel').inert=true;
+  if(file) notice('loading');
+  try{
+    if(file?.size>Fjord.maxFile)throw Error('size');
+    let raw,next;
+    if(file) {
+      const bytes=await file.arrayBuffer();
+      try{raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes)}
+      catch{throw Error('json')}
+      next=await Fjord.read(raw,rasterize);
+    } else {
+      if (!examples.en) {
+        examples.en=await Fjord.read(sample(false),rasterize);
+        examples['zh-CN']=await Fjord.read(sample(true),rasterize);
+      }
+      next=demoCells();
+    }
+    cells=next;filename=file?file.name:'alder-sound.ipynb';demo=!file;
+    filter='all';zoom(100);focusMode(false);$('rows').scrollTop=0;
+    notice(file?'opened':'');
+    translate();
+    $('scroll').scrollTop=0;
+    await Promise.all(Array.from($('paper').querySelectorAll('img'),img=>img.decode().catch(()=>{})));
+  }catch(e){
+    notice(['format','size','json','limit'].includes(e.message)?e.message:'io',true);
+  }finally{
+    $('panel').inert=false;
+    busy.forEach(id=>$(id).disabled=false);
+    $('preview').disabled=$('export').disabled=!draft?.count;
+    document.body.dataset.ready='yes';
+  }
+}
+function language(next,save=true){
+  lang=next;
+  let failed=false;
+  if(save)try{localStorage.setItem(key,next)}catch{failed=true}
+  const position=$('scroll').scrollTop;
+  if(demo && cells.length)cells=demoCells(true);
+  translate();$('scroll').scrollTop=position;
+  if(document.body.dataset.ready!=='yes')$('export').disabled=$('preview').disabled=true;
+  if(failed)notice('saved');
+}
+$('open').onclick=()=>$('file').click();
+$('file').onchange=()=>{
+  const file=$('file').files[0];$('file').value='';
+  if(file)load(file);
+};
+$('sample').onclick=()=>{if(!cells.length||confirm(t('confirm')))load(null)};
+$('en').onclick=()=>language('en');$('zh').onclick=()=>language('zh-CN');
+window.addEventListener('storage',e=>{if(e.key===key)language(e.newValue==='zh-CN'?'zh-CN':'en',false)});
+for(const name of ['all','errors','blank'])$(name).onclick=()=>{
+  filter=name;renderRows();$('rows').scrollTop=0;
+};
+$('reset').onclick=()=>{
+  for(const c of cells)c.show={code:false,run:false,output:c.can.output&&!c.error};
+  filter='all';renderRows();renderReport();notice('resetDone');
+};
+$('zoom').onclick=()=>zoom(100);
+$('zoomOut').onclick=()=>zoom(scale-10);$('zoomIn').onclick=()=>zoom(scale+10);
+$('focus').onclick=()=>focusMode(!$('app').classList.contains('focus'));
+$('help').onclick=()=>$('guide').showModal();
+for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
+$('preview').onclick=()=>{
+  const paper=$('paper').cloneNode(true);paper.removeAttribute('id');paper.removeAttribute('style');
+  $('printArea').replaceChildren(paper);$('proof').showModal();$('printArea').scrollTop=0;
+};
+$('proof').onclose=()=>$('printArea').replaceChildren();
+$('print').onclick=()=>window.print();
+$('export').onclick=()=>{
+  if(!draft?.count)return;
+  const link=make('a');
+  link.href=URL.createObjectURL(new Blob([draft.html],{type:'text/html;charset=utf-8'}));
+  link.download='report.html';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  notice('exported');
+};
+load(null);
+
+</script>
+</body></html>

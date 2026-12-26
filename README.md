@@ -1,14 +1,34 @@
 # Tools by xytlx
 
-**65 free, open-source tools** organized by task. Open a category for individual downloads, guides and source code. Each app starts in English and can switch to Simplified Chinese.
+**115 free, open-source tools** organized by task. Open a category to choose an individual download. Each app starts in English and offers Simplified Chinese.
 
-**[Get the 50-tool offline collection](https://github.com/xytlx/xytlx/releases/download/v1.1.0/xytlx-Tools-50.zip)** · [Release notes](https://github.com/xytlx/xytlx/releases/tag/v1.1.0) · [SHA-256 checksums](https://github.com/xytlx/xytlx/releases/download/v1.1.0/SHA256SUMS.txt)
+**[Download the 50 agent, browser and developer tools](https://github.com/xytlx/xytlx/releases/download/v1.2.0/xytlx-Agent-Web-50.zip)** · [Release notes](https://github.com/xytlx/xytlx/releases/tag/v1.2.0) · [Checksums](https://github.com/xytlx/xytlx/releases/download/v1.2.0/SHA256SUMS.txt)
 
-Extract the full ZIP and double-click **Open.html**. Search for a task, preview the interface or save favorites. The 15 earlier projects remain available individually below.
+[Get the earlier 50-tool collection](https://github.com/xytlx/xytlx/releases/download/v1.1.0/xytlx-Tools-50.zip) · [Earlier release notes](https://github.com/xytlx/xytlx/releases/tag/v1.1.0) · [All 115 tools A–Z](https://github.com/xytlx/xytlx/tree/main/catalog)
 
-![English offline directory with category filters and tool previews](collection/preview.png)
+Extract the entire ZIP and double-click **Open.html**. In the earlier collection, look inside the **LX-Tools** folder. Search by task to preview a tool. The other 15 projects are available individually.
 
-## Choose a task
+![Offline directory showing task filters, a searchable list and a real tool preview](advanced/preview.png)
+
+## Agents, browsers and development
+
+| Category | What you can do | Tools |
+| --- | --- | ---: |
+| [Agent context & preferences](https://github.com/xytlx/xytlx/tree/main/catalog/instructions) | Prepare project rules, skills and selected files for an assistant. | 5 |
+| [Agent task control](https://github.com/xytlx/xytlx/tree/main/catalog/agentops) | Keep a recovery copy, coordinate a queue and hear when a task finishes. | 3 |
+| [Session history & usage](https://github.com/xytlx/xytlx/tree/main/catalog/traces) | Review conversations, recorded file access and model usage. | 3 |
+| [MCP connections & tools](https://github.com/xytlx/xytlx/tree/main/catalog/mcpwork) | Map connections, prompts, code symbols and tool definitions. | 4 |
+| [Model requests & caching](https://github.com/xytlx/xytlx/tree/main/catalog/modelwork) | Prepare asynchronous batches and compare cached request prefixes. | 2 |
+| [Developer workspace](https://github.com/xytlx/xytlx/tree/main/catalog/codework) | Review patches, extension changes, editor rules and userscripts. | 4 |
+| [API collections & data](https://github.com/xytlx/xytlx/tree/main/catalog/apiwork) | Organize request collections and work with schemas and message formats. | 7 |
+| [Tabs & windows](https://github.com/xytlx/xytlx/tree/main/catalog/tabs) | Navigate related tabs, move them between windows and organize groups. | 5 |
+| [Browser reading & navigation](https://github.com/xytlx/xytlx/tree/main/catalog/webread) | Read pages, collect quotations, inspect documentation and adjust page controls. | 7 |
+| [Notebooks & Python](https://github.com/xytlx/xytlx/tree/main/catalog/notebook) | Convert scripts, manage scratch cells and share selected results. | 4 |
+| [Technical diagrams](https://github.com/xytlx/xytlx/tree/main/catalog/diagrams) | Draw sequences, components, activities, trees, data relationships and waveforms. | 6 |
+
+[Setup instructions](https://github.com/xytlx/xytlx/tree/main/advanced) explain the standalone tools, browser extensions, VS Code packages and local adapters.
+
+## Earlier tools
 
 | Category | What you can do | Tools |
 | --- | --- | ---: |
@@ -26,7 +46,7 @@ Extract the full ZIP and double-click **Open.html**. Search for a task, preview 
 | [Development tools](https://github.com/xytlx/xytlx/tree/main/catalog/dev) | Work with Git, editor fonts and settings. | 3 |
 | [Game library & mods](https://github.com/xytlx/xytlx/tree/main/catalog/games) | Compare game lists and plan mod tests with existing tools. | 3 |
 
-[Browse all 65 tools A–Z](https://github.com/xytlx/xytlx/tree/main/catalog) · [Separate plugin collection](https://github.com/xytlx/LXDSHPlugins) · [Repositories](https://github.com/xytlx?tab=repositories)
+[Browse all 115 tools A–Z](https://github.com/xytlx/xytlx/tree/main/catalog) · [Separate plugin collection](https://github.com/xytlx/LXDSHPlugins) · [Repositories](https://github.com/xytlx?tab=repositories)
 
 ## Download notes
 

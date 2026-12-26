@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LXVarTeasel</title>
+<style>:root {
+ color-scheme:dark;
+ --bg:#101316; --panel:#181c20; --raised:#20252a; --line:#30383f;
+ --soft:#282f35; --ink:#f1f5f7; --muted:#a5b0ba; --teal:#61e3c3;
+ --blue:#88b9ff; --gold:#f6c575; --red:#ff9b9e;
+ --mono:Consolas,"SFMono-Regular",Menlo,monospace;
+ font:14px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+ font-variant-numeric:tabular-nums;
+ background:var(--bg); color:var(--ink); scrollbar-color:#4a5965 var(--bg);
+}
+*{box-sizing:border-box}
+body{container-type:inline-size}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+::selection{background:#275962;color:white}
+button,input,select{font:inherit;color:inherit;min-width:0;caret-color:var(--teal)}
+button,select{cursor:pointer;border:1px solid #3c464e;background:var(--raised);border-radius:7px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;padding:0 14px;font-weight:550;white-space:nowrap}
+button:hover:not(:disabled),select:hover{background:#2a3339;color:#fff}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:2px solid #9ce9ff;outline-offset:2px;z-index:1}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+i{display:inline-flex;font-style:normal}
+.ico{width:17px;height:17px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.wrap{width:min(1600px,94%);margin:auto}
+header{background:#15191c;border-bottom:1px solid var(--soft)}
+.top,.tools,.langs,.brand,.actions,.heading,.offline,#demo,.panelhead,.bar,.tabs,.filters,.query,.foot,.keys,.note,.selected,.sizes,.status,.explain{display:flex;align-items:center}
+.top{min-height:64px;gap:18px;flex-wrap:wrap}
+.brand{font-weight:650;letter-spacing:-.55px;font-size:20px;gap:10px}
+.brand svg{display:block;width:37px;height:37px}
+.sub{padding-left:18px;border-left:1px solid #394048;color:var(--muted)}
+.tools,.actions{margin-left:auto;gap:10px;flex-wrap:wrap}
+.tools{gap:18px}
+.offline{gap:6px;color:#b1c1c6;font-size:13px}
+.offline .ico{color:var(--teal)}
+button.quiet,button.square,.tabs button,th button,.var,.langs button{background:transparent;border:0}
+.quiet{color:#c6d0d7;padding:0 9px}
+.langs{padding:3px;border-radius:8px;border:1px solid var(--line);background:#0e1114;gap:2px}
+.langs button{font-weight:500;min-height:28px;font-size:13px;padding:0 12px;color:var(--muted);border-radius:5px}
+.langs [aria-pressed=true]{color:var(--ink);background:#303840}
+.heading{margin:24px 0 19px;gap:13px;flex-wrap:wrap}
+h1{font-weight:600;font-size:27px;letter-spacing:-.8px;line-height:1.25}
+#demo{gap:6px;font-size:12px;color:#c4cfd9;padding:4px 8px;background:#20262d;border:1px solid #353f49;border-radius:6px}
+#demo .ico{width:14px;height:14px}
+.primary{background:var(--teal);border-color:transparent;color:#09261f;font-weight:650}
+.primary:hover:not(:disabled){background:#8ef0d4;color:#071d18}
+.actions button{min-height:38px}
+.sources{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:13px;align-items:center;margin-bottom:20px}
+.slot{padding:14px 18px;gap:14px;background:var(--panel);border:1px solid #353e46;border-radius:10px;justify-content:flex-start;min-width:0}
+.key{display:grid;place-items:center;font:600 18px var(--mono);border-radius:7px;width:38px;height:38px;flex:none}
+.a{color:var(--blue);--bar:#639eee}
+.b{color:var(--teal);--bar:#40cfae}
+.key.a{background:#20314a}
+.key.b{background:#143b35}
+.filename{font:600 15px/1.35 var(--mono);overflow:hidden;text-overflow:ellipsis;text-align:left}
+.filename small{display:block;font:400 13px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--muted);margin-top:3px;white-space:normal}
+.slot i{margin-left:auto;color:var(--muted)}
+.slot .ico{width:20px;height:20px}
+.square{width:30px;min-height:30px;color:var(--muted);padding:0}
+#swap{border:1px solid #384149;border-radius:50%;width:34px;min-height:34px}
+#swap .ico{width:19px;height:19px;color:#d0d9e4}
+#notice:not(:empty){padding:9px 13px;background:#15332e;color:#a3f5dd;border-radius:6px;margin:-6px 0 14px}
+#notice.error{background:#40272b;color:#ffd1ce}
+.work{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) clamp(332px,26vw,398px);align-items:start}
+section,aside,dialog{border:1px solid var(--line);background:var(--panel);border-radius:11px;min-width:0}
+.bar,.panelhead{min-height:62px;padding:0 18px;gap:12px;border-bottom:1px solid var(--line)}
+.bar{justify-content:space-between;flex-wrap:wrap;padding:9px 16px}
+.tabs{gap:3px;flex-wrap:wrap}
+.tabs button{min-height:32px;font-weight:500;font-size:13px;color:#bbc5ce;padding:0 9px;gap:6px;border-radius:6px}
+.tabs span{font:13px var(--mono);color:var(--muted)}
+.tabs [aria-pressed=true]{background:#1b3b35;color:var(--teal)}
+.tabs [aria-pressed=true] span{color:inherit}
+.filters{gap:10px}
+select,.query{background:#121619;border:1px solid #394249;min-height:34px;padding:0 10px;border-radius:6px;font-size:13px;color:#d9e1e7}
+select{max-width:164px}
+.query{gap:8px;color:var(--muted);max-width:190px}
+.query input{background:transparent;border:0;width:100%;padding:0;color:var(--ink);outline:none}
+.query input::placeholder{color:var(--muted)}
+.query:focus-within{outline:2px solid var(--teal)}
+.scroll{overflow:auto;max-height:max(480px,calc(100vh - 364px));scroll-padding-top:42px}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:800px;table-layout:fixed;text-align:left;white-space:nowrap}
+thead{position:sticky;top:0;z-index:2}
+th{background:var(--raised);font-size:12px;color:#b5c0cc;font-weight:500;height:40px}
+th,td{padding:0 10px;border-bottom:1px solid var(--soft)}
+th button{min-height:30px;padding:0;gap:4px;font-weight:550;font-size:13px}
+th .ico{width:14px;height:14px;color:#909eab}
+th [data-sort]:hover:not(:disabled){background:none}
+th:not([aria-sort="none"]) button,th:not([aria-sort="none"]) .ico{color:var(--teal)}
+.index{width:5%;text-align:center;font:13px var(--mono);color:#92a0ad}
+th:nth-child(2){width:22%}
+th:nth-child(3){width:13%}
+th:nth-child(4){width:11%}
+th:nth-child(5){width:21%}
+th:nth-child(6){width:14%}
+th:nth-child(7),td:nth-child(7){padding-left:20px}
+td{font:14px var(--mono);height:42px;color:#dbe2e9}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#20272c}
+tbody tr.chosen{background:#193633}
+tr.chosen .index,tr.chosen .var{color:#88f1d7}
+tr:last-child td{border-bottom:0}
+.var{display:block;font:600 14px var(--mono);color:#eef2f5;padding:0;max-width:100%;text-overflow:ellipsis;overflow:hidden;text-align:left}
+.var:hover:not(:disabled){background:none;text-decoration:underline;text-underline-offset:3px}
+.kind{color:#b4c9df}
+.num{text-align:right}
+td:nth-child(4),td:nth-child(6){overflow:hidden;text-overflow:ellipsis}
+td:nth-child(4){padding-left:3px}
+.meter{display:flex;align-items:center;text-align:right;justify-content:space-between;gap:10px}
+.meter span{flex:1;background:#30393f;border-radius:3px;max-width:100px;height:6px}
+.meter b{display:block;min-width:2px;height:100%;border-radius:3px;background:linear-gradient(90deg,#65a6ef,#50daba)}
+.gain,.added{color:var(--teal)}
+.loss,.removed{color:var(--red)}
+.changed{color:var(--gold)}
+.neutral,.same,.single{color:var(--muted)}
+.status{font:500 13px "Segoe UI",system-ui,sans-serif;gap:7px}
+.status .ico{width:16px;height:16px}
+.foot{font-size:12.5px;min-height:45px;gap:8px;padding:7px 18px;border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
+.view{margin-left:10px;border-left:1px solid #404851;padding-left:16px}
+.keys{margin-left:auto;gap:4px}
+.keys span{margin-left:4px}
+kbd{font:14px var(--mono);border:1px solid #46505b;border-radius:4px;min-width:20px;text-align:center;color:#c4d1dc;padding:1px}
+#empty{text-align:center;padding:60px 10px;color:var(--muted)}
+#reset{margin-top:16px}
+aside{position:sticky;top:12px}
+h2{font-size:16px;font-weight:600;letter-spacing:-.15px;margin-right:auto}
+.panelhead>i{color:var(--teal)}
+.panelhead .ico{width:19px;height:19px}
+.panelhead{gap:9px}
+#detail{padding:21px 20px 17px}
+.selected{gap:12px;justify-content:space-between;flex-wrap:wrap}
+h3{font:600 20px/1.25 var(--mono);overflow-wrap:anywhere;letter-spacing:-.45px}
+.sizes{justify-content:space-between;gap:10px;margin-top:25px;color:var(--muted);font-size:13px}
+.sizes strong{font:600 15px var(--mono)}
+.plot{display:flex;isolation:isolate;height:154px;position:relative;justify-content:space-evenly;gap:4px;margin:10px 0 16px}
+.plot:before{content:"";position:absolute;inset:32px 0 27px;background:repeating-linear-gradient(to top,#333c43 0 1px,transparent 1px 30px);z-index:-1;border-bottom:1px solid #46525e}
+.column{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:45%;font:600 13px var(--mono)}
+.column strong{height:27px;padding-top:9px}
+.shaft{display:flex;align-items:flex-end;width:64%;height:105px}
+.shaft div{width:100%;position:relative;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--bar),color-mix(in srgb,var(--bar) 40%,#20282e))}
+.shaft span{position:absolute;bottom:calc(100% + 6px);white-space:nowrap;left:50%;transform:translateX(-50%)}
+.field{display:grid;grid-template-columns:27% 1fr 1fr;gap:5px;align-items:center;border-top:1px solid var(--soft);min-height:39px;padding:7px 0}
+.field span,.labels{color:var(--muted);font-size:13px}
+.field div{text-align:right;overflow-wrap:anywhere;font:14px/1.4 var(--mono)}
+.field.labels{border-top:0;min-height:32px}
+.labels div{font-weight:600}
+.different div:last-child{color:var(--teal)}
+.explain,.note{color:var(--muted);gap:9px;font-size:13px;align-items:flex-start}
+.explain{margin-top:14px;padding-top:15px;border-top:1px solid var(--line);line-height:1.55}
+.explain .ico{margin-top:2px}
+.note{margin:15px 0 25px;flex-wrap:wrap}
+.note .ico{width:15px;height:15px;margin-top:2px}
+.placeholder{text-align:center;margin:55px auto;color:var(--muted)}
+dialog{width:min(620px,88vw);padding:0;color:var(--ink);box-shadow:0 22px 65px #0008}
+dialog::backdrop{background:#05080bbc}
+.body{padding:5px 24px 20px;color:#c9d3dc;line-height:1.6}
+.body p,.body li{margin:12px 0}
+.body ol{padding-left:20px}
+pre{background:#10161b;color:#93e6d6;padding:14px;border-radius:6px;overflow:auto}
+@container (max-width:1350px){
+ .wrap{width:96%}.work{gap:14px;grid-template-columns:minmax(0,1fr) 324px}
+ th,td{padding:0 7px}th:nth-child(7),td:nth-child(7){padding-left:12px}
+ .bar{padding:9px 12px;gap:6px}.tabs button{padding:0 6px}.query{max-width:148px}
+ #detail{padding:18px 16px}
+}
+@container (max-width:1150px){
+ .work{grid-template-columns:minmax(0,1fr)}
+ aside{position:static}.sub{display:none}
+ #detail{display:grid;grid-template-columns:40% 1fr;gap:10px 28px}
+ .selected,.explain{grid-column:1/-1}.sizes{margin-top:8px}
+ .plot{grid-area:3/1/4/2;margin:0}.fields{grid-area:2/2/4/3}
+ .placeholder{grid-column:1/-1}
+}
+@container (max-width:850px){
+ .wrap{width:94%}.tools,.top,.actions{gap:6px;flex-wrap:wrap}
+ .tools,.actions{margin-left:0}.top{padding:10px 0;justify-content:space-between}
+ .offline{display:none}.heading{gap:10px;margin:16px 0}
+ h1{font-size:23px}.slot{padding:10px;gap:8px}.slot i{display:none}
+ .sources{gap:7px}.tabs{gap:2px}.keys,.view{display:none}
+ .filename{font-size:13px}.key{width:28px;height:32px}.filters{max-width:100%}
+}
+@container (max-width:690px){
+ .sources{grid-template-columns:1fr;gap:4px}#swap{justify-self:center}
+ .slot{width:100%}.tools{width:100%;justify-content:space-between}
+ .actions button,.quiet{padding:0 8px}.actions{row-gap:8px}
+ #detail{display:block}.plot{margin:10px 0 18px}.selected{margin-bottom:16px}
+ .query{max-width:55%}.bar{gap:10px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#102b30"/>
+  <path d="M20 12h-8v40h8M44 12h8v40h-8" stroke="#62ebcf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path stroke="#84baff" d="M23 24h13" stroke-width="6" stroke-linecap="round"/>
+  <path stroke="#62ebcf" d="M23 39h18" stroke-width="6" stroke-linecap="round"/>
+</svg>
+</span>LXVarTeasel</div>
+  <span class="sub" data-i="sub"></span>
+  <div class="tools">
+   <span class="offline"><i data-icon="shield"></i><span data-i="offline"></span></span>
+   <button class="quiet" id="guide"><i data-icon="book"></i><span data-i="guide"></span></button>
+   <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="heading">
+  <h1 data-i="title"></h1><span id="demo"><i data-icon="flask"></i><span data-i="demo"></span></span>
+  <div class="actions">
+   <button class="quiet" id="sample"><i data-icon="flask"></i><span data-i="sample"></span></button>
+   <button id="clear" class="quiet"><i data-icon="clear"></i><span data-i="clear"></span></button>
+   <button id="export"><i data-icon="down"></i><span data-i="export"></span></button>
+   <button class="primary" id="open"><i data-icon="folder"></i><span data-i="open"></span></button>
+  </div>
+ </div>
+ <div class="sources">
+  <button class="slot" id="slotA"><span class="key a">A</span><span class="filename"></span><i data-icon="folder"></i></button>
+  <button id="swap" class="square"><i data-icon="swap"></i></button>
+  <button class="slot" id="slotB"><span class="key b">B</span><span class="filename"></span><i data-icon="folder"></i></button>
+ </div>
+ <input type="file" hidden multiple id="filePair" accept=".json,application/json">
+ <input type="file" hidden id="fileA" accept=".json,application/json">
+ <input type="file" hidden id="fileB" accept=".json,application/json">
+ <div id="notice" role="status"></div>
+ <div class="work">
+  <section id="list">
+   <div class="bar">
+    <div class="tabs"></div>
+    <div class="filters">
+     <label class="query"><i data-icon="search"></i><input id="search" type="search" autocomplete="off" spellcheck="false"></label>
+     <select id="types"></select>
+    </div>
+   </div>
+   <div class="scroll" tabindex="0" role="region" aria-labelledby="tableName">
+    <table>
+     <caption class="sr" id="tableName" data-i="table"></caption>
+     <thead><tr>
+      <th scope="col" class="index">#</th>
+      <th scope="col"><button data-sort="name"></button></th>
+      <th scope="col"><button data-sort="type"></button></th>
+      <th scope="col" class="num"><button data-sort="length"></button></th>
+      <th scope="col" class="size num"><button data-sort="bytes"></button></th>
+      <th scope="col" class="num"><button data-sort="delta"></button></th>
+      <th scope="col"><button data-sort="state"></button></th>
+     </tr></thead>
+     <tbody></tbody>
+    </table>
+   </div>
+   <div id="empty"><p></p><button id="reset" data-i="reset"></button></div>
+   <div class="foot">
+    <span id="range" aria-live="polite"></span>
+    <button class="square" id="prevPage"><i data-icon="left"></i></button>
+    <button class="square" id="nextPage"><i data-icon="right"></i></button>
+    <span class="view" data-i="view"></span>
+    <span class="keys"><kbd>↑</kbd><kbd>↓</kbd><span data-i="navigation"></span></span>
+   </div>
+  </section>
+  <aside aria-labelledby="detailTitle">
+   <div class="panelhead">
+    <i data-icon="inspect"></i><h2 id="detailTitle" data-i="detail"></h2>
+    <button id="previous" class="square"><i data-icon="up"></i></button>
+    <button id="next" class="square"><i data-icon="chev"></i></button>
+   </div>
+   <div id="detail" aria-live="polite"></div>
+  </aside>
+ </div>
+ <div class="note"><i data-icon="lock"></i><span data-i="hint"></span><span id="skipped" data-i="skip"></span></div>
+</main>
+<dialog aria-labelledby="guideTitle">
+ <div class="panelhead"><i data-icon="book"></i><h2 id="guideTitle" data-i="how"></h2><button id="close" class="square"><i data-icon="x"></i></button></div>
+ <div class="body">
+  <ol><li data-i="step1"></li><li><span data-i="step2"></span>
+  <pre>from snapshot import save
+
+rows = [1, 2]
+save({"rows": rows}, "before.json")
+rows.append(3)
+save({"rows": rows}, "after.json")</pre></li>
+  <li data-i="step3"></li></ol>
+  <p data-i="order"></p><p data-i="sampleHint"></p><p data-i="limitHelp"></p>
+  <p data-i="boundary"></p><p data-i="privacy"></p>
+ </div>
+</dialog>
+<script>
+'use strict';
+const core = (function(module){
+'use strict';
+// This exact module is also bundled into the offline page.
+const limit = 8 * 1024 * 1024;
+const scalar = ['NoneType','bool','int','float','complex'];
+const kinds = [...scalar,'str','bytes','bytearray','list','tuple','dict','set',
+  'frozenset','range','array.array','memoryview'];
+const fields = ['type','length','shape','bytes'];
+const count = n => Number.isSafeInteger(n) && n >= 0;
+const closed = (obj,keys) => obj !== null && typeof obj === 'object' &&
+  !Array.isArray(obj) && Object.keys(obj).length === keys.length &&
+  keys.every(k => Object.hasOwn(obj,k));
+
+function valid(r) {
+  if (!closed(r,['name',...fields]) || typeof r.name !== 'string' ||
+    !/^\p{ID_Start}\p{ID_Continue}{0,127}$/u.test(r.name) ||
+    !kinds.includes(r.type) || !count(r.bytes)) return false;
+  const dims = r.shape;
+  if (r.type === 'memoryview' || r.type === 'array.array') {
+    if (!Array.isArray(dims) || dims.length > 64 || !dims.every(count)) return false;
+    if (r.type === 'array.array' && dims.length !== 1) return false;
+    return dims.length === 0 ? r.length === null : dims[0] === r.length;
+  }
+  return dims === null && (scalar.includes(r.type) ? r.length === null : count(r.length));
+}
+
+function parse(text) {
+  if (typeof text !== 'string') throw Error('invalid');
+  if (text.length > limit || new TextEncoder().encode(text).length > limit) throw Error('limit');
+  let input;
+  try { input = JSON.parse(text); } catch { throw Error('invalid'); }
+  if (!closed(input,['format','skipped','variables']) || input.format !== 'lxvar/1' ||
+      !count(input.skipped) || !Array.isArray(input.variables)) throw Error('invalid');
+  if (input.variables.length + input.skipped > 10000) throw Error('limit');
+  const seen = new Set();
+  for (const r of input.variables) {
+    if (!valid(r) || seen.has(r.name)) throw Error('invalid');
+    seen.add(r.name);
+  }
+  return input;
+}
+
+function rows(a,b) {
+  const index = s => new Map((s?.variables || []).map(v=>[v.name,v]));
+  const left = index(a), right = index(b);
+  const names = new Set([...left.keys(), ...right.keys()]);
+  return [...names].sort().map(name=>{
+    const before = left.get(name) || null, after = right.get(name) || null;
+    const changed = before && after ? fields.filter(k =>
+      k === 'shape' ? JSON.stringify(before[k]) !== JSON.stringify(after[k]) :
+        before[k] !== after[k]) : [];
+    const state = !a || !b ? 'single' : !before ? 'added' : !after ? 'removed' :
+      changed.length ? 'changed' : 'same';
+    const delta = state === 'single' ? null : (after?.bytes ?? 0) - (before?.bytes ?? 0);
+    return {name,state,before,after,fields:changed,delta};
+  });
+}
+
+function compare(a,b) {
+  const list = rows(a,b);
+  const counts = {same:0,changed:0,added:0,removed:0};
+  for (const r of list) counts[r.state]++;
+  return {format:'lxvar-diff/1', counts, skipped:[a.skipped,b.skipped],
+    changes:list.filter(r=>r.state!=='same')};
+}
+
+function select(list,{query='',type='',state='',sort='name',desc=false}={}) {
+  const q = query.toLowerCase();
+  const view = list.filter(r => (!state || state===r.state) &&
+    (!type || r.before?.type===type || r.after?.type===type) &&
+    r.name.toLowerCase().includes(q));
+  const val = r => Object.hasOwn(r,sort) ? r[sort] : (r.after || r.before)[sort];
+  return view.sort((a,b)=>{
+    const x = val(a), y = val(b);
+    if (x === null || y === null) return Number(x===null)-Number(y===null);
+    return (desc ? -1 : 1) * ((x>y)-(x<y));
+  });
+}
+
+module.exports = {parse,rows,compare,select,limit};
+
+return module.exports;
+})({});
+const messages={
+  "en": {
+    "title": "Snapshot comparison",
+    "sub": "Python variable inspector",
+    "sample": "Load sample",
+    "demo": "Sample data",
+    "open": "Open snapshots",
+    "guide": "Capture guide",
+    "clear": "Clear",
+    "offline": "Offline",
+    "swap": "Swap A and B",
+    "export": "Export diff",
+    "expHelp": "Download all differences as JSON, regardless of filters",
+    "done": "Download requested for all differences, including hidden rows.",
+    "name": "Variable",
+    "number": "Row number",
+    "type": "Type",
+    "length": "Length",
+    "bytes": "Shallow size",
+    "shape": "Shape",
+    "delta": "Size change",
+    "state": "Status",
+    "all": "All",
+    "added": "Added",
+    "removed": "Removed",
+    "changed": "Changed",
+    "same": "Same",
+    "single": "Snapshot",
+    "search": "Find variable",
+    "types": "All types",
+    "filter": "Filter by type in A or B",
+    "detail": "Variable details",
+    "previous": "Previous variable",
+    "next": "Next variable",
+    "slotA": "Open baseline snapshot A",
+    "slotB": "Open comparison snapshot B",
+    "blankA": "Choose baseline JSON",
+    "blankB": "Choose comparison JSON",
+    "summary": "{count} variables · {skip} skipped",
+    "only": "Open the other snapshot to compare.",
+    "loaded": "Comparison ready",
+    "loading": "Reading local files…",
+    "empty": "Open one or two JSON snapshots to begin.",
+    "emptyFile": "No supported variables in these snapshots.",
+    "none": "No matching variables",
+    "reset": "Reset filters",
+    "invalid": "Cannot open this file. Choose UTF-8 JSON from snapshot.py. Your previous view is intact.",
+    "limit": "Choose up to two JSON files, each at most 8 MiB and 10,000 entries.",
+    "hint": "Metadata only. Matching rows can still hold different values.",
+    "order": "Select one file for A or two in A → B order. Use the arrows to swap.",
+    "show": "Showing {first}–{last} of {total}",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "shortcuts": "Select a row to inspect",
+    "navigation": "Navigate rows",
+    "unchanged": "Metadata matches",
+    "field": "Field",
+    "nobytes": "No size change",
+    "exact": "Bytes",
+    "inc": "increase",
+    "dec": "decrease",
+    "note": "Shallow size excludes referenced objects. Views exclude their backing buffer.",
+    "choose": "Compare two snapshots to export all differences.",
+    "skip": "Skipped entries are unnamed. A missing name may be unsupported.",
+    "close": "Close",
+    "how": "Capture your own snapshots",
+    "step1": "Extract LXVarTeasel-Adapter.zip. Put snapshot.py beside your notebook or script, in its current working directory.",
+    "step2": "Run this in your Python session. Replace the example with selected public names. Use new filenames for every run.",
+    "step3": "Open both JSON files here. Check the order, then select a row. Export diff includes all added, removed and changed rows, even when filtered.",
+    "boundary": "Exact built-ins only, plus array.array and memoryview. Private names, subclasses and other objects are skipped. Names, counts and sizes may be sensitive. No values are saved.",
+    "privacy": "Files stay in this tab. Only your language choice is stored locally.",
+    "limitHelp": "Use CPython 3.10 or later. Up to 10,000 entries and 8 MiB per file. Each file must use the lxvar/1 format.",
+    "table": "Variable metadata. Cells show B when available, otherwise A.",
+    "view": "Showing B, or A if absent",
+    "sampleHint": "The first local import replaces both sample files."
+  },
+  "zh-CN": {
+    "title": "快照对比",
+    "sub": "Python 变量检查器",
+    "sample": "载入示例",
+    "demo": "示例数据",
+    "open": "打开快照",
+    "guide": "采集指南",
+    "clear": "清空",
+    "offline": "离线运行",
+    "swap": "交换 A 与 B",
+    "export": "导出差异",
+    "expHelp": "将全部差异下载为 JSON，不受筛选影响",
+    "done": "已请求下载全部差异，包含被筛选隐藏的行。",
+    "name": "变量名",
+    "number": "行号",
+    "type": "类型",
+    "length": "长度",
+    "bytes": "浅层大小",
+    "shape": "形状",
+    "delta": "大小变化",
+    "state": "状态",
+    "all": "全部",
+    "added": "新增",
+    "removed": "移除",
+    "changed": "变化",
+    "same": "相同",
+    "single": "单份快照",
+    "search": "搜索变量",
+    "types": "全部类型",
+    "filter": "按 A 或 B 中的类型筛选",
+    "detail": "变量详情",
+    "previous": "上一个变量",
+    "next": "下一个变量",
+    "slotA": "打开基准快照 A",
+    "slotB": "打开对比快照 B",
+    "blankA": "选择基准 JSON",
+    "blankB": "选择对比 JSON",
+    "summary": "变量 {count} 个 · 跳过 {skip} 项",
+    "only": "再打开另一份快照即可比较。",
+    "loaded": "快照对比已就绪",
+    "loading": "正在读取本地文件…",
+    "empty": "请打开一份或两份 JSON 快照。",
+    "emptyFile": "快照中没有受支持的变量。",
+    "none": "没有匹配的变量",
+    "reset": "重置筛选",
+    "invalid": "无法打开文件。请选择 snapshot.py 生成的 UTF-8 JSON。已保留原来的结果。",
+    "limit": "请选择一至两份 JSON 文件，每份不超过 8 MiB 和 10,000 项。",
+    "hint": "仅比较元数据。两行信息相同，实际值仍可能不同。",
+    "order": "选择一份文件作为 A，或按 A → B 的顺序选择两份。可用箭头交换。",
+    "show": "显示第 {first}–{last} 项，共 {total} 项",
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "shortcuts": "选中行查看详情",
+    "navigation": "切换行",
+    "unchanged": "元数据相同",
+    "field": "字段",
+    "nobytes": "大小未变",
+    "exact": "字节数",
+    "inc": "增加",
+    "dec": "减少",
+    "note": "浅层大小不计引用对象。内存视图不计底层缓冲区。",
+    "choose": "打开两份快照后可导出全部差异。",
+    "skip": "已跳过的项不记录名称。某个名称缺失也可能是因为类型不受支持。",
+    "close": "关闭",
+    "how": "采集自己的快照",
+    "step1": "解压 LXVarTeasel-Adapter.zip，将 snapshot.py 放在笔记本或脚本的当前工作目录中。",
+    "step2": "在自己的 Python 会话里运行以下示例。可换成自己选定的公开名称，每次使用新的文件名。",
+    "step3": "在这里打开两份 JSON 文件，核对顺序后选中一行。导出差异会包含全部新增、移除和变化的行，不受筛选影响。",
+    "boundary": "仅采集支持的内置类型、array.array 和 memoryview。跳过私有名称、子类及其他对象。名称、数量和大小也可能敏感。不会保存实际值。",
+    "privacy": "文件仅在当前页面处理。本机只记住你选择的语言。",
+    "limitHelp": "使用 CPython 3.10 或更高版本。每份文件最多 10,000 项、8 MiB，格式为 lxvar/1。",
+    "table": "变量元数据。优先显示 B 中的信息，缺失时显示 A。",
+    "view": "优先显示 B，缺失时显示 A",
+    "sampleHint": "首次导入本地文件会替换两份示例。"
+  }
+}
+;
+const sample=[
+  {
+    "format": "lxvar/1",
+    "skipped": 0,
+    "variables": [
+      {
+        "name": "train_features",
+        "type": "array.array",
+        "length": 524288,
+        "bytes": 2097232,
+        "shape": [
+          524288
+        ]
+      },
+      {
+        "name": "row_index",
+        "type": "list",
+        "length": 8192,
+        "bytes": 65592,
+        "shape": null
+      },
+      {
+        "name": "valid_mask",
+        "type": "bytearray",
+        "length": 8192,
+        "bytes": 8249,
+        "shape": null
+      },
+      {
+        "name": "batch_view",
+        "type": "memoryview",
+        "length": 8192,
+        "bytes": 208,
+        "shape": [
+          8192,
+          4
+        ]
+      },
+      {
+        "name": "sample_weights",
+        "type": "array.array",
+        "length": 8192,
+        "bytes": 65616,
+        "shape": [
+          8192
+        ]
+      },
+      {
+        "name": "class_names",
+        "type": "tuple",
+        "length": 3,
+        "bytes": 64,
+        "shape": null
+      },
+      {
+        "name": "label_map",
+        "type": "dict",
+        "length": 2,
+        "bytes": 184,
+        "shape": null
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "length": null,
+        "bytes": 28,
+        "shape": null
+      },
+      {
+        "name": "raw_buffer",
+        "type": "bytes",
+        "length": 1048576,
+        "bytes": 1048609,
+        "shape": null
+      }
+    ]
+  },
+  {
+    "format": "lxvar/1",
+    "skipped": 0,
+    "variables": [
+      {
+        "name": "train_features",
+        "type": "array.array",
+        "length": 1572864,
+        "bytes": 6291536,
+        "shape": [
+          1572864
+        ]
+      },
+      {
+        "name": "row_index",
+        "type": "list",
+        "length": 24576,
+        "bytes": 196664,
+        "shape": null
+      },
+      {
+        "name": "valid_mask",
+        "type": "bytearray",
+        "length": 24576,
+        "bytes": 24633,
+        "shape": null
+      },
+      {
+        "name": "batch_view",
+        "type": "memoryview",
+        "length": 24576,
+        "bytes": 208,
+        "shape": [
+          24576,
+          4
+        ]
+      },
+      {
+        "name": "sample_weights",
+        "type": "array.array",
+        "length": 24576,
+        "bytes": 196688,
+        "shape": [
+          24576
+        ]
+      },
+      {
+        "name": "class_names",
+        "type": "tuple",
+        "length": 3,
+        "bytes": 64,
+        "shape": null
+      },
+      {
+        "name": "label_map",
+        "type": "dict",
+        "length": 2,
+        "bytes": 184,
+        "shape": null
+      },
+      {
+        "name": "seed",
+        "type": "int",
+        "length": null,
+        "bytes": 28,
+        "shape": null
+      },
+      {
+        "name": "predictions",
+        "type": "array.array",
+        "length": 196608,
+        "bytes": 786512,
+        "shape": [
+          196608
+        ]
+      },
+      {
+        "name": "holdout_ids",
+        "type": "set",
+        "length": 4096,
+        "bytes": 131288,
+        "shape": null
+      }
+    ]
+  }
+]
+;
+const $ = selector=>document.querySelector(selector);
+const $$ = selector=>[...document.querySelectorAll(selector)];
+const id = key=>document.getElementById(key);
+const icons = {
+  shield:'M12 3 4 6v6q1 6 8 9 7-3 8-9V6z M8 12l3 3 5-6',
+  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  flask:'M9 3h6 M10 3v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3 M7 15h10',
+  down:'M12 3v12 M7 10l5 5 5-5 M4 15v5h16v-5',
+  folder:'M3 17V5h7l2 3h8v3 M3 19l3-8h16l-3 8z',
+  clear:'M4 6h16 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7',
+  swap:'M3 8h17l-4-4 M21 16H4l4 4',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',
+  inspect:'M9 3H4v5 M15 3h5v5 M9 21H4v-5 M15 21h5v-5 M8 12h8 M12 8v8',
+  left:'M15 6l-6 6 6 6', right:'M9 6l6 6-6 6',
+  up:'M6 15l6-6 6 6',chev:'M6 9l6 6 6-6',
+  lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
+  x:'M6 6l12 12M6 18 18 6',
+  added:'M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18 M12 8v8 M8 12h8',
+  removed:'M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18 M8 12h8',
+  changed:'M12 3 21 12 12 21 3 12z M9.5 12h5',
+  same:'M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18 M8 10h8 M8 14h8',
+  single:'M4 4h16v16H4z M8 9h8 M8 14h5',
+  info:'M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18 M12 11v5 M12 8v.1',
+  asc:'M12 4v16 M6 10l6-6 6 6', desc:'M12 4v16 M6 14l6 6 6-6',
+  sort:'M8 9l4-4 4 4 M8 15l4 4 4-4'
+};
+function icon(k) {
+  return '<svg aria-hidden="true" viewBox="0 0 24 24" class="ico"><path d="'+icons[k]+'"/></svg>';
+}
+for(const i of $$('[data-icon]')) i.innerHTML=icon(i.dataset.icon);
+
+const storeKey='LXVarTeasel.lang';
+let lang='en';
+try { if(localStorage.getItem(storeKey)==='zh-CN') lang='zh-CN'; } catch {}
+const t = (key,params={})=>messages[lang][key].replace(/\{(\w+)\}/g,(_,k)=>params[k]);
+const number = n=>n==null?'—':n.toLocaleString(lang);
+const size = n=>{
+  if(n==null) return '—';
+  let i=0;
+  while(n>=1024 && i<5){n/=1024;i++;}
+  return (i?n.toFixed(2):n)+' '+['B','KiB','MiB','GiB','TiB','PiB'][i];
+};
+const change = n=>n==null?'—':(n>0?'+':n<0?'−':'')+size(Math.abs(n));
+const badge = state=>'<span class="status '+state+'">'+icon(state)+t(state)+'</span>';
+const states=['','changed','added','removed','same'];
+const pageSize=50;
+let files={}, demo=false, data=[], shown=[], selected='', page=0, max=1, message='';
+let sort='bytes', desc=true, state='', busy=false;
+const pair=()=>files.A && files.B;
+
+function say(key=''){
+  message=key;
+  id('notice').textContent=key?t(key):'';
+  id('notice').className=['invalid','limit'].includes(key)?'error':'';
+}
+
+function localize(){
+  document.documentElement.lang=lang;
+  document.title='LXVarTeasel · '+t('title');
+  for(const el of $$('[data-i]')) el.textContent=t(el.dataset.i);
+  id('en').setAttribute('aria-pressed',lang==='en');
+  id('zh').setAttribute('aria-pressed',lang==='zh-CN');
+  for(const k of ['swap','previous','next','prevPage','nextPage','close','types','search']){
+    const label=t(k==='types'?'filter':k);
+    id(k).title=label;
+    id(k).setAttribute('aria-label',label);
+  }
+  id('open').title=t('order');
+  id('demo').title=t('sampleHint');
+  id('search').placeholder=t('search');
+  $('.index').setAttribute('aria-label',t('number'));
+  say(message);
+}
+
+function updateSources(){
+  for(const side of ['A','B']){
+    const slot=id('slot'+side), file=files[side];
+    const name=slot.querySelector('.filename');
+    name.textContent=file?file.name:t('blank'+side);
+    const info=document.createElement('small');
+    info.textContent=file?t('summary',{count:number(file.snap.variables.length),skip:number(file.snap.skipped)}):t('slot'+side);
+    name.append(info);
+    slot.title=t('slot'+side)+(file?' · '+file.name:'');
+    slot.setAttribute('aria-label',slot.title+' · '+info.textContent);
+    slot.disabled=busy;
+  }
+  id('sample').hidden=demo;
+  id('demo').hidden=!demo;
+  id('swap').disabled=!pair() || busy;
+  id('clear').disabled=(!files.A&&!files.B)||busy;
+  id('export').disabled=!pair()||busy;
+  id('export').title=t(pair()?'expHelp':'choose');
+  id('open').disabled=id('sample').disabled=busy;
+  id('skipped').hidden=!(files.A?.snap.skipped || files.B?.snap.skipped);
+  $('main').setAttribute('aria-busy',String(busy));
+}
+
+function setupTypes(){
+  const prev=id('types').value;
+  const all=new Set(data.flatMap(r=>[r.before?.type,r.after?.type]).filter(Boolean));
+  id('types').replaceChildren(new Option(t('types'),''));
+  for(const k of [...all].sort()) id('types').add(new Option(k,k));
+  id('types').value=all.has(prev)?prev:'';
+}
+function clearFilters(){
+  state=''; id('search').value=''; id('types').value=''; page=0;
+}
+function setFiles(next,isDemo=false){
+  files=next;
+  demo=isDemo;
+  selected='';
+  sort='bytes'; desc=true;
+  clearFilters();
+  data=core.rows(files.A?.snap,files.B?.snap);
+  max=data.reduce((m,r)=>Math.max(m,(r.after||r.before).bytes),1);
+  say(!demo && (files.A||files.B) && !pair()?'only':'');
+  updateSources();
+  setupTypes();
+  refresh();
+}
+function sampleView(){
+  setFiles({A:{name:'training_01.json',snap:sample[0]},B:{name:'training_02.json',snap:sample[1]}},true);
+}
+
+for(const s of states){
+  const button=document.createElement('button');
+  button.dataset.state=s;
+  button.onclick=()=>{state=s;page=0;refresh()};
+  $('.tabs').append(button);
+}
+for(const b of $$('[data-sort]')){
+  b.onclick=()=>{
+    const k=b.dataset.sort;
+    desc=sort===k?!desc:['length','bytes','delta'].includes(k);
+    sort=k;page=0;refresh();
+  };
+}
+function refresh(){
+  const opts={query:id('search').value,type:id('types').value,sort,desc};
+  const pool=core.select(data,opts);
+  shown=state?pool.filter(r=>r.state===state):pool;
+  for(const b of $$('[data-state]')){
+    const key=b.dataset.state;
+    const n=key?pool.filter(r=>r.state===key).length:pool.length;
+    b.innerHTML=t(key||'all')+' <span>'+n+'</span>';
+    b.hidden=!!key&&!pair();
+    b.setAttribute('aria-pressed',key===state);
+  }
+  for(const b of $$('[data-sort]')){
+    const k=b.dataset.sort, active=sort===k;
+    b.innerHTML=t(k)+icon(active?(desc?'desc':'asc'):'sort');
+    b.parentElement.setAttribute('aria-sort',active?(desc?'descending':'ascending'):'none');
+  }
+  page=Math.max(0,Math.min(page,Math.ceil(shown.length/pageSize)-1));
+  const start=page*pageSize, batch=shown.slice(start,start+pageSize);
+  if(!batch.some(r=>r.name===selected)) selected=batch[0]?.name || '';
+  // Names and types have already passed the closed identifier and type checks.
+  $('tbody').innerHTML=batch.map((r,i)=>{
+    const v=r.after||r.before;
+    return '<tr><td class="index">'+String(start+i+1).padStart(2,'0')+'</td>'+
+      '<td><button class="var">'+r.name+'</button></td>'+
+      '<td class="kind">'+v.type+'</td><td class="num" title="'+number(v.length)+'">'+number(v.length)+'</td>'+
+      '<td class="num"><div class="meter"><span><b style="width:'+(v.bytes*100/max)+'%"></b></span>'+size(v.bytes)+'</div></td>'+
+      '<td title="'+change(r.delta)+'" class="num '+(r.delta>0?'gain':r.delta<0?'loss':'neutral')+'">'+change(r.delta)+'</td>'+
+      '<td>'+badge(r.state)+'</td></tr>';
+  }).join('');
+  for(const [i,tr] of $$('tbody tr').entries()){
+    tr.onclick=()=>pick(start+i,true);
+    tr.querySelector('button').onkeydown=e=>{
+      if(['ArrowDown','ArrowUp'].includes(e.key)){
+        e.preventDefault();
+        pick(start+i+(e.key==='ArrowDown'?1:-1),true);
+      }
+    };
+  }
+  id('empty').hidden=!!batch.length;
+  $('#empty p').textContent=t(data.length?'none':files.A||files.B?'emptyFile':'empty');
+  id('reset').hidden=!data.length;
+  id('range').textContent=t('show',{first:batch.length?start+1:0,last:start+batch.length,total:shown.length});
+  id('prevPage').hidden=id('nextPage').hidden=shown.length<=pageSize;
+  id('prevPage').disabled=!page;
+  id('nextPage').disabled=start+pageSize>=shown.length;
+  $('.view').hidden=!pair();
+  highlight();
+}
+
+function pick(i,focus=false){
+  if(i<0 || i>=shown.length)return;
+  selected=shown[i].name;
+  const nextPage=Math.floor(i/pageSize);
+  if(nextPage!==page){page=nextPage;refresh()}else highlight();
+  if(focus) $('.chosen button').focus({preventScroll:true});
+  if(focus) $('.chosen').scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function highlight(){
+  const index=shown.findIndex(r=>r.name===selected);
+  for(const [i,tr] of $$('tbody tr').entries()){
+    const active=index===page*pageSize+i;
+    tr.classList.toggle('chosen',active);
+    tr.querySelector('button').setAttribute('aria-pressed',active);
+  }
+  id('previous').disabled=index<=0;
+  id('next').disabled=index<0 || index===shown.length-1;
+  const row=shown[index];
+  if(!row){
+    id('detail').innerHTML='<p class="placeholder">'+t(data.length?'none':'empty')+'</p>';
+    return;
+  }
+  const {before:a,after:b,delta:d}=row;
+  const cell=(v,k)=>{
+    if(!v || v[k]===null)return '—';
+    if(k==='type')return v[k];
+    if(k==='shape')return v.shape.length?v.shape.map(number).join(' × '):'()';
+    return number(v[k]);
+  };
+  const high=Math.max(a?.bytes||0,b?.bytes||0,1);
+  const column=(v,side)=>'<div class="column '+side.toLowerCase()+'"><div class="shaft">'+
+    '<div style="height:'+((v?.bytes||0)*100/high)+'%"><span>'+size(v?.bytes)+'</span></div></div>'+
+    '<strong>'+side+'</strong></div>';
+  const field=k=>'<div class="field '+(row.fields.includes(k)?'different':'')+'"><span>'+
+    t(k==='bytes'?'exact':k)+'</span><div>'+cell(a,k)+'</div><div>'+cell(b,k)+'</div></div>';
+  id('detail').innerHTML='<div class="selected"><h3>'+row.name+'</h3>'+badge(row.state)+'</div>'+
+    '<div class="sizes"><span>'+t('bytes')+'</span><strong class="'+(d>0?'gain':d<0?'loss':'neutral')+'">'+change(d)+'</strong></div>'+
+    '<div class="plot" aria-hidden="true">'+column(a,'A')+column(b,'B')+'</div>'+
+    '<div class="fields"><div class="field labels"><span>'+t('field')+'</span><div class="a">A</div><div class="b">B</div></div>'+
+    ['type','length','shape','bytes'].map(field).join('')+'</div>'+
+    '<div class="explain">'+icon('info')+'<span>'+t('note')+'</span></div>';
+}
+
+function language(next){
+  lang=next;
+  try {localStorage.setItem(storeKey,lang)} catch {}
+  localize();updateSources();setupTypes();refresh();
+}
+async function importFiles(side,input){
+  const chosen=[...input.files];
+  input.value='';
+  if(!chosen.length||busy)return;
+  busy=true;updateSources();say('loading');
+  try{
+    if(chosen.length>(side==='Pair'?2:1) || chosen.some(f=>f.size>core.limit)) throw Error('limit');
+    const records=await Promise.all(chosen.map(async f=>{
+      const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+      return {name:f.name,snap:core.parse(text)};
+    }));
+    const next=side==='Pair'?{A:records[0],B:records[1]}:{...(demo?{}:files),[side]:records[0]};
+    setFiles(next);
+  } catch(e){say(e.message==='limit'?'limit':'invalid')}
+  finally{busy=false;updateSources()}
+}
+for(const k of ['A','B','Pair']){
+  const input=id('file'+k);
+  id(k==='Pair'?'open':'slot'+k).onclick=()=>input.click();
+  input.onchange=()=>importFiles(k,input);
+}
+id('en').onclick=()=>language('en');
+id('zh').onclick=()=>language('zh-CN');
+id('search').oninput=id('types').onchange=()=>{page=0;refresh()};
+id('next').onclick=()=>pick(shown.findIndex(r=>r.name===selected)+1);
+id('previous').onclick=()=>pick(shown.findIndex(r=>r.name===selected)-1);
+id('prevPage').onclick=()=>pick((page-1)*pageSize);
+id('nextPage').onclick=()=>pick((page+1)*pageSize);
+id('guide').onclick=()=>$('dialog').showModal();
+id('close').onclick=()=>$('dialog').close();
+id('sample').onclick=sampleView;
+id('swap').onclick=()=>setFiles({A:files.B,B:files.A},demo);
+id('clear').onclick=()=>setFiles({});
+id('reset').onclick=()=>{clearFilters();refresh();id('search').focus()};
+id('export').onclick=()=>{
+  if(!pair())return;
+  const result=core.compare(files.A.snap,files.B.snap);
+  const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)+'\n'],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.download='LXVarTeasel-diff.json';link.href=url;link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  say('done');
+};
+localize();
+sampleView();
+
+</script>
+</body>
+</html>

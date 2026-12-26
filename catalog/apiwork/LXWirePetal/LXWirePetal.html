@@ -1,0 +1,1120 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXWirePetal · Protobuf codec</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMxOTE5MzUiLz4KPHBhdGggZmlsbD0iIzk1Y2VmZiIgZD0iTTcgMTcgMjQgMjIgMzEgMzggMTQgMzJaIi8+CjxwYXRoIGZpbGw9IiM2MzdhZjciIGQ9Ik03IDE3IDMxIDM4IDI3IDUzIDE0IDQwWiIvPgo8cGF0aCBmaWxsPSIjYzZhZWZmIiBkPSJNMzIgNCA0MiAxOSAzMiAzNiAyMiAxOVoiLz4KPHBhdGggZmlsbD0iIzkxNzBmZiIgZD0iTTMyIDQgNDIgMTkgMzIgMzZaIi8+CjxwYXRoIGZpbGw9IiNhYWE0ZmYiIGQ9Ik01NyAxNyA0MiAyMiAzMyA0MCA1MCAzM1oiLz4KPHBhdGggZmlsbD0iIzgwNTVmNCIgZD0iTTU3IDE3IDMzIDQwIDMyIDU3IDUwIDQxWiIvPgo8cGF0aCBmaWxsPSIjNzVlMWYxIiBkPSJNOSAzOSAyMyA0NyAyOCA1NyAxNSA1MloiLz4KPC9zdmc+Cg==">
+<style>:root{
+ color-scheme:dark;--base:#0e1016;--panel:#171a23;--inner:#141720;--line:#303442;
+ --muted:#a8b1c7;--ink:#eef1fb;--blue:#a9b3ff;--mint:#6ee4c4;
+ --mono:Consolas,"SFMono-Regular",Menlo,monospace;
+ font:14px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+ color:var(--ink);background:var(--base);scrollbar-color:#4b5166 var(--inner);scrollbar-width:thin;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,pre{margin:0}
+button,textarea,select{font:inherit;color:inherit}
+button,select{border:1px solid #42485b;border-radius:7px;background:#212532;min-height:36px;padding:0 13px;cursor:pointer;font-weight:550}
+button,h2,[data-i],.group,.tools,.langs,.brand,.local,.root,.bar,header,.toolbar,.legend,.pager,footer,.key{display:flex;align-items:center;gap:8px}
+button{justify-content:center;white-space:nowrap}
+button:hover:not(:disabled),select:hover{background:#2e3346;border-color:#697193}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.46;cursor:default}
+button.plain{background:none;border-color:transparent;color:#c0c9df;padding:0 8px;min-height:32px}
+button.plain:hover:not(:disabled){background:#303547;border-color:transparent;color:white}
+button.primary{background:#b1b7ff;color:#151834;border-color:#c3c7ff;font-weight:700}
+button.primary:hover:not(:disabled){background:#ccceff;border-color:#d7d9ff}
+button svg,[data-i] svg{width:17px;height:17px;flex:none}
+button:focus-visible,select:focus-visible,.tableBox:focus-visible,textarea:focus-visible{outline:2px solid #98daff;outline-offset:2px}
+textarea:focus-visible,.tableBox:focus-visible{outline-offset:-2px}
+::selection{color:white;background:#464785}
+header{height:68px;background:#15171f;padding:0 2.4vw;border-bottom:1px solid var(--line);justify-content:space-between;gap:20px}
+.brand{gap:11px}
+.brand svg{width:38px;height:38px}
+h1{font-size:21px;letter-spacing:-.6px;font-weight:680}
+.brand>span{border-left:1px solid #404458;padding-left:16px;margin-left:4px;color:var(--muted)}
+.tools{gap:20px}
+.local{color:#9ae1ce;font-size:13px}
+.langs{gap:1px;padding:3px;background:#0f1119;border:1px solid var(--line);border-radius:8px}
+.langs button{background:none;border:0;color:var(--muted);font-size:13px;padding:0 12px;min-height:28px;border-radius:5px}
+.langs [aria-pressed=true]{background:#30344d;color:#e1e4ff}
+main{margin:auto;padding:0 2.4vw;max-width:1840px}
+.toolbar{gap:22px;min-height:76px;flex-wrap:wrap;padding:14px 0}
+.group+.group:not(.files){border-left:1px solid #363847;padding-left:22px}
+.toolbar button{min-height:38px}
+.files{margin-left:auto}
+#encode,#decode{min-width:112px}
+#samples:after{content:"";width:6px;height:6px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.5px 1.5px 0;margin:-3px 0 0 5px}
+#notice{margin:0 0 14px;background:#3a2c23;color:#ffdaab;border:1px solid #825b34;padding:10px 16px;border-radius:8px;overflow-wrap:anywhere}
+#notice.error{background:#3c202b;border-color:#883d57;color:#ffbecb}
+.desk{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:18px}
+.inputs,.outputs{display:grid;gap:16px;min-width:0;grid-template-columns:100%}
+.inputs{grid-template-rows:minmax(355px,1.12fr) minmax(300px,1fr)}
+.outputs{grid-template-rows:auto 1fr}
+section{border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0;background:var(--panel);display:flex;flex-direction:column}
+.bar{min-height:51px;border-bottom:1px solid var(--line);padding:8px 14px 8px 18px;gap:6px}
+h2{font-size:15px;font-weight:620;gap:10px;letter-spacing:.03px}
+h2 svg{color:var(--blue);width:18px!important;height:18px!important}
+.bar button,.root{font-size:13px}
+.root,.bar h2+button,.bar .badge+button,.pick{margin-left:auto}
+.root,.pick{color:var(--muted);font-size:13px}
+select{min-height:31px;max-width:170px;background:#202432;font:14px var(--mono);padding:0 7px}
+.badge{font:13px var(--mono);color:#c8cdff;margin-left:4px;background:#2c304a;border-radius:5px;padding:3px 7px}
+.editor{position:relative;flex:1;background:var(--inner);min-height:0}
+.editor>*{position:absolute;inset:0;padding:13px 16px 13px 56px;white-space:pre;font:14px/20px var(--mono);letter-spacing:0;font-variant-ligatures:none;tab-size:2;overflow:hidden;border:0}
+.editor textarea{resize:none;width:100%;height:100%;background:transparent;overflow:auto;color:transparent;caret-color:white;-webkit-text-fill-color:transparent}
+.editor textarea::selection{background:#7e88ff56}
+.editor textarea::placeholder{-webkit-text-fill-color:var(--muted)}
+.editor textarea.raw{color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.editor textarea.raw::selection{background:#464785}
+.lines{right:auto;width:42px;padding:13px 9px 13px 0;text-align:right;color:#8993ac;user-select:none}
+.paint{pointer-events:none;left:45px;padding-left:11px;color:#e2e7fa}
+.kw{color:#bf9bff}.str{color:#89dfc5}.prop{color:#9dc6ff}.num{color:#ffbe8c}.comment{color:var(--muted)}
+#visual{padding:17px 21px 12px;display:flex;flex-direction:column;gap:14px;flex:1;justify-content:space-between}
+#strip{display:flex;gap:3px;height:40px}
+.facet{position:relative;overflow:hidden;background:var(--t);border-radius:4px;cursor:pointer;min-width:0}
+.facet:before,.facet:after{content:"";position:absolute;inset:0;background:#fff4;clip-path:polygon(0 0,78% 0,32% 100%)}
+.facet:after{background:#0d144954;clip-path:polygon(32% 100%,100% 16%,100% 100%)}
+.facet span{position:relative;z-index:1;font:600 13px/40px var(--mono);color:#11162c;padding-left:11px}
+.facet.selected,.facet:hover{box-shadow:inset 0 0 0 2px white}
+#bytes{display:grid;gap:4px;align-content:start;min-height:100px;flex:1}
+.byteLine{display:grid;gap:4px;grid-template-columns:52px repeat(var(--cols,16),minmax(0,1fr));align-items:center}
+.offset{color:#9ba7c1;font:13px var(--mono)}
+.octet{height:31px;display:grid;place-items:center;cursor:pointer;position:relative;color:#e0e6ff;font:15px var(--mono);background:#252b3d;border-radius:4px}
+.octet.tag{color:var(--t);background:color-mix(in srgb,var(--t) 17%,#161924);font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+.octet.len{border:1px dashed #909bb7;color:#d1d7f0;background:#1a1d29}
+.octet:hover,.octet.selected{color:#fff;box-shadow:inset 0 0 0 1.5px var(--t);background:#3b4163}
+.legend{gap:18px;font-size:12px;color:#bdc6df;flex-wrap:wrap;min-height:23px}
+.key{gap:6px}
+.key:before{content:"";width:11px;height:11px;border-radius:3px;background:#444e6d}
+.key.tag:before{background:#aaaafa;border-bottom:2px solid #dcd9ff}
+.key.len:before{border:1px dashed #a7b3d2;background:none}
+.pager{margin-left:auto;font:13px var(--mono);color:#bdc6df}
+.pager:empty{display:none}
+.pager:not(:empty)+.pick{display:none}
+.pager button{padding:0 7px;min-height:26px}
+#hexBox{display:flex;flex-direction:column;flex:1;gap:10px;padding:16px 20px}
+#hex{width:100%;min-height:150px;flex:1;padding:12px;background:var(--inner);border:1px solid #69738f;resize:vertical;border-radius:7px;font:15px/1.6 var(--mono);caret-color:#d6dcff}
+.tableBox{overflow:auto;flex:1 1 0;min-height:314px}
+table{border-collapse:separate;border-spacing:0;width:100%;text-align:left;table-layout:fixed;white-space:nowrap}
+th,td{padding:0 10px;height:35px;border-bottom:1px solid #2b303e;text-overflow:ellipsis;overflow:hidden}
+th{position:sticky;top:0;z-index:1;height:33px;background:#1d212e;color:#b9c1d9;font-size:12px;font-weight:600}
+th:first-child,td:first-child{padding-left:20px;width:26%}
+th:nth-child(2){width:21%}th:nth-child(3){width:13%}th:nth-child(4){width:16%}
+td{font:14px var(--mono);color:#c3cce0}
+td:nth-child(3){color:var(--t);font-weight:bold}
+td:last-child{color:#e3e8ff;padding-right:15px}
+td button{width:100%;display:flex;justify-content:flex-start;background:none!important;border:0!important;color:#edf1ff;min-height:29px;padding:0;font:inherit}
+td button span{overflow:hidden;text-overflow:ellipsis}
+td button:before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:var(--t);transform:rotate(45deg);margin:0 4px 0 2px}
+td button.nested{padding-left:14px}
+td button.nested:before{width:6px;height:6px;background:none;border:1px solid var(--t)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#23283a}
+tbody tr.active{background:#2b304b}
+tr.active td:first-child button span{text-decoration:underline;text-underline-offset:4px}
+#detail{border-top:1px solid var(--line);background:#191d2a;color:#c6cfe5;padding:10px 19px;min-height:40px;overflow-wrap:anywhere;font-size:13px;max-height:105px;overflow:auto}
+#detail strong{color:#e0deff}
+#empty,#bytes p{align-self:center;text-align:center;color:var(--muted);padding:20px}
+footer{min-height:43px;gap:20px;color:var(--muted);font-size:12px;flex-wrap:wrap}
+#status{margin-right:auto;color:var(--mint);display:flex;align-items:center;gap:8px;font-size:13px}
+#status:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+#status.draft{color:#f8cf91}
+dialog{background:var(--panel);border:1px solid #474e68;color:var(--ink);border-radius:14px;max-width:min(560px,92vw);padding:0 24px 24px}
+dialog .bar{padding:12px 0}
+dialog::backdrop{background:#03040bbe}
+dialog p,#hexTip{color:#c4cde2;line-height:1.6;overflow-wrap:anywhere}
+dialog h3{font-size:15px;margin-top:18px;color:var(--blue)}
+dialog p{margin-top:9px}
+dialog>button{width:100%;justify-content:flex-start;white-space:normal;text-align:left;margin-top:12px;padding:12px}
+@media(min-width:1101px){.desk{min-height:calc(100vh - 190px)}}
+@media(max-width:1100px){
+ header,main{padding-inline:16px}.tools,.toolbar{gap:12px}
+ .desk{grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:12px}
+ .group+.group:not(.files){padding-left:12px}
+ #visual{padding:15px}.bar{padding-inline:12px}
+ th,td{padding-inline:6px;font-size:13px}td:first-child,th:first-child{padding-left:12px}
+ .byteLine{gap:3px;grid-template-columns:42px repeat(var(--cols,16),minmax(0,1fr))}
+ .octet{font-size:14px}
+ .editor>*{font-size:13px}
+ select{max-width:115px}
+}
+body{container-type:inline-size}
+@container(max-width:900px){
+ .desk{grid-template-columns:100%}
+ .brand span,.local,.pick{display:none}
+ .toolbar{gap:10px}.group{gap:5px}.toolbar button{padding-inline:9px;min-width:0!important}
+ .group+.group:not(.files){padding:0;border:0}
+ .files{margin-left:0}
+ .tableBox{min-height:370px}
+ .editor>*{font-size:14px}
+}
+@container(max-width:690px){
+ header{height:auto;flex-wrap:wrap;padding-block:10px;gap:8px}
+ .tools{flex-wrap:wrap}header,main{padding-inline:10px}
+ .toolbar,.bar,footer{flex-wrap:wrap}.tableBox table{min-width:540px}
+ .legend{gap:10px}.editor>*{font-size:13px}
+ select{max-width:100px}
+ #visual{padding:12px}.bar{padding-inline:9px}
+ .bar h2{font-size:14px}.bar button.plain{padding:0 5px}
+ .pager{margin-left:0}
+}
+@media(forced-colors:active){.paint{display:none}.editor textarea{-webkit-text-fill-color:CanvasText;color:CanvasText}.octet.selected,tr.active{outline:2px solid Highlight}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="16" fill="#191935"/>
+<path fill="#95ceff" d="M7 17 24 22 31 38 14 32Z"/>
+<path fill="#637af7" d="M7 17 31 38 27 53 14 40Z"/>
+<path fill="#c6aeff" d="M32 4 42 19 32 36 22 19Z"/>
+<path fill="#9170ff" d="M32 4 42 19 32 36Z"/>
+<path fill="#aaa4ff" d="M57 17 42 22 33 40 50 33Z"/>
+<path fill="#8055f4" d="M57 17 33 40 32 57 50 41Z"/>
+<path fill="#75e1f1" d="M9 39 23 47 28 57 15 52Z"/>
+</svg>
+<h1>LXWirePetal</h1><span data-t="subtitle"></span></div>
+  <div class="tools">
+    <span class="local" data-i="shield" data-t="offline"></span>
+    <button class="plain" id="guide" data-i="help" data-t="guide"></button>
+    <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</header>
+<main>
+  <div class="toolbar">
+    <div class="group">
+      <button id="samples" data-i="layers" data-t="samples" aria-haspopup="dialog"></button>
+      <button id="undo" class="plain" data-i="undo" data-label="undo" disabled></button>
+    </div>
+    <div class="group">
+      <button class="primary" id="encode" data-i="right" data-t="encode"></button>
+      <button id="decode" data-i="left" data-t="decode"></button>
+    </div>
+    <div class="group files">
+      <input hidden id="file" type="file" accept=".bin,application/octet-stream" data-label="import">
+      <button id="import" data-i="import" data-t="import"></button>
+      <button id="download" data-i="download" data-t="download"></button>
+    </div>
+  </div>
+  <div id="notice" role="alert" hidden></div>
+  <div class="desk">
+    <div class="inputs">
+      <section>
+        <div class="bar"><h2 id="schemaHead" data-i="file" data-t="schema"></h2>
+          <label class="root"><span data-t="root"></span><select id="root"></select></label>
+        </div>
+        <div class="editor">
+          <pre class="lines" aria-hidden="true"></pre><pre class="paint" aria-hidden="true"></pre>
+          <textarea id="schema" aria-labelledby="schemaHead" spellcheck="false" wrap="off" autocomplete="off"></textarea>
+        </div>
+      </section>
+      <section>
+        <div class="bar"><h2 id="jsonHead" data-i="code" data-t="json"></h2>
+          <button id="format" class="plain" data-i="format" data-t="format"></button>
+          <button id="copyJson" class="plain" data-i="copy" data-label="copyJson"></button>
+        </div>
+        <div class="editor">
+          <pre class="lines" aria-hidden="true"></pre><pre class="paint" aria-hidden="true"></pre>
+          <textarea id="json" aria-labelledby="jsonHead" spellcheck="false" wrap="off" autocomplete="off"></textarea>
+        </div>
+      </section>
+    </div>
+    <div class="outputs">
+      <section class="binary">
+        <div class="bar"><h2 id="wireHead" data-i="binary" data-t="wire"></h2><span id="size" class="badge"></span>
+          <button id="editHex" data-i="edit" class="plain" data-t="edit"></button>
+          <button id="copyHex" class="plain" data-i="copy" data-label="copyHex"></button>
+        </div>
+        <div id="visual">
+          <div id="strip" aria-hidden="true"></div>
+          <div id="bytes"></div>
+          <div class="legend">
+            <span class="key tag" data-t="tag"></span><span class="key len" data-t="length"></span><span class="key val" data-t="payload"></span>
+            <span class="pager" id="bytePages"></span>
+          </div>
+        </div>
+        <div id="hexBox" hidden>
+          <p id="hexTip" data-t="tip"></p>
+          <textarea id="hex" spellcheck="false" aria-labelledby="wireHead" aria-describedby="hexTip"></textarea>
+        </div>
+      </section>
+      <section class="fields">
+        <div class="bar"><h2 data-i="table" data-t="fields"></h2><span class="badge" id="count"></span>
+          <span class="pager" id="fieldPages"></span>
+          <span class="pick" data-t="pick"></span>
+        </div>
+        <div class="tableBox" tabindex="0" role="region" data-label="fields">
+          <table>
+            <thead><tr><th data-t="field"></th><th data-t="type"></th><th data-t="tagHex"></th><th data-t="range"></th><th data-t="value"></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <p id="empty" hidden></p>
+        </div>
+        <div id="detail"></div>
+      </section>
+    </div>
+  </div>
+  <footer><span id="status" role="status"></span><span data-t="hint"></span><span>v0.1.0</span></footer>
+</main>
+<dialog id="examples" aria-labelledby="examplesHead">
+  <div class="bar"><h2 id="examplesHead" data-t="samples"></h2><button class="plain close" data-i="close" data-label="close"></button></div>
+  <p data-t="replace"></p>
+  <button id="sample0" data-t="s0"></button><button id="sample1" data-t="s1"></button><button id="sample2" data-t="s2"></button>
+</dialog>
+<dialog id="help" aria-labelledby="helpHead">
+  <div class="bar"><h2 id="helpHead" data-t="guide"></h2><button class="plain close" data-i="close" data-label="close"></button></div>
+  <h3 data-t="encode"></h3><p data-t="encodeHelp"></p>
+  <h3 data-t="decode"></h3><p data-t="decodeHelp"></p>
+  <h3 data-t="rules"></h3><p data-t="types"></p><p data-t="limits"></p>
+  <p data-t="privacy"></p>
+</dialog>
+<script>'use strict';
+const Wire = (() => {
+  const BINARY = 65536, TEXT = 1048576, ROWS = 4096, ITEMS = 16384, DEPTH = 16;
+  const utf = new TextEncoder();
+  const reader = new TextDecoder('utf-8', {fatal:true, ignoreBOM:true});
+  const bytesHex = Array.from({length:256},(_,i)=>i.toString(16).toUpperCase().padStart(2,'0'));
+  const hex = bytes => Array.from(bytes,x=>bytesHex[x]).join(' ');
+  function fail(code,en,zh,offset) {
+    throw Object.assign(new Error(en),{code,en,zh,offset});
+  }
+  function limit(exceeded,en,zh) {
+    if(exceeded) fail('limit','Limit exceeded · '+en,'超出限制 · '+zh);
+  }
+  function checkSize(n) { limit(n>BINARY,'64 KiB per message','每条消息 64 KiB'); }
+  function depth(n) { limit(n>DEPTH,'16 message levels','消息深度 16 层'); }
+  function unhex(text) {
+    limit(text.length>4*BINARY,'262,144 hex input characters','十六进制输入 262,144 字符');
+    const s=text.replace(/\s/g,'');
+    if(/[^a-fA-F0-9]/.test(s)||s.length%2)
+      fail('hex','Use pairs of hexadecimal digits, e.g. 08 96 01.','请输入成对的十六进制数字，如 08 96 01。');
+    checkSize(s.length/2);
+    const out=new Uint8Array(s.length/2);
+    for(let i=0;i<out.length;i++) out[i]=parseInt(s.slice(i*2,i*2+2),16);
+    return out;
+  }
+  const kinds=new Map();
+  for(const [wire,names] of [
+    [0,'int32 uint32 sint32 int64 uint64 sint64 bool'],
+    [1,'fixed64 sfixed64 double'],[2,'string bytes'],[5,'fixed32 sfixed32 float']
+  ]) for(const name of names.split(' ')) kinds.set(name,wire);
+
+  // A sticky lexer must consume the entire input, including comments.
+  function compile(source) {
+    limit(source.length>65536,'65,536 schema characters','定义 65,536 字符');
+    const rx=/\s+|\/\/[^\n\r]*|\/\*[\s\S]*?\*\/|"proto3"|'proto3'|[A-Za-z_][A-Za-z0-9_]*|[0-9]+|[.={};\[\]]/y;
+    const types=new Map();
+    let pos=0,start=0,t='',fields=0;
+    function error(en,zh,at=start) {
+      const line=source.slice(0,at).split('\n').length;
+      fail('schema','Schema · line '+line+' · '+en,'定义 · 第 '+line+' 行 · '+zh,at);
+    }
+    function next() {
+      const old=t;
+      do {
+        start=pos;
+        if(pos===source.length){t='';break;}
+        rx.lastIndex=pos;
+        const token=rx.exec(source);
+        if(!token) error('Unsupported syntax or unclosed comment.','不支持的语法或注释未闭合。');
+        pos=rx.lastIndex;
+        t=token[0];
+      } while(/^[\s/]/.test(t));
+      return old;
+    }
+    function take(s) { if(t!==s) error('Expected '+s,'应为 '+s); next(); }
+    function id() {
+      if(!/^[A-Za-z]/.test(t)||t.length>64)
+        error('Expected an ASCII name of up to 64 characters.','需要以英文字母开头的名称，最多 64 字符。');
+      return next();
+    }
+    function qualified() {
+      let name=id();
+      while(t==='.'){next();name+='.'+id();if(name.length>256) error('Type path too long.','类型路径过长。');}
+      return name;
+    }
+    function message(parent='',level=1) {
+      depth(level);
+      take('message');
+      const name=id(), full=parent?parent+'.'+name:name;
+      if(types.has(full)||kinds.has(name)||types.get(parent)?.names.has(name))
+        error('Conflicting message '+name,'消息名冲突 '+name);
+      limit(types.size>=128,'128 messages in schema','最多 128 个消息定义');
+      const m={full,fields:new Map(),names:new Map()};
+      types.set(full,m);
+      take('{');
+      while(t!=='}') {
+        if(t==='message'){message(full,level+1);continue;}
+        if(!t||/^(oneof|optional|required|map|enum|reserved|extensions|extend|group|option|service|import)$/.test(t))
+          error(t?'Unsupported declaration '+t:'Missing }',t?'不支持的声明 '+t:'缺少 }');
+        const repeated=t==='repeated';
+        if(repeated) next();
+        const at=start,type=qualified(),key=id();
+        take('=');
+        const num=Number(t);
+        if(!/^[1-9][0-9]*$/.test(t)||num>536870911||(num>=19000&&num<=19999))
+          error('Invalid or reserved field number.','编号无效或属于保留范围。');
+        if(m.fields.has(num)||m.names.has(key)||types.has(full+'.'+key))
+          error('Duplicate field name or number.','字段名或编号重复。');
+        next();
+        const wire=kinds.get(type)??2;
+        let packed=repeated&&wire!==2;
+        if(t==='[') {
+          if(!packed) error('Only repeated numeric and bool fields allow packed.','仅重复数值和布尔字段允许 packed。');
+          next();take('packed');take('=');
+          if(t!=='true'&&t!=='false') error('Expected true or false.','应为 true 或 false。');
+          packed=next()==='true';take(']');
+        }
+        take(';');
+        limit(++fields>1024,'1,024 declared fields','最多声明 1,024 个字段');
+        const f={num,key,type,repeated,packed,wire,at};
+        m.names.set(key,f); m.fields.set(num,f);
+      }
+      next();
+    }
+    next();
+    if(t!=='syntax') error('Start with syntax = "proto3";','请以 syntax = "proto3"; 开始。');
+    next();take('=');
+    if(!/^["']proto3/.test(t)) error('Only proto3 is supported.','仅支持 proto3。');
+    next();take(';');
+    if(t==='package'){next();qualified();take(';');}
+    while(t){
+      if(t!=='message') error('Expected a message. Unsupported '+t,'需要消息定义，不支持 '+t);
+      message();
+    }
+    if(!types.size) error('Add a message definition.','请添加消息定义。');
+    for(const m of types.values()) for(const f of m.fields.values()) {
+      if(kinds.has(f.type)) continue;
+      let scope=m.full;
+      while(scope&&!f.child) {
+        f.child=types.get(scope+'.'+f.type);
+        scope=scope.slice(0,Math.max(0,scope.lastIndexOf('.')));
+      }
+      f.child??=types.get(f.type);
+      if(!f.child) error('Unknown type '+f.type,'未知类型 '+f.type,f.at);
+    }
+    return types;
+  }
+
+  // Check duplicate names before they can be lost to JSON object construction.
+  const nonIntegerTokens=new WeakMap();
+  function json(s,tokens) {
+    limit(s.length>TEXT,'1,048,576 JSON characters','JSON 1,048,576 字符');
+    const rx=/[ \t\n\r]+|"(?:[^"\\\x00-\x1f]|\\(?:["\\\/bfnrt]|u[\da-fA-F]{4}))*"|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null|[{}\[\],:]/y;
+    let p=0,t='',at=0,count=0;
+    function bad(duplicate=false) {
+      fail('json','JSON · '+(duplicate?'Duplicate key':'Invalid syntax')+' at character '+(at+1),
+        'JSON · 第 '+(at+1)+' 个字符处'+(duplicate?'键名重复':'语法错误'),at);
+    }
+    function advance() {
+      do{
+        at=p;
+        if(p===s.length){t='';return;}
+        rx.lastIndex=p;
+        const match=rx.exec(s);
+        if(!match) bad();
+        p=rx.lastIndex;t=match[0];
+      }while(/^[ \t\n\r]/.test(t));
+      if(tokens) tokens.push(t);
+    }
+    function read(level,parent,key){
+      limit(level>34||++count>32768,'34 JSON levels or 32,768 values','JSON 34 层或 32,768 个值');
+      if(t==='{'||t==='['){
+        const array=t==='[', end=array?']':'}', obj=array?[]:Object.create(null);
+        advance();
+        if(t!==end) for(;;) {
+          if(array) obj.push(read(level+1,obj,obj.length));
+          else {
+            if(t[0]!=='"') bad();
+            const key=JSON.parse(t);
+            if(Object.hasOwn(obj,key)) bad(true);
+            advance();if(t!==':') bad();
+            advance();obj[key]=read(level+1,obj,key);
+          }
+          if(t!==',') break;
+          advance();
+        }
+        if(t!==end) bad();
+        advance();return obj;
+      }
+      if(!/^["\dtfn-]/.test(t)) bad();
+      const value=JSON.parse(t);
+      if(typeof value==='number'){
+        if(!Number.isFinite(value)||(value===0&&/[1-9]/.test(t.split(/[eE]/,1)[0])))
+          fail('json','JSON number out of range at character '+(at+1),'JSON 数字超出范围，位置 '+(at+1),at);
+        if(parent&&/[.eE]/.test(t)){
+          if(!nonIntegerTokens.has(parent))nonIntegerTokens.set(parent,new Set());
+          nonIntegerTokens.get(parent).add(key);
+        }
+      }
+      advance();return value;
+    }
+    advance();
+    const result=read(0);
+    if(t) bad();
+    return result;
+  }
+
+  // Re-indent the original tokens, including decimal literals and escape sequences.
+  function format(s){
+    const tokens=[],out=[];
+    json(s,tokens);
+    let indent=0;
+    const line=()=>out.push('\n','  '.repeat(indent));
+    tokens.forEach((token,i)=>{
+      if(token==='{'||token==='['){
+        out.push(token);indent++;
+        if(![']','}'].includes(tokens[i+1]))line();
+      }else if(token==='}'||token===']'){
+        indent--;
+        if(!['[','{'].includes(tokens[i-1]))line();
+        out.push(token);
+      }else if(token===','){out.push(token);line();}
+      else out.push(token===':'?': ':token);
+    });
+    const text=out.join('');
+    limit(text.length>TEXT,'1,048,576 JSON characters','JSON 1,048,576 字符');
+    return text;
+  }
+
+  function base64(bytes) {
+    let s='';
+    for(let i=0;i<bytes.length;i+=4096) s+=String.fromCharCode(...bytes.subarray(i,i+4096));
+    return btoa(s);
+  }
+  const budget=()=>({rows:0,items:0});
+  function record(b){limit(++b.rows>ROWS,'4,096 wire records','4,096 条字段记录');}
+  function item(b){limit(++b.items>ITEMS,'16,384 field values','16,384 个字段值');}
+  function invalid(path,en,zh){
+    fail('value',path+' · '+en,path+' · '+zh);
+  }
+  function append(out,buf) {
+    checkSize(out.length+buf.length);
+    for(const b of buf) out.push(b);
+  }
+  function writeVar(out,x) {
+    while(x>=128n){out.push(Number(x&127n)|128);x>>=7n;}
+    out.push(Number(x));checkSize(out.length);
+  }
+  function numberBytes(out,t,v,path) {
+    if(t==='bool'){
+      if(typeof v!=='boolean') invalid(path,'Use true or false.','请输入 true 或 false。');
+      out.push(+v);return;
+    }
+    if(t==='float'||t==='double') {
+      if(!Number.isFinite(v)||(t==='float'&&(!Number.isFinite(Math.fround(v))||(v!==0&&Math.fround(v)===0))))
+        invalid(path,'Expected a finite '+t,'需要有限数值 '+t);
+      const buf=new Uint8Array(t==='float'?4:8);
+      new DataView(buf.buffer)['setFloat'+buf.length*8](0,v,true);
+      append(out,buf);return;
+    }
+    const bits=t.endsWith('64')?64:32;
+    if(bits===64?(typeof v!=='string'||v.length>20||!/^(-?[1-9]\d*|0)$/.test(v)):!Number.isInteger(v))
+      invalid(path,bits===64?'Use a quoted decimal integer.':'Expected an integer.',
+        bits===64?'请使用带引号的十进制整数字符串。':'需要整数。');
+    const n=BigInt(v),unsigned=t.startsWith('u')||t.startsWith('fixed');
+    if((unsigned?BigInt.asUintN:BigInt.asIntN)(bits,n)!==n)
+      invalid(path,'Outside '+t+' range.','超出 '+t+' 范围。');
+    if(t.includes('fixed')) {
+      for(let i=0;i<bits;i+=8) out.push(Number((n>>BigInt(i))&255n));
+    } else writeVar(out,t.startsWith('sint')?(n<<1n)^(n>>63n):BigInt.asUintN(64,n));
+  }
+  function encode(m,obj) {
+    const b=budget();
+    function write(m,v,level,path) {
+      depth(level);
+      const out=[];
+      if(v===null||typeof v!=='object'||Array.isArray(v)) invalid(path||m.full,'Expected a JSON object.','需要 JSON 对象。');
+      for(const k of Object.keys(v)) if(!m.names.has(k)) invalid((path+'.'+k).slice(0,120),'Unknown JSON field.','未知 JSON 字段。');
+      for(const f of m.fields.values()) {
+        if(!Object.hasOwn(v,f.key)) continue;
+        const val=v[f.key],key=path?path+'.'+f.key:f.key;
+        if(f.repeated&&!Array.isArray(val)) invalid(key,'Expected an array.','需要数组。');
+        const list=f.repeated?val:[val];
+        const tag=wire=>{record(b); writeVar(out,BigInt(f.num*8+wire));};
+        function block(buf) {tag(2);writeVar(out,BigInt(buf.length));append(out,buf);}
+        const pack=[];
+        for(let i=0;i<list.length;i++){
+          item(b);
+          const x=list[i],p=f.repeated?key+'['+i+']':key;
+          if(f.child) block(write(f.child,x,level+1,p));
+          else if(f.wire===2) {
+            if(typeof x!=='string'||/[\uD800-\uDFFF]/u.test(x)) invalid(p,'Expected a valid string.','需要有效字符串。');
+            if(!f.repeated&&!x.length) continue;
+            if(f.type==='string') block(utf.encode(x));
+            else {
+              let raw;
+              try{raw=atob(x);}catch{}
+              if(raw===undefined||btoa(raw)!==x) invalid(p,'Use standard padded Base64.','请使用带填充的标准 Base64。');
+              block(Uint8Array.from(raw,c=>c.charCodeAt(0)));
+            }
+          } else {
+            if(f.type!=='float'&&f.type!=='double'&&nonIntegerTokens.get(f.repeated?val:v)?.has(f.repeated?i:f.key))
+              invalid(p,'Use integer notation without a decimal point or exponent.','请使用不含小数点、指数的整数。');
+            const buf=f.packed?pack:[];
+            numberBytes(buf,f.type,x,p);
+            if(!f.packed&&(f.repeated||buf.some(Boolean))){tag(f.wire);append(out,buf);}
+          }
+        }
+        if(pack.length) block(pack);
+      }
+      return out;
+    }
+    return Uint8Array.from(write(m,obj,1,''));
+  }
+
+  function decode(m,data) {
+    checkSize(data.length);
+    let p=0,unknown=0,duplicates=0;
+    const rows=[],b=budget(),view=new DataView(data.buffer,data.byteOffset,data.length);
+    function bad(en,zh,at=p){
+      fail('wire','Byte '+at+' · '+en,'字节 '+at+' · '+zh,at);
+    }
+    function ensure(n,end){
+      if(n>end-p) bad('Truncated field or invalid length.','字段被截断或长度无效。');
+    }
+    function variable(end) {
+      let n=0n;
+      for(let i=0;i<10;i++){
+        ensure(1,end);
+        const x=data[p++];
+        if(i===9&&x>1) bad('Varint overflow.','变长整数溢出。',p-1);
+        n|=BigInt(x&127)<<BigInt(7*i);
+        if(x<128){
+          if(i&&x===0)bad('Overlong varint.','变长整数编码过长。',p-1);
+          return n;
+        }
+      }
+    }
+    function scalar(f,end) {
+      const at=p,t=f.type, bits=t.endsWith('64')?64:32;
+      let n;
+      if(f.wire===0){
+        n=variable(end);
+        if(t==='bool'){
+          if(n>1n) bad('Expected bool 0 or 1.','布尔值只能为 0 或 1。',at);
+          return !!n;
+        }
+        if(bits===32&&n>0xffffffffn&&!(t==='int32'&&BigInt.asIntN(64,n)>=-2147483648n&&BigInt.asIntN(64,n)<0n))
+          bad('Overflow for '+t,t+' 溢出。',at);
+        if(t.startsWith('sint')) n=(n>>1n)^-(n&1n);
+        else if(t.startsWith('int')) n=BigInt.asIntN(bits,n);
+      } else {
+        const size=f.wire===1?8:4;
+        ensure(size,end);p+=size;
+        if(t==='float'||t==='double'){
+          const v=view['getFloat'+size*8](at,true);
+          if(!Number.isFinite(v)) bad('Non-finite number.','不支持非有限数值。',at);
+          return v;
+        }
+        n=0n;
+        for(let i=p-1;i>=at;i--) n=(n<<8n)|BigInt(data[i]);
+        if(t.startsWith('s')) n=BigInt.asIntN(bits,n);
+      }
+      return bits===64?n.toString():Number(n);
+    }
+    function message(m,end,level,path,obj) {
+      depth(level);
+      while(p<end){
+        record(b);
+        const start=p,tag=variable(end),wire=Number(tag&7n),num=Number(tag>>3n);
+        if(num===0||num>536870911||p-start>5||![0,1,2,5].includes(wire))
+          bad('Invalid tag or unsupported wire type.','标签无效或不支持此编码类型。',start);
+        const f=m.fields.get(num), packed=!!f&&wire===2&&f.wire!==2&&f.repeated;
+        if(f&&!packed&&f.wire!==wire)
+          bad('Wire type does not match '+f.key,'编码类型与字段 '+f.key+' 不符。',start);
+        const row={start,tagEnd:p,wire,num,packed,type:f?.type,unknown:!f,level};
+        rows.push(row);
+        let stop=end;
+        if(wire===2) {
+          const len=variable(end);
+          if(len>BigInt(end-p)) bad('Length extends past message.','声明长度超出消息边界。',start);
+          stop=p+Number(len);
+        }
+        row.payload=p;
+        row.path=(path?path+'.':'')+(f?f.key:'#'+num);
+        if(!f) {
+          unknown++;
+          if(wire===0) variable(end);
+          else if(wire===2) p=stop;
+          else {const size=wire===1?8:4;ensure(size,end);p+=size;}
+          row.value=hex(data.subarray(row.payload,Math.min(p,row.payload+24)))+(p-row.payload>24?'…':'');
+        } else {
+          const k=f.key;
+          if(f.repeated) {
+            obj[k]??=[];
+            if(!packed) row.path+='['+obj[k].length+']';
+          } else if(Object.hasOwn(obj,k)) duplicates++;
+          if(packed){
+            const values=[];
+            while(p<stop){item(b);const x=scalar(f,stop);obj[k].push(x);values.push(x);}
+            row.value=values;
+          } else {
+            item(b);
+            let x;
+            if(f.child){
+              x=(!f.repeated&&obj[k])||Object.create(null);
+              message(f.child,stop,level+1,row.path,x);
+              row.message=true;
+            } else if(wire===2){
+              const buf=data.subarray(p,stop);
+              if(f.type==='bytes') x=base64(buf);
+              else try{x=reader.decode(buf);}catch{bad('Invalid UTF-8 for '+k,k+' 的 UTF-8 无效。');}
+              p=stop;
+            } else x=scalar(f,stop);
+            if(f.repeated) obj[k].push(x);
+            else obj[k]=x;
+            row.value=x;
+          }
+        }
+        row.end=p;
+      }
+      return obj;
+    }
+    const value=message(m,data.length,1,'',Object.create(null));
+    limit(JSON.stringify(value,null,2).length>TEXT,'1,048,576 JSON characters','JSON 1,048,576 字符');
+    return {value,rows,unknown,duplicates};
+  }
+  return {compile,encode,decode,json,format,hex,unhex,checkSize};
+})();
+if(typeof module!=='undefined') module.exports=Wire;
+
+(() => {
+  const $=id=>document.getElementById(id);
+  const all=sel=>document.querySelectorAll(sel);
+  const key='LXWirePetal.language';
+  const icons={
+    shield:'M12 3 4 6v6q0 6 8 9 8-3 8-9V6ZM8.5 12l2.5 2.5 5-5',
+    help:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9a3 3 0 1 1 4 3l-1 1v1m0 3h.01',
+    layers:'M3 7 12 3 21 7 12 11ZM3 12l9 4 9-4M3 17l9 4 9-4',
+    undo:'M9 5 4 10l5 5M4 10h10a6 6 0 0 1 6 6v3',
+    right:'M4 12h16m-6-6 6 6-6 6',left:'M20 12H4m6-6-6 6 6 6',
+    import:'M3 15v5h18v-5M12 15V3M7 8l5-5 5 5',download:'M3 15v5h18v-5M12 3v12m-5-5 5 5 5-5',
+    file:'M6 3h8l5 5v13H5V3h1Zm8 0v6h5M9 13l-2 2 2 2m5-4 2 2-2 2',
+    code:'M9 3H7Q5 3 5 5v4q0 3-3 3 3 0 3 3v4q0 2 2 2h2M15 3h2q2 0 2 2v4q0 3 3 3-3 0-3 3v4q0 2-2 2h-2',
+    format:'M4 5h16M8 10h9M8 15h12M4 20h12',copy:'M8 8h12v13H8ZM4 16H3V3h12v1',
+    binary:'M3 4h5v6H3ZM15 4h2v6m-2 0h4M4 14h2v6m-2 0h4m6-6h6v6h-6Z',
+    edit:'m4 16 12-12 4 4L8 20H4Zm9-9 4 4',table:'M3 4h18v16H3ZM3 9h18M3 14.5h18M10 9v11',
+    close:'M6 6l12 12M18 6 6 18'
+  };
+  for(const el of all('[data-i]')){
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+    for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.75','stroke-linejoin':'round','stroke-linecap':'round','aria-hidden':true})) svg.setAttribute(k,v);
+    path.setAttribute('d',icons[el.dataset.i]);svg.append(path);el.prepend(svg);
+  }
+  const copy={
+    subtitle:['Protobuf codec','Protobuf 消息编解码'],offline:['Local only','仅在本机处理'],guide:['Guide','使用指南'],
+    samples:['Examples','示例'],undo:['Undo last action','撤销上次操作'],encode:['Encode','编码'],decode:['Decode','解码'],
+    import:['Import .bin','导入 .bin'],download:['Download .bin','下载 .bin'],
+    schema:['Message definition','消息定义'],root:['Root','根消息'],json:['JSON message','JSON 消息'],format:['Format','格式化'],
+    copyJson:['Copy JSON','复制 JSON'],wire:['Wire bytes','消息字节'],edit:['Edit hex','编辑十六进制'],view:['Byte view','字节视图'],
+    copyHex:['Copy hex','复制十六进制'],tag:['Tag','标签'],length:['Length','长度'],payload:['Payload','数据'],
+    tip:['Paste hex bytes, then choose Decode. An empty input is an empty message.','粘贴十六进制字节，点击“解码”。空输入对应空消息。'],
+    fields:['Field inspector','字段检查'],pick:['Select a field to inspect','点选字段查看详情'],field:['Field','字段'],type:['Type','类型'],
+    tagHex:['Tag (hex)','标签 (hex)'],range:['Bytes','字节范围'],value:['Value','值'],
+    hint:['Offsets start at 0 · Ranges include both ends','偏移从 0 开始 · 范围包含首尾字节'],
+    close:['Close','关闭'],replace:['Load an example into both editors. Undo restores the previous inputs.','载入示例会替换两个编辑区的内容，可撤销以恢复原输入。'],
+    s0:['Telemetry · Nested message and packed readings','遥测数据 · 嵌套消息与打包读数'],
+    s1:['Delivery · 64-bit ID, binary data and signed offsets','配送记录 · 64 位编号、二进制数据和有符号偏移'],
+    s2:['Counter · Three bytes for the value 150','计数器 · 用三个字节表示字段和值 150'],
+    encodeHelp:['Paste a proto3 definition and select a root. Enter JSON using exact field names, decimal strings for 64-bit integers and padded Base64 for bytes. Encode replaces the hex input. Download .bin saves the displayed raw message.','粘贴 proto3 定义并选择根消息。JSON 键名须与字段名相同，64 位整数用十进制字符串，bytes 用带填充的 Base64。编码会替换十六进制输入。下载 .bin 保存当前原始消息。'],
+    decodeHelp:['Import .bin to decode immediately, or edit hex and choose Decode. This replaces JSON. Select a row to locate its bytes. Tags are underlined and lengths have dashed borders. Unknown fields remain in the original download but are lost on encoding. Singular defaults are omitted on write.','导入 .bin 会立即解码，也可编辑十六进制后点击“解码”。结果会替换 JSON。点选字段行可定位字节。下划线表示标签，虚线框表示长度。下载原始数据保留未知字段，重新编码会丢弃未知字段并省略单值标量的默认值。'],
+    rules:['Supported subset','支持的子集'],
+    types:['Start with syntax = "proto3"; then an optional package and messages. Use nested types, repeated arrays and packed=true/false for numbers or bool. Supports int, uint, sint, fixed and sfixed (32/64), finite float/double, bool, string and bytes. No imports, maps, oneof, enum, optional, services or gRPC framing.','以 syntax = "proto3"; 开头，可选 package 和多个消息。支持嵌套类型、repeated 数组，数值与布尔类型可指定 packed=true/false。支持 int、uint、sint、fixed、sfixed（32/64 位）、有限 float/double、bool、string、bytes。不支持导入、映射、oneof、枚举、optional、服务和 gRPC 帧。'],
+    limits:['One raw message up to 64 KiB, 16 message levels, 4,096 wire records, 16,384 field values. Up to 65,536 schema and 1,048,576 JSON characters.','每次处理一条不超过 64 KiB 的原始消息，最多 16 层、4,096 条字段记录、16,384 个字段值。定义最多 65,536 字符，JSON 最多 1,048,576 字符。'],
+    privacy:['No network or autosave. Only your language choice is remembered if storage is available.','不联网，不自动保存数据。存储可用时仅记住你选择的语言。'],
+    schemaPh:['Paste a proto3 message definition','粘贴 proto3 消息定义'],jsonPh:['Enter a JSON object','输入 JSON 对象'],
+    ready:['Example encoded','示例已编码'],encoded:['Encoded','编码成功'],decoded:['Decoded','解码成功'],draft:['Inputs changed · Encode or decode to refresh','输入已更改 · 请编码或解码以刷新'],
+    failed:['Check the input and try again','请检查输入并重试'],busy:['Processing…','处理中…'],copied:['Copied','已复制'],
+    fallback:['Copy unavailable. Select the text and press Ctrl+C or ⌘C.','无法自动复制。请选中文字，按 Ctrl+C 或 ⌘C。'],
+    empty:['Empty message','空消息'],noData:['Encode JSON or decode hex to view bytes.','编码 JSON 或解码十六进制后查看字节。'],
+    caption:['Select a byte to find its field, or a field to highlight its bytes.','点选字节定位字段，或点选字段高亮对应字节。'],
+    unknown:['Unknown','未知'],packed:['packed','已打包'],nested:['message','消息'],prev:['Previous page','上一页'],next:['Next page','下一页'],
+    io:['Could not read this file. Choose another .bin file.','无法读取文件，请重新选择 .bin 文件。'],
+    reset:['Restored','已恢复'],formatted:['JSON formatted','JSON 已格式化'],save:['Download requested','已请求下载'],
+    editFirst:['Use Edit hex to enter bytes, then Decode.','请先编辑十六进制，再解码。'],
+    warnUnknown:['unknown fields omitted from JSON. Re-encoding drops them.','个未知字段未写入 JSON，重新编码会丢弃这些字段。'],
+    warnDup:['duplicate singular fields merged or replaced.','个重复单值字段已合并或覆盖。'],
+    noStore:['Language applies to this tab only.','语言仅在当前页面生效。'],
+    dirtyHex:['Decode the edited bytes or choose Undo.','请解码编辑后的字节，或选择撤销。'],
+    total:['bytes','字节'],wireType:['Wire type','编码类型'],raw:['Raw data','原始数据']
+  };
+  const examples=[
+    ['Telemetry','syntax = "proto3";\nmessage Telemetry {\n  uint32 id = 1;\n  string station = 2;\n  bool active = 3;\n  repeated sint32 samples = 4;\n  Position position = 5;\n  bytes marker = 6;\n}\n\nmessage Position {\n  sint32 x = 1;\n  sint32 y = 2;\n}',
+      '{\n  "id": 150,\n  "station": "Aurora-07",\n  "active": true,\n  "samples": [12, -7, 24, 3, 128],\n  "position": {\n    "x": -42,\n    "y": 108\n  },\n  "marker": "3q2+7w=="\n}'],
+    ['Delivery','syntax = "proto3";\n\nmessage Delivery {\n  uint64 parcel = 1;\n  string route = 2;\n  repeated sint32 offsets = 3;\n  bytes seal = 4;\n  repeated string stops = 5;\n  fixed32 revision = 16;\n}',
+      '{\n  "parcel": "9007199254740993",\n  "route": "Orbit-4",\n  "offsets": [-25, 180, -64, 7],\n  "seal": "AQIDBA==",\n  "stops": ["Bay A", "Bay B"],\n  "revision": 1024\n}'],
+    ['Counter','syntax = "proto3";\n\nmessage Counter {\n  int32 count = 1;\n}','{\n  "count": 150\n}']
+  ];
+  const palette=['#acacff','#89c3ff','#6fdecf','#b99afb','#8aa1ff','#79d7f7','#d2adff','#88bddc'];
+  const schema=$('schema'), json=$('json'), hex=$('hex'), root=$('root'), body=document.querySelector('tbody');
+  let zh=false,stored=true,trace=null,selection=-1,bytePage=0,fieldPage=0,editing=false,history=null;
+  let mode='ready',problem=null,busy=false,hexDirty=false,cols=16,layoutTimer;
+  try{zh=localStorage.getItem(key)==='zh-CN';}catch{stored=false;}
+  const t=k=>copy[k][zh?1:0];
+  function el(tag,text,cls) {
+    const node=document.createElement(tag);
+    if(text!==undefined) node.textContent=text;
+    if(cls) node.className=cls;
+    return node;
+  }
+  function setText(node,text) {
+    let span=node.querySelector('span');
+    if(!span){span=el('span');node.append(span);}
+    span.textContent=text;
+  }
+  function language(v,save=false){
+    zh=v;
+    const code=v?'zh-CN':'en';
+    if(save) try{localStorage.setItem(key,code);}catch{stored=false;}
+    document.documentElement.lang=code;
+    document.title='LXWirePetal · '+t('subtitle');
+    $('en').setAttribute('aria-pressed',!zh);$('zh').setAttribute('aria-pressed',zh);
+    for(const node of all('[data-t]')) setText(node,t(node.dataset.t));
+    for(const node of all('[data-label]')) {
+      node.title=t(node.dataset.label);node.setAttribute('aria-label',node.title);
+    }
+    schema.placeholder=t('schemaPh');json.placeholder=t('jsonPh');
+    render();
+  }
+  function paint(area) {
+    const layer=area.previousElementSibling,numbers=layer.previousElementSibling,s=area.value;
+    const raw=s.length>24000||s.split('\n',2001).length>2000;
+    layer.replaceChildren();
+    area.classList.toggle('raw',raw);
+    numbers.textContent=raw?'':s.split('\n').map((_,i)=>i+1).join('\n')+'\n';
+    if(raw) return;
+    const rx=/\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:[^"\\\n]|\\.)*"|'[^'\n]*'|-?\b\d+(?:\.\d+)?\b|\b[A-Za-z_]\w*\b/g;
+    let from=0;
+    for(const match of s.matchAll(rx)){
+      const v=match[0],i=match.index;
+      layer.append(s.slice(from,i));
+      const cls=v[0]==='/'?'comment':/^['"]/.test(v)?(/^\s*:/.test(s.slice(i+v.length,i+v.length+20))?'prop':'str'):
+        /^[-0-9]/.test(v)?'num':/^(syntax|message|repeated|package|true|false)$/.test(v)?'kw':
+        /^(?:[us]?int(?:32|64)|s?fixed(?:32|64)|bool|string|bytes|float|double|[A-Z]\w*)$/.test(v)?'prop':'';
+      layer.append(cls?el('span',v,cls):v);from=i+v.length;
+    }
+    layer.append(s.slice(from)+'\n');
+    const sync=()=>{layer.scrollTop=numbers.scrollTop=area.scrollTop;layer.scrollLeft=area.scrollLeft;};
+    area.onscroll=sync;sync();
+  }
+  function refreshTypes(preferred=root.value){
+    const types=Wire.compile(schema.value);
+    root.replaceChildren(...Array.from(types.keys(),k=>new Option(k,k)));
+    if(types.has(preferred)) root.value=preferred;
+    return types.get(root.value);
+  }
+  function snapshot(){
+    return {s:schema.value,j:json.value,h:hex.value,r:root.value,editing,hexDirty,trace,selection,bytePage,fieldPage};
+  }
+  function undo(){
+    if(!history||busy) return;
+    const prev=history;
+    history=null;
+    schema.value=prev.s;json.value=prev.j;hex.value=prev.h;
+    try{refreshTypes(prev.r);}catch{root.replaceChildren();}
+    ({trace,selection,bytePage,fieldPage,editing,hexDirty}=prev);
+    problem=null;mode=trace?'reset':'draft';paint(schema);paint(json);render();
+  }
+  function invalidate(){
+    trace=null;problem=null;selection=-1;bytePage=fieldPage=0;mode='draft';
+  }
+  function accept(bytes,result,action) {
+    trace={bytes,...result};
+    let group=-1;
+    for(const row of trace.rows){
+      if(row.level===1) group++;
+      row.color=row.unknown?'#ffcf85':palette[group%palette.length];
+    }
+    selection=-1;bytePage=fieldPage=0;editing=hexDirty=false;
+    mode=action;problem=null;
+  }
+  function convert(direction) {
+    const m=refreshTypes();
+    const writing=direction==='encode';
+    const bytes=writing?Wire.encode(m,Wire.json(json.value)):Wire.unhex(hex.value);
+    const decoded=Wire.decode(m,bytes);
+    if(!writing){json.value=pretty(decoded.value);paint(json);}
+    hex.value=Wire.hex(bytes);
+    accept(bytes,decoded,writing?'encoded':'decoded');
+  }
+  function pretty(value){
+    return JSON.stringify(value,null,2).replace(/\[\n(?: +(?:-?[\d.eE+-]+|true|false),?\n)+ *\]/g,
+      list=>list.length<220?list.replace(/\s+/g,'').replaceAll(',',', '):list);
+  }
+  function sample(i,save=true){
+    if(busy)return;
+    if(save) history=snapshot();
+    const [name,s,j]=examples[i];
+    schema.value=s;json.value=j;
+    refreshTypes(name);
+    paint(schema);paint(json);convert('encode');mode='ready';
+    $('examples').close();render();
+  }
+
+  const PAGE=64;
+  const span=(start,end)=>end===start+1?String(start):start+'–'+(end-1);
+  function pager(id,page,total,set){
+    const box=$(id);box.replaceChildren();
+    if(total<=1)return;
+    const arrow=(n,name)=>{
+      const btn=el('button',n<0?'‹':'›');
+      btn.disabled=page+n<0||page+n>=total;
+      btn.setAttribute('aria-label',t(name));
+      btn.onclick=()=>{set(page+n);render();$(id).querySelector('button:enabled')?.focus();};
+      return btn;
+    };
+    box.append(arrow(-1,'prev'),(page+1)+' / '+total,arrow(1,'next'));
+  }
+  function octets(){
+    const box=$('bytes'),strip=$('strip');
+    box.replaceChildren();strip.replaceChildren();
+    const rows=trace?.rows||[],buf=trace?.bytes||[],n=buf.length;
+    const per=cols*4,first=bytePage*per,last=Math.min(n,first+per);
+    pager('bytePages',bytePage,Math.ceil(n/per),p=>{bytePage=p;});
+    strip.hidden=!n;
+    if(!n){box.append(el('p',t(trace?'empty':'noData')));return;}
+    const at=[],selected=rows[selection];
+    for(const [i,r] of rows.entries()){
+      if(r.start>=last||r.end<=first) continue;
+      const lo=Math.max(first,r.start),hi=Math.min(r.end,last);
+      if(r.level===1){
+        const part=el('div',undefined,'facet');
+        part.style.setProperty('--t',r.color);
+        part.style.flex=String(hi-lo);
+        part.title=r.path+' · '+span(r.start,r.end);
+        part.onclick=()=>choose(i);
+        if(selected&&selected.start>=r.start&&selected.end<=r.end)part.classList.add('selected');
+        if((hi-lo)/(last-first)*box.clientWidth>18+8*String(r.num).length)part.append(el('span','#'+r.num));
+        strip.append(part);
+      }
+      for(let j=lo;j<hi;j++) at[j-first]=i;
+    }
+    box.style.setProperty('--cols',cols);
+    let line;
+    for(let j=first;j<last;j++){
+      if(j%cols===0){
+        line=el('div',undefined,'byteLine');
+        line.append(el('span',String(j).padStart(4,'0'),'offset'));box.append(line);
+      }
+      const index=at[j-first],r=rows[index],kind=j<r.tagEnd?'tag':j<r.payload?'length':'payload';
+      const cell=el('span',buf[j].toString(16).toUpperCase().padStart(2,'0'),'octet '+(kind==='length'?'len':kind));
+      cell.style.setProperty('--t',r.color);
+      cell.title=j+' · '+r.path+' · '+t(kind);
+      if(selected&&j>=selected.start&&j<selected.end)cell.classList.add('selected');
+      cell.onclick=()=>choose(index);
+      line.append(cell);
+    }
+  }
+  function display(r) {
+    if(r.message) return '{ '+Object.keys(r.value).length+' }';
+    if(r.packed) return '['+r.value.join(', ')+']';
+    if(r.type==='string') return JSON.stringify(r.value);
+    return String(r.value);
+  }
+  function info() {
+    const box=$('detail'),r=trace?.rows[selection];
+    box.replaceChildren();box.removeAttribute('tabindex');
+    if(!r){box.textContent=t('caption');return;}
+    const raw=Wire.hex(trace.bytes.subarray(r.start,Math.min(r.end,r.start+40)))+(r.end-r.start>40?' …':'');
+    const tag=Wire.hex(trace.bytes.subarray(r.start,r.tagEnd));
+    box.append(el('strong',r.path),' · '+t('tag')+' '+tag+' ['+span(r.start,r.tagEnd)+'] · '+t('wireType')+' '+r.wire+
+      ' · '+(r.end-r.start)+' '+t('total')+' · '+t('raw')+' '+raw);
+    box.append(el('div',t('value')+'  '+display(r)));
+    if(box.scrollHeight>box.clientHeight)box.tabIndex=0;
+    box.scrollTop=0;
+  }
+  function fields() {
+    const rows=trace?.rows||[],top=fieldPage*PAGE;
+    const scroller=body.closest('.tableBox'),pos=scroller.scrollTop;
+    body.replaceChildren();
+    $('count').textContent=rows.length;
+    $('empty').hidden=!!rows.length;
+    $('empty').textContent=t(trace?'empty':'noData');
+    pager('fieldPages',fieldPage,Math.ceil(rows.length/PAGE),p=>{fieldPage=p;scroller.scrollTop=0;});
+    rows.slice(top,top+PAGE).forEach((r,j)=>{
+      const i=j+top,row=el('tr'),first=el('td'),button=el('button');
+      row.style.setProperty('--t',r.color);
+      row.dataset.idx=i;
+      row.onclick=()=>choose(i,true);
+      if(i===selection)row.className='active';
+      button.setAttribute('aria-pressed',i===selection);
+      button.append(el('span',r.path));
+      if(r.level>1)button.className='nested';
+      button.title=r.path;first.append(button);row.append(first);
+      const type=r.unknown?t('unknown'):r.type+(r.packed?' · '+t('packed'):'');
+      const tag=Wire.hex(trace.bytes.subarray(r.start,r.tagEnd));
+      for(const s of [type,tag,span(r.start,r.end),display(r)]){
+        const td=el('td',s);td.title=s;row.append(td);
+      }
+      body.append(row);
+    });
+    scroller.scrollTop=pos;
+    info();
+  }
+  function choose(i,fromTable=false){
+    if(!trace||busy) return;
+    selection=i===selection?-1:i;
+    const r=trace.rows[i];
+    if(r){
+      bytePage=Math.floor(r.start/(cols*4));
+      fieldPage=Math.floor(i/PAGE);
+      editing=false;
+    }
+    render();
+    if(r) {
+      const node=body.querySelector('tr[data-idx="'+i+'"] button');
+      if(fromTable) node?.focus({preventScroll:true});
+      node?.scrollIntoView({block:'nearest',inline:'nearest'});
+    }
+  }
+  function feedback(){
+    const banner=$('notice'),messages=[];
+    if(problem)messages.push(problem.code?problem[zh?'zh':'en']:t(problem.key));
+    if(trace?.unknown)messages.push(trace.unknown+' '+t('warnUnknown'));
+    if(trace?.duplicates)messages.push(trace.duplicates+' '+t('warnDup'));
+    banner.textContent=messages.join('  ');
+    banner.hidden=!messages.length;banner.classList.toggle('error',!!problem);
+    $('status').classList.toggle('draft',!trace||!!problem);
+    $('status').textContent=t(busy?'busy':mode)+(stored?'':' · '+t('noStore'));
+  }
+  function render(){
+    $('download').disabled=!trace||busy;
+    $('undo').disabled=!history||busy;
+    $('copyHex').disabled=!hex.value;
+    $('size').textContent=trace?trace.bytes.length+' '+t('total'):'—';
+    $('visual').hidden=editing;$('hexBox').hidden=!editing;
+    setText($('editHex'),t(editing?'view':'edit'));
+    $('editHex').setAttribute('aria-pressed',editing);
+    const next=document.querySelector('.binary').clientWidth>=535?16:8;
+    if(next!==cols){bytePage=Math.floor(bytePage*cols/next);cols=next;}
+    if(!editing)octets();
+    fields();feedback();
+  }
+  async function act(direction,file){
+    if(busy)return;
+    if(file){
+      try{Wire.checkSize(file.size);}
+      catch(e){problem=e;mode='failed';feedback();return;}
+    }
+    const focus=document.activeElement;
+    busy=true;
+    document.body.setAttribute('aria-busy','true');
+    const prev=snapshot();
+    for(const id of ['encode','decode','samples','import','editHex','format','undo','download','root']) $(id).disabled=true;
+    for(const input of [schema,json,hex])input.readOnly=true;
+    feedback();
+    try{
+      if(file){
+        const bytes=new Uint8Array(await file.arrayBuffer());
+        hex.value=Wire.hex(bytes);editing=hexDirty=true;
+      }
+      await new Promise(resolve=>setTimeout(resolve,20));
+      convert(direction);
+      history=prev;
+    }catch(e){
+      if(file)history=prev;
+      invalidate();mode='failed';
+      problem=e.en?e:{key:'io'};
+      if(direction==='decode'){editing=true;hexDirty=true;}
+    }finally{
+      busy=false;
+      for(const id of ['encode','decode','samples','import','editHex','format','root'])$(id).disabled=false;
+      for(const input of [schema,json,hex])input.readOnly=false;
+      document.body.setAttribute('aria-busy','false');render();
+      if(document.activeElement===document.body&&focus.tagName==='BUTTON')focus.focus({preventScroll:true});
+    }
+  }
+  function changed(area){
+    if(area===schema){
+      try{refreshTypes();}catch{root.replaceChildren();}
+    }
+    if(area===hex)hexDirty=true;
+    if(area===schema||area===json)paint(area);
+    invalidate();render();
+  }
+  for(const area of [schema,json,hex])area.oninput=()=>changed(area);
+  root.onchange=()=>changed(root);
+  $('en').onclick=()=>language(false,true);$('zh').onclick=()=>language(true,true);
+  $('guide').onclick=()=>$('help').showModal();
+  $('samples').onclick=()=>$('examples').showModal();
+  for(const btn of all('.close'))btn.onclick=()=>btn.closest('dialog').close();
+  examples.forEach((_,i)=>$('sample'+i).onclick=()=>sample(i));
+  $('encode').onclick=()=>act('encode');$('decode').onclick=()=>act('decode');
+  $('undo').onclick=undo;
+  $('editHex').onclick=()=>{
+    if(editing&&hexDirty){problem={key:'dirtyHex'};feedback();return;}
+    editing=!editing;render();if(editing)hex.focus();
+  };
+  $('format').onclick=()=>{
+    try{
+      const text=Wire.format(json.value);
+      history=snapshot();json.value=text;paint(json);problem=null;mode='formatted';render();
+    }catch(e){problem=e;mode='failed';feedback();}
+  };
+  $('import').onclick=()=>$('file').click();
+  $('file').onchange=()=>{
+    const f=$('file').files[0];$('file').value='';
+    if(f)act('decode',f);
+  };
+  $('download').onclick=()=>{
+    if(!trace||busy)return;
+    const a=el('a'),url=URL.createObjectURL(new Blob([trace.bytes],{type:'application/octet-stream'}));
+    a.download='message-'+root.value.split('.').at(-1)+'.bin';a.href=url;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    mode='save';feedback();
+  };
+  async function clip(area){
+    try{
+      await navigator.clipboard.writeText(area.value);mode='copied';
+    }catch{
+      if(area===hex){editing=true;render();}
+      area.focus();area.select();mode='fallback';
+    }
+    feedback();
+  }
+  $('copyHex').onclick=()=>clip(hex);$('copyJson').onclick=()=>clip(json);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&selection!==-1)choose(-1);
+  });
+  window.addEventListener('resize',()=>{
+    clearTimeout(layoutTimer);
+    layoutTimer=setTimeout(()=>{
+      const old=cols;
+      const next=$('visual').clientWidth>=535?16:8;
+      if(!editing&&old!==next){bytePage=Math.floor(bytePage*old/next);render();}
+      paint(schema);paint(json);
+    },100);
+  });
+  language(zh);sample(0,false);
+})();
+</script>
+</body>
+</html>

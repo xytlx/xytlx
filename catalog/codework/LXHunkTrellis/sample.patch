@@ -1,0 +1,67 @@
+diff --git a/src/routing/estimate.ts b/src/routing/estimate.ts
+--- a/src/routing/estimate.ts
++++ b/src/routing/estimate.ts
+@@ -12,6 +12,8 @@
+ export function estimateMinutes(route: Route) {
+   const distance = route.distanceKm
+-  const speed = route.speedKmh
+-  return distance / speed * 60
++  const speed = route.speedKmh ?? DEFAULT_SPEED
++  if (speed <= 0) return 0
++
++  return Math.ceil((distance / speed) * 60)
+ }
+ 
+@@ -31,6 +33,8 @@
+ export function arrivalTime(route: Route, start: Date) {
+   const minutes = estimateMinutes(route)
+-  const duration = minutes * 60000
++  const buffer = route.stops.length * STOP_MINUTES
++  const duration = (minutes + buffer) * 60_000
++
+   return new Date(start.getTime() + duration)
+ }
+ 
+diff --git a/src/routing/defaults.ts b/src/routing/defaults.ts
+--- a/src/routing/defaults.ts
++++ b/src/routing/defaults.ts
+@@ -1,4 +1,5 @@
+ export const MAX_STOPS = 24
+-export const DEFAULT_SPEED = 40
++export const DEFAULT_SPEED = 35
++export const STOP_MINUTES = 3
+ 
+ export const MAX_DISTANCE = 500
+@@ -14,3 +15,3 @@
+ export const limits = {
+-  speed: 90,
++  speed: 100,
+ }
+diff --git a/tests/estimate.test.ts b/tests/estimate.test.ts
+--- a/tests/estimate.test.ts
++++ b/tests/estimate.test.ts
+@@ -5,3 +5,8 @@
+   const route = trip(3, 60)
+   expect(estimateMinutes(route)).toBe(3)
+ })
++
++test('ignores invalid speed', () => {
++  const route = trip(4, 0)
++  expect(estimateMinutes(route)).toBe(0)
++})
+diff --git a/docs/Travel times.md b/docs/Travel times.md
+new file mode 100644
+--- /dev/null
++++ b/docs/Travel times.md	
+@@ -0,0 +1,4 @@
++# Travel times
++
++Each stop adds three minutes.
++Arrival times are rounded up to a whole minute.
+diff --git a/src/legacy/speed.ts b/src/legacy/speed.ts
+deleted file mode 100644
+--- a/src/legacy/speed.ts
++++ /dev/null
+@@ -1,2 +0,0 @@
+-export const SPEED = 40
+-export const MINUTES = 60

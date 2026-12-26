@@ -1,0 +1,50 @@
+'use strict';
+const words = {
+  "en": {
+    "practice":"Practice","live":"Open tabs","install":"Install extension","help":"Help",
+    "query":"Search by title or domain","clear":"Clear search","sort":"Sort tabs","filter":"Filter status",
+    "recent":"Most recent","window":"By window","any":"All states","pinned":"Pinned","muted":"Muted","playing":"Playing",
+    "refresh":"Refresh tabs","windows":"Windows","all":"All","win":"Window {n}","heading":"Tabs","count":"{n} of {total}",
+    "preview":"Tab preview","where":"Location","audio":"Audio","fixed":"Pin status","address":"W{w} · Tab {i}",
+    "silent":"Quiet","loose":"Not pinned","switch":"Switch to tab","confirm":"Switch","cancel":"Cancel","move":"Navigate",
+    "current":"Current","mins":"{n}m","hours":"{n}h","days":"{n}d","now":"Just now","time":"Last active",
+    "loading":"Finding web tabs…","switched":"Practice switch complete. Now on {title} in window {w}.",
+    "failed":"Could not list tabs. Refresh or reopen the panel.","stale":"This tab changed or closed. Review the refreshed list and try again.",
+    "partial":"The tab may be active. Check the destination window before retrying.",
+    "restricted":"Only HTTP and HTTPS web tabs are listed. Internal pages, files and private windows are excluded.",
+    "none":"No matching tabs","hint":"Try fewer words or clear the filters.","reset":"Clear all filters","noWeb":"No web tabs available",
+    "openWeb":"Open a regular website, then refresh.","dismiss":"Dismiss message",
+    "cancelled":"Switch cancelled","unchanged":"Your practice tab stayed active. Press Alt + Shift + K to try again.","resume":"Resume practice",
+    "guideTitle":"Switch across windows","extract":"Extract LXWindowShoal-Extension.zip. Keep the folder containing manifest.json.",
+    "extensions":"Enter chrome://extensions or edge://extensions in the address bar. Turn on Developer mode.",
+    "load":"Choose Load unpacked and select that folder. Open LXWindowShoal from Extensions or use Alt + Shift + K.",
+    "keys":"Use ↑ and ↓ to cycle, Enter to switch, Esc to cancel and / to focus search. Ctrl+Tab is reserved. If Alt + Shift + K is taken, choose another shortcut in the browser’s extension shortcuts. On Mac, use Option for Alt.",
+    "practiceNote":"This exercise uses sample tabs only. Press Enter to make a selection current. Reload to reset the samples.",
+    "privacy":"Only ordinary HTTP(S) tabs appear. The extension uses the tabs permission for titles, domains and status. The illustration marks a window and tab position. No page content, screenshots or browsing log. Only your language choice is saved locally.",
+    "done":"Got it","retry":"Try again","start":"Open panel","unavailable":"Unavailable"
+  },
+  "zh-CN": {
+    "practice":"离线练习","live":"打开的标签","install":"安装扩展","help":"帮助",
+    "query":"搜索标题或域名","clear":"清空搜索","sort":"标签排序","filter":"筛选状态",
+    "recent":"最近访问","window":"按窗口","any":"全部状态","pinned":"已固定","muted":"已静音","playing":"正在播放",
+    "refresh":"刷新标签","windows":"窗口","all":"全部","win":"窗口 {n}","heading":"标签页","count":"{n} / {total}",
+    "preview":"标签预览","where":"所在位置","audio":"声音","fixed":"固定状态","address":"窗口 {w} · 标签 {i}",
+    "silent":"无声音","loose":"未固定","switch":"切换到此标签","confirm":"切换","cancel":"取消","move":"循环选择",
+    "current":"当前","mins":"{n} 分钟","hours":"{n} 小时","days":"{n} 天","now":"刚刚","time":"上次激活",
+    "loading":"正在查找网页标签…","switched":"练习切换成功。当前位于窗口 {w} 的「{title}」。",
+    "failed":"无法列出标签，请刷新或重新打开面板。","stale":"此标签已发生变化或已关闭。请核对刷新后的列表再试。",
+    "partial":"目标标签可能已激活，请先查看目标窗口再重试。",
+    "restricted":"只列出 HTTP 和 HTTPS 网页标签，已排除浏览器内部页面、本地文件和隐私窗口。",
+    "none":"没有匹配的标签","hint":"请减少关键词或清除筛选条件。","reset":"清除全部筛选","noWeb":"没有可用的网页标签",
+    "openWeb":"打开普通网页后再刷新。","dismiss":"关闭消息",
+    "cancelled":"已取消切换","unchanged":"当前练习标签保持不变。按 Alt + Shift + K 可重新打开。","resume":"继续练习",
+    "guideTitle":"跨窗口切换标签","extract":"解压 LXWindowShoal-Extension.zip，保留其中包含 manifest.json 的文件夹。",
+    "extensions":"地址栏输入 chrome://extensions 或 edge://extensions，打开「开发者模式」。",
+    "load":"点击「加载已解压的扩展程序」，选择该文件夹。通过浏览器扩展菜单或 Alt + Shift + K 打开 LXWindowShoal。",
+    "keys":"用 ↑ 和 ↓ 循环选择，按 Enter 切换，Esc 取消，/ 聚焦搜索。无法接管 Ctrl+Tab。若 Alt + Shift + K 被占用，请在浏览器的扩展快捷键设置中改键。Mac 上请用 Option 代替 Alt。",
+    "practiceNote":"此处只使用样例标签。按 Enter 将所选标签设为当前标签，重新加载可重置样例。",
+    "privacy":"仅列出普通窗口的 HTTP(S) 标签。扩展使用 tabs 权限获取标题、域名和状态。插图标示窗口及标签位置。扩展不读取网页正文、不截图、不记录浏览轨迹，仅在本机保存语言选择。",
+    "done":"知道了","retry":"重试","start":"打开面板","unavailable":"不可用"
+  }
+};
+if (typeof module !== 'undefined') module.exports = words;

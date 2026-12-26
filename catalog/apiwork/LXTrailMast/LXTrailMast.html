@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LXTrailMast</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzIzM2YzNSIvPgogIDxwYXRoIGQ9Ik0xNiAzNXEwLTggOC04aDI4bDEyIDEyaDM5cTkgMCA5IDl2NDVxMCA4LTggOEgyNHEtOCAwLTgtOFoiIGZpbGw9IiNlNmVmZDIiLz4KICA8cGF0aCBkPSJNMzUgNTJ2MThxMCAxNSAxNSAxNWg0MU0zNSA1N2g1NiIgc3Ryb2tlPSIjMzE1ODQ0IiBzdHJva2Utd2lkdGg9IjgiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNNzggNDdoMjB2MjBINzh6bTAgMjhoMjB2MjBINzh6IiBmaWxsPSIjMzE1ODQ0Ii8+CiAgPGNpcmNsZSBjeD0iMzUiIGN5PSI1NyIgcj0iMTAiIGZpbGw9IiNiZDU3MmEiLz4KPC9zdmc+Cg==">
+<style>:root{
+ --forest:#203e34;--leaf:#315a44;--moss:#416445;--ink:#23372c;--sub:#586456;--line:#dadbcf;--bg:#f4f4ed;--paper:#fffcf4;--white:#fffefa;--ochre:#944628;--mono:Consolas,"Courier New",monospace;
+ font:15px/1.5 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);scrollbar-color:#879c87 transparent
+}
+*{box-sizing:border-box}
+::selection{color:#fff;background:#386548}
+body{display:grid;grid-template-columns:clamp(260px,21vw,330px) 1fr;margin:0;min-height:100vh}
+main,section,.intro,.columns,.rail{min-width:0}
+button,input,textarea{color:inherit;font:inherit;caret-color:var(--ochre)}
+button,.local,.search,.tools,.bar,.controls,.heading,.brand,.railTitle,.railBottom,.langs,header,.modes,.tabs,.paperhead,.tabrow,.paperfoot,.route,.line,.checkTitle,.footnote,.filename,#actions,.metric,.warn,.fileRow{display:flex;align-items:center;gap:9px}
+button{font-size:14px;font-weight:600;border:0;padding:9px 13px;min-height:38px;justify-content:center;background:transparent;border-radius:7px;cursor:pointer;transition:background .14s}
+button:hover{background:#e7ebdf}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible,#viewer:focus-visible{outline:3px solid #af5225;outline-offset:2px}
+svg{width:18px;height:18px;display:block;flex-shrink:0}
+aside{height:100vh;position:sticky;top:0;display:flex;flex-direction:column;background:var(--forest);color:#f5f7e9;min-height:380px}
+aside button:hover{background:#345448}
+aside :focus-visible{outline-color:#ffcd89!important;outline-offset:-2px!important}
+.brand{min-height:84px;font-weight:650;letter-spacing:-.75px;font-size:23px;padding:0 24px;gap:10px}
+.brand img{margin-left:-5px}
+.rail{flex:1;min-height:0;display:flex;flex-direction:column}
+.search{border:1px solid #587065;margin:7px 22px 0;border-radius:7px;padding:0 12px;background:#29483d;color:#d2dfd0}
+.search input{padding:9px 0;min-width:0;width:100%;font-size:14px;border:0;background:none;color:white}
+.search input::placeholder{color:#c0cec2}
+.railTitle,.railBottom,header,.bar,.tabrow,.paperfoot,.metric,.checkTitle{justify-content:space-between}
+.railTitle{margin:28px 24px 10px;text-transform:uppercase;font-weight:650;font-size:12px;letter-spacing:1.5px;color:#becfc0}
+#tree{flex:1;overflow:auto;padding:0 14px 12px;scrollbar-width:thin}
+.group{display:flex;align-items:center;gap:9px;color:#f5f3dc;margin:10px 8px 5px;font-weight:600;overflow-wrap:anywhere}
+.group svg{color:#c3d798;fill:#c3d79824}
+.group small{color:#b5c8bc;margin-left:auto;font-size:12px}
+.branch{margin:0 0 15px 16px;border-left:1px solid #547567;padding-left:9px}
+.request{width:100%;font-size:14px;font-weight:400;justify-content:flex-start;min-height:39px;padding:7px;gap:8px}
+.request[aria-pressed=true]{background:#dfeac3;color:#1f3f2b;font-weight:600}
+.request b{font:700 11.5px var(--mono);min-width:42px;text-align:center;color:#ace3b5}
+.request b.post{color:#f8ce93}.request b.put{color:#b4d8ff}.request b.delete{color:#ffbaa2}
+.request[aria-pressed=true] b{color:#245536}
+.request span,.filename,.metric span:first-child,.fileRow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#empty{margin:14px;color:#f3eed2}
+.railBottom{margin:0 19px;padding:13px 0;border-top:1px solid #486559;font-size:12px;color:#bed1bf}
+.railBottom button{padding-left:6px;color:#e2edd5}
+header{padding:0 clamp(23px,3vw,54px);background:var(--white);border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
+.modes{gap:26px}
+.modes button,.tabs button{border-radius:0;padding:0 4px;min-height:75px;color:var(--sub);font-size:15px;border-bottom:3px solid transparent}
+.modes button[aria-pressed=true],.tabs button[aria-pressed=true]{border-color:var(--leaf);color:var(--leaf)}
+.modes svg{width:21px;height:21px}
+.tools{gap:16px}
+.local{font-size:13px;color:var(--sub);gap:6px}
+.local svg{width:15px;height:15px}
+.langs{border:1px solid var(--line);border-radius:8px;gap:0;padding:3px}
+.langs button{min-height:30px;font-size:13px;padding:4px 10px;color:#46584a;border-radius:5px}
+.langs [aria-pressed=true]{background:#e5ebdb;color:#244734}
+#help{padding:7px;min-width:38px}
+#help svg{width:21px;height:21px}
+.workspace{padding:clamp(24px,2.5vw,50px) clamp(23px,3vw,54px);max-width:1600px;margin:auto}
+.bar{gap:16px;flex-wrap:wrap;margin-bottom:27px}
+.heading{flex-wrap:wrap;gap:13px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1{font-size:clamp(29px,2.35vw,40px);line-height:1.24;letter-spacing:-.035em;font-weight:650}
+#badge{background:#efe6cf;padding:4px 9px;color:#774625;font-size:12px;letter-spacing:.35px;font-weight:600;border-radius:5px}
+#subtitle{font-size:14px;color:var(--sub);margin-top:7px;overflow-wrap:anywhere}
+.controls{gap:10px;flex-wrap:wrap}
+#folder,#open{background:var(--white);border:1px solid #b9c4b6}
+#folder:hover,#open:hover{background:#e5ecdd}
+.primary,#open,#folder{padding:11px 17px;min-height:45px}
+.primary{color:white;background:var(--leaf)}
+.primary:hover{background:#234635}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) clamp(255px,21vw,336px);align-items:start;gap:clamp(17px,2vw,32px)}
+#paper{border:1px solid #d3d5c5;background:var(--white);border-radius:13px;overflow:hidden}
+.paperhead{gap:12px;background:#f1efe1;border-bottom:1px solid #dddece;padding:0 19px;min-height:55px;font:13px var(--mono);color:#4b5747}
+#number{color:#fcfff1;background:var(--leaf);font-weight:600;padding:5px 9px;border-radius:4px;white-space:nowrap}
+#single{margin-left:auto;min-width:34px;padding:5px}
+#info{padding:23px 26px 5px}
+#info h2{font-size:24px;letter-spacing:-.55px;font-weight:640}
+.route{font:14px/1.55 var(--mono);margin-top:7px;overflow-wrap:anywhere;color:#4a5a4a}
+.route b{max-width:35%;word-break:break-all;color:#21563d;background:#e1eedc;font:700 12px var(--mono);border-radius:4px;padding:4px 8px}
+.tabrow{padding:0 24px;gap:4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs{gap:15px}
+.tabs button{font-size:14px;min-height:52px}
+#actions{gap:1px;flex-wrap:wrap}
+#actions button,#single{font-size:13px;color:var(--leaf)}
+#actions button{padding:5px 8px;min-height:33px}
+#actions svg{width:16px}
+#viewer{height:clamp(310px,calc(100vh - 502px),740px);overflow:auto;scrollbar-width:thin;background:var(--paper);padding:15px 0;font:14px/1.72 var(--mono);color:#38483d}
+#viewer:focus-visible{outline-offset:-3px}
+#viewer code{font:inherit}
+.line{align-items:baseline;gap:18px;min-height:24px;padding:0 17px 0 0}
+.line i{flex:0 0 49px;text-align:right;font:13px var(--mono);color:#747464;user-select:none}
+.line span{white-space:pre-wrap;overflow-wrap:anywhere}
+.line b{font-weight:400;color:#84411e}
+.line em{font-style:normal;color:#276046}
+.line strong{color:#584994;font-weight:500}
+.line.minus{background:#f9e3d8;color:#842d18}
+.line.plus{background:#dfefd9;color:#205130}
+#draft{display:block;resize:none;width:100%;padding:0 22px;height:100%;background:transparent;border:0;font:inherit}
+#draft:focus-visible{outline-offset:-3px}
+.paperfoot{background:#f8f6ec;padding:10px 22px;color:var(--sub);font-size:12px;border-top:1px solid var(--line)}
+.review h2{font-size:19px;font-weight:640;letter-spacing:-.35px}
+.seal{position:relative;overflow:hidden;background:#e0ead6;border-radius:12px;padding:22px 21px;color:#234c34}
+.seal svg.contour{position:absolute;right:0;top:0;width:150px;height:114px;color:#90ad80;opacity:.68}
+.seal.changed{background:#f9e6ce;color:#823d1a}
+.seal .big{width:36px;height:36px;margin-bottom:16px}
+.seal h2,.seal p{position:relative}
+.seal p,.footnote p,.warn,dialog p{overflow-wrap:anywhere;font-size:14px;line-height:1.58;margin-top:6px}
+.summary{margin:24px 3px 0}
+.metric{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--sub)}
+.metric b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.fileRow{width:100%;justify-content:start;padding:10px 0;gap:8px;font-weight:500;font-size:14px;overflow-wrap:anywhere}
+.fileRow small{margin-left:auto;font-size:13px}
+.fileRow svg:last-child{margin-left:auto}
+.footnote{margin:23px 3px;align-items:flex-start;gap:10px;color:var(--sub)}
+.footnote svg{margin-top:2px}
+.footnote b{font-size:14px;color:var(--ink)}
+.footnote p{font-size:13.5px}
+.warn,#message>div{padding:12px;background:#f9e7d1;color:#743712;border-radius:7px;overflow-wrap:anywhere}
+#message>div{margin-bottom:16px}
+#message .success{background:#e3ecdc;color:#234c34}
+input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--leaf)}
+dialog{color:var(--ink);background:var(--white);border:0;width:min(90vw,560px);padding:32px;border-radius:16px}
+dialog::backdrop{background:#15291e85}
+dialog h3{font-size:16px;margin-top:16px}
+dialog button{margin-top:25px}
+[hidden]{display:none!important}
+@media(max-width:1180px){
+ .columns{grid-template-columns:minmax(0,1fr)}
+ .review{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ .summary{margin-top:0}.footnote{margin:5px 2px;grid-column:1/-1}
+ .local{display:none}.bar{margin-bottom:18px}
+ .modes,.tools{gap:10px}
+}
+@media(max-width:980px){
+ body{grid-template-columns:225px minmax(0,1fr)}
+ .brand{padding-left:14px;font-size:21px}
+ .tools,.modes{gap:4px}
+ .review{grid-template-columns:1fr}
+ .modes button{min-height:56px}
+ #tree{padding:0 6px}
+ .branch{margin-left:8px;padding-left:4px}
+ header{padding:6px 16px}
+ .workspace{padding:18px}
+ .tabrow,#info{padding-left:15px;padding-right:15px}
+ .line i{flex-basis:35px}
+}
+@media(max-width:820px){
+ body{display:block}aside{position:relative;min-height:0;height:auto;display:grid;grid-template-columns:1fr 1fr}
+ .brand{min-height:60px}.rail{grid-column:1/-1;grid-row:2}.railTitle{margin:10px 24px}
+ #tree{flex:none;max-height:150px;padding:0 20px}
+ .railBottom{border:0;justify-content:end}.search{margin-top:0}
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><img alt="" width="43" height="43" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOCIgZmlsbD0iIzIzM2YzNSIvPgogIDxwYXRoIGQ9Ik0xNiAzNXEwLTggOC04aDI4bDEyIDEyaDM5cTkgMCA5IDl2NDVxMCA4LTggOEgyNHEtOCAwLTgtOFoiIGZpbGw9IiNlNmVmZDIiLz4KICA8cGF0aCBkPSJNMzUgNTJ2MThxMCAxNSAxNSAxNWg0MU0zNSA1N2g1NiIgc3Ryb2tlPSIjMzE1ODQ0IiBzdHJva2Utd2lkdGg9IjgiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNNzggNDdoMjB2MjBINzh6bTAgMjhoMjB2MjBINzh6IiBmaWxsPSIjMzE1ODQ0Ii8+CiAgPGNpcmNsZSBjeD0iMzUiIGN5PSI1NyIgcj0iMTAiIGZpbGw9IiNiZDU3MmEiLz4KPC9zdmc+Cg==">LXTrailMast</div>
+  <div class="rail">
+    <label class="search"><span data-icon="find"></span><input type="search" id="search" autocomplete="off"></label>
+    <div class="railTitle"><span data-t="tree"></span><span id="count"></span></div>
+    <nav id="tree"></nav>
+  </div>
+  <div class="railBottom"><button id="sample" data-button="sample" data-icon="refresh"></button><span>v0.1.0</span></div>
+</aside>
+<main>
+  <header>
+    <div class="modes"><button id="split" data-button="split" data-icon="fork"></button><button id="rebuild" data-button="rebuild" data-icon="merge"></button></div>
+    <div class="tools"><span class="local"><span data-icon="lock"></span><span data-t="local"></span></span>
+      <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+      <button id="help" data-icon="help"></button>
+    </div>
+  </header>
+  <section class="workspace">
+    <div class="bar">
+      <div class="intro"><div class="heading"><h1 id="title"></h1><span id="badge" data-t="example"></span></div><div id="subtitle"></div></div>
+      <div class="controls"><input type="file" id="pick" hidden>
+        <input type="file" id="directory" webkitdirectory multiple hidden><button id="folder" hidden></button><button id="open"></button><button id="download" class="primary"></button></div>
+    </div>
+    <div id="message" role="status" aria-live="polite"></div>
+    <div class="columns">
+      <section id="paper" aria-labelledby="filename">
+        <div class="paperhead"><span id="number"></span><span class="filename" id="filename"></span><button id="single"></button></div>
+        <div id="info"></div>
+        <div class="tabrow">
+          <div class="tabs"><button id="requestTab"></button><button id="indexTab"></button></div>
+          <div id="actions"></div>
+        </div>
+        <div id="viewer" tabindex="0"></div>
+        <div class="paperfoot"><span id="stats"></span><span>UTF-8</span></div>
+      </section>
+      <section class="review" id="review"></section>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="helpTitle"><h2 id="helpTitle"></h2><div id="guidance"></div><button id="close" class="primary"></button></dialog>
+<script>'use strict'
+// Shared, in-memory codec. No file, network or script execution APIs.
+const Trail = (() => {
+  const MAX = 10 * 1024 * 1024, TOTAL = 32 * 1024 * 1024, COUNT = 5000
+  const encoder = new TextEncoder()
+  const bytes = s => encoder.encode(s)
+  function fail(code, path = '') {
+    throw Object.assign(new Error(code), {code, path})
+  }
+  function decode(buffer) {
+    try { return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(buffer) }
+    catch { fail('json') }
+  }
+  async function sha(s) {
+    const digest = await globalThis.crypto.subtle.digest('SHA-256', bytes(s))
+    return Array.from(new Uint8Array(digest), n=>n.toString(16).padStart(2,'0')).join('')
+  }
+  const object = x => x !== null && typeof x === 'object' && !Array.isArray(x)
+  const label = x => typeof x === 'string' && x.trim() !== ''
+  const normalize = k => String(k).toLowerCase().replace(/[^a-z0-9]/g,'')
+  const sensitive = k => /(?:token|password|passwd|passphrase|secret|secretkey|apikey|accesskey|privatekey|authorization|cookie|sessionid|signature|credential|clientpassword|authtoken|bearer)$/.test(normalize(k))
+  const variable = /^(?:(?:Bearer|Basic)\s+)?(?:<<[\w.:-]+>>|\{\{[\w.:-]+\}\}|\$\{[\w.:-]+\})$/i
+  function literal(v) {
+    if (v == null || typeof v === 'boolean') return false
+    if (typeof v === 'object') return Object.values(v).some(literal)
+    return !!String(v).trim() && !variable.test(String(v).trim())
+  }
+  function guard(value, nesting=0, field='') {
+    if (typeof value === 'string') {
+      const s=value.trim()
+      if (!s || variable.test(s)) return
+      if (/^[[{]/.test(s) && nesting < 2) {
+        let data
+        try { data=JSON.parse(s) } catch {}
+        if (data !== undefined) { guard(data, nesting+1); return }
+      }
+      let query=s
+      if (s.includes('%')) { try { query=decodeURIComponent(s) } catch {} }
+      if ((field!=='name' || !/^basic\s/i.test(query)) && /\b(?:basic|bearer)\s+(?!<<[\w.:-]+>>|\{\{[\w.:-]+\}\}|\$\{[\w.:-]+\})[^\s"']+/i.test(query)
+        || /(?:\/\/[^/\s?#@]+:[^/\s?#@]+@|-----BEGIN [A-Z ]*PRIVATE KEY|(?:^|\W)(?:gh[pousr]_|github_pat_|sk-(?:live-|proj-)?|AKIA)[A-Za-z0-9_-]{10,}|eyJ[\w-]{5,}\.[\w-]+\.[\w-]+)/.test(query)) fail('secret')
+      for (const m of query.matchAll(/(?:^|[?&;\s"'`])([\w.-]+)["']?\s*[:=]\s*["']?([^\s?&;,"']+)/g)) {
+        if ((sensitive(m[1]) || m[1].toLowerCase()==='key') && literal(m[2])) fail('secret')
+      }
+    } else if (value && typeof value === 'object') {
+      if (!Array.isArray(value)) {
+        const keyed = sensitive(value.key) || sensitive(value.name) || value.secret===true ||
+          value.isSecret===true || ['apikey','bearer','basic'].includes(normalize(value.authType))
+        for (const [key,v] of Object.entries(value)) {
+          if ((sensitive(key) || (key==='auth' && !object(v)) || (keyed && /^(?:value|initialValue|currentValue|content)$/i.test(key))) && literal(v)) fail('secret')
+        }
+      }
+      for (const [key,item] of Object.entries(value)) guard(item,nesting,key)
+    }
+  }
+  // JSON.parse checks grammar. A second lexical pass records original UTF-16
+  // ranges on the parsed objects and rejects duplicate keys before extraction.
+  function parse(source, limit=MAX) {
+    if (typeof source !== 'string' || bytes(source).length>limit) fail('limit')
+    const start=source.startsWith('\uFEFF')?1:0
+    let data
+    try { data=JSON.parse(source.slice(start)) } catch { fail('json') }
+    const lex=/"(?:[^"\\]|\\.)*"|[{}[\],:]|[^\s{}[\],:"]+/g
+    lex.lastIndex=start
+    const spans = new WeakMap()
+    let nodes=0
+    function read(v, token, depth) {
+      if (depth>96 || ++nodes>300000) fail('limit')
+      if (!v || typeof v!=='object') return
+      const keys=new Set()
+      let i=0, t=lex.exec(source)
+      while (t[0]!==']' && t[0]!=='}') {
+        if (Array.isArray(v)) read(v[i++],t,depth+1)
+        else {
+          const key=JSON.parse(t[0])
+          if (keys.has(key)) fail('json')
+          keys.add(key)
+          lex.exec(source)
+          read(v[key],lex.exec(source),depth+1)
+        }
+        t=lex.exec(source)
+        if (t[0]===',') t=lex.exec(source)
+      }
+      spans.set(v,[token.index,lex.lastIndex])
+    }
+    read(data,lex.exec(source),0)
+    return {data,spans}
+  }
+  function request(r) {
+    if (!object(r) || !label(r.name) || typeof r.endpoint!=='string' ||
+      (r.method!==undefined && typeof r.method!=='string')) fail('shape')
+  }
+  function idOf(r) {
+    for (const key of ['id','_ref_id','refId']) {
+      const val=r[key]
+      if (label(val) || Number.isSafeInteger(val)) return JSON.stringify([key,val])
+    }
+    return null
+  }
+  function unpack(text) {
+    const {data,spans}=parse(text)
+    guard(data)
+    const roots=Array.isArray(data)?data:[data], rows=[], counts=new Map()
+    if (!roots.length) fail('shape')
+    let folders=0
+    function walk(folder, trail) {
+      if (!object(folder) || !label(folder.name) || !Array.isArray(folder.requests) ||
+        (folder.folders!==undefined && !Array.isArray(folder.folders))) fail('shape')
+      if (++folders>COUNT) fail('limit')
+      const group=[...trail,folder.name]
+      for (const r of folder.requests) {
+        request(r)
+        if (rows.length>=COUNT) fail('limit')
+        const id=idOf(r)
+        if (id) counts.set(id,(counts.get(id)||0)+1)
+        const [from,to]=spans.get(r)
+        rows.push({group,r,id,from,to})
+      }
+      for (const child of folder.folders || []) walk(child,group)
+    }
+    for (const root of roots) walk(root,[])
+    rows.sort((a,b)=>a.from-b.from)
+    const layout=[]
+    let end=0, duplicates=0
+    for (const row of rows) {
+      layout.push(text.slice(end,row.from))
+      end=row.to
+      row.duplicate=counts.get(row.id)>1
+      if (row.duplicate) duplicates++
+    }
+    layout.push(text.slice(end))
+    return {data,rows,layout,duplicates,folders,text}
+  }
+  const validPath = path => typeof path==='string' && /^requests\/[a-z0-9-]{1,36}-[a-f0-9]{16}\.json$/.test(path)
+  const stamp = (layout,files) => sha(JSON.stringify([layout,files.map(f=>f.path)]))
+  async function split(text) {
+    const doc=unpack(text), files=[], parts=new Map(), seen=new Map()
+    for (const row of doc.rows) {
+      const identity=row.id || JSON.stringify(['name',...row.group,row.r.name])
+      const ordinal=(seen.get(identity)||0)+1
+      seen.set(identity,ordinal)
+      const slug=row.r.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,36).replace(/^-|-$/g,'') || 'request'
+      const path='requests/'+slug+'-'+(await sha(JSON.stringify([identity,ordinal]))).slice(0,16)+'.json'
+      if (parts.has(path)) fail('path')
+      const body=text.slice(row.from,row.to)
+      row.path=path
+      parts.set(path,body)
+      files.push({path,sha256:await sha(body)})
+    }
+    const layout=doc.layout
+    const index={format:'LXTrailMast/1',files,layout,layoutHash:await stamp(layout,files)}
+    const raw=JSON.stringify(index,null,2)+'\n'
+    if (bytes(raw).length+bytes(text).length>TOTAL) fail('limit')
+    parts.set('index.json',raw)
+    return {...doc,parts,changes:[]}
+  }
+  async function check(parts) {
+    if (!parts.has('index.json')) fail('missing','index.json')
+    const {data:index}=parse(parts.get('index.json'),TOTAL)
+    if (!object(index) || index.format!=='LXTrailMast/1' || Object.keys(index).length!==4) fail('index')
+    const {files,layout,layoutHash}=index
+    if (!Array.isArray(files) || files.length>COUNT || !Array.isArray(layout) ||
+      layout.length!==files.length+1 || layout.some(v=>typeof v!=='string')) fail('index')
+    const paths=new Set()
+    for (const f of files) {
+      if (!object(f) || !validPath(f.path) || paths.has(f.path)) fail('path')
+      if (Object.keys(f).length!==2 || typeof f.sha256!=='string' || !/^[a-f0-9]{64}$/.test(f.sha256)) fail('index')
+      paths.add(f.path)
+    }
+    if (await stamp(layout,files)!==layoutHash) fail('index')
+    const chunks=[],changes=[]
+    for (const [i,f] of files.entries()) {
+      if (!parts.has(f.path)) fail('missing',f.path)
+      const body=parts.get(f.path)
+      const {data,spans}=parse(body)
+      request(data)
+      guard(data)
+      const [a,b]=spans.get(data)
+      chunks.push(layout[i],body.slice(a,b))
+      if (await sha(body)!==f.sha256) changes.push(f.path)
+    }
+    if (parts.size!==files.length+1) fail('extra')
+    const doc=unpack(chunks.join('')+layout.at(-1))
+    if (JSON.stringify(layout)!==JSON.stringify(doc.layout)) fail('index')
+    doc.rows.forEach((r,i)=>r.path=files[i].path)
+    return {...doc,parts,changes}
+  }
+  return {split,check,decode,bytes,fail,validPath,MAX,TOTAL,COUNT}
+})()
+if (typeof module !== 'undefined') module.exports=Trail
+
+;
+'use strict'
+const notices = {
+  secret:['Possible plaintext credential. Remove secrets or use <<VARIABLE>> placeholders.','发现疑似明文凭据。请移除秘密或使用 <<VARIABLE>> 占位符。'],
+  missing:['Missing part. Include index.json and every request.','缺少分件。请选入 index.json 和全部请求。'],
+  extra:['Unexpected file. Use only the index and its request files.','存在额外文件。请只选择索引及其引用的请求。'],
+  index:['Invalid or altered index. Restore the original index.json.','索引无效或已更改。请恢复原始 index.json。'],
+  path:['Unsafe or duplicate path. Use the original names in a local folder.','路径不安全或重复。请在本机目录中使用原文件名。'],
+  link:['File links are blocked. Use regular files and folders only.','不允许链接。请使用普通文件和目录。'],
+  json:['Invalid UTF-8 JSON or duplicate keys. Check the source.','UTF-8 JSON 无效或存在重复键。请检查源文件。'],
+  shape:['Expected a collection with name and requests. Each request needs a name and endpoint.','集合必须有 name 和 requests。每条请求都需包含名称 name 和地址 endpoint。'],
+  limit:['Limit reached. Use up to 10 MiB of JSON, 5,000 requests and 96 nesting levels.','超过限制。请使用不超过 10 MiB、5,000 条请求、96 层嵌套的 JSON。'],
+  exists:['Output exists. Choose a new name.','输出已存在。请改用新名称。'],
+  args:['Invalid arguments. See --help.','参数错误。请查看 --help。'],
+  io:['Cannot access data. Check permissions and use an existing parent folder.','读写失败。请检查权限并使用已存在的父目录。'],
+  zip:['Use an untouched ZIP from this tool, or select extracted JSON files.','请使用本工具直接导出的 ZIP，或选择解压后的 JSON 分件。'],
+  privacy:['Use synthetic data only. Review headers, URLs, bodies and scripts. Keep private exports and environment files in your ignore rules. No automatic redaction or Git changes.','仅使用合成数据。检查请求头、地址、正文和脚本。请在忽略规则中排除私有导出及环境文件。本工具不会自动脱敏或修改 Git。']
+}
+if(typeof module!=='undefined') module.exports=notices
+
+;
+'use strict'
+// A deterministic, store-only archive. Nothing is extracted to the filesystem.
+const Archive=(()=>{
+  const table=Uint32Array.from({length:256},(_,i)=>{
+    for(let b=0;b<8;b++) i=(i>>>1)^((i&1)?0xedb88320:0)
+    return i
+  })
+  function crc(data) {
+    let n=0xffffffff
+    for(const b of data) n=(n>>>8)^table[(n^b)&255]
+    return (n^0xffffffff)>>>0
+  }
+  function fields(...list) {
+    const a=[]
+    for(const [v,n] of list) for(let i=0;i<n;i++) a.push(v>>>(8*i)&255)
+    return new Uint8Array(a)
+  }
+  function join(...blocks) {
+    const a=new Uint8Array(blocks.reduce((n,b)=>n+b.length,0))
+    let p=0
+    for(const b of blocks){a.set(b,p);p+=b.length}
+    return a
+  }
+  function pack(files) {
+    const records=[],directory=[]
+    let offset=0
+    for(const [key,value] of files) {
+      const name=Trail.bytes(key), data=typeof value==='string'?Trail.bytes(value):value
+      const common=fields([20,2],[2048,2],[0,2],[0,2],[33,2],[crc(data),4],
+        [data.length,4],[data.length,4],[name.length,2],[0,2])
+      const local=join(fields([0x04034b50,4]),common,name,data)
+      records.push(local)
+      directory.push(join(fields([0x02014b50,4],[20,2]),common,fields([0,2],[0,2],[0,2],[0,4],[offset,4]),name))
+      offset+=local.length
+    }
+    const central=join(...directory)
+    return join(...records,central,fields([0x06054b50,4],[0,4],[files.size,2],[files.size,2],[central.length,4],[offset,4],[0,2]))
+  }
+  function open(data) {
+    const view=new DataView(data.buffer,data.byteOffset,data.length), parts=new Map()
+    let p=0
+    while (p+30<=data.length && view.getUint32(p,true)===0x04034b50) {
+      const size=view.getUint32(p+18,true),len=view.getUint16(p+26,true)
+      const start=p+30+len
+      if (parts.size>Trail.COUNT || start+size>data.length) Trail.fail('zip')
+      const key=Trail.decode(data.slice(p+30,start))
+      if ((key!=='index.json' && !Trail.validPath(key)) || parts.has(key)) Trail.fail('path')
+      parts.set(key,Trail.decode(data.slice(start,start+size)))
+      p=start+size
+    }
+    // Reject changed headers, CRCs, link attributes, extra entries or trailers.
+    const canonical=pack(parts)
+    if (canonical.length!==data.length || !canonical.every((b,i)=>b===data[i])) Trail.fail('zip')
+    return parts
+  }
+  return {pack,open}
+})()
+if(typeof module!=='undefined') module.exports=Archive
+
+;
+'use strict'
+const $=id=>document.getElementById(id)
+const icons={
+ find:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0M15 15l6 6',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+ fork:'M5 19V5m0 7h6c6 0 8-4 8-8M16 7l3-3 3 3M2 8l3-3 3 3M5 21v-3',
+ merge:'M5 21V3m0 9h6c6 0 8 4 8 8M2 6l3-3 3 3',
+ refresh:'M4 11a8 8 0 1 1 2 7M4 5v6h6',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17h.01',
+ folder:'M2 19V5h8l2 3h10v11zM2 10h20',
+ open:'M3 19V5h7l2 3h8v2M3 19l3-8h16l-3 8z',
+ down:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+ file:'M5 3h10l4 4v14H5zM14 3v6h5M9 13h6M9 17h5',
+ pen:'M4 20l1-5L17 3l4 4L9 19zM14 6l4 4',
+ check:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M7.5 12l3 3 6-6',
+ warn:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 7v6M12 17h.01',
+ shield:'M12 2L3 6v6c0 5 6 9 9 10 3-1 9-5 9-10V6zM8 12l3 3 5-6',
+ next:'M9 6l6 6-6 6',undo:'M4 10h10a6 6 0 0 1 0 12M9 5l-5 5 5 5'
+}
+const words={
+ split:['Split collection','分解集合'],rebuild:['Rebuild','重组集合'],local:['Offline','离线运行'],sample:['Reload sample','重载样例'],
+ example:['Sample','样例'],tree:['Requests','请求目录'],search:['Find a request','搜索请求'],help:['Quick guide','使用指南'],
+ open:['Open JSON','打开 JSON'],load:['Open ZIP or files','打开 ZIP 或分件'],folder:['Open folder','打开文件夹'],download:['Download ZIP','下载 ZIP'],save:['Save JSON','保存 JSON'],
+ single:['Download this file','下载当前文件'],empty:['No matches. Clear the search to see all requests.','未找到请求。清空搜索可查看全部。'],
+ zero:['No requests in this collection. Open another JSON file.','集合中没有请求。请打开其他 JSON 文件。'],
+ manifest:['File manifest','文件清单'],exact:['Exact round trip','逐字节一致'],verified:['Files verified','分件核对通过'],
+ same:['Rebuilt JSON matches the source byte for byte.','重组后的 JSON 与源文件逐字节一致。'],
+ match:['All request files match the index. The collection is ready to save.','所有请求文件均与索引一致，可保存重组集合。'],
+ changed:['Changes detected','检测到改动'],accept:['I reviewed the changes.','我已核对改动。'],
+ dup:['Requests with duplicate IDs are kept in order.','标识重复的请求已按顺序保留。'],
+ index:['Index','索引'],request:['Request JSON','请求 JSON'],diff:['Changes','差异'],edit:['Edit','编辑'],undo:['Undo','撤销'],
+ apply:['Review edit','核对编辑'],cancel:['Cancel','取消'],review:['Before sharing','分享前检查'],
+ privacy:['Keep private exports and environment files in your ignore rules. Check for secrets manually.','在忽略规则中排除私有导出和环境文件。请手动检查敏感信息。'],
+ size:['Source size','源文件大小'],sizeOut:['Rebuilt size','重组大小'],files:['Request files','请求文件'],hash:['Checksums','校验算法'],
+ close:['Got it','知道了'],wait:['Checking files…','正在检查文件…'],saved:['Download started.','已开始下载。'],
+ stored:['Language changed for this session. Storage unavailable.','存储不可用。语言已切换，仅本次生效。'],
+ restore:['Resolve or cancel your edit first.','请先核对或取消当前编辑。'],
+ readonly:['For edits, extract the ZIP and open its folder. Select only a dedicated folder with no unrelated files.','要导入已修改的分件，请解压 ZIP 后打开其目录。仅选择不含无关文件的专用目录。'],
+ how:['Open a synthetic Hoppscotch JSON export. Select a request to inspect it. Download ZIP saves the index and all requests. Edits start a new baseline when you download the ZIP.','打开合成的 Hoppscotch JSON 导出，选择请求查看详情。下载的 ZIP 包含索引和全部请求。如有编辑，新 ZIP 将以当前内容为基准。'],
+ how2:['Open a ZIP from this tool, or check the current split. For a folder on disk, use the CLI to check for links. Browser file selection cannot inspect filesystem links.','打开本工具生成的 ZIP，或核对当前分件。要检查磁盘目录中的链接，请使用命令行。浏览器选择文件时无法检查文件系统链接。'],
+ safety:['Only the chosen language is remembered. Nothing is sent or run. Saving a request as JSON preserves script text.','仅记忆语言选择。不发送请求或执行脚本。保存 JSON 时会保留脚本文本。'],
+ prompt:['Use only secret-free sample data.','仅处理不含秘密的样例数据。'],
+ file:['File','文件'],source:['Open a collection to begin.','打开集合以开始。']
+}
+let zh=false
+try { zh=localStorage.getItem('trail.language')==='zh-CN' } catch {}
+const say=(en,cn)=>zh?cn:en
+const t=k=>(words[k]||notices[k]||notices.io)[Number(zh)]
+function esc(s) {
+  return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
+const press=(id,yes)=>$(id).setAttribute('aria-pressed',String(!!yes))
+const label=(id,key)=>{ $(id).title=t(key); $(id).setAttribute('aria-label',t(key)) }
+const number=n=>String(n).padStart(2,'0')
+const size=s=>{const n=Trail.bytes(s).length;return n>1023 ? (n/1024).toFixed(1)+' KiB' : n+' B'}
+function example(){
+  const group=(name,items)=>({v:12,name,folders:[],requests:items.map(([method,title,route],i)=>({
+    v:17,name:title,method,endpoint:'https://atlas.example.invalid/v1/'+route,
+    params:i?[]:[{key:'limit',value:'20',active:true}],
+    headers:[{key:'Accept',value:'application/json',active:true}],
+    auth:{authType:'none',authActive:true},body:{contentType:null,body:null},
+    preRequestScript:'',testScript:'',requestVariables:[],responses:{}
+  }))})
+  return JSON.stringify([{v:12,name:'Woodland Atlas',folders:[
+    group('Trails',[['GET','List trails','trails'],['GET','Trail details','trails/42'],['POST','Create trail','trails'],['PUT','Update trail','trails/42']]),
+    group('Waypoints',[['GET','List waypoints','waypoints'],['POST','Add waypoint','waypoints'],['DELETE','Remove waypoint','waypoints/9']]),
+    group('Field notes',[['GET','List notes','notes'],['POST','Publish note','notes']])
+  ],requests:[]}],null,2)
+}
+let doc,base,filename='',mode='split',selected=0,tab='request',editing=false,busy=false,accepted=false,notice=null
+function message(key,detail='',success=false){
+  notice=key?[key,detail,success]:null
+  $('message').innerHTML=!key?'':'<div '+(success?'class="success"':'id="error" role="alert"')+'>'+esc(t(key))+' '+esc(detail)+'</div>'
+}
+async function execute(fn) {
+  if (busy) return
+  busy=true
+  message('wait','',true)
+  document.querySelector('main').setAttribute('aria-busy','true')
+  for(const id of ['open','folder','download','rebuild','split','sample']) $(id).disabled=true
+  try {
+    await fn()
+    if (notice?.[0]==='wait') message()
+  } catch (e) {
+    message(Object.hasOwn(notices,e.code)?e.code:'io',Trail.validPath(e.path)?e.path:'')
+  } finally {
+    busy=false
+    document.querySelector('main').removeAttribute('aria-busy')
+    refreshButtons()
+  }
+}
+function reset(next,name) {
+  doc=next
+  base=new Map(doc.parts)
+  filename=name
+  $('search').value=''
+  selected=Math.max(0,doc.rows.findIndex(r=>doc.changes.includes(r.path)))
+  tab=doc.rows.length?'request':'index'
+  editing=accepted=false
+  render()
+  $('tree').scrollTop=0
+}
+async function load(text,name){
+  const p=await Trail.split(text)
+  const checked=await Trail.check(p.parts)
+  if(checked.text!==text) Trail.fail('index')
+  reset(checked,name)
+}
+function sample(){
+  execute(async()=>{mode='split';await load(example(),'')})
+}
+function refreshButtons(){
+  const join=mode==='rebuild'
+  for (const id of ['open','folder','sample','split','rebuild','single','requestTab','indexTab','download']) $(id).disabled=busy||editing||!doc
+  $('requestTab').disabled ||= !doc?.rows.length
+  $('download').disabled ||= !!doc?.changes.length && join && !accepted
+  $('single').disabled ||= join && !!doc?.changes.length && !accepted
+  $('pick').multiple=join
+  $('pick').accept=join?'.json,.zip':'.json'
+}
+function drawTree(){
+  const term=$('search').value.toLowerCase().trim()
+  const groups=new Map()
+  doc.rows.forEach(({group,r,duplicate,path},i)=>{
+    const groupName=(group.length>1 && !Array.isArray(doc.data) || group.length>1 && doc.data.length===1 ? group.slice(1) : group).join(' / ')
+    if (![groupName,r.name,r.method,r.endpoint].join(' ').toLowerCase().includes(term)) return
+    if (!groups.has(groupName)) groups.set(groupName,[])
+    const method=r.method||'API'
+    const cls=['POST','PUT','DELETE'].includes(method)?method.toLowerCase():''
+    groups.get(groupName).push('<button class="request" data-n="'+i+'" aria-pressed="'+(selected===i && tab!=='index')+'" title="'+esc(group.join(' / ')+' / '+r.name+' · '+path)+'" '+(editing?'disabled':'')+'><b class="'+cls+'">'+esc(method.slice(0,7))+'</b><span>'+esc(r.name)+'</span>'+(duplicate||doc.changes.includes(path)?icon('warn'):'')+'</button>')
+  })
+  $('count').textContent=doc.rows.length
+  const scroll=$('tree').scrollTop
+  $('tree').innerHTML=[...groups].map(([name,items])=>'<div class="group">'+icon('folder')+esc(name)+'<small>'+items.length+'</small></div><div class="branch">'+items.join('')+'</div>').join('')||'<div id="empty">'+t(doc.rows.length?'empty':'zero')+'</div>'
+  $('tree').scrollTop=scroll
+}
+function highlight(line){
+  let pos=0,out=''
+  for(const m of line.matchAll(/"(?:[^"\\]|\\.)*"|\b(?:true|false|null|\d+)\b/g)){
+    const tag=m[0][0]!=='"'?'strong':/^\s*:/.test(line.slice(m.index+m[0].length))?'b':'em'
+    out+=esc(line.slice(pos,m.index))+'<'+tag+'>'+esc(m[0])+'</'+tag+'>'
+    pos=m.index+m[0].length
+  }
+  return out+esc(line.slice(pos))
+}
+// A single contiguous block between common prefix and suffix, not a merge.
+function diff(a,b) {
+  const A=a.split('\n'),B=b.split('\n')
+  let start=0,end=0
+  while(start<Math.min(A.length,B.length) && A[start]===B[start]) start++
+  while(end<Math.min(A.length,B.length)-start && A[A.length-end-1]===B[B.length-end-1]) end++
+  return '<code id="diff">'+A.map((s,i)=>{
+    const changed=i>=start && i<A.length-end
+    return (i===start?insert():'')+(changed?'':line(i+1,s))
+  }).join('')+(A.length===start?insert():'')+'</code>'
+  function insert(){
+    const del=A.slice(start,A.length-end).map(s=>line('−',s,'minus')).join('')
+    return del+B.slice(start,B.length-end).map(s=>line('+',s,'plus')).join('')
+  }
+}
+function line(n,s,kind=''){
+  return '<span class="line '+kind+'"><i aria-hidden="true">'+n+'</i><span>'+(kind?esc(s):highlight(s))+'</span></span>'
+}
+function action(id,key=id,symbol=''){
+  return '<button id="'+id+'">'+(symbol?icon(symbol):'')+t(key)+'</button>'
+}
+const current=()=>tab==='index'?'index.json':doc.rows[selected]?.path
+function paper(){
+  const path=current(), row=doc.rows[selected], index=tab==='index', raw=doc.parts.get(path)
+  const modified=base.get(path)!==raw
+  $('filename').textContent=path
+  $('filename').title=path
+  $('number').textContent=index?'00':number(selected+1)
+  $('single').innerHTML=icon('down')
+  label('single','single')
+  $('info').innerHTML=index?'<h2>index.json</h2>':'<h2>'+esc(row.r.name)+'</h2><div class="route"><b>'+esc(row.r.method||'API')+'</b><span>'+esc(row.r.endpoint)+'</span></div>'
+  $('requestTab').textContent=t('request')
+  $('indexTab').textContent=t('index')
+  press('requestTab',tab==='request')
+  press('indexTab',index)
+  const actions=$('actions')
+  actions.innerHTML=editing?action('cancel')+action('apply','apply','check'):index?'':(modified?action('showDiff','diff')+action('undo','undo','undo'):'')+action('edit','edit','pen')
+  const view=$('viewer')
+  if(editing){
+    if(!$('draft')){
+      view.innerHTML='<textarea id="draft" spellcheck="false"></textarea>'
+      $('draft').value=raw
+    }
+    label('draft','edit')
+  } else if(tab==='diff') view.innerHTML=diff(base.get(path),raw)
+  else view.innerHTML='<code>'+raw.split('\n').map((s,i)=>line(i+1,s)).join('')+'</code>'
+  $('stats').textContent=size(raw)+'   ·   '+raw.split('\n').length+say(' lines',' 行')
+}
+function contours(){
+  let d=''
+  for(let j=0;j<14;j++){
+    d+='<path d="M '+(7+j*8)+' -10 q -9 32 27 36 t 30 26 q -5 22 23 25 t 37 28 t 50 4" transform="translate(0 '+(-j*2)+')"/>'
+  }
+  return '<svg aria-hidden="true" class="contour" viewBox="0 0 150 114" fill="none" stroke="currentColor">'+d+'</svg>'
+}
+function review(){
+  const c=doc.changes.length,join=mode==='rebuild'
+  const metric=(k,v)=>'<div class="metric"><span>'+t(k)+'</span><b>'+v+'</b></div>'
+  const detail=c?(say('Changed request files','变动请求文件')+' · '+c+' / '+doc.rows.length+'<br>'+esc(doc.changes[0].slice(9))):t(join?'match':'same')
+  $('review').innerHTML='<div class="seal '+(c?'changed':'')+'" '+(join&&!c?'id="ready"':'')+'>'+contours()+icon(c?'warn':'check').replace('<svg','<svg class="big"')+
+    '<h2>'+t(c?'changed':join?'verified':'exact')+'</h2><p>'+detail+'</p></div>'+
+    '<div class="summary"><h2>'+t('manifest')+'</h2>'+
+    '<button id="manifest" class="fileRow" '+(editing?'disabled':'')+'>'+icon('file')+'index.json'+icon('next')+'</button>'+
+    metric('files',doc.rows.length)+metric('hash','SHA-256')+metric(join?'sizeOut':'size',size(doc.text))+
+    (doc.duplicates?'<p class="warn" id="duplicate">'+t('dup')+' ('+doc.duplicates+')</p>':'')+
+    (join&&c?'<label class="warn"><input id="confirm" type="checkbox" '+(accepted?'checked':'')+'>'+t('accept')+'</label>':'')+'</div>'+
+    '<div class="footnote">'+icon('shield')+'<div><b>'+t('review')+'</b><p>'+t('prompt')+' '+t('privacy')+'</p></div></div>'
+  if($('confirm')) $('confirm').onchange=e=>{accepted=e.target.checked;refreshButtons()}
+  $('manifest').onclick=()=>{switchTab('index');$('indexTab').focus()}
+}
+function render(){
+  document.documentElement.lang=zh?'zh-CN':'en'
+  document.title='LXTrailMast · '+t(mode)
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
+  document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon)+(el.dataset.button?t(el.dataset.button):''))
+  press('zh',zh);press('en',!zh)
+  press('split',mode==='split');press('rebuild',mode==='rebuild')
+  label('search','search');label('help','help');label('tree','tree')
+  $('search').placeholder=t('search')
+  $('folder').hidden=mode!=='rebuild'||!('webkitdirectory' in $('directory'))
+  $('folder').innerHTML=icon('folder')+t('folder')
+  $('open').innerHTML=icon('open')+t(mode==='split'?'open':'load')
+  $('download').innerHTML=icon('down')+t(mode==='split'?'download':'save')
+  $('helpTitle').textContent=t('help')
+  $('guidance').innerHTML=['split','rebuild','review'].map((k,i)=>'<h3>'+t(k)+'</h3><p>'+[t('how'),t('how2')+' '+t('readonly'),notices.privacy[Number(zh)]+' '+t('safety')][i]+'</p>').join('')
+  $('close').textContent=t('close')
+  if(notice) message(...notice)
+  if(!doc) return
+  const roots=Array.isArray(doc.data)?doc.data:[doc.data]
+  $('title').textContent=roots[0].name+(roots.length>1?' +'+(roots.length-1):'')
+  $('badge').hidden=!!filename
+  $('subtitle').dataset.source=filename
+  $('subtitle').textContent=(filename||'woodland-atlas.json')+'  ·  '+doc.folders+say(' collections',' 个集合')+'  ·  '+doc.rows.length+say(' requests',' 条请求')
+  drawTree();paper();review();refreshButtons()
+}
+function switchTab(next){
+  if(editing||busy) return
+  tab=next
+  $('viewer').scrollTop=0
+  drawTree();paper();refreshButtons()
+}
+function language(value){
+  zh=value
+  const top=$('viewer').scrollTop
+  render()
+  $('viewer').scrollTop=top
+  try {localStorage.setItem('trail.language',zh?'zh-CN':'en')} catch {message('stored','',true)}
+}
+function save(name,data){
+  const link=document.createElement('a')
+  link.download=name
+  link.href=URL.createObjectURL(new Blob([data],{type:name.endsWith('.zip')?'application/zip':'application/json'}))
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),20000)
+  message('saved','',true)
+}
+$('en').onclick=()=>language(false)
+$('zh').onclick=()=>language(true)
+$('help').onclick=()=>document.querySelector('dialog').showModal()
+$('close').onclick=()=>document.querySelector('dialog').close()
+$('sample').onclick=sample
+$('search').oninput=drawTree
+$('tree').onclick=e=>{
+  const el=e.target.closest('.request')
+  if(!el||busy||editing) return
+  selected=Number(el.dataset.n)
+  switchTab('request')
+  $('tree').querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+}
+$('requestTab').onclick=()=>switchTab('request')
+$('indexTab').onclick=()=>switchTab('index')
+$('actions').onclick=e=>{
+  const id=e.target.closest('button')?.id
+  if(busy) return
+  if(id==='edit'){editing=true;render();$('draft').focus()}
+  if(id==='cancel'){editing=false;message();render();$('edit').focus()}
+  if(id==='showDiff') switchTab('diff')
+  if(id==='apply'||id==='undo') execute(async()=>{
+    const path=current(),raw=doc.parts.get(path)
+    let data=id==='apply'?$('draft').value:base.get(path)
+    if(id==='apply' && data===raw.replace(/\r\n?/g,'\n')) data=raw
+    const next=new Map(doc.parts).set(path,data)
+    doc=await Trail.check(next)
+    editing=accepted=false
+    message()
+    tab=base.get(path)===data?'request':'diff'
+    render()
+    $('viewer').scrollTop=0
+    $('viewer').focus({preventScroll:true})
+  })
+}
+$('split').onclick=()=>{mode='split';accepted=false;message();render()}
+$('rebuild').onclick=()=>execute(async()=>{
+  doc=await Trail.check(doc.parts)
+  mode='rebuild';accepted=false
+  render()
+})
+$('open').onclick=()=>$('pick').click()
+$('folder').onclick=()=>$('directory').click()
+$('directory').onchange=$('pick').onchange=e=>{
+  const files=[...e.target.files]
+  e.target.value=''
+  if(!files.length) return
+  execute(async()=>{
+    if(files.length>Trail.COUNT+1 || files.reduce((a,f)=>a+f.size,0)>Trail.TOTAL+1500000) Trail.fail('limit')
+    const read=async f=>Trail.decode(await f.arrayBuffer())
+    if(mode==='split') return load(await read(files[0]),files[0].name)
+    let parts=new Map()
+    const root=e.target.id==='directory'?files[0].webkitRelativePath.split('/')[0]:''
+    const zip=!root && files.length===1&&/\.zip$/i.test(files[0].name)
+    if(zip) parts=Archive.open(new Uint8Array(await files[0].arrayBuffer()))
+    else for(const file of files){
+      const key=file.name==='index.json'?file.name:'requests/'+file.name
+      if(root && file.webkitRelativePath!==root+'/'+key) Trail.fail('extra')
+      if(parts.has(key) || (key!=='index.json'&&!Trail.validPath(key))) Trail.fail('path')
+      parts.set(key,await read(file))
+    }
+    reset(await Trail.check(parts),zip?files[0].name:(root||'index.json'))
+  })
+}
+$('single').onclick=()=>save(current().split('/').pop(),doc.parts.get(current()))
+$('download').onclick=()=>execute(async()=>{
+  const checked=await Trail.check(doc.parts)
+  if(mode==='rebuild'){
+    if(!checked.changes.length || accepted) save('collection.json',checked.text)
+  }else{
+    const pack=await Trail.split(checked.text)
+    save('collection-parts.zip',Archive.pack(pack.parts))
+  }
+})
+render()
+sample()
+</script>
+</body>
+</html>

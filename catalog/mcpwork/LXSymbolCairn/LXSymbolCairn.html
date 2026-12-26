@@ -1,0 +1,785 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXSymbolCairn</title>
+<style>*{box-sizing:border-box}
+:root{
+  --blue:#2446ce;--deep:#162d9e;--ink:#172442;--muted:#526481;--faint:#d9e3f3;--ice:#edf4ff;
+  --mono:Consolas,"SFMono-Regular","Liberation Mono",monospace;
+  font:15px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);
+  background:#eef4fc;caret-color:var(--blue);font-variant-numeric:tabular-nums
+}
+body,h1,h2,h3,p{margin:0}
+body{display:flex;flex-direction:column;min-height:100vh}
+[hidden]{display:none!important}
+::selection{color:white;background:var(--blue)}
+button,input,select{font:inherit;color:inherit;border:0;background:none;min-width:0}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;min-height:34px;border-radius:7px;font-weight:600;font-size:14px}
+button:hover:not(:disabled){background:#e2ebff;color:#1939bc}
+button:disabled{cursor:default;opacity:.53}
+button:focus-visible,select:focus-visible,a:focus-visible,.search:focus-within{outline:3px solid #1954c4;outline-offset:-3px}
+header button:focus-visible,header .search:focus-within,#copy:focus-visible{outline:3px solid #79e6ff;outline-offset:2px}
+#skip{position:fixed;left:10px;top:-100px;z-index:10;background:white;padding:12px}#skip:focus{top:10px}
+svg:not(.brand svg){width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+[data-icon],.mark,.brand span{display:inline-flex;align-items:center;justify-content:center;flex:none}
+.wrap{width:min(94%,1580px);margin-inline:auto}
+header{color:white;background:#203eb9}
+.top,.brand,.search,.actions,.switch,.tools,.name,.title,.stats,#age,.bar,h2,footer,footer div,.group,.identifier,.coords>div,.ruler>div,.local{display:flex;align-items:center}
+.top{min-height:76px;gap:clamp(16px,3vw,54px)}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.6px;gap:10px;white-space:nowrap}
+.brand svg{width:37px;height:37px;border:1px solid #89abff;border-radius:10px}
+.search{height:42px;border:1px solid #718cf1;min-width:170px;flex:1;max-width:640px;background:#17329f;border-radius:9px;padding:0 12px;gap:9px;color:#dfeaff}
+.search input{flex:1;outline:none;color:white;caret-color:#fff}
+.search input::placeholder{color:#e1ebff;opacity:1}
+.search input::-webkit-search-cancel-button{filter:brightness(0) invert(1);cursor:pointer}
+kbd{font:13px var(--mono);background:#fff;padding:3px 6px;border:1px solid #c6d5e9;border-radius:5px;text-align:center;min-width:22px}
+.search kbd{background:transparent;border-color:#7894e6}
+.actions{gap:16px;margin-left:auto}
+#help{padding:0 4px}
+#help:hover{color:white;background:#183295}
+.switch{border-radius:8px;border:1px solid #7c97e8;padding:2px}
+.switch button{font-size:13px;min-height:30px;padding:0 10px;border-radius:5px}
+.switch [aria-pressed=true],#open{background:white;color:#1839b4}
+#open{height:40px;padding-inline:16px;white-space:nowrap}
+#open:hover,.switch button:hover{background:var(--ice)}
+.title{justify-content:space-between;gap:14px;padding:23px 0}
+.name,.stats,.tools{gap:12px}
+.name h1{font-size:26px;letter-spacing:-.65px;line-height:1.3;overflow-wrap:anywhere}
+#tag,#count{display:inline-block;color:#1d41b5;background:#dae7ff;font-weight:600;font-size:13px;border-radius:6px;padding:3px 9px;white-space:nowrap}
+#count{font-size:12px;padding:2px 7px;min-width:22px;text-align:center}
+.stats{color:var(--muted);font-size:14px;margin-top:5px;flex-wrap:wrap;row-gap:4px}
+#stats{white-space:pre}
+#age{gap:5px}
+#age.old,#age.future,#error{color:#854007}
+#age svg{width:15px;height:15px}
+.title button,select{border:1px solid #c7d5ec;background:white;color:#294165}
+.title button{min-height:38px;white-space:nowrap}
+#error{border:1px solid #efc288;border-radius:7px;padding:10px 14px;margin-bottom:12px;background:#fffaef}
+.workspace{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(240px,22%) minmax(0,1fr) minmax(330px,29%);background:white;
+  border:1px solid #ccdaed;border-radius:15px;overflow:hidden;height:max(570px,calc(100vh - 243px))}
+.workspace section{min-width:0;min-height:0;display:flex;flex-direction:column}
+.sidebar{background:#f7faff}
+.outline{border-inline:1px solid var(--faint)}
+.bar{justify-content:space-between;min-height:62px;padding:0 20px;gap:8px;border-bottom:1px solid var(--faint)}
+h2{gap:9px;font-size:17px;letter-spacing:-.25px;font-weight:650}
+h2 svg{color:var(--blue)}
+.square{padding:0;width:32px;height:32px;min-height:32px;color:var(--muted)}
+.scroll{min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#bccfe9 transparent;scroll-padding-block:36px;flex:1}
+#tree{padding:8px 11px}
+#tree button,.related button{width:100%;justify-content:flex-start;gap:8px;font-weight:500;text-align:left;overflow-wrap:anywhere}
+#tree button{padding:4px 10px 4px calc(7px + var(--level,0) * 16px);min-height:30px}
+#tree button span,.related button span{min-width:0}
+#tree button small{margin-left:auto;color:var(--muted);font-size:12px}
+#tree button[aria-pressed=true]{background:#e0ebff;color:#1638b7;font-weight:650}
+#tree button[data-all]{padding:7px 12px;gap:10px;margin-bottom:4px}
+#tree .dir{font-weight:600;gap:6px;margin-top:1px}
+#tree .dir svg:first-child,.branch svg{width:15px;height:15px;color:var(--muted)}
+.dir svg+svg{color:#5476cf;fill:#ccdcff}
+#tree .file{padding-left:calc(27px + var(--level) * 16px)}
+.file b{font:700 11px var(--mono);color:white;background:#2165b5;border-radius:3px;width:18px;line-height:18px;text-align:center;flex:none}
+.local{margin-top:auto;gap:8px;border-top:1px solid var(--faint);font-size:13px;color:#3a5a75;min-height:48px;padding:0 20px}
+.local svg{color:#117760}
+select{font-size:14px;border-radius:6px;max-width:155px;padding:5px 8px;min-height:34px}
+.outline .tools{gap:6px}
+.outline{--kind:113px;--line:52px;--pad:21px}
+#heads,.sym{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) var(--kind) var(--line);width:100%;padding-inline:var(--pad);gap:4px}
+#heads,h3{color:var(--muted);font-weight:600;font-size:13px}
+#heads{min-height:36px;background:#fbfcff;border-bottom:1px solid #e6edf8}
+#heads span:last-child,.ln{text-align:right}
+.group{color:#41587c;font:600 13px/1.35 var(--mono);gap:8px;background:#f0f5fc;min-height:36px;padding:7px var(--pad);overflow-wrap:anywhere}
+.group svg{width:16px;height:16px;color:#4566bd}
+.row{position:relative;--indent:calc(var(--depth)*22px)}
+.sym{min-height:40px;padding-block:7px;text-align:left;border-radius:0;font-size:15px;font-weight:500;overflow-wrap:anywhere}
+.token{display:flex;align-items:center;gap:10px;font-family:var(--mono);padding-left:calc(21px + var(--indent));position:relative}
+.token>span:last-child{min-width:0}
+.row:not([style="--depth:0"]) .token:before{content:"";position:absolute;width:9px;height:24px;top:-12px;left:calc(var(--indent) - 12px);border:solid #b9c9df;border-width:0 0 1px 1px;border-radius:0 0 0 3px}
+.branch{position:absolute;left:calc(var(--pad) - 7px + var(--indent));top:50%;transform:translateY(-50%);z-index:1;width:27px;min-height:27px;padding:0}
+.type{font-size:13px;color:var(--muted)}
+.ln{font:14px var(--mono);color:var(--muted)}
+.sym[aria-pressed=true]{color:#133cbf;background:#e4edff;box-shadow:inset 3px 0 var(--blue);font-weight:700}
+.sym[aria-pressed=true] .ln,.sym[aria-pressed=true] .type{color:#183fae;font-weight:600}
+.mark{color:#214fbd;background:#e5eeff;width:23px;height:23px;border-radius:6px}
+.mark svg{width:16px;height:16px;stroke-width:2}
+.cube{color:#7135ae;background:#f1e8ff}
+.prop{color:#087368;background:#d9f6f0}
+.variable,.k9{color:#924409;background:#fff0d8}
+.braces{color:#974569;background:#fbe5f2}
+#more{width:100%;color:var(--blue);margin:6px auto}
+#empty{text-align:center;color:var(--muted);padding:46px 10px}
+#empty strong{display:block;font-size:17px;margin:10px 0}
+#empty button{color:var(--blue);background:var(--ice)}
+#number{font:14px var(--mono);color:var(--muted)}
+#detail{padding:21px 24px;overflow-wrap:anywhere}
+.identifier{gap:13px;margin-bottom:17px}
+.identifier .mark{width:46px;height:46px;border-radius:12px}
+.identifier .mark svg{width:28px;height:28px}
+.identifier strong{font:600 23px/1.25 var(--mono);letter-spacing:-.45px}
+.identifier div span{display:block;font-size:14px;color:var(--muted)}
+h3{margin:16px 0 5px}
+code{font:15px/1.5 var(--mono);overflow-wrap:anywhere}
+#reference{color:#1c3da3;user-select:all}
+#copy{background:var(--blue);width:100%;height:40px;color:white;margin:15px 0 0}
+#copy:hover{background:var(--deep);color:white}
+#manual{margin-top:8px;color:#854007}
+.ruler{background:#f1f6fe;border-radius:9px;margin:16px 0;padding:13px 14px 10px}
+.ruler>div,.coords>div{justify-content:space-between;font-size:14px;color:#405474}
+.ruler strong{font:600 14px var(--mono);color:#1739ae}
+.ticks{margin-top:13px;align-items:flex-end!important}
+.ticks i{background:#859bc1;width:1px;height:5px}
+.ticks .major{height:10px}
+.track{position:relative;margin:4px 0 5px;background:#c9d9ef;border-radius:4px;height:6px}
+.track span{position:absolute;height:100%;min-width:3px;border-radius:4px;background:var(--blue)}
+.track span:before,.track span:after{content:"";position:absolute;top:-2px;width:3px;height:10px;background:var(--blue);border-radius:2px}
+.track span:after{right:0}
+.ruler .ends{font:12px var(--mono)}
+.coords{margin-bottom:12px}
+.coords>div{padding-top:5px;gap:8px;flex-wrap:wrap}
+.coords code{font-size:14px;color:var(--ink)}
+.coords p,.muted{color:var(--muted);margin-top:10px}
+.related{border-top:1px solid var(--faint);margin-top:12px}
+.related h3{margin-top:9px}
+.related button{font:14px var(--mono);padding:5px 2px}
+.related small{display:block;color:var(--muted);margin-top:3px}
+.related button>svg{margin-left:auto;color:var(--muted);width:14px}
+footer{justify-content:space-between;padding:16px 0;color:var(--muted);font-size:13px;gap:12px}
+footer div{gap:6px}footer div span{margin-right:12px}
+#toast:not(:empty){position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#172952;color:white;padding:10px 20px;border-radius:9px;z-index:5}
+dialog{width:min(540px,90%);border:0;padding:0;border-radius:14px;color:var(--ink)}
+dialog::backdrop{background:#152b5466}
+.guide{padding:8px 24px 24px}
+.guide h3{color:var(--ink);font-size:16px}
+.guide p{color:#435674;line-height:1.55;font-size:15px}
+.guide code{display:block;color:var(--deep);background:var(--ice);padding:10px;border-radius:6px;margin:10px 0}
+@media(max-width:1220px){
+  .wrap{width:96%}.actions,.top{gap:12px}
+  .workspace{grid-template-columns:23% minmax(0,1fr) 29%}
+  .bar{padding:0 12px}#detail{padding:16px}
+  .outline{--kind:89px;--line:35px;--pad:12px}
+  .row{--indent:calc(var(--depth)*15px)}
+  .token{gap:6px;font-size:14px}
+  #tree{padding:8px 5px}#tree button{--unit:11px;padding-left:calc(5px + var(--level,0)*11px)}
+  #tree .file{padding-left:calc(22px + var(--level)*11px)}
+}
+@media(max-width:1050px){
+  .top{display:grid;grid-template-columns:auto 1fr;padding-block:12px}
+  .search{grid-row:2;grid-column:1/-1;max-width:none}
+  .workspace{height:max(600px,calc(100vh - 300px))}
+  .outline{--kind:78px;--line:34px;--pad:9px}
+  .token{gap:5px}.bar h2{gap:5px;font-size:16px}
+  select{max-width:120px}.identifier strong{font-size:20px}
+}
+@media(max-width:900px){
+  .workspace{grid-template-columns:minmax(185px,29%) minmax(0,1fr);height:auto;grid-template-rows:510px auto}
+  .inspect{grid-column:1/-1;border-top:1px solid var(--faint)}
+  .inspect #detail{max-height:650px}.outline{border-right:0}
+  .top,.title,.stats,footer,.actions{display:flex;flex-wrap:wrap}
+  .search{order:5;flex-basis:100%}.name h1{font-size:22px}
+}
+@media(max-width:670px){
+  .workspace{display:block}.sidebar,.outline{height:360px;border:0;border-bottom:1px solid var(--faint)}
+  .sidebar{height:230px}.local{display:none}.bar{min-height:48px}
+  .title{padding:14px 0}.actions{margin-left:0}.wrap{width:94%}
+  .identity,.title .tools,.name,.actions{min-width:0;flex-wrap:wrap}
+  .token{padding-left:calc(20px + min(32px,var(--indent)))}
+  .branch{left:calc(var(--pad) - 7px + min(32px,var(--indent)))}
+}</style>
+</head>
+<body>
+<a href="#search" id="skip" data-i="skip"></a>
+<header><div class="wrap top">
+<div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="29" fill="#2445cf"/>
+<path d="M24 92h80M34 66h60M48 40h32" fill="none" stroke="#ecf7ff" stroke-width="13" stroke-linecap="round"/>
+<circle cx="76" cy="66" r="14" fill="#2445cf"/><circle cx="76" cy="66" r="9" fill="#79e6ff"/>
+</svg></span>LXSymbolCairn</div>
+<div class="search"><span data-icon="search"></span><input id="search" type="search" autocomplete="off" spellcheck="false" maxlength="1024"><kbd>/</kbd></div>
+<div class="actions"><button id="help"><span data-icon="help"></span><span data-i="help"></span></button>
+<div class="switch"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+<button id="open"><span data-icon="open"></span><span data-i="open"></span></button>
+<input type="file" id="input" accept=".json,application/json" hidden></div>
+</div></header>
+<main class="wrap">
+<div class="title">
+<div class="identity">
+<div class="name"><h1 id="name"></h1><span id="tag"></span></div>
+<div class="stats"><span id="stats"></span><span id="age"></span></div>
+</div>
+<div class="tools"><button id="download"><span data-icon="download"></span><span data-i="download"></span></button>
+<button id="sample"><span data-icon="undo"></span><span data-i="sample"></span></button></div>
+</div>
+<div id="error" role="alert" hidden></div>
+<div class="workspace">
+<section class="sidebar" aria-labelledby="treeTitle">
+<div class="bar"><h2 id="treeTitle"><span data-icon="folder"></span><span data-i="tree"></span></h2>
+<button id="fold" class="square"><span data-icon="fold"></span></button></div>
+<div id="tree" class="scroll"></div>
+<div class="local"><span data-icon="shield"></span><span data-i="local"></span></div>
+</section>
+<section class="outline" aria-labelledby="outTitle">
+<div class="bar"><h2 id="outTitle"><span data-icon="tree"></span><span data-i="outline"></span><span id="count"></span></h2>
+<div class="tools"><select id="kind"></select><button id="reset" class="square"><span data-icon="undo"></span></button></div></div>
+<div id="heads"><span data-i="symbol"></span><span data-i="kind"></span><span data-i="lines"></span></div>
+<div id="results" class="scroll"></div>
+</section>
+<section class="inspect" aria-labelledby="detailTitle">
+<div class="bar"><h2 id="detailTitle"><span data-icon="target"></span><span data-i="details"></span></h2><span id="number"></span></div>
+<div id="detail" class="scroll"></div>
+</section>
+</div>
+</main>
+<footer class="wrap"><div><kbd>/</kbd><span data-i="find"></span><kbd>↑</kbd><kbd>↓</kbd><span data-i="move"></span><kbd>Esc</kbd><span data-i="clear"></span></div>
+<span data-i="static"></span></footer>
+<div id="toast" role="status"></div>
+<dialog aria-labelledby="guide"><div class="bar"><h2 id="guide" data-i="help"></h2><button id="close" class="square" autofocus><span data-icon="x"></span></button></div>
+<div class="guide"><h3 data-i="how"></h3><p data-i="howText"></p><h3 data-i="get"></h3><p data-i="getText"></p>
+<h3 data-i="client"></h3><p data-i="clientText"></p><code>node main.cjs --index snapshot.json</code><p data-i="scope"></p></div></dialog>
+<script>
+'use strict';
+// Shared, side-effect-free snapshot reader for all three entry points.
+const SymbolIndex = (() => {
+  const kinds = ('File Module Namespace Package Class Method Property Field Constructor Enum ' +
+    'Interface Function Variable Constant String Number Boolean Array Object Key Null EnumMember Struct Event Operator TypeParameter').split(' ');
+  const maxBytes = 8 * 1024 * 1024;
+  const object = x => x && typeof x === 'object' && !Array.isArray(x);
+  function check(ok) { if (!ok) throw new Error('Invalid snapshot'); }
+  function clean(s, max=256) {
+    check(typeof s === 'string' && s.trim() && s.length <= max &&
+      !/[\x00-\x1F\x7F-\x9F\u2028\u2029\u202a-\u202e\u2066-\u2069]/.test(s));
+    return s;
+  }
+  function label(s) {
+    check(!/(?:[a-z]:[\\/]|file:|\\|(?:^|[\s("'=])\/\S)/i.test(clean(s)));
+    return s;
+  }
+  function path(s) {
+    check(!/[:\\?#]/.test(clean(s,512)) &&
+      s.split('/').every(part => part.trim() && !['.','..'].includes(part.trim())));
+    return s;
+  }
+  function point(p) {
+    check(object(p) && [p.line,p.character].every(x => Number.isInteger(x) && x >= 0 && x <= 2147483647));
+    return {line:p.line,character:p.character};
+  }
+  const cmp = (a,b) => a.line-b.line || a.character-b.character;
+  function extent(r, outer) {
+    check(object(r));
+    const start=point(r.start), end=point(r.end);
+    check(cmp(start,end)<=0 && (!outer || (cmp(outer.start,start)<=0 && cmp(end,outer.end)<=0)));
+    return {start,end};
+  }
+  function freshness(index) {
+    if (!index.generatedAt) return 'unknown';
+    const age = Date.now()-Date.parse(index.generatedAt);
+    return age > 86400000 ? 'old' : age < -300000 ? 'future' : 'recent';
+  }
+  function parse(input) {
+    if (object(input) && 'result' in input && !('files' in input)) input=input.result;
+    const generatedAt = input?.generatedAt ?? null;
+    if (generatedAt !== null) check(typeof generatedAt === 'string' &&
+      /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(generatedAt) &&
+      Number.isFinite(Date.parse(generatedAt)));
+    const files=[], rows=[], seen=new Set(), aliases=new Map();
+    function fileLabel(uri) {
+      clean(uri,4096);
+      if (!/^file:\/\//i.test(uri)) return path(uri);
+      if (!aliases.has(uri)) {
+        const base=decodeURIComponent(new URL(uri).pathname.split('/').pop());
+        check(!/[\\/]/.test(base));
+        aliases.set(uri,path('file-'+(aliases.size+1)+'/'+base));
+      }
+      return aliases.get(uri);
+    }
+    let docs;
+    if (Array.isArray(input)) {
+      if (input[0]?.location) {
+        const groups=new Map();
+        for (const symbol of input) {
+          const uri=symbol?.location?.uri;
+          if(!groups.has(uri)) groups.set(uri,{path:fileLabel(uri),symbols:[]});
+          groups.get(uri).symbols.push(symbol);
+        }
+        docs=[...groups.values()];
+      } else docs=input.length ? [{path:'document',symbols:input}] : [];
+    } else {
+      check(object(input));
+      docs='files' in input ? input.files : [input];
+    }
+    check(Array.isArray(docs) && docs.length<=1000);
+    for(const doc of docs) {
+      check(object(doc) && Array.isArray(doc.symbols));
+      const file=path(doc.path);
+      check(!seen.has(file));
+      seen.add(file);
+      const first=rows.length;
+      const flat=!!doc.symbols[0]?.location;
+      function visit(s,parent,depth) {
+        check(object(s) && depth<=32 && rows.length<10000 && !!s.location===flat);
+        const name=label(s.name), kind=s.kind;
+        check(Number.isInteger(kind) && kind>=1 && kind<=26);
+        if (flat) {
+          check(s.location.uri===doc.symbols[0].location.uri && !s.children);
+          fileLabel(s.location.uri);
+        }
+        const range=extent(flat?s.location.range:s.range,parent?.range);
+        const selectionRange=flat ? range : extent(s.selectionRange,range);
+        const container=flat && s.containerName ? label(s.containerName) : '';
+        const prefix=parent?.qualified || container;
+        const qualified=prefix ? prefix+'.'+name : name;
+        check(qualified.length<=1024);
+        const {line,character}=selectionRange.start;
+        const row={id:rows.length+1,file,name,kind,kindName:kinds[kind-1],qualified,container,
+          parent:parent?.id ?? null,children:[],depth,flat,range,selectionRange,
+          ref:file+':'+(line+1)+':'+(character+1)};
+        rows.push(row);
+        if(parent) parent.children.push(row.id);
+        if(s.children!==undefined) {
+          check(Array.isArray(s.children));
+          for(const child of s.children) visit(child,row,depth+1);
+        }
+      }
+      for(const s of doc.symbols) visit(s,null,0);
+      files.push({path:file,count:rows.length-first});
+    }
+    return {generatedAt,files,rows};
+  }
+  function at(index,file,line,character) {
+    const p=point({line,character});
+    return index.rows.filter(r=>r.file===file && cmp(r.range.start,p)<=0 &&
+      (cmp(p,r.range.end)<0 || (cmp(r.range.start,r.range.end)===0 && !cmp(p,r.range.start))))
+      .sort((a,b)=>b.depth-a.depth);
+  }
+  function match(row,query) {
+    return (row.qualified+' '+row.file).toLowerCase().includes(query.trim().toLowerCase());
+  }
+  return {parse,path,kinds,maxBytes,freshness,at,match};
+})();
+if (typeof module !== 'undefined') module.exports=SymbolIndex;
+// Fictional navigation library. Line and column arguments here use display coordinates.
+function sampleSnapshot(){
+  const pos=(n,c)=>({line:n-1,character:c-1});
+  const s=(name,kind,a,b=a,children=[],col=3)=>({
+    name,kind,range:{start:pos(a,1),end:pos(b,Math.max(24,col+name.length))},
+    selectionRange:{start:pos(a,col),end:pos(a,col+name.length)},children
+  });
+  const file=(path,...symbols)=>({path,symbols});
+  const field=(name,line)=>s(name,7,line);
+  const fn=(name,a,b)=>s(name,12,a,b,[],17);
+  const method=(name,a,b)=>s(name,6,a,b);
+  return {files:[
+    file('src/core/orbit.ts',
+      s('OrbitPlanner',5,8,126,[
+        field('epoch',10),field('trajectory',11),s('constructor',9,14,19),
+        s('propagate',6,22,53,[s('step',13,26),s('velocity',13,31)]),
+        method('recalculate',56,82),method('reset',85,93),method('toVector',96,125)
+      ],14),fn('meanAnomaly',130,148),fn('orbitalPeriod',151,163)),
+    file('src/core/telemetry.ts',s('Telemetry',11,3,15,[field('timestamp',4),field('signal',5),field('velocity',6)],18),
+      s('TelemetryStream',5,20,78,[method('read',26,44),method('reset',46,58),method('close',60,77)],14)),
+    file('src/core/clock.ts',s('MissionClock',5,5,75,[field('offset',7),method('now',11,17),
+      method('advance',20,29),method('reset',32,40),method('pause',43,54),method('resume',56,74)],14)),
+    file('src/math/vector.ts',s('Vector3',5,1,65,[field('x',2),field('y',3),field('z',4),method('add',9,20),
+      method('scale',22,32),method('normalize',34,48),method('reset',51,60)],14),fn('dot',68,72)),
+    file('src/math/angles.ts',s('TAU',14,1),fn('radians',4,8),fn('degrees',10,14),fn('wrapAngle',16,27)),
+    file('src/io/reader.ts',s('FrameReader',5,3,40,[method('read',8,19),method('reset',21,37)],14)),
+    file('src/io/writer.ts',s('FrameWriter',5,4,80,[method('write',12,41),method('flush',43,70)],14)),
+    file('src/index.ts',fn('createMission',8,30),fn('reset',33,38)),
+    file('tests/orbit.test.ts',fn('testOrbit',5,20),fn('testPeriod',22,31)),
+    file('tests/vector.test.ts',fn('testVector',5,14),fn('testScale',16,32))
+  ]};
+}
+'use strict';
+const messages={
+  open:['Open snapshot','打开快照'],help:['Guide','使用指南'],close:['Close guide','关闭指南'],
+  skip:['Skip to symbol search','跳至符号搜索'], search:['Search symbols, qualified names or files','查找符号、限定名或文件'],
+  tree:['Files','文件'],outline:['Symbols','符号'],details:['Definition','定义详情'],
+  sample:['Load sample','加载示例'],sampleTag:['Sample','示例'],snapshot:['Snapshot','快照'],
+  download:['Save sample JSON','保存示例 JSON'], local:['Local only · No uploads','仅在本机处理 · 不上传'],
+  all:['All files','所有文件'],kinds:['All kinds','所有类型'],kind:['Kind','类型'],symbol:['Symbol','符号'],
+  lines:['Line','行号'],collapse:['Collapse folders','折叠目录'],expand:['Expand folders','展开目录'],
+  reset:['Clear filters','清除筛选'],find:['Search','搜索'],move:['Navigate','切换符号'],clear:['Clear search','清空搜索'],
+  static:['Static index · Re-export after edits','静态索引 · 修改源码后请重新导出'],
+  recent:['Exported','导出于'],old:['May be outdated · Exported','可能已过时 · 导出于'],
+  future:['Check the export time','请核对导出时间'],unknown:['Export time unknown','导出时间未知'],
+  loading:['Reading snapshot…','正在读取快照…'],
+  error:['Could not open this snapshot. Choose a valid UTF-8 LSP JSON file up to 8 MiB. Your previous view is unchanged.',
+    '无法打开快照。请选择不超过 8 MiB 的有效 UTF-8 LSP JSON 文件。已保留原视图。'],
+  empty:['No symbols in this snapshot','快照中没有符号'],none:['No matching symbols','没有匹配的符号'],
+  hint:['Open another snapshot or try the sample.','请打开其他快照或加载示例。'],
+  select:['Select a symbol to inspect its definition.','请选择符号查看定义。'],
+  qualified:['Qualified name','限定名'],copy:['Copy reference','复制引用'],copied:['Reference copied','引用已复制'],
+  manual:['Select this reference and press Ctrl+C or ⌘C.','请选择引用并按 Ctrl+C 或 ⌘C。'],
+  position:['Position in file','文件内位置'],span:['Definition span','定义行范围'],
+  one:['Reference · 1-based','引用 · 从 1 开始'],zero:['LSP coordinates · 0-based','LSP 坐标 · 从 0 开始'],
+  range:['Full range','完整范围'],selection:['Selection','选区'],location:['Location','位置'],
+  flat:['Flat record · Container is a label only','扁平记录 · 容器名仅作标签'],
+  parent:['Parent','父级'],children:['Children','子级'],same:['Same name','同名符号'],more:['Show more','显示更多'],
+  how:['Find a definition','查找定义'],howText:[
+    'Select a file or search across all files. Filter by kind, then pick a symbol. The copy button uses file:line:column starting at 1. LSP ranges use UTF-16 positions starting at 0 and exclude the end. The ruler spans the indexed lines only.',
+    '点选文件，或在所有文件中搜索。按类型筛选后点选符号。复制的引用为 文件:行:列，从 1 开始。LSP 行列从 0 开始，列按 UTF-16 计，范围不含终点。位置尺只覆盖索引记录到的行。'],
+  get:['Open your own snapshot','打开自己的快照'],getText:[
+    'Install the optional VSIX manually in VS Code. Run LXSymbolCairn: Export Symbol Snapshot, select saved files, review names and save a new JSON file. Open it here. Raw DocumentSymbol and SymbolInformation arrays also work. Bare document arrays use the label “document”. File URIs get aliases. Try saving the sample to see the file format.',
+    '可在 VS Code 手动安装 VSIX，运行 LXSymbolCairn: Export Symbol Snapshot，选择已保存的文件。预览后另存为新的 JSON 文件，再用本页打开。也可使用原始 DocumentSymbol 或 SymbolInformation 数组。无文件名的文档数组标为 document，文件 URI 会改用别名。保存示例可查看文件格式。'],
+  client:['Query from a local MCP client','通过本地 MCP 客户端查询'],clientText:[
+    'Extract the adapter ZIP. In a trusted stdio client, use Node.js 20+ and replace the two filenames below with local paths. The page does not start a service.',
+    '解压适配器 ZIP。在可信的 stdio 客户端中使用 Node.js 20 或更高版本，将下方两个文件名替换为本地路径。网页不会启动服务。'],
+  scope:['Review file and symbol names before sharing. Re-export and restart the adapter after editing. A warning appears after 24 hours. Source changes are not monitored.',
+    '共享前请检查文件名和符号名。修改后请重新导出并重启适配器。导出超过 24 小时会提示，程序不监控源文件变化。']
+};
+const cnKinds='文件 模块 命名空间 包 类 方法 属性 字段 构造函数 枚举 接口 函数 变量 常量 字符串 数字 布尔值 数组 对象 键 空值 枚举成员 结构体 事件 运算符 类型参数'.split(' ');
+const paths={
+  search:'M10 3a7 7 0 1 0 .01 14A7 7 0 0 0 10 3M15 15l6 6',
+  help:'M12 2a10 10 0 1 0 .01 20A10 10 0 0 0 12 2M9 9a3 3 0 1 1 4 2.83q-1 .4-1 2M12 17h.01',
+  open:'M3 19V5a1 1 0 0 1 1-1h5l3 3h7a1 1 0 0 1 1 1v1M3 19l3-8h16l-3 8Z',
+  folder:'M2.5 18V6q0-2 2-2H10l2.5 3h7q2 0 2 2v9q0 2-2 2h-15q-2 0-2-2Z',
+  file:'M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6m-6 4h5',
+  stack:'M3 7l9-5 9 5-9 5ZM3 12l9 5 9-5M3 17l9 5 9-5',
+  tree:'M5 3h5v5H5ZM14 11h5v4h-5Zm0 7h5v4h-5ZM7 8v12h7M7 13h7',
+  target:'M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0M2 12h5m10 0h5M12 2v5m0 10v5M11 12h2',
+  shield:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5ZM8 12l3 3 5-6',
+  download:'M12 3v11m-5-5 5 5 5-5M4 15v5h16v-5',undo:'M4 4v6h6M4 10a8 8 0 1 1 1 7',
+  fold:'M5 9h11v11H5ZM8 5h12v11M8 14.5h5',x:'M6 6l12 12M18 6 6 18',
+  down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',copy:'M9 9h11v12H9ZM15 6V3H4v12h2',
+  clock:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M12 7v5l4 2',
+  cube:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5M12 12v10',
+  func:'M15 4q-5-1-6 5l-2 8q-.5 4-5 3M5 11h9M15 14l6 6m0-6-6 6',
+  prop:'M12 2l9 10-9 10-9-10ZM9 12l3-3 3 3-3 3Z',
+  variable:'M4 5h3l4 14h2l5-14h3',braces:'M9 4H6v6l-3 2 3 2v6h3m6-16h3v6l3 2-3 2v6h-3',
+  check:'M4 12l5 5L20 6'
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=key=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[key]+'"/></svg>';
+const pref='LXSymbolCairn.lang';
+let zh=false;
+try {zh=localStorage.getItem(pref)==='zh-CN';} catch {}
+const t=k=>messages[k][+zh];
+const kindName=k=>(zh?cnKinds:SymbolIndex.kinds)[k-1];
+const mark=k=>{
+  const key=({5:'cube',6:'func',7:'prop',8:'prop',9:'cube',11:'braces',12:'func',13:'variable',14:'variable'})[k]||'braces';
+  return '<span class="mark '+key+' k'+k+'">'+icon(key)+'</span>';
+};
+const attrs=label=>' title="'+esc(label)+'" aria-label="'+esc(label)+'"';
+const vars={index:null,sample:false,title:'',file:'',kind:0,current:0,cap:150,folded:new Set(),dirs:new Set(),hidden:new Set()};
+let shown=[], fileList=[], serial=0;
+const get=id=>vars.index.rows[id-1];
+const keys=['tree','results','detail'];
+function setLanguage(value,save=false) {
+  zh=value;
+  if(save)try{localStorage.setItem(pref,zh?'zh-CN':'en');}catch{}
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.title='LXSymbolCairn · '+(zh?'编辑器符号索引桥':'Symbol explorer');
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  $('en').setAttribute('aria-pressed',!zh);
+  $('zh').setAttribute('aria-pressed',zh);
+  $('search').placeholder=t('search');
+  for(const id of ['close','kind','search','reset']){
+    $(id).title=t(id);
+    $(id).setAttribute('aria-label',t(id));
+  }
+  if(!vars.index) return;
+  const scroll=keys.map(k=>$(k).scrollTop);
+  if(!$('error').hidden)$('error').textContent=t('error');
+  if($('open').disabled)$('open').lastElementChild.textContent=t('loading');
+  $('toast').textContent='';
+  render();
+  keys.forEach((k,i)=>$(k).scrollTop=scroll[i]);
+}
+function loadIndex(index,sample,title) {
+  Object.assign(vars,{index,sample,title,file:'',kind:0,current:sample?5:0,cap:150});
+  vars.folded.clear();vars.dirs.clear();vars.hidden.clear();
+  $('error').hidden=true;
+  $('search').value='';
+  $('toast').textContent='';
+  const root=new Map();
+  for(const [i,f] of index.files.entries()){
+    const parts=f.path.split('/');
+    let current=root, prefix='';
+    for(const name of parts.slice(0,-1)){
+      prefix+=name+'/';
+      if(!current.has(prefix))current.set(prefix,{name,prefix,children:new Map()});
+      vars.dirs.add(prefix);
+      current=current.get(prefix).children;
+    }
+    current.set(f.path,{name:parts.at(-1),i});
+  }
+  fileList=[];
+  function walk(items,depth) {
+    for(const e of items.values()){
+      fileList.push({...e,depth});
+      if(e.children)walk(e.children,depth+1);
+    }
+  }
+  walk(root,0);
+  render();
+  keys.forEach(k=>$(k).scrollTop=0);
+}
+function summary(){
+  $('name').textContent=vars.title;
+  $('tag').textContent=t(vars.sample?'sampleTag':'snapshot');
+  $('sample').hidden=vars.sample;
+  $('download').hidden=!vars.sample;
+  const {files,rows,generatedAt}=vars.index;
+  $('stats').textContent=zh?files.length+' 个文件  /  '+rows.length+' 个符号':
+    files.length+' file'+(files.length===1?'':'s')+'  /  '+rows.length+' symbol'+(rows.length===1?'':'s');
+  const key=SymbolIndex.freshness(vars.index);
+  $('age').className=key;
+  $('age').hidden=vars.sample;
+  $('age').innerHTML=icon('clock')+t(key)+(generatedAt?' '+new Date(generatedAt).toISOString().slice(0,16).replace('T',' ')+' UTC':'');
+}
+function renderTree(){
+  const {files}=vars.index, closed=vars.folded.size>0;
+  $('fold').disabled=!vars.dirs.size;
+  $('fold').title=t(closed?'expand':'collapse');
+  $('fold').setAttribute('aria-label',$('fold').title);
+  let out='<button data-all aria-pressed="'+(!vars.file)+'">'+icon('stack')+t('all')+'<small>'+vars.index.rows.length+'</small></button>';
+  let skip=Infinity;
+  for(const [j,e] of fileList.entries()){
+    if(e.depth>skip)continue;
+    skip=Infinity;
+    const depth=' style="--level:'+Math.min(e.depth,6)+'"';
+    if(e.children){
+      const folded=vars.folded.has(e.prefix);
+      if(folded)skip=e.depth;
+      out+='<button class="dir" data-dir="'+j+'" aria-expanded="'+!folded+'"'+depth+'>'+
+        icon(folded?'right':'down')+icon('folder')+'<span>'+esc(e.name)+'</span></button>';
+    }else{
+      const f=files[e.i],ts=f.path.endsWith('.ts');
+      out+='<button class="file" data-file="'+e.i+'" aria-pressed="'+(vars.file===f.path)+'"'+depth+attrs(f.path)+
+        '>'+(ts?'<b aria-hidden="true">TS</b>':icon('file'))+'<span>'+esc(e.name)+'</span><small>'+f.count+'</small></button>';
+    }
+  }
+  $('tree').innerHTML=out;
+}
+function render(){
+  summary();renderTree();
+  const kinds=[...new Set(vars.index.rows.filter(r=>!vars.file||r.file===vars.file).map(r=>r.kind))].sort((a,b)=>a-b);
+  if(!kinds.includes(vars.kind))vars.kind=0;
+  $('kind').innerHTML='<option value="0">'+t('kinds')+'</option>'+kinds.map(k=>'<option value="'+k+'">'+kindName(k)+'</option>').join('');
+  $('kind').value=vars.kind;
+  results();
+}
+function results(){
+  const query=$('search').value.trim(), filtered=!!(vars.kind||query);
+  const matches=vars.index.rows.filter(r=>(!vars.file || r.file===vars.file) && (!vars.kind || r.kind===vars.kind)
+    && (!query || SymbolIndex.match(r,query)));
+  shown=[];
+  let skip=Infinity;
+  for(const r of matches){
+    if(!filtered && r.depth>skip)continue;
+    skip=!filtered && vars.hidden.has(r.id)?r.depth:Infinity;
+    shown.push(r);
+  }
+  if(!shown.some(r=>r.id===vars.current))vars.current=shown[0]?.id||0;
+  $('count').textContent=matches.length;
+  $('reset').disabled=!(filtered||vars.file||vars.hidden.size);
+  let out='',last=null;
+  for(const r of shown.slice(0,vars.cap)){
+    if(r.file!==last){
+      out+='<div class="group">'+icon('file')+'<span>'+esc(r.file)+'</span></div>';
+      last=r.file;
+    }
+    const canFold=!filtered && r.children.length;
+    const symbol=filtered?r.qualified:r.name;
+    const num=r.selectionRange.start.line+1;
+    out+='<div class="row" style="--depth:'+Math.min(filtered?0:r.depth,5)+'">'+
+      (canFold?'<button class="branch" data-branch="'+r.id+'" aria-expanded="'+!vars.hidden.has(r.id)+'"'+attrs(r.name)+'>'+
+        icon(vars.hidden.has(r.id)?'right':'down')+'</button>':'')+
+      '<button class="sym" data-id="'+r.id+'" aria-pressed="'+(vars.current===r.id)+'" title="'+esc(r.qualified+' · '+r.ref)+'">'+
+      '<span class="token">'+mark(r.kind)+'<span>'+esc(symbol)+'</span></span><span class="type">'+kindName(r.kind)+
+      '</span><span class="ln">'+num+'</span></button></div>';
+  }
+  if(vars.cap<shown.length)out+='<button id="more">'+t('more')+'</button>';
+  const empty=!vars.index.rows.length;
+  $('results').innerHTML=out||'<div id="empty">'+icon('search')+'<strong>'+t(empty?'empty':'none')+'</strong>'+
+    (empty?t('hint'):'<button data-clear>'+t('reset')+'</button>')+'</div>';
+  detail();
+}
+function ruler(row){
+  const lastLine=r=>Math.max(r.range.start.line+1,r.range.end.line+(r.range.end.character>0?1:0));
+  const lines=vars.index.rows.filter(r=>r.file===row.file).reduce((n,r)=>Math.max(n,lastLine(r)),1);
+  const a=row.range.start.line,b=lastLine(row);
+  const ticks=Array.from({length:41},(_,i)=>'<i class="'+(i%5?'tick':'major')+'"></i>').join('');
+  return '<div class="ruler"><div><span>'+t('position')+'</span><strong>L'+(a+1)+(b>a+1?' – '+b:'')+'</strong></div>'+
+    '<div class="ticks" aria-hidden="true">'+ticks+'</div><div class="track"><span style="left:'+(100*a/lines)+
+    '%;width:'+(100*(b-a)/lines)+'%"></span></div><div class="ends"><span>1</span><span>'+lines+'</span></div></div>';
+}
+function detail(){
+  const row=get(vars.current);
+  $('number').textContent=row?'#'+String(row.id).padStart(3,'0'):'';
+  if(!row){$('detail').innerHTML='<p class="muted">'+t('select')+'</p>';return;}
+  const pair=r=>r.start.line+':'+r.start.character+' → '+r.end.line+':'+r.end.character;
+  const others=vars.index.rows.filter(r=>r.name===row.name && r.id!==row.id);
+  const related=(key,rows)=>!rows.length?'':'<div class="related"><h3>'+t(key)+
+    (rows.length>1?' · '+rows.length:'')+'</h3>'+rows.slice(0,16).map(r=>
+    '<button data-goto="'+r.id+'">'+mark(r.kind)+'<span>'+esc(r.qualified)+
+    (key==='same'?'<small>'+esc(r.ref)+'</small>':'')+'</span>'+icon('right')+'</button>').join('')+
+    (rows.length>16?'<button data-related="'+key+'">'+t('more')+'</button>':'')+'</div>';
+  $('detail').innerHTML='<div class="identifier">'+mark(row.kind)+'<div><strong>'+esc(row.name)+'</strong>'+
+    '<span>'+kindName(row.kind)+'</span></div></div>'+
+    '<h3>'+t('qualified')+'</h3><code>'+esc(row.qualified)+'</code>'+
+    '<h3>'+t('one')+'</h3><code id="reference">'+esc(row.ref)+'</code>'+
+    '<button id="copy">'+icon('copy')+t('copy')+'</button><div id="manual" hidden>'+t('manual')+'</div>'+
+    ruler(row)+'<div class="coords"><h3>'+t('zero')+'</h3>'+
+    '<div><span>'+t(row.flat?'location':'range')+'</span><code>'+pair(row.range)+'</code></div>'+
+    (row.flat?'<p>'+t('flat')+'</p>':'<div><span>'+t('selection')+'</span><code>'+pair(row.selectionRange)+'</code></div>')+
+    '</div>'+related('parent',row.parent?[get(row.parent)]:[])+related('children',row.children.map(get))+related('same',others);
+  $('detail').scrollTop=0;
+}
+function select(id,focus=false) {
+  vars.current=id;
+  const i=shown.findIndex(r=>r.id===id);
+  if(i>=vars.cap){vars.cap=i+1;results();}
+  const button=document.querySelector('.sym[data-id="'+id+'"]');
+  if(!button)return;
+  document.querySelector('.sym[aria-pressed="true"]')?.setAttribute('aria-pressed',false);
+  button.setAttribute('aria-pressed',true);
+  detail();
+  if(focus)button.focus({preventScroll:true});
+  button.scrollIntoView({block:'nearest'});
+}
+function reset(file='',id=0){
+  Object.assign(vars,{file,current:id,kind:0,cap:150});
+  vars.hidden.clear();
+  $('search').value='';
+  render();
+  $('results').scrollTop=0;
+}
+function toggle(set,key){if(set.has(key))set.delete(key);else set.add(key);}
+let toastTimer;
+async function copy(){
+  const ref=$('reference');
+  try{
+    await navigator.clipboard.writeText(ref.textContent);
+    $('toast').textContent=t('copied');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>$('toast').textContent='',1500);
+  }catch{
+    if(!ref.isConnected)return;
+    $('manual').hidden=false;
+    const range=document.createRange();
+    range.selectNodeContents(ref);
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+}
+document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=icon(e.dataset.icon));
+$('en').onclick=()=>setLanguage(false,true);
+$('zh').onclick=()=>setLanguage(true,true);
+$('help').onclick=()=>$('guide').closest('dialog').showModal();
+$('close').onclick=()=>$('guide').closest('dialog').close();
+$('open').onclick=()=>$('input').click();
+$('sample').onclick=()=>{serial++;loadIndex(SymbolIndex.parse(sampleSnapshot()),true,'Orbit Kit');};
+$('download').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(sampleSnapshot(),null,2)],{type:'application/json'}));
+  a.download='orbit-kit.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+};
+$('input').onchange=async()=>{
+  const file=$('input').files[0];if(!file)return;
+  const token=++serial;
+  $('input').value='';
+  $('open').disabled=true;
+  $('open').lastElementChild.textContent=t('loading');
+  $('error').hidden=true;
+  try{
+    if(file.size>SymbolIndex.maxBytes)throw Error();
+    const data=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    const index=SymbolIndex.parse(JSON.parse(data));
+    if(token===serial)loadIndex(index,false,file.name);
+  }catch{
+    if(token===serial){$('error').hidden=false;$('error').textContent=t('error');}
+  }finally{
+    $('open').disabled=false;
+    $('open').lastElementChild.textContent=t('open');
+  }
+};
+$('fold').onclick=()=>{
+  vars.folded=vars.folded.size?new Set():new Set(vars.dirs);
+  renderTree();
+};
+$('tree').onclick=e=>{
+  const button=e.target.closest('button');if(!button)return;
+  const {dir,file}=button.dataset;
+  if(dir!==undefined){
+    toggle(vars.folded,fileList[dir].prefix);renderTree();
+    document.querySelector('[data-dir="'+dir+'"]').focus({preventScroll:true});
+  }else{
+    reset(file!==undefined?vars.index.files[file].path:'');
+    $('tree').querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  }
+};
+$('results').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const {id,branch}=b.dataset;
+  if(id)select(+id);
+  else if(branch){
+    toggle(vars.hidden,+branch);results();
+    document.querySelector('[data-branch="'+branch+'"]').focus({preventScroll:true});
+  } else if(b.id==='more'){vars.cap+=150;results();}
+  else if(b.hasAttribute('data-clear')){reset();$('search').focus();}
+};
+$('detail').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='copy'){copy();return;}
+  const id=+b.dataset.goto;
+  if(id){reset(get(id).file,id);select(id,true);}
+  if(b.dataset.related){
+    const row=get(vars.current);
+    reset();
+    $('search').value=b.dataset.related==='same'?row.name:row.qualified+'.';
+    results();
+  }
+};
+$('reset').onclick=()=>{reset();$('search').focus();};
+function filter(){
+  vars.cap=150;vars.current=0;vars.kind=+$('kind').value;
+  results();$('results').scrollTop=0;
+}
+$('kind').onchange=filter;
+$('search').oninput=filter;
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||e.isComposing||document.querySelector('dialog[open]'))return;
+  if(e.key==='/' && e.target!==$('search')){e.preventDefault();$('search').focus();return;}
+  if(e.key==='Escape' && $('search').value){$('search').value='';filter();$('search').focus();return;}
+  if(e.target!==$('search') && !e.target.closest('.sym'))return;
+  if(e.target===$('search') && e.key==='Enter' && vars.current){e.preventDefault();select(vars.current,true);}
+  if(!shown.length || !['ArrowUp','ArrowDown'].includes(e.key))return;
+  e.preventDefault();
+  const i=shown.findIndex(r=>r.id===+(e.target.dataset.id||vars.current));
+  const next=Math.max(0,Math.min(shown.length-1,i+(e.key==='ArrowUp'?-1:1)));
+  select(shown[next].id,e.target!==$('search'));
+});
+setLanguage(zh);
+loadIndex(SymbolIndex.parse(sampleSnapshot()),true,'Orbit Kit');
+setInterval(summary,60000);
+</script>
+</body>
+</html>

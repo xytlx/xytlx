@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXFocusPrism</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+  --paper:#faf8f3;--panel:#fffdfa;--ink:#28251f;--muted:#686157;--rule:#ded9ce;
+  --wine:#823d30;--soft:#f4e8dd;--hover:#efece4;--button:#803629;
+  --far:#e1cead;--ridge:#baa181;--pine:#836855;--wood:#44382e;--haze:#dec9a9;
+  --ui:"Segoe UI", "Microsoft YaHei UI",system-ui,sans-serif;
+  --book:Georgia,"Times New Roman","Songti SC",SimSun,serif;
+  --size:20px;--width:680px;--spacing:1.7;
+  color-scheme:light;scrollbar-color:var(--ridge) var(--paper);accent-color:var(--wine);
+}
+:root[data-theme="dark"]{
+  --paper:#201f1e;--panel:#2b2927;--ink:#f2eadd;--muted:#c6bcad;--rule:#494540;
+  --wine:#f3b298;--soft:#49342c;--hover:#3c3834;--button:#8f402e;
+  --far:#786052;--ridge:#574b41;--pine:#3b342e;--wood:#171614;--haze:#6d5948;
+  color-scheme:dark;
+}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--ui);caret-color:var(--wine)}
+::selection{background:var(--wine);color:var(--paper)}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select,summary,input[type=range]{cursor:pointer}
+button,summary{display:inline-flex;align-items:center;justify-content:center;gap:9px}
+button{background:transparent;border:1px solid transparent;border-radius:7px;padding:8px 12px;font-size:14px;line-height:1.35;font-weight:500}
+button:disabled{opacity:.42;cursor:default}
+button:enabled:hover,summary:hover{background:var(--hover)}
+button.primary{background:var(--button);color:#fffaf3;padding:10px 17px}
+button.primary:hover{background:#67281d}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+i{display:inline-flex;flex:none;font-style:normal}
+i svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.top,.brand,.tools,.languages,.meter,.setting,.themes,.dialogBar,#info,.ruler{display:flex;align-items:center}
+.top{position:sticky;top:0;z-index:3;background:var(--panel);border-bottom:1px solid var(--rule);min-height:76px;gap:24px;padding:14px clamp(22px,3.7vw,68px)}
+.brand{gap:12px;font:600 23px var(--book);letter-spacing:-.035em;white-space:nowrap}
+.tools{margin-left:auto;gap:12px}
+.languages{border-left:1px solid var(--rule);padding-left:21px;gap:3px}
+.languages button{padding:7px 11px;color:var(--muted)}
+.languages [aria-pressed=true],.themes [aria-pressed=true]{background:var(--soft);font-weight:650;color:var(--wine)}
+.desk{display:grid;grid-template-columns:minmax(166px,1fr) minmax(0,var(--width)) minmax(222px,1fr);grid-template-areas:"nav article controls";gap:clamp(28px,4.5vw,86px);max-width:1650px;padding:52px clamp(28px,4.3vw,86px) 120px;margin:auto;align-items:start}
+nav,aside{position:sticky;top:112px;min-width:0;max-height:calc(100vh - 136px);overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+nav{grid-area:nav;width:100%;max-width:235px;justify-self:end;padding:9px 6px}
+aside{grid-area:controls;justify-self:start;width:100%;max-width:254px;background:var(--panel);border:1px solid var(--rule);border-radius:14px;padding:19px 21px 11px;box-shadow:0 8px 28px #35221609,0 2px 5px #372b2105}
+summary{width:100%;list-style:none;font-size:16px;line-height:1.5;font-weight:650;justify-content:start;border-radius:5px;padding:4px 1px}
+summary i:first-child{color:var(--wine)}
+summary i:last-child{margin-left:auto;color:var(--muted)}
+details[open] summary i:last-child{transform:rotate(180deg)}
+.aa{font:normal 22px var(--book);letter-spacing:-.05em}
+#toc{margin:21px 0 30px 4px;position:relative;border-left:1px solid var(--rule);max-height:44vh;overflow:auto;scrollbar-width:thin}
+#toc button{text-align:left;display:block;font-weight:400;width:100%;padding:10px 8px 10px 18px;color:var(--muted);border:0;border-radius:0;overflow-wrap:anywhere;line-height:1.45}
+#toc button:focus-visible{outline-offset:-3px}
+#toc button.sub{padding-left:32px;font-size:13px}
+#toc button[aria-current]{color:var(--wine);box-shadow:inset 3px 0 var(--wine);font-weight:650}
+.meter,.setting,.dialogBar{justify-content:space-between}
+.meter,.selection p,.setting,.panel label,.fileBox div,dialog p{font-size:14px;color:var(--muted)}
+.meter{margin-top:18px;font-size:13px}
+#percent,.setting span{color:var(--wine);font-variant-numeric:tabular-nums;font-weight:600}
+.track,#fill{height:3px;border-radius:3px}
+.track{background:var(--rule);margin-top:10px}
+#fill{background:var(--wine)}
+.selection{margin-top:34px}
+#isolate,#pick{background:var(--panel);border-color:var(--rule);color:var(--wine);padding:10px 15px}
+#isolate:hover,#pick:hover{background:var(--soft)}
+.selection p{font-size:13px;max-width:200px;margin:10px 0}
+main{min-width:0;grid-area:article}
+#info{font-size:13px;line-height:1.6;gap:9px;color:var(--muted);margin:6px 0 14px}
+#info i,#mode{color:var(--wine)}
+#mode{font-weight:600;overflow-wrap:anywhere}
+#length{flex:none}
+.dot{display:inline-block;width:3px;height:3px;background:currentColor;border-radius:50%;flex:none;margin:0 3px}
+article{font:var(--size)/var(--spacing) var(--book);overflow-wrap:anywhere;text-rendering:optimizeLegibility}
+article[data-family=sans]{font-family:var(--ui)}
+article[data-family=mono],pre{font-family:Consolas,Menlo,monospace}
+article :is(h1,h2,h3,h4,h5,h6){line-height:1.2;font-weight:normal;scroll-margin-top:105px;margin:1.2em 0 .48em;letter-spacing:-.022em;text-wrap:balance;outline:none}
+article h1{font-size:clamp(1.8em,4vw,2.9em);line-height:1.12;letter-spacing:-.038em}
+article h2{font-size:1.65em}
+article :is(h3,h4,h5,h6){font-size:1.22em;font-weight:600}
+article>:first-child{margin-top:0}
+article p{margin:.88em 0;white-space:pre-wrap}
+article li{margin:.32em 0}
+article li::marker{color:var(--wine)}
+article ol,article ul{padding-inline-start:1.45em}
+article blockquote{margin:1.35em 0;padding-inline-start:1.3em;border-left:3px solid var(--wine);font-style:italic}
+article pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1em 1.2em;background:var(--hover);border-radius:7px;font-size:.87em}
+article code{font-family:inherit}
+article :not(pre)>code{font:0.9em Consolas,Menlo,monospace;background:var(--hover);padding:.08em .18em;border-radius:3px}
+article:focus{outline:none}
+.plate{width:100%;display:block;margin:1.25em 0 1.4em}
+.plate+p::first-letter{float:left;font-size:3.55em;line-height:.84;padding:.08em .09em 0 0;color:var(--wine)}
+:lang(zh-CN) article h1{letter-spacing:.035em;font-size:2.4em}
+:lang(zh-CN) article{line-break:strict}
+.end{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--wine);font-size:10px;margin:46px 0}
+.end:before,.end:after{content:"";width:45px;height:1px;background:var(--rule)}
+.panel{padding-top:20px}
+select,textarea{display:block;width:100%;background:var(--paper);border:1px solid var(--rule);border-radius:7px;margin-top:8px;padding:8px}
+select{font:17px var(--book)}
+.setting{margin:21px 0 7px}
+.ruler{gap:4px}
+.ruler button{font:16px var(--book);padding:0;width:28px;height:33px;flex:none}
+.ruler #larger{font-size:24px}
+input[type=range]{display:block;width:100%;height:25px;margin:0;min-width:0;appearance:none;background:transparent;border-radius:4px}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:4px;background:linear-gradient(to right,var(--wine) var(--fraction),var(--rule) var(--fraction))}
+input[type=range]::-webkit-slider-thumb{appearance:none;height:14px;width:14px;background:var(--wine);border-radius:50%;margin-top:-5.5px;border:2px solid var(--panel);box-shadow:0 0 0 1px var(--wine)}
+#size{height:34px;background:repeating-linear-gradient(90deg,var(--ridge) 0 1px,transparent 1px calc(100% / 18)) center 95%/calc(100% - 14px) 5px no-repeat}
+.themes{gap:5px;margin:10px 0 20px}
+.themes button{flex:1;gap:6px;padding:9px 5px;border:1px solid var(--rule)}
+.themes button[aria-pressed=true]{border-color:var(--wine)}
+.themes i svg{width:16px;height:16px}
+#reset{width:100%;border-radius:0;border-top:1px solid var(--rule);color:var(--muted);padding:14px 0 6px}
+#notice,#error,#busy{margin:60px auto;max-width:540px;padding:20px}
+#notice{margin:0 auto;text-align:center;background:var(--soft);padding:10px;border-radius:8px;position:sticky;top:80px;z-index:2}
+#error h1,dialog h2{font:normal 32px var(--book)}
+#error i svg{width:40px;height:40px;color:var(--wine)}
+#error p{font-size:18px;line-height:1.6}
+dialog{padding:27px 32px;width:min(550px,94vw);color:var(--ink);background:var(--panel);border-radius:14px;border:1px solid var(--rule);box-shadow:0 12px 60px #160d0726}
+dialog::backdrop{background:#130b0659}
+dialog h2{margin:0;font-size:28px}
+dialog p{margin:.35em 0 1em}
+dialog ol{padding:0;counter-reset:stage}
+dialog li{display:flex;gap:16px;margin-top:20px;align-items:flex-start;counter-increment:stage}
+dialog strong:before{content:counter(stage) ". "}
+dialog li i{padding:10px;background:var(--soft);color:var(--wine);border-radius:9px}
+dialog li i svg{width:26px;height:26px}
+dialog li p{margin-bottom:0}
+.fileBox{border:1px dashed var(--ridge);text-align:center;padding:22px 12px;border-radius:9px;margin:20px 0}
+.fileBox div{margin-top:9px}
+#read{float:right}textarea{resize:vertical}
+#problem{padding:10px;margin-bottom:10px;color:var(--wine);background:var(--soft)}
+@media(prefers-reduced-motion:no-preference){
+  button:active{transform:translateY(1px)}
+  dialog[open]{animation:appear .14s ease-out}
+  @keyframes appear{from{transform:translateY(4px)}}
+}
+@media(max-width:1180px){
+  .desk{padding:36px 24px 94px;gap:26px;grid-template-columns:minmax(158px,1fr) minmax(0,var(--width)) minmax(202px,1fr)}
+  aside{padding:15px 14px 10px}
+  #isolate{padding:10px 7px}
+  .top{gap:12px;padding-inline:24px}
+  .tools{gap:4px}
+  .languages{padding-left:12px}
+}
+body{container-type:inline-size}
+@container(max-width:940px){
+  .top{position:relative;flex-wrap:wrap;gap:10px;padding:12px 20px}
+  .tools{order:3;flex-wrap:wrap;margin-left:0}
+  .languages{margin-left:auto;border:0;padding:0}
+  .desk{grid-template-areas:"nav controls" "article article";grid-template-columns:1fr 1fr;max-width:calc(var(--width) + 48px);gap:26px 16px;margin:auto;padding-top:24px}
+  nav,aside{position:static;padding:9px 14px;border-radius:10px;background:var(--panel);border:1px solid var(--rule);max-width:none;max-height:none;overflow:visible}
+  article :is(h1,h2,h3,h4,h5,h6){scroll-margin-top:14px}
+  #notice{top:0}
+}
+@container(max-width:620px){
+  .desk{grid-template-areas:"nav" "controls" "article";grid-template-columns:minmax(0,1fr);gap:14px}
+  .top{padding-inline:14px}
+  .tools{width:100%}
+  .brand{font-size:19px}
+  .languages button{padding-inline:6px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="34" height="34" viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="28" fill="#81372b"/><path fill="#fff8ea" d="M17 28Q39 26 59 42V103Q39 88 17 89ZM111 28Q89 26 69 42V103Q89 88 111 89Z"/><path fill="#d59062" d="M83 19H98V65L90.5 57L83 65Z"/></svg>
+    LXFocusPrism
+  </div>
+  <div class="tools">
+    <button id="back" hidden class="primary"><i data-icon="back"></i><span data-t="restore"></span></button>
+    <button class="plain" id="sample" hidden><i data-icon="book"></i><span data-t="sampleBack"></span></button>
+<button id="open" class="primary"><i data-icon="folder"></i><span data-t="open"></span></button>
+<button id="setup" class="plain"><i data-icon="puzzle"></i><span data-t="setup"></span></button>
+  </div>
+  <div class="languages" role="group" data-label="language">
+    <button id="en" lang="en">English</button>
+    <button id="zh" lang="zh-CN">简体中文</button>
+  </div>
+</header>
+<div id="notice" role="status" hidden></div>
+<div id="busy" role="status" data-t="working"></div>
+<div class="desk" hidden>
+  <nav id="index" data-label="contents">
+    <details open id="indexDetails">
+      <summary><i data-icon="toc"></i><span data-t="contents"></span><i data-icon="chevron"></i></summary>
+      <div id="toc"></div>
+      <div class="meter"><span data-t="progress"></span><span id="percent"></span></div>
+      <div class="track"><div id="fill"></div></div>
+      <section class="selection">
+  <button id="isolate"><i data-icon="selection"></i><span data-t="isolate"></span></button>
+  <p data-t="hint"></p>
+</section>
+    </details>
+  </nav>
+  <main>
+    <div id="info">
+      <i data-icon="book"></i><span id="mode"></span>
+      <span class="dot"></span><span id="length"></span>
+    </div>
+    <article id="paper" tabindex="-1"></article>
+    <div class="end" aria-hidden="true">◆</div>
+  </main>
+  <aside data-label="settings">
+    <details id="styles" open>
+      <summary><i class="aa" aria-hidden="true">Aa</i><span data-t="settings"></span><i data-icon="chevron"></i></summary>
+      <div class="panel">
+        <label for="family" data-t="family"></label>
+        <select id="family">
+          <option value="serif" data-t="serif"></option><option value="sans" data-t="sans"></option><option value="mono" data-t="mono"></option>
+        </select>
+        <div class="setting"><label for="size" data-t="size"></label><span id="sizeValue"></span></div>
+        <div class="ruler"><button id="smaller" data-label="smaller">A</button>
+          <input type="range" min="14" max="32" value="20" id="size">
+          <button id="larger" data-label="larger">A</button>
+        </div>
+        <div class="setting"><label for="spacing" data-t="spacing"></label><span id="spacingValue"></span></div>
+        <input type="range" id="spacing" min="1.25" max="2.25" step="0.05" value="1.7">
+        <div class="setting"><label for="width" data-t="width"></label><span id="widthValue"></span></div>
+        <input type="range" id="width" min="440" max="840" step="20" value="680">
+        <div class="setting" data-t="theme"></div>
+        <div class="themes" role="group" data-label="theme">
+          <button id="light"><i data-icon="sun"></i><span data-t="light"></span></button>
+          <button id="dark"><i data-icon="moon"></i><span data-t="dark"></span></button>
+        </div>
+        <button id="reset"><i data-icon="reset"></i><span data-t="reset"></span></button>
+      </div>
+    </details>
+  </aside>
+</div>
+<main id="error" hidden><i data-icon="book"></i><h1></h1><p></p></main>
+<dialog id="inputDialog" aria-labelledby="inputHeading">
+  <div class="dialogBar"><h2 id="inputHeading" data-t="open"></h2><button data-label="close" data-close><i data-icon="close"></i></button></div>
+  <div class="fileBox"><input type="file" accept=".txt,text/plain" id="file" hidden>
+    <button id="pick"><i data-icon="folder"></i><span data-t="choose"></span></button>
+    <div data-t="format"></div>
+  </div>
+  <label for="draft" data-t="paste"></label>
+  <textarea id="draft" rows="7" spellcheck="false" autocomplete="off"></textarea>
+  <p data-t="sampleTip"></p>
+  <div id="problem" role="alert" hidden></div>
+  <button id="read" class="primary"><i data-icon="book"></i><span data-t="read"></span></button>
+</dialog>
+<dialog id="guide" aria-labelledby="setupHeading">
+  <div class="dialogBar"><h2 id="setupHeading" data-t="setup"></h2><button data-label="close" data-close><i data-icon="close"></i></button></div>
+  <ol>
+    <li><i data-icon="folder"></i><div><strong data-t="unpack"></strong><p data-t="unpackBody"></p></div></li>
+    <li><i data-icon="toggle"></i><div><strong data-t="enable"></strong><p data-t="enableBody"></p></div></li>
+    <li><i data-icon="puzzle"></i><div><strong data-t="load"></strong><p data-t="loadBody"></p></div></li>
+    <li><i data-icon="book"></i><div><strong data-t="use"></strong><p data-t="useBody"></p></div></li>
+  </ol>
+  <p data-t="privacy"></p>
+</dialog>
+<script>
+'use strict';
+const Prism = (() => {
+  const pairs={
+    contents:['Contents','目录'], settings:['Typography','阅读设置'], progress:['Reading progress','阅读进度'],
+    start:['Beginning','开头'], language:['Language','界面语言'], offline:['Offline reader','离线阅读'],
+    article:['Web article','网页正文'], selection:['Selected text','所选文字'], sample:['Sample article','示例文章'],
+    pasted:['Pasted text','粘贴的文字'], file:['Local file','本地文件'], duration:['{n} min read','约 {n} 分钟读完'],
+    isolate:['Read selection','净读选区'], hint:['Select a passage in the article to read it on its own.','在正文中选中一段文字，单独阅读。'],
+    selectFirst:['Select some article text first, then try again.','请先在正文中选中文字，再试一次。'],
+    back:['Back to page','返回原页'], restore:['Full text','返回全文'], sampleBack:['Show sample','恢复示例'],
+    open:['Open text','打开文本'], setup:['Extension setup','安装扩展'], close:['Close','关闭'],
+    family:['Typeface','字体'], serif:['Serif','衬线体'], sans:['Sans serif','无衬线体'], mono:['Monospace','等宽体'],
+    size:['Font size','字号'], spacing:['Line spacing','行距'], width:['Text width','栏宽'],
+    smaller:['Smaller text','减小字号'], larger:['Larger text','增大字号'], reset:['Reset style','恢复默认样式'],
+    theme:['Appearance','外观'], light:['Paper','纸白'], dark:['Night','深色'],
+    working:['Preparing text…','正在整理正文…'], emptyTitle:['Choose a passage','请选择一段正文'],
+    empty:['No article found. Return to the page, select visible text outside input fields, then use the shortcut again.','没有识别到正文。请返回原页，选中输入框以外的可见文字，再按快捷键。'],
+    restrictedTitle:['This page is unavailable','无法读取此页'],
+    restricted:['Try an ordinary website. Browser pages, local files and protected sites cannot be read here.','请在普通网站重试。浏览器内置页、本地文件和受保护的网站无法在此读取。'],
+    blocked:['A dialog or access restriction is present. Return to the page and use only text you have permission to read.','页面有弹窗或访问限制。请返回原页，仅阅读你有权查看的文字。'],
+    tooLong:['Too much text. Try a shorter passage.','内容过长，请选择较短的段落。'],
+    expired:['Text is kept only while reading. Close this tab and open the reader again from the source page.','正文只在阅读时保留。请关闭此标签页，再从原页开启净读。'],
+    noSource:['The source tab is gone. You can keep reading or close this tab.','原标签页已关闭。你可以继续阅读，也可以关闭此页。'],
+    noStorage:['Language will only change in this window.','语言只在当前窗口生效。'],
+    read:['Start reading','开始阅读'], paste:['Paste plain text','粘贴纯文本'], choose:['Choose a text file','选择文本文件'],
+    format:['UTF-8 .txt · Up to 1 MiB · Opens immediately','UTF-8 编码的 .txt 文件 · 最大 1 MiB · 选择后直接打开'],
+    sampleTip:['Optional formatting: # heading, ## section, - list, or fenced code with three backticks.','可选格式：# 标题、## 小节、- 列表。代码块前后各用三个反引号。'],
+    emptyText:['No text yet. Paste a passage or choose a nonempty file.','没有文字。请粘贴内容或选择非空文件。'],
+    invalid:['Choose a UTF-8 .txt file without binary data.','请选择不含二进制数据的 UTF-8 纯文本 .txt 文件。'],
+    unreadable:['Could not read the file. Try another file or paste text.','无法读取文件，请换一个文件或粘贴文字。'],
+    limit:['File too large. Choose a .txt file up to 1 MiB.','文件过大。请选择不超过 1 MiB 的 .txt 文件。'],
+    unpack:['Unzip the extension','解压扩展包'], unpackBody:['Extract LXFocusPrism-Extension.zip into a folder you can keep. Find manifest.json inside.','将 LXFocusPrism-Extension.zip 解压到长期保留的文件夹，确认里面有 manifest.json。'],
+    enable:['Open extension settings','进入扩展管理页'], enableBody:['Enter chrome://extensions or edge://extensions in the address bar. Turn on Developer mode.','在地址栏输入 chrome://extensions 或 edge://extensions，开启开发者模式。'],
+    load:['Load unpacked','加载已解压的扩展'],loadBody:['Choose Load unpacked and select that folder. Pin LXFocusPrism to the toolbar.','选择“加载已解压的扩展程序”，选取该文件夹，将 LXFocusPrism 固定到工具栏。'],
+    use:['Read a webpage','净读网页'], useBody:['On a website, select text if you like. Click the book icon or press Alt + Shift + L. Repeat to return. If unassigned, set the key under Keyboard shortcuts in Extensions.','在普通网页中可先选中文字，再点击书本图标或按 Alt + Shift + L。重复操作即可返回。如快捷键未分配，请到扩展管理页的“键盘快捷键”中设置。'],
+    privacy:['Only the active page is processed on request. This offline file works on its own.','扩展只在你主动触发时处理当前页。此离线文件可单独使用。']
+  };
+  const messages={};
+  for(const [i,lang] of ['en','zh-CN'].entries()) messages[lang]=Object.fromEntries(Object.entries(pairs).map(([key,p])=>[key,p[i]]));
+  function parse(raw) {
+    if(raw.length>1000000) throw Error('tooLong');
+    if(/[\u0000-\u0008\u000e-\u001f]/.test(raw)) throw Error('invalid');
+    const blocks=[];
+    let code=null;
+    function flush() {
+      if(code.length) blocks.push({kind:'pre',text:code.join('\n')});
+      code=null;
+    }
+    for(const line of raw.replace(/\r\n?/g,'\n').split('\n')) {
+      if(blocks.length>=8000) throw Error('tooLong');
+      if(/^\s*```/.test(line)){
+        if(code===null) code=[]; else flush();
+      }else if(code!==null) code.push(line);
+      else if(line.trim()){
+        const heading=line.match(/^(#{1,6})\s+(.+)/);
+        const list=line.match(/^(\s*)([-*+]|\d{1,6}\.)\s+(.+)/);
+        if(heading) blocks.push({kind:'h'+heading[1].length,text:heading[2]});
+        else if(list) blocks.push({kind:'li',list:/\d/.test(list[2])?'ol':'ul',depth:Math.min(8,Math.floor(list[1].length/2)),start:parseInt(list[2],10)||1,text:list[3]});
+        else blocks.push({kind:'p',text:line});
+      }
+    }
+    if(code) flush();
+    if(!blocks.some(b=>b.text.trim())) throw Error('emptyText');
+    return blocks;
+  }
+  return {parse,messages,language:value=>value==='zh-CN'?value:'en'};
+})();
+if(typeof module==='object') module.exports=Prism;
+
+</script>
+<script>
+'use strict';
+const sampleText={
+  en:`# Where the Forest Ends
+The last tree on the ridge grows sideways. Its branches point down the valley, as if a strong wind had passed through one afternoon and stayed for a hundred years.
+## A line on the map
+From the kitchen window, the forest looks as though it ends in a single dark stroke. I used to trace that line with my finger on the glass while the kettle boiled.
+On the first clear morning of autumn, I packed a notebook, two pears and a folded map. I wanted to stand on the line itself, with one boot among the trees and the other out in the open.
+The path began behind a wooden gate. By the time I reached the bend above the mill, the roof of the house was a small square of rust between the pines.
+## The climb
+For an hour the trail ran beside a stream. I could hear the water beneath the roots before I saw it. A few pale leaves spun in a pool no wider than my hat.
+At each turn I stopped to draw the same three things. It was a small discipline that kept me from filling the page with mountains.
+- The nearest tree and the direction of its branches
+- A patch of ground no larger than my hand
+- The piece of sky visible from the path
+The first sketches were almost black. Higher up, the paper began to show through the trees.
+## Islands of green
+There was no last row of trunks. The trees thinned into little groups, each with its own shape. One stood in the shelter of a boulder. Another curved around a hollow where the snow still lay.
+I sat on a stone and ate the first pear. Below me, a single cloud drew a moving shadow across the valley. For a minute the forest was dark enough to look like ink again.
+### A small discovery
+At my feet, what I had taken for a low mat of needles was a tree. I followed a branch back to a trunk as thick as my wrist, almost buried in the grass.
+I moved my pack to the other side of the stone. The line on my map had grown wide enough to sit inside.
+## The way home
+In the late light, the path looked unfamiliar. The trees I had drawn from below were silver on their other side. I found the stream again by its sound.
+Back in the kitchen I laid my drawings side by side. There were twelve of them. Between the first and the last, the forest had quietly let in the sky.
+The next morning I watched the ridge while the kettle boiled. This time I left the glass untouched.`,
+  'zh-CN':`# 森林的尽头
+山脊上最后一棵树横着长。它的枝条齐齐指向谷底，仿佛某个午后刮来一阵大风，在这里住了一百年。
+## 地图上的一条线
+从厨房的窗户望出去，森林像是收在浓墨画成的一笔里。以前等水烧开的时候，我常用指尖在玻璃上描出那条线。
+入秋后第一个晴朗的早晨，我装上笔记本、两只梨和一张折好的地图，想去那条线上站一站，一只脚踩在林子里，另一只脚落在旷野上。
+小路从木栅门后面开始。等我走到磨坊上方的弯道，松树间的屋顶已经缩成一个铁锈色的小方块。
+## 沿溪上山
+小路沿着溪水走了一个钟头。没见到水，我先听见了树根底下的水声。几片浅色的叶子在一汪还没有帽子宽的水里打转。
+每逢拐弯，我都停下来画同样的三件东西。守着这个小规矩，才不至于把整张纸都画满山峰。
+- 最近的树，以及枝条伸展的方向
+- 不超过手掌大的一块地面
+- 站在小路上能看见的那片天空
+最初的几张画几乎全是黑的。再往高处走，纸的白色渐渐从树缝间透出来。
+## 绿色的小岛
+这里找不到最后一排树干。树木渐稀，散成了形状各异的几小丛。有一丛躲在巨石背风处，另一丛弯弯地绕着还存着积雪的浅坑。
+我坐在石头上吃掉了第一只梨。山谷里，孤零零的一片云投下缓缓移动的影子。有那么一分钟，林子又黑得像墨了。
+### 一个小发现
+脚边那一层低矮的针叶，原来也是一棵树。我顺着枝条摸回去，找到了手腕粗的树干，几乎整个埋在草里。
+我把背包挪到石头另一边。地图上的那条线，已经宽得足够让我坐在里面。
+## 归途
+暮色里，小路显得陌生。从山下仰头画过的树，背面都是银色的。循着水声，我又找到了小溪。
+回到厨房，我把十二张速写一字排开。从第一张到最后一张，森林悄悄地把天空放了进来。
+第二天早晨，等水烧开的时候，我又望着山脊。这一次，我没有伸手去碰那块玻璃。`
+};
+
+</script>
+<script>
+// An original miniature woodcut for the built-in story only.
+function landscape(){
+  const art=document.createElementNS(svgNS,'svg');
+  art.setAttribute('viewBox','0 0 680 148');
+  art.setAttribute('aria-hidden','true');
+  art.classList.add('plate');
+  let seed=1849;
+  const random=()=> (seed=seed*16807%2147483647)/2147483647;
+  const r=x=>Math.round(x*10)/10;
+  function shape(tag,attrs){
+    const node=document.createElementNS(svgNS,tag);
+    for(const [k,v] of Object.entries(attrs)) node.setAttribute(k,String(v));
+    art.append(node);
+  }
+  function path(d,fill,stroke='none',weight=0.6){
+    shape('path',{d,fill,stroke,'stroke-width':weight});
+  }
+  shape('circle',{cx:474,cy:44,r:33,fill:'#c36947'});
+  let clouds='';
+  for(let i=0;i<60;i++){
+    const x=10+random()*590,y=8+random()*68;
+    clouds+='M'+r(x)+' '+r(y)+'h'+r(8+random()*64);
+  }
+  path(clouds,'none','var(--haze)',0.45);
+  for(const [x,y,s] of [[194,26,1],[216,21,0.77],[237,31,0.65]]){
+    path('M'+x+' '+y+'q'+4*s+' 0 '+7*s+' 3q'+4*s+' -4 '+9*s+' -4q-'+6*s+' 2 -'+9*s+' 6Z','var(--wood)');
+  }
+  function layer(points,color,ink,n){
+    let j=0,outline='',marks='';
+    const ys=[];
+    let u=0;
+    for(let x=0;x<=680;x++){
+      if(x>points[j+1][0])j++;
+      const [a,b]=points[j],[c,d]=points[j+1];
+      u=0.86*u+random()*2.4-1.2;
+      const y=r(b+(d-b)*(x-a)/(c-a)+u+Math.sin(x/6)*1.1);
+      ys.push(y);
+      outline+=(x?'L':'M')+x+' '+y;
+      if(random()<0.55){
+        const h=random()*n;
+        marks+='M'+x+' '+r(y+1)+'l'+r(h*((d-b)/(c-a)>0?-0.45:0.8))+' '+r(h);
+      }
+    }
+    path(outline+'V150H0Z',color);
+    path(marks,'none',ink,0.55);
+    return ys;
+  }
+  layer([[0,82],[60,64],[110,79],[192,43],[222,57],[260,37],[282,45],[335,16],[342,24],[352,21],[435,69],[507,48],[538,64],[590,41],[680,67]],'var(--far)','var(--paper)',30);
+  layer([[0,85],[148,60],[209,87],[303,65],[390,92],[456,86],[548,67],[610,75],[680,53]],'var(--ridge)','var(--far)',21);
+  const foothills=layer([[0,60],[105,78],[234,109],[298,113],[400,106],[523,91],[680,62]],'var(--pine)','var(--ridge)',13);
+  function pines(ys,count,scale,color){
+    let forest='';
+    for(let i=0;i<count;i++){
+      const x=Math.floor(random()*680),y=ys[x]+4;
+      const h=(0.16+Math.pow(Math.abs(x-340)/340,2))*(0.2+random()*0.8)*scale;
+      forest+='M'+x+' '+r(y-h);
+      for(const dir of [1,-1]) for(let k=0;k<=13;k++){
+        const step=dir===1?k:13-k;
+        const dx=(0.01+step*0.009)*h*dir*(0.5+random()*0.65);
+        const height=y-h+h*step/13;
+        forest+='L'+r(x+dx)+' '+r(height+random()*h*0.09)+'L'+r(x+dx*0.38)+' '+r(height-0.04*h);
+      }
+      forest+='Z';
+    }
+    path(forest,color);
+  }
+  pines(foothills,390,24,'var(--pine)');
+  const bank=layer([[0,95],[78,107],[183,125],[267,140],[352,144],[448,131],[580,104],[680,83]],'var(--wood)','var(--wood)',0);
+  pines(bank,238,58,'var(--wood)');
+  return art;
+}
+
+</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const pageRoot=document.documentElement;
+const key='LXFocusPrism.language';
+let lang='en',doc,headings=[],noticeKey,theme='light';
+try {lang=Prism.language(localStorage.getItem(key));} catch {}
+const t=k=>Prism.messages[lang][k];
+const svgNS='http://www.w3.org/2000/svg';
+const lines={
+  book:'M12 6Q7 3 2 4V19Q7 18 12 21Q17 18 22 19V4Q17 3 12 6V21',
+  back:'M20 12H4M11 5L4 12L11 19',folder:'M3 18V5H10L12 8H21V11M3 19H19L22 11H6Z',
+  puzzle:'M4 4H10C8 -1 16 -1 14 4H20V10C25 8 25 16 20 14V20H14C16 15 8 15 10 20H4V14C9 16 9 8 4 10Z',
+  toc:'M4 6H5M4 12H5M4 18H5M9 6H21M9 12H21M9 18H21',
+  chevron:'M6 9L12 15L18 9',moon:'M20 15A9 9 0 0 1 9 4A9 9 0 1 0 20 15Z',
+  sun:'M12 7A5 5 0 1 0 12 17A5 5 0 1 0 12 7M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6 6M18 18L19 19M5 19L6 18M18 6L19 5',
+  selection:'M3 8V3H8M16 3H21V8M21 16V21H16M8 21H3V16M8 9H16M8 13H14M8 17H12',
+  reset:'M4 10A8 8 0 1 1 6 18M4 4V10H10',close:'M6 6L18 18M18 6L6 18',
+  toggle:'M8 5H16A7 7 0 0 1 16 19H8A7 7 0 0 1 8 5M16 9A3 3 0 1 0 16 15A3 3 0 1 0 16 9'
+};
+for(const icon of document.querySelectorAll('i[data-icon]')){
+  const svg=document.createElementNS(svgNS,'svg');
+  const path=document.createElementNS(svgNS,'path');
+  path.setAttribute('d',lines[icon.dataset.icon]);
+  svg.setAttribute('viewBox','0 0 24 24');
+  svg.append(path);icon.setAttribute('aria-hidden','true');icon.append(svg);
+}
+const paper=byId('paper'),desk=document.querySelector('.desk');
+function notify(k){
+  noticeKey=k;
+  byId('notice').hidden=!k;
+  byId('notice').textContent=k?t(k):'';
+}
+function localize(value,save=false) {
+  lang=Prism.language(value);
+  pageRoot.lang=lang;
+  for(const el of document.querySelectorAll('[data-t]')) el.textContent=t(el.dataset.t);
+  for(const el of document.querySelectorAll('[data-label]')) el.setAttribute('aria-label',t(el.dataset.label));
+  byId('zh').setAttribute('aria-pressed',String(lang==='zh-CN'));
+  byId('en').setAttribute('aria-pressed',String(lang==='en'));
+  notify(noticeKey);
+  if(doc){
+    if(doc.mode==='sample'){
+      const pos=readAnchor();
+      const chosen=selectionBlocks();
+      doc.blocks=Prism.parse(sampleText[lang]);
+      render();
+      restoreAnchor(pos);
+      if(chosen?.length) selectAgain(chosen);
+    } else if(doc.error) describeError();
+    else metadata();
+  }
+  if(typeof translateOffline==='function') translateOffline();
+  if(save){
+    try{localStorage.setItem(key,lang);}catch{notify('noStorage');}
+  }
+}
+byId('en').onclick=()=>localize('en',true);
+byId('zh').onclick=()=>localize('zh-CN',true);
+window.addEventListener('storage',e=>{if(e.key===key) localize(e.newValue);});
+function describeError(){
+  byId('error').querySelector('h1').textContent=t(['empty','tooLong'].includes(doc.error)?'emptyTitle':'restrictedTitle');
+  byId('error').querySelector('p').textContent=t(doc.error);
+}
+function present(next){
+  doc=next;
+  notify();
+  byId('busy').hidden=true;
+  document.body.dataset.ready=next.error||next.mode;
+  desk.hidden=!!next.error;
+  byId('error').hidden=!next.error;
+  if(next.error) describeError();
+  else {render();window.scrollTo(0,0);}
+}
+function metadata(){
+  byId('mode').textContent=doc.filename||t(doc.mode);
+  const raw=doc.blocks.map(b=>b.text).join(' ');
+  const words=(raw.match(/[\u3400-\u9fff]|[^\s\u3400-\u9fff]+/gu)||[]).length;
+  byId('length').textContent=t('duration').replace('{n}',Math.max(1,Math.ceil(words/220)));
+  if(!headings.length && byId('toc').firstChild) byId('toc').firstChild.textContent=t('start');
+}
+function render(){
+  const fragment=document.createDocumentFragment();
+  const stack=[];
+  headings=[];
+  doc.blocks.forEach((b,i)=>{
+    const kind=/^(p|h[1-6]|li|pre|blockquote)$/.test(b.kind)?b.kind:'p';
+    const el=document.createElement(kind);
+    el.dataset.index=i;
+    el.dir='auto';
+    if(kind==='pre'){
+      const code=document.createElement('code');
+      code.textContent=b.text;el.append(code);
+    }else if(b.code?.length){
+      let from=0;
+      for(const [start,end] of b.code){
+        const code=document.createElement('code');
+        code.textContent=b.text.slice(start,end);
+        el.append(b.text.slice(from,start),code);
+        from=end;
+      }
+      el.append(b.text.slice(from));
+    }else el.textContent=b.text;
+    if(kind==='li'){
+      const depth=Math.min(b.depth||0,stack.length,10);
+      stack.length=Math.min(stack.length,depth+1);
+      const tag=b.list==='ol'?'ol':'ul';
+      if(stack[depth]?.localName!==tag){
+        const parent=depth?stack[depth-1].lastElementChild:fragment;
+        const list=document.createElement(tag);
+        if(tag==='ol' && b.start) list.start=b.start;
+        parent.append(list);stack[depth]=list;
+      }
+      stack[depth].append(el);
+    }else{
+      stack.length=0;
+      if(kind.startsWith('h')){
+        el.tabIndex=-1;
+        headings.push(el);
+      }
+      fragment.append(el);
+      if(doc.mode==='sample' && i===0) fragment.append(landscape());
+    }
+  });
+  paper.replaceChildren(fragment);
+  const toc=byId('toc');
+  toc.replaceChildren();
+  for(const el of headings.length?headings:[paper]){
+    const button=document.createElement('button');
+    button.textContent=el===paper?t('start'):el.textContent;
+    if(/^H[3-6]$/.test(el.tagName)) button.className='sub';
+    button.onclick=()=>{
+      if(document.body.clientWidth<=940) byId('indexDetails').open=false;
+      el.focus({preventScroll:true});
+      if(el===paper || el===paper.firstElementChild) window.scrollTo(0,0);
+      else el.scrollIntoView({block:'start'});
+      track();
+    };
+    toc.append(button);
+  }
+  metadata();
+  requestAnimationFrame(track);
+}
+function readAnchor(){
+  if(scrollY<12) return;
+  const block=[...paper.querySelectorAll('[data-index]')].find(el=>el.getBoundingClientRect().bottom>95);
+  if(block) return [block.dataset.index,block.getBoundingClientRect().top];
+}
+function restoreAnchor(at){
+  if(at){
+    const el=paper.querySelector('[data-index="'+at[0]+'"]');
+    if(el) window.scrollBy(0,el.getBoundingClientRect().top-at[1]);
+  }
+}
+function track(){
+  if(!doc || doc.error) return;
+  const extent=document.documentElement.scrollHeight-innerHeight;
+  const progress=extent<=0?100:Math.min(100,Math.round(scrollY*100/extent));
+  byId('percent').textContent=progress+'%';
+  byId('fill').style.width=progress+'%';
+  let active=0;
+  headings.forEach((el,i)=>{if(el.getBoundingClientRect().top<=145) active=i;});
+  if(progress===100 && extent>1) active=Math.max(0,headings.length-1);
+  const nav=byId('toc');
+  const current=nav.children[active];
+  if(current && !current.hasAttribute('aria-current')){
+    nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    current.setAttribute('aria-current','location');
+    if(current.offsetTop<nav.scrollTop || current.offsetTop+current.offsetHeight>nav.scrollTop+nav.clientHeight)
+      nav.scrollTop=current.offsetTop-32;
+  }
+}
+function restyle(){
+  const at=readAnchor();
+  const size=+byId('size').value;
+  for(const id of ['size','spacing','width']){
+    const input=byId(id);
+    const value=input.value+(id==='spacing'?'':'px');
+    byId(id+'Value').textContent=value;
+    pageRoot.style.setProperty('--'+id,value);
+    input.style.setProperty('--fraction',100*(input.value-input.min)/(input.max-input.min)+'%');
+  }
+  byId('smaller').disabled=size<=14;
+  byId('larger').disabled=size>=32;
+  paper.dataset.family=byId('family').value;
+  pageRoot.dataset.theme=theme;
+  for(const id of ['light','dark']) byId(id).setAttribute('aria-pressed',String(theme===id));
+  restoreAnchor(at);
+  track();
+}
+for(const id of ['size','spacing','width','family']) byId(id).oninput=restyle;
+for(const id of ['light','dark']) byId(id).onclick=()=>{theme=id;restyle();};
+byId('smaller').onclick=()=>{byId('size').stepDown();restyle();};
+byId('larger').onclick=()=>{byId('size').stepUp();restyle();};
+byId('reset').onclick=()=>{
+  for(const id of ['size','spacing','width']) byId(id).value=byId(id).defaultValue;
+  byId('family').value='serif';theme='light';restyle();
+};
+let compact;
+function arrange(){
+  const narrow=document.body.clientWidth<=940;
+  if(compact===narrow) return;
+  compact=narrow;
+  for(const id of ['styles','indexDetails']) byId(id).open=!narrow;
+}
+new ResizeObserver(arrange).observe(document.body);
+addEventListener('scroll',track,{passive:true});
+addEventListener('resize',track);
+arrange();localize(lang);restyle();
+
+</script>
+<script>
+'use strict';
+const inputDialog=byId('inputDialog');
+let previous,problemKey,token=0;
+function example(){
+  previous=null;
+  present({mode:'sample',blocks:Prism.parse(sampleText[lang])});
+  offlineState();
+}
+function offlineState(){
+  byId('sample').hidden=doc.mode==='sample';
+  byId('back').hidden=!previous;
+  byId('isolate').closest('section').hidden=!!previous;
+}
+function translateOffline(){
+  if(problemKey) byId('problem').textContent=t(problemKey);
+}
+function problem(k){
+  problemKey=k;
+  byId('problem').hidden=!k;
+  byId('problem').textContent=k?t(k):'';
+}
+function accept(text,filename){
+  try {
+    const blocks=Prism.parse(text);
+    previous=null;
+    inputDialog.close();
+    present({mode:filename?'file':'pasted',filename,blocks});
+    offlineState();
+  }catch(e){problem(Prism.messages.en[e.message]?e.message:'invalid');}
+}
+function busy(state){
+  for(const id of ['read','pick','draft']) byId(id).disabled=state;
+  byId('read').querySelector('span').textContent=t(state?'working':'read');
+}
+byId('open').onclick=()=>{problem();inputDialog.showModal();byId('draft').focus();};
+byId('setup').onclick=()=>byId('guide').showModal();
+for(const el of document.querySelectorAll('[data-close]')) el.onclick=()=>el.closest('dialog').close();
+byId('read').onclick=()=>accept(byId('draft').value);
+byId('pick').onclick=()=>byId('file').click();
+inputDialog.addEventListener('close',()=>{++token;busy(false);});
+byId('file').onchange=async e=>{
+  const file=e.target.files[0];
+  e.target.value='';
+  if(!file) return;
+  if(!/\.txt$/i.test(file.name)) return problem('invalid');
+  if(file.size>1048576) return problem('limit');
+  const id=++token;
+  problem();busy(true);
+  try{
+    const bytes=await file.arrayBuffer();
+    if(id!==token) return;
+    let raw;
+    try{raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{return problem('invalid');}
+    accept(raw,file.name);
+  }catch{if(id===token) problem('unreadable');}
+  finally{if(id===token) busy(false);}
+};
+function selectionBlocks(){
+  const s=getSelection();
+  if(!s.rangeCount || s.isCollapsed) return [];
+  const range=s.getRangeAt(0),slice=[];
+  for(const el of paper.querySelectorAll('[data-index]')){
+    const node=el.localName==='pre'?el.firstElementChild.firstChild:el.firstChild;
+    if(!node || node.nodeType!==3 || !range.intersectsNode(node)) continue;
+    const start=range.startContainer===node?range.startOffset:0;
+    const end=range.endContainer===node?range.endOffset:node.length;
+    const text=node.data.slice(start,end);
+    if(text.trim()) slice.push({...doc.blocks[el.dataset.index],text,index:el.dataset.index,start,end});
+  }
+  return slice;
+}
+function selectAgain(items){
+  const first=items[0],last=items.at(-1);
+  const node=b=>paper.querySelector('[data-index="'+b.index+'"]')?.firstChild;
+  const a=node(first),b=node(last);
+  if(a && b) getSelection().setBaseAndExtent(a,Math.min(a.length,first.start),b,Math.min(b.length,last.end));
+}
+for(const id of ['isolate','en','zh']) byId(id).addEventListener('mousedown',e=>{
+  if(!getSelection().isCollapsed) e.preventDefault();
+});
+byId('isolate').onclick=()=>{
+  const blocks=selectionBlocks();
+  if(!blocks.length){notify('selectFirst');return;}
+  previous={doc,scroll:scrollY};
+  present({mode:'selection',blocks});
+  offlineState();
+};
+byId('back').onclick=()=>{
+  if(!previous) return;
+  const {doc:original,scroll}=previous;
+  previous=null;
+  if(original.mode==='sample') original.blocks=Prism.parse(sampleText[lang]);
+  present(original);offlineState();scrollTo(0,scroll);
+};
+byId('sample').onclick=example;
+example();
+
+</script>
+</body>
+</html>

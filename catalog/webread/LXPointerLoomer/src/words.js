@@ -1,0 +1,47 @@
+function lexicon(){
+  const pairs={
+    studio:['Gesture studio','手势练习室'],install:['Install extension','安装扩展'],
+    offline:['Offline','离线'],guide:['Show guide','显示示范'], replay:['Replay','重播'],
+    practice:['Practice pad','手势练习区'],sample:['Test page','测试页面'],paste:['Use my text','换成我的文本'],
+    builtIn:['Restore sample','恢复样例'],intro:['Select an action to see its path. Try it on the pad.','选择动作，照着示范在练习区画线。'],
+    map:['Gesture map','操作图谱'],run:['Run','执行'],runAction:['Run selected action','执行所选动作'],
+    click:['Pick a row to change the guide.','选择动作即可切换示范轨迹。'],enable:['Enable on this page','在当前页启用'],disable:['Turn off on this page','在当前页关闭'],
+    enabled:['This page only','仅在当前页启用'],disabled:['Off · Enable to start drawing','未启用 · 点按启用后即可画线'],
+    hold:[' + left drag',' + 左键拖动'],instruction:['Hold','按住'],drag:['and drag with the left button','并按住鼠标左键拖动'],esc:['to cancel','取消'],
+    up:['Scroll up','向上滚动'],down:['Scroll down','向下滚动'],top:['Page top','跳到文首'],end:['Page bottom','跳到文末'],back:['Previous position','返回之前位置'],
+    unknown:['No match. Check the gesture map.','未匹配，请核对操作图谱。'],short:['Too short. Draw a longer line.','距离不足，请画长一点。'],
+    edge:['Already at the limit','已到边界'],empty:['No saved position yet','还没有可返回的位置'],cancel:['Gesture cancelled','已取消手势'],drawing:['Drawing…','正在画线…'],
+    sensitivity:['Sensitivity','灵敏度'],modifier:['Modifier key','修饰键'],threshold:['Minimum distance','最短距离'],
+    smaller:['Shorter strokes','短笔画'],larger:['Longer strokes','长笔画'],reset:['Reset','重置'],defaults:['Reset all gestures?','重置全部手势？'],
+    resetHint:['Restore all five paths, Alt and 32 px.','恢复五条默认轨迹、Alt 键和 32 像素阈值。'],
+    edit:['Edit gesture','编辑手势'],sequence:['Choose 1–4 directions. Change direction at each step.','选择 1 至 4 个方向，每一步都需要转向。'],
+    U:['Up','上'],D:['Down','下'],L:['Left','左'],R:['Right','右'],
+    clear:['Clear','清空'],undo:['Undo','撤销'],save:['Save','保存'],close:['Close','关闭'],discard:['Cancel','取消'],
+    duplicate:['Already assigned to','这条轨迹已分配给'],invalid:['Invalid gesture settings. Check the directions and distance.','配置无效，请检查方向和距离。'],
+    start:['Start','起点'],moving:['Release to run','松开执行'],loading:['Working…','处理中…'],saving:['Applying…','正在应用…'],
+    export:['Export settings','导出配置'],import:['Import','导入'],importTitle:['Import settings','导入配置'],
+    importHint:['Paste the contents of a settings JSON file. This replaces your gesture map, key and distance.','粘贴配置 JSON 文件的内容。导入会替换手势图谱、按键和距离。'],
+    importOk:['Settings imported','已导入配置'],exportOk:['Settings only · No text or history included','仅导出手势配置，未包含文本或历史位置'],
+    pasteHint:['Paste up to 50,000 characters. Text stays here until you close or reload this tab.','粘贴最多 50,000 个字符。文本仅保留到关闭或刷新此标签页。'],
+    text:['Plain text','纯文本'],apply:['Apply','应用'],blank:['Enter some text to practice with.','请先输入练习文本。'],pick:['Choose JSON file','选择 JSON 文件'],
+    store:['Storage unavailable. Changes last until this window closes.','存储不可用，本次修改只保留到当前窗口关闭。'],
+    restricted:['Cannot run here. Open a regular HTTP or HTTPS page and try again.','无法在此页启用。请打开普通 HTTP 或 HTTPS 网页后重试。'],
+    idle:['Enable on this page first.','请先在当前页启用。'],missing:['This page changed. Reopen the toolbar popup.','当前页面已变化，请重新打开扩展弹窗。'],
+    invalidFile:['Could not load settings. Use an exported JSON file under 16 KB.','无法载入配置，请使用小于 16 KB 的已导出 JSON 文件。'],
+    language:['Language','语言'],guideLabel:['Gesture demonstration','手势示范'],practiceLabel:['Draw here to move the test page','在此画线以滚动测试页面'],
+    stage:['Test page position','测试页面位置'],move:['Move the test page','滚动测试页面'],open:['Start here','从这里开始'],
+    chapter:['Night field notes','夜间观察手记'],own:['Your text','你的文本'],
+    getting:['Use gestures on a web page','在网页上使用手势'],one:['Unzip the extension','解压扩展包'],
+    oneText:['Extract LXPointerLoomer-Extension.zip to a folder you can keep.','将 LXPointerLoomer-Extension.zip 解压到一个可以长期保留的文件夹。'],
+    two:['Open the extensions page','打开扩展管理页'],twoText:['Type chrome://extensions or edge://extensions in the address bar and enable Developer mode.','在地址栏输入 chrome://extensions 或 edge://extensions，打开开发者模式。'],
+    three:['Load unpacked','加载已解压的扩展'],threeText:['Select Load unpacked and choose the folder containing manifest.json.','选择“加载已解压的扩展”，再选中包含 manifest.json 的文件夹。'],
+    four:['Enable one page','单独启用网页'],fourText:['On a normal web page, open LXPointerLoomer and choose Enable on this page. Use the popup buttons for keyboard control. Reloading turns it off.','在普通网页打开扩展并点“在当前页启用”。可用键盘操作弹窗里的动作按钮。刷新页面后会自动关闭。'],
+    bridge:['To transfer your map, export settings here, then import the JSON in the popup.','要迁移手势，请在这里导出配置，再在扩展弹窗里导入 JSON。'],
+    tip:['Hold the modifier and left-drag on plain text. Esc cancels. Refresh to turn off.','按住修饰键，用左键在正文上拖动。Esc 取消，刷新后关闭。'],
+    manual:['Select an action, then use Run or draw its path.','选择动作后，可以点执行，也可以照着轨迹画线。'],
+    restored:['Defaults restored','已恢复默认配置'],saved:['Gesture saved','手势已保存'],ready:['Ready','准备就绪']
+  };
+  const words={en:{},'zh-CN':{}};
+  for(const [key,[en,zh]] of Object.entries(pairs)){words.en[key]=en;words['zh-CN'][key]=zh}
+  return words;
+}

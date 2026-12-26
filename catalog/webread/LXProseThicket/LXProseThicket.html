@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>LXProseThicket</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CjxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjciIGZpbGw9IiMxMzNmM2MiLz4KPHBhdGggZmlsbD0iI2ZmZjZkZiIgZD0iTTI0IDI1UTQ2IDIxIDYwIDMzVjEwNFE0NCA5MyAyNCA5N1pNNjggMzNRODYgMjEgMTA0IDI1Vjk3UTg0IDkzIDY4IDEwNFoiLz4KPHBhdGggZD0iTTM1IDQzTDQ5IDQ3TTM1IDYwTDQ5IDY0TTc4IDc1TDk0IDcxIiBmaWxsPSJub25lIiBzdHJva2U9IiNiNjMxNTciIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik03NiA2MlE3NSAzNiAxMDAgMzZRMTAwIDU3IDc2IDYyWiIgZmlsbD0iIzEyODE3NCIvPgo8L3N2Zz4K">
+<style>
+:host,.lx{
+ --ink:#202d2a;--muted:#5b6863;--paper:#fffdf7;--line:#dddcd1;--green:#174d45;
+ --berry:#992947;--mint:#11695d;--soft:#edf3ed;
+ color:var(--ink);font:15px/1.45 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;text-align:left;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+button,input,select,textarea{color:inherit;font:inherit}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px;line-height:1.25;font-weight:600;padding:10px 13px;background:none;border:1px solid transparent;border-radius:7px;white-space:nowrap}
+button:hover{background:#e4ede5;color:#103e37}
+button:disabled{opacity:.57;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #aa3156;outline-offset:1px}
+.line{border:1px solid #c9cec4;background:var(--paper)}
+.square{padding:0;width:34px;height:34px;flex:none}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.row,.languages,.tabs,.brand{display:flex;align-items:center;gap:8px}
+.languages{padding:3px;gap:0;background:#ebece5;border-radius:8px}
+.languages button{font-size:13px;padding:7px 12px;color:#485b54}
+.languages [aria-pressed=true]{color:#123e38;background:#fffefb;box-shadow:0 1px 3px #29361e26}
+.review{display:flex;flex-direction:column;min-width:0;background:var(--paper);border:1px solid #d8d8cc;border-radius:13px;overflow:hidden}
+.reviewHead{padding:21px 21px 10px;gap:10px}
+#title{font:600 25px/1.2 Georgia,"Songti SC",SimSun,serif;margin:0;letter-spacing:-.6px}
+.total{color:var(--mint);font:600 15px/1.8 Consolas,monospace}
+#settings{margin-left:auto;padding:7px 10px;font-size:13px}
+#settings[aria-expanded=true]{background:var(--soft);border-color:var(--mint)}
+.tabs{margin:0 18px;border-bottom:1px solid var(--line);justify-content:space-between}
+.tabs button{border:none;border-radius:0;border-bottom:2px solid transparent;padding:11px 3px 10px;color:var(--muted);font-size:13px}
+.tabs [aria-pressed=true]{color:var(--green);border-color:var(--green)}
+.list{overflow:auto;min-height:105px;flex:1;padding:10px 11px;overscroll-behavior:contain;scrollbar-width:thin}
+.entry{--accent:var(--mint);width:100%;display:flex;white-space:normal;text-align:left;gap:11px;padding:14px 10px;min-height:68px;font-size:16px;justify-content:flex-start;border-radius:8px}
+.entry.phrase{--accent:var(--berry)}
+.entry[aria-pressed=true]{background:#e7f2ec;border-color:#b6d5c9}
+.entry.phrase[aria-pressed=true]{background:#fbecef;border-color:#e7c1ca}
+.entryLabel{flex:1;min-width:0;overflow-wrap:anywhere}
+.entryLabel b{font-weight:600}
+.type{display:block;font-size:12px;font-weight:500;margin-top:4px;color:var(--accent)}
+.glyph{color:var(--accent);width:21px;text-align:center;font:21px/1 Georgia}
+.phrase .glyph{font:bold 32px/1 Georgia;transform:translateY(6px)}
+.ruler{width:17%;height:5px;background:#dcded4;border-radius:1px;overflow:hidden}
+.ruler i{display:block;background:var(--accent);height:100%}
+.freq{color:var(--accent);font:600 16px/1.2 Consolas,monospace;min-width:18px;text-align:right}
+.controls{padding:12px 20px;font-size:14px;background:#f5f6f0;max-height:210px;overflow:auto}
+.controls label{flex:1}.controls input,.controls select{font-size:14px;background:white;border:1px solid #9fa89f;border-radius:5px;padding:7px}
+.controls input{flex:1;min-width:0}
+.controls .row+.row{margin-top:9px}
+.controls .line{padding:7px 13px}
+.hint{font-size:13px;color:var(--muted);margin-top:9px}
+.restore{overflow-wrap:anywhere;white-space:normal;color:var(--berry);padding:5px;font-size:13px}
+.dock{border-top:1px solid var(--line);padding:16px 18px}
+#position{font:600 13px/1.3 Consolas,"Microsoft YaHei",monospace;color:var(--green);white-space:pre-wrap;text-align:center}
+#ignore{margin-left:auto;font-size:13px;padding:8px 4px;color:var(--muted)}
+.message:empty{display:none}
+.nothing,.message{font-size:14px;padding:12px 18px;color:var(--muted);line-height:1.6}
+.message{color:#7e2442}
+.actions{justify-content:flex-end;flex-wrap:wrap}
+#export{color:var(--green)}
+:host .review{width:100%;max-height:calc(100vh - 44px);box-shadow:0 10px 50px #163b3530,0 2px 6px #163b351a;overflow:auto;overscroll-behavior:contain}
+:host .brand{background:#153f3c;color:#fffdf6;padding:12px;gap:4px;flex-wrap:wrap}
+:host .brand strong{font:600 17px Georgia;letter-spacing:-.4px;margin-right:auto}
+:host .languages button{font-size:12px;padding:6px 8px}
+:host .reviewHead{padding:18px 18px 7px}
+:host #title{font-size:23px}
+:host .entry{min-height:58px;padding:11px 10px}
+:host .list{flex:auto;max-height:37vh}
+:host .list:empty{display:none}
+:host .actions{padding:0 15px 14px;justify-content:space-between}
+:host .actions button{font-size:13px;padding:8px}
+:host .controls{flex-shrink:0}
+:host .tabs{flex-wrap:wrap}
+:host .locator{flex-wrap:wrap}
+:host .reviewHead{flex-wrap:wrap}
+:host .dock{padding:12px 16px}
+
+
+::highlight(lxpt-phrase){background-color:#f9dce2;color:#771b3b;text-decoration:underline solid #a63450}
+::highlight(lxpt-opening){background-color:#ccebe1;color:#124d43;text-decoration:underline solid #1c7869}
+::highlight(lxpt-transition){background-color:#d6f0e9;color:#10554d;text-decoration:underline dashed #176856}
+::highlight(lxpt-focus){background-color:#8d2345;color:white;text-decoration:underline solid #fff4e9}
+
+body.lx{margin:0;background:#f1f1e9;min-height:100vh}
+.wrap{width:min(1320px,93%);margin:auto}
+header{background:#fffdf7;border-bottom:1px solid #dadbd1}
+.top,.identity,.tools,.buttons,.workspace,.right,.footline,footer,.headline{display:flex;align-items:center}
+.top,.tools,.footline,footer,.headline,.flex{justify-content:space-between}
+.top{min-height:78px;padding:13px 0;flex-wrap:wrap;gap:14px}
+.identity{gap:13px;color:#153f3c}
+.identity b{font:600 26px/1.1 Georgia,serif;letter-spacing:-.95px}
+.right{gap:20px}
+#install{color:var(--green)}
+.tools{gap:10px;flex-wrap:wrap;padding:24px 0 20px}
+.buttons{gap:4px;flex-wrap:wrap}
+.primary{background:var(--green);color:#fff;border-color:var(--green);padding:12px 19px}
+.primary:hover{background:#0b3933;color:white}
+#paste{margin-right:8px}
+#sample[aria-pressed=true]{color:var(--mint);background:#e0eae2}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(354px,31%);gap:24px;align-items:stretch;height:clamp(598px,calc(100vh - 242px),950px)}
+#sheet,#mount,.review{min-width:0;min-height:0}
+#sheet,.review{background:var(--paper);box-shadow:0 2px 4px #39492e06,0 7px 22px #39492e06;border-radius:13px;border:1px solid #d9dacf}
+#sheet{display:flex;flex-direction:column;overflow:hidden}
+#mount{display:grid;grid-template-rows:minmax(0,1fr)}
+.headline{margin:0 5.5%;padding:22px 0 16px;border-bottom:1px solid var(--line);gap:14px;min-height:126px}
+.kicker{color:var(--mint);font-size:12px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase;margin:0 0 8px}
+.kicker:before{display:inline-block;content:"";background:var(--mint);width:21px;height:2px;vertical-align:middle;margin-right:9px}
+h1{font:normal clamp(29px,2.65vw,42px)/1.15 Georgia,"Songti SC",SimSun,serif;margin:0;letter-spacing:-.9px;word-break:break-word;color:#1f3d37}
+.coast{flex:none;width:31%;max-width:238px}
+#paper{overflow:auto;flex:1;outline-offset:-4px;scrollbar-width:thin;scrollbar-color:#b6c6b5 var(--paper)}
+#paragraphs{padding:25px 6% 24px 4%}
+.para{display:grid;grid-template-columns:37px minmax(0,1fr);gap:14px;align-items:start;margin-bottom:18px}
+.para:last-child{margin:0}
+.para p{margin:0;font:20px/1.72 Georgia,"Times New Roman","Songti SC",SimSun,serif;color:#2e342d;white-space:pre-wrap;overflow-wrap:anywhere}
+:lang(zh-CN) .para p{font-size:19px;line-height:1.85}
+.num{position:relative;padding:8px 2px;font:13px/1.3 Consolas,monospace;letter-spacing:.5px;color:#687066}
+.num[aria-pressed=true]{background:#f9e9ec;color:var(--berry);font-weight:700}
+.num[aria-pressed=true]:before{content:"";height:18px;width:3px;position:absolute;left:0;background:var(--berry)}
+.footline{padding:11px 5%;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+#pageNo{font:14px Consolas,monospace}
+footer{padding:18px 2px;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+#privacy{display:flex;align-items:center;gap:8px}
+#privacy:before{content:"";display:block;width:7px;height:7px;background:var(--mint);border-radius:50%}
+#help{padding:6px;color:var(--green);text-decoration:underline;text-underline-offset:4px;font-weight:500}
+dialog{border:1px solid var(--line);background:var(--paper);border-radius:15px;width:min(650px,93%);padding:27px;color:var(--ink);box-shadow:0 18px 80px #0a221c35;max-height:88vh}
+dialog::backdrop{background:#1a34355c}
+dialog h2{margin:0 auto 0 0;font:600 25px Georgia,"Microsoft YaHei",serif}
+dialog label{display:block;margin:18px 0 12px;color:#495951}
+textarea{width:100%;height:min(340px,46vh);border:1px solid #8b9b93;border-radius:6px;padding:16px;resize:vertical;line-height:1.7;background:#fff;font-size:17px}
+#error{color:var(--berry);margin:13px 0}
+#explain p{margin:19px 0 6px;line-height:1.7}
+.step{display:flex;gap:18px;align-items:center;margin:20px 0;padding-top:15px;border-top:1px solid var(--line)}
+.step .ico{min-width:46px;height:46px;color:var(--green);background:var(--soft);border-radius:8px;padding:10px}
+.step p{flex:1;margin:0!important;overflow-wrap:anywhere}
+:lang(zh-CN) #title,:lang(zh-CN) h1{font-family:"Microsoft YaHei",sans-serif;font-weight:600;letter-spacing:.5px}
+@media(max-width:1100px){
+.wrap{width:95%}.workspace{gap:15px}.para p{font-size:18px}.para{gap:9px}.entry{gap:6px}
+}
+@media(max-width:850px){
+.workspace{display:flex;flex-direction:column;height:auto}#sheet{height:72vh;min-height:420px}
+.review{max-height:74vh;min-height:330px}#mount{display:block}.tools{padding:15px 0}
+}
+main.wrap{container-type:inline-size}
+@container(max-width:810px){
+.workspace{display:flex;flex-direction:column;height:auto}
+#sheet{height:72vh;min-height:420px}.review{max-height:74vh;min-height:330px}
+#mount{display:block}.tools{padding:15px 0}.headline{min-height:100px}
+}
+.right,.footline,.flex{flex-wrap:wrap}
+@container(max-width:520px){
+.buttons button,.actions button{padding:10px 9px}
+.coast{width:24%}.para p{font-size:17px}h1{font-size:26px}.para{gap:7px}
+}
+</style>
+</head>
+<body class="lx">
+<header><div class="wrap top">
+<div class="identity"><img alt="" width="40" height="40" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CjxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMjciIGZpbGw9IiMxMzNmM2MiLz4KPHBhdGggZmlsbD0iI2ZmZjZkZiIgZD0iTTI0IDI1UTQ2IDIxIDYwIDMzVjEwNFE0NCA5MyAyNCA5N1pNNjggMzNRODYgMjEgMTA0IDI1Vjk3UTg0IDkzIDY4IDEwNFoiLz4KPHBhdGggZD0iTTM1IDQzTDQ5IDQ3TTM1IDYwTDQ5IDY0TTc4IDc1TDk0IDcxIiBmaWxsPSJub25lIiBzdHJva2U9IiNiNjMxNTciIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik03NiA2MlE3NSAzNiAxMDAgMzZRMTAwIDU3IDc2IDYyWiIgZmlsbD0iIzEyODE3NCIvPgo8L3N2Zz4K"><b>LXProseThicket</b></div>
+<div class="right"><button id="install"></button><div id="language"></div></div>
+</div></header>
+<main class="wrap">
+<div class="tools"><div class="buttons"><button id="paste" class="primary"></button><button id="import"></button><button id="edit"></button><button id="sample"></button></div><div class="row actions" id="actions"></div></div>
+<div class="workspace">
+<section id="sheet" aria-labelledby="documentTitle">
+<div class="headline"><div><div class="kicker" id="source"></div><h1 id="documentTitle"></h1></div>
+<svg class="coast" aria-hidden="true" viewBox="0 0 246 90" fill="none">
+<circle cx="163" cy="37" r="26" fill="#eeb3a3"/>
+<path fill="#d9e8da" d="M2 68 61 54 81 56 116 41 142 52 159 49 180 62 218 63 236 74H14Z"/>
+<g stroke="#38665a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+<path d="m7 69 45-11 13 2 20-3 18-8 15 1 23 9 28-5 9 3 11-6 29 14 19 4M60 70l45-9 19 3 15-2 14 2 24-2 21 7"/>
+<path d="M49 45q6-1 9 4 2-7 10-7M78 28q7-1 10 4 3-8 11-8m7 11q6-2 9 2 1-5 6-6"/>
+<path fill="#fffae8" d="m178 59 4-35h10l4 34-10 3Z"/>
+<path fill="#21584d" d="M180 25h14v3h-14zm0-8 7-6 7 6Zm4 42v-8h4v8Z"/>
+<path d="M182 17v7m10-7v7m-5-7v7m0-13V7m-11 17h21m-17 9h13l.3 3H180zm-1 10h15M13 73h220m-194 5h60m-12 5h45m-23-6h39m4 6h43m-28-5h49"/>
+<path stroke-width="2.6" d="m165 67 20-7 13 2 7-2 16 10-22-1-8-3-13 3M111 65l-28 5m-6-8-29 6"/>
+</g></svg></div>
+<div id="paper" tabindex="0" role="region"><div id="paragraphs"></div></div>
+<div class="footline"><span id="stats"></span><div class="row"><button class="square" id="up"></button><span id="pageNo"></span><button class="square" id="down"></button></div></div>
+</section>
+<div id="mount"></div>
+</div>
+</main>
+<footer class="wrap"><div id="privacy"></div><button id="help"></button></footer>
+<dialog id="draft" aria-labelledby="draftTitle">
+<div class="row flex"><h2 id="draftTitle"></h2><div class="languages"><button lang="en">English</button><button lang="zh-CN">简体中文</button></div><button class="square cancel"></button></div>
+<label id="inputLabel" for="input"></label>
+<textarea id="input" spellcheck="false" autocomplete="off"></textarea>
+<div id="error" role="alert"></div>
+<div class="row flex"><input hidden type="file" id="file" accept=".txt,.md,text/plain"><button class="line" id="open"></button><button class="primary" id="analyze"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="row"><h2 id="guideTitle"></h2><button class="square cancel"></button></div>
+<div id="explain"></div>
+</dialog>
+<script>'use strict';
+globalThis.LXScan = (() => {
+  const normalize = s => s.trim().replace(/\s+/gu,' ').toLowerCase();
+  const functionWords=new Set('the a an to of at from in on with for by and or but as into'.split(' '));
+  const links = new Set([
+    'however','nevertheless','therefore','moreover','furthermore','consequently','meanwhile',
+    'in contrast','by contrast','in fact','even so','that said','in addition','after all',
+    'in other words','as a result','for example','for instance','in conclusion','in short',
+    'at the same time','on the other hand','on the one hand','in particular','in summary',
+    '然而','但是','因此','不过','同时','此外','于是','总之','反之','尽管如此','话虽如此',
+    '换句话说','换言之','与此同时','另一方面','一方面','更重要的是','值得注意的是','事实上',
+    '比如','例如','也就是说','总而言之','由此可见','相比之下','综上所述','不仅如此'
+  ]);
+  function tokenize(line) {
+    const tokens=[];
+    let end=0, start=true, last;
+    for (const m of line.matchAll(/\p{Script=Han}|[\p{Script=Latin}][\p{Script=Latin}\p{M}]*(?:['’\-][\p{Script=Latin}\p{M}]+)*/gu)) {
+      const han=/\p{Script=Han}/u.test(m[0]);
+      const gap=line.slice(end,m.index);
+      start=start || /[.!?。！？]/u.test(gap);
+      end=m.index+m[0].length;
+      if(m[0].length>80) {last=null;start=false;continue;}
+      tokens.push({a:m.index,b:end,word:m[0].toLowerCase(),han,start,
+        separate:last!==han || (han ? gap!=='' : !/^\s+$/u.test(gap))});
+      last=han;start=false;
+    }
+    return tokens;
+  }
+
+  function scan(lines,min=2,ignored=[]) {
+    if (!Number.isInteger(min)||min<2||min>99||lines.reduce((n,s)=>n+s.length,0)>30000)
+      throw new RangeError('bounds');
+    const blocked=new Set(ignored.map(normalize));
+    const buckets=new Map();
+    const counts=lines.map(line=>new Int32Array(line.length));
+    const tokens=lines.map(tokenize);
+    tokens.forEach((words,p)=>{
+      words.forEach(({a,han,start},i)=>{
+        let key='';
+        for(let j=i;j<words.length && j<i+(han?9:6);j++) {
+          const t=words[j];
+          if(j>i && t.separate) break;
+          key+=(j>i&&!han?' ':'')+t.word;
+          const connector=start && links.has(key);
+          if(!connector && j-i<(han?2:1)) continue;
+          if (!buckets.has(key)) buckets.set(key,{key,len:j-i+1,hits:[],connector});
+          const group=buckets.get(key);
+          const prev=group.hits.at(-1);
+          if(!prev || prev.p!==p || prev.b<=a)
+            group.hits.push({p,a,b:t.b,start,last:j});
+        }
+      });
+    });
+    // Mark covered starts by their furthest end, keeping independent shorter evidence.
+    const candidates=[...buckets.values()].filter(g=>g.hits.length>=min)
+      .sort((a,b)=>b.len-a.len || b.hits.length-a.hits.length);
+    const result=[];
+    for(const {hits,key,connector,len} of candidates) {
+      if(hits.every(h=>counts[h.p][h.a]>=h.b)) continue;
+      const shorter=key.replace(/^(a|an|the) /,'');
+
+      // Grow a full window only while every copy shares the next token.
+      if(len===(tokens[hits[0].p][hits[0].last].han?9:6)){
+        while(true){
+          const next=tokens[hits[0].p][hits[0].last+1];
+          if(!next||next.separate||!hits.every((h,i)=>{
+            const word=tokens[h.p][h.last+1],after=hits[i+1];
+            return word&&!word.separate&&word.word===next.word&&
+              (!after||after.p!==h.p||word.b<=after.a);
+          }))break;
+          for(const h of hits)h.b=tokens[h.p][++h.last].b;
+        }
+      }
+      for (const {p,a,b} of hits) {
+        for(let x=a;x<b;x++) counts[p][x]=Math.max(counts[p][x],b);
+      }
+      if(shorter!==key && buckets.get(shorter)?.hits.length>hits.length)continue;
+      const first=hits[0];
+      if(blocked.has(normalize(lines[first.p].slice(first.a,first.b))))continue;
+      const type=hits.every(h=>h.start)?(connector?'transition':'opening'):'phrase';
+      if(type==='phrase' && len===2 && key.split(' ').every(w=>functionWords.has(w)))continue;
+      result.push({text:lines[first.p].slice(first.a,first.b),type,hits});
+    }
+    return result.sort((a,b)=>b.hits.length-a.hits.length ||
+      a.hits[0].p-b.hits[0].p || a.hits[0].a-b.hits[0].a);
+  }
+
+  function report(groups,min,lang) {
+    const zh=lang==='zh-CN';
+    const names=zh?{phrase:'词组',opening:'句首',transition:'转折与衔接'}:
+      {phrase:'Phrase',opening:'Opening',transition:'Transition'};
+    const rows=groups.map(({type,text,hits})=>{
+      const locations=hits.map(h=>zh?'第 '+(h.p+1)+' 段·'+(h.a+1):'P'+(h.p+1)+'·'+(h.a+1));
+      return names[type]+'   '+text+'   × '+hits.length+'   '+locations.join(', ');
+    });
+    return ['LXProseThicket  /  '+(zh?'校对报告':'Proofreading report'),
+      (zh?'最低频次 ':'Minimum occurrences ')+min+'   ·   '+groups.length+(zh?' 组':' groups'),
+      zh?'位置按段落和段内起始位置（UTF-16，从 1 算起）列出。':'Locations use paragraph and UTF-16 offset, both starting at 1.',
+      '',...rows,''].join('\n');
+  }
+  return {scan,report};
+})();
+if (typeof module !== 'undefined') module.exports=globalThis.LXScan;
+
+'use strict';
+globalThis.LXUI=(()=>{
+  const copy={
+    title:['Repetitions','重复检查'],settings:['Filters','筛选设置'],minimum:['Minimum count','最低频次'],
+    custom:['Ignore a phrase','添加忽略项'],add:['Add','添加'],restore:['Restore','恢复'],
+    previous:['Previous occurrence','上一处'],next:['Next occurrence','下一处'],ignore:['Ignore','忽略该项'],
+    clear:['Clear highlights','清除高亮'],show:['Show highlights','显示高亮'],export:['Export report','导出报告'],
+    close:['Close and clear','关闭并清除'],move:['Move panel','移动面板'],language:['Language','语言'],
+    phrase:['Phrase','重复词组'],opening:['Opening','相似句首'],transition:['Transition','转折与衔接'],
+    all:['All','全部'],phrases:['Phrases','词组'],openings:['Openings','句首'],transitions:['Transitions','转折'],
+    none:['No repetitions at this count. Try lowering the minimum or restoring an ignored phrase.','当前频次下未发现重复。可降低最低频次或恢复忽略项。'],
+    pick:['Select visible prose on this page, then click the extension icon again. Fields, code and hidden text are skipped.','请在网页上选中可见正文，再次点击扩展图标。会跳过输入框、代码和隐藏内容。'],
+    large:['Selection too large. Try a shorter passage of up to 30,000 characters.','选区过长或结构过于复杂，请改选不超过 30,000 字符的短段落。'],
+    stale:['Page changed. Select the text again and click the extension icon.','页面内容已变化。请重新选中正文，再点击扩展图标。'],
+    failed:['This page cannot be checked. Try pasting into the offline edition.','此页无法检查。请尝试粘贴到离线版。'],
+    working:['Checking selection…','正在检查选区…'],saving:['Report requested. Check browser downloads.','已请求导出报告，请查看浏览器下载。'],
+    exportError:['Download unavailable. Allow downloads or try the offline edition.','无法下载，请允许下载或使用离线版。'],
+    emptyFilter:['No groups here. Choose All to review other patterns.','此类别没有结果。请选择“全部”查看其他类型。'],
+    count:['Occurrences','出现次数'],more:['Show more','显示更多'],selected:['Selected text','网页选区'],
+    rule:['Compare shared words or characters. Review each match in context.','按共有词组或连续汉字匹配，请结合上下文核对。'],
+    location:['Paragraph','段落'],ignored:['Ignored','已忽略'],results:['Choose a group to locate it in the text.','选择一组结果即可定位原文。']
+  };
+  const paths={
+    settings:'M3 6h8m4 0h6M3 18h4m4 0h10M3 12h13m4 0h1M11 4h4v4h-4zM7 16h4v4H7zM16 10h4v4h-4z',
+    previous:'m14 6-6 6 6 6',next:'m10 6 6 6-6 6',close:'m6 6 12 12M18 6 6 18',
+    move:'M3 12h18m-4-4 4 4-4 4M7 8l-4 4 4 4',
+    clear:'m3 14 10-11 8 7-9 10H9zM8 9l8 7m-4 4h9',
+    show:'M2 12Q12-2 22 12 12 26 2 12ZM9 12a3 3 0 1 0 6 0 3 3 0 1 0-6 0',
+    export:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    ignore:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 12h8',restore:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+    paste:'M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6m-6 4h4',
+    edit:'m4 16 12-12 4 4L8 20H4zM14 6l4 4',sample:'M4 3h11l5 5v13H4zM14 3v6h6M8 13h8M8 17h6',
+    install:'M9 4v3H4v5q6-2 5 3-1 3-5 2v4h6q-1-5 3-5t3 5h4V7h-5V4a3 3 0 1 0-6 0',
+    file:'M3 6h7l2 2h9v12H3zM3 11h18',check:'m4 12 5 5L20 6'
+  };
+  function el(tag,cls,text) {
+    const node=document.createElement(tag);
+    if(cls) node.className=cls;
+    if(text!==undefined) node.textContent=text;
+    return node;
+  }
+  function icon(key) {
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+    svg.setAttribute('class','ico');path.setAttribute('d',paths[key]);svg.append(path);return svg;
+  }
+  function button(id,parent,cls,action){
+    const b=el('button',cls);b.type='button';if(id)b.id=id;
+    b.addEventListener('click',action);parent.append(b);return b;
+  }
+  function caption(b,key,text,only=false){
+    b.replaceChildren();
+    if(paths[key]) b.append(icon(key));
+    if(!only)b.append(el('span','',text));
+    b.setAttribute('aria-label',text);
+    if(only)b.title=text;
+  }
+  const types=['all','phrase','opening','transition'];
+  function create(root,options){
+    const page=!!options.close;
+    const find=id=>root.querySelector('#'+id);
+    let lang=options.lang==='zh-CN'?'zh-CN':'en',min=2,ignored=[],groups=[],lines=[],ranges=[];
+    let active=null,at=0,filter='all',visible=true,state='',limit=40;
+    const t=k=>copy[k][lang==='en'?0:1];
+    const box=el('section','review');box.id='review';box.setAttribute('aria-labelledby','title');
+    if(page)root.append(box);else find('mount').append(box);
+    const row=(parent,cls='row')=>{const r=el('div',cls);parent.append(r);return r};
+    const langBar=page?row(box,'row brand'):find('language');
+    if(page)langBar.append(el('strong','','LXProseThicket'));
+    const languages=row(langBar,'languages');
+    for(const [id,name] of [['en','English'],['zh','简体中文']]){
+      const value=id==='en'?'en':'zh-CN';
+      const b=button(id,languages,'',()=>{setLanguage(value);options.save(value)});
+      b.lang=value;b.textContent=name;
+    }
+    if(page){
+      button('move',langBar,'square',options.move);button('close',langBar,'square',options.close);
+    }
+    const head=row(box,'row reviewHead');
+    const title=el(page?'h1':'h2');title.id='title';head.append(title);
+    const total=el('span','total');head.append(total);
+    const settings=button('settings',head,'line',()=>{
+      controls.hidden=!controls.hidden;
+      settings.setAttribute('aria-expanded',String(!controls.hidden));
+    });
+    const controls=row(box,'controls');controls.hidden=true;
+    controls.id='controls';settings.setAttribute('aria-controls','controls');settings.setAttribute('aria-expanded','false');
+    const field=row(controls);
+    const minlabel=el('label');minlabel.htmlFor='minimum';field.append(minlabel);
+    const select=el('select');select.id='minimum';
+    for(const value of [2,3,4,5,6,7,8,9,10,15,20,25,50,99]) select.add(new Option(String(value),String(value)));
+    select.addEventListener('change',()=>{min=Number(select.value);rescan()});field.append(select);
+    const entry=row(controls);
+    const custom=el('input');custom.id='custom';custom.maxLength=500;custom.spellcheck=false;
+    custom.autocomplete='off';entry.append(custom);
+    const add=button('add',entry,'line',()=>{ignore(custom.value);custom.value='';custom.focus()});
+    custom.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();add.click()}});
+    const restored=row(controls,'restored');
+    const hint=el('div','hint');controls.append(hint);
+    const tabs=row(box,'tabs');
+    types.forEach(k=>button('filter-'+k,tabs,'',()=>{filter=k;limit=40;chooseFirst();render(true)}));
+    const list=row(box,'list');list.id='list';
+    const dock=row(box,'dock');
+    const loc=row(dock,'row locator');
+    const prev=button('previous',loc,'square line',()=>step(-1));
+    const position=el('span');position.id='position';position.setAttribute('aria-live','polite');loc.append(position);
+    const next=button('next',loc,'square line',()=>step(1));
+    const ignoreButton=button('ignore',loc,'',()=>{if(active)ignore(active.text);settings.focus()});
+    const message=el('div','message');message.id='status';message.setAttribute('role','status');box.append(message);
+    const actions=page?row(box,'row actions'):find('actions');
+    const clear=button('clear',actions,'',()=>{
+      visible=!visible;paint(false);updateActions();
+    });
+    const download=button('export',actions,'line',()=>{
+      if(!groups.length||!valid())return;
+      try{
+        const url=URL.createObjectURL(new Blob([LXScan.report(groups,min,lang)],{type:'text/plain;charset=utf-8'}));
+        const a=el('a');a.href=url;a.download='LXProseThicket.txt';
+        a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);message.textContent=t('saving');
+      }catch{message.textContent=t('exportError')}
+    });
+    function valid(){
+      if(options.valid && lines.length && !options.valid()){load([],null,'stale');return false}
+      return true;
+    }
+    function ignore(text){
+      const value=text.trim();
+      if(!value)return;
+      if(!ignored.some(x=>x.toLowerCase()===value.toLowerCase()))ignored.push(value);
+      filter='all';rescan();
+      controls.hidden=false;settings.setAttribute('aria-expanded','true');
+    }
+    function updateActions(){
+      caption(clear,visible?'clear':'show',t(visible?'clear':'show'));
+      caption(download,'export',t('export'));
+      clear.disabled=download.disabled=!groups.length;
+    }
+    function filtered(){return groups.filter(g=>filter==='all'||g.type===filter)}
+    function chooseFirst(){active=filtered()[0]||null;at=0}
+    function step(dir){
+      if(active){at=(at+dir+active.hits.length)%active.hits.length;visible=true;paint(true)}
+    }
+    function paint(jump,keepPosition=false){
+      for(const name of ['phrase','opening','transition','focus'])CSS.highlights.delete('lxpt-'+name);
+      if(!active){dock.hidden=true;return}
+      if(!valid())return;
+      dock.hidden=false;
+      const h=active.hits[at];
+      const current=ranges[groups.indexOf(active)][at];
+      if(visible){
+        const map={phrase:new Highlight(),opening:new Highlight(),transition:new Highlight()};
+        groups.forEach((g,i)=>{
+          if(filter==='all'||g.type===filter)for(const r of ranges[i])map[g.type].add(r);
+        });
+        for(const [k,v] of Object.entries(map))if(v.size)CSS.highlights.set('lxpt-'+k,v);
+        const hot=new Highlight(current);hot.priority=10;CSS.highlights.set('lxpt-focus',hot);
+      }
+      position.textContent=(at+1)+' / '+active.hits.length+'   ·   '+(lang==='en'?'P'+(h.p+1):'第 '+(h.p+1)+' 段');
+      position.title=active.text;
+      for(const item of list.querySelectorAll('button.entry'))item.setAttribute('aria-pressed',String(item.dataset.index===String(groups.indexOf(active))));
+      updateActions();if(!keepPosition)options.locate(h,current,jump,groups);
+    }
+    function render(jump=false,keepPosition=false){
+      title.textContent=t('title');total.textContent=groups.length;
+      caption(settings,'settings',t('settings'));
+      minlabel.textContent=t('minimum');custom.placeholder=t('custom');custom.setAttribute('aria-label',t('custom'));
+      add.textContent=t('add');hint.textContent=t('rule');restored.replaceChildren();
+      ignored.forEach((x,i)=>{
+        const b=button('',restored,'restore',()=>{ignored.splice(i,1);rescan();custom.focus()});
+        b.textContent='×  '+x;b.title=t('restore');b.setAttribute('aria-label',t('restore')+' '+x);
+      });
+      for(const k of types){
+        const b=find('filter-'+k);b.textContent=t(k==='all'?k:k+'s');
+        b.setAttribute('aria-pressed',String(filter===k));
+      }
+      list.replaceChildren();
+      list.scrollTop=0;
+      const subset=filtered();
+      const max=groups[0]?.hits.length||1;
+      subset.slice(0,limit).forEach(g=>{
+        const item=button('',list,'entry '+g.type,()=>{
+          active=g;at=0;visible=true;paint(true);
+        });
+        item.dataset.index=groups.indexOf(g);
+        const label=el('span','entryLabel');
+        label.append(el('b','',g.text),el('span','type',t(g.type)));
+        const ruler=el('span','ruler');const ink=el('i');
+        ink.style.width=(100*g.hits.length/max)+'%';ruler.append(ink);
+        item.append(el('span','glyph',g.type==='phrase'?'“':g.type==='opening'?'¶':'↳'),label,ruler,el('b','freq',String(g.hits.length)));
+      });
+      if(subset.length>limit)button('',list,'more',()=>{const n=limit;limit+=40;render();list.children[n].focus()}).textContent=t('more');
+      if(!subset.length&&!state)list.append(el('p','nothing',t(groups.length?'emptyFilter':'none')));
+      caption(prev,'previous',t('previous'),true);caption(next,'next',t('next'),true);
+      caption(ignoreButton,'ignore',t('ignore'));
+      message.textContent=state?t(state):'';
+      updateActions();paint(jump,keepPosition);
+    }
+    function rescan(){
+      if(!valid())return;
+      groups=LXScan.scan(lines,min,ignored);limit=40;
+      ranges=groups.map(g=>g.hits.map(options.range));
+      chooseFirst();render();
+    }
+    function load(data,fn,reason=''){
+      if(fn)options.range=fn;
+      lines=data;state=reason;filter='all';visible=true;
+      if(state){groups=[];active=null;ranges=[];render()}else rescan();
+    }
+    function setLanguage(value){
+      lang=value==='zh-CN'?value:'en';
+      if(page){
+        root.host.lang=lang;
+        caption(find('move'),'move',t('move'),true);caption(find('close'),'close',t('close'),true);
+      }else document.documentElement.lang=lang;
+      find('en').setAttribute('aria-pressed',String(lang==='en'));find('zh').setAttribute('aria-pressed',String(lang!=='en'));
+      options.changed?.(lang);
+      const scroll=list.scrollTop;
+      render(false,true);list.scrollTop=scroll;
+    }
+    setLanguage(lang);
+    return {load,setLanguage};
+  }
+  return {create,el,caption,icon,copy};
+})();
+
+'use strict';
+(()=>{
+  const {el,caption,icon,copy}=LXUI;
+  const $=id=>document.getElementById(id);
+  const sample=[
+    'At low tide, a narrow path opens between the rocks. We follow it past the tide pools to a small white lighthouse on the point.',
+    'The keeper collects sea glass in a blue jar. Meanwhile, a pair of terns circles the old jetty, calling into the wind.',
+    'At low tide, each of the tide pools becomes a little world. A crab lifts one claw from a bed of green weeds. I find sea glass beside a broken shell.',
+    'We eat our lunch on the old jetty. Meanwhile, the keeper climbs the spiral stairs to polish the lens.',
+    'At low tide, even a child can walk to the island. By dusk only the light remains, pale as sea glass against the dark.'
+  ];
+  Object.assign(copy,{
+    paste:['Paste text','粘贴文字'],edit:['Edit draft','编辑草稿'],sample:['Sample','查看样稿'],install:['Install extension','安装扩展'],
+    help:['How it works','检查规则与用法'],sampleTitle:['The keeper’s island','守塔人的小岛'],
+    source:['Sample passage','英文样稿'],local:['Local draft','本地草稿'],draft:['Untitled draft','未命名草稿'],
+    inputLabel:['Paste text or open a UTF-8 file. Up to 30,000 characters. Each nonempty line is a paragraph.','粘贴文字或打开 UTF-8 文本，限 30,000 字符。每个非空行作为一段。'],
+    draftTitle:['Check a draft','检查草稿'],open:['Open file','打开文件'],analyze:['Check text','检查文字'],
+    busy:['Checking…','正在检查…'],empty:['Enter a passage to check.','请先输入要检查的正文。'],
+    length:['Use a shorter passage of up to 30,000 characters.','请将正文缩短至 30,000 字符以内。'],
+    invalid:['Choose a readable UTF-8 .txt or .md file.','请选择可读的 UTF-8 编码 .txt 或 .md 文件。'],
+    privacy:['Offline · Only your language preference is saved.','离线处理 · 仅保存你的语言偏好。'],
+    up:['Previous paragraph','上一段'],down:['Next paragraph','下一段'],paper:['Proof text','校样正文'],
+    cancel:['Close','关闭'],step1:['Unzip LXProseThicket-Extension.zip into a permanent folder. Keep manifest.json at its top level.','将 LXProseThicket-Extension.zip 解压到固定文件夹。打开该文件夹应能看到 manifest.json。'],
+    step2:['Open chrome://extensions or edge://extensions in the address bar. Turn on Developer mode.','在地址栏打开 chrome://extensions 或 edge://extensions，开启开发者模式。'],
+    step3:['Choose Load unpacked and select the folder. Pin LXProseThicket in the extensions menu.','点击“加载已解压的扩展程序”，选择上面的文件夹，再从扩展菜单固定 LXProseThicket。'],
+    step4:['Select visible text on a regular website. Click the toolbar icon. Close the panel to remove the marks. A ! badge means the page is unavailable.','在普通网页选中可见正文，点击工具栏图标。关闭面板会清除标注。图标出现 ! 表示无法检查该页。'],
+    rule1:['Paste text to check a new passage. Edit draft reopens your last checked draft, even after viewing the sample. Check text replaces the draft in memory.','粘贴文字可检查新稿。编辑草稿能重新打开上次检查的草稿，查看样稿后也可找回。再次检查会替换内存中的草稿。'],
+    rule2:['Phrases share at least two English words or three consecutive Chinese characters. Openings share a sentence prefix. Transitions use a short list of common connectors. The current match is dark red.','词组至少包含两个英文词或三个连续汉字。相似句首按共同前缀匹配，转折与衔接使用常见连接词表。深莓红标明当前命中。'],
+    rule3:['Choose a group and use the arrows to visit each occurrence. Use Filters to set a minimum count or ignore exact phrases for this session. The report includes all remaining groups and positions, across categories.','选择结果后用左右箭头逐处查看。筛选设置可调整最低频次，或在本次使用中忽略指定词组。报告包含所有类别中未忽略的结果和位置。'],
+    rule4:['Review suggestions in context. Intentional repetition, abbreviations and word boundaries can affect matches. This tool does not rewrite text or infer authorship. Closing the page discards drafts.','请结合上下文判断。刻意重复、缩写和分词边界都会影响结果。工具不会改写原文或判断作者身份。关闭页面会丢弃草稿。']
+  });
+  const pref='LXProseThicket.lang';
+  let lang='en',lines=sample,example=true,paragraph=0,draft='',fileName='',pending='',busy=false,error='',epoch=0;
+  try {lang=localStorage.getItem(pref)}catch{}
+  function save(value){try{localStorage.setItem(pref,value)}catch{}}
+  function t(key){return copy[key][lang==='zh-CN'?1:0]}
+  function summary(){
+    $('source').textContent=t(example?'source':'local');
+    const label=example?t('sampleTitle'):(fileName||t('draft'));
+    $('documentTitle').textContent=label.length>64?label.slice(0,61)+'…':label;
+    $('documentTitle').title=label;
+    $('sample').setAttribute('aria-pressed',String(example));
+    $('stats').textContent=lang==='zh-CN'?lines.length+' 段  ·  '+lines.join('').length+' 字符':
+      lines.length+' paragraph'+(lines.length===1?'':'s')+'  ·  '+lines.join('').length+' characters';
+    $('pageNo').textContent=(paragraph+1)+' / '+lines.length;
+  }
+  function changed(value){
+    lang=value;
+    caption($('import'),'file',t('open'));
+    for(const b of document.querySelectorAll('#draft .languages button')){
+      b.setAttribute('aria-pressed',String(b.lang===value));
+      b.onclick=()=>$(b.lang==='en'?'en':'zh').click();
+    }
+    for(const key of ['paste','edit','sample','install','open','analyze'])caption($(key),({open:'file',analyze:'check'})[key]||key,t(key));
+    for(const key of ['help','privacy','inputLabel','draftTitle'])$(key).textContent=t(key);
+    document.querySelectorAll('.cancel').forEach(b=>caption(b,'close',t('cancel'),true));
+    caption($('up'),'previous',t('up'),true);caption($('down'),'next',t('down'),true);
+    $('paper').setAttribute('aria-label',t('paper'));
+    $('input').placeholder=t('paste')+'…';$('error').textContent=error?t(error):'';
+    for(const [i,b] of [...document.querySelectorAll('.num')].entries())b.setAttribute('aria-label',t('location')+' '+(i+1));
+    summary();
+  }
+  function go(i,jump=true,r){
+    const nums=document.querySelectorAll('.num');
+    nums[paragraph]?.setAttribute('aria-pressed','false');
+    paragraph=(i+lines.length)%lines.length;
+    nums[paragraph]?.setAttribute('aria-pressed','true');
+    summary();
+    if(!jump)return;
+    const paper=$('paper');
+    const rect=(r||nums[paragraph]).getBoundingClientRect();
+    paper.scrollTop+=rect.top-paper.getBoundingClientRect().top-paper.clientHeight*.35;
+    const bounds=paper.getBoundingClientRect();
+    if(bounds.bottom<50||bounds.top>innerHeight-50)paper.scrollIntoView({block:'center'});
+  }
+  const ui=LXUI.create(document,{lang,save,changed,locate:(h,r,jump)=>go(h.p,jump,r)});
+  window.addEventListener('storage',e=>{if(e.key===pref)ui.setLanguage(e.newValue)});
+  function show(exampleMode){
+    example=exampleMode;
+    lines=example?sample:draft.split(/\r\n?|\n/).filter(x=>x.trim());
+    const container=$('paragraphs');container.replaceChildren();
+    const nodes=lines.map((line,i)=>{
+      const row=el('div','para'),b=el('button','num',String(i+1).padStart(2,'0'));
+      b.setAttribute('aria-label',t('location')+' '+(i+1));b.onclick=()=>go(i);
+      const p=el('p','',line);row.append(b,p);container.append(row);
+      return p.firstChild;
+    });
+    $('paper').scrollTop=0;go(0,false);
+    ui.load(lines,({p,a,b})=>{
+      const r=document.createRange();r.setStart(nodes[p],a);r.setEnd(nodes[p],b);return r;
+    });
+  }
+  $('sample').onclick=()=>show(true);
+  $('up').onclick=()=>go(paragraph-1);
+  $('down').onclick=()=>go(paragraph+1);
+  function fail(key=''){error=key;$('error').textContent=key?t(key):''}
+  function editor(edit){
+    fail();pending=edit?fileName:'';
+    $('input').value=edit?(draft||sample.join('\n\n')):'';
+    $('draft').showModal();$('input').focus();
+  }
+  $('edit').onclick=()=>editor(true);
+  $('paste').onclick=()=>editor(false);
+  $('import').onclick=()=>{editor(false);$('open').click()};
+  $('open').onclick=()=>{$('file').value='';$('file').click()};
+  $('file').onchange=async()=>{
+    const file=$('file').files[0];if(!file)return;
+    const version=++epoch;
+    if(!/\.(txt|md)$/i.test(file.name))return fail('invalid');
+    if(file.size>120003)return fail('length');
+    try{
+      const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+      if(epoch!==version)return;
+      if(text.includes('\0'))return fail('invalid');
+      if(text.length>30000)return fail('length');
+      pending=file.name;$('input').value=text;fail();
+    }catch{if(epoch===version)fail('invalid')}
+  };
+  $('input').oninput=()=>{epoch++;fail()};
+  $('draft').onclose=()=>{epoch++};
+  $('analyze').onclick=async()=>{
+    if(busy)return;
+    const raw=$('input').value;
+    if(!raw.trim())return fail('empty');
+    if(raw.length>30000)return fail('length');
+    busy=true;$('analyze').disabled=true;$('analyze').textContent=t('busy');
+    const version=++epoch;
+    await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+    try{
+      if(version!==epoch||!$('draft').open)return;
+      draft=raw;fileName=pending;show(false);$('draft').close();
+    }finally{busy=false;$('analyze').disabled=false;caption($('analyze'),'check',t('analyze'))}
+  };
+  for(const b of document.querySelectorAll('.cancel'))b.onclick=()=>b.closest('dialog').close();
+  for(const key of ['install','help'])$(key).onclick=()=>{
+    const install=key==='install';
+    $('guideTitle').textContent=t(key);$('explain').replaceChildren();
+    ['file','settings','install','check'].forEach((pic,i)=>{
+      const p=el('p','',t((install?'step':'rule')+(i+1)));
+      if(install){
+        const step=el('div','step');step.append(icon(pic),p);$('explain').append(step);
+      }else $('explain').append(p);
+    });
+    $('guide').showModal();
+  };
+  show(true);
+})();
+</script>
+</body>
+</html>

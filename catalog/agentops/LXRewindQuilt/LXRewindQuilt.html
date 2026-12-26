@@ -1,0 +1,1028 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXRewindQuilt</title>
+<style>:root{color-scheme:light;--ink:#30253c;--muted:#6e6470;--plum:#392846;--rust:#a73f24;--paper:#fffefa;--line:#e2dbd3;--cream:#f6f3ed;--mono:Consolas,"SFMono-Regular","Microsoft YaHei",monospace;--serif:Georgia,"Songti SC","SimSun",serif;--focus:#166b8f}
+*{box-sizing:border-box}
+body{container-type:inline-size;margin:0;background:var(--cream);color:var(--ink);font:15px/1.48 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{border:0;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border-radius:8px;padding:8px 10px;font-size:14px;font-weight:600;line-height:1.3;transition:background .14s,color .14s}
+button:hover{background:#3222380c}
+button:disabled{cursor:default;opacity:.58}
+button:focus-visible,input:focus-visible,.search:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+::selection{background:#fad3b9;color:#292039}
+svg{display:block;flex-shrink:0}
+[hidden]{display:none!important}
+p,h1,h2,h3{margin:0}
+p{color:var(--muted)}
+.wrap{width:calc(100% - 112px);max-width:1296px;margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.top,.brand,nav,.languages,.local,.heading,.title,.actions,.snapshot,.source>div,#tools,#tabs,.search,.tfoot,.chosen,.dialogHeader,.dialogActions,.safe,.waiting,.bytes,#pickList label,.all{display:flex;align-items:center}
+.top{min-height:74px;gap:22px}
+.brand{font-weight:700;font-size:21px;letter-spacing:-.65px;gap:11px}
+.brand svg{width:37px;height:37px}
+.local{gap:6px;color:#546858;font-size:13px;font-weight:600}
+nav{margin-left:auto;gap:10px}
+nav button{font-size:13.5px;color:#514759}
+.languages{border-radius:9px;background:#f2efe9;padding:3px;margin-left:12px}
+.languages button{transition:none;font-size:13px;line-height:18px;padding:7px 13px;border-radius:7px}
+.languages [aria-pressed=true]{background:var(--plum);color:white}
+.heading{margin:38px 0 28px;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.title{gap:16px}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.13;letter-spacing:-.035em}
+h1{font-size:44px}
+h2{font-size:29px}
+:lang(zh-CN) h1,:lang(zh-CN) h2{font-weight:700;letter-spacing:.015em}
+:lang(zh-CN) h1{font-size:39px}
+#demo{padding:4px 10px;font-weight:600;color:#88401e;background:#f7e5d6;border-radius:5px;font-size:12.5px;align-self:center}
+.heading p{font-size:15px;margin-top:8px}
+.actions,.dialogActions{gap:12px;flex-wrap:wrap}
+.actions button,#choose,.dialogActions button,#afterPick{padding:12px 17px;border:1px solid #cfc5c0;background:var(--paper);min-height:44px}
+.actions button:hover,#choose:hover,.dialogActions button:hover,#afterPick:hover{border-color:#988597;background:#fff9f4}
+button.primary{color:white;background:var(--rust)!important;border-color:var(--rust)!important}
+button.primary:hover:enabled{background:#8d341e!important}
+#live:not(:empty),[role=alert],#pickStats{padding:11px 16px;font-size:14px;font-weight:500;background:#e2ede4;color:#355342;border-radius:7px;margin-bottom:18px;overflow-wrap:anywhere}
+#live.progress,#pickStats{background:#efeaf1;color:var(--plum)}
+[role=alert]{background:#fbe3dc;color:#802622}
+.workspace{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) 334px;gap:24px;margin-bottom:48px}
+.ledger,.drawer{border-radius:15px;overflow:hidden;border:1px solid #ddd5ce;background:var(--paper);box-shadow:0 5px 14px -11px #321b2244}
+#compare{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#fcf5ee 50%,#f6f2f9 50%)}
+.snapshot{gap:14px;padding:24px 28px;min-width:0}
+.snapshot+.bridge+.snapshot{padding-left:36px;border-left:1px solid #dfd5dd}
+.symbol{background:#f8e2d2;color:var(--rust);width:44px;height:44px;border-radius:11px;display:grid;place-items:center;flex-shrink:0}
+.snapshot:last-of-type .symbol,.bridge+.snapshot .symbol{background:#e8e0ef;color:#593e71}
+.source{min-width:0;flex:1}
+.source strong{display:block;color:var(--rust);font-size:12px;text-transform:uppercase;letter-spacing:1.45px;font-weight:700}
+.bridge+.snapshot strong{color:#664d79}
+.source>div{margin-top:3px;font-size:15px;font-weight:650;gap:6px;flex-wrap:wrap;overflow-wrap:anywhere}
+.source bdi{min-width:0}
+.source span{font-size:13px;color:var(--muted);font-weight:400}
+#save{color:#875843}
+#afterPick{font-size:13px;padding:9px 10px;min-height:36px}
+.bridge{position:absolute;width:32px;height:32px;display:grid;place-items:center;left:50%;top:32px;transform:translateX(-50%);border:1px solid var(--line);background:var(--paper);color:#705d70;border-radius:50%}
+.waiting{grid-column:1/-1;justify-content:center;color:#64546d;font-size:14px;background:#f7f4f8;flex-wrap:wrap;padding:7px}
+.waiting button,.tfoot button{color:var(--rust);font-size:13px}
+#tools{justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 21px}
+#tabs{gap:5px;flex-wrap:wrap}
+#tabs button{font-size:13px;padding:8px 10px;color:#605464;gap:6px;border-radius:7px}
+#tabs span{font-size:12px;font-weight:400;font-variant-numeric:tabular-nums}
+#tabs [aria-pressed=true]{color:#fff;background:var(--plum)}
+.search{height:34px;border:1px solid #cfc7c5;border-radius:7px;padding:0 10px;color:var(--muted);gap:6px}
+.search input{border:0;outline:0;background:none;width:115px;padding:0;font-size:13px;color:var(--ink);caret-color:var(--rust)}
+::placeholder{color:var(--muted)}
+#listing,#basket,#pickList{overflow:auto;scrollbar-width:thin;scrollbar-color:#b9adb6 transparent;scroll-padding:48px 0 10px}
+#listing{max-height:max(430px,calc(100vh - 390px))}
+table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:0 10px;border-bottom:1px solid #ede6e0}
+th{text-align:left;font-size:11.5px;letter-spacing:.8px;text-transform:uppercase;color:#6c6066;background:#f7f4ef;height:38px;border-block:1px solid #eae3dc;position:sticky;top:0;z-index:1}
+.tick{width:48px;text-align:center;padding-left:21px}
+th:nth-child(3),th:nth-child(4){width:14%}
+th:last-child{width:142px}
+td{height:46px;font-size:14px}
+td:nth-child(3),td:nth-child(4){font-size:13px;color:#645b66}
+input[type=checkbox]{display:block;width:16px;height:16px;accent-color:var(--rust);margin:0 auto;cursor:pointer}
+.tick span{font-size:13px;color:#776e78}
+.picked{background:#fdf1e8}
+tbody tr:hover{background:#f4eee7}
+.file{width:100%;justify-content:start;gap:10px;text-align:left;padding:10px 0;font-weight:500;line-height:1.45}
+.file:hover{background:transparent;text-decoration:underline;text-underline-offset:4px}
+.file svg{color:#76647e}
+.path{font:14px/1.4 var(--mono);overflow-wrap:anywhere;min-width:0;white-space:pre-wrap}
+.path span{color:#726877}
+.badge{font-size:12.5px;font-weight:600;display:inline-flex;gap:5px;align-items:center;padding:4px 8px;background:#f0edf0;color:#575160;border-radius:6px}
+[data-status=changed] .badge{background:#f9e3cd;color:#844415}
+[data-status=deleted] .badge{background:#f9dfdb;color:#963025}
+[data-status=added] .badge,[data-status=saved] .badge{background:#def0e7;color:#276448}
+[data-status=excluded] .badge{background:#eee8f7;color:#594071}
+.tfoot{justify-content:space-between;padding:9px 20px;color:#70656c;font-size:13px;flex-wrap:wrap;gap:6px}
+#counts{white-space:pre-wrap}
+#noResults{padding:50px 20px;text-align:center}
+aside{position:sticky;top:16px;min-width:0}
+.drawer{position:relative;background:#372541;border:0;color:#fffbf4;--focus:#ffbe8a;box-shadow:0 10px 16px -14px #240c30aa}
+.drawerTitle{position:relative;padding:28px 24px 22px}
+#patch{position:absolute;right:0;top:0;width:120px;opacity:.96;pointer-events:none}
+#patch svg{width:100%}
+.drawer h2{font-size:27px;position:relative}
+#size{display:block;font-size:14px;color:#f4c8b3;margin-top:8px;font-variant-numeric:tabular-nums}
+#basket{margin:0 24px;border-top:1px solid #ffffff30;max-height:38vh}
+#basket>p{padding:24px 2px;color:#e7ddea;font-size:14px}
+.chosen{gap:10px;border-bottom:1px solid #ffffff25;padding:16px 0}
+.chosen>div{min-width:0;flex:1}
+.chosen svg{color:#ebc6ba}
+.chosen>svg{align-self:flex-start;margin-top:2px}
+.chosen button{padding:6px;margin-right:1px}
+.chosen button:hover{background:#ffffff20}
+.chosen .path{font-size:13.5px;display:block}
+.chosen .path span,.chosen small{color:#d6c9db}
+.chosen small{display:block;font-size:12px;margin-top:3px}
+#delivery{padding:24px}
+#export{background:#ffb489;border-radius:8px;color:#362039;width:100%;height:46px;font-size:15px;font-weight:700}
+#export:hover:enabled{background:#ffc6a4}
+#zipNote{font-size:13px;line-height:1.55;color:#e3d7e6;margin-top:12px}
+.safe{gap:11px;align-items:start;margin:22px 10px;color:#55465c}
+.safe svg{color:#8a5945;margin-top:2px}
+.safe strong{font-weight:600;font-size:14px}
+.safe p{margin-top:4px;font-size:13.5px;line-height:1.6}
+dialog{width:min(580px,92%);max-height:88vh;margin:auto;border:1px solid var(--line);border-radius:16px;color:inherit;background:var(--paper);padding:27px;box-shadow:0 22px 85px #240f2840}
+dialog::backdrop{background:#2a193667}
+.dialogHeader{justify-content:space-between;margin-bottom:15px;gap:12px;overflow-wrap:anywhere}
+.dialogActions{justify-content:flex-end;margin-top:20px}
+dialog p{line-height:1.6;font-size:14px}
+#guide h3{font-size:16px;margin:18px 0 4px}
+#guide p:last-child{font-weight:600;margin-top:18px}
+#choose{margin-top:16px}
+#pickStats{margin:16px 0}
+#pickList{max-height:34vh}
+#pickList label,.all{cursor:pointer;padding:9px 10px;border-bottom:1px solid var(--line);gap:12px;font-size:14px}
+.all{font-weight:600;background:var(--cream)}
+#pickList label:hover{background:#fcf3eb}
+#pickGroup input{margin:0;flex-shrink:0}
+#pickList small{margin-left:auto;white-space:nowrap}
+#captureError{margin-top:15px}
+#detail{width:min(780px,95%)}
+#detailTitle{font:600 17px var(--mono)}
+.bytes{align-items:stretch;gap:10px;margin:16px 0;flex-wrap:wrap}
+.bytes div{flex:1;background:#f4efe9;padding:16px;min-width:0}
+.bytes pre{font:14px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0 0}
+.bytes pre span{color:#756676}
+mark{background:#ffc9a4;color:#602520}
+@container (max-width:1250px){
+.wrap{width:calc(100% - 64px)}.workspace{grid-template-columns:minmax(0,1fr) 303px;gap:18px}
+.snapshot{padding:20px 18px;gap:10px}
+.snapshot+.bridge+.snapshot{padding-left:26px}
+#tools{padding:12px 14px}#tabs{gap:1px}#tabs button{padding:7px}
+#patch{width:93px}#basket{margin:0 20px}.drawerTitle,#delivery{padding:22px 20px}
+th:last-child{width:125px}.tick{padding-left:14px;width:40px}th,td{padding:0 6px}
+}
+@container (max-width:1080px){
+.workspace{grid-template-columns:minmax(0,1fr) 272px}
+.wrap{width:calc(100% - 44px)}.heading{margin:25px 0 22px}.heading p{max-width:410px}
+h1{font-size:38px}.actions button{padding:11px 13px}
+.snapshot{flex-wrap:wrap}.symbol{width:36px;height:36px}
+.top{gap:9px}.source{min-width:105px}.source>div{font-size:14px}
+#tabs{flex:1;min-width:100%}#tabs button{font-size:12.5px}
+nav{gap:1px}.languages{margin-left:6px}
+th:last-child{width:114px}th:nth-child(3),th:nth-child(4){width:13%}
+.path{font-size:13px}.badge{font-size:12px;padding:4px 6px}
+.drawer h2{font-size:23px}#patch{width:75px}
+}
+@container (max-width:900px){
+.workspace{grid-template-columns:minmax(0,1fr)}
+.top{flex-wrap:wrap;padding:12px 0}nav{flex-wrap:wrap}.heading p{max-width:none}
+#listing{max-height:480px}aside{position:static}#basket{max-height:320px}
+#patch{width:118px}
+}
+@container (max-width:680px){
+.wrap{width:calc(100% - 28px)}nav{margin:0}nav button,.languages button{padding:6px 8px}
+.brand{font-size:18px}.title{flex-wrap:wrap;gap:9px}h1{font-size:32px}
+#compare{grid-template-columns:minmax(0,1fr);background:transparent}.snapshot{background:#fcf5ee;padding:15px 18px}
+.snapshot+.bridge+.snapshot{background:#f6f2f9;border-left:0;padding:15px 18px}.bridge{display:none}
+.actions{gap:8px}.actions button{font-size:13px}.file svg{display:none}
+th{font-size:10px;letter-spacing:0}th:last-child{width:88px}.tick{width:30px;padding:5px}
+th:nth-child(3),th:nth-child(4){width:14%}td:nth-child(3),td:nth-child(4){font-size:12px}
+.badge{font-size:11px;padding:3px 4px}.badge svg{display:none}
+.bytes{flex-direction:column}.bytes div{padding:10px}#tools{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.source time{display:block;font-size:11.5px;color:#776254;font-variant-numeric:tabular-nums;margin-top:3px}
+.snapshot{padding-block:17px}
+.bridge{top:36px}
+#size{white-space:pre-wrap}</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="15" fill="#352341"/>
+<path d="M9 32 32 9v23Z" fill="#ffe4c4"/>
+<path d="M32 9 55 32H32Z" fill="#da6847"/>
+<path d="M55 32 32 55V32Z" fill="#ffb08b"/>
+<path d="M32 55 9 32h23Z" fill="#a85c74"/>
+<path d="M9 9h16L9 25Zm46 46H39l16-16Z" fill="#fa9166"/>
+<path d="M30 22 19 32l11 10v-6h12v-8H30Z" fill="#352341"/>
+</svg>LXRewindQuilt</div>
+  <span class="local" id="local"></span>
+  <nav>
+    <button id="sample"></button><button id="help"></button>
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><div class="title"><h1 id="heading"></h1><span id="demo"></span></div><p id="intro"></p></div>
+    <div class="actions"><button id="open"></button><button id="new" class="primary"></button></div>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div id="live" role="status"></div>
+  <div class="workspace">
+    <div class="ledger">
+      <div id="compare"></div>
+      <div id="tools">
+        <div id="tabs"></div>
+        <label class="search"><span id="searchIcon"></span><input type="search" id="search" autocomplete="off"></label>
+      </div>
+      <div id="listing">
+        <table aria-labelledby="heading">
+          <thead><tr><th class="tick"><input type="checkbox" id="all"></th>
+            <th id="fileHead"></th><th id="oldHead"></th><th id="newHead"></th><th id="statusHead"></th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="empty"></div>
+      </div>
+      <div class="tfoot"><span id="counts"></span><button id="report"></button></div>
+    </div>
+    <aside>
+      <div class="drawer">
+        <div id="patch" aria-hidden="true"></div>
+        <div class="drawerTitle"><h2 id="recovery"></h2><span id="size"></span></div>
+        <div id="basket"></div>
+        <div id="delivery">
+          <button id="export"></button>
+          <p id="zipNote"></p>
+        </div>
+      </div>
+      <div class="safe" id="safe"></div>
+    </aside>
+  </div>
+</main>
+<input id="beforeInput" type="file" webkitdirectory multiple hidden>
+<input id="afterInput" type="file" webkitdirectory multiple hidden>
+<input id="packInput" type="file" accept=".lxq" hidden>
+<dialog id="chooser" aria-labelledby="chooseTitle">
+  <div class="dialogHeader"><h2 id="chooseTitle"></h2><button class="close"></button></div>
+  <p id="chooseInfo"></p>
+  <button id="choose"></button>
+  <p id="pickStats" role="status"></p>
+  <div id="pickGroup">
+    <label class="all"><input type="checkbox" id="selectBefore"><span id="beforeLabel"></span></label>
+    <div id="pickList"></div>
+  </div>
+  <div id="captureError" role="alert" hidden></div>
+  <div class="dialogActions"><button class="cancel"></button><button class="primary" id="capture"></button></div>
+</dialog>
+<dialog id="info" aria-labelledby="helpTitle">
+  <div class="dialogHeader"><h2 id="helpTitle"></h2><button class="close"></button></div>
+  <div id="guide"></div>
+</dialog>
+<dialog id="detail" aria-labelledby="detailTitle">
+  <div class="dialogHeader"><h2 id="detailTitle"></h2><button class="close"></button></div>
+  <div id="inspect"></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="emptyTitle">
+  <div class="dialogHeader"><h2 id="emptyTitle"></h2><button class="close"></button></div>
+  <p id="emptyHint"></p>
+  <div class="dialogActions"><button class="cancel"></button><button id="emptyGo" class="primary"></button></div>
+</dialog>
+<script>const errors={
+  "en": {
+    "path":"Unsafe path or filename. Use local paths without parent steps, device names or reserved characters.",
+    "collision":"Conflicting paths. Check case, Unicode, duplicates and file or folder names.",
+    "filtered":"This path is filtered. Choose ordinary project files outside hidden settings, credentials and build output.",
+    "selection":"Select at least one available original. Use exact relative paths without duplicates.",
+    "format":"Invalid or damaged checkpoint. Choose the original .lxq file.",
+    "limit":"Limit exceeded. Use up to 2,000 files, 4 MiB per saved file and 16 MiB in total.",
+    "root":"Workspace name differs. Choose the same folder used for this checkpoint.",
+    "read":"Could not read stable files. Stop editing and try selecting the same folder again.",
+    "link":"Links, special files and alternate filesystem paths are unsupported. Use a plain local folder.",
+    "outside":"Keep the checkpoint and recovery destination outside the workspace.",
+    "exists":"Output already exists. Choose an unused name under an existing folder.",
+    "args":"Invalid arguments. See --help and supply the workspace, selection and output explicitly.",
+    "io":"File operation failed. Check paths, permissions and free space. Inspect any partial output and use a new name.",
+    "saved":"Checkpoint saved. Keep the file private and outside the workspace.",
+    "exported":"Originals and manifest.json saved in the new folder. Review before copying.",
+    "help":"LXRewindQuilt 0.1.0   English / 简体中文   --lang en|zh-CN\nWorkspace checkpoints · run with node main.cjs\n  capture --workspace DIR --out NEW.lxq (--file PATH ... | --all)\n  compare --workspace DIR --pack FILE.lxq\n  recover --workspace DIR --pack FILE.lxq --out NEW_DIR (--file PATH ... | --all)\nRepeat --file for each relative path using /. --all selects every available original.\nUse the same stable folder, no links. Put all outputs outside it under an existing parent.\nOnly names are filtered. Check for sensitive contents first. See README.md."
+  },
+  "zh-CN": {
+    "path":"路径不安全。请使用本地路径，避开上级跳转、设备名和保留字符。",
+    "collision":"路径冲突。请检查大小写、字符规范化、重复项和文件夹重名。",
+    "filtered":"路径已过滤。请选择普通项目文件，避开凭据、隐藏设置或构建目录。",
+    "selection":"请至少选择一个可用的原件，使用准确的相对路径且不要重复。",
+    "format":"检查点格式无效或已损坏。请重新选择原始 .lxq 文件。",
+    "limit":"超过限制。最多 2,000 项，原件每个不超过 4 MiB，合计不超过 16 MiB。",
+    "root":"工作区名称不同。请重新选择建立检查点时使用的文件夹。",
+    "read":"文件不可读或已变化。请暂停编辑并重新选择同一文件夹。",
+    "link":"不支持链接、特殊文件或路径别名。请使用普通本地目录。",
+    "outside":"请把检查点和恢复目录放在工作区之外。",
+    "exists":"目标已存在。请在已有目录下指定一个尚未使用的名称。",
+    "args":"参数不正确。请用 --help 查看如何指定工作区、选取文件和输出。",
+    "io":"文件操作失败。请检查路径、权限和可用空间。如有部分输出，请检查并换新名称重试。",
+    "saved":"检查点已保存。请在工作区外妥善保管，避免泄露。",
+    "exported":"原件和 manifest.json 已写入新文件夹。复制前请先核对。",
+    "help":"LXRewindQuilt 0.1.0   English / 简体中文   --lang en|zh-CN\n工作区检查点 · 用 node main.cjs 运行\n  capture --workspace 目录 --out 新文件.lxq (--file 路径 ... | --all)\n  compare --workspace 目录 --pack 文件.lxq\n  recover --workspace 目录 --pack 文件.lxq --out 新目录 (--file 路径 ... | --all)\n每个相对路径各写一次 --file，用 / 分隔。--all 选择所有可用原件。\n请暂停编辑，选择同一普通目录，不使用链接。输出必须放在工作区外已有的父目录中。\n只按名称过滤，请先自行排除敏感内容。详见 README.md。"
+  }
+};
+const labels={
+  "en": {
+    "heading": "Change ledger",
+    "intro": "Compare a task’s changes and recover selected originals in a separate folder.",
+    "demo": "Sample project",
+    "local": "Offline",
+    "sample": "Load sample",
+    "help": "How it works",
+    "open": "Open checkpoint",
+    "new": "New checkpoint",
+    "before": "Before task",
+    "after": "After task",
+    "save": "Download checkpoint",
+    "rescan": "Compare again",
+    "scan": "Choose workspace",
+    "waiting": "Choose the same folder after the task.",
+    "emptyLink": "Folder now empty?",
+    "emptyTitle": "Compare with an empty folder?",
+    "emptyHint": "Use this only if every project file was removed. All saved originals will be marked deleted. Nothing will be written to the workspace.",
+    "emptyGo": "Confirm empty folder",
+    "all": "All",
+    "changed": "Changed",
+    "deleted": "Deleted",
+    "added": "Added",
+    "excluded": "Excluded",
+    "unchanged": "Unchanged",
+    "saved": "Saved",
+    "search": "Find a file",
+    "fileHead": "Relative path",
+    "oldHead": "Before",
+    "newHead": "After",
+    "statusHead": "Status",
+    "selectAll": "Select all visible originals",
+    "select": "Recover",
+    "inspect": "Inspect",
+    "remove": "Remove",
+    "noResults": "No matching files. Clear the search or try another filter.",
+    "report": "Download report",
+    "filtered": "Filtered",
+    "shown": "Showing",
+    "recovery": "Recovery drawer",
+    "selected": "selected",
+    "unselected": "Check a file in the ledger to include its original here.",
+    "export": "Download ZIP",
+    "zipNote": "Includes selected originals and manifest.json. Extract into a new folder.",
+    "safeHead": "Your workspace stays intact",
+    "safeBody": "Nothing is overwritten or deleted. Click a path to inspect the bytes before you recover.",
+    "chooseInfo": "Choose a project folder and check the files to save before the task. Use a folder without links. The package is unencrypted and includes unchecked filenames. Check for secrets and save outside the project.",
+    "choose": "Choose folder",
+    "bounds": "Up to 2,000 files • 4 MiB each • 16 MiB total",
+    "selectBefore": "Select eligible files",
+    "close": "Close",
+    "cancel": "Cancel",
+    "capture": "Save checkpoint",
+    "none": "No eligible files. Choose another project.",
+    "oversize": "Too large",
+    "busy": "Reading local files…",
+    "packed": "Download started. Keep the .lxq file outside your project. After the task, choose the same workspace again.",
+    "exported": "Recovery ZIP prepared. Extract it into a new, empty folder.",
+    "ready": "Checkpoint opened. Choose the same workspace to compare.",
+    "reported": "Report download requested.",
+    "compared": "Comparison complete. Select originals to recover.",
+    "replace": "Load the sample? This replaces the current view. Keep your .lxq file to reopen it.",
+    "guide1": "1. Before the task",
+    "guide1text": "Choose New checkpoint, select a project folder and check the originals you need. Save the unencrypted .lxq file outside the project. Confirm the download before starting work.",
+    "guide2": "2. After the task",
+    "guide2text": "Open the checkpoint and choose the same project folder. Only the folder name is checked. Changes include everyone’s edits. Excluded means the original was not saved. Filtered entries are omitted entirely.",
+    "guide3": "3. Recover separately",
+    "guide3text": "Click a path for a byte preview. Check originals, download the ZIP and extract it into a new empty folder. Review originals/ and manifest.json before manually merging anything.",
+    "guide4": "What stays private",
+    "guide4text": "Only language is remembered. Git and chat are not used. Common credentials, archives and build paths are filtered by name, not content. Browsers cannot verify links or destination paths. Use trusted, stable folders and your own checkpoints only. For link checks, use the CLI.",
+    "offset": "First differing byte (zero-based)",
+    "hex": "Hex preview · up to 96 bytes per side",
+    "missing": "No bytes saved",
+    "zero": "Empty file",
+    "noAfter": "Awaiting comparison",
+    "pending": "Checkpoint ready",
+    "noOriginal": "No saved original",
+    "reset": "Clear search",
+    "sampleOnly": "Sample data. Open a checkpoint or create one to work with your own files."
+  },
+  "zh-CN": {
+    "heading": "改动账簿",
+    "intro": "对比任务前后的改动，把选中的原件恢复到单独的文件夹。",
+    "demo": "示例项目",
+    "local": "离线",
+    "sample": "载入示例",
+    "help": "操作指南",
+    "open": "打开检查点",
+    "new": "新建检查点",
+    "before": "任务前",
+    "after": "任务后",
+    "save": "下载检查点",
+    "rescan": "重新对比",
+    "scan": "选择工作区",
+    "waiting": "任务结束后，重新选择同一文件夹。",
+    "emptyLink": "文件夹已空？",
+    "emptyTitle": "要与空目录对比吗？",
+    "emptyHint": "仅在项目文件已全部移除时使用。所有已保存的原件将标记为删除。工具不会写入工作区。",
+    "emptyGo": "确认目录已空",
+    "all": "全部",
+    "changed": "改动",
+    "deleted": "删除",
+    "added": "新增",
+    "excluded": "未纳入",
+    "unchanged": "未变",
+    "saved": "已保存",
+    "search": "查找文件",
+    "fileHead": "相对路径",
+    "oldHead": "改前",
+    "newHead": "改后",
+    "statusHead": "状态",
+    "selectAll": "勾选当前显示的全部原件",
+    "select": "恢复",
+    "inspect": "查看",
+    "remove": "移除",
+    "noResults": "没有匹配的文件。请清空搜索或切换筛选项。",
+    "report": "下载清单",
+    "filtered": "已过滤",
+    "shown": "显示",
+    "recovery": "恢复抽屉",
+    "selected": "已选",
+    "unselected": "请在账簿中勾选文件，将改前原件加入这里。",
+    "export": "下载恢复 ZIP",
+    "zipNote": "包含已选原件和 manifest.json，请解压到全新文件夹。",
+    "safeHead": "工作区保持原样",
+    "safeBody": "不会覆盖或删除文件。点击路径可在恢复前核对字节差异。",
+    "chooseInfo": "任务前选择项目目录，勾选要保留的文件。请使用无链接目录，先排查敏感内容。未勾选文件仅记录相对路径。检查点未加密，请保存在项目外。",
+    "choose": "选择文件夹",
+    "bounds": "最多 2,000 项 · 单个 4 MiB · 合计 16 MiB",
+    "selectBefore": "全选符合条件的文件",
+    "close": "关闭",
+    "cancel": "取消",
+    "capture": "保存检查点",
+    "none": "没有可选文件，请选择其他项目。",
+    "oversize": "文件过大",
+    "busy": "正在读取本地文件…",
+    "packed": "已请求下载。请将 .lxq 保存在项目外，任务结束后重新选择同一工作区。",
+    "exported": "恢复 ZIP 已生成，请解压到新的空文件夹。",
+    "ready": "已打开检查点。请重新选择同一工作区进行对比。",
+    "reported": "已请求下载清单。",
+    "compared": "对比完成。请勾选要恢复的原件。",
+    "replace": "要载入示例吗？当前视图会被替换，请保留 .lxq 文件以便重新打开。",
+    "guide1": "1. 任务前",
+    "guide1text": "点“新建检查点”，选择项目目录，勾选需要保留的原件。把未加密的 .lxq 存在工作区外，确认已下载再开始任务。",
+    "guide2": "2. 任务后",
+    "guide2text": "打开检查点，再选同一个项目目录。工具仅核对目录名。差异包含所有人的编辑。“未纳入”表示未保存原件。已过滤条目不会列入账簿。",
+    "guide3": "3. 单独恢复",
+    "guide3text": "点击路径预览字节，勾选原件，下载 ZIP 并解压到全新空目录。请核对 originals/ 和 manifest.json，再手动合并。",
+    "guide4": "本地与隐私",
+    "guide4text": "仅记住语言偏好。不操作 Git 或聊天记录。按名称过滤常见凭据、压缩包和构建路径，不检测文件内容。浏览器无法验证链接或下载位置。请仅使用可信、静止的目录和自己的检查点。需要检查链接时请用命令行。",
+    "offset": "首个不同字节的位置（从 0 开始）",
+    "hex": "十六进制预览 · 每侧最多 96 字节",
+    "missing": "没有留存字节",
+    "zero": "空文件",
+    "noAfter": "等待对比",
+    "pending": "检查点已就绪",
+    "noOriginal": "没有保存原件",
+    "reset": "清空搜索",
+    "sampleOnly": "当前为示例数据。请打开或新建检查点来处理自己的文件。"
+  }
+};
+'use strict';
+// One implementation for the local page and the command line.
+const Quilt = (() => {
+  const MAX_COUNT=2000, MAX_FILE=4*1024**2, MAX_TOTAL=16*1024**2, MAX_META=2*1024**2;
+  const MAX_PACK=40+MAX_META+MAX_TOTAL;
+  const utf8=new TextEncoder();
+  function check(ok,code='format'){
+    if(!ok) throw Object.assign(new Error(code),{issue:code});
+  }
+  function segment(s){
+    check(typeof s==='string' && s.length && utf8.encode(s).length<=255 &&
+      !/[\p{Cc}\p{Cs}\p{Cf}\u2028\u2029\\/:*?"<>|\ufffd]|[. ]$/u.test(s) &&
+      !/^(?:con|aux|nul|prn|clock\$|conin\$|conout\$|com[0-9¹²³]|lpt[0-9¹²³])$/i.test(s.split('.')[0].trimEnd()) &&
+      !/~\d+(?:\.|$)/.test(s),'path');
+    return s;
+  }
+  const fold=p=>p.normalize('NFC').toUpperCase().toLowerCase().normalize('NFC');
+  function checkPaths(paths,max=MAX_COUNT){
+    const seen=new Map();
+    let count=0;
+    for(const p of paths){
+      check(++count<=max,'limit');
+      check(typeof p==='string' && p.length<=512 && p.split('/').length<=32,'path');
+      let prefix='';
+      for(const part of p.split('/')){
+        prefix+=(prefix?'/':'')+segment(part);
+        const key=fold(prefix), file=prefix===p;
+        if(seen.has(key)) check(!file && seen.get(key)===prefix,'collision');
+        else seen.set(key,file?null:prefix);
+      }
+    }
+  }
+  // Deliberately conservative name policy. Never inspect contents to infer a secret.
+  function blocked(p){
+    return p.split('/').some(part=>{
+      const s=part.normalize('NFKC').toLowerCase();
+      return /^(?:\.git|\.hg|\.svn|\.codex|\.claude|\.cursor|\.aider.*|\.history|\.chat|\.windsurf|\.ssh|\.gnupg|\.aws|\.azure|\.kube|\.docker|\.config|\.npmrc|\.yarnrc.*|\.netrc|_netrc|\.pypirc|\.git-credentials|\.env.*|\.direnv|\.venv|venv|node_modules|vendor|build|dist|out|target|bin|obj|coverage|\.cache|\.next|\.nuxt|\.turbo|__pycache__|\.gradle|\.idea|\.vscode|\.ds_store|thumbs\.db|kubeconfig|id_(rsa|ecdsa|ed25519|dsa).*)$/.test(s)
+        || /(?:^|[._ -])(?:credentials?|firebase-adminsdk|adminsdk|passwords?|passwd|secrets?|tokens?|auth|api[-_]?keys?|private[-_]?keys?|service[-_]?account|oauth|cookies?|keystore)(?:[._ -]|$)/.test(s)
+        || /\.(?:pem|key|p8|kdb|keystore|env|pfx|p12|asc|gpg|kdbx|jks|ppk|der|crt|lxq|zip|vsix|tar|gz|7z|rar)$/.test(s);
+    });
+  }
+  function rootName(name){
+    segment(name);check(!blocked(name),'filtered');return name;
+  }
+  function header(root,created,filtered){
+    rootName(root);
+    check(Number.isSafeInteger(created) && created>=0 && created<=8640000000000000);
+    check(Number.isSafeInteger(filtered) && filtered>=0 && filtered<=100000,'limit');
+  }
+  function validate(entries){
+    check(Array.isArray(entries) && entries.length<=MAX_COUNT,'limit');
+    const paths=[];let sum=0, saved=0;
+    for(const item of entries){
+      check(Array.isArray(item) && item.length===2);
+      const [p,n]=item;
+      paths.push(p);
+      if(n!==null){
+        check(Number.isSafeInteger(n) && n>=0 && n<=MAX_FILE && (sum+=n)<=MAX_TOTAL,'limit');
+        saved++;
+      }
+    }
+    checkPaths(paths);
+    for(const p of paths) check(!blocked(p),'filtered');
+    check(saved>0,'selection');
+    return sum;
+  }
+  async function hash(bytes){
+    return new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256',bytes));
+  }
+  const same=(a,b)=>a.length===b.length && a.every((byte,i)=>byte===b[i]);
+  async function encode({root,created,filtered,files}){
+    header(root,created,filtered);
+    const entries=Array.from(files,([p,b])=>{
+      check(b===null || b instanceof Uint8Array);
+      return [p,b===null?null:b.length];
+    });
+    const size=validate(entries);
+    const meta=utf8.encode(JSON.stringify([root,created,filtered,entries]));
+    check(meta.length<=MAX_META,'limit');
+    const out=new Uint8Array(40+meta.length+size);
+    out.set(utf8.encode('LXQ1'));
+    new DataView(out.buffer).setUint32(36,meta.length,true);
+    out.set(meta,40);
+    let pos=40+meta.length;
+    for(const b of files.values()) if(b!==null){out.set(b,pos);pos+=b.length}
+    out.set(await hash(out.subarray(36)),4);
+    return out;
+  }
+  async function decode(bytes){
+    check(bytes instanceof Uint8Array && bytes.length>=40 && bytes.length<=MAX_PACK);
+    check(same(bytes.subarray(0,4),utf8.encode('LXQ1')));
+    const n=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getUint32(36,true);
+    check(n<=MAX_META && 40+n<=bytes.length);
+    check(same(bytes.subarray(4,36),await hash(bytes.subarray(36))));
+    const raw=bytes.subarray(40,40+n);
+    let meta;
+    try{
+      const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(raw);
+      // Bound nesting and cardinality before allocating a parsed tree.
+      let depth=0, commas=0, quoted=false;
+      for(let i=0;i<text.length;i++){
+        const c=text[i];
+        if(quoted && c==='\\'){i++;continue}
+        if(c==='"'){quoted=!quoted;continue}
+        if(quoted)continue;
+        if(c==='[')check(++depth<=3);
+        if(c===']')check(--depth>=0);
+        if(c===',')check(++commas<=MAX_COUNT*2+3);
+        check(c!=='{' && c!=='}');
+      }
+      check(depth===0 && !quoted);
+      meta=JSON.parse(text);
+      check(Array.isArray(meta) && meta.length===4 && JSON.stringify(meta)===text);
+    }catch{check(false)}
+    const [root,created,filtered,entries]=meta;
+    header(root,created,filtered);
+    check(40+n+validate(entries)===bytes.length);
+    const files=new Map();
+    let pos=40+n;
+    for(const [p,size] of entries){
+      files.set(p,size===null?null:new Uint8Array(bytes.buffer,bytes.byteOffset+pos,size));
+      if(size!==null)pos+=size;
+    }
+    return {root,created,filtered,files};
+  }
+  function compare(data,current){
+    const paths=new Set([...data.files.keys(),...current.keys()]);
+    checkPaths(paths,MAX_COUNT*2);
+    return Array.from(paths).sort().map(path=>{
+      const before=data.files.get(path), after=current.get(path);
+      let status;
+      if(before===undefined) status='added';
+      else if(before===null) status='excluded';
+      else if(after===undefined) status='deleted';
+      else{
+        check(after instanceof Uint8Array,'read');
+        status=same(before,after)?'unchanged':'changed';
+      }
+      return {path,status,before:before?.length??null,
+        after:after instanceof Uint8Array?after.length:after??null};
+    });
+  }
+  function manifest(data,rows,selection,lang,afterFiltered=0){
+    const zh=lang==='zh-CN';
+    const labels=zh?{changed:'改动',deleted:'删除',added:'新增',excluded:'未纳入',unchanged:'未变'}:
+      {changed:'Changed',deleted:'Deleted',added:'Added',excluded:'Excluded',unchanged:'Unchanged'};
+    const selected=new Set(selection);
+    return {format:'LXRewindQuilt/1',workspace:data.root,created:new Date(data.created).toISOString(),
+      note:zh?'仅选中的改前原件保存于 originals/。请在新目录核对。仅凭差异无法判定修改者。':
+        'Only selected originals go into originals/. Review in a new folder. Changes cannot identify the author.',
+      filteredBefore:data.filtered,filteredAfter:afterFiltered,
+      entries:rows.map(r=>({...r,label:labels[r.status],selected:selected.has(r.path)}))};
+  }
+  function recovery(data,rows,selection,lang,afterFiltered){
+    check(selection.length>0,'selection');
+    checkPaths(selection);
+    const files=new Map();
+    for(const p of selection){
+      check(data.files.get(p) instanceof Uint8Array,'selection');
+      files.set('originals/'+p,data.files.get(p));
+    }
+    const report=manifest(data,rows,selection,lang,afterFiltered);
+    files.set('manifest.json',utf8.encode(JSON.stringify(report,null,2)+'\n'));
+    return files;
+  }
+  return {MAX_COUNT,MAX_FILE,MAX_TOTAL,MAX_PACK,check,segment,rootName,fold,checkPaths,blocked,
+    encode,decode,compare,recovery,manifest};
+})();
+if(typeof module==='object')module.exports=Quilt;
+'use strict';
+// Stored (uncompressed) entries. All names come from the validated recovery map.
+function recoveryZip(files){
+  const crcTable=Uint32Array.from({length:256},(_,i)=>{
+    for(let k=0;k<8;k++) i=(i>>>1)^((i&1)?0xedb88320:0);
+    return i>>>0;
+  });
+  const local=[], directory=[];
+  let offset=0, central=0;
+  for(const [path,data] of files){
+    const name=new TextEncoder().encode(path);
+    let crc=-1;
+    for(const byte of data)crc=(crc>>>8)^crcTable[(crc^byte)&255];
+    const common=new Uint8Array(26);
+    const h=new DataView(common.buffer);
+    h.setUint16(0,20,true);h.setUint16(2,0x800,true);
+    h.setUint16(8,33,true); // fixed DOS date 1980-01-01
+    h.setUint32(10,~crc,true);
+    h.setUint32(14,data.length,true);h.setUint32(18,data.length,true);
+    h.setUint16(22,name.length,true);
+    const header=new Uint8Array(30);
+    new DataView(header.buffer).setUint32(0,0x04034b50,true);
+    header.set(common,4);
+    local.push(header,name,data);
+    const cd=new Uint8Array(46), view=new DataView(cd.buffer);
+    view.setUint32(0,0x02014b50,true);view.setUint16(4,20,true);
+    cd.set(common,6);view.setUint32(42,offset,true);
+    directory.push(cd,name);
+    offset+=30+name.length+data.length;central+=46+name.length;
+  }
+  const end=new Uint8Array(22), view=new DataView(end.buffer);
+  view.setUint32(0,0x06054b50,true);
+  view.setUint16(8,files.size,true);view.setUint16(10,files.size,true);
+  view.setUint32(12,central,true);view.setUint32(16,offset,true);
+  const out=new Uint8Array(offset+central+22);
+  let i=0;
+  for(const chunk of [...local,...directory,end]){out.set(chunk,i);i+=chunk.length}
+  return out;
+}
+if(typeof module==='object')module.exports=recoveryZip;
+'use strict';
+(()=>{
+  const $=id=>document.getElementById(id);
+  const key='LXRewindQuilt.lang';
+  let lang='en';
+  try{if(localStorage.getItem(key)==='zh-CN')lang='zh-CN'}catch{}
+  const t=k=>labels[lang][k];
+  const msg=k=>errors[lang][k]||errors[lang].io;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const paths={
+    plus:'M12 5v14M5 12h14', cross:'M6 6l12 12M6 18 18 6',
+    open:'M3 18V5h7l2 3h9v3M3 19l3-8h16l-3 8Z',
+    folder:'M3 6q0-2 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2ZM4 10h16',
+    help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9.5 9a2.6 2.6 0 1 1 4 2.2Q12 12 12 14m0 2.8v.2',
+    sample:'M12 2l9 5-9 5-9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5',
+    download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    arrow:'M4 12h16m-6-6 6 6-6 6', search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6',
+    file:'M5 2.5h9L19 8v13.5H5ZM14 3v5h5', code:'M8 8l-5 4 5 4m8-8 5 4-5 4M14 5l-4 14',
+    shield:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6ZM8 12l3 3 5-6',
+    changed:'m5 15 11-11q1-1 2 0l2 2q1 1 0 2L9 19l-5 1Zm9-9 4 4',
+    deleted:'M5 12h14',added:'M5 12h14M12 5v14',unchanged:'M5 9h14M5 15h14',
+    excluded:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM6 18 18 6',
+    saved:'M4 12l5 5L20 6', history:'M3 10a9 9 0 1 1 2 8M3 5v6h6M12 7v5l4 2',
+    report:'M5 3h14v18H5ZM9 8h6m-6 4h6m-6 4h4', lock:'M5 10h14v11H5Zm3 0V7a4 4 0 0 1 8 0v3m-4 4v3',
+    reload:'M3 6v5h5m13 7v-5h-5M3 11a9 9 0 0 1 16-5m2 7a9 9 0 0 1-16 5',
+    box:'M3 8V4h18v4ZM5 8v12h14V8m-9 4h4'
+  };
+  const icon=(id,size=18)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[id]+'"/></svg>';
+  function quilt(){
+    const colors=['#52395e','#ec916c','#f9c596','#a85659','#744163','#392842','#d76b54'];
+    let svg='<svg viewBox="0 0 160 128" fill="none">';
+    for(let i=0;i<20;i++){
+      const x=i%5*32, y=Math.floor(i/5)*32;
+      if(x<y || (x===y && x>32))continue;
+      const c=[0,4,6,1,2,0,0,3,2,6,0,0,4,1,3,0,0,0,5,4][i];
+      svg+='<g transform="translate('+x+' '+y+') rotate('+((i%4)*90)+' 16 16)"><path d="M0 0h32L0 32Z" fill="'+colors[c]+'"/><path d="M0 32h32V0Z" fill="'+colors[(c+2)%7]+'"/></g>';
+    }
+    $('patch').innerHTML=svg+'</svg>';
+  }
+  const units=n=>n==null?'—':n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KiB':(n/1048576).toFixed(2)+' MiB';
+  const total=(arr,get)=>Array.from(arr).reduce((s,p)=>s+get(p),0);
+  const button=(id,k,shape)=>{$(id).innerHTML=(shape?icon(shape):'')+esc(t(k))};
+  const name=p=>{const i=p.lastIndexOf('/')+1;return '<span class="path"><span>'+esc(p.slice(0,i))+'</span>'+esc(p.slice(i))+'</span>'};
+  let data,after=null,afterFiltered=0,rows=[],isSample=false;
+  let selected=new Set(),filter='all',notice='',fault='',busy=false,pending=null,captureIssue='';
+  const available=p=>data.files.get(p) instanceof Uint8Array;
+  function load(dataIn,current=null,filtered=0,sample=false){
+    data=dataIn;after=current;afterFiltered=filtered;isSample=sample;
+    rows=current?Quilt.compare(dataIn,current):Array.from(dataIn.files,([path,b])=>({
+      path,before:b?.length??null,after:null,status:b===null?'excluded':'saved'
+    }));
+    selected.clear();filter='all';$('search').value='';
+    notice='';fault='';$('listing').scrollTop=0;
+  }
+  function sample(){
+    const f=(s,n)=>new TextEncoder().encode(s+'\n'+Array.from({length:n},(_,i)=>'// Panel '+i+' · spacing and ink settings\n').join(''));
+    const files=new Map([
+      ['src/theme/colors.ts',f('export const ink = "#493855"',34)],
+      ['src/ui/Toolbar.tsx',f('export function Toolbar() { return "Canvas" }',68)],
+      ['styles/editor.css',f('.canvas { padding: 28px; }',56)],
+      ['docs/keymap.md',f('# Shortcut reference\nUndo: Z',12)],
+      ['src/lib/grid.ts',f('export const grid = 16;',31)],
+      ['README.md',f('# Canvas Kit',65)],['tests/layout.test.ts',f('checkGrid(16)',24)],
+      ['drafts/notes.md',null],['package.json',new TextEncoder().encode('{"name":"canvas-kit","private":true}')]
+    ]);
+    const current=new Map(files);
+    current.set('src/theme/colors.ts',f('export const ink = "#311a42"',39));
+    current.set('src/ui/Toolbar.tsx',f('export function Toolbar() { return "Tools" }',75));
+    current.set('styles/editor.css',f('.canvas { padding: 20px; }',36));
+    current.delete('docs/keymap.md');current.delete('src/lib/grid.ts');
+    current.set('src/ui/Palette.tsx',812);current.set('drafts/notes.md',326);
+    load({root:'canvas-kit',created:Date.UTC(2026,10,12,9,15),files,filtered:3},current,4,true);
+    const order=['changed','deleted','added','excluded','unchanged'];
+    rows.sort((a,b)=>order.indexOf(a.status)-order.indexOf(b.status));
+    selected=new Set(['src/theme/colors.ts','docs/keymap.md','src/lib/grid.ts']);
+    render();
+  }
+  function showStatus(){
+    const issue=$('chooser').open?captureIssue:fault;
+    const bar=$('chooser').open?$('captureError'):$('error');
+    bar.textContent=issue?msg(issue):'';bar.hidden=!issue;
+    $('live').textContent=busy?t('busy'):notice?t(notice):'';
+    $('live').classList.toggle('progress',busy);
+    $('capture').disabled=busy||!pending?.picks.size;
+    $('choose').disabled=busy;
+  }
+  async function task(fn){
+    if(busy)return;
+    busy=true;notice=fault=captureIssue='';showStatus();
+    $('sample').disabled=true;
+    document.querySelector('main').inert=true;
+    $('pickGroup').inert=true;
+    try{await fn()}
+    catch(e){
+      if($('chooser').open)captureIssue=e.issue||'read';
+      else fault=e.issue||'read';
+    }finally{
+      busy=false;$('sample').disabled=false;
+      if($('chooser').open)pickerStats();
+      document.querySelector('main').inert=false;
+      $('pickGroup').inert=false;showStatus();
+    }
+  }
+  function download(bytes,name,mime){
+    const url=URL.createObjectURL(new Blob([bytes],{type:mime}));
+    const a=document.createElement('a');a.href=url;a.download=name;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  }
+  function render(){
+    document.documentElement.lang=lang;
+    document.title='LXRewindQuilt · '+t('heading');
+    for(const id of ['heading','intro','demo','fileHead','oldHead','newHead','statusHead','recovery','zipNote',
+      'chooseInfo','emptyTitle','emptyHint','emptyGo'])$(id).textContent=t(id);
+    $('en').setAttribute('aria-pressed',lang==='en');$('zh').setAttribute('aria-pressed',lang==='zh-CN');
+    $('demo').hidden=!isSample;
+    $('local').innerHTML=icon('shield',16)+t('local');
+    for(const [id,shape] of Object.entries({new:'plus',open:'open',sample:'sample',help:'help',report:'report',export:'download',choose:'folder',capture:'download'}))button(id,id,shape);
+    $('safe').innerHTML=icon('lock',20)+'<div><strong>'+t('safeHead')+'</strong><p>'+t('safeBody')+'</p></div>';
+    $('chooseTitle').textContent=t('new');$('helpTitle').textContent=t('help');
+    $('guide').innerHTML=[1,2,3,4].map(i=>'<h3>'+t('guide'+i)+'</h3><p>'+t('guide'+i+'text')+'</p>').join('')+'<p>'+t('bounds')+'</p>';
+    for(const b of document.querySelectorAll('.close')){b.innerHTML=icon('cross');b.setAttribute('aria-label',t('close'))}
+    for(const b of document.querySelectorAll('.cancel'))b.textContent=t('cancel');
+    $('search').placeholder=t('search');$('search').setAttribute('aria-label',t('search'));
+    $('searchIcon').innerHTML=icon('search',16);
+    $('all').setAttribute('aria-label',t('selectAll'));
+    const count=Array.from(data.files.keys()).filter(available).length;
+    const summary=(shape,label,workspace,num,control)=>'<div class="snapshot"><span class="symbol">'+icon(shape,23)+'</span><div class="source"><strong>'+t(label)+'</strong><div><bdi>'+esc(workspace)+'</bdi>'+num+'</div></div>'+control+'</div>';
+    const number=n=>' <span>· '+n+(lang==='en'?(n===1?' file':' files'):' 项')+'</span>';
+    const stamp=new Date(data.created).toISOString().slice(0,16).replace('T',' ')+' UTC';
+    $('compare').innerHTML=summary('history','before',data.root,number(count),
+      '<button id="save" aria-label="'+t('save')+'" title="'+t('save')+'">'+icon('download')+'</button>')+
+      '<span class="bridge">'+icon('arrow',17)+'</span>'+
+      summary('folder','after',after?data.root+'/':t('noAfter'),after?number(after.size):'',
+        isSample?'':'<button id="afterPick" '+(after?'class="small"':'class="primary"')+'>'+icon(after?'reload':'folder',16)+t(after?'rescan':'scan')+'</button>');
+    $('save').onclick=()=>task(async()=>{
+      download(await Quilt.encode(data),'LXRewindQuilt-'+Date.now()+'.lxq','application/octet-stream');notice='packed';
+    });
+    if($('afterPick'))$('afterPick').onclick=()=>$('afterInput').click();
+    if(!after){
+      $('compare').insertAdjacentHTML('beforeend','<div class="waiting">'+t('waiting')+' <button id="markEmpty">'+t('emptyLink')+'</button></div>');
+      $('markEmpty').onclick=()=>$('confirm').showModal();
+    }
+    const timing=document.createElement('time');
+    timing.dateTime=new Date(data.created).toISOString();
+    timing.textContent=stamp;
+    $('compare').querySelector('.source').append(timing);
+    const types=after?['all','changed','deleted','added','excluded','unchanged']:['all','saved','excluded'];
+    $('tabs').innerHTML=types.map(k=>'<button id="filter-'+k+'" data-filter="'+k+'">'+t(k)+' <span>'+(k==='all'?rows.length:rows.filter(r=>r.status===k).length)+'</span></button>').join('');
+    $('report').disabled=!after;
+    drawRows();showStatus();
+  }
+  let visible=[];
+  function drawRows(){
+    const text=$('search').value.toLowerCase();
+    visible=rows.filter(r=>(filter==='all'||r.status===filter)&&r.path.toLowerCase().includes(text));
+    for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.filter===filter);
+    $('rows').innerHTML=visible.map(r=>{
+      const p=esc(r.path), can=available(r.path);
+      const kind=/\.(tsx?|jsx?|css|py|html|rs|c)$/.test(r.path)?'code':'file';
+      return '<tr data-status="'+r.status+'" class="'+(selected.has(r.path)?'picked':'')+'"><td class="tick">'+
+       (can?'<input type="checkbox" data-path="'+p+'" aria-label="'+t('select')+' '+p+'" '+(selected.has(r.path)?'checked':'')+'>':'<span title="'+t('noOriginal')+'">—</span>')+
+       '</td><td><button class="file" data-path="'+p+'" aria-label="'+t('inspect')+' '+p+'">'+icon(kind,17)+name(r.path)+'</button></td>'+
+       '<td>'+units(r.before)+'</td><td>'+units(r.after)+'</td><td><span class="badge">'+icon(r.status,14)+t(r.status)+'</span></td></tr>';
+    }).join('');
+    $('empty').innerHTML=visible.length?'':'<p id="noResults">'+t('noResults')+'</p>';
+    $('counts').textContent=t('shown')+' '+visible.length+' / '+rows.length+'    ·    '+t('filtered')+' '+data.filtered+(after?' → '+afterFiltered:'');
+    drawBasket();
+  }
+  function drawBasket(){
+    const keys=visible.filter(r=>available(r.path));
+    const n=keys.filter(r=>selected.has(r.path)).length;
+    $('all').disabled=!keys.length;$('all').checked=n>0&&n===keys.length;
+    $('all').indeterminate=n>0&&n<keys.length;
+    $('size').textContent=(lang==='en'?selected.size+' selected':'已选 '+selected.size+' 项')+'  ·  '+units(total(selected,p=>data.files.get(p).length));
+    $('basket').innerHTML=selected.size?Array.from(selected,p=>
+      '<div class="chosen">'+icon('file',17)+'<div>'+name(p)+'<small>'+units(data.files.get(p).length)+'</small></div><button data-path="'+esc(p)+'" aria-label="'+t('remove')+' '+esc(p)+'">'+icon('cross',16)+'</button></div>').join(''):
+      '<p>'+t('unselected')+'</p>';
+    $('export').disabled=!selected.size||!after;
+  }
+  function inspect(path){
+    const a=data.files.get(path),b=after?.get(path);
+    const row=rows.find(r=>r.path===path);
+    let offset=0;
+    if(row.status==='changed')while(offset<Math.min(a.length,b.length)&&a[offset]===b[offset])offset++;
+    const start=Math.max(0,Math.floor(offset/8)*8-16);
+    function bytes(arr,k,size){
+      let str='';
+      if(arr instanceof Uint8Array){
+        for(let i=start;i<Math.min(arr.length,start+96);i+=8){
+          str+='<span>'+i.toString(16).padStart(6,'0')+'  </span>';
+          for(let j=i;j<Math.min(i+8,arr.length);j++){
+            const hex=arr[j].toString(16).padStart(2,'0');
+            str+=(row.status==='changed'&&a[j]!==b[j]?'<mark>'+hex+'</mark>':hex)+' ';
+          }
+          str+='\n';
+        }
+      }
+      return '<div><strong>'+t(k)+' · '+units(size)+'</strong><pre>'+(str||t(arr instanceof Uint8Array?'zero':'missing'))+'</pre></div>';
+    }
+    $('detailTitle').textContent=path;
+    $('inspect').innerHTML='<p>'+t(row.status)+(row.status==='changed'?' · '+t('offset')+' '+offset:'')+'</p><div class="bytes">'+
+      bytes(a,'before',row.before)+bytes(b,'after',row.after)+'</div><p>'+t('hex')+'</p>';
+    $('detail').showModal();
+  }
+  $('tabs').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    filter=b.dataset.filter;$('listing').scrollTop=0;drawRows();
+  };
+  $('search').oninput=()=>{$('listing').scrollTop=0;drawRows()};
+  $('all').onchange=e=>{
+    for(const r of visible)if(available(r.path))selected[e.target.checked?'add':'delete'](r.path);
+    drawRows();
+  };
+  $('rows').onchange=e=>{
+    const box=e.target;
+    selected[box.checked?'add':'delete'](box.dataset.path);
+    box.closest('tr').classList.toggle('picked',box.checked);drawBasket();
+  };
+  $('rows').onclick=e=>{const b=e.target.closest('button');if(b)inspect(b.dataset.path)};
+  $('basket').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    selected.delete(b.dataset.path);drawRows();
+    ($('basket').querySelector('button')||$('search')).focus();
+  };
+  $('export').onclick=()=>task(async()=>{
+    const files=Quilt.recovery(data,rows,[...selected],lang,afterFiltered);
+    download(recoveryZip(files),'LXRewindQuilt-recovery-'+Date.now()+'.zip','application/zip');notice='exported';
+  });
+  $('report').onclick=()=>task(async()=>{
+    const report=Quilt.manifest(data,rows,[...selected],lang,afterFiltered);
+    download(JSON.stringify(report,null,2)+'\n','LXRewindQuilt-report-'+Date.now()+'.json','application/json');notice='reported';
+  });
+  for(const id of ['en','zh'])$(id).onclick=()=>{
+    lang=id==='zh'?'zh-CN':'en';
+    try{localStorage.setItem(key,lang)}catch{}
+    const y=$('listing').scrollTop,z=$('basket').scrollTop;
+    render();$('listing').scrollTop=y;$('basket').scrollTop=z;
+  };
+  $('sample').onclick=()=>{if(isSample||window.confirm(t('replace')))sample()};
+  $('help').onclick=()=>$('info').showModal();
+  $('open').onclick=()=>$('packInput').click();
+  $('new').onclick=()=>{pending=null;captureIssue='';drawPicker();$('chooser').showModal();showStatus()};
+  $('choose').onclick=()=>$('beforeInput').click();
+  for(const dlg of document.querySelectorAll('dialog')){
+    dlg.oncancel=e=>{if(busy)e.preventDefault()};
+    for(const b of dlg.querySelectorAll('.close,.cancel'))b.onclick=()=>{if(!busy)dlg.close()};
+  }
+  $('chooser').onclose=()=>{pending=null;$('pickList').textContent=''};
+  function collect(input){
+    const list=Array.from(input.files);input.value='';
+    Quilt.check(list.length<=100000,'limit');
+    Quilt.check(list.length,'read');
+    const root=Quilt.rootName(list[0].webkitRelativePath.split('/')[0]);
+    let filtered=0;const items=new Map();
+    for(const file of list){
+      const rel=file.webkitRelativePath;
+      Quilt.check(rel.startsWith(root+'/'),'root');
+      const p=rel.slice(root.length+1);
+      if(Quilt.blocked(p)){filtered++;continue}
+      Quilt.check(!items.has(p),'collision');
+      items.set(p,file);
+      Quilt.check(items.size<=Quilt.MAX_COUNT,'limit');
+    }
+    Quilt.checkPaths(items.keys());
+    return {root,filtered,items,picks:new Set()};
+  }
+  async function read(items,picks,capture){
+    const files=new Map();let bytes=0;
+    for(const [p,file] of items){
+      if(!picks.has(p)){files.set(p,capture?null:file.size);continue}
+      Quilt.check(file.size<=Quilt.MAX_FILE&&(bytes+=file.size)<=Quilt.MAX_TOTAL,'limit');
+      const content=new Uint8Array(await file.arrayBuffer());
+      Quilt.check(content.length===file.size,'read');
+      files.set(p,content);
+    }
+    return files;
+  }
+  function pickerStats(){
+    const p=pending;
+    $('capture').disabled=!p?.picks.size;
+    if(!p){$('pickStats').textContent=t('bounds');return}
+    const n=p.picks.size,eligible=Array.from(p.items.values()).filter(f=>f.size<=Quilt.MAX_FILE).length;
+    $('selectBefore').checked=n>0&&n===eligible;
+    $('selectBefore').indeterminate=n>0&&n<eligible;
+    $('selectBefore').disabled=!eligible;
+    $('pickStats').textContent=p.root+' · '+(p.items.size?n+' / '+p.items.size+' · '+units(total(p.picks,path=>p.items.get(path).size)):t('none'))+
+      ' · '+t('filtered')+' '+p.filtered;
+  }
+  function drawPicker(){
+    $('pickGroup').hidden=!pending?.items.size;
+    $('beforeLabel').textContent=t('selectBefore');
+    $('pickList').innerHTML=pending?Array.from(pending.items,([path,file])=>{
+      const big=file.size>Quilt.MAX_FILE;
+      return '<label><input type="checkbox" data-path="'+esc(path)+'" '+(big?'disabled':'')+(pending.picks.has(path)?' checked':'')+'>'+
+        name(path)+'<small>'+(big?t('oversize'):units(file.size))+'</small></label>';
+    }).join(''):'';
+    pickerStats();
+  }
+  $('pickList').onchange=e=>{
+    pending.picks[e.target.checked?'add':'delete'](e.target.dataset.path);pickerStats();
+  };
+  $('selectBefore').onchange=e=>{
+    pending.picks.clear();
+    if(e.target.checked)for(const [p,f] of pending.items)if(f.size<=Quilt.MAX_FILE)pending.picks.add(p);
+    drawPicker();
+  };
+  $('beforeInput').onchange=e=>task(async()=>{
+    pending=null;drawPicker();
+    pending=collect(e.target);drawPicker();
+  });
+  $('capture').onclick=()=>task(async()=>{
+    const {root,items,picks,filtered}=pending;
+    $('pickStats').textContent=t('busy');
+    const files=await read(items,picks,true);
+    const pack={root,created:Date.now(),files,filtered};
+    const bytes=await Quilt.encode(pack);
+    download(bytes,'LXRewindQuilt-'+pack.created+'.lxq','application/octet-stream');
+    $('chooser').close();load(pack);notice='packed';render();
+  });
+  $('packInput').onchange=e=>task(async()=>{
+    const f=e.target.files[0];e.target.value='';
+    Quilt.check(f&&f.size<=Quilt.MAX_PACK,'format');
+    const pack=await Quilt.decode(new Uint8Array(await f.arrayBuffer()));
+    load(pack);notice='ready';render();
+  });
+  $('afterInput').onchange=e=>task(async()=>{
+    const {root,items,filtered}=collect(e.target);
+    Quilt.check(root===data.root,'root');
+    const current=await read(items,new Set(Array.from(data.files.keys()).filter(available)),false);
+    const next=Quilt.compare(data,current);
+    after=current;afterFiltered=filtered;rows=next;
+    selected.clear();filter='all';$('search').value='';notice='compared';render();
+  });
+  $('emptyGo').onclick=()=>{
+    $('confirm').close();load(data,new Map());notice='compared';render();
+  };
+  quilt();sample();
+})();</script>
+</body>
+</html>

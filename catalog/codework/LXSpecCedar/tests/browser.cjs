@@ -1,0 +1,220 @@
+'use strict';
+const assert = require('node:assert/strict');
+const { chromium } = require('playwright');
+const fs = require('node:fs');
+const os = require('node:os');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const file = process.argv[2];
+const channel = process.argv[3] || 'msedge';
+const url = pathToFileURL(file).href;
+const shots = process.env.PREVIEW_DIR;
+const axe = process.env.AXE_PATH;
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'manifest-test-'));
+const sample = (version, value) => JSON.stringify({
+  publisher:'example',name:'synthetic',version, engines:{vscode:'^1.88.0'},
+  contributes:{configuration:{properties:{'sample.行':{type:'boolean',default:value}}},
+    commands:[{command:'sample.go',title:'<img src=x> '+version}]}
+});
+const upload = data=>({name:'package.json',mimeType:'application/json',buffer:Buffer.from(data)});
+const errors = [];
+async function run(){
+  assert.ok(fs.existsSync(file),'Missing standalone page');
+  const browser=await chromium.launch({channel,headless:true});
+  console.log(channel,browser.version(),process.platform);
+  try{
+    const ctx=await browser.newContext({locale:'zh-CN',offline:true,viewport:{width:1440,height:900}});
+    ctx.on('request',r=>{ if(/^https?:/.test(r.url())) errors.push(r.url()); });
+    const page=await ctx.newPage();
+    page.setDefaultTimeout(5500);
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('console',m=>{if(m.type()==='error') errors.push(m.text());});
+    const at=s=>page.locator(s), click=s=>at(s).click();
+    const lang=()=>page.evaluate(()=>document.documentElement.lang);
+    const shot=async name=>{if(shots) await page.screenshot({path:path.join(shots,name+'.png'),animations:'disabled'});};
+    const layout=async p=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Horizontal page overflow');
+    const audit=async label=>{
+      if(!axe) return;
+      await page.addScriptTag({content:fs.readFileSync(axe,'utf8')});
+      const issues=await page.evaluate(async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>[n.target,n.failureSummary]).slice(0,4)]));
+      assert.deepEqual(issues,[],label+' '+JSON.stringify(issues));
+      console.log('axe',label,'0 violations');
+    };
+    const picker=async (id,files)=>{
+      const event=page.waitForEvent('filechooser');
+      await click(id);
+      await (await event).setFiles(files);
+    };
+    await page.goto(url);
+    assert.equal(await lang(),'en');
+    assert.equal(await page.evaluate(()=>localStorage.length),0);
+    assert.ok(await at('.change').count()>=8);
+    assert.match(await at('header').innerText(),/VS Code/);
+    assert.match(await at('main').innerText(),/package\.json/);
+    await shot('en');
+    await audit('sample');
+    await at('#search').fill('inkpad');
+    await click('#zh');
+    assert.equal(await lang(),'zh-CN');
+    assert.equal(await at('#search').inputValue(),'inkpad');
+    await page.reload();
+    assert.equal(await lang(),'zh-CN');
+    await click('#en');
+    await page.reload();
+    assert.equal(await lang(),'en');
+    await page.evaluate(()=>localStorage.setItem(localStorage.key(0),'invalid'));
+    await page.reload();
+    assert.equal(await lang(),'en');
+    await at('#help').focus();
+    await page.keyboard.press('Enter');
+    assert.ok(await at('#guide').isVisible());
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'help');
+    await click('#swap');
+    assert.ok(await at('#alerts').getByText(/lower/i).count());
+    await click('#swap');
+    await click('#visible');
+    assert.equal(await at('.change[data-group="activation"]').count(),0);
+    await click('[data-area="settings"]');
+    await click('.change button >> nth=0');
+    await at('.detail').first().waitFor();
+    await click('#zh');
+    await shot('zh');
+    assert.ok(await at('.detail').isVisible());
+    await audit('Chinese detail');
+    await click('#en');
+    await click('#export');
+    await at('#report').waitFor();
+    await shot('action');
+    await audit('export');
+    await at('#reportLang').selectOption('zh-CN');
+    const expected=await at('#summary').inputValue();
+    assert.ok(expected.includes('设置') && !expected.includes('onStartupFinished'));
+    await click('#copy');
+    await at('#copyState:not(:empty)').waitFor();
+    console.log('Clipboard action',await at('#copyState').innerText());
+    assert.match(await at('#copyState').innerText(),/Copied|Ctrl\+C/);
+    const downloading=page.waitForEvent('download');
+    await click('#download');
+    const download=await downloading;
+    assert.ok(download.suggestedFilename().endsWith('.md'));
+    assert.equal(fs.readFileSync(await download.path(),'utf8'),expected);
+    await page.keyboard.press('Escape');
+    await click('#clear');
+    await audit('empty');
+    assert.equal(await at('.change').count(),0);
+    await picker('#file0',upload('{'));
+    await at('#error0:not(:empty)').waitFor();
+    assert.match(await at('#error0').innerText(),/JSON/);
+    await click('#zh');
+    assert.match(await at('#error0').innerText(),/无效/);
+    await audit('invalid JSON');
+    await click('#en');
+    await picker('#file0',upload(sample('1.2.0',true)));
+    await at('#source0').getByText(/example.synthetic/).waitFor();
+    assert.equal(await at('.change').count(),0);
+    const folder=path.join(dir,'sample');
+    fs.mkdirSync(path.join(folder,'extension'),{recursive:true});
+    fs.writeFileSync(path.join(folder,'extension','package.json'),sample('2.0.0',false));
+    fs.writeFileSync(path.join(folder,'ignore.js'),'unused');
+    await picker('#folder1',folder);
+    await at('.change').first().waitFor();
+    assert.equal(await at('.change').count(),2);
+    assert.equal(await at('img[src=x]').count(),0);
+    assert.equal(await at('#error0').innerText(),'');
+    assert.equal(fs.readFileSync(path.join(folder,'extension','package.json'),'utf8'),sample('2.0.0',false));
+    await at('.line').first().focus();
+    await page.keyboard.press('Space');
+    assert.ok(await at('.detail').isVisible());
+    assert.ok((await at('.detail').innerText()).includes('<img src=x>'));
+    await page.keyboard.press('Enter');
+    assert.equal(await at('.detail').count(),0);
+    await at('#kind').selectOption('removed');
+    assert.equal(await at('.change').count(),0);
+    await click('#reset');
+    await at('#search').fill('sample.行');
+    assert.equal(await at('.change').count(),1);
+    await click('#zh');
+    assert.equal(await at('#search').inputValue(),'sample.行');
+    await click('#en');
+    await picker('#file0',upload(sample('2.0.0',false)));
+    await at('#empty').waitFor();
+    assert.match(await at('#empty').innerText(),/no changes/i);
+    await picker('#file1',upload('[]'));
+    await at('#error1:not(:empty)').waitFor();
+    assert.ok(await at('#export').isDisabled());
+    await click('#sample');
+    await at('.change').first().waitFor();
+    await picker('#file0',upload(sample('1.1.0',true)));
+    await at('#source0').getByText(/example.synthetic/).waitFor();
+    assert.equal(await at('.change').count(),0,'must not mix sample and selected files');
+    const other=JSON.parse(sample('0.5.0',true));
+    other.name='unrelated';
+    other.contributes.commands=Array.from({length:80},(_,i)=>({command:'long.'+'x'.repeat(130)+i,title:'很长的标题'.repeat(30)}));
+    await picker('#file1',upload(JSON.stringify(other)));
+    await at('#alerts').getByText(/Different extension/).waitFor();
+    assert.equal(await at('.change').count(),60);
+    await click('#more');
+    assert.equal(await at('.change').count(),81);
+    await layout(page);
+    await click('#export');
+    assert.ok((await at('#summary').inputValue()).includes('81 / 81'));
+    await page.keyboard.press('Escape');
+    await click('#sample');
+    await page.evaluate(()=>scrollTo(0,0));
+    await at('#search').fill('missing-search-term');
+    await click('#reset');
+    await layout(page);
+    for(const width of [960,1280,1440]){
+      await page.setViewportSize({width,height:850});
+      for(const button of ['#zh','#en']){await click(button);await layout(page);}
+    }
+    await click('#zh');
+    await page.close();
+    const again=await ctx.newPage();
+    await again.goto(url);
+    assert.equal(await again.locator('html').getAttribute('lang'),'zh-CN');
+    await again.locator('#en').click();
+    await again.reload();
+    assert.equal(await again.locator('html').getAttribute('lang'),'en');
+    await ctx.close();
+    for(const factor of [1.25,2]){
+      // Only the fresh test profile receives a zoom preference.
+      const profile=fs.mkdtempSync(path.join(dir,'desktop-'));
+      fs.mkdirSync(path.join(profile,'Default'));
+      fs.writeFileSync(path.join(profile,'Default','Preferences'),JSON.stringify({
+        partition:{default_zoom_level:{x:Math.log(factor)/Math.log(1.2)}}
+      }));
+      const zoom=await chromium.launchPersistentContext(profile,{
+        channel,headless:true,offline:true,viewport:{width:1440,height:900}});
+      try{
+      await zoom.addInitScript(()=>{Object.defineProperty(window,'localStorage',{get(){throw new Error('unavailable');}});});
+      const p=zoom.pages()[0];
+      p.setDefaultTimeout(7500);
+      p.on('pageerror',e=>errors.push(e.message));
+      await p.goto(url);
+      const metrics=await p.evaluate(()=>[devicePixelRatio,innerWidth]);
+      console.log('Desktop zoom',factor,metrics);
+      assert.ok(Math.abs(metrics[0]-factor)<.01 && Math.abs(metrics[1]-1440/factor)<2);
+      assert.equal(await p.locator('html').getAttribute('lang'),'en');
+      await layout(p);
+      await p.locator('#zh').click();
+      assert.equal(await p.locator('html').getAttribute('lang'),'zh-CN');
+      await layout(p);
+      await p.locator('#export').click();
+      assert.ok(await p.locator('#summary').inputValue());
+      await layout(p);
+      await p.keyboard.press('Escape');
+      await p.setViewportSize({width:960,height:820});
+      await layout(p);
+      await p.locator('.line').first().click();
+      await layout(p);
+      await p.reload();
+      assert.equal(await p.locator('html').getAttribute('lang'),'en');
+      }finally{await zoom.close();}
+    }
+    assert.deepEqual(errors,[]);
+    console.log('PASS offline, language, sample, keyboard, folders, filters, Markdown, recovery, desktop zoom geometry');
+  }finally{await browser.close();}
+}
+run().catch(e=>{console.error(e,errors);process.exitCode=1;}).finally(()=>fs.rmSync(dir,{recursive:true,force:true}));

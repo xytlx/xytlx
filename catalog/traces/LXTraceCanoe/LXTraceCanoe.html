@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXTraceCanoe</title>
+<style>:root{
+  color-scheme:light;--ink:#152f32;--muted:#54696d;--teal:#006b59;--dark:#073e38;--mint:#e0f5ed;
+  --line:#dce6e4;--soft:#f5f8f7;--amber:#884400;
+  --mono:"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+  font:14px/1.5 "Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);background:#f7faf9;scrollbar-color:#9bb4ae transparent;caret-color:var(--teal);
+}
+*{box-sizing:border-box}
+::selection{background:#b4efdd;color:#102b2b}
+body,h1,h2,h3,p{margin:0}
+body{container-type:inline-size}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{
+  min-height:38px;border:1px solid #cad9d6;border-radius:8px;background:white;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;padding:0 14px;
+  transition:background-color .14s,border-color .14s,color .14s
+}
+button:hover,select:hover{background:#f0f7f5;border-color:#84a9a1}
+button:disabled,select:disabled{cursor:default;opacity:.56}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.skip:focus-visible{
+ outline:3px solid #127fbb;outline-offset:2px;z-index:3
+}
+svg{display:block;flex:none}
+.plain{border-color:transparent;background:transparent;color:var(--muted);padding:0 9px}
+.plain:hover{color:var(--teal);border-color:transparent;background:#e8f3ef}
+.primary{background:#016b59;color:white;border-color:#016b59}
+.primary:hover{background:#004f43;border-color:#004f43}
+.skip{position:absolute;top:-90px;background:white;padding:10px}
+.skip:focus{top:10px;left:10px;z-index:8}
+.wrap{width:calc(100% - 7.2%);max-width:1580px;margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.brand,.local,.langs,.title,.tools,.actions,.riverhead,#legend,#legend span,.riverhead h2,.filter,.tabs,.selects,.pathHead,.find,footer,footer div,#source,.op,.tag,.issue,#preview div,.pager,.pointers,.steps{display:flex;align-items:center}
+.bar{height:72px;gap:18px}
+.brand{gap:11px;font-size:21px;font-weight:700;letter-spacing:-.65px}
+.brand svg{width:37px;height:37px}
+.local{color:var(--teal);font-size:13px;font-weight:550;gap:7px;padding-left:19px;border-left:1px solid var(--line)}
+.grow{flex:1}
+.langs{padding:3px;background:#edf3f1;border-radius:9px;gap:2px}
+.langs button{font-size:13px;border:0;min-height:30px;border-radius:6px;padding:0 13px;color:#506562;background:transparent}
+.langs button[aria-pressed=true]{color:#075b4d;background:white;box-shadow:0 1px 4px #173b3526}
+.langs button:hover{color:#002c27}
+.tools{justify-content:space-between;gap:14px;flex-wrap:wrap;padding:25px 0 21px}
+.title{gap:14px;flex-wrap:wrap}
+h1{font-size:29px;line-height:1.23;font-weight:650;letter-spacing:-.85px}
+#source{font-weight:600;font-size:12.5px;gap:5px;background:#e7efed;color:#3e5e59;padding:4px 9px;border-radius:6px}
+#source svg{width:15px}
+.actions{gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.actions button{min-height:41px;padding:0 16px}
+#notice:not(:empty),#inputError:not(:empty){background:#e2f5eb;color:#094f40;border-radius:7px;padding:10px 15px;margin-bottom:14px}
+#notice.warn:not(:empty),#inputError:not(:empty){background:#fff1d8;color:#743700}
+.river{background:#073f39;color:white;border-radius:14px;padding:20px 25px 14px;
+ background-image:linear-gradient(108deg,#073e38,#083b37 50%,#052f30);position:relative}
+.riverhead{gap:16px;flex-wrap:wrap}
+h2{font-size:17px;font-weight:650;letter-spacing:-.2px}
+.riverhead h2{gap:10px;font-size:18px}
+.riverhead h2 svg{color:#76efc9;width:22px;height:22px}
+#stats{font-size:13.5px;color:#c4e3da;word-spacing:2px;font-variant-numeric:tabular-nums}
+#legend{margin-left:auto;gap:19px;flex-wrap:wrap;color:#e1f2ec;font-size:12.5px}
+#legend span{gap:8px}
+#chart{position:relative;padding:14px 8px 0 80px;min-height:135px}
+#chart p{padding-top:32px;color:#cfede3}
+.lanes{position:absolute;top:14px;left:0;font-size:13px;color:#c3ddd6}
+.lanes span{position:absolute;white-space:nowrap;transform:translateY(-50%)}
+.plot{position:relative;height:122px}
+.guide,.flow,.rails,.dot{position:absolute}
+.rails{inset:15px 0 auto;height:69px;border-block:1px dashed #ffffff29}
+.rails:before{content:"";position:absolute;left:0;right:0;top:33px;border-top:1px dashed #ffffff29}
+.guide{height:88px;border-left:1px dotted #b1e5db3d;top:6px}
+.guide span{position:absolute;bottom:-26px;transform:translateX(-50%);font:12px var(--mono);color:#bcded4}
+.flow{width:100%;height:100px;left:0;top:0}
+.dot{background:transparent;min-height:28px;width:28px;padding:0;transform:translate(-50%,-50%);border:0;border-radius:50%}
+.dot.dim{opacity:.39}
+.dot:hover,.dot.picked,.dot:focus-visible{background:#faffff33;outline:1px solid #b0ffeb;opacity:1}
+.marker{display:block;width:10px;height:10px;border-radius:50%;background:#72edc4;flex:none}
+.dot .marker{width:12px;height:12px;box-shadow:0 0 0 3px #073d38}
+.marker.denied{background:#ffc062;border-radius:2px;transform:rotate(45deg)}
+.marker.failed{background:#ff9079;border-radius:2px}
+.marker.missing{background:#083b37;border:2px solid #edf6f3}
+.marker.returned{background:#bcbaff}
+.marker.ambiguous{background:#ffaed7;border-radius:1px}
+.steps{justify-content:flex-end;gap:10px;font-size:12px;color:white}
+.steps button{background:transparent;color:white;border-color:#6bada1;min-height:28px;padding:0 6px}
+#riverPrev svg{transform:rotate(180deg)}
+.workspace{display:grid;grid-template-columns:clamp(260px,22.6%,350px) minmax(0,1fr);gap:20px;margin-top:21px;align-items:start}
+aside,.ledger{background:white;border-radius:13px;border:1px solid var(--line);min-width:0}
+aside{padding:0 13px 14px;position:sticky;top:12px}
+.pathHead{gap:9px;padding:0 4px 0 6px;height:62px}
+.pasteHead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.end{margin-left:auto;color:var(--teal);font-size:13px;gap:5px;padding:0 3px}
+.find{height:39px;gap:8px;padding:0 11px;border:1px solid #cad9d6;border-radius:8px;margin:0 3px 12px;color:var(--muted)}
+.find:focus-within{outline:2px solid #127fbb}
+.find input{border:0;outline:0;color:var(--ink);background:none;min-width:0;width:100%}
+.find input::placeholder{color:#617575}
+#paths{overflow:auto;max-height:max(220px,calc(100vh - 165px));scrollbar-width:thin;padding:3px}
+#paths button{width:100%;min-height:41px;justify-content:flex-start;gap:10px;border:0;outline-offset:-2px;padding:6px 11px}
+.path,.all{background:white}
+.path bdi,.filename bdi{overflow:hidden;text-overflow:ellipsis;white-space:pre}
+.path bdi{font:13px/1.6 var(--mono);color:#304949}
+#paths b,.tabs span{margin-left:auto;font-weight:600;font-size:12px;color:#506563;font-variant-numeric:tabular-nums}
+#paths button[aria-pressed=true]{background:var(--mint);color:#025e4b}
+#paths button[aria-pressed=true] b{color:#025e4b}
+#paths button[aria-pressed=true] bdi{font-weight:600;color:#025e4b}
+.path svg{color:#647e7a}
+.path.code svg{color:#346d9c}
+.path.lock svg{color:#b25b09}
+.path.image svg{color:#8860ac}
+.filter{justify-content:space-between;gap:12px;padding:0 21px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tabs{gap:23px}
+.tabs button{min-height:62px;border:0;background:none;position:relative;border-radius:0;padding:0;color:var(--muted);font-size:14px}
+.tabs button:hover,.tabs button[aria-pressed=true]{color:var(--teal)}
+.tabs span{background:#eff3f2;border-radius:6px;padding:1px 6px;min-width:21px}
+.tabs button[aria-pressed=true] span{background:#d9f4e9;color:#00604e}
+.tabs button[aria-pressed=true]:after{content:"";background:var(--teal);height:3px;position:absolute;inset:auto 0 -1px}
+#unknown span{color:#83430a;background:#fff1d7}
+.selects{gap:8px}
+select{font-weight:500;font-size:13px;min-height:34px;padding:4px 9px}
+.cols{display:grid;grid-template-columns:1fr 1.1fr minmax(0,2.5fr) 1.2fr 1.25fr .9fr 16px;align-items:center;
+  gap:12px;padding:0 22px;text-align:left}
+.heads{height:39px;background:#f6f9f8;color:var(--muted);font-weight:600;font-size:12.5px}
+.entry,.issue{border-top:1px solid #e5ecea}
+.call{min-height:52px;border:0;border-radius:0;width:100%;font-weight:400;outline-offset:-3px}
+.call:focus-visible{position:relative;outline-offset:-3px}
+.entry:last-child button{border-radius:0 0 12px 12px}
+.call>svg{color:#597370}
+.at,.line{font:13px var(--mono);color:#4b6365}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:1px 3px;overflow-wrap:anywhere}
+.line i{font-style:normal;color:#516d68}
+.op{gap:7px;font-size:13.5px;font-weight:600;color:#006955}
+.edit .op,.patch .op,.write .op{color:#4757a0}
+.unknown .op{color:var(--amber)}
+.filename{display:flex;align-items:center;gap:4px;min-width:0;text-align:left}
+.filename bdi,.full{font:14px/1.55 var(--mono)}
+.filename b{font-size:12px;color:var(--teal)}
+.provider{font-size:13.5px;color:#41595b}
+.tag{width:max-content;gap:4px;font-weight:600;font-size:12px;line-height:1.6;padding:2px 8px;border-radius:6px}
+.tag svg{stroke-width:2.2}
+.tag.success{background:#e1f6ed;color:#006547}
+.tag.denied,.tag.ambiguous{background:#fff0d5;color:#884400}
+.tag.failed{background:#ffe9e5;color:#9f3520}
+.tag.returned{background:#efeefe;color:#494384}
+.tag.missing{background:#eef2f3;color:#43535c}
+.expanded .call{background:#eaf6f2;border-radius:0!important}
+.detail{padding:15px 22px 21px;background:#f4faf8}
+.full bdi{display:block;overflow-wrap:anywhere;white-space:pre-wrap}
+.pointers{gap:22px;margin-top:12px;flex-wrap:wrap}
+.pointers>div{display:grid;gap:3px 13px;grid-template-columns:auto 1fr}
+.pointers small{grid-column:1/-1;color:var(--muted);font-size:13px}
+.pointers>svg{color:#688882}
+.pointers strong{font-weight:600}
+.pointers span:not(.tag){color:var(--teal);font-weight:600}
+.explain{margin-left:auto}
+.pager:not(:empty){justify-content:center;padding:13px;gap:12px}
+.issue{min-height:50px;padding:8px 20px;gap:12px}
+.issue svg{color:#995609}
+.empty{display:flex;justify-content:center;align-items:center;min-height:100px;padding:12px;color:var(--muted)}
+footer{justify-content:space-between;font-size:13px;color:var(--muted);padding:18px 0 28px;gap:14px;flex-wrap:wrap}
+footer div{gap:8px}
+dialog{width:min(530px,92%);border:none;background:white;color:var(--ink);padding:26px;border-radius:16px;box-shadow:0 20px 70px #05252224}
+dialog::backdrop{background:#072c2b73}
+dialog h2{font-size:22px}
+dialog h3{margin-top:18px;font-size:15px}
+dialog p{color:var(--muted);line-height:1.65;margin:8px 0 14px}
+dialog .actions{margin-top:20px}
+textarea{width:100%;resize:vertical;min-height:90px;border:1px solid #99b6b1;border-radius:8px;padding:12px;-webkit-text-security:disc;font:14px/1.45 var(--mono);word-break:break-all}
+#preview{padding:16px;background:#f5f9f7;border-radius:9px}
+#preview div{gap:12px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+#preview code{font-family:var(--mono)}
+#preview .tag{margin-left:auto}
+@container (max-width:1250px){
+ .wrap{width:95%}.workspace{gap:14px;grid-template-columns:250px minmax(0,1fr)}
+ .cols{grid-template-columns:83px 88px minmax(0,1fr) 92px 101px 62px 15px;gap:8px;padding:0 14px}
+ .filter{padding:0 13px}.tabs{gap:14px}
+ .tabs button{font-size:13px;gap:5px}
+ select{font-size:12px;padding:4px}
+ #legend{gap:12px}
+}
+@container (max-width:1030px){
+ .bar{gap:10px}.workspace{grid-template-columns:227px minmax(0,1fr)}
+ .filter{gap:8px;padding-bottom:9px}.tabs button{min-height:45px}
+ .cols{grid-template-columns:73px 81px minmax(0,1fr) 78px 92px 51px 14px;gap:6px;padding:0 10px}
+ .filename bdi,.provider,.op,.at,.line,.path bdi{font-size:12px}
+ .line{column-gap:1px}.tag{padding:2px 5px}.op{gap:4px}
+ .riverhead{gap:8px 12px}#legend{margin:0;gap:10px}
+ #stats{word-spacing:0}.river{padding-inline:18px}
+ .title{gap:9px}h1{font-size:25px}
+ .actions button{padding:0 12px}
+}
+@container (max-width:900px){
+ .workspace{grid-template-columns:1fr}.bar,.actions,.tabs,.selects{flex-wrap:wrap}
+ .bar{padding-block:11px;height:auto}.tools{padding-top:15px}
+ .local{display:none}aside{position:static}#paths{max-height:154px}
+ .filter{padding-block:6px}#legend{width:100%}
+ .pathHead{height:47px}.heads{height:35px}
+}
+@container (max-width:650px){
+ .cols{grid-template-columns:1fr 1fr 1fr 18px;gap:6px 10px;min-height:78px}
+ .heads{display:none}.call>svg{grid-area:1/4}.call .tag{grid-area:1/3}.filename{grid-area:2/1/3/-1}
+ .line{grid-area:3/2}.call{padding:10px}
+ .explain{margin-left:0}.brand{font-size:18px}
+ .actions button{padding:0 9px;font-size:13px}.actions{gap:5px}
+ #chart{padding-left:56px;padding-right:16px}.river{padding-inline:12px}
+ .lanes{font-size:12px}.guide span{font-size:10px}.tabs{gap:9px}
+ .pointers{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){button,select{transition:none}}
+@supports not (-webkit-text-security:disc){
+  #input,#input::selection{color:transparent}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#timeline" data-t="skip"></a>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#073f39"/>
+  <path fill="#62ebc4" d="M6 26Q30 34 58 19Q50 39 30 40Q14 40 6 26Z"/>
+  <path stroke="white" stroke-width="4" stroke-linecap="round" d="m20 40 21-28"/>
+  <path fill="white" d="M24 30Q28 30 28 34L17 50Q9 51 10 44Z"/>
+  <path stroke="#62ebc4" stroke-width="3.8" fill="none" stroke-linecap="round" d="M26 49c11-7 15 4 27-6"/>
+</svg>
+</span>LXTraceCanoe</div>
+    <span class="local" data-t="local" data-i="shield"></span>
+    <div class="grow"></div>
+    <button id="help" class="plain" data-i="help" data-t="help"></button>
+    <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="tools">
+    <div class="title"><h1 data-t="title"></h1><span id="source"></span></div>
+    <div class="actions">
+      <button id="export" data-i="download" data-t="export"></button>
+      <button id="paste" data-i="paste" data-t="paste"></button>
+      <button class="primary" id="open" data-i="open" data-t="open"></button>
+      <input id="file" type="file" accept=".jsonl,.ndjson" hidden>
+    </div>
+  </div>
+  <div id="notice" role="status"></div>
+  <section class="river" aria-labelledby="riverTitle">
+    <div class="riverhead"><h2 id="riverTitle" data-i="wave" data-t="river"></h2><span id="stats"></span><div id="legend"></div></div>
+    <div id="chart"></div>
+    <div id="chartTip" role="status"></div>
+  </section>
+  <div class="workspace">
+    <aside aria-labelledby="pathTitle">
+      <div class="pathHead"><h2 id="pathTitle" data-t="paths"></h2>
+        <button class="plain end" id="reset" data-i="reset" data-t="reset"></button>
+      </div>
+      <label class="find"><span id="findIcon"></span><input type="search" id="search" spellcheck="false" autocomplete="off"></label>
+      <div id="paths"></div>
+    </aside>
+    <section class="ledger" aria-label="Timeline" id="ledger">
+      <div class="filter">
+        <div class="tabs"><button id="timeline"></button><button id="unknown"></button><button id="issues"></button></div>
+        <div class="selects"><select id="providers"></select><select id="outcomes"></select></div>
+      </div>
+      <div id="rows"></div>
+      <div class="pager" id="pager"></div>
+    </section>
+  </div>
+  <footer><span data-t="scope"></span>
+    <div><button id="sample" class="plain" data-i="flask" data-t="sample"></button>
+      <button id="clear" class="plain" data-i="clear" data-t="clear"></button></div>
+  </footer>
+</main>
+<dialog id="importBox" aria-labelledby="importTitle">
+  <div class="pasteHead"><h2 id="importTitle" data-t="pasteTitle"></h2>
+    <div class="langs"><button lang="en">English</button><button lang="zh-CN">简体中文</button></div>
+  </div><p data-t="pasteHint"></p>
+  <textarea id="input" rows="7" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+  <div id="inputError" role="alert"></div>
+  <div class="actions"><button data-close data-t="cancel"></button><button class="primary" id="analyze" data-t="analyze"></button></div>
+</dialog>
+<dialog id="helpBox" aria-labelledby="helpTitle">
+  <h2 id="helpTitle" data-t="help"></h2><div id="guide"></div>
+  <div class="actions"><button class="primary" data-close data-t="close"></button></div>
+</dialog>
+<dialog id="shareBox" aria-labelledby="shareTitle">
+  <h2 id="shareTitle" data-t="export"></h2><p data-t="shareHint"></p>
+  <div id="preview"></div><p data-t="shareNote"></p>
+  <div class="actions"><button data-close data-t="cancel"></button><button class="primary" id="save" data-i="download" data-t="save"></button></div>
+</dialog>
+<script>'use strict';
+
+// Only safe, typed observations leave the importer. IDs live in the pairing map.
+const Trace = (() => {
+  const limit = 16 * 1024 * 1024;
+  const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const validId = x => typeof x === 'string' && x.trim() && x.length <= 512;
+  const json = x => { try { return typeof x === 'string' ? JSON.parse(x) : x; } catch { return null; } };
+  const pathOk = s => typeof s === 'string' && s.length <= 4096 && s.trim() &&
+    !/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/.test(s) &&
+    !/^(?:[a-z][a-z0-9+.-]*:\/\/|data:|javascript:|blob:)/i.test(s.trimStart());
+  function stamp(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(s)) return null;
+    return Number.isFinite(Date.parse(s)) ? new Date(s).toISOString() : null;
+  }
+
+  // A literal patch envelope only. Shell scripts and hunk text are never searched.
+  function patch(input) {
+    if (typeof input !== 'string') return [];
+    const lines = input.trim().split(/\r?\n/);
+    if (lines.pop() !== '*** End Patch' || lines[0] !== '*** Begin Patch') return [];
+    const files = new Set();
+    let allowMove = false;
+    for (let i=1; i<lines.length; i++) {
+      const m = /^\*\*\* (Add File|Update File|Delete File|Move to): (.+)$/.exec(lines[i]);
+      if (m) {
+        if (!pathOk(m[2]) || (m[1] === 'Move to' && !allowMove)) return [];
+        files.add(m[2]);
+        allowMove = m[1] === 'Update File';
+      } else {
+        if (!files.size || (lines[i].startsWith('***') && lines[i] !== '*** End of File')) return [];
+        allowMove = false;
+      }
+    }
+    return [...files];
+  }
+  const tools = new Map([['Read','read'],['Edit','edit'],['MultiEdit','edit'],['Write','write'],['NotebookEdit','edit']]);
+  function operation(b) {
+    let op, path;
+    if (b.type === 'tool_use') {
+      op = tools.get(b.name);
+      path = b.name === 'NotebookEdit' ? b.input?.notebook_path : b.input?.file_path;
+    } else if (b.name === 'apply_patch') {
+      const args = json(b.arguments);
+      const paths = patch(b.type === 'custom_tool_call' ? b.input : args?.input ?? args?.patch);
+      if (paths.length) return {op:'patch',paths};
+    } else if (b.type === 'function_call') {
+      const args = json(b.arguments);
+      if (b.name === 'view_image') { op = 'view'; path = args?.path; }
+      if (b.name === 'read_file') { op = 'read'; path = args?.absolute_path ?? args?.path; }
+    }
+    if (op && pathOk(path)) return {op,paths:[path]};
+    return {op:'unknown', paths:[], reason: op || b.name === 'apply_patch' ? 'noPath' : 'unsupported'};
+  }
+
+  function denied(text) {
+    if (typeof text !== 'string') return false;
+    const head = text.slice(0,320).trim().replace(/^<tool_use_error>\s*/i,'').replace(/^error:\s*/i,'');
+    return /^(?:EACCES\b|EPERM\b|permission denied|access denied|denied\b|blocked by |user (?:denied|rejected|declined)|the user (?:doesn't want to proceed|rejected|denied)|permission to .{1,160} has been denied|exec_command failed: .*?denied)/i.test(head)
+      || /^PreToolUse[^\n]{0,200}(?:blocking error|blocked|denied)/i.test(head)
+      || /^(?:(?:读取|写入|访问)?权限被拒绝|拒绝访问|用户拒绝|操作被拒绝)/.test(head);
+  }
+  function outcome(b) {
+    const claude = b.type === 'tool_result';
+    const data = claude ? b.content : b.output;
+    const text = (typeof data === 'string' ? data : Array.isArray(data) ? data[0]?.text : '') || '';
+    const denial = denied(text);
+    if (claude) {
+      if (b.is_error === true) return denial ? 'denied' : 'failed';
+      return b.is_error === false || (b.is_error == null && data != null) ? 'success' : 'returned';
+    }
+    if (b.status === 'denied' || b.status === 'rejected') return 'denied';
+    if (b.status === 'failed' || b.is_error === true) return denial ? 'denied' : 'failed';
+    const envelope = json(data);
+    const code = envelope?.metadata?.exit_code;
+    if (Number.isInteger(code)) return code === 0 ? 'success' : denied(envelope.output) ? 'denied' : 'failed';
+    if (denial) return 'denied';
+    if (b.status === 'success' || b.success === true) return 'success';
+    if (b.success === false) return 'failed';
+    return 'returned';
+  }
+
+  function parse(raw) {
+    if (typeof raw !== 'string' || raw.includes('\0')) throw Error('binary');
+    if (raw.length > limit || new TextEncoder().encode(raw).length > limit) throw Error('large');
+    const calls = [], issues = [], paths = new Map(), groups = new Map();
+    let lines = 0, count = 0, codexSession = '';
+    function issue(kind,line) { issues.push({kind,line}); }
+    function record(source,family,session,b,id,isRequest,line,time) {
+      if (++count > 50000) throw Error('large');
+      const entry = isRequest ? {source,line,time,...operation(b),result:null,resultTime:null,state:'missing'} :
+        {line,time,state:outcome(b)};
+      if (isRequest) {
+        calls.push(entry);
+        for (const file of entry.paths) paths.set(file,(paths.get(file) || 0)+1);
+      }
+      if (!validId(id) || (session !== '' && !validId(session))) {
+        if (isRequest) entry.state = 'ambiguous';
+        return issue('badId',line);
+      }
+      const key = JSON.stringify([source,family,session,id]);
+      if (!groups.has(key)) groups.set(key,{requests:[],results:[]});
+      groups.get(key)[isRequest?'requests':'results'].push(entry);
+    }
+
+    for (const match of raw.matchAll(/[^\n]*(?:\n|$)/g)) {
+      if (!match[0]) break;
+      if (++lines > 200000) throw Error('large');
+      const row = match[0].trim();
+      if (!row) continue;
+      const item = json(row);
+      if (!object(item)) { issue('badLine',lines); continue; }
+      const time = stamp(item.timestamp);
+      const {type, message, payload} = item;
+      if (type === 'assistant' || type === 'user') {
+        if ((message?.role != null && message.role !== type) || !Array.isArray(message?.content)) continue;
+        for (const b of message.content) {
+          const request = type === 'assistant';
+          if (b?.type !== (request?'tool_use':'tool_result')) continue;
+          record('Claude Code','tool',item.sessionId ?? '',b,request?b.id:b.tool_use_id,request,lines,time);
+        }
+      } else if (type === 'session_meta') {
+        codexSession = payload?.id ?? '';
+      } else if (type === 'response_item' && object(payload)) {
+        const m = /^(function_call|custom_tool_call)(_output)?$/.exec(typeof payload.type === 'string' ? payload.type : '');
+        if (m) record('Codex',m[1],item.session_id ?? codexSession,payload,payload.call_id,!m[2],lines,time);
+      }
+    }
+
+    // Resolve after the entire input so later collisions invalidate earlier matches.
+    for (const {requests,results} of groups.values()) {
+      if (!requests.length) {
+        for (const r of results) issue('orphan',r.line);
+      } else if (requests.length > 1 || results.length > 1) {
+        for (const c of requests) c.state = 'ambiguous';
+        for (const r of [...requests,...results]) issue('duplicate',r.line);
+      } else if (results.length) {
+        const [r] = results;
+        Object.assign(requests[0],{result:r.line,resultTime:r.time,state:r.state});
+      }
+    }
+    issues.sort((a,b)=>a.line-b.line);
+    return {calls,issues,paths,lines};
+  }
+
+  // Closed schema. Neither input keys nor free text become report fields.
+  function redact(calls) {
+    const names = new Map();
+    return calls.map(c=>({
+      source:c.source, operation:c.op, outcome:c.state,
+      files:c.paths.map(p=>{
+        if (!names.has(p)) names.set(p,'F'+String(names.size+1).padStart(3,'0'));
+        return names.get(p);
+      })
+    }));
+  }
+  return {parse,redact,limit};
+})();
+if (typeof module !== 'undefined') module.exports = Trace;
+</script>
+<script>// A synthetic mixed trace. The demo uses exactly the same importer as local files.
+function sampleLog() {
+  const files=['src/auth/session.ts','src/auth/token.ts','config/auth.json','.env.local',
+    'src/api/session.ts','tests/auth.test.ts','docs/auth.md','assets/login.png','README.md'];
+  const run=[
+    ['Read',0],['Read',1],['Edit',0],['Read',3,'denied'],['apply_patch',2],
+    ['Bash'],['Read',4],['Edit',0,'failed'],['Edit',0],['Read',5],
+    ['view_image',7,'returned'],['Write',5],['Read',2],['exec_command'],['Read',8],
+    ['Read',0],['Edit',0,'denied'],['Write',6],['Read',6],['Read',4],
+    ['apply_patch',4],['Write',5],['Read',1,'missing'],['Edit',0]
+  ];
+  const rows=[];
+  const time=i=>new Date(Date.UTC(2026,8,14,9,41,2+i*8)).toISOString();
+  for (const [i,[name,index,state='success']] of run.entries()) {
+    const id='demo-'+i,file_path=files[index],timestamp=time(i);
+    const resultTime=new Date(Date.parse(timestamp)+1500).toISOString();
+    if (name === 'apply_patch' || name === 'view_image' || name === 'exec_command') {
+      const patch=name==='apply_patch';
+      const type=patch?'custom_tool_call':'function_call';
+      const args=patch?{input:'*** Begin Patch\n*** Update File: '+file_path+'\n@@\n-old\n+new\n*** End Patch'}:
+        {arguments:JSON.stringify(name==='view_image'?{path:file_path}:{})};
+      rows.push({timestamp,type:'response_item',payload:{type,name,call_id:id,...args}},
+        {timestamp:resultTime,type:'response_item',payload:{type:type+'_output',call_id:id,
+          output:state==='returned'?'':JSON.stringify({metadata:{exit_code:0}})}});
+    } else {
+      rows.push({timestamp,type:'assistant',message:{role:'assistant',content:[{type:'tool_use',name,id,input:{file_path}}]}});
+      if(state!=='missing') rows.push({timestamp:resultTime,type:'user',message:{role:'user',content:[
+        {type:'tool_result',tool_use_id:id,is_error:state!=='success',content:state==='denied'?'Permission denied':state}
+      ]}});
+    }
+  }
+  return rows.map(x=>JSON.stringify(x)).join('\n');
+}
+</script>
+<script>'use strict';
+(() => {
+const $=id=>document.getElementById(id);
+const words={
+ title:['File access trace','文件访问轨迹'], local:['Local only','仅本机处理'], help:['How it works','使用说明'],
+ skip:['Skip to timeline','跳到时间线'], demo:['Sample log','合成样例'], pasted:['Pasted log','粘贴的日志'],
+ loaded:['Local file','本地文件'], empty:['No log','未载入日志'],open:['Open JSONL','打开 JSONL'],paste:['Paste','粘贴'],
+ export:['Export redacted','脱敏导出'],river:['Event river','事件河流'],paths:['File paths','文件路径'],
+ all:['All paths','全部路径'],search:['Find a path','搜索路径'],reset:['Reset','重置'],timeline:['Timeline','时间线'],
+ unknown:['Unknown','未知操作'],issues:['Log issues','日志问题'],providers:['All sources','全部来源'],
+ outcomes:['All outcomes','全部结果'],time:['Time (UTC)','时间 (UTC)'],operation:['Operation','操作'],path:['File path','文件路径'],
+ source:['Source','来源'],outcome:['Outcome','结果'],lines:['Lines','行号'],success:['Success','成功'],
+ denied:['Denied','拒绝'],failed:['Failed','失败'],missing:['No result','无返回'],returned:['Returned','已返回'],
+ ambiguous:['Unclear ID','标识不明'],read:['Read','读取'],edit:['Edit','编辑'],write:['Write','写入'],patch:['Patch','补丁'],
+ view:['View','查看'],reads:['Reads','读取'],changes:['Changes','变更'],other:['Other','其他'],
+ scope:['Only explicit paths are shown. Shell commands stay unclassified.','仅列出明确路径。Shell 命令归入未知操作。'],
+ clear:['Clear log','清空日志'],sample:['Load sample','载入样例'],close:['Close','关闭'],cancel:['Cancel','取消'],
+ pasteTitle:['Paste JSONL','粘贴 JSONL'],pasteHint:['Paste one JSON object per line, up to 16 MiB. The input is masked and cleared when you close this window.','每行粘贴一个 JSON 对象，最多 16 MiB。输入内容会遮蔽，关闭此窗口后清空。'],
+ analyze:['Analyze log','分析日志'],save:['Save JSON','保存 JSON'],shareHint:['The full log report includes all calls, even those hidden by filters. It replaces paths with file aliases and leaves out IDs, times, line numbers, arguments and results.','报告包含全部调用，包括筛选隐藏的调用。路径会替换成文件代号，省略标识、时间、行号、参数和返回原文。'],
+ shareNote:['The sequence, sources, operations and outcomes remain visible. Review the JSON before sharing.','报告保留顺序、来源、操作和结果状态。分享前请检查 JSON。'],
+ preview:['First calls in report','报告开头的调用'],saved:['Download requested. Check your browser’s downloads.','已请求下载，请查看浏览器下载记录。'],
+ badLine:['Invalid JSON object','无效 JSON 对象'],badId:['Missing or invalid ID','标识缺失或无效'],duplicate:['Conflicting IDs. Pairing skipped.','标识冲突，已跳过配对。'],
+ orphan:['Result without a matching request','返回记录没有对应请求'],noPath:['No usable explicit path','缺少可用的明确路径'],
+ unsupported:['Unrecognized or indirect tool','未识别的工具或间接调用'],request:['Request','请求'],result:['Result','返回'],
+ line:['Line','行'],none:['No matches','没有匹配项'],noLog:['Open a JSONL file, paste a log or load the sample.','请打开 JSONL 文件、粘贴日志或载入样例。'],
+ noErrors:['No parsing or pairing issues found.','未发现解析或配对问题。'],noUnknown:['No unknown operations in this log.','此日志中没有未知操作。'],
+ next:['Next','下一页'],prev:['Previous','上一页'],more:['More paths','更多路径'],summary:['calls','次调用'],files:['paths','条路径'],rows:['lines','行'],
+ busy:['Reading locally…','正在本机读取…'],large:['Use a smaller log. Limits are 16 MiB, 200,000 lines and 50,000 tool events.','请缩小日志范围。最多 16 MiB、20 万行、5 万个工具事件。'],
+ binary:['Choose readable UTF-8 JSONL text. Binary and encoded files are unsupported.','请选择可读的 UTF-8 JSONL 文本。无法读取二进制或加密文件。'],
+ extension:['Choose a .jsonl or .ndjson file.','请选择 .jsonl 或 .ndjson 文件。'],invalid:['No tool events found. Check the JSONL format and try a Claude Code or Codex log.','未找到工具事件。请检查 JSONL 格式并尝试使用 Claude Code 或 Codex 日志。'],
+ readError:['Could not read the file. Choose a readable local file and try again.','无法读取文件，请选择可读的本地文件重试。'],
+ done:['Log loaded','已载入日志'],old:['The previous view is unchanged.','原视图已保留。'],note:['Review log issues for skipped lines.','请在日志问题中查看跳过的行。'],
+ noResult:['No paired return in this input.','该输入中没有配对的返回记录。'],
+ unclear:['The ID is missing or reused. No result assigned.','标识缺失或重复，无法分配返回。'],
+ returnedHint:['A result exists without a clear success or failure signal.','有返回记录，但缺少明确的成败信号。'],
+ pair:['Paired by call ID','按调用标识配对'],pointer:['Select a point to inspect its call. Positions follow request order.','选择节点查看调用。横向按请求出现顺序排列。'],
+ first:['Open a trace','打开轨迹'],g1:['Choose or paste one UTF-8 JSONL session. Claude Code assistant tool_use and user tool_result blocks and Codex rollout response_item function and custom calls are supported. Start with the synthetic sample to explore.','选择或粘贴单次会话的 UTF-8 JSONL。支持 Claude Code 的助手 tool_use 和用户 tool_result 块、Codex rollout 的 response_item 函数与自定义调用。可先体验合成样例。'],
+ second:['Follow a request','追踪请求'],g2:['Pick a file, then expand a row for its request and result lines. The river follows request order, even if results arrive first. Use the original 1-based line numbers in your own editor. A patch can reference several files.','选择文件后展开一行，核对请求与返回行号。河流按请求出现顺序排列，允许先收到返回。可在原编辑器按行号定位，首行为 1。一次补丁可能涉及多个文件。'],
+ third:['Read the evidence','理解记录'],g3:['Paths match exactly, including case. Unknown includes shell calls and missing paths. Returned means a result lacked a clear status. No result means no matching return was found. A recorded outcome cannot prove a filesystem change.','按完整路径精确分组，区分大小写。未知操作包含 Shell 调用和路径缺失。已返回表示没有明确成败信号，无返回表示未找到配对的返回。日志结果不能证明文件系统实际发生了变更。'],
+ fourth:['Keep logs private','保护日志隐私'],g4:['Nothing is executed or uploaded. Paths are visible on this screen. Only the language you choose is saved locally. Export replaces paths with aliases. Review the report before sharing.','程序不会执行或上传内容。此处显示路径，只有手动选择的语言会保存在本机。导出时路径替换为代号，分享前请检查报告。']
+};
+const key='LXTraceCanoe.locale';
+let zh=false;
+try { zh=localStorage.getItem(key)==='zh-CN'; } catch {}
+const t=k=>words[k][zh?1:0];
+const esc=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const glyph={
+ shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5z M8 12l3 3 5-6',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2l-2 2v1 M12 17h.01',
+ open:'M3 17V5h7l2 3h8v3 M3 19h16l3-8H6z',paste:'M9 5H5v16h14V5h-4 M9 3h6v4H9z M9 12h6m-6 4h5',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',wave:'M2 6q5-4 10 0t10 0M2 12q5-4 10 0t10 0M2 18q5-4 10 0t10 0',
+ reset:'M4 4v6h6 M4 10a8 8 0 1 1 1 7',find:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+ flask:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3 M8 15h8',
+ clear:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+ all:'M3 4h7l2 3h9v13H3z M3 11h18',file:'M6 2h8l5 5v15H6z M14 2v6h5 M9 13h7m-7 4h5',
+ read:'M2 12q10-15 20 0Q12 27 2 12 M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ edit:'m4 16 12-12 4 4L8 20l-5 1z M13 7l4 4',write:'M4 4h10l5 5v12H4z M14 4v6h5 M8 15h7m-3.5-3.5v7',
+ patch:'M7 3v10m-4-5h8m2 9h8',down:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',
+ success:'m5 12 5 5L20 7',denied:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M6 6l12 12',
+ failed:'M6 6l12 12M6 18 18 6',missing:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v6l3 1',
+ returned:'M20 5v10H4m5-5-5 5 5 5',ambiguous:'M12 3 2 20h20zM12 9v5m0 3h.01',
+ unknown:'M9 9a3 3 0 1 1 5 2l-2 2v1 M12 17h.01',
+ code:'m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+ image:'M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8h.1'
+};
+const icon=(k,w=17)=>`<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${glyph[k==='view'?'image':k]}"/></svg>`;
+const label=(i,text)=>icon(i)+esc(text);
+const options=['success','denied','failed','missing','returned','ambiguous'];
+let data,mode,paths,tab,selected,provider,state,expanded,page,shown,visible,notice='',error='',inputError='',busy=false;
+const perPage=60;
+const unknown=c=>c.op==='unknown';
+const group=c=>unknown(c)?2:['read','view'].includes(c.op)?0:1;
+const clock=time=>time?time.slice(11,19):'—';
+const stamp=time=>time?time.slice(0,10)+' '+time.slice(11,19)+' UTC':'—';
+function init(doc,kind) {
+  data=doc; mode=kind;
+  data.calls.forEach((c,i)=>c.index=i);
+  paths=[...doc.paths.keys()];
+  notice=error='';
+  reset();
+}
+function reset() {
+  tab='timeline'; selected=-1; state=provider=''; expanded=-1; page=0; shown=80;
+  $('search').value='';
+  render();
+}
+function message() {
+  const extra=error && data.calls.length?' '+t('old'):'';
+  $('notice').className=error?'warn':'';
+  $('notice').textContent=busy?t('busy'):error?t(error)+extra:notice?t(notice)+(notice==='done'&&data.issues.length?' '+t('note'):''):'';
+}
+function translate() {
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.title='LXTraceCanoe · '+t('title');
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    el.innerHTML=(el.dataset.i?icon(el.dataset.i):'')+esc(t(el.dataset.t));
+  });
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.lang===document.documentElement.lang));
+  $('inputError').textContent=inputError?t(inputError):'';
+  $('ledger').setAttribute('aria-label',t('timeline'));
+  $('search').placeholder=t('search');$('findIcon').innerHTML=icon('find');
+  for (const [id,k] of [['input','pasteTitle'],['search','search'],['providers','providers'],['outcomes','outcomes']])
+    $(id).setAttribute('aria-label',t(k));
+  $('guide').innerHTML=['first','second','third','fourth'].map((k,i)=>`<h3>${t(k)}</h3><p>${t('g'+(i+1))}</p>`).join('');
+}
+function switchLang(z) {
+  zh=z;
+  try {localStorage.setItem(key,z?'zh-CN':'en');} catch {}
+  const y=window.scrollY, pos=$('paths').scrollTop;
+  translate();render();$('paths').scrollTop=pos;window.scrollTo(0,y);
+}
+function render() {
+  message();
+  $('source').innerHTML=label(mode==='demo'?'flask':'file',t(mode));
+  $('clear').disabled=busy||mode==='empty';$('export').disabled=busy||!data.calls.length;
+  $('sample').disabled=busy||mode==='demo';
+  $('stats').textContent=`${data.calls.length} ${t('summary')}  ·  ${paths.length} ${t('files')}  ·  ${data.lines} ${t('rows')}`;
+  const q=$('search').value.toLowerCase();
+  const list=paths.map((path,i)=>({path,i})).filter(x=>x.path.toLowerCase().includes(q));
+  const known=data.calls.filter(c=>!unknown(c));
+  const counts={timeline:known.length,unknown:data.calls.length-known.length,issues:data.issues.length};
+  for(const [k,v] of Object.entries(counts)){
+    $(k).innerHTML=`${t(k)} <span>${v}</span>`;
+    $(k).setAttribute('aria-pressed',tab===k);
+  }
+  $('paths').innerHTML=`<button class="all" aria-pressed="${selected===-1 && !q && tab==='timeline'}" data-path="-1">${icon('all',18)}${t('all')}<b>${paths.length}</b></button>`+
+    list.slice(0,shown).map(({path,i})=>{
+      const kind=/\.env/i.test(path)?'lock':/\.(png|jpg|svg)$/i.test(path)?'image':/\.(tsx?|js|py|json)$/i.test(path)?'code':'file';
+      return `<button class="path ${kind}" aria-pressed="${selected===i}" data-path="${i}" title="${esc(path)}">${icon(kind,17)}<bdi dir="ltr">${esc(path)}</bdi><b>${data.paths.get(path)}</b></button>`;
+    }).join('')+(list.length>shown?`<button class="plain" id="more">${t('more')}</button>`:list.length?'':`<p class="empty">${t('none')}</p>`);
+  const sources=[...new Set(data.calls.map(c=>c.source))];
+  const opts=(title,values)=>`<option value="">${title}</option>`+values.map(v=>`<option value="${v}">${words[v]?t(v):v}</option>`).join('');
+  $('providers').innerHTML=opts(t('providers'),sources);$('providers').value=provider;
+  $('outcomes').innerHTML=opts(t('outcomes'),options);$('outcomes').value=state;
+  $('providers').disabled=$('outcomes').disabled=tab==='issues';
+  visible=tab==='issues'?data.issues:data.calls.filter(c=>
+    (tab==='unknown'?unknown(c):!unknown(c)&&(selected>=0?c.paths.includes(paths[selected]):!q||c.paths.some(p=>p.toLowerCase().includes(q)))) &&
+    (!provider||c.source===provider) && (!state||c.state===state));
+  if(visible.length!==counts[tab]) $(tab).querySelector('span').textContent=visible.length+' / '+counts[tab];
+  draw(); renderRows();
+}
+let riverPage=0,riverWidth=0;
+function draw(){
+  $('chartTip').textContent='';
+  const chart=$('chart');
+  const width=chart.clientWidth;
+  riverWidth=width;
+  const count=Math.max(5,Math.min(36,Math.floor((width-100)/30)));
+  if(expanded>=0) riverPage=Math.floor(expanded/count);
+  riverPage=Math.max(0,Math.min(Math.ceil(data.calls.length/count)-1,riverPage));
+  const slice=data.calls.slice(riverPage*count,(riverPage+1)*count);
+  const dim=selected!==-1 || $('search').value || state || provider || tab!=='timeline';
+  const active=new Set(visible.map(c=>c.index));
+  $('legend').innerHTML=options.filter(k=>data.calls.some(c=>c.state===k))
+    .map(k=>`<span><i class="marker ${k}"></i>${t(k)}</span>`).join('');
+  if(!slice.length){chart.innerHTML=`<p>${t('noLog')}</p>`;return;}
+  const pts=slice.map((c,i)=>({x:slice.length===1?50:3+i*94/(slice.length-1),y:15+group(c)*34,c}));
+  let d='';
+  pts.forEach(({x,y},i)=>{
+    if(!i){d=`M${x} ${y}`;return;}
+    const prev=pts[i-1], mid=(prev.x+x)/2;
+    d+=`C${mid} ${prev.y} ${mid} ${y} ${x} ${y}`;
+  });
+  const interval=Math.max(1,Math.ceil(pts.length/Math.max(2,Math.floor(width/148))));
+  const guides=pts.map(({x,c},i)=>{
+    if(i!==pts.length-1 && (i%interval || (i && pts.length-i<=interval/2)))return '';
+    return `<div class="guide" style="left:${x}%"><span>${c.time?clock(c.time):'L'+c.line}</span></div>`;
+  }).join('');
+  const marks=pts.map(({x,y,c})=>{
+    const title=`L${c.line} · ${t(c.op)} · ${t(c.state)}`;
+    return `<button style="left:${x}%;top:${y}px" class="dot ${c.state} ${dim&&!active.has(c.index)?'dim':''} ${expanded===c.index?'picked':''}" data-point="${c.index}" aria-label="${title}" title="${title}"><i class="marker ${c.state}"></i></button>`;
+  }).join('');
+  const flow=`<svg class="flow" preserveAspectRatio="none" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="${d}" fill="none" stroke="#46e6b1" opacity=".12" stroke-width="10" vector-effect="non-scaling-stroke"/>
+    <path d="${d}" fill="none" stroke="#62dfbe" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`;
+  const step=data.calls.length<=count?'':`<div class="steps"><button id="riverPrev" aria-label="${t('prev')}" ${riverPage===0?'disabled':''}>${icon('right')}</button>${riverPage+1} / ${Math.ceil(data.calls.length/count)}<button id="riverNext" aria-label="${t('next')}" ${(riverPage+1)*count>=data.calls.length?'disabled':''}>${icon('right')}</button></div>`;
+  chart.innerHTML=`<div class="lanes">${['reads','changes','other'].map((k,i)=>`<span style="top:${15+i*34}px">${t(k)}</span>`).join('')}</div>
+    <div class="plot" title="${t('pointer')}"><div class="rails"></div>${guides}${flow}${marks}</div>${step}`;
+}
+function status(c){
+  return `<span class="tag ${c.state}">${icon(c.state,14)}${t(c.state)}</span>`;
+}
+const lineLabel=n=>zh?'第 '+n+' 行':'Line '+n;
+function detail(c){
+  const why=c.state==='returned'?'returnedHint':c.state==='missing'?'noResult':c.state==='ambiguous'?'unclear':'pair';
+  const address=(k,line,time)=>`<div><strong>${t(k)}</strong><span>${line?lineLabel(line):'—'}</span><small>${stamp(time)}</small></div>`;
+  return `<div class="detail"><div class="full">${c.paths.map(p=>`<bdi dir="ltr">${esc(p)}</bdi>`).join('')||t(c.reason)}</div>
+    <div class="pointers">${address('request',c.line,c.time)}${icon('right')}${address('result',c.result,c.resultTime)}
+    <div class="explain">${status(c)}<small>${t(why)}</small></div></div></div>`;
+}
+function row(c){
+  const open=c.index===expanded;
+  return `<div class="entry${open?' expanded':''}"><button aria-expanded="${open}" class="call cols ${c.op} ${c.state}" data-id="${c.index}">
+    <span class="at">${clock(c.time)}</span><span class="op">${label(c.op,t(c.op))}</span>
+    <span class="filename">${c.paths.length?`<bdi dir="ltr">${esc(c.paths[0])}</bdi>`:t(c.reason)}${c.paths.length>1?` <b>+${c.paths.length-1}</b>`:''}</span>
+    <span class="provider">${c.source}</span>${status(c)}
+    <span class="line">${c.line}${c.result?`<i>→</i>${c.result}`:''}</span>${icon(open?'down':'right',16)}
+    </button>${open?detail(c):''}</div>`;
+}
+function renderRows(){
+  const max=Math.ceil(visible.length/perPage);
+  page=Math.max(0,Math.min(page,max-1));
+  const part=visible.slice(page*perPage,(page+1)*perPage);
+  $('pager').innerHTML=max>1?`<button id="prev" ${page===0?'disabled':''}>${t('prev')}</button>${page+1} / ${max}<button id="next" ${page+1>=max?'disabled':''}>${t('next')}</button>`:'';
+  if(!part.length){
+    const k=mode==='empty'?'noLog':tab==='issues'?'noErrors':tab==='unknown'&&!state&&!provider?'noUnknown':'none';
+    $('rows').innerHTML=`<div class="empty">${t(k)}${k==='none'?`<button class="plain" id="undo">${t('reset')}</button>`:''}</div>`;
+    return;
+  }
+  if(tab==='issues'){
+    $('rows').innerHTML=part.map(e=>`<div class="issue">${icon('ambiguous')}<b>${lineLabel(e.line)}</b>${t(e.kind)}</div>`).join('');
+    return;
+  }
+  $('rows').innerHTML=`<div class="cols heads">${['time','operation','path','source','outcome','lines'].map(k=>`<span>${t(k)}</span>`).join('')}</div>`+
+    part.map(row).join('');
+}
+function filters(clear=true) {
+  expanded=-1;page=0;
+  if (clear) {provider=state='';selected=-1;$('search').value='';}
+  render();
+}
+function expand(index,fromChart){
+  if(fromChart) {
+    const c=data.calls[index];
+    tab=unknown(c)?'unknown':'timeline'; state=provider='';selected=-1;$('search').value='';
+    page=Math.floor(data.calls.filter(x=>x.index<index&&unknown(x)===unknown(c)).length/perPage);
+  }
+  expanded=fromChart||expanded!==index?index:-1;
+  if(fromChart) render();else {renderRows();draw();}
+  const btn=document.querySelector('[data-id="'+index+'"]');
+  btn.focus({preventScroll:true});
+  btn.parentElement.scrollIntoView({block:'nearest'});
+}
+$('chart').onclick=e=>{
+  const dot=e.target.closest('[data-point]');
+  if(dot)expand(Number(dot.dataset.point),true);
+  const step=e.target.closest('.steps button');
+  if(step){
+    riverPage+=step.id==='riverNext'?1:-1; expanded=-1;
+    draw();renderRows();$(step.id)?.focus();
+  }
+};
+$('rows').onclick=e=>{
+  const b=e.target.closest('[data-id]');
+  if(b)expand(Number(b.dataset.id),false);
+  if(e.target.id==='undo'){reset();$('search').focus();}
+};
+$('pager').onclick=e=>{
+  if(!['prev','next'].includes(e.target.id))return;
+  page+=e.target.id==='next'?1:-1;expanded=-1;renderRows();draw();
+  $('timeline').focus();
+};
+$('paths').onclick=e=>{
+  const b=e.target.closest('[data-path]');
+  if(!b){
+    if(e.target.id==='more'){
+      const old=shown;shown+=80;render();document.querySelectorAll('.path')[old]?.focus();
+    }
+    return;
+  }
+  selected=Number(b.dataset.path);tab='timeline';
+  if(selected===-1)$('search').value='';
+  const pos=$('paths').scrollTop;filters(false);$('paths').scrollTop=pos;
+  document.querySelector('[data-path="'+selected+'"]').focus({preventScroll:true});
+};
+$('search').oninput=()=>{selected=-1;shown=80;tab='timeline';filters(false);$('paths').scrollTop=0;};
+$('outcomes').onchange=e=>{state=e.target.value;filters(false);};
+$('providers').onchange=e=>{provider=e.target.value;filters(false);};
+for (const k of ['timeline','unknown','issues']) $(k).onclick=()=>{tab=k;filters();};
+$('reset').onclick=reset;
+document.querySelectorAll('.langs button').forEach(b=>b.onclick=()=>switchLang(b.lang==='zh-CN'));
+$('help').onclick=()=>$('helpBox').showModal();
+$('paste').onclick=()=>{$('importBox').showModal();$('input').focus();};
+$('importBox').onclose=()=>{$('input').value='';inputError='';$('inputError').textContent='';};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('clear').onclick=()=>{riverPage=0;init(Trace.parse(''),'empty');$('open').focus();};
+$('sample').onclick=()=>{riverPage=0;init(Trace.parse(sampleLog()),'demo');$('timeline').focus();};
+
+function working(on) {
+  busy=on;$('analyze').disabled=on;
+  document.querySelector('main').setAttribute('aria-busy',on);
+  for (const id of ['open','paste','clear','sample','export']) {
+    const disabled=(id==='clear'&&mode==='empty')||(id==='sample'&&mode==='demo')||(id==='export'&&!data.calls.length);
+    $(id).disabled=on||disabled;
+  }
+  $('analyze').textContent=t(on?'busy':'analyze');
+  message();
+}
+async function load(file){
+  if(busy)return;
+  error=notice=inputError='';$('inputError').textContent='';working(true);
+  try {
+    await new Promise(resolve=>setTimeout(resolve,35));
+    let raw;
+    if(file){
+      if(!/\.(jsonl|ndjson)$/i.test(file.name))throw Error('extension');
+      if(file.size>Trace.limit)throw Error('large');
+      const bytes=await file.arrayBuffer();
+      try {raw=new TextDecoder('utf-8',{fatal:true}).decode(bytes);} catch {throw Error('binary');}
+    } else {
+      if(!$('importBox').open)return;
+      raw=$('input').value;
+    }
+    const doc=Trace.parse(raw);
+    if(!doc.calls.length && !doc.issues.some(e=>e.kind==='orphan'))throw Error('invalid');
+    if(!file)$('importBox').close();
+    riverPage=0;init(doc,file?'loaded':'pasted');
+    if (!doc.calls.length || doc.calls.every(unknown)) {tab=doc.calls.length?'unknown':'issues';render();}
+    notice='done';
+  } catch(e) {
+    const k=['extension','large','binary','invalid'].includes(e.message)?e.message:'readError';
+    if(file)error=k;
+    else {inputError=k;$('inputError').textContent=t(k);$('input').focus();}
+  } finally {
+    working(false);
+  }
+}
+$('analyze').onclick=()=>load();
+$('open').onclick=()=>$('file').click();
+$('file').onchange=e=>{
+  const file=e.target.files[0];e.target.value='';if(file) load(file);
+};
+$('export').onclick=()=>{
+  const peek=Trace.redact(data.calls.slice(0,5));
+  $('preview').innerHTML=`<strong>${t('preview')} (${peek.length}/${data.calls.length})</strong>`+
+    peek.map(c=>`<div><code>${c.files.slice(0,3).join(', ')||'—'}${c.files.length>3?'…':''}</code>${t(c.operation)} · ${c.source} ${status({state:c.outcome})}</div>`).join('');
+  $('shareBox').showModal();
+};
+$('save').onclick=()=>{
+  const report={format:'LXTraceCanoe/1',calls:Trace.redact(data.calls)};
+  const a=document.createElement('a');
+  const link=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)+'\n'],{type:'application/json'}));
+  a.href=link;a.download='LXTraceCanoe-redacted.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(link),30000);
+  $('shareBox').close();error='';notice='saved';message();
+};
+translate();init(Trace.parse(sampleLog()),'demo');
+new ResizeObserver(()=>{if(riverWidth!==$('chart').clientWidth)draw();}).observe($('chart'));
+})();
+</script>
+</body>
+</html>

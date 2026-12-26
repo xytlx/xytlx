@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LXNotebookBeryl</title>
+<style>:root {
+  --ink:#172e3d;
+  --muted:#506776;
+  --teal:#006e68;
+  --line:#d7e2e6;
+  --surface:#f0f5f7;
+  --aqua:#e5f6f3;
+  --gutter:42px;
+  --mono:Consolas,"SFMono-Regular",Menlo,monospace;
+  color:var(--ink);
+  background:var(--surface);
+  font:15px/1.5 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+  scrollbar-color:#91aaa9 transparent;
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+body,h1,h2,h3,p { margin:0 }
+::selection { background:#b2e7dc;color:#16323e }
+.wrap { width:min(1600px,94%); margin:auto }
+button { color:inherit; font:inherit; border:1px solid #bdcdd3; background:white; font-weight:600; font-size:14px; border-radius:9px; min-height:40px; padding:0 16px; cursor:pointer; display:inline-flex; gap:8px; align-items:center; justify-content:center; transition:background-color .15s,border-color .15s }
+button:hover:enabled { background:#e7f5f3;border-color:#7dafac }
+button:active:enabled { background:#ceede9 }
+button:disabled { cursor:default; opacity:.45 }
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible { outline:3px solid #2b66ba;outline-offset:2px }
+button.plain { background:none;border-color:transparent;color:#405866;padding:0 10px }
+button.square { padding:0;width:34px;min-height:34px;flex:none }
+button.primary { background:var(--teal); color:white; border-color:var(--teal) }
+button.primary:hover:enabled { background:#035653;border-color:#035653 }
+.icon { width:18px; height:18px; stroke:currentColor; stroke-linejoin:round; stroke-linecap:round; stroke-width:1.8; fill:none; flex:none; vertical-align:middle }
+header { background:white;border-bottom:1px solid var(--line) }
+.bar,.brand,.tools,.heading,.title,h1,h2,.privacy,.controls,.foot,.step,.detailHead,.dialogHead,.key,.item,.rowHead,.format,.type,.outTitle,.count,.omitted,.foot span,.heads>div { display:flex; align-items:center }
+.bar,.heading,.foot,.item,.detailHead,.dialogHead { justify-content:space-between }
+.bar { min-height:76px; gap:15px }
+.brand { gap:11px; font-size:22px; font-weight:700; letter-spacing:-.035em }
+.brand svg { width:40px; height:40px }
+.brand span span { color:var(--teal) }
+.tools { gap:20px }
+.languages { display:flex; background:#eff4f6; border:1px solid #e1e9ec; padding:3px; border-radius:10px }
+.languages button { min-height:30px; padding:0 14px; border-radius:7px; background:transparent; border:1px solid transparent; color:var(--muted); font-size:13px }
+.languages [aria-pressed=true] { color:#075e59; background:white; border-color:#dce5e9; box-shadow:0 1px 3px #0a374313 }
+.privacy { font-size:13px; font-weight:500; color:#446069; gap:7px; border-right:1px solid var(--line); padding-right:24px }
+.privacy .icon { color:var(--teal); width:16px }
+.heading { min-height:95px; gap:14px; padding:16px 0 }
+.title,h1 { gap:14px }
+h1 { font-size:clamp(24px,2.02vw,34px); line-height:1.3; font-weight:650; letter-spacing:-.03em }
+h1 .icon { width:28px;height:28px;color:#12887f }
+#sampleTag { border:1px solid #bddbd8; background:#e0f2ee; color:#15675f; font-size:12px; border-radius:6px; font-weight:600; padding:3px 9px }
+.controls { gap:10px }
+#open { border-color:#94b4b7; color:#104d51 }
+#reset { margin-left:1px }
+#error,#busy { margin-bottom:12px; padding:12px 18px; border:1px solid #dca583; border-radius:9px; background:#fff3eb; color:#8b3619 }
+#busy { background:var(--aqua); color:var(--teal); border-color:#79bfb9 }
+#blank { text-align:center; padding:100px 25px; background:white; border-radius:14px; border:1px dashed #98b0b7 }
+#blank h2 { justify-content:center }
+#blank p { margin:10px 0 25px }
+#blank div .icon { color:var(--teal); width:45px; height:45px; margin-bottom:15px }
+#workspace { display:grid; grid-template-columns:minmax(0,1fr) clamp(275px,21vw,334px); align-items:start; gap:24px; padding-bottom:24px }
+#pages,aside section { border:1px solid var(--line);border-radius:15px; background:white; box-shadow:0 3px 8px #173b4e06,0 1px 2px #173b4e05; overflow:hidden }
+#pages { display:flex; flex-direction:column; height:calc(100vh - 200px); min-height:592px }
+.heads,.pair { display:grid; grid-template-columns:minmax(0,1fr) var(--gutter) minmax(0,1fr); align-items:stretch; gap:0 }
+.heads { border-bottom:1px solid var(--line); align-items:center; min-height:68px; background:#fcfdfe; padding-right:8px }
+.heads>div { padding:0 21px; gap:11px; min-width:0 }
+.heads strong { overflow:hidden;white-space:nowrap;text-overflow:ellipsis; font-weight:620; font-size:16px; letter-spacing:-.01em }
+.kind { margin-left:auto; color:var(--muted); font-size:12px; font-weight:500 }
+.format { width:32px; height:34px; flex:none; justify-content:center; border-radius:8px; background:#dbf3ed; color:#05665e }
+.format.py { background:#e7efff;color:#395ca8 }
+.format .icon { width:21px; height:21px }
+#reverse { margin:auto; color:#2b5b65; background:white; border-color:#c9d7db }
+#reverse:hover { background:var(--aqua) }
+#paper { overflow-y:auto; flex:1; min-height:0; background:linear-gradient(to right,white calc(50% - var(--gutter)/2),#f1f6f7 0,#f1f6f7 calc(50% + var(--gutter)/2),white 0); scrollbar-width:thin; scrollbar-gutter:stable; overflow-anchor:none }
+#paper:focus-visible { outline-offset:-3px }
+.pair,.pair:hover:enabled,.pair:active:enabled { background:transparent; border:none; border-radius:0; padding:0; width:100%; text-align:left; font-size:14px; font-weight:400; cursor:pointer; color:var(--ink) }
+.pair:focus-visible { outline-offset:-3px; position:relative; z-index:1 }
+.sheet { display:flex; flex-direction:column; min-width:0; padding:16px 18px 19px 20px; background:white; box-shadow:inset 0 -1px var(--line); position:relative }
+.sheet:before { content:""; position:absolute; top:18px;bottom:20px;left:0;width:3px;border-radius:0 4px 4px 0;background:#9ed3cf }
+.scriptPage { background:repeating-linear-gradient(white,white 23px,#eef3f6 23px,#eef3f6 24px); background-position:0 3px }
+.pair:hover .sheet { background-color:#f6fbfb }
+.pair[aria-pressed=true] .sheet { background:#effbf9; box-shadow:inset 0 1px #90cfc7,inset 0 -1px #90cfc7 }
+.pair[aria-pressed=true] .sheet:before { top:0;bottom:0;width:4px;background:#0b9589 }
+.pair[aria-pressed=true] .scriptPage { background:repeating-linear-gradient(#f0fbfa,#f0fbfa 23px,#e1f4f1 23px,#e1f4f1 24px); background-position:0 3px }
+.track { display:flex; position:relative; justify-content:center; align-items:center; background:#f1f6f7; border-inline:1px solid #dde7ea }
+.track:before { content:""; height:1px; width:100%; background:#bdcdcf; position:absolute }
+.point { background:white; border:1px solid #bdcdcf; border-radius:50%; width:11px; height:11px; z-index:1; display:flex; align-items:center;justify-content:center }
+.point .icon { display:none }
+[aria-pressed=true] .track:before { height:2px; background:#098b80 }
+[aria-pressed=true] .point { background:#087e76; border-color:#087e76; width:28px;height:28px; color:white }
+[aria-pressed=true] .point .icon { display:block; width:16px;height:16px }
+.rowHead { gap:11px; margin-bottom:10px; font-size:12px; color:var(--muted); font-weight:600; flex-wrap:wrap }
+.index { display:inline-grid; place-items:center; background:#e3f4f2; color:#046b64; min-width:30px; height:23px; font:600 13px var(--mono); border-radius:5px; padding:0 5px }
+[aria-pressed=true] .index { background:#08766e; color:white }
+.type,.count,.key,.outTitle,.omitted,.foot span { gap:7px }
+.type .icon,.count .icon,.outTitle .icon,.omitted .icon,.foot .icon { width:15px;height:15px }
+.count { font:13px var(--mono); margin-left:auto }
+.state { margin-left:auto; color:var(--teal) }
+.state.cleared,.state.edited { color:#97400c }
+.source { display:block; font:14px/24px var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; tab-size:4 }
+.line { display:block;min-height:24px }
+.markdown { font:15px/24px "Segoe UI",system-ui,sans-serif; color:#395261 }
+.headline { font-size:20px; font-weight:650; color:#162f3d; letter-spacing:-.02em; margin-bottom:4px }
+.source em,.more { color:var(--muted);font:italic 13px/24px "Segoe UI",system-ui,sans-serif }
+.comment { color:#486671 }
+.marker { color:#006b66; font-weight:600 }
+.keyword { color:#3454aa; font-weight:600 }
+.number { color:#984914 }
+.string { color:#8352a0 }
+.output { margin-top:12px; border-top:1px solid #c1ddda; padding-top:10px; display:grid; gap:5px }
+.outTitle,.omitted { font-weight:600; font-size:12px; color:#426369 }
+.plainOut { font:13px/20px var(--mono); overflow-wrap:anywhere; white-space:pre-wrap }
+.output>svg { width:100%; height:56px; display:block }
+.omitted { margin-top:auto; padding-top:18px; font-weight:500 }
+.foot { padding:0 20px; min-height:44px; border-top:1px solid var(--line); gap:12px; font-size:12px; color:var(--muted); background:#fcfdfe }
+.foot span:first-child { white-space:pre-wrap }
+.foot span:last-child { color:var(--teal) }
+.empty,.edge { text-align:center;display:block; margin:24px auto; background:white; padding:8px }
+aside { display:grid; gap:18px; min-width:0 }
+aside section { padding:20px 21px }
+h2 { font-size:18px; font-weight:650; gap:10px; letter-spacing:-.015em }
+h2 .icon { width:21px; height:21px; color:var(--teal) }
+#summary { margin:17px 0; border-block:1px solid var(--line); padding:8px 0 }
+.item { min-height:35px; font-size:14px; color:#435b69; gap:14px }
+.item strong { color:var(--ink);font-variant-numeric:tabular-nums; font-weight:620; min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis }
+.key { gap:10px; flex:none }
+.key .icon { color:#546f7b }
+#advice { display:flex; align-items:flex-start; gap:9px; font-size:13px; line-height:1.55; color:#405b68; margin-bottom:19px }
+#advice .icon { color:#09786f; margin-top:2px; width:16px; height:16px }
+.review button { width:100%; min-height:43px }
+#saveMap { margin-top:10px }
+#mapName,#notice { color:var(--teal); overflow-wrap:anywhere; font-size:13px }
+#notice:not(:empty) { margin-top:11px }
+#options { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:7px; margin-bottom:14px }
+#loadMap,#clearLine { grid-column:1/-1 }
+#mapName:empty { display:none }
+#removeMap { min-height:32px; padding:0 7px; font-size:12px; gap:3px }
+#removeMap .icon { width:14px }
+#clearLine { display:flex; align-items:center; gap:7px; min-height:26px; font-size:14px; cursor:pointer }
+input { width:17px; height:17px; margin:0; accent-color:var(--teal) }
+.step { gap:5px }
+.step button { min-height:30px; width:30px; border-radius:7px }
+#cellStats { margin:10px 0; padding:5px 0 9px; border-bottom:1px solid var(--line) }
+#cellStats .item { min-height:30px; font-size:13px }
+#cellStats .item:first-child strong { font:13px var(--mono) }
+#inspect { color:var(--teal); padding:0; min-height:30px; font-size:13px }
+#inspect .icon { width:15px }
+dialog { width:min(680px,92vw); padding:0; color:var(--ink); border:1px solid var(--line); border-radius:16px; box-shadow:0 22px 55px #0f304038 }
+dialog::backdrop { background:#0c233d57 }
+.dialogHead { padding:17px 26px; border-bottom:1px solid var(--line) }
+#dialogText { padding:4px 26px 25px; max-height:65vh; overflow:auto }
+h3 { font-size:16px; margin:18px 0 6px }
+dialog p { color:#3e5665; line-height:1.6 }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#f2f7fa; padding:16px; border-radius:8px; font:14px/1.55 var(--mono); user-select:text }
+@media(max-width:1240px) {
+  .wrap { width:96% }
+  #workspace { gap:15px; grid-template-columns:minmax(0,1fr) 260px }
+  .sheet,.heads>div { padding-inline:14px }
+  .source:not(.markdown) { font-size:13px }
+  .kind { display:none }
+  aside section { padding:16px }
+  :root { --gutter:34px }
+}
+@media(max-width:1050px) {
+  #workspace { grid-template-columns:minmax(0,1fr) }
+  #pages { height:620px; min-height:0 }
+  aside { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start }
+  .heading,.bar { flex-wrap:wrap }
+  .tools { gap:10px }
+  .wrap { width:94% }
+  .privacy { padding-right:12px }
+}
+@media(max-width:820px) {
+  .bar { padding:12px 0 }
+  .heading { gap:10px }
+  .title,h1 { gap:9px }
+  h1 { font-size:22px }
+  .controls { gap:5px }
+  #pages { height:520px }
+  .brand { font-size:19px }
+  .foot { padding:5px 12px }
+  .privacy { display:none }
+  :root { --gutter:32px }
+}
+@media(max-width:630px) {
+  aside { grid-template-columns:minmax(0,1fr) }
+  .foot span:last-child,.format { display:none }
+  .title,h1,.controls,.tools { flex-wrap:wrap }
+  .heads strong { font-size:13px }
+  .sheet { padding-inline:10px }
+  .rowHead { gap:5px }
+  .type .icon { display:none }
+  .languages button { padding:0 9px }
+}
+@media(prefers-reduced-motion:reduce) { * { transition:none!important } }
+</style>
+</head>
+<body>
+<header><div class="bar wrap">
+  <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect x="2" y="2" width="124" height="124" rx="30" fill="#07595e"/>
+<path d="M23 26h25c10 0 16 6 16 15v64c-3-7-9-10-17-10H23z" fill="#fff"/>
+<path d="M105 26H80c-10 0-16 6-16 15v64c3-7 9-10 17-10h24z" fill="#53e2cb"/>
+<path d="M36 44h14m-14 14h14m28-14h13M78 58h13" stroke="#07595e" stroke-width="6" stroke-linecap="round"/>
+<path d="M39 77h50m-9-8 9 8-9 8" fill="none" stroke="#07595e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<span>LXNotebook<span>Beryl</span></span></div>
+  <div class="tools">
+    <span class="privacy" data-icon="lock" data-t="privacy"></span>
+    <button id="guide" class="plain" data-icon="book" data-t="guide"></button>
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main id="app" aria-busy="false" class="wrap">
+  <div class="heading">
+    <div class="title"><h1 id="direction"></h1><span id="sampleTag" data-t="sample"></span></div>
+    <div class="controls">
+      <button id="example" class="plain" data-icon="sample" data-t="example"></button>
+      <button id="open" data-icon="folder" data-t="open"></button>
+      <button id="reset" class="plain square" data-icon="close" data-label="reset"></button>
+    </div>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div id="busy" role="status" hidden data-t="busy"></div>
+  <section id="blank" hidden>
+    <div data-icon="folder"></div><h2 data-t="choose"></h2>
+    <p data-t="local"></p>
+    <button data-t="open" data-icon="folder" id="browse" class="primary"></button>
+  </section>
+  <div id="workspace">
+    <section id="pages" aria-labelledby="direction">
+      <div class="heads"><div id="inputHead"></div>
+        <button id="reverse" class="square" data-icon="swap" data-label="reverse"></button>
+        <div id="outputHead"></div>
+      </div>
+      <div id="paper" tabindex="0" role="region" data-label="preview"></div>
+      <div class="foot"><span id="totals"></span><span data-icon="link" data-t="linked"></span></div>
+    </section>
+    <aside>
+      <section class="review">
+        <h2 data-icon="review" data-t="review"></h2>
+        <div id="summary"></div>
+        <div id="advice"></div>
+        <div id="options">
+          <div id="mapName"></div>
+          <button id="loadMap" data-icon="plus" data-t="load"></button>
+          <button id="removeMap" data-icon="close" data-t="remove"></button>
+          <label id="clearLine"><input type="checkbox" id="clearOutputs"><span data-t="clear"></span></label>
+        </div>
+        <button id="save" class="primary" data-icon="download"></button>
+        <button id="saveMap" data-icon="map" data-t="saveMap"></button>
+        <div id="notice" role="status"></div>
+      </section>
+      <section id="detail">
+        <div class="detailHead"><h2 id="cellTitle"></h2><div class="step">
+          <button id="prev" class="square" data-icon="up" data-label="prev"></button>
+          <button id="next" class="square" data-icon="down" data-label="next"></button>
+        </div></div>
+        <div id="cellStats"></div>
+        <button id="inspect" data-t="inspect" data-icon="expand" class="plain"></button>
+      </section>
+    </aside>
+  </div>
+</main>
+<input hidden type="file" id="source" accept=".py,.ipynb">
+<input hidden type="file" id="mapping" accept=".json">
+<dialog aria-labelledby="dialogTitle">
+  <div class="dialogHead"><h2 id="dialogTitle"></h2><button class="square plain" data-icon="close" id="closeDialog" data-label="close"></button></div>
+  <div id="dialogText"></div>
+</dialog>
+<script>'use strict'
+
+// Shared by the offline document and the CLI. All input stays inert.
+const Beryl = (() => {
+  const limit = 16 * 1024 * 1024
+  const fail = (reason, at) => { throw Object.assign(new Error(reason), {at}) }
+  const messages = {
+    size:['Keep each input and result within 16 MiB.', '每个输入和结果文件不能超过 16 MiB。'],
+    lines:['Keep the script within 200,000 physical lines.', '脚本不能超过 200,000 行。'],
+    delimiter:['Unclosed string in this code cell. Check the quotes.', '代码单元中存在未闭合的字符串，请检查引号。'],
+    encoding:['Choose a UTF-8 text file without NUL bytes.', '请选择不含空字节的 UTF-8 文本。'],
+    type:['Choose a .py or .ipynb file.', '请选择 .py 或 .ipynb 文件。'],
+    json:['Invalid JSON. Check the file and try again.', 'JSON 格式有误，请检查后重试。'],
+    notebook:['Expected a format 4 notebook with cells and metadata.', '需要含单元列表与元数据的第 4 版笔记本。'],
+    cell:['Check the cell type, source and metadata.', '请检查单元类型、源码和元数据。'],
+    output:['Invalid output or execution count.', '输出或执行计数无效。'],
+    attachment:['Invalid attachment. Check MIME types, text and Base64.', '附件无效，请检查 MIME 类型、文本与 Base64 数据。'],
+    id:['Use unique cell IDs of 1–64 letters (A–Z, a–z), digits, _ or -.', '单元 ID 需唯一，限 1 至 64 个英文字母、数字、下划线或短横线。'],
+    quote:['Unclosed string. Check the quotes before converting.', '字符串未闭合，请检查引号。'],
+    comment:['Prefix Markdown and raw lines with # or start a code cell with # %%.', '请用 # 注释 Markdown 和原文行，或用 # %% 开始代码单元。'],
+    map:['Use the corresponding Beryl map or remove it.', '请选择对应的 Beryl 映射文件，或移除映射。'],
+    many:['Limit the document to 5,000 cells.', '文档最多支持 5,000 个单元。'],
+    io:['Could not read this file. Check access and try again.', '读取失败，请检查文件权限后重试。'],
+    write:['Use new output names in a writable folder. Existing files are never replaced.', '请在可写目录中使用新文件名。已有文件不会被覆盖。'],
+    args:['Check the arguments. Use --help for usage.', '参数有误，请用 --help 查看用法。']
+  }
+  function explain(error, zh=false) {
+    const key = Object.hasOwn(messages,error.message) ? error.message : 'io'
+    const line = key === 'comment' || key === 'quote'
+    return messages[key][zh?1:0] + (error.at ? ' (' + (zh ? (line?'行 ':'单元 '):(line?'Line ':'Cell ')) + error.at + ')' : '')
+  }
+  function decode(bytes) {
+    if (bytes.byteLength > limit) fail('size')
+    try { return new TextDecoder('utf-8',{fatal:true}).decode(bytes) }
+    catch { fail('encoding') }
+  }
+  const object = x => x !== null && typeof x === 'object' && !Array.isArray(x)
+  const strings = x => Array.isArray(x) && x.every(t=>typeof t === 'string')
+  const multiline = x => typeof x === 'string' || strings(x)
+  const join = value => Array.isArray(value) ? value.join('') : value
+  const norm = text => join(text).replace(/\r\n?/g,'\n')
+  function countLines(s) {
+    let n=0
+    for (let i=0;i<s.length;i++) if (s[i]==='\n' && ++n>200000) fail('lines')
+    return n
+  }
+  const integer = x => Number.isSafeInteger(x) && x >= 0
+  const count = x => x === null || integer(x)
+  const validId = x => typeof x === 'string' && /^[a-zA-Z0-9_-]{1,64}$/.test(x)
+  function json(text) {
+    try { return JSON.parse(text) } catch { fail('json') }
+  }
+  function bundle(x, attachment) {
+    if (!object(x) || (attachment && !Object.keys(x).length)) return false
+    return Object.entries(x).every(([mime,data])=>{
+      if (!/^[^\s/]+\/[^\s/]+$/.test(mime)) return false
+      if (/^application\/(?:.*\+)?json$/i.test(mime)) return true
+      if (!multiline(data)) return false
+      if (!/^(?:image\/(?!svg\+xml)|audio\/|video\/|application\/(?:pdf|octet-stream)$)/i.test(mime)) return true
+      const s = join(data).replace(/\s/g,'')
+      return (!attachment || s.length>0) && s.length%4===0 && /^[A-Za-z0-9+/]*={0,2}$/.test(s)
+    })
+  }
+  function output(o) {
+    if (!object(o)) return false
+    switch (o.output_type) {
+      case 'stream': return ['stdout','stderr'].includes(o.name) && multiline(o.text)
+      case 'error': return typeof o.ename==='string' && typeof o.evalue==='string' && strings(o.traceback)
+      case 'execute_result': if (!count(o.execution_count)) return false
+      // Both rich output types carry a MIME bundle.
+      case 'display_data': return object(o.metadata) && bundle(o.data,false)
+      default: return false
+    }
+  }
+  function check(nb, map=false) {
+    if (!object(nb) || nb.nbformat!==4 || !integer(nb.nbformat_minor) ||
+        !Array.isArray(nb.cells) || !object(nb.metadata)) fail('notebook')
+    if (nb.cells.length>5000) fail('many')
+    const ids = new Set()
+    nb.cells.forEach((c,i)=>{
+      if (!object(c) || !['code','markdown','raw'].includes(c.cell_type) ||
+          !object(c.metadata) || !multiline(c.source) || join(c.source).includes('\0')) fail('cell',i+1)
+      if (c.id===undefined && !map) c.id='lx-'+crypto.randomUUID()
+      if (!validId(c.id) || ids.has(c.id)) fail('id',i+1)
+      ids.add(c.id)
+      if (c.attachments!==undefined && (c.cell_type==='code' || !object(c.attachments) ||
+          !Object.entries(c.attachments).every(([k,v])=>k.length && bundle(v,true)))) fail('attachment',i+1)
+      if (c.cell_type==='code' ? (!count(c.execution_count) || !Array.isArray(c.outputs) || !c.outputs.every(output))
+          : c.outputs!==undefined || c.execution_count!==undefined) fail('output',i+1)
+    })
+    nb.nbformat_minor=Math.max(5,nb.nbformat_minor)
+    return nb
+  }
+
+  // Only column-zero percent comments can delimit a physical cell.
+  const marker = /^#[ \t]*%%(?=$|[ \t[])(.*)$/
+  const escape = '#|lx|'
+  function scan(line, quote) {
+    for (let i=0;i<line.length;i++) {
+      const ch=line[i]
+      if (quote) {
+        if (ch==='\\') {
+          if (++i===line.length) return quote
+        } else if (line.startsWith(quote,i)) {
+          i+=quote.length-1
+          quote=''
+        }
+      } else if (ch==='#') break
+      else if (ch==="'" || ch==='"') {
+        quote=line.startsWith(ch.repeat(3),i) ? ch.repeat(3) : ch
+        i+=quote.length-1
+      }
+    }
+    if (quote.length===1) fail('quote')
+    return quote
+  }
+  function header(tail,report) {
+    const kind=tail.match(/(?:^|\s)\[(markdown|raw|code)\](?=\s|$)/i)
+    const id=tail.match(/(?:^|\s)id=(?:"([^"]*)"|'([^']*)'|(\S+))(?=$|\s)/)
+    if (tail.replace(id?.[0] || '','').replace(kind?.[0] || '','').trim()) report.ignored++
+    return {cell_type:kind?.[1].toLowerCase() || 'code',id:id ? id[1]??id[2]??id[3] : undefined}
+  }
+  function encode(cell, number) {
+    const code=cell.cell_type==='code'
+    const tag=code ? '' : ' ['+cell.cell_type+']'
+    const top='# %%'+tag+' id="'+cell.id+'"'
+    const body=norm(cell.source)
+    if (!body) return top
+    let quote=''
+    const lines=body.split('\n').map(s=>{
+      const line=code ? s : s ? '# '+s : '#'
+      const protect=!quote && (marker.test(line) || line.startsWith(escape))
+      if (code) {
+        try { quote=scan(line,quote) } catch { fail('delimiter',number) }
+      }
+      return (protect ? escape : '')+line
+    })
+    if (quote) fail('delimiter',number)
+    return top+'\n'+lines.join('\n')
+  }
+  function split(text,report) {
+    const rows=[]
+    if (!text) return rows
+    const content=norm(text).replace(/\n$/,'')
+    if (countLines(content)>=200000) fail('lines')
+    const lines=content.split('\n')
+    let quote='', start=0, body=[], info={cell_type:'code'}
+    function flush(end) {
+      if (rows.length>=5000) fail('many')
+      const cell={...info,source:body.join('\n'),metadata:{}}
+      if (cell.cell_type==='code') Object.assign(cell,{outputs:[],execution_count:null})
+      rows.push({cell,script:lines.slice(start,end).join('\n')})
+      body=[]
+    }
+    for (let i=0;i<lines.length;i++) {
+      let line=lines[i]
+      const m=!quote && line.match(marker)
+      if (m) {
+        if (i && (start || rows.length || lines[0].match(marker) || body.some(s=>s.trim()))) flush(i)
+        body=[]
+        info=header(m[1],report)
+        start=i
+        continue
+      }
+      if (!quote && line.startsWith(escape)) {
+        const rest=line.slice(escape.length)
+        if (marker.test(rest) || rest.startsWith(escape)) line=rest
+      }
+      if (info.cell_type==='code') {
+        try { quote=scan(line,quote) } catch { fail('quote',i+1) }
+      } else {
+        if (line.trim() && !/^[ \t]*#/.test(line)) fail('comment',i+1)
+        line=line.replace(/^[ \t]*# ?/,'')
+      }
+      body.push(line)
+    }
+    if (quote) fail('quote',lines.length)
+    flush(lines.length)
+    return rows
+  }
+  function stats(nb) {
+    const s={outputs:0,attachments:0,metadata:Object.keys(nb.metadata).length,code:0,markdown:0,raw:0}
+    for (const c of nb.cells) {
+      s[c.cell_type]++
+      s.outputs+=c.outputs?.length || 0
+      s.metadata+=Object.keys(c.metadata).length
+      s.attachments+=Object.keys(c.attachments||{}).length
+    }
+    return s
+  }
+  function rebuild(rows, snapshot, clear) {
+    const old=new Map(snapshot?.cells.map(c=>[c.id,c]) || [])
+    const order=snapshot?.cells.filter(c=>c.cell_type==='code') || []
+    let matches=0, next=0, stale=clear
+    for (const row of rows) {
+      const c=row.cell
+      const prev=old.get(c.id)
+      if (prev) matches++
+      const same=prev && c.cell_type===prev.cell_type && c.source===norm(prev.source)
+      row.state=same ? 'restored' : prev ? 'edited' : 'fresh'
+      if (same) row.cell={...prev}
+      // A changed prefix may invalidate even a textually identical later result.
+      if (c.cell_type==='code') {
+        if (prev!==order[next++] || !same) stale=true
+        if (stale) {
+          row.cell.outputs=[]
+          row.cell.execution_count=null
+          if (same) row.state='cleared'
+        }
+      }
+    }
+    if (snapshot && !matches && (rows.length || old.size)) fail('map')
+    const nb=check({nbformat:4,nbformat_minor:snapshot?.nbformat_minor??5,metadata:snapshot?.metadata??{},
+      cells:rows.map(r=>r.cell)})
+    return nb
+  }
+  function convert(name, input, mapText, clear=false) {
+    if (!/\.(py|ipynb)$/i.test(name)) fail('type')
+    if (input.includes('\0')) fail('encoding')
+    const text=input.replace(/^\ufeff/,'')
+    const fromNotebook=/\.ipynb$/i.test(name)
+    if (fromNotebook) {
+      if (mapText!=null) fail('map')
+      const notebook=check(json(text))
+      let n=0
+      const rows=notebook.cells.map((cell,i)=>{
+        const s=norm(cell.source)
+        n+=s ? countLines(s)+2 : 1
+        if (n>200000) fail('lines')
+        return {cell,script:encode(cell,i+1),state:'export'}
+      })
+      return {fromNotebook,notebook,rows,stats:stats(notebook),
+        text:rows.map(r=>r.script+'\n').join(''), map:JSON.stringify({format:'LXNotebookBeryl/1',notebook})+'\n'}
+    }
+    let snapshot
+    if (mapText!=null) {
+      const map=json(mapText.replace(/^\ufeff/,''))
+      if (map?.format!=='LXNotebookBeryl/1') fail('map')
+      snapshot=check(map.notebook,true)
+    }
+    const report={ignored:0}
+    const rows=split(text,report)
+    const notebook=rebuild(rows,snapshot,clear)
+    return {fromNotebook,notebook,rows,...report,stats:stats(notebook),prior:snapshot && stats(snapshot),
+      text:JSON.stringify(notebook,null,1)+'\n'}
+  }
+  return {convert,decode,explain,limit,fail,join}
+})()
+if (typeof module!=='undefined') module.exports=Beryl
+
+;
+'use strict'
+const $=id=>document.getElementById(id)
+const tag=(name,cls='',text='')=>{
+  const el=document.createElement(name)
+  el.className=cls
+  el.textContent=text
+  return el
+}
+const paths={
+  lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
+  book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+  folder:'M3 18V5h7l2 3h9v3 M2 19l3-8h17l-3 8z',
+  arrow:'M3 12h18m-7-7 7 7-7 7',
+  swap:'M4 8h16l-4-4 M20 16H4l4 4',
+  map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z M9 3v15m6-12v15',
+  sample:'M5 3h14v18H5z M9 3v18m3-13h4m-4 4h3',
+  code:'M7 7l-5 5 5 5m10-10 5 5-5 5m-3-14-4 18',
+  markdown:'M3 18V6l5 7 5-7v12m5-11v11m-3-3 3 3 3-3',
+  raw:'M3 5h18M3 12h18M3 19h11',
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  close:'M6 6l12 12M18 6 6 18',
+  review:'M5 5h14v16H5z M9 3h6v4H9z M8 14l3 3 5-6',
+  outputs:'M3 4h18v13H3z M9 21h6m-3-4v4M7 8l2.5 2.5L7 13m5 0h4',
+  metadata:'M9 3q-4 0-3 5 0 4-3 4 3 0 3 4-1 5 3 5m6-18q4 0 3 5 0 4 3 4-3 0-3 4 1 5-3 5',
+  attachments:'M20 11l-8 8a6 6 0 0 1-9-8l8-8a4.3 4.3 0 0 1 6 6l-8 8a2.2 2.2 0 0 1-3-3l7-7',
+  link:'M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2 M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
+  up:'M6 15l6-6 6 6', down:'M6 9l6 6 6-6', plus:'M12 4v16M4 12h16',
+  expand:'M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6',
+  info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v5m0-9v.5',
+  ok:'M4 12l5 5L20 6',
+  notebook:'M5 3h15v18H5zM9 3v18M3 7h4m-4 5h4m-4 5h4'
+}
+function svgNode(name,attrs){
+  const x=document.createElementNS('http://www.w3.org/2000/svg',name)
+  for(const [key,val] of Object.entries(attrs)) x.setAttribute(key,val)
+  return x
+}
+function icon(name){
+  const el=svgNode('svg',{viewBox:'0 0 24 24',class:'icon','aria-hidden':'true'})
+  el.append(svgNode('path',{d:paths[name]}))
+  return el
+}
+const strings={
+  privacy:['Offline only','仅限离线'],guide:['Guide','使用指南'],sample:['Sample','示例'],
+  example:['Load sample','载入示例'],open:['Open file','打开文件'],reset:['Clear workspace','清空工作区'],
+  choose:['Open a .py or .ipynb file','打开 .py 或 .ipynb 文件'],
+  local:['Files stay here. Code never runs.','文件仅在本机处理，程序不会执行代码。'],
+  busy:['Reading your file…','正在读取文件…'],notebook:['Notebook','笔记本'],script:['Python script','Python 脚本'],
+  reverse:['Use the result as input','用转换结果反向转换'],preview:['Linked cell previews','联动单元预览'],
+  linked:['Linked scrolling','同步滚动'],review:['Export review','导出检查'],
+  saveMap:['Save companion map','保存配套映射'],load:['Load companion map','加载配套映射'],
+  remove:['Remove map','移除映射'],clear:['Clear all outputs','清除全部输出'],
+  prev:['Previous cell','上一单元'],next:['Next cell','下一单元'],close:['Close','关闭'],
+  inspect:['View full cell','查看完整单元'],code:['Code','代码'],markdown:['Markdown','Markdown'],raw:['Raw','原文'],
+  outputs:['Outputs','输出'],metadata:['Metadata fields','元数据字段'],attachments:['Attachments','附件'],
+  cell:['Cell','单元'],id:['Cell ID','单元 ID'],type:['Type','类型'],input:['Source','源文件'],result:['Result','转换结果'],
+  exported:['Only the map keeps outputs, attachments and metadata. Save it separately and keep it private.','只有映射保留输出、附件和元数据。请另存并妥善保管。'],
+  clean:['The script keeps cell IDs. A map also preserves original source formatting.','脚本保留单元 ID。映射还会保留原有源码格式。'],
+  fresh:['New','新建'],restored:['Restored','已恢复'],edited:['Edited','已修改'],cleared:['Outputs cleared','输出已清空'],
+  noMap:['Building from source only. Load a matching map to restore saved details.','当前仅由源码重建。加载匹配的映射可恢复原有信息。'],
+  mapped:['Original → retained. Changed cells lose their details. Code changes clear results from that point on.','原有数量 → 保留数量。修改过的单元会丢弃旧信息，代码变化处及后续输出会清空。'],
+  ignored:['Marker titles and extra options will be omitted.','分隔行上的标题和额外选项将被丢弃。'],
+  noCells:['No cells. You can still download the empty result.','没有单元，仍可下载空白结果。'],
+  empty:['Empty cell','空单元'],output:['Output','输出'],details:['Notebook data','笔记本数据'],
+  more:['Preview shortened. Open the full cell for all lines.','预览已截短，可查看完整单元。'],
+  saved:['Download started','已发起下载'],lost:['The previous preview is still shown.','仍显示之前的预览。'],
+  onlyMap:['In map only','仅存于映射'],retained:['Retained','已保留'],
+  use:['Convert a file','转换文件'],
+  useText:['Open a UTF-8 .ipynb (format 4) or .py file. Review the paired cells and download the result. Each input is limited to 16 MiB and 5,000 cells. Your original is never changed.',
+    '打开 UTF-8 的 .ipynb（第 4 版）或 .py 文件，核对两侧单元后下载结果。每个输入文件限 16 MiB、5,000 个单元。原文件不会改动。'],
+  keep:['Rebuild with a map','使用映射重建'],
+  keepText:['Save the .py and its optional map separately. Keep the id on each # %% line when editing. Reopen the script and load its map. The map contains the original notebook, including potentially sensitive data. Only use your own trusted maps.',
+    '分别保存 .py 和可选映射。编辑时保留每行 # %% 上的 id。重新打开脚本并加载配套映射。映射中含原笔记本，可能包含敏感内容，请只用自己可信的映射。'],
+  safety:['Review before use','使用前检查'],
+  safeText:['Code changes clear outputs and execution counts from the first difference onward. Results are historical. Clear all outputs if dependencies changed. Numeric list previews use saved text. No code, HTML or attachments run here.',
+    '从第一处代码变化开始，清空该处及后续输出和执行计数。保留的结果属于历史记录，如依赖变化，请清除全部输出。数列预览取自已存文本。这里不运行代码、HTML 或附件。'],
+  keys:['Script format and navigation','脚本格式和定位'],
+  keyText:['Use # %% at the start of a line. For # %% [markdown] or [raw], prefix text with #. Scripts use LF. Select a pair and use ↑ or ↓ to move. Enter selects a cell. Use the center arrows to reverse the result with its map in memory.',
+    '用行首的 # %% 分隔单元。在 # %% [markdown] 或 [raw] 之后用 # 注释正文。脚本采用 LF 换行。选中后用 ↑ 或 ↓ 定位，回车选择单元。点击中间双箭头可在内存中携带映射反向转换。']
+}
+const storageKey='LXNotebookBeryl.lang'
+let lang='en'
+try { if (localStorage.getItem(storageKey)==='zh-CN') lang='zh-CN' } catch {}
+const zh=()=>lang==='zh-CN'
+const t=k=>strings[k][zh()?1:0]
+const num=i=>String(i+1).padStart(2,'0')
+const label=(el,key)=>{el.title=t(key);el.setAttribute('aria-label',t(key))}
+const example=JSON.stringify({
+  nbformat:4,nbformat_minor:5,metadata:{language_info:{name:'python'},title:'Coastal tides'},
+  cells:[
+    {cell_type:'markdown',id:'overview',metadata:{},source:'# Coastal tide survey\nWater levels at North Pier, sampled every 3 hours.'},
+    {cell_type:'code',id:'readings',metadata:{tags:['observations']},
+      source:'levels = [0.8, 1.4, 2.3, 1.7, 0.9, 1.3, 2.1, 1.5]\nprint(levels)',execution_count:1,
+      outputs:[{output_type:'stream',name:'stdout',text:'[0.8, 1.4, 2.3, 1.7, 0.9, 1.3, 2.1, 1.5]\n'}]},
+    {cell_type:'markdown',id:'peak',metadata:{},source:'## High water\nFind the highest reading in meters.\n[Field notes](attachment:notes.txt)',
+      attachments:{'notes.txt':{'text/plain':'Synthetic readings for the conversion example.'}}},
+    {cell_type:'code',id:'summary',metadata:{tags:['summary']},source:'peak = max(levels)\nprint(f"High water: {peak} m")',
+      execution_count:2,outputs:[{output_type:'stream',name:'stdout',text:'High water: 2.3 m\n'}]},
+    {cell_type:'code',id:'next',source:'',metadata:{},outputs:[],execution_count:null}
+  ]
+})
+let data, result, active=1, error, notice, generation=0, pageStart=0
+const windowSize=60
+const fileOut=()=>data.name.replace(/\.(py|ipynb)$/i,result.fromNotebook?'.py':'.ipynb')
+const mapOut=()=>data.name.replace(/\.ipynb$/i,'.beryl.json')
+function title(parent,left,right){
+  parent.replaceChildren(tag('span','',left),icon('arrow'),tag('span','',right))
+}
+function language(){
+  document.documentElement.lang=lang
+  document.title='LXNotebookBeryl · '+t('notebook')+' ↔ '+t('script')
+  for(const el of document.querySelectorAll('[data-t]')) el.textContent=t(el.dataset.t)
+  for(const el of document.querySelectorAll('[data-icon]')) {
+    el.querySelector('.icon')?.remove()
+    el.prepend(icon(el.dataset.icon))
+  }
+  for(const el of document.querySelectorAll('[data-label]')) label(el,el.dataset.label)
+  $('en').setAttribute('aria-pressed',!zh())
+  $('zh').setAttribute('aria-pressed',zh())
+}
+function fileHead(el,name,isNB,side) {
+  const im=tag('span','format '+(isNB?'nb':'py'))
+  im.append(icon(isNB?'notebook':'code'))
+  const str=tag('strong','',name)
+  str.title=name
+  el.replaceChildren(im,str,tag('span','kind',t(side)))
+}
+function paint(code,line){
+  const tokens=line.match(/#[^\n]*|"[^"]*"|'[^']*'|\b(?:for|def|if|import|in|from|return|print|max|len|range|as|True|False|None)\b|\b\d+(?:\.\d+)?|./gu) || []
+  let plain=''
+  for(const v of tokens) {
+    const cls=v[0]==='#' ? 'comment' : /^["']/.test(v) ? 'string' : /^\d/.test(v) ? 'number' :
+      v.length>1 && /^[a-zA-Z]/.test(v) ? 'keyword' : ''
+    if (cls) {
+      if (plain) code.append(plain)
+      plain=''
+      code.append(tag('span',cls,v))
+    } else plain+=v
+  }
+  code.append(plain)
+}
+function sourceText(str,mode) {
+  const box=tag('span','source '+mode)
+  const lines=str.slice(0,660).split(/\r\n?|\n/)
+  if (!str) box.append(tag('em','',t('empty')))
+  for(const line of lines.slice(0,6)) {
+    if (!str) break
+    const span=tag('span','line')
+    if(mode==='markdown') {
+      if (/^#{1,3} /.test(line)) span.classList.add('headline')
+      span.textContent=line.replace(/^#{1,3} /,'')
+    } else if(mode==='raw') span.textContent=line
+    else if (mode==='script' && !box.childNodes.length && /^#\s*%%/.test(line)) {
+      span.classList.add('marker')
+      span.textContent=line
+    } else paint(span,line)
+    box.append(span)
+  }
+  if (lines.length>6 || str.length>660) box.append(tag('span','more',t('more')))
+  return box
+}
+// Only finite lists of numbers from saved plain text can produce a chart.
+function outputView(outputs){
+  const area=tag('span','output')
+  const head=tag('span','outTitle',t('output')+(outputs.length>1?' × '+outputs.length:''))
+  head.prepend(icon('outputs'))
+  const o=outputs[0]
+  const plain=Beryl.join(o.output_type==='stream'?o.text:o.data?.['text/plain'] || '')
+  const s=plain.slice(0,180).trimEnd()
+  area.append(head,tag('span','plainOut',s || o.output_type))
+  if (plain.length<=180 && s.trimStart().startsWith('[')) {
+    let list
+    try {list=JSON.parse(s)} catch {}
+    if (Array.isArray(list) && list.length>=3 && list.length<=24 &&
+        list.every(v=>Number.isFinite(v)&&Math.abs(v)<1e100)) {
+      const min=Math.min(...list),max=Math.max(...list)
+      const points=list.map((v,i)=>[6+388*i/(list.length-1),48-39*(v-min)/(max-min || 1)])
+      const chart=svgNode('svg',{viewBox:'0 0 400 56',preserveAspectRatio:'none','aria-hidden':'true'})
+      const coords=points.map(p=>p.join(',')).join(' ')
+      chart.append(svgNode('path',{d:'M6 54V2 M103 54V2 M200 54V2 M297 54V2 M394 54V2 M6 28H394',stroke:'#cddfdc','stroke-dasharray':'3 4'}))
+      chart.append(svgNode('polygon',{points:'6,54 '+coords+' 394,54',fill:'#13ad9a','fill-opacity':'.14'}))
+      chart.append(svgNode('polyline',{points:coords,fill:'none',stroke:'#078373','stroke-width':'2.3','stroke-linejoin':'round'}))
+      for(const [cx,cy] of points) chart.append(svgNode('circle',{cx,cy,r:3.4,fill:'white',stroke:'#078373','stroke-width':2}))
+      area.append(chart)
+    }
+  }
+  return area
+}
+function cellView(row,i,nb) {
+  const c=row.cell
+  const el=tag('span','sheet '+(nb?'notebook':'scriptPage'))
+  const head=tag('span','rowHead')
+  const type=tag('span','type',t(c.cell_type))
+  type.prepend(icon(c.cell_type))
+  head.append(tag('span','index',num(i)),type)
+  if (nb && c.execution_count!=null) head.append(tag('span','count','['+c.execution_count+']'))
+  if (nb && c.attachments && Object.keys(c.attachments).length) {
+    const a=tag('span','count',String(Object.keys(c.attachments).length))
+    a.prepend(icon('attachments'))
+    head.append(a)
+  }
+  if (!result.fromNotebook && nb) head.append(tag('span','state '+row.state,t(row.state)))
+  el.append(head,sourceText(nb?Beryl.join(c.source):row.script,nb?c.cell_type:'script'))
+  if (nb && c.outputs?.length) el.append(outputView(c.outputs))
+  if (!nb && result.fromNotebook && (c.outputs?.length || Object.keys(c.attachments||{}).length)) {
+    const note=tag('span','omitted',t('onlyMap')+' · '+(c.outputs?.length?t('outputs'):t('attachments')))
+    note.prepend(icon('map'))
+    el.append(note)
+  }
+  return el
+}
+function drawRows(){
+  const host=$('paper')
+  host.replaceChildren()
+  const rows=result.rows
+  if (!rows.length) { host.append(tag('p','empty',t('noCells'))); return }
+  pageStart=Math.floor(active/windowSize)*windowSize
+  const edge=(txt,idx)=>{
+    const btn=tag('button','edge',txt)
+    btn.onclick=()=>choose(idx,true)
+    host.append(btn)
+  }
+  if (pageStart) edge('↑ '+t('prev'),pageStart-1)
+  rows.slice(pageStart,pageStart+windowSize).forEach((row,offset)=>{
+    const i=pageStart+offset
+    const button=tag('button','pair')
+    const track=tag('span','track')
+    const point=tag('span','point')
+    point.append(icon('link'))
+    track.append(point)
+    button.append(cellView(row,i,result.fromNotebook),track,cellView(row,i,!result.fromNotebook))
+    button.onclick=()=>choose(i,false)
+    button.onkeydown=e=>{
+      if (['ArrowUp','ArrowDown','Home','End'].includes(e.key)){
+        e.preventDefault()
+        choose(e.key==='Home'?0:e.key==='End'?rows.length-1:i+(e.key==='ArrowUp'?-1:1),true)
+      }
+    }
+    button.setAttribute('aria-label',t('cell')+' '+num(i)+' · '+t(row.cell.cell_type)+' · '+Beryl.join(row.cell.source).slice(0,100))
+    host.append(button)
+  })
+  if (pageStart+windowSize<rows.length) edge('↓ '+t('next'),pageStart+windowSize)
+}
+
+function lineItem(text,value,ico) {
+  const el=tag('div','item'), key=tag('span','key',text)
+  if (ico) key.prepend(icon(ico))
+  const val=tag('strong','',value)
+  val.title=value
+  el.append(key,val)
+  return el
+}
+function choose(index,focus=false,scroll=true){
+  if (!result?.rows.length) return
+  active=Math.max(0,Math.min(index,result.rows.length-1))
+  if (active<pageStart || active>=pageStart+windowSize) drawRows()
+  const pairs=$('paper').querySelectorAll('.pair')
+  pairs.forEach((el,i)=>el.setAttribute('aria-pressed',pageStart+i===active))
+  const selected=pairs[active-pageStart]
+  if (focus) selected.focus({preventScroll:true})
+  if (scroll) selected.scrollIntoView({block:'nearest'})
+  const row=result.rows[active],c=row.cell
+  $('prev').disabled=!active
+  $('next').disabled=active===result.rows.length-1
+  $('cellTitle').textContent=t('cell')+' '+num(active)
+  $('cellStats').replaceChildren(lineItem(t('id'),c.id),lineItem(t('type'),t(c.cell_type)),
+    lineItem(t('outputs'),String(c.outputs?.length || 0)),lineItem(t('attachments'),String(Object.keys(c.attachments || {}).length)))
+}
+function messages(){
+  $('error').hidden=!error
+  $('error').textContent=error ? Beryl.explain(error,zh())+(result?' '+t('lost'):'') : ''
+  $('notice').textContent=notice ? t('saved')+' · '+notice : ''
+}
+function draw(keep=false) {
+  const before=$('paper').scrollTop
+  language()
+  messages()
+  $('workspace').hidden=!result
+  $('blank').hidden=Boolean(result)
+  $('reset').disabled=!result
+  $('sampleTag').hidden=!data?.sample
+  if (!result) {
+    $('direction').textContent=t('use')
+    $('paper').replaceChildren()
+    $('cellStats').replaceChildren()
+    $('mapName').textContent=''
+    $('inputHead').replaceChildren()
+    $('outputHead').replaceChildren()
+    return
+  }
+  const {fromNotebook:nb,stats,rows,prior}=result
+  title($('direction'),t(nb?'notebook':'script'),t(nb?'script':'notebook'))
+  fileHead($('inputHead'),data.name,nb,'input')
+  fileHead($('outputHead'),fileOut(),!nb,'result')
+  $('save').replaceChildren(icon('download'),(zh()?'下载 ':'Download ')+(nb?'.py':'.ipynb'))
+  $('saveMap').hidden=!nb
+  $('options').hidden=nb
+  $('loadMap').hidden=Boolean(prior)
+  $('removeMap').hidden=!prior
+  $('clearLine').hidden=!prior
+  $('mapName').textContent=data.mapName || ''
+  $('clearOutputs').checked=Boolean(data.clear)
+  $('detail').hidden=!rows.length
+  $('summary').replaceChildren()
+  const fields=['outputs','attachments','metadata']
+  for(const key of fields) {
+    const value=(prior?prior[key]+' → ':'')+stats[key]
+    $('summary').append(lineItem(t(key),value,key))
+  }
+  const hint=nb ? (fields.some(k=>stats[k])?'exported':'clean') : prior?'mapped':'noMap'
+  $('advice').replaceChildren(icon('info'),tag('span','',t(hint)+(result.ignored?' '+t('ignored'):'')))
+  $('totals').textContent=[zh()?rows.length+' 个单元':rows.length+(rows.length===1?' cell':' cells'),
+    ...['code','markdown','raw'].filter(k=>stats[k]).map(k=>stats[k]+' '+t(k))].join('   ·   ')
+  drawRows()
+  choose(active,false,false)
+  $('paper').scrollTop=keep ? before : 0
+}
+function install(next,index=0,keep=false) {
+  const converted=Beryl.convert(next.name,next.text,next.map,next.clear)
+  if (new Blob([converted.text]).size>Beryl.limit || (converted.map && new Blob([converted.map]).size>Beryl.limit)) Beryl.fail('size')
+  data=next
+  result=converted
+  active=index
+  notice=error=null
+  draw(keep)
+}
+function attempt(fn){
+  try { fn() } catch(e) {
+    notice=null
+    error=e
+    messages()
+  }
+}
+function busy(value){
+  $('app').setAttribute('aria-busy',String(value))
+  $('busy').hidden=!value
+  $('workspace').inert=value
+}
+function replace(fn){
+  generation++
+  busy(false)
+  attempt(fn)
+}
+async function load(input,asMap){
+  const file=input.files[0]
+  if (!file) return
+  input.value=''
+  const current=++generation
+  busy(true)
+  try {
+    if (file.size>Beryl.limit) Beryl.fail('size')
+    const text=Beryl.decode(await file.arrayBuffer())
+    if (generation!==current) return
+    if (asMap) install({...data,map:text,mapName:file.name},active,true)
+    else install({name:file.name,text})
+  } catch(e) {
+    if (generation===current) {error=e;notice=null;messages()}
+  } finally { if (generation===current) busy(false) }
+}
+function download(name,content){
+  const el=tag('a')
+  el.download=name
+  el.href=URL.createObjectURL(new Blob([content],{type:'application/octet-stream'}))
+  el.click()
+  setTimeout(()=>URL.revokeObjectURL(el.href),30000)
+  notice=name
+  messages()
+}
+function modal(heading,items) {
+  $('dialogTitle').textContent=heading
+  $('dialogText').replaceChildren(...items)
+  document.querySelector('dialog').showModal()
+  $('dialogText').scrollTop=0
+}
+function switchLanguage(next,persist) {
+  lang=next==='zh-CN'?'zh-CN':'en'
+  if (persist) try {localStorage.setItem(storageKey,lang)} catch {}
+  draw(true)
+}
+$('guide').onclick=()=>modal(t('guide'),[['use','useText'],['keep','keepText'],['safety','safeText'],['keys','keyText']]
+  .flatMap(([a,b])=>[tag('h3','',t(a)),tag('p','',t(b))]))
+$('inspect').onclick=()=>{
+  const {cell,script}=result.rows[active]
+  modal(t('cell')+' '+num(active),[tag('h3','',t('script')),tag('pre','',script),
+    tag('h3','',t('details')),tag('pre','',JSON.stringify(cell,null,2))])
+}
+$('closeDialog').onclick=()=>{
+  document.querySelector('dialog').close()
+  $('dialogText').replaceChildren()
+}
+$('en').onclick=()=>switchLanguage('en',true)
+$('zh').onclick=()=>switchLanguage('zh-CN',true)
+window.addEventListener('storage',e=>{if (e.key===storageKey) switchLanguage(e.newValue,false)})
+$('open').onclick=$('browse').onclick=()=>$('source').click()
+$('source').onchange=e=>load(e.target,false)
+$('mapping').onchange=e=>load(e.target,true)
+$('loadMap').onclick=()=>$('mapping').click()
+$('removeMap').onclick=()=>attempt(()=>install({...data,map:null,mapName:null,clear:false},active,true))
+$('clearOutputs').onchange=e=>attempt(()=>install({...data,clear:e.target.checked},active,true))
+$('reset').onclick=()=>replace(()=>{
+  notice=data=result=error=null
+  draw()
+  $('browse').focus()
+})
+$('save').onclick=()=>download(fileOut(),result.text)
+$('saveMap').onclick=()=>download(mapOut(),result.map)
+$('prev').onclick=()=>choose(active-1)
+$('next').onclick=()=>choose(active+1)
+$('reverse').onclick=()=>attempt(()=>{
+  const next={name:fileOut(),text:result.text,sample:data.sample}
+  if (result.fromNotebook) Object.assign(next,{map:result.map,mapName:mapOut()})
+  install(next,active,true)
+})
+$('example').onclick=()=>replace(()=>install({name:'coastal_tides.ipynb',text:example,sample:true},1))
+$('example').onclick()
+</script>
+</body></html>

@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXHunkTrellis</title>
+<style>:root{color-scheme:dark;--bg:#15171c;--panel:#1b1e25;--lift:#22262e;--line:#343943;--sub:#aab3c3;--ink:#f1f4fa;--blue:#91beff;--pick:#243651;--green:#74e6b0;--red:#ff99a3;--mono:Consolas,"SFMono-Regular",Menlo,monospace;--side:292px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;padding:0;color:var(--ink);background:var(--bg);font:14px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;display:flex;flex-direction:column;height:100vh}
+button,textarea{font:inherit;color:inherit}
+button,.tools,.row,header,h1,footer,.langs,.private,#source,#meta,#filebar,.hhead,.choice,#selection,.name,.jump,.navh,.stats,.path,.meterText,#warning{display:flex;align-items:center;gap:9px}
+button{justify-content:center;flex-shrink:0;background:transparent;white-space:nowrap;font-weight:550;cursor:pointer;padding:0 12px;min-height:35px;border:1px solid transparent;border-radius:6px;transition:background .12s}
+button:hover:not(:disabled){background:#333b48;color:#fff}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #a4cdff;outline-offset:-2px}
+svg{width:18px;height:18px;flex:none;vertical-align:middle}
+header{padding:0 26px 0 24px;min-height:72px;border-bottom:1px solid var(--line);background:#1a1d23;gap:0;flex-wrap:wrap}
+h1{font-size:19px;letter-spacing:-.45px;margin:0;width:calc(var(--side) - 24px);gap:11px}
+h1 svg{width:35px;height:35px}
+.tools{gap:8px}.end{margin-left:auto}
+#open,#preview,#all{background:#282e38;border-color:#454d5b}
+#open{margin-left:26px}
+#open:hover,#preview:enabled:hover,#all:hover{background:#353e4b}
+#help,#close,#dismiss,.jump button,.fold,#sample{padding:0;width:34px;color:var(--sub)}
+.langs{gap:2px;padding:3px;background:#12151b;border:1px solid var(--line);border-radius:8px;margin-left:14px}
+.langs button{min-height:28px;font-size:13px;color:var(--sub);padding:0 11px}
+.langs [aria-pressed=true]{background:#323b49;color:var(--ink)}
+.work{display:flex;flex:1;min-height:0}
+nav{display:flex;flex-direction:column;flex:0 0 var(--side);width:var(--side);border-right:1px solid var(--line);background:var(--panel);overflow:auto}
+.sourcebox{padding:25px 22px 21px;border-bottom:1px solid var(--line)}
+.cap{text-transform:uppercase;font-size:11.5px;font-weight:650;letter-spacing:1.35px;color:var(--sub)}
+#source{font-size:16px;font-weight:600;margin:7px 0 6px;gap:7px}
+#source strong{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#source small,.kind,#total{font-size:12px;font-weight:550;letter-spacing:0;text-transform:none;border-radius:4px;padding:2px 7px;color:var(--blue);background:var(--pick)}
+#sample{margin-left:auto;min-height:28px;width:27px}
+#sample svg{width:15px}
+#meta,.muted,.navh,.jump,.private,.summary,#warning,.meterText{color:var(--sub);font-size:13px}
+.stats{font:600 13px var(--mono);gap:9px;white-space:nowrap}
+.plus{color:var(--green)}.minus{color:var(--red)}
+.row,.navh{justify-content:space-between}
+.filelist{padding:22px 12px 16px;flex:1}
+.filelist>.cap{margin:0 10px 12px}
+#total{background:#303640;color:#d4dae4}
+.file{width:100%;justify-content:flex-start;text-align:left;min-height:59px;gap:12px;padding:8px 11px;margin-top:3px}
+.file[aria-current=true]{background:#25364e;box-shadow:inset 3px 0 var(--blue)}
+.type{color:#8abeff;font:700 12px var(--mono);letter-spacing:-.3px;width:23px;height:22px;border:1px solid #5075a7;border-radius:4px;display:inline-grid;place-items:center;flex:none;background:#213248}
+.type.md{color:#c0b0ff;border-color:#7761a0;background:#312743}
+.type.other{color:var(--sub);border-color:#586477;background:var(--lift)}
+.fname{min-width:0;flex:1}
+.fname>*{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:550}
+.fname small{font:12px/1.45 var(--mono);margin-top:3px;color:var(--sub)}
+.file .stats{gap:6px;font-size:12px}
+.navh{margin:2px 0 1px 33px;padding:0 10px 0 14px;position:relative;width:calc(100% - 33px);font-weight:400}
+.navh:before{content:"";position:absolute;left:-10px;top:-2px;bottom:0;width:12px;border-left:1px solid #414a5a}
+.navh span:first-child{color:#d1d7e0;font:13px var(--mono)}
+.navh span+span{font-size:12px;display:flex;align-items:center;gap:5px}
+.navh svg{width:15px}
+.keepState{color:var(--blue)}.deferState{color:#f3c686}
+#progress{padding:21px 23px 24px;border-top:1px solid var(--line)}
+#progress strong{font-weight:600}
+.track{display:flex;gap:4px;margin:16px 0}
+.track span{height:5px;border-radius:3px;background:#3b424e;flex:1}
+.track .keep{background:var(--blue)}.track .defer{background:#e9b76f}
+.meterText{margin-top:7px;gap:10px}
+.meterText b{margin-left:auto;color:var(--ink);font:14px var(--mono)}
+.dot{width:8px;height:8px;border-radius:50%;background:#919cb0}
+.dot.keep{background:var(--blue)}.dot.defer{background:#e9b76f}
+main{display:flex;flex-direction:column;min-width:0;flex:1}
+#filebar{padding:18px 28px;min-height:76px;gap:14px;flex-wrap:wrap}
+.path{min-width:0;flex:1;gap:11px;font:16px var(--mono)}
+.path div{overflow-wrap:anywhere}
+.path span:not(.type){color:var(--sub)}
+.kind{background:#2d323d;color:#ccd4e2;font-family:"Segoe UI",sans-serif}
+#all{font-size:13px}
+.jump{gap:4px}.jump button{border:1px solid var(--line);min-height:32px}
+#review{padding:0 28px 22px;overflow:auto;min-height:0;flex:1}
+.hunk{border:1px solid #383f4b;border-radius:9px;overflow:hidden;background:#191c22}
+.hunk:has(.keep[aria-pressed=true]){border-color:#6794ce}
+.hhead{background:var(--lift);padding:9px 15px 9px 10px;min-height:53px;gap:6px;flex-wrap:wrap}
+.fold{width:29px;min-height:30px}
+.fold[aria-expanded=false] svg{transform:rotate(-90deg)}
+.hhead strong{font-size:14px;font-weight:600;white-space:nowrap}
+.range{font:13px var(--mono);color:#a5b9d8;margin:0 13px;overflow:hidden;text-overflow:ellipsis;white-space:pre;flex:1;min-width:85px}
+.choice{gap:8px;margin-left:auto}
+.choice button{font-size:13px;min-height:32px;padding:0 14px;gap:7px}
+.choice svg{width:16px}
+button.keep{background:#2a405f;color:#b7d7ff;border-color:#44618a}
+button.defer{color:#d7dce4;border-color:#46505d}
+button.keep:hover:enabled,button.keep[aria-pressed=true]{color:#101c2e;background:var(--blue)}
+button.defer[aria-pressed=true]{background:#f2c787;color:#231904}
+.code{padding:10px 0;overflow:auto;font:14px/25px var(--mono);tab-size:4}
+.lines{min-width:100%;width:max-content}
+.line{display:flex;align-items:stretch;white-space:pre}
+.line i{color:#98a5ba;font-style:normal;min-width:48px;text-align:right;padding:0 11px;user-select:none;font-size:13px}
+.line i+i{border-right:1px solid #353c49}
+.line b{width:43px;text-align:center;user-select:none}
+.line code{font:inherit;unicode-bidi:isolate;padding-right:18px;color:#d7deea}
+.line.add{background:#17372e;box-shadow:inset 3px 0 #4fcb91}
+.line.del{background:#3e242c;box-shadow:inset 3px 0 #f27d89}
+.add i,.add b{color:var(--green)}.del i,.del b{color:var(--red)}
+.add code{color:#c0f4d9}.del code{color:#ffd2d5}
+.kw{color:#c8adff}.num{color:#ffd197}.fn{color:#90c5ff}
+.gap{color:#99a6bb;font:12px/36px var(--mono);padding-left:25px;display:flex;align-items:center;gap:12px}
+.gap svg{width:15px}
+footer{min-height:73px;background:#1d222b;border-top:1px solid #3b4656;padding:12px 26px;gap:12px;flex-wrap:wrap}
+.private{width:calc(var(--side) - 14px)}
+.private svg{color:#91d9c3}
+.summary{flex:1;min-width:155px}
+#selection{font-size:14px;color:#d4dcea}
+#selection .stats{margin-left:6px}
+#notice:not(:empty)+#selection{display:none}
+.primary{background:#8cbcff;color:#10213a;border-color:#91beff;font-weight:650}
+.primary:enabled:hover{background:#b0d2ff;color:#101b30}
+footer button{padding:0 17px;min-height:39px}
+#warning{background:#48272d;color:#ffdcdf;padding:6px 26px;justify-content:space-between}
+dialog{width:min(760px,92%);padding:22px 28px 28px;color:var(--ink);background:var(--panel);border:1px solid #505866;border-radius:12px}
+dialog::backdrop{background:#080b11bf}
+dialog h2{font-size:21px;margin:0}
+dialog p,dialog label{color:#c3ccdc;line-height:1.65;display:block;margin:15px 0}
+textarea,pre{display:block;max-height:52vh;border-radius:6px;background:#101319;width:100%;font:14px/1.6 var(--mono);padding:16px;border:1px solid var(--line);overflow:auto}
+textarea{height:280px}
+#entryError{color:var(--red)}
+dialog .primary{margin-left:auto}
+#toggle{display:none}
+@media(max-width:1100px){
+ :root{--side:248px}header{padding:0 15px}h1{width:calc(var(--side) - 15px)}
+ #open{margin-left:16px}#filebar{padding:13px 16px;gap:9px}#review{padding:0 16px 20px}.private{width:calc(var(--side) - 10px)}
+ .kind{display:none}.langs{margin-left:2px}.path{font-size:14px}.range{margin:0 6px}.line i{min-width:36px;padding:0 7px}.line b{width:28px}
+ .filelist{padding:15px 8px}.file{gap:7px}.sourcebox{padding:18px 15px}#source{font-size:14px}
+}
+@media(max-width:930px){
+ header{padding:9px 13px;row-gap:8px}h1{font-size:17px;width:auto;margin-right:10px}
+ #toggle{display:flex;padding:0 6px}nav{display:none}nav.visible{display:flex;width:100%;flex:1}nav.visible+main{display:none}
+ .private{display:none}footer{padding:9px 14px;min-height:56px}#open{margin:0}button{padding:0 8px}
+}
+@media(max-width:760px){
+ header{min-height:0;gap:6px}.tools{gap:1px}.end{flex-wrap:wrap}.langs button{padding:0 7px}
+ #filebar{min-height:0;padding:7px 10px}.path{font-size:13px}.path .type,#filebar .stats{display:none}
+ #review{padding:4px 9px 10px}.hhead{padding:6px;gap:4px}.range{font-size:12px}.choice button{padding:0 8px}
+ .code{font-size:13px;line-height:22px}.gap{line-height:28px}
+ footer{gap:6px;justify-content:flex-end}footer button{padding:0 9px;font-size:13px}#selection{font-size:12px;flex-wrap:wrap;gap:3px}
+}
+@media(max-width:600px){
+ header{justify-content:space-between}.end{margin:0;width:100%}.langs{margin-left:auto}.range{flex-basis:90px}
+ #all{display:none}.summary{min-width:120px}.choice{gap:4px}.hhead strong{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+@media(min-width:931px){#hide{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="28" fill="#80b5ff"/>
+<path d="M34 26v76M34 68h21q23 0 23-23V26M67 89l12 12 24-28" fill="none" stroke="#112444" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="34" cy="28" r="13" fill="#112444"/><circle cx="78" cy="28" r="13" fill="#112444"/>
+</svg>
+LXHunkTrellis</h1>
+  <div class="tools">
+    <button id="open" data-i="folder" data-t="open"></button>
+    <button id="paste" data-i="paste" data-t="paste"></button>
+    <input type="file" id="picker" hidden accept=".diff,.patch,.txt">
+  </div>
+  <div class="tools end">
+    <button id="undo" data-i="undo" data-t="undo" disabled></button>
+    <button id="help" data-i="help" data-label="help"></button>
+    <div class="langs" role="group" data-label="lang"><button lang="en" id="en">English</button><button lang="zh-CN" id="zh">简体中文</button></div>
+  </div>
+</header>
+<div id="warning" role="alert" hidden><span id="issue"></span><button id="dismiss" data-i="close" data-label="close"></button></div>
+<div class="work">
+  <nav data-label="nav">
+    <button id="hide" data-i="left" data-t="hideFiles"></button><div class="sourcebox"><div class="cap" data-t="source"></div>
+      <div id="source"></div><div id="meta"></div>
+    </div>
+    <div class="filelist"><div class="cap row"><span data-t="files"></span><span id="total"></span></div><div id="files"></div></div>
+    <section id="progress"></section>
+  </nav>
+  <main data-label="review">
+    <div id="filebar"></div>
+    <div id="review" tabindex="0" role="region" data-label="diff"></div>
+  </main>
+</div>
+<footer>
+  <div class="private" data-i="shield" data-t="local" data-label="safe"></div>
+  <div class="summary"><span id="notice" role="status"></span><div id="selection"></div></div>
+  <button id="preview" data-i="eye" data-t="preview"></button>
+  <button id="save" data-i="save" data-t="save" class="primary"></button>
+</footer>
+<dialog aria-labelledby="title">
+  <div class="row"><h2 id="title"></h2><button id="close" data-i="close" data-label="close"></button></div>
+  <div id="guide"></div>
+  <div id="entry"><label for="input" data-t="pasteHint"></label><textarea id="input" spellcheck="false" autocapitalize="off"></textarea>
+    <p id="entryError" role="alert"></p><button class="primary" id="load" data-t="load"></button></div>
+  <div id="result"><p data-t="previewHint"></p><pre id="output" tabindex="0"></pre><button class="primary" id="saveCopy" data-i="save" data-t="save"></button></div>
+</dialog>
+<script>'use strict'
+// A patch describes boundaries between lines. A zero count names the preceding
+// line, while a nonzero count names the first line after that boundary.
+const Trellis = (() => {
+  const limit = 2 * 1024 * 1024
+  const mark = '\\ No newline at end of file'
+  const fail = (code='syntax') => { throw new Error(code) }
+  const offset = (start,count) => start - Number(count !== 0)
+  function checkPath(name) {
+    if (!name || name.length>1024 || /[\x00-\x1f\x7f<>:"|?*\\\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/u.test(name)) fail('unsafe')
+    for (const part of name.normalize('NFKC').split('/')) {
+      if (!part || part.trim()!==part || part.endsWith('.') ||
+          /^(?:\.git|\.?git~\d+)$/i.test(part) ||
+          /^(?:con|prn|aux|nul|conin\$|conout\$|com\d|lpt\d) *(?:\.|$)/i.test(part)) fail('unsafe')
+    }
+    return name
+  }
+  function header(line,prefix) {
+    if (!line?.startsWith(prefix)) fail()
+    const name=line.slice(4).replace(/\t(?:\d{4}-\d\d-\d\d [^\t]*)?$/,'')
+    return name==='/dev/null' ? null : checkPath(name)
+  }
+  function parse(text) {
+    if (typeof text!=='string' || new TextEncoder().encode(text).length>limit) fail('size')
+    if (text.includes('\0')) fail('binary')
+    if (!text.trim()) fail('empty')
+    const lines=text.replace(/^\ufeff/,'').split('\n')
+    if (lines.at(-1)==='') lines.pop()
+    if (lines.length>30000 || lines.some(x=>x.length>16384)) fail('size')
+    // Git normally emits LF headers and may embed CR from CRLF files.
+    // Only strip a transport layer when the header itself is CRLF.
+    if (lines[0].endsWith('\r')) {
+      for(let j=0;j<lines.length;j++) lines[j]=lines[j].replace(/\r$/,'')
+    }
+    const files=[], names=new Set(),directories=new Set()
+    let i=0,id=0
+    while(i<lines.length) {
+      if(files.length>=300) fail('size')
+      const git=lines[i].startsWith('diff --git ') ? lines[i++] : null
+      let mode='',op=''
+      if(git) {
+        const m=/^(new|deleted) file mode (100644|100755)$/.exec(lines[i])
+        if(m){ op=m[1]; mode=m[2]; i++ }
+        if(/^index [0-9a-f]{4,64}\.\.[0-9a-f]{4,64}(?: 100(?:644|755))?$/.test(lines[i])) i++
+      }
+      if (/^(Binary files |GIT binary patch)/.test(lines[i])) fail('binary')
+      if (/^(?:similarity |dissimilarity |rename |copy |old mode |new mode |new file mode |deleted file mode )/.test(lines[i])) fail('unsupported')
+      const old=header(lines[i++],'--- '), next=header(lines[i++],'+++ ')
+      if(!old && !next) fail()
+      const kind=!old?'new':!next?'deleted':'edit'
+      const paired=(!old || old.startsWith('a/')) && (!next || next.startsWith('b/'))
+      if(git && !paired || op && op!==kind) fail('unsupported')
+      const path=checkPath((next||old).slice(paired?2:0))
+      if(old && next && old.slice(paired?2:0)!==path || git && git!=='diff --git a/'+path+' b/'+path) fail('unsupported')
+      const key=path.normalize('NFC').toLowerCase()
+      if(names.has(key)||directories.has(key)) fail('unsupported')
+      for(let slash=key.indexOf('/');slash>=0;slash=key.indexOf('/',slash+1)){
+        const parent=key.slice(0,slash)
+        if(names.has(parent)) fail('unsupported')
+        directories.add(parent)
+      }
+      names.add(key)
+      const hunks=[]
+      let end=0, shift=0,oldEOF=false,newEOF=false
+      while(lines[i]?.startsWith('@@')) {
+        if(id>=1000) fail('size')
+        if(oldEOF || newEOF) fail()
+        const head=lines[i++]
+        const m=/^@@ -(\d{1,9})(?:,(\d{1,9}))? \+(\d{1,9})(?:,(\d{1,9}))? @@(.*)$/.exec(head)
+        if(!m) fail()
+        const a=+m[1], ac=Number(m[2]??1), b=+m[3], bc=Number(m[4]??1)
+        const start=offset(a,ac)
+        if(start<end || offset(b,bc)<0 || offset(b,bc)!==start+shift) fail()
+        if(kind!=='edit' && (hunks.length || (kind==='new' ? a||ac : b||bc))) fail()
+        const rows=[]
+        let left=ac,right=bc,add=0,del=0
+        while(left || right) {
+          const row=lines[i++]
+          if(!row || !' +-'.includes(row[0])) fail()
+          const tag=row[0]
+          if(tag!=='+' && (oldEOF || --left<0)) fail()
+          if(tag!=='-' && (newEOF || --right<0)) fail()
+          if(tag==='+') add++
+          if(tag==='-') del++
+          rows.push(row)
+          if(lines[i]===mark) {
+            if(tag!=='+') oldEOF=true
+            if(tag!=='-') newEOF=true
+            rows.push(lines[i++])
+          }
+        }
+        if(!add && !del) fail()
+        hunks.push({id:id++,head,a,ac,b,bc,start,tail:m[5],rows,add,del})
+        end=start+ac
+        shift+=bc-ac
+      }
+      if(!hunks.length) fail()
+      files.push({path,kind,mode:mode||'100644',hunks})
+    }
+    return files
+  }
+  function exportPatch(files,ids) {
+    const keep=new Set(ids),out=[]
+    for(const {path,kind,mode,hunks} of files) {
+      const selected=hunks.filter(h=>keep.has(h.id))
+      if(!selected.length) continue
+      const tab=path.includes(' ')?'\t':''
+      out.push('diff --git a/'+path+' b/'+path)
+      if(kind!=='edit') out.push(kind+' file mode '+mode)
+      out.push('--- '+(kind==='new'?'/dev/null':'a/'+path+tab),
+               '+++ '+(kind==='deleted'?'/dev/null':'b/'+path+tab))
+      let shift=0
+      for(const h of selected) {
+        const dest=h.start+shift+Number(h.bc!==0)
+        out.push('@@ -'+h.a+','+h.ac+' +'+dest+','+h.bc+' @@'+h.tail,...h.rows)
+        shift+=h.bc-h.ac
+      }
+    }
+    return out.length?out.join('\n')+'\n':''
+  }
+  return {parse,exportPatch,limit}
+})()
+if(typeof module!=='undefined') module.exports=Trellis
+
+const messages={
+  "en": {
+    "open": "Open patch",
+    "oneHunk": "1 hunk",
+    "oneChosen": "1 of 1 hunk kept",
+    "oneOmitted": "1 unchanged line",
+    "fileType": "Patch",
+    "paste": "Paste diff",
+    "undo": "Undo",
+    "help": "Help",
+    "source": "Source patch",
+    "sample": "Sample",
+    "reset": "Reload sample",
+    "files": "Changed files",
+    "hunk": "Hunk {n}",
+    "hunks": "{n} hunks",
+    "progress": "Review progress",
+    "pending": "Pending",
+    "kept": "Kept",
+    "deferred": "Deferred",
+    "local": "Local only",
+    "safe": "Original files stay unchanged.",
+    "preview": "Preview patch",
+    "save": "Export patch",
+    "emptyChoice": "Keep a hunk to start your patch.",
+    "exported": "Download started.",
+    "saved": "Patch copy saved.",
+    "chosen": "{n} of {total} hunks kept",
+    "keep": "Keep",
+    "defer": "Defer",
+    "all": "Keep file",
+    "prev": "Previous file",
+    "next": "Next file",
+    "fold": "Show or hide code",
+    "edit": "Modified",
+    "new": "Added",
+    "deleted": "Deleted",
+    "close": "Close",
+    "load": "Review diff",
+    "pasteHint": "Paste a unified text diff starting with diff --git or ---",
+    "reading": "Reading local patch…",
+    "ready": "Patch loaded.",
+    "undoDone": "Last decision undone.",
+    "cancelled": "Save cancelled.",
+    "replace": "Replace this review? Your current decisions will be cleared.",
+    "previewHint": "Only kept hunks are included. New line numbers reflect your selection.",
+    "filename": "New file only. Choose an unused .patch name outside the workspace.",
+    "binary": "Binary changes cannot be reviewed. Choose a text diff.",
+    "size": "Patch too large. Use up to 2 MiB, 300 files, 1,000 hunks and 30,000 lines of at most 16,384 characters.",
+    "syntax": "Invalid unified diff. Check the file headers, ranges and line counts.",
+    "unsupported": "Use one entry per path. Renames, copies, conflicting paths and mode changes are unsupported.",
+    "unsafe": "Unsafe or unsupported path. Use simple relative paths without traversal or quotes.",
+    "empty": "No changes found. Open or paste a unified text diff.",
+    "readError": "Cannot read input. Choose an accessible local UTF-8 patch.",
+    "noeditor": "Open a unified diff in a text editor first.",
+    "pref": "Language changed for this session only.",
+    "eof": "No newline at end of file",
+    "lines": "Lines {a}–{b}",
+    "guide": "Start with a unified diff",
+    "g1": "Open a UTF-8 .patch or .diff file. The browser also accepts pasted text. A new review replaces the current one.",
+    "g2": "Keep includes the entire hunk. Defer skips it. Select the same action again to return to pending. Undo reverses one decision or a whole file selection.",
+    "g3": "Preview the selected patch, then export a copy. Check it against the original base before use. No changes are applied or sent to an agent. Only your language is remembered.",
+    "g4": "Use Tab and Enter to review. Ctrl / ⌘ + Z undoes a decision. Esc closes a dialog.",
+    "g5": "For mixed line endings, open the original file. Pasting or editing text may normalize them.",
+    "nav": "File navigation",
+    "review": "Patch review",
+    "noData": "Open a local patch to review its changes.",
+    "diff": "Line changes",
+    "lang": "Language",
+    "showFiles": "Show files",
+    "hideFiles": "Hide files",
+    "answer": "Decisions",
+    "omitted": "{n} unchanged lines",
+    "selected": "Patch selection",
+    "saveWait": "Choose a new patch file…",
+    "problem": "Cannot load patch",
+    "hostGuide": "Run “LXHunkTrellis: Review Active Diff” to review the current text, or open a local patch in a new tab."
+  },
+  "zh-CN": {
+    "open": "打开补丁",
+    "oneHunk": "1 块改动",
+    "oneChosen": "已保留 1 / 1 块",
+    "oneOmitted": "省略 1 行未改动内容",
+    "fileType": "补丁",
+    "paste": "粘贴差异",
+    "undo": "撤销",
+    "help": "帮助",
+    "source": "来源补丁",
+    "sample": "示例",
+    "reset": "重新载入示例",
+    "files": "改动文件",
+    "hunk": "改动块 {n}",
+    "hunks": "{n} 块改动",
+    "progress": "审阅进度",
+    "pending": "待审",
+    "kept": "已保留",
+    "deferred": "已暂缓",
+    "local": "仅在本机",
+    "safe": "原始文件保持不变。",
+    "preview": "预览补丁",
+    "save": "导出补丁",
+    "emptyChoice": "保留改动块后即可导出补丁。",
+    "exported": "已开始下载。",
+    "saved": "已存为新补丁。",
+    "chosen": "已保留 {n} / {total} 块",
+    "keep": "保留",
+    "defer": "暂缓",
+    "all": "保留整份文件",
+    "prev": "上一个文件",
+    "next": "下一个文件",
+    "fold": "显示或收起代码",
+    "edit": "已修改",
+    "new": "新增",
+    "deleted": "删除",
+    "close": "关闭",
+    "load": "开始审阅",
+    "pasteHint": "粘贴以 diff --git 或 --- 开头的统一文本差异",
+    "reading": "正在读取本地补丁…",
+    "ready": "补丁已载入。",
+    "undoDone": "已撤销上次选择。",
+    "cancelled": "已取消保存。",
+    "replace": "要替换本次审阅吗？当前选择将被清除。",
+    "previewHint": "仅包含已保留的块，目标行号已按选择重算。",
+    "filename": "请选择工作区外尚未使用的 .patch 文件名。",
+    "binary": "不支持二进制改动。请选择文本差异。",
+    "size": "补丁过大。上限为 2 MiB、300 个文件、1000 块、30000 行，每行最多 16384 个字符。",
+    "syntax": "统一差异格式错误。请检查文件头、行号及行数。",
+    "unsupported": "每个路径仅限一项。不支持重命名、复制、路径冲突或权限变更。",
+    "unsafe": "路径不安全或不受支持。请使用不含上级目录和引号的相对路径。",
+    "empty": "没有找到改动。请打开或粘贴统一文本差异。",
+    "readError": "无法读取输入。请选择可访问的本地 UTF-8 补丁。",
+    "noeditor": "请先在文本编辑器中打开统一差异。",
+    "pref": "语言选择仅在本次使用期间有效。",
+    "eof": "文件末尾无换行符",
+    "lines": "第 {a}–{b} 行",
+    "guide": "从统一差异开始",
+    "g1": "打开 UTF-8 编码的 .patch 或 .diff 文件。浏览器还可粘贴文本。新审阅会替换本次审阅。",
+    "g2": "保留会选中整块，暂缓会跳过它。再次点击同一操作可恢复待审。撤销可回退一次选择或整份文件的选择。",
+    "g3": "预览所选补丁并导出副本。使用前请对照原始版本核验。此工具不会应用改动或向代理发送指令，仅记住语言。",
+    "g4": "使用 Tab 和 Enter 操作，Ctrl / ⌘ + Z 撤销，Esc 关闭对话框。",
+    "g5": "遇到混合换行请直接打开原文件，粘贴或编辑可能会统一换行符。",
+    "nav": "文件导航",
+    "review": "补丁审阅",
+    "noData": "打开本地补丁以查看改动。",
+    "diff": "行差异",
+    "lang": "语言",
+    "showFiles": "显示文件",
+    "hideFiles": "收起文件",
+    "answer": "审阅选择",
+    "omitted": "省略 {n} 行未改动内容",
+    "selected": "补丁选区",
+    "saveWait": "请选择新的补丁文件…",
+    "problem": "无法载入补丁",
+    "hostGuide": "运行“LXHunkTrellis: Review Active Diff”审阅当前文本，或在新标签中打开本地补丁。"
+  }
+}
+;
+const sample="diff --git a/src/routing/estimate.ts b/src/routing/estimate.ts\n--- a/src/routing/estimate.ts\n+++ b/src/routing/estimate.ts\n@@ -12,6 +12,8 @@\n export function estimateMinutes(route: Route) {\n   const distance = route.distanceKm\n-  const speed = route.speedKmh\n-  return distance / speed * 60\n+  const speed = route.speedKmh ?? DEFAULT_SPEED\n+  if (speed <= 0) return 0\n+\n+  return Math.ceil((distance / speed) * 60)\n }\n \n@@ -31,6 +33,8 @@\n export function arrivalTime(route: Route, start: Date) {\n   const minutes = estimateMinutes(route)\n-  const duration = minutes * 60000\n+  const buffer = route.stops.length * STOP_MINUTES\n+  const duration = (minutes + buffer) * 60_000\n+\n   return new Date(start.getTime() + duration)\n }\n \ndiff --git a/src/routing/defaults.ts b/src/routing/defaults.ts\n--- a/src/routing/defaults.ts\n+++ b/src/routing/defaults.ts\n@@ -1,4 +1,5 @@\n export const MAX_STOPS = 24\n-export const DEFAULT_SPEED = 40\n+export const DEFAULT_SPEED = 35\n+export const STOP_MINUTES = 3\n \n export const MAX_DISTANCE = 500\n@@ -14,3 +15,3 @@\n export const limits = {\n-  speed: 90,\n+  speed: 100,\n }\ndiff --git a/tests/estimate.test.ts b/tests/estimate.test.ts\n--- a/tests/estimate.test.ts\n+++ b/tests/estimate.test.ts\n@@ -5,3 +5,8 @@\n   const route = trip(3, 60)\n   expect(estimateMinutes(route)).toBe(3)\n })\n+\n+test('ignores invalid speed', () => {\n+  const route = trip(4, 0)\n+  expect(estimateMinutes(route)).toBe(0)\n+})\ndiff --git a/docs/Travel times.md b/docs/Travel times.md\nnew file mode 100644\n--- /dev/null\n+++ b/docs/Travel times.md\t\n@@ -0,0 +1,4 @@\n+# Travel times\n+\n+Each stop adds three minutes.\n+Arrival times are rounded up to a whole minute.\ndiff --git a/src/legacy/speed.ts b/src/legacy/speed.ts\ndeleted file mode 100644\n--- a/src/legacy/speed.ts\n+++ /dev/null\n@@ -1,2 +0,0 @@\n-export const SPEED = 40\n-export const MINUTES = 60\n";
+'use strict'
+;(()=>{
+const $=s=>document.querySelector(s)
+const host=typeof acquireVsCodeApi==='function' ? acquireVsCodeApi() : null
+const key='LXHunkTrellis.lang'
+let lang='en',files=[],hunks=[],decisions=[],history=[],current=0,label='',demo=false
+let problem='',timer,folded=new Set(),busy=false
+if(!host)try{if(localStorage.getItem(key)==='zh-CN') lang='zh-CN'}catch{}
+const t=(k,args={})=>messages[lang][k].replace(/\{(\w+)\}/g,(_,name)=>args[name])
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const paths={
+ folder:'M3 18V5h7l2 3h9v3H6l-3 8h16l3-8',
+ paste:'M8 5H5v16h14V5h-3 M9 3h6v4H9z M9 12h6 M9 16h4',
+ undo:'M9 5 3 11l6 6 M4 11h10q7 0 7 8',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9c0-5 8-4 6 0-1 2-3 2-3 5M12 17v.1',
+ shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5z M8 12l3 3 5-6',
+ eye:'M2 12Q12-3 22 12 12 27 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+ save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ close:'M6 6l12 12M18 6 6 18',right:'M9 6l6 6-6 6',left:'M15 6l-6 6 6 6',down:'M5 9l7 7 7-7',
+ keep:'M4 12l5 5L20 6',defer:'M8 6v12 M16 6v12',pending:'M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+ gap:'M7 6l5-4 5 4M12 2v6m-5 10 5 4 5-4M12 22v-6M3 12h18',
+ reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',all:'M2 12l4 4L16 6M10 14l3 3 9-10',
+ list:'M4 5h16M4 12h16M4 19h16'
+}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
+function notice(k,hold=false){
+ clearTimeout(timer)
+ $('#notice').textContent=k?t(k):''
+ if(k&&!hold)timer=setTimeout(()=>notice(''),2700)
+}
+function warn(k=''){
+ problem=k
+ $('#warning').hidden=!k
+ $('#issue').textContent=k?t(k):''
+}
+function translate(){
+ document.documentElement.lang=lang
+ for(const e of document.querySelectorAll('[data-label]')){
+   e.title=t(e.dataset.label);e.setAttribute('aria-label',e.title)
+ }
+ for(const e of document.querySelectorAll('[data-i],[data-t]')){
+   e.innerHTML=(e.dataset.i?icon(e.dataset.i):'')+(e.dataset.t?t(e.dataset.t):'')
+ }
+ for(const id of ['en','zh']) $('#'+id).setAttribute('aria-pressed',String(lang.startsWith(id)))
+ $('#guide').innerHTML=[host?'hostGuide':'g1','g2','g3','g4','g5'].map(k=>'<p>'+t(k)+'</p>').join('')
+ $('#paste').hidden=!!host
+ warn(problem)
+}
+const stateName={keep:'kept',defer:'deferred',pending:'pending'}
+function stats(items){
+ let a=0,d=0
+ for(const h of items){a+=h.add;d+=h.del}
+ return '<span class="stats"><span class="plus">+'+a+'</span><span class="minus">−'+d+'</span></span>'
+}
+function tag(path){
+ const ext=path.split('.').pop().toLowerCase()
+ const label=['ts','js','py','md','rs','go','css'].includes(ext)?ext:'other'
+ return '<span aria-hidden="true" class="type '+label+'">'+(label==='other'?'&lt;&gt;':label.toUpperCase())+'</span>'
+}
+function fileName(path){
+ const pos=path.lastIndexOf('/')+1
+ return [esc(path.slice(0,pos)),esc(path.slice(pos))]
+}
+function info(){
+ const ids=hunks.filter(h=>decisions[h.id]==='keep')
+ const d=decisions.filter(x=>x==='defer').length, n=ids.length
+ $('#undo').disabled=!history.length||busy
+ $('#preview').disabled=$('#save').disabled=!n||busy
+ $('#selection').innerHTML=n?t(hunks.length===1?'oneChosen':'chosen',{n,total:hunks.length})+stats(ids):t('emptyChoice')
+ $('#progress').innerHTML='<div class="row"><strong>'+t('progress')+'</strong><span class="muted">'+(d+n)+' / '+hunks.length+'</span></div>'+
+   '<div class="track">'+decisions.map(k=>'<span class="'+k+'"></span>').join('')+'</div>'+
+   ['keep','defer','pending'].map((k,i)=>'<div class="meterText"><span class="dot '+k+'"></span>'+t(stateName[k])+'<b>'+[n,d,hunks.length-n-d][i]+'</b></div>').join('')
+ for(const el of document.querySelectorAll('[data-jump]')){
+   const state=decisions[+el.dataset.jump]
+   el.lastElementChild.innerHTML=icon(state)+t(stateName[state])
+   el.lastElementChild.className=state+'State'
+ }
+ for(const el of document.querySelectorAll('[data-decide]')){
+   el.setAttribute('aria-pressed',String(decisions[el.dataset.id]===el.dataset.decide))
+ }
+ if($('#all'))$('#all').disabled=files[current].hunks.every(h=>decisions[h.id]==='keep')
+}
+function index(){
+ $('#source').innerHTML='<strong title="'+esc(label)+'">'+esc(label)+'</strong>'+(demo?'<small>'+t('sample')+'</small>':'')+
+   (host?'':'<button id="sample" title="'+t('reset')+'" aria-label="'+t('reset')+'">'+icon('reset')+'</button>')
+ $('#meta').innerHTML=t(hunks.length===1?'oneHunk':'hunks',{n:hunks.length})+stats(hunks)
+ $('#total').textContent=files.length
+ $('#files').innerHTML=files.map((f,i)=>{
+   const [dir,base]=fileName(f.path)
+   return '<button class="file" data-file="'+i+'" title="'+esc(f.path)+'" aria-current="'+(i===current)+'">'+tag(f.path)+
+    '<span class="fname"><span>'+base+'</span><small>'+(dir||'./')+'</small></span>'+stats(f.hunks)+'</button>'+
+    (i!==current?'':f.hunks.map(h=>'<button class="navh" data-jump="'+h.id+'"><span>'+t('lines',{a:h.a||h.b,b:h.a?Math.max(h.a,h.a+h.ac-1):h.bc})+'</span><span></span></button>').join(''))
+ }).join('')
+}
+function highlight(s){
+ return esc(s).replace(/\b(export|function|const|let|return|if|else|import|from|new|class|async|def|await|true|false|null)\b|\b\d[\d_]*\b|\b[A-Za-z_$]\w*(?=\()/g,
+  (token,keyword)=>'<span class="'+(keyword?'kw':/^\d/.test(token)?'num':'fn')+'">'+token+'</span>')
+}
+function code(h){
+ let a=h.a,b=h.b
+ return h.rows.map(row=>{
+   const sign=row[0],cls=sign==='+'?'add':sign==='-'?'del':''
+   if(sign==='\\')return '<div class="line"><i></i><i></i><b>\\</b><code>'+t('eof')+'</code></div>'
+   const text=row.slice(1).replace(/\r$/,'')
+   return '<div class="line '+cls+'"><i>'+(sign==='+'?'':a++)+'</i><i>'+(sign==='-'?'':b++)+'</i><b>'+sign+'</b><code>'+(cls?esc(text):highlight(text))+'</code></div>'
+ }).join('')
+}
+function body(){
+ const file=files[current]
+ const jump=(k,i)=>'<button data-file="'+i+'" aria-label="'+t(k)+'" title="'+t(k)+'" '+(!files[i]?'disabled':'')+'>'+icon(k==='prev'?'left':'right')+'</button>'
+ $('#filebar').innerHTML='<button id="toggle" aria-label="'+t('showFiles')+'">'+icon('list')+'</button>'
+ if(!file){$('#review').textContent=t('noData');return}
+ const [dir,base]=fileName(file.path)
+ $('#filebar').innerHTML+='<div class="path">'+tag(file.path)+'<div><span>'+dir+'</span><strong>'+base+'</strong></div></div>'+
+   '<span class="kind">'+t(file.kind)+'</span>'+stats(file.hunks)+'<button id="all">'+icon('all')+t('all')+'</button><div class="jump">'+jump('prev',current-1)+jump('next',current+1)+'</div>'
+ $('#review').innerHTML=file.hunks.map((h,i)=>{
+   const prev=file.hunks[i-1],gap=prev?h.start-prev.start-prev.ac:0
+   const action=k=>'<button class="'+k+'" data-decide="'+k+'" data-id="'+h.id+'">'+icon(k)+t(k)+'</button>'
+   return (i?'<div class="gap">'+icon('gap')+t(gap===1?'oneOmitted':'omitted',{n:gap})+'</div>':'')+
+    '<section class="hunk" id="h'+h.id+'" aria-labelledby="title'+h.id+'"><div class="hhead">'+
+    '<button class="fold" data-fold="'+h.id+'" aria-label="'+t('fold')+'" aria-expanded="'+!folded.has(h.id)+'">'+icon('down')+'</button>'+
+    '<strong id="title'+h.id+'">'+t('hunk',{n:i+1})+'</strong><span class="range" title="'+esc(h.head)+'">'+esc(h.head)+'</span>'+
+    '<div class="choice">'+action('defer')+action('keep')+'</div></div>'+
+    '<div class="code" tabindex="0" '+(folded.has(h.id)?'hidden':'')+'><div class="lines">'+code(h)+'</div></div></section>'
+ }).join('')
+}
+function render(preserve=false){
+ const old=$('#review').scrollTop, scroll=[...document.querySelectorAll('.code')].map(el=>el.scrollLeft)
+ index();body();info()
+ $('#review').scrollTop=preserve?old:0
+ if(preserve)document.querySelectorAll('.code').forEach((el,i)=>{el.scrollLeft=scroll[i]||0})
+}
+function locale(next,persist=false){
+ lang=next==='zh-CN'?'zh-CN':'en'
+ notice('');translate();render(true)
+ if(persist){
+   if(host)host.postMessage({type:'lang',lang})
+   else try{localStorage.setItem(key,lang)}catch{notice('pref')}
+ }
+}
+function load(text,name,isDemo=false){
+ const parsed=Trellis.parse(text)
+ if(history.length&&!host&&!confirm(t('replace')))return false
+ files=parsed;current=0;label=name;demo=isDemo
+ hunks=files.flatMap(f=>f.hunks)
+ decisions=hunks.map(()=> 'pending');history=[];folded.clear()
+ warn();notice('');render();$('nav').classList.remove('visible')
+ return true
+}
+const errorKey=e=>['syntax','size','empty','unsupported','binary','unsafe'].includes(e.message)?e.message:'readError'
+function choose(items,k){
+ if(busy)return
+ const changes=items.filter(i=>decisions[i]!==k).map(i=>[i,decisions[i]])
+ if(!changes.length)return
+ history.push({changes,current})
+ for(const [i] of changes)decisions[i]=k
+ notice('');info()
+}
+function undo(){
+ if(!history.length||busy)return
+ const step=history.pop()
+ for(const [i,state] of step.changes)decisions[i]=state
+ if(current!==step.current){current=step.current;render()}else info()
+ notice('undoDone')
+}
+const selection=()=>hunks.filter(h=>decisions[h.id]==='keep').map(h=>h.id)
+function save(){
+ if(!selection().length||busy)return
+ $('dialog').close()
+ if(host){
+   busy=true;info();notice('saveWait',true)
+   host.postMessage({type:'save',ids:selection()})
+ }else{
+   const url=URL.createObjectURL(new Blob([Trellis.exportPatch(files,selection())],{type:'text/plain;charset=utf-8'}))
+   const a=document.createElement('a')
+   a.href=url;a.download='reviewed.patch';a.click()
+   setTimeout(()=>URL.revokeObjectURL(url),30000)
+   notice('exported')
+ }
+}
+function dialog(id,title){
+ for(const box of ['guide','entry','result'])$('#'+box).hidden=box!==id
+ $('#title').textContent=t(title)
+ $('dialog').showModal()
+ if(id==='entry')$('#input').focus()
+}
+$('#picker').onchange=async e=>{
+ const f=e.target.files[0]
+ if(!f)return
+ e.target.value=''
+ busy=true;info();notice('reading',true);warn()
+ try{
+  if(f.size>Trellis.limit)throw Error('size')
+  const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())
+  if(load(text,f.name))notice('ready')
+  else notice('')
+ }catch(e){warn(errorKey(e));notice('')}
+ finally{busy=false;info()}
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button')
+ if(!btn || btn.disabled)return
+ const {file,jump,fold,decide,id}=btn.dataset
+ if(file!==undefined||jump!==undefined){
+   $('nav').classList.remove('visible')
+   if(file!==undefined){
+     current=+file;render()
+     const target='#h'+files[current].hunks[0].id+' .fold'
+     $(target)?.focus({preventScroll:true})
+   }else{
+     const el=$('#h'+jump)
+     el.querySelector('button').focus({preventScroll:true});el.scrollIntoView({block:'start'})
+   }
+ }else if(fold!==undefined){
+   if(folded.has(+fold))folded.delete(+fold);else folded.add(+fold)
+   btn.setAttribute('aria-expanded',String(!folded.has(+fold)))
+   $('#h'+fold+' .code').hidden=folded.has(+fold)
+ }else if(decide)choose([+id],decisions[id]===decide?'pending':decide)
+ else switch(btn.id){
+  case 'en':locale('en',true);break
+  case 'zh':locale('zh-CN',true);break
+  case 'toggle':$('nav').classList.add('visible');$('#hide').focus();break
+  case 'hide':$('nav').classList.remove('visible');$('#toggle').focus();break
+  case 'sample':if(!busy)load(sample,'route-time.patch',true);break
+  case 'all':choose(files[current].hunks.map(h=>h.id),'keep');break
+  case 'undo':undo();break
+  case 'open':if(!busy){if(host)host.postMessage({type:'open'});else $('#picker').click()}break
+  case 'paste':if(!busy){$('#entryError').textContent='';dialog('entry','paste')}break
+  case 'load':
+   try{if(load($('#input').value,'pasted.diff')){$('dialog').close();$('#input').value=''}}
+   catch(e){$('#entryError').textContent=t(errorKey(e))}
+   break
+  case 'help':dialog('guide','guide');break
+  case 'dismiss':warn();break
+  case 'close':$('dialog').close();break
+  case 'preview':$('#output').textContent=Trellis.exportPatch(files,selection());dialog('result','preview');break
+  case 'saveCopy':case 'save':save();break
+ }
+})
+document.addEventListener('keydown',e=>{
+ if(!$('dialog').open && (e.ctrlKey||e.metaKey) && !e.shiftKey && e.key.toLowerCase()==='z'){
+  e.preventDefault();undo()
+ }
+})
+if(host){
+ window.addEventListener('message',e=>{
+   const m=e.data
+   if(m.type==='init'){
+     locale(m.lang)
+     try{load(m.text,m.name)}catch(e){warn(errorKey(e))}
+   }
+   if(m.type==='lang')locale(m.lang)
+   if(m.type==='pref')notice('pref')
+   if(m.type==='status'){busy=false;info();warn(m.key==='filename'?m.key:'');notice(m.key==='filename'?'':m.key)}
+ })
+ host.postMessage({type:'ready'})
+}else{translate();load(sample,'route-time.patch',true)}
+})()
+</script>
+</body></html>

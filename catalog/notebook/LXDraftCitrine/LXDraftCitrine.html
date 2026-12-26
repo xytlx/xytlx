@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXDraftCitrine</title>
+<style>*{box-sizing:border-box}
+:root{font:15px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:#faf6ff;background:#171222;--accent:#ffb84f;--ink:#292139;--violet:#583b87;--rim:#514466;--muted:#c5bcd9}
+body{margin:0;padding:0;color:inherit;background:inherit;font:inherit;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;min-height:570px}
+h1,h2,p,pre{margin:0}
+header,nav,.brand,#locale,.heading,.tools,.cellhead,.info,.foot,footer,.actions,#destination,#privacy,label,button{display:flex;align-items:center}
+header,nav,.tools,.foot,footer{flex-wrap:wrap}
+header{min-height:78px;gap:24px;border-bottom:1px solid #372b47;padding:14px 2.5vw;background:#21192f}
+.brand{gap:12px}
+.brand>svg{width:44px;height:44px}
+h1{font-size:22px;letter-spacing:-.8px;font-weight:650}
+nav{gap:8px;flex:1}
+#help{margin-left:auto}
+#locale{background:#151021;border-radius:10px;padding:4px;gap:2px}
+#locale button{min-height:31px;padding:5px 12px;color:#d4cce6}
+#locale [aria-pressed=true]{background:#60488c;color:white}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer;min-height:36px;justify-content:center;gap:7px;font-size:14px;font-weight:600;border:1px solid transparent;background:transparent;border-radius:7px;padding:6px 12px;line-height:1.25}
+button:not(:disabled):hover{background:#8167ac42}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,pre:focus-visible{outline:3px solid #f59f21;outline-offset:2px}
+#left :focus-visible{outline-color:#613398}
+button.paper{background:#f2ebff;color:var(--ink)}
+button.paper:not(:disabled):hover{background:white}
+button.violet{background:var(--violet);color:white}
+button.violet:not(:disabled):hover{background:#38215b}
+button.citrus{background:var(--accent);color:#2a1933;padding:10px 17px}
+button.citrus:not(:disabled):hover{background:#ffcc78}
+button.outlined{border-color:#77668e;background:#45345d}
+.glyph{flex-shrink:0;display:inline-block}
+main{display:grid;grid-template-columns:1fr 1.05fr;gap:20px;padding:22px 2.5vw 0;min-height:0;max-width:1840px;width:100%;margin:auto;height:100%}
+section{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-height:0;overflow:hidden;border-radius:16px}
+#left{background:#efecf4;color:var(--ink);border:1px solid #d7cfdf}
+#right{background:#2d2142;border:1px solid var(--rim)}
+.paneHead{padding:19px 23px 14px;border-bottom:1px solid #d6cfe1;background:#fbfaff}
+#right .paneHead{background:#35274e;border-color:var(--rim)}
+.heading{gap:11px;min-height:34px;flex-wrap:wrap}
+.heading>.glyph{width:24px;height:24px;color:var(--violet)}
+#right .heading>.glyph{color:#dbc2ff}
+h2{font-size:22px;font-weight:650;letter-spacing:-.5px}
+#total,#draftTotal,.tag{background:#eae3f7;color:#5c4087;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:650}
+#draftTotal{background:#554173;color:#f7efff}
+.info{min-height:24px;color:#685d79;font-size:14px;gap:10px;margin:3px 0 14px;min-width:0}
+#right .info{color:#d3c6ea}
+.file{font:14px Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tools{gap:6px}
+.tools button,#export{padding-inline:10px}
+#restore,#export{margin-left:auto}
+#undo{color:#513371}
+#copy{flex-direction:row-reverse}
+#copyCount{order:-1}
+.list{min-height:0;overflow:auto;padding:17px 20px;scrollbar-width:thin;overscroll-behavior:contain}
+#draft{background:radial-gradient(#a28bc528 1px,transparent 1.25px) 0 0/16px 16px}
+.cell{padding:10px 15px 14px;border:1px solid #d9d3e2;border-radius:10px;background:#fff;position:relative}
+.cell+.cell{margin-top:13px}
+#source .checked{border-color:#8162a8;box-shadow:inset 3px 0 #8058b4}
+.cellhead{min-height:28px;gap:4px;margin-bottom:6px;color:#685777}
+.cellhead label{gap:9px;font-size:13px;font-weight:600;cursor:pointer;min-height:28px}
+.cellhead label span{font:600 13px Consolas,monospace;margin-right:4px}
+.cellhead .glyph{width:16px;height:16px}
+input{width:17px;height:17px;margin:0;accent-color:#603596;cursor:pointer}
+.here{font-size:12px;color:#654689;min-height:26px;margin-left:auto;padding:3px 7px}
+.here[aria-pressed=true]{background:#ffcc80;color:#4f2d01}
+#source article:has([aria-pressed=true]):after,#source.first article:first-child:before{position:absolute;content:"";left:0;right:0;bottom:-9px;height:3px;background:#e28a14;border-radius:4px}
+#source.first article:first-child:before{top:-9px}
+pre,textarea{font:15px/1.46 Consolas,"SFMono-Regular",monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+pre{max-height:185px;overflow:auto}
+.markdown pre,.markdown textarea{font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+.markdown pre:first-line{font-weight:650;color:#513473}
+#draft article{color:#f8f4ff;border-color:#685585;background:#392c50;padding:12px 16px}
+#draft .checked{background:#473463;border-color:#b7a0dc}
+#draft input{accent-color:var(--accent)}
+#draft .cellhead{color:#e7dcff}
+.mini{min-height:30px;min-width:31px;padding:4px}
+.up{margin-left:auto}
+.remove:not(:disabled):hover{color:#ffd3d3;background:#783c59}
+textarea{display:block;resize:vertical;width:100%;background:#251b38;color:#fffaf1;border:1px solid #5c487c;padding:11px 12px;border-radius:6px;box-sizing:content-box;max-width:calc(100% - 26px);min-height:44px;caret-color:var(--accent)}
+textarea::placeholder{color:#c6b6df}
+#draft .markdown textarea{background:#4f3b70;color:white}
+.empty{display:flex;gap:10px;align-items:center;justify-content:center;padding:36px 12px;border:1px dashed currentColor;border-radius:10px}
+.foot{gap:12px;min-height:76px;padding:14px 20px;background:#302346;border-top:1px solid var(--rim);font-size:14px}
+#left .foot{background:#faf8fd;color:#594d69;border-color:#d8cee5}
+#download,#preview{margin-left:auto;min-height:41px}
+#destination{gap:7px;color:#ffe0af;font-weight:600}
+#destination .glyph,.target{color:var(--accent)}
+select{border-color:#806e96;background:#251935;color:white}
+#selection{color:#d9c9ed;font-size:13px}
+footer{font-size:14px;padding:15px 2.6vw 17px;gap:10px;color:var(--muted)}
+#privacy{gap:7px;margin-left:auto}
+#privacy .glyph{width:15px}
+.error{color:#ffc999}
+dialog{background:#35294c;color:white;border-radius:15px;border:1px solid #816a9e;max-width:min(570px,94%);width:100%;padding:24px;max-height:93dvh}
+dialog::backdrop{background:#110b20b5}
+dialog h2{font-size:23px}
+dialog p,li{margin:13px 0;overflow-wrap:anywhere}
+.target{display:flex;align-items:center;gap:8px;font-weight:600}
+.reviews{max-height:45dvh;overflow:auto}
+.review{background:#251b39;padding:13px 16px;border-radius:8px;margin-bottom:9px}
+.review b{display:block;font-size:13px;color:#d4bafa;margin-bottom:6px}
+.actions{margin-top:20px;gap:12px;justify-content:flex-end}
+.host #left{display:none}
+.host main{grid-template-columns:100%;padding:0}
+.host section{border-radius:0}
+.host header{gap:10px;padding:10px 14px}
+.host h1{font-size:18px}
+.host .brand>svg{width:34px;height:34px}
+@media(max-width:1170px){
+ main{padding:12px 12px 0;gap:12px}
+ .paneHead,.list,.foot{padding:12px}
+ .tools{gap:4px}
+ .tools button,#export{font-size:13px;padding-inline:7px;gap:4px}
+ .foot{gap:8px}
+ .heading{gap:8px}
+ h2{font-size:20px}
+ #selection{font-size:12px}
+}
+@media(max-width:920px){
+ body.offline{display:block;height:auto}
+ .offline main{display:flex;flex-direction:column}
+ .offline section{min-height:530px;height:85dvh}
+ header{gap:10px;padding:12px}
+ nav{flex:auto}
+}
+@media(max-width:600px){
+ .cellhead{flex-wrap:wrap}
+ .heading{gap:5px}
+ .cellhead label{gap:5px}
+ .cell,.foot,#draft article{padding:9px}
+ .host{display:block;height:auto}
+ .host section{min-height:500px;height:auto;display:block}
+ .host .list{overflow:visible}
+ .host .foot{position:sticky;bottom:0}
+}
+@media(forced-colors:active){button{border-color:ButtonText}.checked{outline:2px solid Highlight}}
+</style></head>
+<body class="offline">
+<header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" aria-hidden="true">
+  <rect width="128" height="128" rx="27" fill="#422c69"/>
+  <path d="M32 23h70v82H32z" fill="#e8deff"/>
+  <path d="M24 41h15m-15 22h15M24 85h15" stroke="#b0a0ef" stroke-width="10" stroke-linecap="round"/>
+  <path d="M52 44h34M52 59h22" stroke="#422c69" stroke-width="8" stroke-linecap="round"/>
+  <path d="M63 93a27 27 0 0 1 54 0 27 27 0 0 1-54 0" fill="#ffb13d" stroke="#422c69" stroke-width="6"/>
+  <path d="m91 81-12 12 12 12m-10-12h22" fill="none" stroke="#392153" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+<h1>LXDraftCitrine</h1></div><nav id="menu"></nav><div id="locale"></div></header>
+<main><section id="left" aria-labelledby="sourceHeading"></section><section id="right" aria-labelledby="draftHeading"></section></main>
+<footer><span id="status" role="status"></span><span id="privacy"></span></footer>
+<dialog aria-labelledby="question"></dialog>
+<script nonce="">'use strict'
+const Citrine = (() => {
+  const validLang = value => value === 'zh-CN' ? value : 'en'
+  const record = x => x && typeof x === 'object' && !Array.isArray(x)
+  const check = ok => { if (!ok) throw Error('invalid') }
+  const contents = cell => Array.isArray(cell.source) ? cell.source.join('') : cell.source
+  const supported = ['code','markdown','raw']
+  function checkText(cell) {
+    check(record(cell) && supported.includes(cell.cell_type))
+    check(typeof cell.source === 'string' || (Array.isArray(cell.source) && cell.source.every(s=>typeof s==='string')))
+  }
+  function readBook(text) {
+    const book = JSON.parse(text.replace(/^\uFEFF/,''), (_,v) => {
+      if(typeof v === 'number') check(Number.isFinite(v) && (!Number.isInteger(v) || Number.isSafeInteger(v)))
+      return v
+    })
+    check(record(book) && book.nbformat===4 && Number.isInteger(book.nbformat_minor) && book.nbformat_minor>=0)
+    check(record(book.metadata) && Array.isArray(book.cells))
+    const ids = new Set()
+    for (const cell of book.cells) {
+      checkText(cell)
+      check(record(cell.metadata))
+      if (book.nbformat_minor>=5 || cell.id!==undefined) {
+        check(typeof cell.id==='string' && /^[\w-]{1,64}$/.test(cell.id) && !ids.has(cell.id))
+        ids.add(cell.id)
+      }
+      if(cell.cell_type==='code'){
+        check(Array.isArray(cell.outputs) && (cell.execution_count===null || Number.isSafeInteger(cell.execution_count)))
+      }
+    }
+    return book
+  }
+  function clean(cell) {
+    checkText(cell)
+    const data = {cell_type:cell.cell_type, source:contents(cell), metadata:{}}
+    if (cell.cell_type==='code') Object.assign(data,{outputs:[],execution_count:null})
+    return data
+  }
+  function plan(draft, indices, at, length) {
+    check(Number.isInteger(at) && at>=0 && at<=length)
+    check(Array.isArray(indices) && indices.length>0 && new Set(indices).size===indices.length)
+    check(indices.every(i=>Number.isInteger(i) && i>=0 && i<draft.length))
+    const cells = [...indices].sort((a,b)=>a-b).map(i=>clean(draft[i]))
+    return {at,cells}
+  }
+  function insert(book, preview) {
+    const cells = book.cells.slice()
+    check(Number.isInteger(preview.at) && preview.at>=0 && preview.at<=cells.length)
+    const ids = new Set(cells.map(c=>c.id))
+    let n=1
+    const fresh=preview.cells.map(cell=>{
+      const copy=clean(cell)
+      if(book.nbformat_minor>=5) {
+        do { copy.id='draft-'+n++ } while(ids.has(copy.id))
+        ids.add(copy.id)
+      }
+      return copy
+    })
+    cells.splice(preview.at,0,...fresh)
+    return {...book,cells}
+  }
+  const standalone = cells => insert({cells:[],metadata:{},nbformat:4,nbformat_minor:5},{at:0,cells})
+  return {readBook, clean, insert, standalone, contents, plan, validLang}
+})()
+if(typeof module!=='undefined') module.exports=Citrine
+
+;(()=>{
+'use strict'
+const {clean,contents,validLang,readBook,insert,standalone,plan}=Citrine
+const $=q=>document.querySelector(q)
+const host=document.body.classList.contains('host')
+const api=host?acquireVsCodeApi():null
+const post=(type,data={})=>api.postMessage({type,...data})
+const dialog=$('dialog')
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let lang='en',book=standalone([]),name='',count=0,at=0,drafts=[],chosen=new Set(),marked=new Set()
+let sample=false,modified=false,undo=[],history=[],feedback='start',busy=false,modal=null
+if(!host)try{lang=validLang(localStorage.getItem('lxdc.lang'))}catch{}
+const t=(en,zh)=>lang==='en'?en:zh
+const pad=n=>String(n).padStart(2,'0')
+const shapes={
+ open:'M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8Z',
+ add:'M5 12h14M12 5v14',code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+ book:'M5 3h15v18H5zM3 7h4m-4 5h4m-4 5h4M11 8h5',
+ pen:'M4 20l1-5L17 3l4 4L9 19zM14 6l4 4',
+ down:'M12 4v16m-6-6 6 6 6-6',up:'M12 20V4m-6 6 6-6 6 6',
+ right:'M3 12h18m-7-7 7 7-7 7',left:'M21 12H3m7-7-7 7 7 7',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ undo:'M4 11h10a6 6 0 0 1 6 6v2M9 6l-5 5 5 5',
+ trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01',
+ lock:'M5 10h14v10H5zM8 10V7a4 4 0 1 1 8 0v3',
+ text:'M3 5h18M12 5v15M8 20h8',
+ close:'m6 6 12 12m0-12L6 18',
+ lab:'M9 3h6M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8',
+ eye:'M2 12Q12-3 22 12 12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ tick:'m4 12 5 5L20 6'
+}
+const icon=id=>id?`<svg class="glyph" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${shapes[id]}"/></svg>`:''
+const btn=(id,label,shape='',cls='',disabled=false)=>`<button id="${id}" class="${cls}" ${disabled?'disabled':''}>${icon(shape)}${label}</button>`
+function status(key){
+  feedback=key
+  const text={
+    start:t('Try the sample or open your own .ipynb.','试用示例或打开自己的 .ipynb 文件。'),
+    ready:t('Drafts stay in this tab. Export before closing.','草稿仅在当前标签页内保留，关闭前请导出。'),
+    copied:t('Copied into the draft pad without outputs.','已复制到草稿区，已去除输出。'),
+    cleared:t('Draft cleared. Use Undo to restore it.','草稿已清空，可撤销恢复。'),
+    added:t('Edit the draft, then check the cells to insert.','编辑草稿后勾选要插入的单元。'),
+    restored:t('Previous draft restored.','已恢复上一步草稿。'),
+    undone:t('Last insertion undone.','已撤销上次插入。'),
+    inserted:host?t('Inserted. Focus the notebook to undo or save.','已插入。请在笔记本中撤销或保存。'):t('Inserted into the working copy. Download it to keep your changes.','已插入工作副本，下载副本即可保留更改。'),
+    saved:t('Download requested. Check your downloads.','已请求下载，请在下载记录中查看。'),
+    exported:t('Draft exported to a new notebook.','草稿已导出为新笔记本。'),
+    failed:t('Could not complete the action. Check access and try again.','操作失败。请检查读写权限后重试。'),
+    changed:t('Notebook changed. Check the position and preview again.','笔记本已更改，请核对位置并重新预览。'),
+    missing:t('Show the original notebook beside this tab or export your draft.','请在旁边显示原笔记本，或先导出草稿。'),
+    newFile:t('Choose a new, unused local .ipynb filename.','请使用尚不存在的本地 .ipynb 文件名。'),
+    empty:t('Select at least one cell first.','请先选择至少一个单元。'),
+    memory:t('Language changed for this session only.','本次切换仅在当前会话生效。'),
+    invalid:t('Invalid file. Choose a UTF-8 .ipynb v4 with valid cells and IDs.','文件无效，请选择单元和 ID 正确的 UTF-8 版 .ipynb v4 文件。'),
+    large:t('Choose a notebook up to 20 MiB and 2,000 cells.','请选择不超过 20 MiB 和 2,000 个单元的笔记本。'),
+    wait:t('Working…','正在处理…'),
+    reviewing:t('Review the cells and insertion point.','请核对单元内容和插入位置。'),
+    cancel:t('Cancelled. Nothing was inserted.','已取消，未插入单元。')
+  }
+  $('#status').textContent=text[key]||text.failed
+  $('#status').classList.toggle('error',['invalid','newFile','failed','changed','large','missing'].includes(key))
+}
+const typeName=kind=>kind==='code'?t('Code','代码'):kind==='markdown'?t('Markdown','标记文本'):t('Raw','原始文本')
+const label=(i,kind)=>pad(i+1)+' · '+typeName(kind)
+const position=i=>i===0?t('At the start','开头'):t('After cell ','单元 ')+pad(i)+t('',' 之后')
+const code=source=>clean({cell_type:'code',source})
+const note=source=>clean({cell_type:'markdown',source})
+function reset(useSample,b=standalone([]),file=''){
+  sample=useSample
+  book=useSample?standalone([
+    note('# Citrus harvest\nCompare yields across three orchard plots.'),
+    code('plots = ["North", "East", "West"]\nyield_kg = [42.5, 38.0, 51.2]'),
+    code('total = sum(yield_kg)\nmean = total / len(plots)'),
+    code('print(f"Mean harvest: {mean:.1f} kg")')
+  ]):b
+  name=useSample?'citrus_fieldwork.ipynb':file||'untitled.ipynb'
+  count=book.cells.length
+  drafts=useSample?[
+    note('## Yield by plot\nFlag the plots above the daily mean.'),
+    code('above = [p for p, kg in zip(plots, yield_kg)\n         if kg > mean]\nprint(above)'),
+    code('spread = max(yield_kg) - min(yield_kg)')
+  ]:[]
+  chosen=new Set(useSample?[2]:[])
+  marked=new Set(useSample?[0,1]:[])
+  at=useSample?3:count
+  modified=false;history=[];undo=[]
+  render(useSample?'start':'ready')
+}
+function remember(){
+  history.push({drafts:drafts.map(c=>({...c})),marked:new Set(marked)})
+  if(history.length>30)history.shift()
+  modified=true
+}
+function draftOp(fn,key='added',index){
+  remember()
+  fn()
+  drawDraft()
+  update()
+  status(key)
+  if(index!==undefined)$('#draft').children[index]?.querySelector('textarea').focus()
+}
+function append(cells,focus=false){
+  if(!cells.length)return status('empty')
+  const start=drafts.length
+  draftOp(()=>{
+    for(const c of cells){marked.add(drafts.length);drafts.push(c)}
+  },focus?'added':'copied',focus?start:undefined)
+  if(!focus)$('#draft').children[start]?.scrollIntoView({block:'nearest'})
+}
+function move(i,j){
+  if(j<0||j>=drafts.length)return
+  draftOp(()=>{
+    const a=marked.has(i),b=marked.has(j)
+    ;[drafts[i],drafts[j]]=[drafts[j],drafts[i]]
+    marked[b?'add':'delete'](i);marked[a?'add':'delete'](j)
+  },'added',j)
+}
+function remove(i){
+  draftOp(()=>{
+    drafts.splice(i,1)
+    marked=new Set([...marked].filter(k=>k!==i).map(k=>k>i?k-1:k))
+  },'added',Math.min(i,drafts.length-1))
+}
+function controls(i){
+  const small=(cls,title,glyph,disable=false)=>`<button class="mini ${cls}" title="${title}" aria-label="${title} ${i+1}" ${disable?'disabled':''}>${icon(glyph)}</button>`
+  return small('up',t('Move up','上移'),'up',i===0)+small('down',t('Move down','下移'),'down',i===drafts.length-1)+small('remove',t('Remove cell','删除单元'),'close')
+}
+function card(cell,i,isDraft){
+  const sel=isDraft?marked:chosen
+  const kind=cell.cell_type,src=contents(cell)
+  const row=label(i,kind)
+  const text=esc(src)
+  return `<article class="cell ${kind} ${sel.has(i)?'checked':''}" data-i="${i}">
+  <div class="cellhead"><label><input aria-label="${t('Select','选择')} ${row}" type="checkbox" ${sel.has(i)?'checked':''}>
+  <span>${pad(i+1)}</span>${icon(kind==='code'?'code':'text')}${typeName(kind)}</label>
+  ${isDraft?controls(i):`<button class="here" aria-pressed="${i+1===at}" aria-label="${t('Set position after cell ','设为插入点，单元 ')}${i+1}">${icon('left')}${t('Set position','设为插入点')}</button>`}</div>
+  ${isDraft?`<textarea spellcheck="false" aria-label="${t('Edit','编辑')} ${row}" rows="${Math.min(9,Math.max(2,src.split('\n').length))}" placeholder="${t('Write here…','在这里输入…')}"></textarea>`:`<pre tabindex="0">${text}</pre>`}
+  </article>`
+}
+function drawSource(){
+  if(host)return
+  $('#source').innerHTML=book.cells.map((cell,i)=>card(cell,i,false)).join('')||`<p class="empty">${t('Empty notebook. Add a draft, then preview it here.','笔记本为空。新增草稿后即可预览插入。')}</p>`
+  $('#total').textContent=count
+  drawPosition()
+}
+function drawPosition(){
+  $('#position').innerHTML=Array.from({length:count+1},(_,i)=>`<option value="${i}" ${at===i?'selected':''}>${position(i)}</option>`).join('')
+  if(host)return
+  $('#source').classList.toggle('first',at===0)
+  document.querySelectorAll('.here').forEach((el,i)=>el.setAttribute('aria-pressed',String(i+1===at)))
+}
+function drawDraft(){
+  $('#draft').innerHTML=drafts.map((cell,i)=>card(cell,i,true)).join('')||`<p class="empty">${icon('pen')}${t('Copy selected cells or add a new cell above.','复制所选单元，或用上方按钮新建单元。')}</p>`
+  document.querySelectorAll('#draft textarea').forEach((el,i)=>el.value=drafts[i].source)
+}
+function update(){
+  $('#draftTotal').textContent=drafts.length
+  $('#selection').textContent=t(marked.size+' selected','已选 '+marked.size+' 项')
+  $('#preview').disabled=!marked.size
+  $('#restore').disabled=!history.length
+  $('#clear').disabled=$('#export').disabled=!drafts.length
+  if(!host){
+    $('#undo').disabled=!undo.length
+    $('#copy').disabled=!chosen.size
+    $('#copyCount').textContent='('+chosen.size+')'
+  }
+}
+function render(key=feedback){
+  const sx=$('#source')?.scrollTop,dx=$('#draft')?.scrollTop
+  document.documentElement.lang=lang
+  const fileInput=id=>`<input type="file" hidden id="${id}" accept=".ipynb">`
+  $('#locale').innerHTML=btn('en','English')+btn('zh','简体中文')
+  $('#en').lang='en';$('#zh').lang='zh-CN'
+  for(const b of [$('#en'),$('#zh')])b.setAttribute('aria-pressed',String(lang===b.lang))
+  $('#menu').innerHTML=(host?'':btn('open',t('Open notebook','打开笔记本'),'open','paper')+fileInput('sourceFile')+btn('newBook',t('New','新建'),'add')+btn('sample',t('Sample','示例'),'lab'))+btn('help',t('Help','帮助'),'help')
+  const named=`<span class="file" title="${esc(name)}">${esc(name)}</span>`
+  if(!host)$('#left').innerHTML=`<div class="paneHead"><div class="heading">${icon('book')}<h2 id="sourceHeading">${t('Source notebook','源笔记本')}</h2><span id="total"></span></div>
+    <div class="info">${named}${sample?`<span class="tag">${t('Sample','示例')}</span>`:''}</div>
+    <div class="tools">${btn('copy',t('Copy to draft ','复制到草稿 ' )+'<span id="copyCount"></span>','right','violet')}${btn('undo',t('Undo insert','撤销插入'),'undo')}</div></div>
+    <div id="source" class="list" role="group" aria-label="${t('Source cells','源单元')}"></div><div class="foot">${icon('lock')}<span>${t('Original untouched','原文件保持不变')}</span>${btn('download',t('Download copy','下载副本'),'download','violet')}</div>`
+  $('#right').innerHTML=`<div class="paneHead"><div class="heading">${icon('pen')}<h2 id="draftHeading">${t('Draft pad','独立草稿')}</h2><span id="draftTotal"></span>${btn('export',t('Export draft','导出草稿'),'download')}</div>
+  <div class="info">${host?named:t('Edits stay here until you insert a selection.','编辑只保留在此处，确认后才插入所选单元。')}</div>
+  <div class="tools">${host?btn('copy',t('Copy selection','复制所选'),'right','paper'):''}
+  ${btn('addCode',t('Code','代码'),'add','outlined')}${btn('addNote',t('Markdown','标记文本'),'add','outlined')}
+  ${host?'':btn('load',t('Open draft','打开草稿'),'open')+fileInput('draftFile')}
+  ${btn('restore',t('Undo','撤销'),'undo')}${btn('clear',t('Clear','清空'),'trash')}</div></div>
+  <div class="list" id="draft" role="group" aria-label="${t('Draft cells','草稿单元')}"></div>
+  <div class="foot"><label id="destination">${icon('left')}${t('Insert','插入')}<select id="position"></select></label><span id="selection"></span>${btn('preview',t('Preview insert','预览插入'),'eye','citrus')}</div>`
+  $('#privacy').innerHTML=icon('lock')+t('Local only · No code runs','仅限本地 · 不执行代码')
+  if(host)drawPosition()
+  drawSource();drawDraft();update();status(key)
+  if(sx)$('#source').scrollTop=sx
+  if(dx)$('#draft').scrollTop=dx
+}
+
+function ask(title,details,action,callback){
+  modal=callback
+  dialog.innerHTML=`<h2 id="question">${title}</h2>${details}<div class="actions">${action?btn('cancel',t('Cancel','取消')):''}${btn('confirm',action||t('Close','关闭'),action?'tick':'close','citrus')}</div>`
+  dialog.showModal()
+  ;($('#cancel')||$('#confirm')).focus()
+}
+function showPreview(choice,id){
+  status('reviewing')
+  const items=choice.cells.map((c,i)=>`<div class="review"><b>${label(choice.at+i,c.cell_type)}</b><pre tabindex="0">${esc(c.source)}</pre></div>`).join('')
+  const note=host?t('One notebook edit. Undo in the notebook.','作为一次编辑插入，可在笔记本中撤销。'):t('Only the working copy changes.','仅更改当前工作副本。')
+  ask(t('Preview insertion','预览插入'),`<p class="target">${icon('left')} ${esc(name)} · ${position(choice.at)}</p><div class="reviews">${items}</div>
+    <p>${t('Text only. No outputs or execution counts.','仅复制文本，不带输出和执行计数。')} ${note}</p>`,
+    t('Insert '+choice.cells.length+(choice.cells.length===1?' cell':' cells'),'插入 '+choice.cells.length+' 个单元'),()=>{
+      if(host)return send('commit',{id})
+      undo.push({book,at,chosen:new Set(chosen)})
+      if(undo.length>30)undo.shift()
+      book=insert(book,choice)
+      at=choice.at+choice.cells.length
+      count=book.cells.length;modified=true
+      chosen=new Set(choice.cells.map((_,i)=>choice.at+i))
+      drawSource();update();status('inserted')
+      $('#source').children[choice.at]?.scrollIntoView({block:'start'})
+    })
+}
+function cancel(){
+  dialog.close()
+  modal=null
+  if(feedback==='reviewing')status('cancel')
+  if(host)post('cancel')
+}
+dialog.addEventListener('cancel',e=>{e.preventDefault();cancel()})
+function guide(){
+  const messages=[
+    host?t('Keep the original notebook visible. Select cells there, then use Copy selection.','保持原笔记本可见，在其中选择单元，再点“复制所选”。'):t('Open a .ipynb or start with the sample. Check source cells and copy them to the draft pad.','打开 .ipynb 或试用示例。勾选左侧单元并复制到草稿区。'),
+    t('Edit the text, use the arrows to reorder and check only the drafts you want.','修改文本，用箭头调整顺序，仅勾选要插入的草稿。'),
+    t('Pick an insertion point and preview. Check the destination and confirm. No outputs, attachments or original cell metadata are copied.','选择插入点并预览。核对位置后确认。不会复制输出、附件和原单元元数据。'),
+    host?t('Focus the notebook for native Undo. The extension never saves it. Editor Auto Save settings still apply.','聚焦笔记本后可原生撤销。扩展不主动保存，编辑器的自动保存设置仍然有效。'):t('Download copy keeps existing cells and outputs. Open draft replaces only the pad. Files must be UTF-8 v4 .ipynb, up to 20 MiB and 2,000 cells.','下载副本保留原单元和输出。打开草稿只替换右栏。限 UTF-8 的 v4 .ipynb 文件，最多 20 MiB、2,000 个单元。'),
+    t('Export draft saves all draft cells as a separate notebook. Drafts are temporary. Export before closing.','导出草稿将所有草稿单元另存为独立笔记本。草稿是临时的，请在关闭前导出。')
+  ]
+  ask(t('Using the draft pad','使用草稿区'),'<ol>'+messages.map(s=>'<li>'+s+'</li>').join('')+'</ol>')
+}
+function replace(action,draftOnly=false){
+  if(!(modified || (!sample && (drafts.length||(!draftOnly && count)))))return action()
+  ask(draftOnly?t('Replace the draft?','替换草稿？'):t('Replace the workspace?','替换工作区？'),
+    '<p>'+(draftOnly?t('The source will stay open. Export the current draft first if you need it.','源笔记本保持打开。如需保留现有草稿，请先导出。'):
+    t('Both columns and undo history will be replaced. Download any changes you need first.','两栏及撤销记录都将被替换。请先下载要保留的改动。'))+'</p>',t('Replace','替换'),action)
+}
+function working(value){
+  busy=value
+  $('main').inert=busy
+  $('header').inert=busy
+  if(value)status('wait')
+}
+async function load(input){
+  const f=input.files[0],draftOnly=input.id==='draftFile'
+  if(!f)return
+  input.value=''
+  if(f.size>20*1024*1024)return status('large')
+  working(true)
+  try{
+    if(!/\.ipynb$/i.test(f.name))throw Error()
+    const next=readBook(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()))
+    if(next.cells.length>2000)return status('large')
+    status('ready')
+    replace(()=>{
+      if(!draftOnly)return reset(false,next,f.name)
+      drafts=next.cells.map(clean);marked=new Set(drafts.map((_,i)=>i))
+      history=[];modified=true
+      drawDraft();update();status('ready')
+    },draftOnly)
+  }catch{status('invalid')}
+  finally{working(false)}
+}
+function save(data,suffix){
+  try{
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)+'\n'],{type:'application/json'}))
+    a.download=name.replace(/\.ipynb$/i,'')+suffix+'.ipynb'
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+    status('saved')
+  }catch{status('failed')}
+}
+function send(type,data){
+  working(true)
+  post(type,data)
+}
+function language(value,fromUser=false){
+  lang=validLang(value)
+  render()
+  if(fromUser){
+    if(host)post('language',{value:lang})
+    else try{localStorage.setItem('lxdc.lang',lang)}catch{status('memory')}
+    $(lang==='en'?'#en':'#zh').focus()
+  }
+}
+const actions={
+  en:()=>language('en',true),zh:()=>language('zh-CN',true),
+  help:guide,open:()=>$('#sourceFile').click(),load:()=>$('#draftFile').click(),
+  sample:()=>replace(()=>reset(true)),newBook:()=>replace(()=>reset(false)),
+  copy:()=>host?send('import'):append(book.cells.filter((_,i)=>chosen.has(i)).map(clean)),
+  addNote:()=>append([note('')],true),addCode:()=>append([code('')],true),
+  export:()=>host?send('export',{cells:drafts}):save(standalone(drafts),'-draft'),
+  download:()=>save(book,'-copy'),
+  clear:()=>ask(t('Clear the draft?','清空草稿？'),'<p>'+t('All draft cells will be removed. The source stays unchanged.','将移除全部草稿单元，源笔记本不受影响。')+'</p>',
+    t('Clear draft','清空草稿'),()=>draftOp(()=>{drafts=[];marked.clear()},'cleared')),
+  restore:()=>{
+    const old=history.pop()
+    drafts=old.drafts;marked=old.marked
+    drawDraft();update();status('restored')
+  },
+  preview:()=>{
+    const indices=[...marked]
+    if(host)return send('preview',{cells:drafts,indices,at,count})
+    showPreview(plan(drafts,indices,at,count))
+  },
+  undo:()=>{
+    const old=undo.pop()
+    book=old.book;at=old.at;chosen=old.chosen;count=book.cells.length
+    drawSource();update();status('undone')
+  },
+  cancel,
+  confirm:()=>{
+    const apply=modal
+    dialog.close();modal=null
+    if(apply)apply()
+  }
+}
+document.addEventListener('click',event=>{
+  const b=event.target.closest('button')
+  if(!b || b.disabled || busy)return
+  if(actions[b.id])return actions[b.id]()
+  const i=Number(b.closest('article').dataset.i)
+  if(b.matches('.here')){at=i+1;drawPosition()}
+  if(b.matches('.up'))move(i,i-1)
+  if(b.matches('.down'))move(i,i+1)
+  if(b.matches('.remove'))remove(i)
+})
+document.addEventListener('change',event=>{
+  const el=event.target
+  if(el.type==='file')return load(el)
+  if(el.id==='position'){
+    at=Number(el.value);drawPosition()
+    if(!host)$('#source').children[Math.max(0,at-1)]?.scrollIntoView({block:'nearest'})
+  }
+  if(el.type==='checkbox'){
+    const card=el.closest('article')
+    card.classList.toggle('checked',el.checked)
+    const set=el.closest('#draft')?marked:chosen
+    set[el.checked?'add':'delete'](Number(card.dataset.i))
+    update()
+  }
+})
+document.addEventListener('input',event=>{
+  const el=event.target
+  if(el.matches('textarea')){
+    if(!el.dataset.started){remember();el.dataset.started='yes';update()}
+    drafts[Number(el.closest('article').dataset.i)].source=el.value
+    el.rows=Math.min(9,Math.max(2,el.value.split('\n').length))
+  }
+})
+document.addEventListener('focusout',e=>{if(e.target.matches('textarea'))delete e.target.dataset.started})
+if(host){
+  window.addEventListener('message',({data:m})=>{
+    if(m.type==='language'){if(lang!==m.value)language(m.value);return}
+    working(false)
+    if(m.count!==undefined){count=m.count;at=m.at}
+    if(m.type==='init'){
+      name=m.name;lang=validLang(m.language);drafts=m.initial;marked=new Set(drafts.map((_,i)=>i))
+      return render('ready')
+    }
+    if(m.type==='preview')return showPreview(m.choice,m.id)
+    if(m.count!==undefined)drawPosition()
+    if(m.type==='import'){
+      if(dialog.open)cancel()
+      return append(m.cells)
+    }
+    status(m.type)
+  })
+  post('ready')
+}else{
+  window.addEventListener('storage',e=>{if(e.key==='lxdc.lang')language(e.newValue)})
+  reset(true)
+}
+})()
+</script></body></html>

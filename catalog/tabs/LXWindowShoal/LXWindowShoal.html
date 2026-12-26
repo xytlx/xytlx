@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="en" class="practice">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXWindowShoal</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:dark;
+  --base:#111315;--shell:#1c1f23;--well:#171a1e;--panel:#202328;--line:#373b40;
+  --ink:#f3f3f4;--dim:#abb1bb;--amber:#ffc05d;--warm:#392f22;--cool:#81dac5;
+  --font:"Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;
+  --mono:Consolas,"SFMono-Regular",monospace;
+  font:15px/1.4 var(--font);color:var(--ink);background:var(--base);scrollbar-color:#52565e transparent
+}
+::selection{color:var(--base);background:var(--amber)}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,dl,dd{margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 50% 15%,#292b30,transparent 72%),#101214}
+main{width:min(1120px,100%);min-width:0;container-type:inline-size;background:var(--shell);
+ border:1px solid #42464c;border-radius:19px;overflow:hidden;box-shadow:0 26px 80px #0007;display:flex;flex-direction:column;
+ height:clamp(642px,calc(100vh - 108px),772px)}
+.popup body{padding:0;display:block;min-height:0;width:800px;height:508px}
+.popup main{width:100%;height:100%;border:0;box-shadow:none;border-radius:0}
+button,input,select{font:inherit;color:inherit;border:0;background:none;min-width:0}
+button,select{cursor:pointer;transition:background-color .15s ease-out,color .15s ease-out}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:7px 11px;border-radius:7px;font-weight:500}
+button:hover,.select:hover,.row:hover{background:#303439;color:white}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+i{width:18px;height:18px;display:inline-flex;flex:none;align-items:center;justify-content:center}
+svg{display:block;width:100%;height:auto}
+.spacer{flex:1}
+header,footer,#toolbar,.languages,.select,.search,.listHead,.asideHead,.identity,dl div,dt,.row,.badges,#noticeBar,footer>span,.step{display:flex;align-items:center}
+header{gap:11px;padding:19px 26px 17px}
+.brand{width:32px;height:32px}
+h1{font-size:20px;letter-spacing:-.035em;font-weight:650}
+#mode{font-size:13px;color:var(--dim);border-left:1px solid #484c52;padding-left:14px;margin-left:3px}
+#guide{font-size:14px;color:#d3d7dd}
+#guide i{width:16px}
+.languages{background:var(--base);padding:3px;border-radius:9px}
+.languages button{font-size:13px;padding:5px 11px;min-height:29px;color:var(--dim)}
+.languages [aria-pressed=true]{background:#373c43;color:#fff;box-shadow:0 1px 2px #0004}
+#toolbar{gap:12px;padding:4px 26px 22px;border-bottom:1px solid var(--line)}
+.search,.select,#refresh{height:46px;border:1px solid #494e56;border-radius:9px;background:#24282d}
+.search{padding:0 13px;gap:12px;background:var(--base);flex:1;min-width:0;color:var(--dim)}
+.search>i{width:21px}
+.search:focus-within{border-color:var(--amber);color:var(--amber)}
+#query{flex:1;outline:none;padding:0;height:100%;color:var(--ink);caret-color:var(--amber);font-size:16px}
+#query::placeholder{color:#a9aeb7}
+#clear,#dismiss{padding:5px}
+kbd{font:13px var(--mono);color:#e1e3e6;background:#292d32;border:1px solid #454951;border-bottom-width:2px;border-radius:5px;padding:3px 6px;min-width:23px;text-align:center}
+.select{position:relative}
+.select i{position:absolute;left:13px;color:#c4c9d1;pointer-events:none}
+.select i:last-child{width:14px;left:auto;right:10px}
+select{appearance:none;padding:0 33px 0 39px;height:100%;border-radius:8px;font-size:14px;font-weight:500}
+option{background:var(--shell)}
+#refresh{width:46px;color:#c9cdd4}
+#refresh:hover{background:#303439}
+#noticeBar{gap:9px;padding:7px 24px;color:#f8d699;font-size:14px;background:#332b20;border-bottom:1px solid #5d4932}
+#notice{flex:1;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#work{min-height:0;flex:1;display:grid;grid-template-columns:86px minmax(0,1fr) 32%}
+nav{overflow:auto;scrollbar-width:thin;border-right:1px solid var(--line);padding:16px 11px;background:var(--well)}
+nav button{width:100%;gap:5px;padding:11px 0;flex-direction:column;color:var(--dim);margin-bottom:6px;font:14px var(--mono);border:1px solid transparent;border-radius:10px}
+nav button:first-child{font:600 13px var(--font)}
+nav i{width:21px;height:21px}
+nav button[aria-pressed=true]{color:var(--amber);background:var(--warm);border-color:#695132}
+.list,aside{display:flex;min-width:0;min-height:0;flex-direction:column}
+.listHead,.asideHead{justify-content:space-between;gap:8px;padding:0 24px;height:57px;flex:none}
+h2{font-weight:600;font-size:16px;letter-spacing:-.01em}
+#count,#position{color:var(--dim);font-size:14px;font-variant-numeric:tabular-nums}
+#position{font:13px var(--mono)}
+#results{min-height:0;flex:1;overflow:auto;position:relative;scrollbar-width:thin;padding:0 12px 10px;overscroll-behavior:contain}
+.row{height:69px;gap:14px;padding:0 12px;border:1px solid transparent;border-radius:10px;cursor:pointer;margin-bottom:2px}
+.row[aria-selected=true]{background:#362f25;border-color:var(--amber);box-shadow:inset 0 0 0 .5px var(--amber)}
+.row[aria-selected=true] .number{color:#ffcf85;background:#493b29}
+.symbol{width:37px;flex:none}
+.names,.identity>div:last-child{min-width:0;flex:1}
+.rowTitle,.domain,#host{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.rowTitle{font-weight:550;font-size:16px;color:#f0f1f3;text-align:left}
+.domain,#host{color:var(--dim);font-size:13px;margin-top:2px}
+.badges{gap:8px;color:#c6cbd2}
+.badges i{width:16px;height:16px}
+.playing{color:var(--cool)}
+.number{border-radius:5px;background:#2c3036;padding:4px 7px;color:#ccd0d6;font:13px var(--mono)}
+.time{min-width:56px;text-align:right;color:var(--dim);font-size:13px;font-variant-numeric:tabular-nums}
+.current .time{color:var(--cool)}
+aside{background:var(--panel);border-left:1px solid var(--line);padding:0 24px 24px;overflow:auto;scrollbar-width:thin}
+.asideHead{padding:0}
+#scene{border-radius:10px;overflow:hidden}
+.identity{gap:12px;margin:21px 0}
+#symbol{width:42px;flex:none}
+h3{font-size:20px;line-height:1.27;font-weight:600;letter-spacing:-.02em;overflow-wrap:anywhere;max-height:3.81em;overflow:auto;scrollbar-width:thin;text-align:left}
+dl{border-top:1px solid var(--line);padding:12px 0}
+dl div{justify-content:space-between;gap:6px;padding:9px 0;font-size:14px}
+dt{color:var(--dim);gap:9px}
+dt i{width:16px}
+dd{font-weight:500;color:#e7e8eb;text-align:right}
+#switch,#done,#resume,#reset{background:var(--amber);color:#211b12;min-height:44px;font-weight:650;flex:none;gap:13px}
+#switch{margin-top:auto;width:100%}
+:is(#switch,#done,#resume,#reset):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+:is(#switch,#done,#resume,#reset):hover:enabled{background:#ffd288}
+#empty,#placeholder{flex:1;display:flex;min-height:0;align-items:center;justify-content:center;gap:10px;flex-direction:column;padding:15px;color:var(--dim);text-align:center;overflow:auto}
+#empty strong{color:var(--ink);font-size:18px}
+#empty>i{width:30px;height:30px}
+#reset{font-size:14px;min-height:36px;padding:6px 16px;margin-top:8px}
+footer{padding:15px 25px;gap:24px;border-top:1px solid var(--line);color:#bdc3cc;font-size:13px;background:var(--well)}
+footer>span{gap:5px}
+footer span span{margin-left:3px}
+dialog{width:min(510px,92%);padding:26px;border:1px solid #555a63;border-radius:14px;color:var(--ink);background:var(--panel);box-shadow:0 15px 50px #0007;max-height:90%;overflow:auto}
+dialog::backdrop{background:#08090bc9}
+dialog h2{font-size:22px}
+dialog p,.step{margin:14px 0;line-height:1.6;color:#d2d6dd;overflow-wrap:anywhere}
+.step{gap:16px}
+.step i{color:var(--amber);width:23px}
+#privacy{color:var(--dim);font-size:14px}
+dialog button{width:100%}
+@container (max-width:940px){
+  header{padding:12px 16px;gap:8px}
+  .brand{width:26px;height:26px}
+  h1{font-size:17px}
+  #mode,#guide,.languages button{font-size:12px}
+  .languages button{min-height:26px;padding:4px 9px}
+  #toolbar{gap:8px;padding:0 16px 13px}
+  .search,.select,#refresh{height:39px}
+  .search{gap:7px;padding:0 10px}
+  #query{font-size:14px}
+  select{font-size:13px;padding:0 26px 0 10px}
+  .select i:first-child{display:none}
+  .select i:last-child{right:7px;width:13px}
+  #refresh{width:39px}
+  #noticeBar{font-size:12px;padding:3px 15px}
+  #work{grid-template-columns:66px minmax(0,1fr) 32%}
+  nav{padding:10px 8px}
+  nav button{padding:8px 0;gap:3px;font-size:13px}
+  nav i{width:17px;height:17px}
+  .listHead,.asideHead{height:44px}
+  .listHead{padding:0 16px}
+  h2{font-size:14px}
+  #count,#position{font-size:12px}
+  #results{padding:0 7px 7px}
+  .row{height:57px;gap:9px;padding:0 9px}
+  .symbol{width:31px}
+  .rowTitle{font-size:14px}
+  .time,.domain,#host,.number{font-size:12px}
+  .time{min-width:48px}
+  .badges{gap:5px}
+  .badges i{width:14px;height:14px}
+  aside{padding:0 15px 15px}
+  .identity{margin:15px 0;gap:8px}
+  #symbol{width:32px}
+  h3{font-size:16px}
+  dl{padding:8px 0}
+  dl div{font-size:12px;padding:6px 0}
+  dt{gap:5px}
+  dt i{width:14px}
+  #switch{font-size:14px;min-height:37px}
+  footer{gap:14px;padding:10px 16px;font-size:12px}
+  kbd{font-size:12px;padding:2px 5px}
+}
+@container (max-width:730px){
+  header,#toolbar,footer{flex-wrap:wrap}
+  .search{flex-basis:100%}
+  #mode,.time,footer>.spacer,footer>span:last-child,#scene{display:none}
+  #work{grid-template-columns:58px minmax(0,1fr) 36%}
+  .badges:empty{display:none}
+  #guide{padding:6px}
+  aside{padding:0 11px 13px}
+  .identity{margin:10px 0;flex-wrap:wrap}
+  #symbol{display:none}
+  .row{padding:0 6px;gap:7px}
+  .number{padding:3px}
+  dl div{flex-wrap:wrap}
+}
+@container (max-width:565px){
+  header{padding:10px;gap:5px}
+  .brand,#guide i,.symbol,.badges,footer kbd+#cancel{display:none}
+  #toolbar{padding:0 10px 10px}
+  .languages button{padding:4px 6px}
+  #work{grid-template-columns:56px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  aside{border:0;border-top:1px solid var(--line);grid-column:1/-1;display:grid;grid-template-columns:1fr 122px;gap:10px;padding:9px 12px;align-items:center}
+  .asideHead{display:none}
+  #details{min-width:0}
+  dl{padding:0;display:flex;gap:9px;flex-wrap:wrap;border:none}
+  dt{display:none}
+  dl div{padding:0;font-size:11px}
+  .identity{margin:0 0 6px}
+  #switch{margin:0;font-size:13px;gap:3px}
+  footer{gap:10px;padding:10px}
+  #empty{justify-content:start;font-size:13px}
+}
+.popup .asideHead,.popup .listHead{height:38px}
+.popup aside{padding-bottom:12px;overflow:hidden}
+.popup #details{overflow:auto;scrollbar-width:thin;min-height:0}
+.popup #scene svg{height:88px}
+.popup .identity{margin:10px 0}
+.popup dl{padding:5px 0}
+.popup dl div{padding:4px 0}
+.popup .row{height:51px}
+.popup #noticeBar:not([hidden])+#work #scene svg{height:60px}
+.popup footer{padding:8px 16px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(forced-colors:active){button,[aria-selected=true],.search,.select{border:1px solid ButtonText} [aria-pressed=true],[aria-selected=true]{outline:2px solid Highlight;outline-offset:-3px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="brand" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 29V9Q4 4 9 4H27" fill="none" stroke="#ffe3a9" stroke-width="3.5" stroke-linecap="round"/><rect x="10" y="10" width="28" height="26" rx="5" fill="#ffbf55"/><path d="m14 29 7-10 5 6 4-4 5 8" fill="#30271d"/></svg>
+    <h1>LXWindowShoal</h1>
+    <span id="mode"></span>
+    <div class="spacer"></div>
+    <button id="guide"><i data-icon="help"></i><span></span></button>
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </header>
+  <div id="toolbar">
+    <div class="search">
+      <i data-icon="search"></i>
+      <input id="query" type="text" autocomplete="off" spellcheck="false" maxlength="240" role="combobox" aria-controls="results" aria-expanded="true" aria-autocomplete="list">
+      <kbd id="slash">/</kbd><button hidden id="clear"><i data-icon="x"></i></button>
+    </div>
+    <div class="select"><i data-icon="sort"></i><select id="sort"><option value="recent"></option><option value="window"></option></select><i data-icon="down"></i></div>
+    <div class="select"><i data-icon="sliders"></i><select id="filter"><option value="any"></option><option value="pinned"></option><option value="playing"></option><option value="muted"></option></select><i data-icon="down"></i></div>
+    <button id="refresh"><i data-icon="refresh"></i></button>
+  </div>
+  <div id="noticeBar" hidden><i data-icon="info"></i><span id="notice" role="status"></span><button id="dismiss"><i data-icon="x"></i></button></div>
+  <div id="work">
+    <nav id="windows"></nav>
+    <section class="list">
+      <div class="listHead"><h2 id="heading"></h2><span id="count" aria-live="polite"></span></div>
+      <div id="results" role="listbox"></div>
+      <div id="empty" hidden><i data-icon="search"></i><strong></strong><span></span><button id="reset"></button></div>
+    </section>
+    <aside>
+      <div class="asideHead"><h2 id="preview"></h2><span id="position"></span></div>
+      <div id="details">
+        <div id="scene" aria-hidden="true"></div>
+        <div class="identity"><div id="symbol"></div><div><h3 id="title" dir="auto" tabindex="0"></h3><div id="host"></div></div></div>
+        <dl>
+          <div><dt><i data-icon="windows"></i><span id="where"></span></dt><dd id="address"></dd></div>
+          <div><dt><i data-icon="sound"></i><span id="audio"></span></dt><dd id="sound"></dd></div>
+          <div><dt><i data-icon="pin"></i><span id="fixed"></span></dt><dd id="pin"></dd></div>
+        </dl>
+      </div>
+      <div id="placeholder" hidden>—</div>
+      <button id="switch"><span></span><i data-icon="enter"></i></button>
+    </aside>
+  </div>
+  <footer>
+    <span><kbd>↑</kbd><kbd>↓</kbd><span id="move"></span></span>
+    <span><kbd>Enter</kbd><span id="confirm"></span></span>
+    <span><kbd>Esc</kbd><span id="cancel"></span></span>
+    <span class="spacer"></span>
+    <span><i data-icon="keyboard"></i><span id="shortcut"></span></span>
+  </footer>
+  <dialog id="help" aria-labelledby="guideTitle">
+    <h2 id="guideTitle"></h2><div id="steps"></div>
+    <p id="keys"></p><p id="privacy"></p>
+    <button id="done" autofocus></button>
+  </dialog>
+  <dialog id="paused" aria-labelledby="cancelled"><h2 id="cancelled"></h2><p id="unchanged"></p><button id="resume"></button></dialog>
+</main>
+<script>
+'use strict';
+const Shoal = (() => {
+  const valid = value => Number.isInteger(value) && value >= 0;
+  const normalize = str => str.normalize('NFKC').toLowerCase();
+  const language = value => value === 'zh-CN' ? value : 'en';
+  const step = (index, delta, length) => length ? ((index + delta) % length + length) % length : -1;
+
+  // Keep only what is visible or needed for navigation. Never keep a tab object.
+  function reduceTab(t, current) {
+    if (t.incognito !== false || !valid(t.id) || !valid(t.windowId) || !valid(t.index)) return;
+    let url;
+    try { url = new URL(t.url); } catch { return; }
+    if (!['http:', 'https:'].includes(url.protocol)) return;
+    const host = url.hostname;
+    const title = (t.title || '').trim();
+    return {
+      id:t.id, win:t.windowId, index:t.index, host,
+      title:!title || title === t.url || title === url.href || /^https?:\/\//i.test(title) ? host : title,
+      pinned:!!t.pinned, muted:!!t.mutedInfo?.muted, audible:!!t.audible,
+      current:t.windowId === current && !!t.active,
+      seen:Number.isFinite(t.lastAccessed) ? t.lastAccessed : 0
+    };
+  }
+  function snapshot(tabs, current) {
+    const items = tabs.map(t => reduceTab(t,current)).filter(Boolean);
+    const windows = [...new Set(items.map(t=>t.win))].sort((a,b)=>a-b);
+    const numbers = new Map(windows.map((win,i)=>[win,i+1]));
+    return items.map(t=>({...t, number:numbers.get(t.win)}));
+  }
+  function find(items, {query='',win=0,filter='any',order='recent'}={}) {
+    const words = normalize(query.trim()).split(/\s+/);
+    return items.filter(t => {
+      if (win && t.win !== win) return false;
+      if (filter === 'playing' && (!t.audible || t.muted)) return false;
+      if (filter === 'muted' && !t.muted || filter === 'pinned' && !t.pinned) return false;
+      const key = normalize(t.title+' '+t.host);
+      return words.every(word => key.includes(word));
+    }).sort((a,b) => {
+      const position = a.number-b.number || a.index-b.index;
+      return order === 'window' ? position : a.current-b.current || b.seen-a.seen || position;
+    });
+  }
+  function verify(item, raw) {
+    if (!item || !raw || raw.pendingUrl && raw.pendingUrl !== raw.url) return false;
+    const fresh = reduceTab(raw,item.win);
+    return !!fresh && fresh.id === item.id && fresh.win === item.win &&
+      fresh.host === item.host && fresh.title === item.title;
+  }
+  return { snapshot, find, step, language, verify };
+})();
+if (typeof module !== 'undefined') module.exports = Shoal;
+</script>
+<script>
+'use strict';
+const words = {
+  "en": {
+    "practice":"Practice","live":"Open tabs","install":"Install extension","help":"Help",
+    "query":"Search by title or domain","clear":"Clear search","sort":"Sort tabs","filter":"Filter status",
+    "recent":"Most recent","window":"By window","any":"All states","pinned":"Pinned","muted":"Muted","playing":"Playing",
+    "refresh":"Refresh tabs","windows":"Windows","all":"All","win":"Window {n}","heading":"Tabs","count":"{n} of {total}",
+    "preview":"Tab preview","where":"Location","audio":"Audio","fixed":"Pin status","address":"W{w} · Tab {i}",
+    "silent":"Quiet","loose":"Not pinned","switch":"Switch to tab","confirm":"Switch","cancel":"Cancel","move":"Navigate",
+    "current":"Current","mins":"{n}m","hours":"{n}h","days":"{n}d","now":"Just now","time":"Last active",
+    "loading":"Finding web tabs…","switched":"Practice switch complete. Now on {title} in window {w}.",
+    "failed":"Could not list tabs. Refresh or reopen the panel.","stale":"This tab changed or closed. Review the refreshed list and try again.",
+    "partial":"The tab may be active. Check the destination window before retrying.",
+    "restricted":"Only HTTP and HTTPS web tabs are listed. Internal pages, files and private windows are excluded.",
+    "none":"No matching tabs","hint":"Try fewer words or clear the filters.","reset":"Clear all filters","noWeb":"No web tabs available",
+    "openWeb":"Open a regular website, then refresh.","dismiss":"Dismiss message",
+    "cancelled":"Switch cancelled","unchanged":"Your practice tab stayed active. Press Alt + Shift + K to try again.","resume":"Resume practice",
+    "guideTitle":"Switch across windows","extract":"Extract LXWindowShoal-Extension.zip. Keep the folder containing manifest.json.",
+    "extensions":"Enter chrome://extensions or edge://extensions in the address bar. Turn on Developer mode.",
+    "load":"Choose Load unpacked and select that folder. Open LXWindowShoal from Extensions or use Alt + Shift + K.",
+    "keys":"Use ↑ and ↓ to cycle, Enter to switch, Esc to cancel and / to focus search. Ctrl+Tab is reserved. If Alt + Shift + K is taken, choose another shortcut in the browser’s extension shortcuts. On Mac, use Option for Alt.",
+    "practiceNote":"This exercise uses sample tabs only. Press Enter to make a selection current. Reload to reset the samples.",
+    "privacy":"Only ordinary HTTP(S) tabs appear. The extension uses the tabs permission for titles, domains and status. The illustration marks a window and tab position. No page content, screenshots or browsing log. Only your language choice is saved locally.",
+    "done":"Got it","retry":"Try again","start":"Open panel","unavailable":"Unavailable"
+  },
+  "zh-CN": {
+    "practice":"离线练习","live":"打开的标签","install":"安装扩展","help":"帮助",
+    "query":"搜索标题或域名","clear":"清空搜索","sort":"标签排序","filter":"筛选状态",
+    "recent":"最近访问","window":"按窗口","any":"全部状态","pinned":"已固定","muted":"已静音","playing":"正在播放",
+    "refresh":"刷新标签","windows":"窗口","all":"全部","win":"窗口 {n}","heading":"标签页","count":"{n} / {total}",
+    "preview":"标签预览","where":"所在位置","audio":"声音","fixed":"固定状态","address":"窗口 {w} · 标签 {i}",
+    "silent":"无声音","loose":"未固定","switch":"切换到此标签","confirm":"切换","cancel":"取消","move":"循环选择",
+    "current":"当前","mins":"{n} 分钟","hours":"{n} 小时","days":"{n} 天","now":"刚刚","time":"上次激活",
+    "loading":"正在查找网页标签…","switched":"练习切换成功。当前位于窗口 {w} 的「{title}」。",
+    "failed":"无法列出标签，请刷新或重新打开面板。","stale":"此标签已发生变化或已关闭。请核对刷新后的列表再试。",
+    "partial":"目标标签可能已激活，请先查看目标窗口再重试。",
+    "restricted":"只列出 HTTP 和 HTTPS 网页标签，已排除浏览器内部页面、本地文件和隐私窗口。",
+    "none":"没有匹配的标签","hint":"请减少关键词或清除筛选条件。","reset":"清除全部筛选","noWeb":"没有可用的网页标签",
+    "openWeb":"打开普通网页后再刷新。","dismiss":"关闭消息",
+    "cancelled":"已取消切换","unchanged":"当前练习标签保持不变。按 Alt + Shift + K 可重新打开。","resume":"继续练习",
+    "guideTitle":"跨窗口切换标签","extract":"解压 LXWindowShoal-Extension.zip，保留其中包含 manifest.json 的文件夹。",
+    "extensions":"地址栏输入 chrome://extensions 或 edge://extensions，打开「开发者模式」。",
+    "load":"点击「加载已解压的扩展程序」，选择该文件夹。通过浏览器扩展菜单或 Alt + Shift + K 打开 LXWindowShoal。",
+    "keys":"用 ↑ 和 ↓ 循环选择，按 Enter 切换，Esc 取消，/ 聚焦搜索。无法接管 Ctrl+Tab。若 Alt + Shift + K 被占用，请在浏览器的扩展快捷键设置中改键。Mac 上请用 Option 代替 Alt。",
+    "practiceNote":"此处只使用样例标签。按 Enter 将所选标签设为当前标签，重新加载可重置样例。",
+    "privacy":"仅列出普通窗口的 HTTP(S) 标签。扩展使用 tabs 权限获取标题、域名和状态。插图标示窗口及标签位置。扩展不读取网页正文、不截图、不记录浏览轨迹，仅在本机保存语言选择。",
+    "done":"知道了","retry":"重试","start":"打开面板","unavailable":"不可用"
+  }
+};
+if (typeof module !== 'undefined') module.exports = words;
+</script>
+<script>
+'use strict';
+// Artwork is local. Only fixed paths and numeric coordinates enter SVG markup.
+const Art = (() => {
+  const paths = {
+    help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2.3Q12 12.5 12 14 M12 17h.1',
+    info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v6 M12 7h.1',
+    search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0 M16 16l5 5',
+    sort:'M3 6h12M3 12h9M3 18h6M18 7v13m-4-4 4 4 4-4',
+    sliders:'M3 7h5m4 0h9M3 17h10m4 0h4M8 4h4v6H8zM13 14h4v6h-4z',
+    down:'M6 9l6 6 6-6',
+    x:'M6 6l12 12M6 18 18 6',
+    refresh:'M20 10A8 8 0 1 0 19 16M20 4v6h-6',
+    windows:'M3 16V5q0-2 2-2h12M9 8h10q2 0 2 2v9q0 2-2 2H9q-2 0-2-2v-9q0-2 2-2M7 12h14',
+    grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    pin:'M6 3h12m-10 0v6l-4 5v1h16v-1l-4-5V3M12 15v7',
+    sound:'M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 6q6 6 0 12',
+    mute:'M3 9h4l5-5v16l-5-5H3zM16 10l5 5m0-5-5 5',
+    enter:'M20 5v10H4m5-5-5 5 5 5',
+    keyboard:'M2 5h20v14H2zM6 9h.1m4 0h.1m4 0h.1m4 0h.1M7 15h10',
+    folder:'M2 6h7l2 3h11l-2 11H3zM3 6V4h7l2 2h8v3',
+    load:'M3 14v6h18v-6M12 16V3m-5 5 5-5 5 5'
+  };
+  const svg = path => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+  const icon = name => svg(paths[name]);
+  const motifs = [
+    ['#79d2ba','M2 19l7-14 5 10 3-6 5 10H2zM7 10l2 1 2-1'],
+    ['#b59bfa','M3 10v4m4-7v10m5-14v18m5-15v12m4-8v4'],
+    ['#ef997b','M4 16l12-12 4 4L8 20H4zM13 7l4 4'],
+    ['#79b8ff','M4 6h16v14H4zM4 11h16M8 3v5m8-5v5M8 15h2'],
+    ['#f18fa9','M6 6q-6 6 0 12M18 6q6 6 0 12M9 9q-3 3 0 6m6-6q3 3 0 6M12 12h.1'],
+    ['#69cce7','M2 8q3-4 7 0t7 0q3-3 6 0M2 13q3-4 7 0t7 0q3-3 6 0M2 18q3-4 7 0t7 0q3-3 6 0'],
+    ['#eaca77','M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M4 12Q-4 22 12 15T20 9'],
+    ['#a5cd87','M3 5h6l3 2 3-2h6v14h-6l-3 2-3-2H3zM12 7v14'],
+    ['#d796d8','M3 12a6 6 0 1 1 12 0 6 6 0 1 1-12 0M9 12a6 6 0 1 1 12 0 6 6 0 1 1-12 0'],
+    ['#8cc6d7','M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15'],
+    ['#ffb56e','M6 18a4 4 0 1 1 1-8 6 6 0 0 1 12 1 3.5 3.5 0 0 1 0 7z'],
+    ['#a0abc4','M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4']
+  ];
+  function symbol(tab,practice) {
+    const hash = Array.from(tab.host).reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,0);
+    const [color,d] = motifs[(practice ? tab.id-1 : hash)%motifs.length];
+    const shape=svg(d).replace('currentColor',color).replace('<path','<rect width="24" height="24" rx="6" stroke="none" fill="'+color+'" fill-opacity=".13"/><path transform="translate(3 3) scale(.75)"');
+    return shape;
+  }
+  // A small coastal illustration per window. The tick strip maps real tab indices.
+  function scene(tab,items) {
+    const [sky,glow,sun,ridge] = [
+      ['#273549','#87adae','#ffedbe','#50687a'],
+      ['#3f3441','#ffa65e','#ffe6a1','#9e5941'],
+      ['#292947','#b98eac','#ffdfb5','#695174']
+    ][(tab.number-1)%3];
+    const peers = items.filter(t=>t.win===tab.win).sort((a,b)=>a.index-b.index);
+    const total = Math.min(18,peers.length);
+    const start = Math.max(0,Math.min(peers.indexOf(tab)-8,peers.length-total));
+    const span = 274/total;
+    const ticks = peers.slice(start,start+total).map((t,i)=>
+      '<rect x="'+(13+span*i)+'" y="132" width="'+(span-4)+'" height="4" rx="2" fill="'+(t.id===tab.id?'#ffc466':'#555964')+'"/>').join('');
+    let lines='';
+    for(let j=0;j<35;j++) {
+      const y=91+j*1.1, x=194+Math.sin(j*8)*13;
+      lines+='<path d="M'+x+' '+y+'h'+(3+(j*19)%30)+'" stroke="'+sun+'" opacity=".5"/>';
+    }
+    return `<svg viewBox="0 0 300 146" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="${sky}"/><stop offset="1" stop-color="${glow}"/></linearGradient>
+        <linearGradient id="sea" x2="0" y2="1"><stop stop-color="${ridge}"/><stop offset="1" stop-color="#191f2a"/></linearGradient>
+        <radialGradient id="sunrise"><stop stop-color="${sun}" stop-opacity=".7"/><stop offset="1" stop-color="${glow}" stop-opacity="0"/></radialGradient>
+      </defs>
+      <path fill="url(#dusk)" d="M0 0h300v90H0z"/>
+      <circle cx="207" cy="64" r="82" fill="url(#sunrise)"/>
+      <circle cx="207" cy="64" r="23" fill="${sun}"/>
+      <path d="M156 54h41m-16 3h46m7-21h52m-25 3h34M6 44h38m-20 3h52" fill="none" stroke="${sun}" opacity=".45" stroke-linecap="round"/>
+      <path fill="${ridge}" opacity=".7" d="M0 67l32-12 38 13 15-4 55 14 34-7 9 3 17 2 24 8 33-16 17 2 26-9v31H0z"/>
+      <path fill="${sky}" opacity=".75" d="M0 75l42-8 64 9 25-1 40 13h56l26-10 10-1 20-11 17-4v30H0z"/>
+      <path fill="url(#sea)" d="M0 89h300v37H0z"/>${lines}
+      <path stroke="#fce4ba" opacity=".38" d="M110 96h55m-20 4h22m-1 4h13m60-5h35m-163 9h46m-116 5h56m31 5h38m57-5h28"/>
+      <path fill="#242732" d="M0 64l31 4 14-3 46 16 5 5 22 5 2 5 24 5H0zM300 76l-31 7-10 6-19 3h60z"/>
+      <path fill="#161d26" d="M0 71l16 8 36 1 20-5 28 6 12 6 3 8 31 14 16 3 8 5 32 6 31-4 27-14 21-4 19-9v54H0z"/>
+      <path d="M74 78l4-31h8l4 32z" fill="#f9d898"/>
+      <path d="M82 47h5l4 32-9-1zM74 47h16v3H74zM75 41l7-6 7 6zM81 33h2v4h-2z" fill="#29262d"/>
+      <path fill="#ab5a39" d="M77 58h9l1 7H76z"/>
+      <rect x="77" y="41" width="10" height="6" fill="${sun}" stroke="#252530" stroke-width="2"/>
+      <path d="M87 43l68-11v21l-68-8" fill="${sun}" opacity=".11"/>
+      <path d="M128 37q4-3 9 2 2-5 7-5m-23 11q3-2 6 1 1-3 4-3m16-18q4-2 7 1 2-4 6-4" fill="none" stroke="#24232c" stroke-width="1.6" stroke-linecap="round"/>
+      <path fill="#131920" d="M0 59l8-9 9 13-4-1 12 15 3-18 9 18h-4l8 9 42-4 27 13 19 19 45 10h76l50-12v34H0z"/>
+      ${ticks}</svg>`;
+  }
+  return { icon, symbol, scene };
+})();
+</script>
+<script>
+'use strict';
+// All records are local fixtures. No extension APIs and no navigation.
+const Source = (() => {
+  const samples = [
+    ['Coastal Atlas','atlas',2,1,2,'pin'],
+    ['Sound studio','sound',2,0,5,'play pin'],
+    ['Trail sketches','trails',1,1,12,''],
+    ['Studio calendar','calendar',3,0,18,'pin'],
+    ['Night radio','radio',3,1,24,'mute'],
+    ['Tide tables','tides',2,2,33,''],
+    ['Observatory','orbit',1,0,48,'pin'],
+    ['Reading room','read',3,2,67,''],
+    ['Color samples','palette',1,2,81,''],
+    ['路线图 · North Pier','routes',2,3,95,''],
+    ['Weather forecast','weather',3,3,173,''],
+    ['Field notes','notes',1,3,0,'']
+  ];
+  let current = 1;
+  const records = samples.map(([title,host,windowId,index,minutes,state],i)=>({
+    id:i+1,title,windowId,index,url:'https://'+host+'.example/',incognito:false,
+    lastAccessed:Date.now()-minutes*60000,active:!minutes,
+    pinned:state.includes('pin'),audible:state.includes('play'),mutedInfo:{muted:state.includes('mute')}
+  }));
+  return {
+    practice:true,
+    async load(){return {items:Shoal.snapshot(records,current),warning:''};},
+    async jump(item) {
+      current=item.win;
+      for (const r of records) {
+        if(r.windowId===current) r.active=r.id===item.id;
+        if(r.id===item.id) r.lastAccessed=Date.now();
+      }
+      return 'switched';
+    },
+    cancel(){}
+  };
+})();
+</script>
+<script>
+'use strict';
+(() => {
+  const $ = id=>document.getElementById(id);
+  const node = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if(cls) el.className=cls;
+    if(text!==undefined) el.textContent=text;
+    return el;
+  };
+  const graphic = (name,cls) => {
+    const el=node('i',cls);
+    el.innerHTML=Art.icon(name);
+    return el;
+  };
+  const key='LXWindowShoal.language';
+  let lang='en';
+  try { lang=Shoal.language(localStorage.getItem(key)); } catch {}
+  let items=[], rows=[], win=0, index=0, busy=false, warning='', args={};
+  const query=$('query');
+  const practice=Source.practice;
+  const pad=n=>String(n).padStart(2,'0');
+  const t=(name,data={})=>words[lang][name].replace(/\{(\w+)\}/g,(_,k)=>data[k]);
+  const title=(el,txt)=>{el.title=txt;el.setAttribute('aria-label',txt);};
+  const focus=()=>query.focus({preventScroll:true});
+  const notice=(code='',params={})=>{
+    warning=code;
+    args=params;
+    $('notice').textContent=code?t(code,params):'';
+    $('noticeBar').hidden=!code;
+  };
+  const audio=s=>s.muted?'muted':s.audible?'playing':'silent';
+  const time=s=>{
+    if(s.current) return t('current');
+    if(!s.seen) return '—';
+    const n=Math.max(0,Math.floor((Date.now()-s.seen)/60000));
+    return n<1?t('now'):n<60?t('mins',{n}):n<1440?t('hours',{n:Math.floor(n/60)}):t('days',{n:Math.floor(n/1440)});
+  };
+  document.querySelectorAll('[data-icon]').forEach(el=>{el.innerHTML=Art.icon(el.dataset.icon);});
+  function labels() {
+    document.documentElement.lang=lang;
+    for(const id of ['en','zh']) $(id).setAttribute('aria-pressed',String(id===lang.slice(0,2)));
+    for(const id of ['heading','preview','where','audio','fixed','move','confirm','cancel','done','guideTitle','keys','cancelled','unchanged','resume'])
+      $(id).textContent=t(id);
+    for(const id of ['clear','dismiss','refresh','sort','filter','windows']) title($(id),t(id));
+    query.placeholder=t('query');
+    query.setAttribute('aria-label',t('query'));
+    $('results').setAttribute('aria-label',t('heading'));
+    $('mode').textContent=t(practice?'practice':'live');
+    $('guide').lastElementChild.textContent=t(practice?'install':'help');
+    $('shortcut').textContent=t('start')+'   Alt + Shift + K';
+    $('switch').firstElementChild.textContent=t('switch');
+    for(const opt of document.querySelectorAll('option')) opt.textContent=t(opt.value);
+    $('privacy').textContent=t('privacy');
+    $('steps').replaceChildren();
+    if(practice) {
+      $('steps').append(node('p','',t('practiceNote')));
+      for(const [name,icon] of [['extract','folder'],['extensions','sliders'],['load','load']]) {
+        const item=node('div','step');
+        item.append(graphic(icon),node('span','',t(name)));
+        $('steps').append(item);
+      }
+    }
+    notice(warning,args);
+  }
+  function languages(value,save) {
+    lang=Shoal.language(value);
+    if(save) try { localStorage.setItem(key,lang); } catch {}
+    labels();
+    render(true);
+  }
+  function rail() {
+    const nav=$('windows'), old=nav.scrollTop;
+    const map=new Map(items.map(t=>[t.win,t.number]));
+    const buttons=document.createDocumentFragment();
+    for(const [id,n] of [[0,0],...[...map.entries()].sort((a,b)=>a[1]-b[1])]) {
+      const button=node('button');
+      button.dataset.win=id;
+      button.setAttribute('aria-pressed',String(win===id));
+      title(button,id?t('win',{n:pad(n)}):t('all'));
+      button.append(graphic(id?'windows':'grid'),node('span','',id?pad(n):t('all')));
+      button.addEventListener('click',()=>{
+        win=id;
+        notice();
+        render();
+        focus();
+      });
+      buttons.append(button);
+    }
+    nav.replaceChildren(buttons);
+    nav.scrollTop=old;
+  }
+  function row(tab,i) {
+    const el=node('div','row'+(tab.current?' current':''));
+    el.id='tab-'+tab.id;
+    el.setAttribute('role','option');
+    el.setAttribute('aria-selected','false');
+    el.setAttribute('aria-label',[tab.title,tab.host,t('win',{n:tab.number}),t(audio(tab)),t(tab.pinned?'pinned':'loose'),time(tab)].join(', '));
+    const logo=node('div','symbol');
+    logo.innerHTML=Art.symbol(tab,practice);
+    const text=node('div','names');
+    const name=node('div','rowTitle',tab.title);
+    name.dir='auto';
+    text.append(name,node('div','domain',tab.host));
+    const badges=node('div','badges');
+    if(tab.muted||tab.audible) {
+      const ico=graphic(tab.muted?'mute':'sound',audio(tab));
+      ico.title=t(audio(tab));
+      badges.append(ico);
+    }
+    if(tab.pinned) {
+      const pin=graphic('pin','pinned');
+      pin.title=t('pinned');
+      badges.append(pin);
+    }
+    const stamp=node('span','time',time(tab));
+    stamp.title=t('time')+' · '+time(tab);
+    el.append(logo,text,badges,node('span','number','W'+pad(tab.number)),stamp);
+    el.addEventListener('click',()=>{if(!busy){choose(i);focus();}});
+    return el;
+  }
+  function choose(next,scroll=true) {
+    const old=$('results').children[index];
+    if(old) old.setAttribute('aria-selected','false');
+    index=next;
+    const tab=rows[index];
+    $('switch').disabled=!tab||busy;
+    $('details').hidden=!tab;
+    $('placeholder').hidden=!!tab;
+    $('position').textContent=tab ? pad(index+1)+' / '+pad(rows.length) : '—';
+    if(!tab) {
+      query.removeAttribute('aria-activedescendant');
+      $('title').textContent=$('host').textContent='';
+      return;
+    }
+    const el=$('results').children[index];
+    el.setAttribute('aria-selected','true');
+    query.setAttribute('aria-activedescendant',el.id);
+    if(scroll) {
+      const box=$('results');
+      const top=el.offsetTop;
+      if(top<box.scrollTop) box.scrollTop=top;
+      else if(top+el.offsetHeight>box.scrollTop+box.clientHeight) box.scrollTop=top+el.offsetHeight-box.clientHeight;
+    }
+    $('title').textContent=tab.title;
+    $('title').title=tab.title;
+    $('host').textContent=tab.host;
+    $('host').title=tab.host;
+    $('symbol').innerHTML=Art.symbol(tab,practice);
+    $('scene').innerHTML=Art.scene(tab,items);
+    $('address').textContent=t('address',{w:pad(tab.number),i:pad(tab.index+1)});
+    $('sound').textContent=t(audio(tab));
+    $('pin').textContent=t(tab.pinned?'pinned':'loose');
+  }
+  function render(keep=false) {
+    const id=keep?rows[index]?.id:null;
+    const box=$('results'), old=box.scrollTop;
+    if(!items.some(t=>t.win===win)) win=0;
+    rail();
+    rows=Shoal.find(items,{win,query:query.value,filter:$('filter').value,order:$('sort').value});
+    $('clear').hidden=!query.value;
+    $('slash').hidden=!!query.value;
+    $('count').textContent=t('count',{n:rows.length,total:items.length});
+    box.replaceChildren(...rows.map(row));
+    box.hidden=!rows.length;
+    $('empty').hidden=!!rows.length;
+    $('empty').querySelector('strong').textContent=t(items.length?'none':'noWeb');
+    $('empty').querySelector('span').textContent=t(items.length?'hint':'openWeb');
+    $('reset').textContent=t(items.length?'reset':'retry');
+    box.scrollTop=keep?old:0;
+    choose(rows.length?Math.max(0,rows.findIndex(r=>r.id===id)):-1,!keep);
+  }
+  function lock(state) {
+    busy=state;
+    $('toolbar').inert=state;
+    $('work').inert=state;
+    $('work').setAttribute('aria-busy',String(state));
+    $('switch').disabled=state||!rows.length;
+  }
+  async function load(message='',params={}) {
+    lock(true);
+    notice('loading');
+    try {
+      const result=await Source.load();
+      items=result.items;
+      notice(message||result.warning,params);
+    } catch { items=[];notice('failed'); }
+    lock(false);
+    render();
+    focus();
+    document.body.dataset.ready='yes';
+  }
+  function clearAll() {
+    query.value='';
+    win=0;
+    $('filter').value='any';
+    $('sort').value='recent';
+  }
+  async function commit() {
+    const tab=rows[index];
+    if(!tab||busy) return;
+    lock(true);
+    const message=await Source.jump(tab);
+    if(!message) return;
+    if(message==='switched') clearAll();
+    await load(message,{title:tab.title,w:pad(tab.number)});
+  }
+  function cycle(delta) { if(rows.length) choose(Shoal.step(index,delta,rows.length)); }
+  function resume() { if($('paused').open) $('paused').close();focus(); }
+  function cancel() {
+    if(busy) return;
+    if(!practice) { Source.cancel();return; }
+    clearAll();notice();render();$('paused').showModal();
+  }
+  for(const id of ['en','zh']) $(id).onclick=event=>{
+    languages(id==='zh'?'zh-CN':'en',true);
+    if(event.detail) focus();
+  };
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null) languages(e.newValue,false);});
+  $('guide').onclick=()=>$('help').showModal();
+  $('done').onclick=()=>$('help').close();
+  $('help').onclose=focus;
+  $('resume').onclick=resume;
+  $('paused').onclose=focus;
+  $('clear').onclick=()=>{query.value='';notice();render();focus();};
+  $('dismiss').onclick=()=>{notice();focus();};
+  $('refresh').onclick=()=>load();
+  $('reset').onclick=()=>{clearAll();if(!items.length) load();else {notice();render();focus();}};
+  $('switch').onclick=commit;
+  $('sort').onchange=$('filter').onchange=()=>{notice();render();focus();};
+  query.oninput=()=>{notice();render();};
+  document.addEventListener('keydown',event=>{
+    if(event.isComposing||event.keyCode===229||$('help').open||busy) return;
+    const k=event.key;
+    if(practice && event.altKey && event.shiftKey && event.code==='KeyK') {
+      event.preventDefault();resume();return;
+    }
+    if($('paused').open||event.ctrlKey||event.metaKey||event.altKey) return;
+    if(k==='Escape') { event.preventDefault();cancel();return; }
+    if(event.target.tagName==='SELECT'||event.target===$('title')) return;
+    if(k==='/' && event.target!==query) { event.preventDefault();focus();return; }
+    if(k==='ArrowDown'||k==='ArrowUp'){
+      event.preventDefault();focus();cycle(k==='ArrowDown'?1:-1);
+    } else if (k==='Enter' && event.target===query) {
+      event.preventDefault();
+      if(!event.repeat) commit();
+    }
+  });
+  labels();
+  load();
+})();
+</script>
+</body>
+</html>

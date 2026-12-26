@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXLaneParcel</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;--ink:#182642;--muted:#53657e;--line:#d9e1ed;--blue:#1153dc;--soft:#eaf2ff;--green:#087057;
+  font:15px/1.4 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+  color:var(--ink);background:#f3f6fb;scrollbar-color:#b4c2d8 transparent;
+}
+body{margin:0;font:inherit}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+button,select{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #bbc9dd;border-radius:9px;min-height:40px;max-width:100%}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;padding:8px 15px;transition:background .15s,border-color .15s}
+button:hover:not(:disabled),select:hover:not(:disabled){border-color:#5485e9;background:#f5f9ff}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled,select:disabled{cursor:default;color:#69798f;background:#f2f5fa;border-color:#dbe2ed}
+:focus-visible{outline:3px solid #1847b4;outline-offset:2px}
+input{margin:0;accent-color:var(--blue);width:18px;height:18px;cursor:pointer;flex:none}
+input:disabled{cursor:default}
+::selection{background:#c9dfff;color:#102452}
+svg:not(.brand svg){width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.wrap{width:min(1136px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.brand,.tools,.actions,.intro,.heading,.transaction,.bottom,#note,.step,#status,h2,.row,.tag,.languages,#exerciseLabel{display:flex;align-items:center}
+.bar{min-height:74px;gap:20px;flex-wrap:wrap;padding-block:12px}
+.brand{gap:11px;font-size:21px;letter-spacing:-.65px;font-weight:700}
+#mode{border-left:1px solid var(--line);padding-left:20px;font-size:14px;font-weight:550;color:var(--muted)}
+.tools{gap:17px;margin-left:auto;flex-wrap:wrap}
+.plain{color:var(--blue);border:1px solid transparent;background:none}
+.languages{border-radius:9px;background:#edf2fa;padding:3px;gap:1px}
+.languages button{background:transparent;border-color:transparent;font-size:13px;min-height:32px;padding:4px 12px;color:var(--muted)}
+.languages [aria-pressed="true"]{color:#1048bf;background:white;box-shadow:0 1px 4px #263d6c24}
+.intro,.heading,.transaction,.bottom{justify-content:space-between;gap:16px}
+.intro{margin:32px 0 23px;flex-wrap:wrap}
+h1{font-size:clamp(26px,2.5vw,34px);font-weight:680;letter-spacing:-.035em;line-height:1.2;text-wrap:balance}
+:lang(zh-CN) h1{letter-spacing:0}
+p{color:var(--muted)}
+#lead{margin-top:8px}
+.actions{gap:10px;flex-wrap:wrap}
+.actions svg{color:var(--blue)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) 68px minmax(0,1fr)}
+section,.transaction,dialog{background:white;border:1px solid var(--line);box-shadow:0 2px 4px #193c7006,0 7px 20px #193c7005;border-radius:16px;min-width:0}
+section{overflow:hidden;display:flex;flex-direction:column}
+.rackHead{padding:18px 22px 16px;border-bottom:1px solid var(--line)}
+.heading{flex-wrap:wrap;gap:5px}
+h2{font-size:18px;letter-spacing:-.015em;gap:10px;font-weight:650}
+h2 svg:not(.brand svg){color:var(--blue);width:21px;height:21px}
+.heading span{color:var(--muted);font-size:13px;font-weight:550;font-variant-numeric:tabular-nums}
+#sourceCount{color:#134dc4}
+select{padding:6px 29px 6px 12px;font-size:14px;text-overflow:ellipsis}
+.rackHead select{width:100%;margin-top:13px;background-color:#f8faff;font-weight:550}
+.list{overflow:auto;max-height:clamp(254px,44vh,540px);min-height:305px;flex:auto;scrollbar-width:thin}
+.list:focus-visible{outline-offset:-3px}
+.row{gap:13px;padding:8px 22px;min-height:62px;border-bottom:1px solid #e9eef6}
+.row:last-child{border-bottom:0}
+.source:has(input:enabled){cursor:pointer}
+.source:has(input:enabled):hover{background:#f4f8ff}
+.source.chosen,.source.chosen:hover{box-shadow:inset 3px 0 var(--blue);background:#edf4ff;border-color:#d9e7fc}
+.source:has(input:disabled) .title{color:#52627a}
+.source:has(:focus-visible){outline:2px solid var(--blue);outline-offset:-3px}
+.number{font:13px/1.4 Consolas,monospace;color:#566780;min-width:2ch}
+.site,.indicator,#sign,.mark{display:grid;place-items:center;flex:none}
+.site{width:34px;height:34px;border-radius:9px}
+.site svg:not(.brand svg){width:20px;height:20px}
+.c0{background:#ffedec;color:#af393b}.c1{background:#eee9ff;color:#6941bd}.c2{background:#fff0d9;color:#a45009}
+.c3{background:#dbedff;color:#1358c2}.c4{background:#ffedf6;color:#b13473}.c5{background:#e5eaf4;color:#4c607f}
+.c6{background:#d9f5f4;color:#097776}.c7{background:#ddf6e8;color:#177450}.c8{background:#edeaff;color:#5845c5}
+.copy{min-width:0;flex:1}
+.title,.domain{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.title{font-size:15px;font-weight:600}
+.domain{font-size:12.5px;color:var(--muted);margin-top:1px}
+.tag{gap:5px;color:var(--muted);font-size:12px;font-weight:550}
+.tag svg:not(.brand svg){width:14px;height:14px}
+.mark{color:var(--blue)}
+.divider{display:flex;align-items:center;gap:12px;padding:11px 22px;font-size:13px;color:var(--blue);font-weight:600}
+.divider:after{content:"";border-bottom:1px dashed currentColor;flex:1;opacity:.6}
+.preview{background:#f1f6ff;border-color:#d8e5ff}
+.preview .number,.preview .title,.chosen .number{color:#114bb8}
+.arrived{background:#edf9f5}
+.verified,.arrived .mark,.arrived .number{color:var(--green)}
+.blank{padding:24px 22px;font-size:14px}
+.bridge{display:grid;place-items:center}
+#sign{width:42px;height:42px;background:var(--blue);border-radius:50%;color:white;box-shadow:0 4px 9px #1257ed26}
+#sign svg:not(.brand svg){width:25px;height:25px;stroke-width:2.3}
+.transaction{margin-top:20px;padding:18px 22px;flex-wrap:wrap}
+#status,.step{gap:13px;min-width:0}
+#status{flex:1 1 320px}
+.indicator{height:42px;width:42px;border-radius:12px;background:var(--soft);color:var(--blue)}
+.indicator svg:not(.brand svg){width:23px;height:23px}
+#status strong{font-size:16px;font-weight:650}
+#status p{font-size:13.5px;margin-top:3px}
+.success .indicator{background:#d7f6eb;color:var(--green)}
+.error .indicator{background:#fff0da;color:#90500a}
+.error strong{color:#8a4300}
+.transaction button{min-height:46px;font-size:15px;padding-inline:19px}
+button.primary:not(:disabled){background:var(--blue);color:white;border-color:var(--blue);box-shadow:0 2px 4px #1353d32b}
+button.primary:not(:disabled):hover{background:#0c43bc}
+.primary svg,.actions button:disabled svg{color:inherit}
+.bottom{flex-wrap:wrap;margin:15px 2px 24px;font-size:13px;color:var(--muted)}
+#note,#exerciseLabel{gap:9px}
+#exercise{font-size:13px;min-height:34px;padding-right:8px}
+dialog{padding:24px;width:min(510px,92%);max-height:90%;color:inherit}
+dialog::backdrop{background:#1226495c}
+.step{align-items:flex-start;margin:22px 0}
+.step p,dialog p{margin-top:6px;font-size:14px;overflow-wrap:anywhere}
+@media(min-width:901px) and (max-height:840px){
+  .intro{margin:19px 0 16px}.bar{min-height:62px}.rackHead{padding-block:13px}.row{min-height:56px;padding-block:6px}
+  .transaction{margin-top:14px;padding-block:14px}.bottom{margin-top:10px}
+}
+@media(max-width:1050px){
+  .board{grid-template-columns:minmax(0,1fr) 52px minmax(0,1fr)}
+  .row{padding-inline:15px;gap:9px}.rackHead{padding-inline:15px}#sign{width:36px;height:36px}
+  .intro{align-items:start}.actions{gap:6px}.tools{gap:9px}.bar{gap:12px}
+}
+@media(max-width:860px){
+  .board{grid-template-columns:minmax(0,1fr);gap:9px}
+  #sign{transform:rotate(90deg)}.list{min-height:120px;max-height:380px}
+  .tools{margin-left:0}.bar{justify-content:space-between}
+  .actions{flex-wrap:wrap}.intro{margin-top:22px}
+}
+@media(max-width:560px){
+  .bar,.tools{gap:6px}.wrap{width:94%}.transaction{padding:14px}#mode{padding-left:9px}
+  .transaction button,button{padding-inline:10px;font-size:13px}
+  #exerciseLabel{flex-wrap:wrap}.tag{font-size:11px}
+  .row{padding-inline:10px}.site{width:29px;height:29px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .arrived .mark{animation:land .26s ease-out}
+  @keyframes land{from{transform:translateX(-10px);opacity:.4}}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar wrap">
+    <div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 128 128">
+      <rect width="128" height="128" rx="31" fill="#1257ed"/>
+      <path d="M25 35h32l22 29-22 29H25l22-29z" fill="#b9eaff"/>
+      <path d="M65 35h19l22 29-22 29H65l22-29z" fill="#fff"/>
+    </svg>LXLaneParcel</div>
+    <span id="mode"></span>
+    <div class="tools">
+      <button id="help" class="plain"></button>
+      <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1></h1><p id="lead"></p></div>
+    <div class="actions"><button id="refresh"></button><button id="export" hidden></button></div>
+  </div>
+  <div class="board">
+    <section>
+      <div class="rackHead"><div class="heading"><h2 id="fromLabel"></h2><span id="sourceCount"></span></div>
+        <select id="source" aria-labelledby="fromLabel"></select>
+      </div>
+      <div class="list" id="sourceList" tabindex="0" role="region" aria-labelledby="fromLabel"></div>
+    </section>
+    <div class="bridge" aria-hidden="true"><div id="sign"></div></div>
+    <section>
+      <div class="rackHead"><div class="heading"><h2 id="toLabel"></h2><span id="targetCount"></span></div>
+        <select id="target" aria-labelledby="toLabel"></select>
+      </div>
+      <div class="list" id="targetList" tabindex="0" role="region" aria-labelledby="toLabel"></div>
+    </section>
+  </div>
+  <div class="transaction">
+    <div id="status" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="actions"><button id="undo"></button><button class="primary" id="move"></button></div>
+  </div>
+  <div class="bottom">
+    <span id="note"></span>
+    <label id="exerciseLabel" hidden><span></span><select id="exercise"></select></label>
+  </div>
+</main>
+<dialog aria-labelledby="helpTitle"><div class="heading"><h2 id="helpTitle"></h2><button id="close"></button></div><div id="guide"></div></dialog>
+<script>
+'use strict';
+const Lane = (() => {
+  function regular(w) {
+    return w?.type === 'normal' && w.incognito === false && Number.isInteger(w.id) &&
+      w.id >= 0 && Array.isArray(w.tabs) && w.tabs.length > 0 && w.tabs.every(t =>
+        !t.incognito && Number.isInteger(t.id) && t.id >= 0);
+  }
+
+  function reason(t) {
+    if (t.incognito) return 'restricted';
+    if (t.pinned !== false) return 'pinned';
+    if (t.groupId !== -1) return 'grouped';
+    if ((t.splitViewId ?? -1) !== -1) return 'split';
+    if (t.pendingUrl) return 'loading';
+    try {
+      const u = new URL(t.url);
+      if (!['http:', 'https:'].includes(u.protocol) ||
+          u.hostname === 'chromewebstore.google.com' ||
+          (u.hostname === 'chrome.google.com' && u.pathname.startsWith('/webstore')) ||
+          (u.hostname === 'microsoftedge.microsoft.com' && u.pathname.startsWith('/addons'))) return 'restricted';
+    } catch { return 'restricted'; }
+    return '';
+  }
+
+  function plan(a,b,ids) {
+    if (!regular(a) || !regular(b) || a.id === b.id) throw Error('windows');
+    const set = new Set(ids);
+    if (!set.size) throw Error('empty');
+    if (set.size >= a.tabs.length) throw Error('last');
+    const order = a.tabs.filter(t=>set.has(t.id));
+    if (new Set([...a.tabs,...b.tabs].map(t=>t.id)).size !== a.tabs.length+b.tabs.length ||
+        set.size !== ids.length || order.length !== ids.length || order.some(reason)) throw Error('restricted');
+    return {base:structuredClone([a,b]), order:order.map(t=>t.id), count:0};
+  }
+
+  // A journal position identifies one exact layout. Never move any bystander.
+  function layout(job, count) {
+    const [a,b] = job.base;
+    const done = new Set(job.order.slice(0,count));
+    return [{...a,tabs:a.tabs.filter(t=>!done.has(t.id))},
+      {...b,tabs:b.tabs.concat(a.tabs.filter(t=>done.has(t.id)))}];
+  }
+
+  function same(actual, expected) {
+    return expected.every(w=>{
+      const x = actual.find(v=>v.id===w.id);
+      return regular(x) && x.tabs.length === w.tabs.length && w.tabs.every((t,i)=>{
+        const now=x.tabs[i];
+        return ['id','url','pendingUrl','pinned','groupId','splitViewId'].every(k=>t[k]===now[k]);
+      });
+    });
+  }
+
+  async function run(job,io,undo=false) {
+    let count=job.count, restoring=undo;
+    const finish = code => ({code,count,ticket:count ? {...job,count} : null});
+    try {
+      while (restoring ? count>0 : count<job.order.length) {
+        const before=layout(job,count);
+        const next=count+(restoring?-1:1);
+        const after=layout(job,next);
+        const id=job.order[restoring?next:count];
+        const to=after[restoring?0:1];
+        const index=to.tabs.findIndex(t=>t.id===id);
+        const from=before[restoring?1:0];
+        if (from.tabs.length<2 || index<0 || reason(to.tabs[index]) ||
+            !same(await io.read(),before)) return finish('changed');
+
+        // A promise can reject after a change. Classify by the observed state.
+        let rejected=false;
+        try { await io.move(id,to.id,index); } catch { rejected=true; }
+        const actual=await io.read();
+        if (same(actual,after)) {
+          count=next;
+          if(rejected) restoring=true;
+          continue;
+        }
+        if (!same(actual,before)) return finish('changed');
+        if (!count) return finish('failed');
+        if (restoring) return finish('partial');
+        restoring=true;
+      }
+      return finish(undo?'undone':restoring?'restored':'moved');
+    } catch { return finish('unavailable'); }
+  }
+
+  return {regular,reason,plan,layout,same,run};
+})();
+if (typeof module !== 'undefined') module.exports=Lane;
+</script>
+<script>
+'use strict';
+const live=false;
+const transport=(()=>{
+  const page=(id,title,host,extra={})=>({id,title,url:'https://'+host+'.example/',pinned:false,
+    groupId:-1,incognito:false,...extra});
+  const rack=(id,name,...tabs)=>({id,name,tabs,type:'normal',incognito:false});
+  let ws, exercise, calls;
+  function reset(){
+    ws=[
+      rack(1,'Field research',
+        page(1,'Project calendar','planner',{pinned:true}),
+        page(2,'Coastal survey notes','notebook'),
+        page(3,'Weather observations','weather'),
+        page(4,'Tide tables · North Bay','tides'),
+        page(5,'Expedition photos','gallery'),
+        page(6,'Reading list','library',{groupId:8})),
+      rack(2,'Trip planning',
+        page(7,'Harbor map','atlas'),
+        page(8,'Travel budget','sheets'),
+        page(9,'Station timetable','rail')),
+      rack(3,'Archive',
+        page(10,'Survey index','archive'),page(11,'Previous routes','routes'))
+    ];
+    exercise='normal';calls=0;
+  }
+  reset();
+  return {
+    reset,
+    prepare(mode,target) {
+      calls=0;exercise=mode;
+      if(mode==='change')ws.find(w=>w.id===target).tabs.push(page(99,'New field log','log'));
+    },
+    async read(){return structuredClone(ws)},
+    async move(id,windowId,index) {
+      await new Promise(resolve=>setTimeout(resolve,130));
+      if (++calls===2 && exercise==='fail') throw Error('sample interruption');
+      const source=ws.find(w=>w.tabs.some(t=>t.id===id));
+      const [item]=source.tabs.splice(source.tabs.findIndex(t=>t.id===id),1);
+      ws.find(w=>w.id===windowId).tabs.splice(index,0,item);
+    }
+  };
+})();
+</script>
+<script>
+'use strict';
+const messages={
+  "en": {
+    "protectedPage": "Protected page",
+    "noMove": "Cannot be moved",
+    "review": "Last verified count in the destination was {n}. Check both windows before refreshing.",
+    "heading": "Move tabs between windows",
+    "real": "Browser windows",
+    "practice": "Practice mode",
+    "help": "How to use",
+    "install": "Install extension",
+    "close": "Close",
+    "liveLead": "Choose tabs on the left. Check their new positions on the right.",
+    "demoLead": "Try a move with sample tabs. Your browser windows stay unchanged.",
+    "refresh": "Refresh windows",
+    "reset": "Reset practice",
+    "export": "Save checklist",
+    "from": "Source window",
+    "to": "Destination window",
+    "window": "Window {n}",
+    "one": "1 tab",
+    "tabs": "{n} tabs",
+    "count": "{n} of {m} selected",
+    "end": "Append in this order",
+    "added": "Moved here",
+    "emptyTarget": "Open another regular browser window, then refresh.",
+    "emptySource": "Open a regular browser window and refresh.",
+    "waiting": "Select tabs to preview their positions.",
+    "untitled": "Untitled tab",
+    "restricted": "Restricted",
+    "grouped": "Grouped",
+    "pinned": "Pinned",
+    "split": "Split view",
+    "loading": "Loading",
+    "undo": "Undo move",
+    "move": "Move tabs",
+    "moveOne": "Move 1 tab",
+    "moveMany": "Move {n} tabs",
+    "restore": "Resume undo",
+    "ready": "Ready to move",
+    "positions": "New positions {start}–{end} · Source order preserved",
+    "position": "New position {start} · Appended at the end",
+    "empty": "Select a tab to begin",
+    "emptyHint": "Only checked tabs will move.",
+    "last": "Leave at least one tab",
+    "lastHint": "Uncheck a tab so the source window stays open.",
+    "windows": "Two windows needed",
+    "windowsHint": "Open a second regular window and refresh this list.",
+    "locked": "No movable tabs",
+    "lockedHint": "Choose another source or open a regular web page and refresh.",
+    "busy": "Checking both windows…",
+    "busyHint": "Keep this panel open and leave the tab order unchanged.",
+    "moved": "Moved {n} tabs",
+    "movedOne": "Moved 1 tab",
+    "movedHint": "Order verified. Undo is available while both windows still match.",
+    "undone": "Move undone",
+    "undoneHint": "Both windows are back in their original order.",
+    "restored": "Move interrupted and reversed",
+    "restoredHint": "Original positions verified. Review the selection and try again.",
+    "changed": "Window changed · Stopped",
+    "changedHint": "Check both windows. Refresh before moving again.",
+    "changedDemo": "The layout changed. Check the lists or reset the practice.",
+    "partial": "{n} still to restore",
+    "partialHint": "Keep both windows unchanged and resume undo.",
+    "failed": "Move could not start",
+    "failedHint": "Release any tab you are dragging and retry.",
+    "unavailable": "Unable to verify the windows",
+    "unavailableHint": "Check for partially moved tabs, then refresh.",
+    "occupied": "Another move is in progress",
+    "occupiedHint": "Wait for it to finish, then refresh.",
+    "note": "Pinned, grouped and restricted tabs stay in place.",
+    "realNote": "Undo covers the last move in this panel. Keep it open until the move finishes.",
+    "exercise": "Practice scenario",
+    "normal": "Standard move",
+    "fail": "Interrupt on tab 2",
+    "change": "Destination changes",
+    "needTwo": "Select at least two tabs",
+    "needTwoHint": "This scenario simulates an interruption on the second tab.",
+    "guide1": "Extract the extension ZIP",
+    "guide1Text": "Extract LXLaneParcel-Extension.zip to a permanent folder. Leave the files together.",
+    "guide2": "Open your extensions page",
+    "guide2Text": "Type chrome://extensions or edge://extensions in the address bar. Turn on Developer mode.",
+    "guide3": "Load the folder",
+    "guide3Text": "Choose Load unpacked and pick the folder containing manifest.json. Open two regular windows and click LXLaneParcel in Extensions.",
+    "use1": "Choose the two windows",
+    "use1Text": "Check the titles and positions in each window. Refresh after opening or closing tabs.",
+    "use2": "Check the appended order",
+    "use2Text": "Check ordinary web pages and keep at least one tab behind. Pinned, grouped, split and internal pages are protected.",
+    "use3": "Move and verify",
+    "use3Text": "Keep the panel open. If a step fails, the tool tries to return verified moves. A changed layout stops recovery and undo. Closing this panel discards undo.",
+    "privacy": "Tab titles and addresses are used locally. Only your language preference is saved.",
+    "listTitle": "Practice checklist",
+    "plan": "Planned move",
+    "result": "Last operation",
+    "origin": "Original position",
+    "destination": "Planned position",
+    "logNote": "Practice data only. Check the order in both windows before and after the move.",
+    "again": "A new move replaces your previous undo.",
+    "noItems": "No tabs selected.",
+    "saved": "Checklist prepared",
+    "savedHint": "Check your downloads for LXLaneParcel.txt."
+  },
+  "zh-CN": {
+    "protectedPage": "受保护的页面",
+    "noMove": "不可移送",
+    "review": "上次核实有 {n} 个标签已移入目标窗口。请先核对两个窗口，再刷新。",
+    "heading": "跨窗口移送标签",
+    "real": "浏览器窗口",
+    "practice": "练习模式",
+    "help": "使用帮助",
+    "install": "安装扩展",
+    "close": "关闭",
+    "liveLead": "在左侧勾选标签，在右侧核对移送后的位置。",
+    "demoLead": "使用示例标签练习移送，不会改变真实浏览器窗口。",
+    "refresh": "刷新窗口",
+    "reset": "重置练习",
+    "export": "保存操作清单",
+    "from": "来源窗口",
+    "to": "目标窗口",
+    "window": "窗口 {n}",
+    "one": "1 个标签",
+    "tabs": "{n} 个标签",
+    "count": "已选 {n} / {m}",
+    "end": "将按此顺序追加",
+    "added": "已移入",
+    "emptyTarget": "请再打开一个普通浏览器窗口，然后刷新。",
+    "emptySource": "请打开一个普通浏览器窗口并刷新。",
+    "waiting": "勾选标签后即可预览新位置。",
+    "untitled": "无标题标签",
+    "restricted": "受限",
+    "grouped": "已分组",
+    "pinned": "已固定",
+    "split": "分屏中",
+    "loading": "加载中",
+    "undo": "撤回移送",
+    "move": "移送标签",
+    "moveOne": "移送 1 个标签",
+    "moveMany": "移送 {n} 个标签",
+    "restore": "继续恢复",
+    "ready": "可以移送",
+    "positions": "目标位置 {start}–{end} · 保持原顺序",
+    "position": "目标位置 {start} · 追加到末尾",
+    "empty": "请先勾选标签",
+    "emptyHint": "只移送勾选的标签。",
+    "last": "请保留至少一个标签",
+    "lastHint": "取消勾选一个标签，避免移走来源窗口的最后一页。",
+    "windows": "需要两个窗口",
+    "windowsHint": "请打开另一个普通窗口并刷新列表。",
+    "locked": "没有可移送的标签",
+    "lockedHint": "换一个来源窗口，或打开普通网页后刷新。",
+    "busy": "正在核对两个窗口…",
+    "busyHint": "请保持面板打开，暂时不要调整标签。",
+    "moved": "已移送 {n} 个标签",
+    "movedOne": "已移送 1 个标签",
+    "movedHint": "顺序已核对。两个窗口保持不变时可撤回。",
+    "undone": "已撤回移送",
+    "undoneHint": "两个窗口均已恢复原顺序。",
+    "restored": "移送中断，已自动恢复",
+    "restoredHint": "已核对原位置，请检查选择后重试。",
+    "changed": "窗口有变化，已停止",
+    "changedHint": "请核对两个窗口，刷新后再移送。",
+    "changedDemo": "窗口布局已变化，请核对列表或重置练习。",
+    "partial": "仍有 {n} 个标签待恢复",
+    "partialHint": "请保持窗口不变，再点“继续恢复”。",
+    "failed": "无法开始移送",
+    "failedHint": "请松开正在拖动的标签后重试。",
+    "unavailable": "无法核对窗口",
+    "unavailableHint": "可能有部分标签已经移送，请核对后刷新。",
+    "occupied": "另一次移送正在进行",
+    "occupiedHint": "请等待操作结束后刷新。",
+    "note": "固定页、分组页和受限页留在原处。",
+    "realNote": "本面板仅能撤回最近一次移送。完成前请保持面板打开。",
+    "exercise": "练习情境",
+    "normal": "正常移送",
+    "fail": "第二个标签移送中断",
+    "change": "目标窗口发生变化",
+    "needTwo": "至少勾选两个标签",
+    "needTwoHint": "此情境模拟移送第二个标签时中断。",
+    "guide1": "解压扩展压缩包",
+    "guide1Text": "将 LXLaneParcel-Extension.zip 解压至固定文件夹，保留所有文件。",
+    "guide2": "打开扩展管理页",
+    "guide2Text": "在地址栏输入 chrome://extensions 或 edge://extensions，打开开发者模式。",
+    "guide3": "加载文件夹",
+    "guide3Text": "选择“加载已解压的扩展程序”，选中包含 manifest.json 的文件夹。打开两个普通窗口，在扩展菜单中点击 LXLaneParcel。",
+    "use1": "选择两个窗口",
+    "use1Text": "请核对窗口内的标题和位置。打开或关闭标签后，请刷新窗口列表。",
+    "use2": "核对追加顺序",
+    "use2Text": "勾选普通网页，并至少保留一个标签。固定页、分组页、分屏页和浏览器内部页受到保护。",
+    "use3": "移送与核对",
+    "use3Text": "请保持面板打开。操作失败时会尝试恢复已核实的移送。如果布局改变，恢复和撤回将停止。关闭面板会丢失撤回记录。",
+    "privacy": "标签标题和网址仅在本机使用。只保存你选择的语言。",
+    "listTitle": "练习操作清单",
+    "plan": "计划移送",
+    "result": "上次操作",
+    "origin": "原位置",
+    "destination": "计划位置",
+    "logNote": "仅含练习数据。请在移送前后核对两个窗口的标签顺序。",
+    "again": "新的移送将替换上一次撤回记录。",
+    "noItems": "尚未选择标签。",
+    "saved": "已生成清单",
+    "savedHint": "请在下载记录中查看 LXLaneParcel.txt。"
+  }
+};
+</script>
+<script>
+'use strict';
+(() => {
+  const $=id=>document.getElementById(id);
+  const pref='LXLaneParcel.lang';
+  let lang='en';
+  try { if(localStorage.getItem(pref)==='zh-CN') lang='zh-CN'; } catch {}
+  const t=(k,values={})=>messages[lang][k].replace(/\{(\w+)\}/g,(_,key)=>values[key]);
+  const node=(tag,cls,text)=>{
+    const el=document.createElement(tag);
+    if (cls) el.className=cls;
+    if (text!==undefined) el.textContent=text;
+    return el;
+  };
+  const paths={
+    help:'M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20 M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17v.2',
+    box:'M3 7l9-5 9 5v10l-9 5-9-5ZM3 7l9 5 9-5m-9 5v10M8 4.5l9 5',
+    arrow:'M3 12h17m-7-7 7 7-7 7',
+    undo:'M9 5 3 11l6 6M3 11h11q7 0 7 8',
+    refresh:'M4 4v6h6M4 10a8.5 8.5 0 1 1 .8 6',
+    save:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',
+    window:'M2 5q0-2 2-2h16q2 0 2 2v14q0 2-2 2H4q-2 0-2-2ZM2 9h20M6 6h.2m3 0h.2',
+    route:'M3 6h7a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h13m-4-4 4 4-4 4',
+    check:'M5 12l5 5L20 6',
+    alert:'M12 3 1.5 21h21ZM12 10v4m0 3v.2',
+    protect:'M12 2l9 4v5q0 7-9 11-9-4-9-11V6ZM8 12l3 3 5-6',
+    lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3',
+    notes:'M5 3h14v18H5ZM9 8h6m-6 4h6m-6 4h3',
+    calendar:'M3 5h18v16H3ZM3 10h18M8 3v4m8-4v4M8 15h1m5 0h1',
+    weather:'M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11.6 1A3.5 3.5 0 0 1 18 18ZM5 4l1 1M2 8h1M10 2v1',
+    wave:'M2 7q3-4 7 0t7 0q3-4 6 0M2 12q3-4 7 0t7 0q3-4 6 0M2 17q3-4 7 0t7 0q3-4 6 0',
+    photo:'M3 4h18v16H3ZM4 18l5-6 4 4 3-3 5 6M16 9h.1',
+    book:'M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2ZM12 6v15',
+    map:'M2 5l7-2 6 2 7-2v16l-7 2-6-2-7 2ZM9 3v16m6-14v16',
+    sheet:'M3 4h18v16H3ZM3 10h18M3 15h18M10 4v16',
+    train:'M6 17q-1 0-1-2V6q0-3 3-3h8q3 0 3 3v9q0 2-1 2ZM5 10h14M9 14h.1m6 0h.1M9 17l-4 4m10-4 4 4',
+    web:'M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+    folder:'M2 5h8l2 3h10v12H2Z'
+  };
+  function icon(key) {
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('aria-hidden','true');
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    path.setAttribute('d',paths[key]);svg.append(path);
+    return svg;
+  }
+  function caption(id,key,label) { $(id).replaceChildren(icon(key),label); }
+  const digits=n=>String(n).padStart(2,'0');
+  let windows=[],a,b,selected=new Set(),busy=true,code='',locked=false,ticket=null,history=null,mode='normal';
+  let marked=[];
+  function choose(left,right) {
+    a=windows.find(w=>w.id===left)||windows[0];
+    b=windows.find(w=>w.id===right&&w!==a)||windows.find(w=>w!==a);
+  }
+  const name=w=>w.name||t('window',{n:digits(windows.indexOf(w)+1)});
+  const headline=w=>{
+    const tab=w.tabs.find(t=>t.active)||w.tabs[0];
+    return live ? name(w)+' · '+label(tab).slice(0,75) : name(w);
+  };
+  function label(tab) {
+    return Lane.reason(tab)==='restricted'?t('protectedPage'):(tab.title||host(tab)||t('untitled'));
+  }
+  function host(tab) {
+    try {return new URL(tab.url).hostname;} catch {return '';}
+  }
+  function options(id,ws,current) {
+    const el=$(id);
+    el.replaceChildren(...ws.map(w=>new Option(headline(w),String(w.id),false,w===current)));
+    el.disabled=busy||locked||!ws.length;
+  }
+  function row(tab,index,side) {
+    const source=side==='source', blocked=Lane.reason(tab);
+    const chosen=source&&selected.has(tab.id);
+    const moved=!source&&marked.includes(tab.id);
+    const r=node(source?'label':'div','row '+side+(chosen?' chosen':'')+(moved?' arrived':''));
+    if (source) {
+      const box=node('input');box.type='checkbox';box.checked=chosen;
+      box.id='tab-'+tab.id;box.disabled=busy||locked||!!blocked||!b;
+      box.addEventListener('change',()=>{
+        if(box.checked)selected.add(tab.id);else selected.delete(tab.id);
+        code='';marked=[];render();$(box.id).focus({preventScroll:true});
+        const start=$('targetList').querySelector('.divider');
+        if(start) $('targetList').scrollTop=start.offsetTop-$('targetList').offsetTop;
+      });
+      r.append(box);
+    }
+    r.append(node('span','number',digits(index+1)));
+    const symbols=['calendar','notes','weather','wave','photo','book','map','sheet','train','folder','map'];
+    const color=live ? [...host(tab)].reduce((s,c)=>s+c.charCodeAt(0),0)%8 : (tab.id-1)%9;
+    const badge=node('span','site c'+color);
+    badge.append(icon(blocked==='restricted'?'lock':live?'web':symbols[tab.id-1]||'notes'));
+    const copy=node('span','copy'),title=node('b','title',label(tab));
+    title.dir='auto';r.title=title.textContent;
+    copy.append(title,node('span','domain',blocked==='restricted'?t('noMove'):host(tab)));
+    r.append(badge,copy);
+    if (blocked) {
+      const lock=node('span','tag');lock.append(icon('lock'),t(blocked));r.append(lock);
+    } else if (chosen || side==='preview' || moved) {
+      const tag=node('span','mark');tag.append(icon(moved?'check':'arrow'));r.append(tag);
+    }
+    return r;
+  }
+  function describe(status,n) {
+    const hints={
+      moved:'movedHint',changed:live?'changedHint':'changedDemo',
+      ready:ticket?'again':n===1?'position':'positions'
+    };
+    const title=status==='moved'&&ticket?.count===1?'movedOne':status;
+    const values={n:ticket?.count||n,start:(b?.tabs.length||0)+1,end:(b?.tabs.length||0)+n};
+    const failure=['changed','failed','unavailable','partial','last','locked','occupied','needTwo','restored'].includes(status);
+    const success=['moved','undone'].includes(status);
+    const area=$('status');
+    area.dataset.code=status;area.className=failure?'error':success?'success':'';
+    const sign=node('span','indicator');sign.append(icon(failure?'alert':success?'check':status==='busy'?'refresh':'route'));
+    const content=node('div');
+    const detail=status==='changed' && history?.confirmed ? t('review',{n:history.confirmed}) : t(hints[status]||status+'Hint',values);
+    content.append(node('strong','',t(title,values)),node('p','',detail));
+    area.replaceChildren(sign,content);
+  }
+  function render(){
+    const scroll=['sourceList','targetList'].map(id=>$(id).scrollTop);
+    const chosen=(a?.tabs||[]).filter(t=>selected.has(t.id)),n=chosen.length;
+    const state=!b?'windows':a.tabs.every(Lane.reason)?'locked':!n?'empty':
+      n===a.tabs.length?'last':mode==='fail'&&n<2?'needTwo':'ready';
+    const current=busy?'busy':code||state;
+    document.documentElement.lang=lang;
+    document.title='LXLaneParcel · '+t(live?'heading':'practice');
+    for(const id of ['en','zh'])$(id).setAttribute('aria-pressed',String(id===lang.slice(0,2)));
+    $('mode').textContent=t(live?'real':'practice');
+    caption('help',live?'help':'box',t(live?'help':'install'));
+    document.querySelector('h1').textContent=t('heading');
+    $('lead').textContent=t(live?'liveLead':'demoLead');
+    caption('refresh','refresh',t(live?'refresh':'reset'));
+    $('refresh').disabled=busy;
+    $('export').hidden=live;$('export').disabled=busy;
+    caption('export','save',t('export'));
+    caption('fromLabel','window',t('from'));caption('toLabel','window',t('to'));
+    $('sourceCount').textContent=t('count',{n,m:a?.tabs.length||0});
+    const m=b?.tabs.length||0;
+    $('targetCount').textContent=t(m===1?'one':'tabs',{n:m})+(n?' + '+n:'');
+    options('source',windows,a);options('target',windows.filter(w=>w!==a),b);
+    const left=$('sourceList'),right=$('targetList');
+    left.replaceChildren(...(a?a.tabs.map((tab,i)=>row(tab,i,'source')):[node('p','blank',t('emptySource'))]));
+    right.replaceChildren();
+    if (b) {
+      b.tabs.forEach((tab,i)=>{
+        if(tab.id===marked[0])right.append(node('div','divider verified',t('added')));
+        right.append(row(tab,i,'target'));
+      });
+      if(n) {
+        right.append(node('div','divider',t('end')));
+        chosen.forEach((tab,i)=>right.append(row(tab,m+i,'preview')));
+      } else if(!marked.length) right.append(node('p','blank',t('waiting')));
+    } else right.append(node('p','blank',t('emptyTarget')));
+    left.scrollTop=scroll[0];right.scrollTop=scroll[1];
+    $('sign').replaceChildren(icon('arrow'));
+    describe(current,n);
+    caption('undo','undo',t(ticket&&ticket.count<ticket.order.length?'restore':'undo'));
+    $('undo').disabled=busy||locked||!ticket||ticket.base[0].id!==a?.id||ticket.base[1].id!==b?.id;
+    $('move').replaceChildren(t(!n?'move':n===1?'moveOne':'moveMany',{n}),icon('arrow'));
+    $('move').disabled=busy||locked||state!=='ready'||code==='partial';
+    caption('note','protect',t(live?'realNote':'note'));
+    $('exerciseLabel').hidden=live;
+    $('exerciseLabel').firstElementChild.textContent=t('exercise');
+    $('exercise').replaceChildren(...['normal','fail','change'].map(k=>new Option(t(k),k,false,k===mode)));
+    $('exercise').disabled=busy||locked;
+  }
+
+  async function refresh() {
+    busy=true;render();
+    try {
+      const left=live?(a?.id??Number(new URLSearchParams(location.search).get('source'))):1;
+      if(!live) {transport.reset();history=null;ticket=null;}
+      windows=await transport.read();
+      choose(left,live?b?.id:2);
+      mode='normal';locked=false;code='';marked=[];
+      selected=new Set(live?[]:[2,4]);
+      if(ticket&&!Lane.same(windows,Lane.layout(ticket,ticket.count)))ticket=null;
+    } catch {code='unavailable';locked=true;}
+    finally {busy=false;render();}
+  }
+  async function act(undo){
+    if(busy||locked||!a||!b)return;
+    const job=undo?ticket:Lane.plan(a,b,[...selected]);
+    if(!job)return;
+    busy=true;render();
+    const run=async()=>{
+      if(!live)transport.prepare(undo?'normal':mode,b.id);
+      const result=await Lane.run(job,transport,undo);
+      code=result.code;
+      history={job,code,confirmed:result.count};
+      ticket=result.ticket;
+      const ws=await transport.read();
+      if(!Lane.same(ws,Lane.layout(job,result.count))&&code!=='unavailable')code='changed';
+      locked=['changed','unavailable'].includes(code);
+      if(locked)ticket=null;
+      marked=ticket?ticket.order.slice(0,ticket.count):[];
+      windows=ws;choose(a.id,b.id);
+      selected.clear();
+      if(['failed','restored'].includes(code))selected=new Set(job.order);
+      mode='normal';
+    };
+    try {
+      if(live)await navigator.locks.request('LXLaneParcel.move',{ifAvailable:true},async lock=>{
+        if(lock)await run();else code='occupied';
+      });
+      else await run();
+    } catch {code='unavailable';locked=true;}
+    finally {
+      busy=false;render();
+      if(marked.length)$('targetList').scrollTop=$('targetList').scrollHeight;
+      const focus=$('undo').disabled?'refresh':'undo';
+      $(focus).focus({preventScroll:true});
+    }
+  }
+
+  function save(){
+    const [source,dest]=selected.size?[a,b]:history?.job.base||[a,b];
+    const ids=selected.size?[...selected]:history?.job.order||[];
+    const lines=['LXLaneParcel · '+t('listTitle'), t('logNote'),'',
+      t(selected.size||!history?'plan':'result'),name(source)+' → '+name(dest)];
+    if(!selected.size&&history)lines.push(t(history.code,{n:history.job.order.length}));
+    let i=0;
+    source.tabs.forEach((tab,j)=>{
+      if(ids.includes(tab.id))lines.push('[ ] '+tab.title+' · '+t('origin')+' '+(j+1)+' → '+t('destination')+' '+(dest.tabs.length+(++i)));
+    });
+    if(!i)lines.push(t('noItems'));
+    const link=node('a');
+    link.download='LXLaneParcel.txt';
+    link.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+    describe('saved',0);
+  }
+  function help(){
+    $('helpTitle').textContent=t(live?'help':'install');$('close').textContent=t('close');
+    const content=$('guide');content.replaceChildren();
+    for(let i=1;i<=3;i++){
+      const key=(live?'use':'guide')+i;
+      const block=node('div','step'),sign=node('span','indicator'),copy=node('div');
+      sign.append(icon((live?['window','check','undo']:['box','window','folder'])[i-1]));
+      copy.append(node('strong','',i+'. '+t(key)),node('p','',t(key+'Text')));
+      block.append(sign,copy);content.append(block);
+    }
+    content.append(node('p','',t('privacy')));document.querySelector('dialog').showModal();
+  }
+  for(const id of ['en','zh']) $(id).onclick=()=>{
+    lang=id==='en'?'en':'zh-CN';
+    try {localStorage.setItem(pref,lang);} catch {}
+    render();
+  };
+  for(const id of ['source','target'])$(id).onchange=()=>{
+    const next=Number($(id).value);
+    if(id==='source') {
+      choose(next,b?.id===next?a?.id:b?.id);
+      selected.clear();
+    } else choose(a.id,next);
+    code='';marked=[];render();
+    $('sourceList').scrollTop=$('targetList').scrollTop=0;
+  };
+  $('exercise').onchange=()=>{mode=$('exercise').value;code='';render();};
+  $('move').onclick=()=>act(false);$('undo').onclick=()=>act(true);
+  $('refresh').onclick=refresh;$('export').onclick=save;
+  $('help').onclick=help;$('close').onclick=()=>document.querySelector('dialog').close();
+  refresh();
+})();
+</script>
+</body>
+</html>

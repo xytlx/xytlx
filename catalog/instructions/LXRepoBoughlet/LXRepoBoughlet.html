@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXRepoBoughlet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22128%22%20height%3D%22128%22%20viewBox%3D%220%200%20128%20128%22%3E%0A%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2230%22%20fill%3D%22%23104c39%22%2F%3E%0A%3Cpath%20d%3D%22M27%2032c27%200%2037%2011%2037%2036C41%2068%2027%2056%2027%2032Z%22%20fill%3D%22%23adf2c9%22%2F%3E%0A%3Cpath%20d%3D%22M102%2023c0%2025-12%2041-34%2041%200-26%2012-41%2034-41Z%22%20fill%3D%22%23fff%22%2F%3E%0A%3Cpath%20d%3D%22M64%20102V64M64%2091c17%200%2029-6%2029-20%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2293%22%20cy%3D%2271%22%20r%3D%229%22%20fill%3D%22%23adf2c9%22%2F%3E%0A%3C%2Fsvg%3E">
+<style>*{box-sizing:border-box}
+:root{--ink:#152f27;--muted:#546b62;--green:#11684c;--strong:#0c543e;--line:#d7e2db;--pale:#e5f5ec;--paper:#f5f8f5;font:15px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);accent-color:var(--green);caret-color:var(--green);scrollbar-color:#9db5aa transparent;scrollbar-width:thin}
+::selection{background:#b6eed1;color:#103627}
+body,h1,h2,h3,p,pre{margin:0}
+[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}
+input::placeholder{color:#607169;opacity:1}
+button{cursor:pointer;font-weight:600;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 15px;min-height:40px;border-radius:9px;line-height:1.25;transition:transform .13s ease-out}
+button:disabled{cursor:default;opacity:.55}
+button:enabled:active{transform:scale(.98)}
+button:enabled:hover,.leaf:hover{background:#edf3ef}
+button.primary{background:var(--green);color:white}
+button.primary:enabled:hover{background:var(--strong)}
+button.secondary{border:1px solid #c3d3ca;background:white}
+button.quiet{color:var(--muted);padding:0 10px}
+button.link{padding:0 4px;color:var(--green)}
+button.link:enabled:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible,label.search:focus-within,.alias input:focus{outline:3px solid #24795c;outline-offset:2px}
+:focus-visible:is(.treeBody,#results){outline-offset:-3px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ico{width:18px;height:18px;flex:none;vertical-align:middle}
+.wrap{width:94%;max-width:1480px;margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header>.line{min-height:74px;flex-wrap:wrap;padding:10px 0}
+.brand{font-size:20px;letter-spacing:-.65px;font-weight:700;justify-content:start}
+.brand span,.repoIcon{display:grid;place-items:center}
+.brand svg{width:38px;height:38px}
+.tools{gap:16px;font-size:14px}
+.offline{gap:6px;color:var(--green);font-weight:600}
+.languages{border:1px solid var(--line);background:var(--paper);border-radius:10px;gap:2px;padding:3px}
+.languages button{min-height:32px;padding:0 13px;font-size:13px;color:var(--muted);border-radius:7px}
+.languages button[aria-pressed=true]{background:var(--strong);color:white}
+.intro{padding:30px 0 26px;flex-wrap:wrap;gap:18px}
+.headline{justify-content:start;gap:16px;flex-wrap:wrap}
+h1{font-size:32px;letter-spacing:-1.05px;line-height:1.25;font-weight:680}
+h2{font-size:19px;letter-spacing:-.35px;font-weight:655}
+h3{font-size:17px;letter-spacing:-.25px}
+:lang(zh-CN):is(h1,h2,h3){letter-spacing:0}
+.tag{font-size:13px;color:#805418;background:#fcf1d7;gap:5px;border-radius:7px;padding:5px 9px;font-weight:600}
+.tag svg{width:15px;height:15px}
+#intro{margin-top:6px;color:var(--muted)}
+.actions{flex-wrap:wrap}
+.actions button{min-height:44px;padding:0 18px}
+#status{margin:0 0 16px;color:#174f3d;background:#def2e7;padding:12px 16px;border-radius:8px;overflow-wrap:anywhere}
+.layout{display:grid;grid-template-columns:minmax(0,1.83fr) minmax(380px,1fr);gap:24px;padding-bottom:30px;align-items:start}
+.toolbar{margin-bottom:15px;flex-wrap:wrap;min-height:40px}
+.count{font-size:13px;border-radius:7px;padding:2px 8px;color:#335749;background:#e1ebe4;letter-spacing:0}
+label.search{gap:8px;background:white;border:1px solid #c9d8d0;border-radius:9px;padding:8px 13px;color:var(--muted);font-size:14px;width:min(100%,280px)}
+label.search input{flex:1;min-width:0;padding:0;border:0;outline:none;color:var(--ink);background:none}
+#trees{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,266px),1fr));gap:16px}
+.root,.panel,.blank{background:white;border:1px solid var(--line);border-radius:15px;min-width:0}
+.blank{grid-column:1/-1;padding:120px 15px;text-align:center}
+.blank svg{width:52px;height:52px;color:var(--green);margin-bottom:12px}
+.blank p,.repoText span,.foot{color:var(--muted);font-size:13px}
+.tone0{--tone:#16674d;--tint:#e0f3e9;--pin:#1e8563}
+.tone1{--tone:#305b91;--tint:#e7effa;--pin:#537eaf}
+.rootHead,.rootFoot{padding:17px 18px;gap:12px}
+.rootHead{border-bottom:1px solid #e1e9e4}
+.repoIcon{background:var(--tint);color:var(--tone);width:40px;height:42px;border-radius:10px;flex:none}
+.repoIcon svg{width:24px;height:24px}
+.repoText{flex:1;min-width:0;overflow-wrap:anywhere}
+.repoText h3{line-height:1.35}
+.remove{width:36px;flex:none}
+.treeBody{overflow:auto;height:clamp(384px,calc(100vh - 466px),600px);padding:12px 13px;font-size:15px;scrollbar-width:thin}
+.dir,.leaf{display:flex;align-items:center;gap:10px;min-height:36px;padding:5px 8px;width:100%;border-radius:7px;line-height:1.3;overflow-wrap:anywhere}
+.dir{justify-content:start;color:#1c5440;text-align:left;gap:9px}
+.dir .right{width:15px;height:15px}
+.dir[aria-expanded=true] .right{transform:rotate(90deg)}
+.dir .folder{fill:#c9e8d6;stroke:#2c795a;width:19px;height:19px}
+.branch{margin-left:15px;padding-left:10px;border-left:1px solid #dce9e1;min-width:165px}
+.leaf{cursor:pointer}
+.leaf:has(:checked){color:#143d2f;font-weight:550}
+.leaf.over{background:#fff3dd;color:#754513}
+.leaf.over .size{color:#854e16}
+.leaf.over .size:before{content:"! ";font-weight:700}
+.file{width:16px;height:16px;cursor:pointer;flex:none;margin:0}
+.file:focus-visible{outline-offset:2px}
+.type,.leaf svg{width:20px;text-align:center;color:#5c756b;flex:none}
+.type{font:bold 12px/16px Consolas,monospace;letter-spacing:-.5px}
+.ts,.tsx{color:#2160ab}.js,.json{color:#91550e;font-size:13px}.css,.html{color:#75439c;font-size:15px}.md{color:#366a6b;font-size:13px}
+.filename{min-width:0;overflow-wrap:anywhere}
+.size,.reason{margin-left:auto;color:#587065;font:14px/1.4 Consolas,"SFMono-Regular",monospace;white-space:nowrap}
+.rootFoot{border-top:1px solid #e1e9e4;padding:7px 13px;font-size:13px}
+.rootFoot .filtered{font-size:13px;font-weight:500;gap:5px}
+.rootFoot svg,.foot svg{width:16px;height:16px}
+.foot{justify-content:start;gap:7px;margin-top:10px;flex-wrap:wrap}
+.foot svg{color:var(--green)}
+.foot .link{min-height:34px}
+.output{display:flex;flex-direction:column;gap:16px}
+.meter{position:relative;isolation:isolate;overflow:hidden;background:#114938;color:white;border-radius:15px;padding:17px 22px 19px;font-variant-numeric:tabular-nums}
+.contours{width:255px;position:absolute;right:0;bottom:0;z-index:-1;opacity:.19;color:#6cbf94}
+.meter h2{color:#ddf6e7;font-size:15px;letter-spacing:0}
+.limit{font:600 14px/1.4 Consolas,monospace;gap:6px;padding:6px 10px;min-height:36px;background:#235c49;border:1px solid #71a58d;border-radius:8px;cursor:text}
+.limit input{background:none;width:8.4ch;min-width:0;text-align:right;border:0;padding:0;caret-color:white;outline:none}
+.limit .ico{width:14px;height:14px;margin-left:4px}
+.limit:focus-within{outline:2px solid #b4f6d4;outline-offset:2px}
+.meterValues{margin:5px 0 11px;align-items:baseline}
+#used{font-weight:620;font-size:29px;line-height:1.25;letter-spacing:-.65px}
+#percent{color:#bcf5d4;font-weight:650;font-size:16px}
+.bar{height:9px;background:#39735f;border-radius:8px;overflow:hidden}
+#fill{background:#a0edc2;height:100%;border-radius:8px}
+#balance{margin-top:10px;color:#d6f5e4;font-size:13px}
+.panel{display:flex;flex-direction:column}
+.tabs{justify-content:start;padding:0 16px;gap:10px;border-bottom:1px solid var(--line)}
+.tabs button{padding:0 9px;min-height:52px;border-radius:0;border-bottom:3px solid transparent;color:var(--muted);font-size:14px;gap:6px}
+.tabs button[aria-pressed=true]{color:var(--green);border-color:currentColor}
+.switches{margin:14px 18px 6px;padding:3px;background:#edf3ee;border-radius:9px;gap:3px}
+.switches button{flex:1;font-size:13px;min-height:32px;border-radius:6px;color:#50665d;padding:0 4px}
+.switches button[aria-pressed=true]{background:white;color:var(--strong);box-shadow:0 1px 4px #426b5521}
+#results{height:clamp(250px,calc(100vh - 581px),500px);overflow:auto;padding:0 18px;scrollbar-width:thin}
+#results.code{height:clamp(308px,calc(100vh - 523px),558px);background:#f9fbf9;padding:15px 20px}
+pre{font:14px/1.6 Consolas,"SFMono-Regular",monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.entry{padding:9px 3px;min-height:42px;font-size:15px}
+.entry+.entry{border-top:1px solid #eaf0eb}
+.pin{background:var(--pin);width:8px;height:8px;border-radius:3px;flex:none}
+.entryName{overflow-wrap:anywhere;min-width:0;font-weight:550}
+.prefix{color:var(--muted);font-weight:400}
+.reason:not(.included){white-space:normal;font:500 12px/1.4 "Segoe UI",system-ui,sans-serif;background:#eff3f0;color:#455e52;border-radius:6px;padding:3px 6px;text-align:right;max-width:44%;flex:none}
+.reason.budgetSkip,.reason.secret,.reason.sensitive{background:#fff0d5;color:#885519}
+.exports{display:grid;grid-template-columns:1.35fr 1fr;gap:10px;padding:16px 18px;border-top:1px solid var(--line)}
+.exports button{font-size:14px;min-height:43px;padding:0 6px}
+.empty{color:var(--muted);padding:38px 18px;text-align:center}
+dialog{color:var(--ink);width:min(490px,92%);border:0;border-radius:16px;padding:26px;box-shadow:0 18px 64px #0c271f33}
+dialog[open]{animation:appear .16s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(5px)}}
+dialog::backdrop{background:#0b261e66}
+dialog p{font-size:14px;line-height:1.6;color:#40594e;margin-top:12px}
+.dialogActions{justify-content:end;margin-top:22px;flex-wrap:wrap}
+.alias{display:grid;font-weight:600;gap:7px;margin-top:14px}
+.alias input{border:1px solid #8ea99a;border-radius:8px;padding:10px 12px;width:100%}
+.hint{font-size:13px;margin-top:8px}
+#aliasError{color:#943814}
+#confirmTitle{overflow-wrap:anywhere}
+@media(max-width:1120px){.wrap{width:95%}.layout{gap:16px;grid-template-columns:minmax(0,1fr) 354px}#trees{gap:12px}.treeBody{padding:10px 7px}.leaf{gap:7px}.rootHead{padding:14px}.actions button{padding:0 13px}.tabs{gap:4px}}
+@media(max-width:945px){.layout{grid-template-columns:1fr}.output{min-width:0}.treeBody{height:430px}.intro{padding:22px 0}.actions{gap:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+main,header{container-type:inline-size}
+@container(max-width:890px){.layout{grid-template-columns:minmax(0,1fr)}.output{min-width:0}.tools{flex-wrap:wrap;gap:8px}}
+@container(max-width:560px){.tools,.actions,.intro,.toolbar{flex-wrap:wrap}label.search{width:100%}.exports{grid-template-columns:1fr}.tabs{flex-wrap:wrap;gap:2px;padding:0 6px}.tabs button{padding:0 7px}.meter{padding:14px}.meter>.line{flex-wrap:wrap}.rootHead,.rootFoot{flex-wrap:wrap}.leaf .size{display:none}.headline{gap:8px}}
+</style>
+</head>
+<body>
+<header><div class="wrap line">
+  <div class="brand line"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="30" fill="#104c39"/>
+<path d="M27 32c27 0 37 11 37 36C41 68 27 56 27 32Z" fill="#adf2c9"/>
+<path d="M102 23c0 25-12 41-34 41 0-26 12-41 34-41Z" fill="#fff"/>
+<path d="M64 102V64M64 91c17 0 29-6 29-20" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/>
+<circle cx="93" cy="71" r="9" fill="#adf2c9"/>
+</svg></span>LXRepoBoughlet</div>
+  <div class="line tools">
+    <span class="offline line" data-icon="shield" data-t="offline"></span>
+    <button id="help" class="quiet" data-icon="help" data-t="help"></button>
+    <div class="languages line"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro line">
+    <div><div class="headline line"><h1 data-t="title"></h1><span id="demo" class="tag line" data-icon="flask" data-t="sample"></span></div>
+    <p id="intro"></p></div>
+    <div class="line actions">
+      <button id="sample" class="quiet" data-icon="flask" data-t="load"></button>
+      <button id="clear" class="secondary" data-icon="clear" data-t="clear"></button>
+      <button id="add" class="primary" data-icon="plus" data-t="add"></button>
+    </div>
+  </div>
+  <div id="status" role="status" hidden></div>
+  <div class="layout">
+    <section class="browser" aria-labelledby="repoHeading">
+      <div class="line toolbar">
+        <h2 id="repoHeading" class="line"><span data-t="repos"></span><span class="count" id="rootCount"></span></h2>
+        <label class="search line"><span data-icon="search"></span><input id="search" type="search" autocomplete="off"></label>
+      </div>
+      <div id="trees"></div>
+      <div class="foot line"><span data-icon="shield"></span><span data-t="filters"></span><button id="exclusions" class="link" data-t="why"></button></div>
+    </section>
+    <section class="output" aria-labelledby="outputHeading">
+      <div class="meter">
+        <svg aria-hidden="true" class="contours" viewBox="0 0 240 150" fill="none"><g id="contourLines" stroke="currentColor" stroke-width="1.25"></g></svg>
+        <div class="line"><h2 id="outputHeading" data-t="budget"></h2><label class="limit line"><input id="budget" value="2048" maxlength="8" inputmode="numeric" autocomplete="off"><span>B</span><span data-icon="pencil"></span></label></div>
+        <div class="line meterValues"><strong id="used"></strong><span id="percent"></span></div>
+        <div class="bar"><div id="fill"></div></div>
+        <div id="balance" role="status"></div>
+      </div>
+      <div class="panel">
+        <div class="tabs line"><button id="manifest" data-icon="list" data-t="manifest"></button><button id="md">Markdown</button><button id="json">JSON</button></div>
+        <div class="line switches" id="switches"><button id="included"></button><button id="skipped"></button></div>
+        <div id="results" tabindex="0" role="region"></div>
+        <div class="exports">
+          <button class="primary" id="downloadMd" data-icon="download" data-t="saveMd"></button>
+          <button class="secondary" id="downloadJson" data-icon="download" data-t="saveJson"></button>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog id="folderDialog" aria-labelledby="folderTitle">
+  <h2 id="folderTitle" data-t="add"></h2>
+  <p data-t="privacy"></p><p id="replace" data-t="replace"></p>
+  <label class="alias"><span data-t="alias"></span><input id="alias" autocomplete="off" autofocus aria-describedby="hint aliasError"></label>
+  <p class="hint" id="hint" data-t="hint"></p>
+  <p id="aliasError" role="alert" hidden></p>
+  <div class="dialogActions line"><button class="secondary cancel" data-t="cancel"></button><button id="choose" class="primary" data-icon="folder" data-t="choose"></button></div>
+  <input type="file" id="folder" webkitdirectory multiple hidden>
+</dialog>
+<dialog id="helpDialog" aria-labelledby="helpTitle">
+  <h2 id="helpTitle" data-t="guide"></h2>
+  <p data-t="how"></p><p data-t="explain"></p><p data-t="privacy"></p>
+  <p data-t="filterInfo"></p><p data-t="limits"></p><p data-t="storage"></p>
+  <div class="dialogActions line"><button class="primary cancel" data-t="close"></button></div>
+</dialog>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle"></h2><p data-t="confirmInfo"></p>
+  <div class="dialogActions line"><button class="secondary cancel" data-t="cancel" autofocus></button><button class="primary" id="confirm" data-t="confirm"></button></div>
+</dialog>
+<script>'use strict'
+// Shared by the standalone CLI and the offline page.
+const Bough = (() => {
+  const caps = Object.freeze({roots:8, entries:5000, file:1048576, total:16777216, limit:33554432, depth:32})
+  const encoder = new TextEncoder()
+  const size = s => encoder.encode(s).length
+  const compare = (a,b) => a < b ? -1 : a > b ? 1 : 0
+  const signature = /(?:-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----|(?:sk-|gh[pousr]_|github_pat_|glpat-|xox[baprs]-|AKIA|ASIA|AIza|npm_|rk_live_|sk_live_)[\w-]{16,}|eyJ[\w-]{6,}\.[\w-]{6,}\.[\w-]{6,})/i
+  const assignment = /(?:password|passwd|(?:db|database|smtp|redis)[_-]?pass|passphrase|pwd|secret|secret[_-]?key|token|api[_-]?key|private[_-]?key|authorization|auth[_-]?key|access[_-]?key(?:[_-]?id)?|database_url|connectionstring)["']?\s*[:=]\s*["'`]?[^\s"'`,;}\]]+/i
+  const privateValue = /(?:\b(?:Bearer|Basic)\s+[a-z0-9._+\/=-]{8,}|[a-z][\w+.-]{0,18}:\/\/[^\s\/@]+:[^\s\/@]+@|\b[a-z]:[\\/]|\\\\[^\\\s]+\\[^\\\s]+|(?:^|[\s"'=:(])\/(?:Users|home|root|private|var|tmp|etc|opt|mnt|Volumes|workspace|srv|usr|media|data|projects)\/[^\s]+)/i
+  const sensitive = s => signature.test(s) || assignment.test(s) || privateValue.test(s)
+  function validAlias(s) {
+    return typeof s==='string' && /^[\p{L}\p{N}][\p{L}\p{N}._-]{0,31}$/u.test(s) && !sensitive(s)
+  }
+  const hidden = /^(?:node_modules|vendor|bower_components|jspm_packages|__pycache__|venv|env|site-packages|dist|build|target|coverage|out|packages-cache|deps)$/i
+  const restricted = /(?:^|[._ -])(?:env|secrets?|credentials?|passwords?|passwd|tokens?|ssh_config|private|id_ed448|id_rsa|id_dsa|id_ecdsa|id_ed25519|(?:service[-_ ]?account|api[-_ ]?key|auth|keystore|kubeconfig|netrc|npmrc|pypirc|keychain|keyring|shadow|cookies?))(?:$|[._ -])|\.(?:pem|key|tfstate|p12|pfx|jks|asc|gpg|der|kdbx|ovpn|crt|cer|ppk|keystore)$/i
+  const binary = /\.(?:png|jpe?g|gif|bmp|ico|webp|tiff?|avif|heic|mp[34]|mov|avi|wav|ogg|flac|webm|mkv|woff2?|otf|ttf|eot|pdf|zip|gz|bz2|br|tgz|xz|7z|rar|tar|jar|war|class|dll|exe|so|dylib|o|a|obj|wasm|pyc|bin|dmg|iso|sqlite3?|db|docx?|xlsx?|pptx?|parquet|lockb|psd|dat|pdb|lnk|url)$/i
+  function safePath(path) {
+    return typeof path==='string' && path.length<=1024 && !/[\\:\x00-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069\ufffd]/u.test(path)
+      && !sensitive(path) && path.split('/').every(p=>p && p!=='.' && p!=='..' && !/[. ]$/.test(p))
+  }
+  function exclude(path) {
+    if(!safePath(path)) return 'unsafe'
+    const pieces = path.split('/')
+    if(pieces.length>caps.depth) return 'depth'
+    for (const part of pieces) {
+      if(restricted.test(part)) return 'sensitive'
+      if(part.startsWith('.')) return 'hidden'
+      if(hidden.test(part)) return 'dependency'
+    }
+    return binary.test(path) ? 'binary' : null
+  }
+  // Never request file contents for an excluded path. Collapse a blocked
+  // directory before applying the entry limit, matching a pruned CLI walk.
+  function browserEntries(sources) {
+    if(sources.length>100000) throw Error('tooMany')
+    const rows=new Map()
+    let top
+    for(const source of sources){
+      const full=source.webkitRelativePath, cut=full.indexOf('/')
+      const folder=full.slice(0,cut)
+      if(cut<1||(top!==undefined&&top!==folder)||exclude(folder)) throw Error('blockedRoot')
+      top=folder
+      const rel=full.slice(cut+1)
+      let reason=exclude(rel), path=rel
+      if(reason){
+        let end=rel.indexOf('/')
+        while(end>0&&end<=1024){
+          const part=rel.slice(0,end)
+          const parent=exclude(part)
+          if(parent){path=part;reason=parent;break}
+          end=rel.indexOf('/',end+1)
+        }
+      }
+      if(!rows.has(path)) rows.set(path,reason?{path,reason}:{path,source})
+      if(rows.size>caps.entries) throw Error('tooMany')
+    }
+    return [...rows.values()].sort((a,b)=>compare(a.path,b.path))
+  }
+  function decode(data) {
+    if(data.byteLength>caps.file) return {reason:'large'}
+    let text
+    try { text = new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(data) }
+    catch { return {reason:'binary'} }
+    if(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]/.test(text)) return {reason:'binary'}
+    if(sensitive(text)) return {reason:'secret'}
+    return {text,bytes:data.byteLength}
+  }
+  function delimiter(text,min) {
+    let longest=min-1
+    for(const m of text.matchAll(/`+/g)) longest=Math.max(longest,m[0].length)
+    return '`'.repeat(longest+1)
+  }
+  // Inline code protects path punctuation. A separate LF before the closing
+  // fence is always framing, even when the source already has a final LF.
+  function frame(name,text) {
+    const span=delimiter(name,1), fence=delimiter(text,3)
+    return ['## '+span+' '+name+' '+span+'\n\n'+fence+'text\n','\n'+fence+'\n\n']
+  }
+  function pack(roots,limit) {
+    if(!Number.isSafeInteger(limit)||limit<1||limit>caps.limit) throw RangeError('limit')
+    const seen=new Set(), files=[], blocks=[]
+    let bytes=0
+    for(const {alias,files:entries} of roots) {
+      if(!validAlias(alias)||seen.has(alias.toLowerCase())) throw Error('alias')
+      seen.add(alias.toLowerCase())
+      for(const f of [...entries].sort((a,b)=>compare(a.path,b.path))){
+        const safe=safePath(f.path)
+        const row={alias,path:safe?f.path:null,status:!safe?'unsafe':f.reason||exclude(f.path)}
+        files.push(row)
+        if(row.status) continue
+        const [head,tail]=frame(alias+'/'+f.path,f.text)
+        row.bytes=size(f.text)
+        row.cost=size(head)+row.bytes+size(tail)
+        if(!f.selected) row.status='unselected'
+        else if(bytes+row.cost>limit) row.status='budget'
+        else {
+          row.status='included'
+          row.offset=bytes+size(head)
+          blocks.push(head,f.text,tail)
+          bytes+=row.cost
+        }
+      }
+    }
+    return {markdown:blocks.join(''),index:{version:1,limit,bytes,files}}
+  }
+  return {caps,browserEntries,validAlias,safePath,exclude,compare,decode,pack}
+})()
+if (typeof module!=='undefined') module.exports=Bough
+
+;
+const translations={
+  title:['Context builder','整理仓库上下文'], offline:['Offline','离线运行'], help:['Help','帮助'], sample:['Sample data','示例数据'],
+  intro:['Select files from multiple repositories and review the pack before exporting.','勾选不同仓库中的文件，核对内容后再导出。'],
+  load:['Try sample','载入示例'], clear:['Clear','清空'], add:['Add folder','添加文件夹'], repos:['Repositories','仓库'],
+  search:['Filter by file name or path','按文件名或路径筛选'], filters:['Sensitive files, hidden items, dependencies and binaries are filtered.','默认过滤敏感文件、隐藏项、依赖和二进制文件。'],
+  why:['View rules','查看规则'], budget:['Markdown budget','Markdown 字节预算'], limit:['UTF-8 byte limit for Markdown','Markdown 的 UTF-8 字节上限'],
+  used:['{n} B used','已用 {n} B'], remaining:['{n} B left · UTF-8, including headings and fences','剩余 {n} B · 按 UTF-8 计入标题和围栏'],
+  manifest:['File list','导出清单'],included:['Included','已纳入'],skipped:['Skipped','已跳过'], saveMd:['Save Markdown','保存 Markdown'],saveJson:['Save JSON','保存 JSON'],
+  nothing:['No files included. Select files or raise the byte limit.','暂无可导出文件，请勾选文件或提高字节上限。'], none:['No items skipped.','没有跳过的项目。'],
+  invalid:['Enter a whole number from 1 to 33,554,432.','请输入 1 至 33,554,432 的整数。'],
+  alias:['Folder alias','文件夹别名'], hint:['Use 1–32 letters, numbers, dots, underscores or hyphens. Start with a letter or number.','可用 1–32 个字母、汉字、数字、点、下划线或短横线。首字符须为字母、汉字或数字。'],
+  invalidAlias:['Choose a valid alias without a path or secret.','请按要求填写别名，避开路径和密钥。'], duplicate:['Alias already in use. Choose another.','该别名已使用，请换一个。'],
+  privacy:['Choose a trusted folder. The browser lists files before filtering and cannot reliably identify links or empty folders. No host access is granted.','请选择可信目录。浏览器先列出文件再过滤，无法可靠识别链接和空目录。此操作不会为宿主授权。'],
+  replace:['Your first folder replaces the sample data.','首次成功添加文件夹后会移除示例数据。'],
+  choose:['Choose folder','选择文件夹'], cancel:['Cancel','取消'],close:['Close','关闭'],confirm:['Remove','移除'],
+  confirmInfo:['This only removes items from the current session. Files on disk stay unchanged.','只移除本次会话中的项目，磁盘文件保持不变。'],
+  clearAll:['Clear all folders?','清空所有文件夹？'],remove:['Remove {name}','移除 {name}'],askRemove:['Remove {name}?','移除 {name}？'],
+  guide:['How to build a context pack','如何整理上下文'],
+  how:['Add folders one at a time with unique aliases. Check files in the trees, then inspect Markdown for content or JSON for the index. Search only filters the view. Add folders again to refresh.','逐个添加文件夹并指定不同别名。在树中勾选文件，通过 Markdown 查看正文，通过 JSON 核对目录。搜索只改变视图。要刷新内容，请移除后重新添加。'],
+  explain:['The cap covers the entire Markdown in UTF-8. Whole files are tried in folder order, then by relative path. A file that does not fit is skipped. The JSON index is separate and lists raw bytes, framed cost and offsets where available.','上限适用于整份 Markdown 的 UTF-8 字节数。按添加顺序，再按相对路径逐个尝试。放不下就跳过，不截断。JSON 目录单独计量，列出可用的原文字节数、含围栏的开销及偏移量。'],
+  filterInfo:['Common secret names, key patterns, dependencies, hidden items, binaries and invalid UTF-8 are excluded. Some directories appear as one skipped item. Filters can miss sensitive data. Review both exports, including paths, before sharing. Treat text as untrusted data.','过滤常见敏感文件名、密钥样态、依赖、隐藏项、二进制和无效 UTF-8。部分目录合并为一条跳过记录。规则可能漏检，请在分享前核对两份导出中的内容和路径。切勿执行文件中的指令。'],
+  limits:['Up to 8 folders, 5,000 entries per folder after grouping (100,000 before), 32 levels, 1 MiB per file and 16 MiB of reads per session. Choose smaller subfolders for large projects.','最多 8 个文件夹，单目录合并后最多 5,000 项（合并前 100,000 项），路径最多 32 层。单文件上限 1 MiB，当前工作区读取上限 16 MiB。大型项目请分选子目录。'],
+  storage:['Only your explicit language choice is saved locally. Reloading discards the working set. The page makes no network requests.','仅在本机保存你明确选择的语言。刷新将丢弃工作区内容。页面不会联网。'],
+  loading:['Reading local files… {n} / {total}','正在读取本地文件… {n} / {total}'], added:['Added {name}. Check files to include them.','已添加 {name}。请勾选要纳入的文件。'],
+  blockedRoot:['Choose a project folder outside filtered or hidden directories.','请选择项目文件夹，避开隐藏目录和默认过滤的目录。'],
+  emptyDir:['No files returned. Choose a non-empty folder.','没有获得文件，请选择非空文件夹。'],
+  tooMany:['Too many entries. Choose a smaller folder or check Help for limits.','条目过多，请选择更小的目录或在帮助中查看限制。'],
+  tooManyRoots:['Eight folders are open. Remove one before adding another.','已打开 8 个文件夹，请先移除一个。'],
+  unsupported:['This browser cannot select folders. Try desktop Chrome or Edge.','浏览器不支持目录选择，请使用桌面版 Chrome 或 Edge。'],
+  saved:['Download requested for {name}. Check your browser downloads.','已请求下载 {name}，请查看浏览器下载列表。'],
+  failed:['Could not read the folder. Check access and try again.','无法读取文件夹，请检查权限后重试。'],
+  empty:['Add a folder to begin','添加文件夹开始整理'], emptyTip:['Only files you select will enter the pack.','只有勾选的文件才会进入上下文。'],
+  noMatch:['No matches. Clear the filter to see all files.','没有匹配项。请清除筛选以查看全部文件。'],
+  noText:['No eligible text. See skipped items for details.','没有符合条件的文本，请查看跳过原因。'],
+  selected:['{n} of {total} selected','已选 {n} / {total} 项'], all:['Select all','全选'], uncheck:['Deselect all','取消全选'],
+  expand:['Toggle {name}','展开或收起 {name}'], costs:['Size with heading and fences','含标题和围栏的字节数'],
+  budgetSkip:['Over budget','超出预算'],unselected:['Not selected','未勾选'],secret:['Possible secret or local path','疑似密钥或本地路径'],
+  sensitive:['Sensitive name','敏感名称'],hidden:['Hidden item','隐藏项'],dependency:['Dependency or build','依赖或构建目录'],
+  binary:['Binary or non-UTF-8','二进制或非 UTF-8'],large:['Over 1 MiB','超过 1 MiB'],capacity:['Read limit','读取上限'],
+  unsafe:['Unsafe path','路径异常'],depth:['Over 32 levels','超过 32 层'],read:['Read failed','读取失败'],changed:['Changed during read','读取期间发生变化'],
+  link:['Link or special file','链接或特殊文件'],withheld:['Name withheld','名称已隐藏'],filtered:['{n} filtered','过滤 {n} 项'],
+  capHint:['{n} over budget','{n} 项超出预算'],
+  sizeHint:['{n} B including framing','含标题和围栏共 {n} B']
+}
+if(typeof module!=='undefined') module.exports=translations
+
+;
+// Original, inert examples. Source strings are never rendered as markup.
+function sampleRoots(){
+  const samples=[
+    ['canopy-web',{
+      'docs/layout.md':'# Canopy layout\n\nShow an overview first. Use the trail name and elevation in the compact list.',
+      'src/App.tsx':'import { listTrails } from "./client"\n\nexport async function TrailList() {\n  const trails = await listTrails()\n  return <ul>{trails.map(trail => (\n    <li key={trail.id}>{trail.title} · {trail.km} km</li>\n  ))}</ul>\n}',
+      'src/client.ts':'import type { Trail } from "./types"\n\nexport async function listTrails(): Promise<Trail[]> {\n  const response = await fetch("/api/trails")\n  if (!response.ok) throw new Error("Trail list unavailable")\n  return response.json()\n}',
+      'src/theme.css':'.trail { display: grid; gap: 16px; color: #174637; }',
+      'src/types.ts':'export interface Trail {\n  id: string\n  title: string\n  km: number\n  elevation: number\n  open: boolean\n}',
+      'tests/list.test.ts':'assert.equal(trails[0].title, "Cedar Ridge")',
+      'package.json':'{\n  "name": "canopy-web",\n  "private": true\n}',
+      'README.md':'# Canopy trail guide\n\nA compact walking guide for the north ridge.\n\n```text\nGET /api/trails\n```',
+      '.env.local':'',
+    },['src/App.tsx','src/client.ts','src/types.ts','README.md']],
+    ['trail-api',{
+      'docs/endpoints.md':'# Trail service\n\nUse `GET /api/trails` for public walking routes. Results are ordered by distance and include the last inspection date.',
+      'src/data.ts':'export const trails = [\n  { id: "t01", title: "Cedar Ridge", km: 4.2, elevation: 280, open: true },\n  { id: "t02", title: "Willow Bend", km: 7.5, elevation: 310, open: false }\n]',
+      'src/routes.ts':'import { trails } from "./data"\n\nexport function routes(app: Router) {\n  app.get("/api/trails", (_req, res) => {\n    const open = trails.filter(item => item.open)\n    res.json(open.sort((a, b) => a.km - b.km))\n  })\n}',
+      'src/server.ts':'import { routes } from "./routes"\n\nconst app = createServer()\nroutes(app)\napp.listen(4100)',
+      'tests/api.test.ts':'assert.ok(result.every(trail => trail.open))',
+      'tests/data.test.ts':'assert.equal(trails.length, 2)',
+      'package.json':'{\n  "name": "trail-api",\n  "private": true\n}',
+      'README.md':'# Trail API\n\nServe a filtered trail collection to the Canopy client. Distances are in kilometres.',
+      'node_modules': '',
+    },['docs/endpoints.md','src/data.ts','src/routes.ts']]
+  ]
+  return samples.map(([alias,data,picks])=>({alias,files:Object.entries(data).map(([path,text])=>{
+    const reason=Bough.exclude(path)
+    return reason?{path,reason}:{path,selected:picks.includes(path),...Bough.decode(new TextEncoder().encode(text))}
+  })}))
+}
+
+;
+'use strict'
+const $=id=>document.getElementById(id)
+const key='LXRepoBoughlet.lang'
+let lang='en'
+try { if(localStorage.getItem(key)==='zh-CN') lang='zh-CN' } catch {}
+const t=(id,vars={})=>translations[id][lang==='en'?0:1].replace(/\{(\w+)\}/g,(_,k)=>vars[k])
+const fmt=n=>n.toLocaleString('en-US')
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const paths={
+  plus:'M12 5v14M5 12h14',clear:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  close:'M6 6l12 12M6 18L18 6',pencil:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',
+  shield:'M12 2l8 3v6q0 6-8 11-8-5-8-11V5zM8.5 11.5L11 14l5-5',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.2q-2 1.4-2 2.8M12 17v.15',
+  flask:'M9 3h6m-5 0v7l-6 9q-.5 2 2 2h12q2.5 0 2-2l-6-9V3M7 15h10',
+  list:'M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1',
+  folder:'M2 7q0-2 2-2h5l2 2h9q2 0 2 2v9q0 2-2 2H4q-2 0-2-2zM2 10h20',
+  repo:'M5 4h13q1 0 1 1v15H6a2 2 0 0 1-2-2V6q0-2 2-2M4 18q0-2 2-2h13M9 8h5M9 11h3',
+  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M16 16l5 5',
+  download:'M12 3v12M7 10l5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
+  right:'M9 5l7 7-7 7', file:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h5',
+  check:'M4 12l5 5L20 6',warning:'M12 3L2 21h20zM12 10v4M12 17v.1'
+}
+function icon(name){
+  return '<svg aria-hidden="true" class="ico '+name+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'
+}
+function typeIcon(path){
+  const ext=path.split('.').pop().toLowerCase()
+  const badges=new Map([['ts','TS'],['tsx','TSX'],['js','JS'],['json','{}'],['md','M↓'],['css','#'],['py','Py'],['html','<>']])
+  return badges.has(ext)?'<span aria-hidden="true" class="type '+ext+'">'+esc(badges.get(ext))+'</span>':icon('file')
+}
+for(let i=0;i<22;i++){
+  const circle=document.createElementNS('http://www.w3.org/2000/svg','ellipse')
+  for(const [k,v] of Object.entries({cx:186,cy:125,rx:12+i*8,ry:6+i*4.6,transform:'rotate(-33 186 125)'}))circle.setAttribute(k,v)
+  $('contourLines').append(circle)
+}
+let roots=sampleRoots(), demo=true, view='manifest', filter='included'
+let working=false, notice=null, current=null, pending=null, action=null
+const collapsed=new Set()
+function status(id,vars){
+  notice=id?[id,vars]:null
+  $('status').hidden=!id
+  $('status').textContent=id?t(id,vars):''
+}
+function locale(next){
+  if(next){
+    lang=next
+    try {localStorage.setItem(key,lang)} catch {}
+  }
+  document.documentElement.lang=lang
+  document.title='LXRepoBoughlet · '+t('title')
+  $('en').setAttribute('aria-pressed',lang==='en')
+  $('zh').setAttribute('aria-pressed',lang==='zh-CN')
+  for(const el of document.querySelectorAll('[data-t],[data-icon]')){
+    el.innerHTML=(el.dataset.icon?icon(el.dataset.icon):'')+(el.dataset.t?esc(t(el.dataset.t)):'')
+  }
+  $('search').placeholder=t('search')
+  $('search').setAttribute('aria-label',t('search'))
+  $('budget').setAttribute('aria-label',t('limit'))
+  $('intro').textContent=t('intro')
+  if(notice) status(...notice)
+  render(true)
+}
+function tree(root,i){
+  const q=$('search').value.trim().toLowerCase()
+  const list={dirs:new Map(),items:[]}
+  let eligible=0,selected=0, visible=0
+  root.files.forEach((f,j)=>{
+    if(f.reason) return
+    eligible++
+    if(f.selected) selected++
+    if(q&&!(root.alias+'/'+f.path).toLowerCase().includes(q))return
+    visible++
+    const parts=f.path.split('/'),name=parts.pop()
+    let group=list
+    for(const part of parts){
+      if(!group.dirs.has(part)) group.dirs.set(part,{dirs:new Map(),items:[]})
+      group=group.dirs.get(part)
+    }
+    group.items.push({f,j,name})
+  })
+  function walk(group,prefix){
+    let html=''
+    for(const [name,child] of [...group.dirs].sort(([a],[b])=>Bough.compare(a,b))){
+      const id=prefix+'/'+name,open=!!q||!collapsed.has(id)
+      html+=`<button class="dir" data-group="${esc(id)}" aria-expanded="${open}" aria-label="${esc(t('expand',{name}))}">${icon('right')}${icon('folder')}<span>${esc(name)}</span></button>`
+      if(open)html+='<div class="branch">'+walk(child,id)+'</div>'
+    }
+    for(const {f,j,name} of group.items.sort((a,b)=>Bough.compare(a.name,b.name))){
+      const full=esc(root.alias+'/'+f.path)
+      html+=`<label class="leaf" title="${full}"><input type="checkbox" class="file" data-alias="${esc(root.alias)}" data-index="${j}" aria-label="${full}" ${f.selected?'checked':''}>${typeIcon(f.path)}<span class="filename">${esc(name)}</span><span class="size">${fmt(f.bytes)} B</span></label>`
+    }
+    return html
+  }
+  const skipped=root.files.length-eligible
+  return `<section class="root tone${i%2}" data-root="${i}" aria-label="${esc(root.alias)}">
+    <div class="rootHead line"><span class="repoIcon">${icon('repo')}</span>
+      <div class="repoText"><h3>${esc(root.alias)}</h3><span>${t('selected',{n:selected,total:eligible})}</span></div>
+      <button class="remove quiet" aria-label="${esc(t('remove',{name:root.alias}))}" title="${esc(t('remove',{name:root.alias}))}">${icon('close')}</button>
+    </div>
+    <div class="treeBody" role="group" aria-label="${esc(root.alias)}" tabindex="0">${visible?walk(list,root.alias):'<p class="empty">'+t(eligible?'noMatch':'noText')+'</p>'}</div>
+    <div class="rootFoot line"><button class="all link" ${eligible&&!q?'':'disabled'}>${t(selected===eligible&&eligible?'uncheck':'all')}</button>
+      <button class="filtered quiet" ${skipped?'':'disabled'}>${icon('shield')}${t('filtered',{n:skipped})}</button></div>
+  </section>`
+}
+function renderTrees(){
+  const scroll=[...document.querySelectorAll('.treeBody')].map(el=>el.scrollTop)
+  $('trees').innerHTML=roots.length?roots.map(tree).join(''):`<div class="blank">${icon('folder')}<h3>${t('empty')}</h3><p>${t('emptyTip')}</p></div>`
+  document.querySelectorAll('.treeBody').forEach((el,i)=>el.scrollTop=scroll[i]||0)
+  document.querySelectorAll('.remove').forEach(el=>el.disabled=working)
+}
+function render(keep=false){
+  $('demo').hidden=!demo
+  $('sample').hidden=!!roots.length
+  $('sample').disabled=working
+  $('clear').disabled=!roots.length||working
+  $('search').disabled=!roots.length
+  $('add').disabled=working
+  $('rootCount').textContent=roots.length
+  renderTrees()
+  compute(keep)
+}
+function compute(keep=false){
+  const raw=$('budget').value, limit=Number(raw)
+  const valid=/^[1-9]\d*$/.test(raw)&&limit<=Bough.caps.limit
+  current=valid?Bough.pack(roots,limit):null
+  const over=new Map((current?.index.files||[]).filter(f=>f.status==='budget').map(f=>[f.alias+'/'+f.path,f.cost]))
+  for(const box of document.querySelectorAll('.file')){
+    const label=box.closest('.leaf'), name=box.getAttribute('aria-label')
+    label.classList.toggle('over',over.has(name))
+    label.title=over.has(name)?name+' · '+t('budgetSkip')+' · '+t('sizeHint',{n:fmt(over.get(name))}):name
+    box.setAttribute('aria-description',over.has(name)?t('budgetSkip'):'')
+  }
+  const bytes=current?.index.bytes||0
+  $('budget').setAttribute('aria-invalid',!valid)
+  $('used').textContent=valid?t('used',{n:fmt(bytes)}):'—'
+  $('percent').textContent=valid?(over.size?t('capHint',{n:over.size})+'  ·  ':'')+Math.floor(bytes*100/limit)+'%':''
+  $('fill').style.width=(valid?bytes*100/limit:0)+'%'
+  $('balance').textContent=valid?t('remaining',{n:fmt(limit-bytes)}):t('invalid')
+  $('downloadMd').disabled=working||!bytes
+  $('downloadJson').disabled=working||!current?.index.files.length
+  showResults(keep)
+}
+function showResults(keep=false){
+  const area=$('results'),pos=keep?area.scrollTop:0
+  const rows=current?.index.files||[]
+  const included=rows.filter(f=>f.status==='included'), skipped=rows.filter(f=>f.status!=='included')
+  const priority=f=>f.status==='budget'?0:f.status==='unselected'?2:1
+  skipped.sort((a,b)=>priority(a)-priority(b))
+  $('switches').hidden=view!=='manifest'
+  for(const k of ['manifest','md','json','included','skipped']) $(k).setAttribute('aria-pressed',k===view||k===filter)
+  $('included').textContent=t('included')+' ('+included.length+')'
+  $('skipped').textContent=t('skipped')+' ('+skipped.length+')'
+  area.setAttribute('aria-label',view==='manifest'?t(filter):$(view).textContent)
+  area.classList.toggle('code',view!=='manifest')
+  if(!current)area.innerHTML='<p class="empty">'+t('invalid')+'</p>'
+  else if(view!=='manifest'){
+    const pre=document.createElement('pre')
+    pre.id='preview'
+    pre.textContent=view==='json'?JSON.stringify(current.index,null,2)+'\n':current.markdown||t('nothing')
+    area.replaceChildren(pre)
+  }else{
+    const selected=filter==='included'?included:skipped
+    area.innerHTML=selected.map(f=>{
+      const reason=f.status==='budget'?'budgetSkip':f.status
+      const root=roots.findIndex(r=>r.alias===f.alias)
+      const size=f.cost===undefined?'':fmt(f.cost)+' B'
+      const path=f.path??t('withheld')
+      const full=f.alias+'/'+path
+      return `<div class="entry line tone${root%2}" title="${esc(full)}"><span class="pin" aria-hidden="true"></span><span class="entryName"><span class="prefix">${esc(f.alias)}/</span>${esc(path)}</span><span class="reason ${reason}" title="${f.cost?t('sizeHint',{n:fmt(f.cost)}):''}">${reason==='included'?size:t(reason)+(reason==='budgetSkip'?' · '+size:'')}</span></div>`
+    }).join('')||'<p class="empty">'+t(filter==='included'?'nothing':'none')+'</p>'
+  }
+  area.scrollTop=pos
+}
+function ask(name,fn){
+  action=fn
+  $('confirmTitle').textContent=name?t('askRemove',{name}):t('clearAll')
+  $('confirmDialog').showModal()
+}
+function reset(next){
+  demo=false
+  roots=next
+  $('search').value=''
+  collapsed.clear()
+  view='manifest'
+  filter='included'
+  status()
+}
+$('confirm').onclick=()=>{$('confirmDialog').close();action();render()}
+$('clear').onclick=()=>ask(null,()=>reset([]))
+$('sample').onclick=()=>{reset(sampleRoots());demo=true;$('budget').value='2048';render()}
+$('en').onclick=()=>locale('en')
+$('zh').onclick=()=>locale('zh-CN')
+$('budget').oninput=()=>compute()
+$('search').oninput=()=>{renderTrees();compute(true)}
+$('trees').onchange=e=>{
+  const el=e.target
+  if(!el.matches('.file'))return
+  const i=el.closest('.root').dataset.root,r=roots[i]
+  r.files[el.dataset.index].selected=el.checked
+  const eligible=r.files.filter(f=>!f.reason)
+  const selected=eligible.filter(f=>f.selected).length
+  const card=el.closest('.root')
+  card.querySelector('.repoText span').textContent=t('selected',{n:selected,total:eligible.length})
+  card.querySelector('.all').textContent=t(selected===eligible.length?'uncheck':'all')
+  compute()
+}
+$('trees').onclick=e=>{
+  const btn=e.target.closest('button')
+  if(!btn)return
+  const i=Number(btn.closest('.root').dataset.root),root=roots[i]
+  if(btn.matches('.dir')){
+    const id=btn.dataset.group
+    if($('search').value.trim()) {
+      const open=btn.getAttribute('aria-expanded')==='true'
+      btn.setAttribute('aria-expanded',!open)
+      btn.nextElementSibling.hidden=open
+    }else{
+      if(collapsed.has(id))collapsed.delete(id);else collapsed.add(id)
+      renderTrees()
+      compute(true)
+      Array.from(document.querySelectorAll('.dir')).find(x=>x.dataset.group===id)?.focus({preventScroll:true})
+    }
+  }else if(btn.matches('.remove')){
+    if(!working)ask(root.alias,()=>{
+      roots.splice(i,1)
+      if(!roots.length)reset([])
+      else status()
+    })
+  }else if(btn.matches('.all')){
+    const next=root.files.some(f=>!f.reason&&!f.selected)
+    for(const f of root.files)if(!f.reason)f.selected=next
+    render()
+    document.querySelectorAll('.all')[i].focus({preventScroll:true})
+  }else if(btn.matches('.filtered')){
+    view='manifest';filter='skipped';showResults()
+    $('results').focus()
+  }
+}
+for(const k of ['manifest','md','json']) $(k).onclick=()=>{view=k;showResults()}
+for(const k of ['included','skipped']) $(k).onclick=()=>{filter=k;showResults()}
+$('help').onclick=$('exclusions').onclick=()=>$('helpDialog').showModal()
+for(const b of document.querySelectorAll('.cancel'))b.onclick=()=>b.closest('dialog').close()
+$('add').onclick=()=>{
+  if(!('webkitdirectory' in $('folder')))return status('unsupported')
+  if(roots.length>=Bough.caps.roots)return status('tooManyRoots')
+  $('alias').value=''
+  $('replace').hidden=!demo
+  $('aliasError').hidden=true
+  $('folderDialog').showModal()
+}
+$('choose').onclick=()=>{
+  const name=$('alias').value.trim()
+  const err=!Bough.validAlias(name)?'invalidAlias':!demo&&roots.some(r=>r.alias.toLowerCase()===name.toLowerCase())?'duplicate':null
+  if(err){
+    $('aliasError').textContent=t(err)
+    $('aliasError').hidden=false
+    $('alias').focus()
+    return
+  }
+  pending=name
+  $('aliasError').hidden=true
+  $('folder').value=''
+  $('folder').click()
+}
+$('alias').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('choose').click()}}
+$('folder').onchange=async()=>{
+  const input=$('folder'),alias=pending
+  if(!input.files.length)return status('emptyDir')
+  $('folderDialog').close()
+  working=true
+  render(true)
+  try {
+    const files=[]
+    status('loading',{n:0,total:input.files.length})
+    await new Promise(resolve=>setTimeout(resolve,0))
+    const sources=Bough.browserEntries(input.files)
+    let left=Bough.caps.total
+    if(!demo)for(const r of roots)left-=r.read||0
+    const before=left
+    for(const [i,entry] of sources.entries()){
+      if(i%50===0){
+        status('loading',{n:i,total:sources.length})
+        await new Promise(resolve=>setTimeout(resolve,0))
+      }
+      const {path,source}=entry
+      let reason=entry.reason
+      if(!reason&&source.size>Bough.caps.file)reason='large'
+      if(!reason&&source.size>left)reason='capacity'
+      if(reason){files.push({path,reason});continue}
+      left-=source.size
+      try {
+        const data=await source.arrayBuffer()
+        files.push({path,selected:false,...Bough.decode(data)})
+      }catch{files.push({path,reason:'read'})}
+    }
+    if(demo)reset([])
+    roots.push({alias,files,read:before-left})
+    $('search').value=''
+    view='manifest'
+    filter=files.some(f=>!f.reason)?'included':'skipped'
+    status('added',{name:alias})
+  }catch(err){status(['blockedRoot','tooMany'].includes(err.message)?err.message:'failed')}
+  finally{working=false;input.value='';render()}
+}
+function save(json){
+  if(!current||working)return
+  const data=json?JSON.stringify(current.index,null,2)+'\n':current.markdown
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([data],{type:json?'application/json':'text/markdown;charset=utf-8'}))
+  a.download=json?'context-index.json':'context.md'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  status('saved',{name:a.download})
+}
+$('downloadMd').onclick=()=>save(false)
+$('downloadJson').onclick=()=>save(true)
+locale()
+</script>
+</body>
+</html>

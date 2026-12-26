@@ -1,0 +1,170 @@
+'use strict'
+const {chromium}=require('playwright')
+const fs=require('node:fs')
+const path=require('node:path')
+const assert=require('node:assert/strict')
+const {pathToFileURL}=require('node:url')
+const core=require('../adapter/core.cjs')
+const [, ,file,channel='chrome']=process.argv
+const url=pathToFileURL(path.resolve(file)).href
+const size={width:1440,height:900}
+const shot=process.env.BERYL_SHOTS
+async function main() {
+  const browser=await chromium.launch({channel,headless:true})
+  const errors=[],requests=[]
+  try {
+    console.log(channel,browser.version())
+    const ctx=await browser.newContext({viewport:size,offline:true,locale:'zh-CN'})
+    const page=await ctx.newPage()
+    page.setDefaultTimeout(9000)
+    page.on('pageerror',e=>errors.push(e.message))
+    page.on('request',r=>{if (/^https?:/.test(r.url())) requests.push(r.url())})
+    const loc=s=>page.locator(s)
+    const open=async()=>{await page.goto(url);await loc('#open').waitFor()}
+    const click=id=>loc('#'+id).click()
+    const language=()=>loc('html').getAttribute('lang')
+    const select=async (button,name,content)=>{
+      const wait=page.waitForEvent('filechooser')
+      await click(button)
+      const chooser=await wait
+      await chooser.setFiles({name,mimeType:'text/plain',buffer:Buffer.from(content)})
+      await loc('#app[aria-busy="false"]').waitFor()
+    }
+    const download=async(id)=>{
+      const wait=page.waitForEvent('download')
+      await click(id)
+      const d=await wait
+      assert.equal(await d.failure(),null)
+      return [d.suggestedFilename(),fs.readFileSync(await d.path(),'utf8')]
+    }
+    const capture=async name=>{
+      if (shot) {
+        await page.mouse.move(1,1)
+        await page.waitForTimeout(240)
+        await page.screenshot({path:path.join(shot,name+'.png'),animations:'disabled'})
+      }
+    }
+    async function audit() {
+      if (!process.env.AXE_PATH) return
+      if (!await page.evaluate(()=>Boolean(window.axe))) await page.addScriptTag({path:process.env.AXE_PATH})
+      const issues=await page.evaluate(async()=>(await window.axe.run()).violations.map(v=>
+        [v.id,v.nodes.slice(0,3).map(n=>[n.target,n.failureSummary])]))
+      assert.deepEqual(issues,[])
+      console.log('axe',await language(),'0 violations')
+    }
+    await open()
+    assert.equal(await language(),'en')
+    assert.match(await loc('main').ariaSnapshot(),/button "Open file"/)
+    assert.equal(await page.evaluate(()=>localStorage.length),0)
+    assert.ok(await loc('.pair').count()>=4)
+    await capture('en')
+    await audit()
+    await loc('#guide').focus()
+    await page.keyboard.press('Enter')
+    await loc('dialog[open]').waitFor()
+    await page.keyboard.press('Escape')
+    assert.ok(await loc('#guide').evaluate(el=>el===document.activeElement))
+    await loc('.pair').first().focus()
+    await page.keyboard.press('ArrowDown')
+    assert.equal(await loc('.pair').nth(1).getAttribute('aria-pressed'),'true')
+    await click('zh')
+    assert.equal(await language(),'zh-CN')
+    assert.equal(await loc('.pair').nth(1).getAttribute('aria-pressed'),'true')
+    await audit()
+    await open()
+    assert.equal(await language(),'zh-CN')
+    await click('en')
+    const [scriptName,py]=await download('save')
+    const [mapName,map]=await download('saveMap')
+    assert.ok(scriptName.endsWith('.py') && mapName.endsWith('.json'))
+    const n=JSON.parse(map).notebook
+    assert.deepEqual(core.convert(scriptName,py,map).notebook,n)
+    await click('reverse')
+    assert.deepEqual(JSON.parse((await download('save'))[1]),n)
+    await click('reverse')
+    assert.equal((await download('save'))[1],py)
+    await select('open','数据.ipynb',JSON.stringify(n))
+    assert.deepEqual(await download('save'),['数据.py',py])
+    await select('open','bad.ipynb','{')
+    await loc('#error:visible').waitFor()
+    assert.match(await loc('#error').innerText(),/JSON/)
+    const old=n.cells.find(c=>c.outputs?.length)
+    const src=core.join(old.source)
+    const edited=py.replace(src,src.replace('1.4','1.6'))
+    assert.notEqual(edited,py)
+    await select('open',scriptName,edited)
+    await select('loadMap','wrong.json','{}')
+    await loc('#error:visible').waitFor()
+    await select('loadMap',mapName,map)
+    await loc('#error').waitFor({state:'hidden'})
+    await loc('.pair').nth(1).click()
+    await capture('action')
+    await audit()
+    const [name,result]=await download('save')
+    assert.ok(name.endsWith('.ipynb'))
+    assert.deepEqual(JSON.parse(result),core.convert(scriptName,edited,map).notebook)
+    assert.deepEqual(JSON.parse(result).cells.find(c=>c.id===old.id).outputs,[])
+    await click('removeMap')
+    await select('open',scriptName,py)
+    await select('loadMap',mapName,map)
+    await click('zh')
+    await capture('zh')
+    assert.deepEqual(JSON.parse((await download('save'))[1]),n)
+    await loc('#clearOutputs').check()
+    assert.ok(JSON.parse((await download('save'))[1]).cells.every(c=>!c.outputs?.length))
+    await click('inspect')
+    await loc('dialog[open]').waitFor()
+    assert.ok((await loc('#dialogText').innerText()).includes(n.cells[0].id))
+    await page.keyboard.press('Escape')
+    const cdp=await ctx.newCDPSession(page)
+    for(const [width,height,zoom] of [[960,720,1],[1280,800,1],[1440,900,1.25],[1440,900,2],[960,720,2]]) {
+      await cdp.send('Emulation.setDeviceMetricsOverride',{
+        width:Math.floor(width/zoom),height:Math.floor(height/zoom),deviceScaleFactor:zoom,mobile:false
+      })
+      assert.equal(await page.evaluate(()=>devicePixelRatio),zoom)
+      for(const lang of ['en','zh']){
+        await click(lang)
+        const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
+        assert.ok(overflow<=1,JSON.stringify({overflow,width,zoom,lang}))
+        assert.ok(await loc('#save').isEnabled())
+        const clipped=await page.locator('button:visible').evaluateAll(els=>els.filter(el=>el.scrollWidth>el.clientWidth+2).map(el=>el.id))
+        assert.deepEqual(clipped,[])
+      }
+      console.log('desktop',width,height,zoom)
+    }
+    await cdp.send('Emulation.clearDeviceMetricsOverride')
+    await page.setViewportSize(size)
+    await click('en')
+    await click('reset')
+    assert.equal(await loc('.pair').count(),0)
+    await click('example')
+    assert.ok(await loc('.pair').count()>1)
+    await select('open','units.py','# %%\nx\n'.repeat(65))
+    await loc('.pair').first().focus()
+    await page.keyboard.press('End')
+    assert.match(await loc('#cellTitle').innerText(),/65/)
+    await page.keyboard.press('Home')
+    assert.match(await loc('#cellTitle').innerText(),/01/)
+    await select('open','invalid.ipynb',JSON.stringify({...n,cells:[{...n.cells[0],attachments:{x:{'image/png':'bad!'}}}]}))
+    await loc('#error:visible').waitFor()
+    assert.match(await loc('#error').innerText(),/attachment/i)
+    await select('open','zero.py','')
+    assert.equal(JSON.parse((await download('save'))[1]).cells.length,0)
+    await select('open','测.py','# %% [markdown]\n# <script>throw Error("bad")</script>\n# %%\n"""text\n# %%\n"""')
+    assert.equal(await loc('.pair').count(),2)
+    assert.equal(await loc('.pair script').count(),0)
+    await page.evaluate(()=>localStorage.setItem(localStorage.key(0),'invalid'))
+    await open()
+    assert.equal(await language(),'en')
+    await ctx.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('denied')}}))
+    await open()
+    await click('zh')
+    assert.equal(await language(),'zh-CN')
+    await open()
+    assert.equal(await language(),'en')
+    assert.deepEqual(errors,[])
+    assert.deepEqual(requests,[])
+    console.log('PASS offline files, paired downloads, language, keyboard, recovery and desktop zoom layouts')
+  } finally { await browser.close() }
+}
+main().catch(e=>{console.error(e);process.exitCode=1})

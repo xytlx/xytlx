@@ -1,0 +1,108 @@
+'use strict'
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const fs=require('node:fs')
+const path=require('node:path')
+const {pathToFileURL}=require('node:url')
+const {parse,exportPatch}=require('../core.js')
+const file=process.argv[2]||'LXHunkTrellis.html',channel=process.argv[3]||'msedge'
+const example='--- a/demo file.ts\t\n+++ b/demo file.ts\t\n@@ -1,2 +1,3 @@\n top\n+new\n old\n@@ -6,3 +7,3 @@\n here\n-foo\n+<script>alert(0)</script>\n end\n'
+async function main(){
+ assert.ok(fs.existsSync(file),'The standalone HTML must be built')
+ const browser=await chromium.launch({channel,headless:true})
+ try {
+ const errors=[],net=[]
+ const context=await browser.newContext({offline:true,locale:'zh-CN',viewport:{width:1440,height:900}})
+ const page=await context.newPage()
+ page.setDefaultTimeout(5000)
+ page.on('dialog',d=>{if(d.type()!=='confirm') errors.push('unexpected dialog'); return d.accept()})
+ page.on('pageerror',e=>errors.push(e.message))
+ page.on('request',r=>{if(/^https?:/.test(r.url()))net.push(r.url())})
+ const click=s=>page.locator(s).first().click()
+ const lang=()=>page.locator('html').getAttribute('lang')
+ const shot=async name=>{if(process.env.TRELLIS_SHOTS)await page.screenshot({path:path.join(process.env.TRELLIS_SHOTS,name+'.png')})}
+ const assertWidth=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+   [...document.querySelectorAll('button')].every(b=>!b.offsetWidth || b.getBoundingClientRect().right<=innerWidth+1)))
+ const axe=async()=>{
+   if(!process.env.AXE_PATH)return
+   await page.evaluate(fs.readFileSync(process.env.AXE_PATH,'utf8'))
+   const v=await page.evaluate(async()=>(await axe.run()).violations.map(x=>[x.id,x.nodes.slice(0,3).map(n=>[n.target,n.failureSummary])]))
+   assert.deepEqual(v,[])
+ }
+ const url=pathToFileURL(path.resolve(file)).href
+ await page.goto(url)
+ assert.equal(await lang(),'en')
+ assert.equal(await page.locator('#save').isDisabled(),true)
+ assert.ok(await page.locator('.hunk').count()>=2)
+ await assertWidth();await shot('en');await axe()
+ const tree=await page.locator('body').ariaSnapshot()
+ assert.match(tree,/button "Open patch"/)
+ assert.match(tree,/button "Keep"/)
+ await click('#help');await axe();await page.keyboard.press('Escape')
+ await click('.fold');assert.ok(await page.locator('.code').first().isHidden())
+ await click('#zh');assert.ok(await page.locator('.code').first().isHidden())
+ await click('#en');await click('.fold')
+ await click('#all');assert.equal(await page.locator('button.keep[aria-pressed=true]').count(),2)
+ await page.locator('.file').nth(2).click()
+ assert.equal(await page.locator('.hunk').count(),1)
+ await click('#undo');assert.equal(await page.locator('button.keep[aria-pressed=true]').count(),0)
+ assert.equal(await page.locator('.hunk').count(),2)
+ await page.locator('button.keep').first().focus()
+ await page.keyboard.press('Enter')
+ await page.locator('button.defer').nth(1).click()
+ await click('#zh')
+ assert.equal(await lang(),'zh-CN')
+ assert.equal(await page.locator('button.keep').first().getAttribute('aria-pressed'),'true')
+ await shot('zh');await axe()
+ await click('#undo')
+ assert.equal(await page.locator('button.defer').nth(1).getAttribute('aria-pressed'),'false')
+ await page.reload()
+ assert.equal(await lang(),'zh-CN')
+ await click('#en')
+ await click('#paste')
+ await page.fill('#input',example);await click('#load')
+ await page.locator('button.keep').nth(1).click()
+ await click('#preview')
+ const expected=exportPatch(parse(example),[1])
+ assert.equal(await page.textContent('#output'),expected)
+ await axe();await page.keyboard.press('Escape')
+ const [download]=await Promise.all([page.waitForEvent('download'),click('#save')])
+ assert.equal(fs.readFileSync(await download.path(),'utf8'),expected)
+ const upload=async data=>page.setInputFiles('#picker',{name:'review.patch',mimeType:'text/plain',buffer:Buffer.from(data)})
+ for(const bad of ['Binary files a/x and b/x differ\n',example.replaceAll('demo file','../bad'),' ',Buffer.from([255])]){
+   await upload(bad)
+   await page.locator('#warning').waitFor({state:'visible'})
+   assert.equal(await page.locator('button.keep').nth(1).getAttribute('aria-pressed'),'true')
+   await click('#dismiss')
+ }
+ await upload(example.replaceAll('\n','\r\n'))
+ await page.locator('#source').getByText('review.patch',{exact:true}).waitFor()
+ assert.equal(await page.locator('#save').isDisabled(),true)
+ await upload('--- a/a.txt\n+++ b/a.txt\n@@ -1 +1 @@\n-a\n+b\n')
+ await page.locator('#meta').filter({hasText:/^1 hunk\+/}).waitFor()
+ await click('#sample');await click('button.keep')
+ await page.keyboard.press('Control+z')
+ assert.ok(await page.locator('#save').isDisabled())
+ for(const [w,z] of [[960,1],[1280,1],[1440,1],[1280,1.25],[1440,2],[960,2]]){
+   await page.setViewportSize({width:Math.floor(w/z),height:Math.floor(900/z)})
+   await click('#zh');await assertWidth();await click('#en');await assertWidth()
+   await click('button.keep'); await click('#preview'); await page.keyboard.press('Escape'); await click('#undo')
+ }
+ await click('#toggle');await page.locator('.file').nth(3).click()
+ assert.equal(await page.locator('.kind').textContent(),'Added')
+ await page.setViewportSize({width:1440,height:900})
+ for(const zoom of [1.25,2]){
+   await page.evaluate(z=>{document.body.style.zoom=z;document.body.style.height=100/z+'vh'},zoom)
+   await click('#zh');await assertWidth();await click('#en');await assertWidth()
+   await click('button.keep');await click('#preview');await page.keyboard.press('Escape');await click('#undo')
+ }
+ await page.evaluate(()=>localStorage.setItem('LXHunkTrellis.lang','bad'))
+ await page.reload();assert.equal(await lang(),'en')
+ await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}}))
+ await page.reload();await click('#zh');assert.equal(await lang(),'zh-CN')
+ await page.reload();assert.equal(await lang(),'en')
+ assert.deepEqual(errors,[]);assert.deepEqual(net,[])
+ console.log('PASS',channel,browser.version(),'offline, language, review, export, recovery, desktop widths and zoom-equivalent layouts',process.env.AXE_PATH?'axe':'')
+ }finally{await browser.close()}
+}
+main().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LXSpecSpindle</title>
+<style>:root{
+ --ink:#152f4a;--muted:#506982;--line:#cfdeeb;--rule:#e2ebf3;--paper:#fff;--wash:#f4f8fc;
+ --blue:#1357b4;--pink:#ae206b;--teal:#07735f;--mono:Consolas,"SFMono-Regular",Menlo,monospace;
+ font:14px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:#edf3f9;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,pre{margin:0}
+body{min-height:100vh;background:linear-gradient(#e4eef8,#f3f7fb 55%,#edf3f9)}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,.current{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;white-space:nowrap;background:transparent;border:1px solid transparent;border-radius:7px;padding:8px 13px;min-height:36px}
+button:hover{background:#e8f2fe;color:#104f9c}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #1674dd;outline-offset:2px}
+header :focus-visible,.codeBox :focus-visible{outline-color:#88d5ff;outline-offset:-3px}
+i{display:inline-flex;font-style:normal}
+svg:not(.brand svg){width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none;vertical-align:middle}
+code,pre,textarea{font:14px/1.5 var(--mono);overflow-wrap:anywhere}
+.wrap{width:min(1540px,94.5%);margin:auto}
+header{color:#f8fcff;background:linear-gradient(108deg,#102942 0%,#163c63 55%,#113152);box-shadow:0 2px 5px #12396518}
+.top,.project,.toolbar,.treeFoot,.dialogHead,.field,.detailTitle,.decision label,footer,#breakdown div{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.top{min-height:66px}
+.brand,.tools,.offline,.languages,nav,.projectName,.flow,#filters,.global,.search,.treeHead div,.node,.folder,.treeFoot span,.endpoint,.match,.badge,.tip,footer span,.dialogFoot,.codeHead,#resultTitle,.bodyLabel,.bodyLabel span{display:flex;align-items:center;gap:9px}
+.brand{font-size:21px;font-weight:650;letter-spacing:-.65px}
+.brand svg{width:39px;height:39px;display:block}
+.tools{gap:16px}
+.offline{color:#d7ebfc;font-size:13px;padding-right:19px;border-right:1px solid #ffffff42}
+.offline svg{color:#90e0d0}
+header button:hover{color:white;background:#ffffff20}
+.languages{gap:1px;padding:3px;border-radius:7px;background:#092541;border:1px solid #466586}
+.languages button{min-height:28px;padding:4px 12px;font-size:13px;color:#dcecff;border-radius:4px}
+.languages [aria-pressed=true]{background:#ecf6ff;color:#12355a}
+.project{padding:25px 0 23px}
+.projectName{gap:13px}
+h1{font-size:29px;font-weight:650;letter-spacing:-.8px;line-height:1.23;overflow-wrap:anywhere}
+#sample{font-size:12px;color:#385c7b;border:1px solid #b5cde2;border-radius:5px;font-weight:600;padding:2px 8px;background:#f5faff}
+.flow{margin-top:6px;font-size:13px;color:var(--muted)}
+.flow svg{width:16px;color:#6688a6}
+nav{gap:0}
+nav button,.dialogFoot button,.receipt button,.empty button,.field button{border-color:#afc4da;background:white;box-shadow:0 1px 2px #2348710b}
+nav button{min-height:42px;padding:9px 17px}
+.join{width:23px;height:1px;background:#a0b9d0}
+.current{color:var(--blue);padding-inline:12px}
+.primary{color:white!important;background:linear-gradient(#2266c8,#104fa7)!important;border:1px solid #114a9d!important;box-shadow:0 2px 4px #10498b26,inset 0 1px #ffffff26!important}
+.primary:hover{filter:brightness(1.1)}
+.toolbar{margin-bottom:14px;gap:12px;flex-wrap:wrap}
+#filters{background:#dce7f2;border-radius:8px;padding:3px;gap:1px;flex-wrap:wrap}
+#filters button{font-size:13px;gap:6px;padding:6px 10px;min-height:32px;color:#344f6a;border-radius:6px}
+#filters button[aria-pressed=true]{color:#153c69;background:#fff;box-shadow:0 1px 4px #102a4a21}
+#filters b{font-weight:600;font-variant-numeric:tabular-nums}
+.search{margin-left:auto;width:210px;position:relative}
+.search i{position:absolute;left:11px;color:var(--muted)}
+.search input,select,textarea{border:1px solid #afc4d8;border-radius:7px;background:white;min-height:38px}
+.search input{width:100%;padding:7px 8px 7px 36px}
+::placeholder{color:#596f84}
+select{font-weight:600;padding:6px 28px 6px 11px;max-width:100%;font-size:14px}
+.global{color:var(--muted);font-size:13px;margin-left:8px}
+.global select{color:var(--ink)}
+.board{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(385px,1fr);align-items:start;gap:18px}
+.surface{min-width:0;background:white;border:1px solid #c5d6e7;border-radius:12px;box-shadow:0 3px 10px #1c44670a,0 1px 2px #1c446709}
+.trees{display:flex;flex-direction:column;overflow:hidden;min-height:540px}
+.treeHead,.pair,.group{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,1fr);align-items:center;gap:0}
+.treeHead{padding:0 22px;background:linear-gradient(#f9fcff,#f0f6fc);border-bottom:1px solid var(--line);min-height:59px;font-size:16px;font-weight:650;letter-spacing:-.2px}
+.treeHead i{color:#2863a1}
+.treeHead div>i{padding:7px;background:#dfeefc;border-radius:7px}
+.treeHead>i{justify-content:center;color:#6887a5}
+.count{background:#e2ebf4;color:#405d79;min-width:23px;text-align:center;border-radius:6px;padding:2px 6px;font:600 13px/1.35 var(--mono)}
+#rows{padding:8px 10px 12px;flex:1}
+.pair,.group{position:relative;text-align:left;width:100%;font-size:14px;white-space:normal;overflow-wrap:anywhere;border-radius:6px;padding:0 11px;min-height:39px;font-weight:400}
+.group{min-height:39px;margin-top:4px;font-weight:650}
+.folder{gap:7px}
+.folder svg:first-child{width:14px;color:#476585}
+.folder svg:nth-child(2){color:#396c9e;fill:#dcecfb}
+.folder small{font-size:12px;color:var(--muted);font-weight:500}
+.group[aria-expanded=false] .folder svg:first-child{transform:rotate(-90deg)}
+.pair:focus-visible,.group:focus-visible{outline-offset:-2px}
+.node{position:relative;min-width:0;padding:7px 4px 7px 38px;gap:10px;align-self:stretch}
+.node:before{content:"";position:absolute;width:12px;height:50%;top:0;left:16px;border-bottom:1px solid #b3cbdf;border-left:1px solid #b3cbdf}
+.node:after{content:"";position:absolute;left:16px;top:50%;height:calc(50% + 2px);border-left:1px solid #b3cbdf}
+.pair:not(:has(+.pair)) .node:after{display:none}
+.route{font:14px/1.4 var(--mono);letter-spacing:-.3px;min-width:0}
+.method{display:inline-flex;flex:none;justify-content:center;align-items:center;min-width:51px;padding:3px 5px;background:#eeebff;color:#593daf;border-radius:4px;font:700 12px/1.3 var(--mono)}
+.GET{color:#086752;background:#e1f5ee}
+.POST{color:#104f9c;background:#deeaff}
+.DELETE{color:#a22e40;background:#ffeaed}
+.PATCH{color:#894509;background:#fff0d8}
+.missing{color:#71869c}
+.edit,.bodyLabel span{display:inline-flex;color:var(--pink)}
+.edit svg,.bodyLabel span svg{width:14px;height:14px}
+.drop .node{text-decoration:line-through}
+.pair[aria-pressed=true]{background:#e8f2ff;border:1px solid #8bb7ea;box-shadow:inset 3px 0 #1f62b9;color:#123d77}
+.pair:hover,.group:hover{background:#eff6fd}
+.connector{display:flex;justify-content:center;position:relative;height:100%;align-items:center}
+.connector:before{content:"";position:absolute;top:-2px;bottom:-1px;border-left:1px dashed #c4d6e7}
+.mark{display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:5px;color:var(--tone);background:var(--tint);z-index:1}
+.mark svg{width:14px;height:14px;stroke-width:2.5}
+.changed{--tone:#ab1663;--tint:#fce3f0}
+.added{--tone:#026c56;--tint:#dcf6ec}
+.removed,.conflict{--tone:#a14219;--tint:#ffe9db}
+.same,.held{--tone:#4b637a;--tint:#eaf0f6}
+.treeFoot{border-top:1px solid var(--rule);padding:13px 22px;color:var(--muted);font-size:13px}
+.treeFoot svg{color:var(--pink);width:15px}
+#detail{padding:21px;overflow-wrap:anywhere}
+h2{font-size:19px;line-height:1.3;letter-spacing:-.35px}
+.badge{padding:4px 9px;gap:3px;white-space:nowrap;border-radius:5px;background:var(--tint);color:var(--tone);font-size:12px;font-weight:650}
+.endpoint{margin:13px 0}
+.match{color:var(--muted);font-size:13px;gap:5px}
+.match b{font:13px var(--mono);color:var(--blue)}
+.match svg,.tip svg{width:16px;height:16px}
+table{margin:20px 0;width:100%;table-layout:fixed;border-spacing:0;font-size:12px;color:var(--muted);text-align:left;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+th,td{padding:9px 6px;vertical-align:middle}
+th:first-child{width:27%;padding-left:10px}
+thead{background:var(--wash)}
+th{font-weight:600}
+tbody th,td{border-top:1px solid var(--rule);color:var(--ink);font-size:13px}
+th small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+td code{font-size:13px}
+td.delta{color:var(--pink)}
+td.final{color:var(--blue);background:#f4f9ff}
+h3{font-size:14px;margin:19px 0 10px;font-weight:650}
+.bodies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.bodyLabel{font-size:12px;font-weight:600;color:#496581;gap:6px;margin:0 0 6px}
+.bodyLabel span{gap:4px}
+.bodies pre,.bodyResult{white-space:pre-wrap;border-radius:6px;background:var(--wash);font-size:13px;padding:10px;max-height:210px;overflow:auto}
+.bodies pre{background:#162f4b;color:#e1f1ff;line-height:1.58}
+.bodyResult{margin-top:9px;color:var(--muted);font-size:12px;max-height:100px}
+.bodyResult code{color:#1a4e83;font-size:13px;display:block}
+.decision{border-top:1px solid var(--rule);margin-top:19px;padding-top:16px}
+.decision label{font-weight:600;font-size:13px;flex-wrap:wrap;gap:7px}
+.tip{font-size:13px;margin-top:12px;color:#146652;gap:6px}
+footer{font-size:12px;color:#526a82;padding:18px 2px 25px}
+footer svg{width:14px}
+.empty{display:flex;flex-direction:column;align-items:center;gap:16px;padding:60px 20px;color:var(--muted);text-align:center}
+.empty svg{width:28px;height:28px}
+#conflict,#issue{background:#fff2df;color:#893c0b;padding:12px;border:1px solid #e1ab7c;border-radius:7px;margin:10px 0}
+#hold{vertical-align:middle;width:18px;height:18px;margin-right:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog{width:min(1050px,94vw);max-height:92vh;max-width:94vw;padding:0;background:white;color:var(--ink);border:1px solid #bdd1e4;border-radius:14px;box-shadow:0 22px 90px #051b3455}
+dialog::backdrop{background:#0b233f80;backdrop-filter:blur(2px)}
+.dialogHead{padding:16px 24px;background:#f5f9fe;border-bottom:1px solid var(--line)}
+.dialogHead button{padding:7px;color:#385472}
+.inner{padding:20px 24px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.field{margin:18px 0 9px;font-size:14px;flex-wrap:wrap}
+.field label{font-weight:600}
+.field button{min-height:31px;padding:5px 10px;font-size:13px}
+textarea{resize:vertical;display:block;width:100%;height:39vh;padding:14px;min-height:130px;background:#f8fbfe;white-space:pre-wrap}
+.dialogFoot{padding:14px 24px 19px}
+#compare{margin-left:auto}
+#guideBox{width:580px}
+.guide{padding:5px 28px 20px}
+.guide code{display:block;padding:10px;background:var(--wash);margin:12px 0}
+p{color:var(--muted);line-height:1.6}
+#detail p{margin-top:16px}
+.exportGrid{display:grid;grid-template-columns:minmax(0,1fr) 315px}
+.codeBox{background:#10273f;color:#d4ecff;min-width:0;display:flex;flex-direction:column}
+.codeHead{background:#173451;padding:14px 24px;color:#c1e1ff;font:14px var(--mono)}
+#length{margin-left:auto;font-size:12px}
+#output{margin:0;white-space:pre-wrap;overflow:auto;padding:19px 24px;line-height:1.63;flex:1;height:55vh;max-height:64vh;min-height:300px;scrollbar-color:#547395 #132c47}
+.receipt{padding:22px 24px}
+#resultTitle{font-size:16px;font-weight:600}
+#resultTitle b{font-size:26px;font-weight:650}
+#resultTitle div div{font-size:13px;font-weight:400;color:var(--muted)}
+.seal{display:grid;place-items:center;width:50px;height:50px;background:#e5f1ff;color:#18589c;border-radius:12px}
+.seal svg{width:28px;height:28px}
+#breakdown{padding:12px 0;margin:18px 0;border-block:1px solid var(--rule)}
+#breakdown div{padding:5px 0;font-size:14px}
+.receipt p,#saved{font-size:13px;color:#49637b;margin:12px 0}
+.receipt button{width:100%;margin-top:8px;min-height:41px}
+#saved{color:#046151}
+@media(min-width:1450px){.pair{min-height:43px}.route{font-size:15px}}
+@media(max-width:1280px){
+ .wrap{width:96%}.board{gap:12px;grid-template-columns:minmax(0,1.85fr) minmax(360px,1fr)}
+ #detail{padding:17px}.node{padding-left:25px;gap:6px}.node:before,.node:after{left:10px}
+ .route{font-size:13px}.treeHead,.pair,.group{grid-template-columns:minmax(0,1fr) 33px minmax(0,1fr)}
+ .search{width:175px}.global{margin:0}.toolbar{gap:8px}.decision select{padding-right:10px}
+}
+@media(max-width:1120px){
+ .board{grid-template-columns:1fr}.wrap{width:94%}.project{flex-wrap:wrap}.global{margin-left:auto}
+ #detail{padding:22px}.trees{min-height:300px}#filters{order:3;width:100%;justify-content:flex-start}
+ .search{margin:0;width:35%}.flow{flex-wrap:wrap}.toolbar{gap:12px}
+ .route{font-size:14px}.join{width:14px}.projectName{flex-wrap:wrap}.treeHead{padding:0 20px}
+}
+@media(max-width:850px){
+ .offline,.global>span{display:none}.tools{gap:5px}.languages button{padding-inline:7px}
+ .inputs,.exportGrid{grid-template-columns:1fr}.dialogFoot,.top,.languages,nav{flex-wrap:wrap}
+ .top{padding:8px 0}.join{width:8px}.project{padding:16px 0}.projectName{gap:8px}
+ .route{font-size:13px}.method{min-width:42px;font-size:11px;padding:3px}.node{padding-left:21px}
+ .pair,.group{padding:0 5px}.treeHead{padding:0 15px}.treeHead div{flex-wrap:wrap}
+ .treeHead{font-size:14px}#filters button{padding-inline:7px}.current,nav button{padding-inline:9px}
+}
+
+.dialogHead .languages{margin-left:auto;background:#d9e6f3;border:1px solid #c1d4e4}
+.dialogHead .languages button{color:#345777}
+.dialogHead .languages button[aria-pressed=true]{background:white;color:#154b8a;box-shadow:0 1px 4px #213f5a21}
+.dialogHead{flex-wrap:wrap}
+@media(min-width:1281px) and (max-width:1450px){
+ .pair{min-height:42px}
+ #detail{padding:18px 21px}
+ #detail h3{margin:14px 0 8px}
+ #detail table{margin:15px 0}
+ .decision{margin-top:14px;padding-top:13px}
+ .endpoint{margin:11px 0}
+}
+#rows{overflow:auto;max-height:max(555px,60vh);scrollbar-color:#a7c0d9 transparent;scrollbar-width:thin}
+@media(max-width:1120px){#rows{max-height:52vh}}</style>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <rect x="1" y="1" width="62" height="62" rx="15" fill="#113965"/>
+ <path d="M32 5 55 18v9L32 14 16 23l16 9 9-5 8 5-17 10L8 28V19Z" fill="#ade5ff"/>
+ <path d="m32 59-23-13v-9l23 13 16-9-16-9-9 5-8-5 17-10 24 14v9Z" fill="#52abff"/>
+ <path d="m32 22 9 5-9 5-9-5Z" fill="#ff70b9"/>
+</svg></span>LXSpecSpindle</div>
+  <div class="tools">
+   <span class="offline"><i data-i="shield"></i><span data-t="offline"></span></span>
+   <button id="guide"><i data-i="help"></i><span data-t="guide"></span></button>
+   <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="project">
+  <div><div class="projectName"><h1 id="title"></h1><span id="sample" data-t="sample"></span></div>
+   <div class="flow"><span id="version"></span><i data-i="right"></i>Postman Collection v2.1</div>
+  </div>
+  <nav>
+   <button id="load"><i data-i="open"></i><span data-t="load"></span></button>
+   <span class="join"></span><span class="current" aria-current="step"><i data-i="compare"></i><span data-t="review"></span></span><span class="join"></span>
+   <button id="preview" class="primary"><span data-t="preview"></span><i data-i="right"></i></button>
+  </nav>
+ </div>
+ <div id="conflict" hidden><label><input type="checkbox" id="hold"><span data-t="hold"></span></label></div>
+ <div class="toolbar">
+  <div id="filters"></div>
+  <label class="search"><i data-i="search"></i><input id="search" type="search" spellcheck="false"></label>
+  <label class="global"><span data-t="strategy"></span><select id="strategy"></select></label>
+ </div>
+ <div class="board">
+  <section class="trees surface" aria-labelledby="treeLabel">
+   <h2 class="sr" id="treeLabel" data-t="review"></h2>
+   <div class="treeHead">
+    <div><i data-i="stack"></i><span data-t="original"></span><span id="nOld" class="count"></span></div>
+    <i data-i="right"></i>
+    <div><i data-i="file"></i><span data-t="incoming"></span><span id="nNew" class="count"></span></div>
+   </div>
+   <div id="rows"></div>
+   <div class="treeFoot"><span id="summary"></span><span id="hand"></span></div>
+  </section>
+  <section id="detail" class="surface" aria-label="Request"></section>
+ </div>
+ <footer><span><i data-i="lock"></i><span data-t="privacy"></span></span><span>LXSpecSpindle · 0.1.0</span></footer>
+</main>
+<dialog id="importBox" aria-labelledby="importTitle">
+ <div class="dialogHead"><h2 id="importTitle" data-t="load"></h2><button class="x" data-i="close"></button></div>
+ <div class="inner">
+  <p data-t="inputHelp"></p>
+  <div class="inputs">
+   <div><div class="field"><label for="spec" data-t="spec"></label><button id="specOpen" data-t="choose"></button><input id="specFile" hidden type="file" accept=".json,application/json"></div><textarea id="spec" spellcheck="false"></textarea></div>
+   <div><div class="field"><label for="base" data-t="base"></label><button id="baseOpen" data-t="choose"></button><input id="baseFile" hidden type="file" accept=".json,application/json"></div><textarea id="base" spellcheck="false"></textarea></div>
+  </div>
+  <div role="alert" id="issue" hidden></div>
+ </div>
+ <div class="dialogFoot"><button id="demo" data-t="demo"></button><button id="clear" data-t="clear"></button><button id="compare" class="primary"><span data-t="compare"></span><i data-i="right"></i></button></div>
+</dialog>
+<dialog id="exportBox" aria-labelledby="exportTitle">
+ <div class="dialogHead"><h2 id="exportTitle" data-t="preview"></h2><button class="x" data-i="close"></button></div>
+ <div class="exportGrid">
+  <div class="codeBox">
+   <div class="codeHead"><i data-i="braces"></i> collection.json <span id="length"></span></div>
+   <pre id="output" tabindex="0"></pre>
+  </div>
+  <div class="receipt">
+   <div id="resultTitle"></div>
+   <div id="breakdown"></div>
+   <p data-t="exportHelp"></p>
+   <button id="download" class="primary"><i data-i="save"></i><span data-t="download"></span></button>
+   <button id="savePlan"><i data-i="save"></i><span data-t="plan"></span></button>
+   <p data-t="planHelp"></p>
+   <div id="saved" role="status"></div>
+  </div>
+ </div>
+</dialog>
+<dialog id="guideBox" aria-labelledby="guideTitle">
+ <div class="dialogHead"><h2 id="guideTitle" data-t="guide"></h2><button class="x" data-i="close"></button></div>
+ <div class="inner guide"><h3 data-t="load"></h3><p data-t="g1"></p><h3 data-t="review"></h3><p data-t="g2"></p><h3 data-t="preview"></h3><p data-t="g3"></p><code>node main.cjs --spec api.json --base local.json --plan plan.json --out result.json</code><p data-t="g4"></p></div>
+</dialog>
+<div id="live" class="sr" role="status"></div>
+<script>'use strict'
+// The same engine runs in the browser and in the command-line adapter.
+const Spindle = (() => {
+ const maxBytes=8*1024*1024, methods='get put post delete options head patch trace'.split(' ')
+ const schema='https://schema.getpostman.com/json/collection/v2.1.0/collection.json'
+ const marker='LXSpecSpindle/1 '
+ const object=x=>x!==null && typeof x==='object' && !Array.isArray(x)
+ const own=(x,k)=>Object.hasOwn(x,k)
+ const fail=code=>{throw new Error(code)}
+ const need=(ok,code='SPEC')=>{if(!ok)fail(code)}
+ const size=s=>new TextEncoder().encode(s).length
+ const print=x=>JSON.stringify(x,null,2)+'\n'
+ const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+ function parse(s){
+  need(typeof s==='string' && size(s)<=maxBytes,'LIMIT')
+  try{return JSON.parse(s.replace(/^\uFEFF/,''))}catch{fail('JSON')}
+ }
+ function guard(root,refs){
+  const done=new WeakSet(), active=new WeakSet(), cache=new Map()
+  let visits=0, work=0
+  function target(ref){
+   if(cache.has(ref))return cache.get(ref)
+   need(typeof ref==='string' && ref.startsWith('#'),'EXTERNAL')
+   let path
+   try{path=decodeURIComponent(ref.slice(1))}catch{fail('POINTER')}
+   need(!path || path.startsWith('/'),'POINTER')
+   let node=root
+   for(const part of path.split('/').slice(1)){
+    need(!/~(?![01])/.test(part),'POINTER')
+    const k=part.replace(/~1/g,'/').replace(/~0/g,'~')
+    need(node!==null && typeof node==='object' && own(node,k) &&
+      (!Array.isArray(node)||/^(0|[1-9]\d*)$/.test(k)),'POINTER')
+    node=node[k]
+   }
+   need(object(node),'POINTER')
+   cache.set(ref,node)
+   return node
+  }
+  function visit(node,depth){
+   need(++visits<=180000 && depth<=64,'LIMIT')
+   if(typeof node==='number')need(Number.isFinite(node),'JSON')
+   if(!node || typeof node!=='object')return
+   need(!active.has(node),'CYCLE')
+   if(done.has(node))return
+   active.add(node)
+   if(refs && own(node,'$ref'))visit(target(node.$ref),depth+1)
+   for(const v of Object.values(node))visit(v,depth+1)
+   active.delete(node)
+   done.add(node)
+  }
+  visit(root,0)
+  function resolve(node){
+   for(let i=0;object(node)&&own(node,'$ref');i++){
+    need(i<64,'LIMIT')
+    node=target(node.$ref)
+   }
+   need(object(node))
+   need(++work<=40000,'LIMIT')
+   return node
+  }
+  return resolve
+ }
+ // Inputs are synthetic only. Reserve risky names and suppress common credential shapes.
+ const risky=/pass(word|phrase|wd|code)|^pass$|secret|token|auth|api[-_ ]?key|private[-_ ]?key|cookie|session|credential|signature|access[-_ ]?key|bearer|^key$|^pin$|^pwd$/i
+ const dangerous=/\{\{|\}\}|(?:bearer|basic)\s+\S+|(?:https?|file):\/\/|-----BEGIN|(?:pass(?:word)?|secret|token|key)\s*[:=]|[\u0000-\u0008\u000b\u000c\u000e-\u001f]/i
+ const literal={test:s=>dangerous.test(s)||/[A-Za-z0-9_+/=-]{32,}/.test(s)}
+ const questionable=s=>dangerous.test(s)||s.split('/').some(v=>v.length>=32&&/\d/.test(v)&&/[A-Za-z]/.test(v)&&/^[a-zA-Z0-9_+=-]+$/.test(v))
+ function clean(value,name='',depth=0){
+  need(depth<48,'LIMIT')
+  if(risky.test(name))return '[redacted]'
+  if(typeof value==='string')return literal.test(value)?'[redacted]':value
+  if(Array.isArray(value))return value.map(v=>clean(v,'',depth+1))
+  if(object(value))return Object.fromEntries(Object.entries(value).map(([k,v])=>{
+   need(!questionable(k),'UNSAFE')
+   return [k,clean(v,k,depth+1)]
+  }))
+  return value
+ }
+ function label(s){
+  need(typeof s==='string' && s.length>0 && s.length<=180 && !questionable(s) && !/[\r\n\t]/.test(s),'UNSAFE')
+  return s
+ }
+ function route(method,path,id,data){
+  need(typeof path==='string' && /^\/(?!\/)/.test(path) && path.length<=1024 &&
+    !/[\s?#\\\u0000-\u001f]/.test(path) && !questionable(path) &&
+    !/[{}]/.test(path.replace(/\{[\w.-]+\}/g,'')),'PATH')
+  need(methods.includes(method.toLowerCase()),'BASE')
+  if(id)label(id)
+  return {key:method+' '+path,method,path,id,data}
+ }
+ const names=path=>[...new Set(Array.from(path.matchAll(/\{([\w.-]+)\}/g),m=>m[1]))]
+ const valueText=v=>typeof v==='string'?v:JSON.stringify(v)
+ function parameters(entries){
+  return Object.fromEntries(entries.map(([k,v])=>[label(k),valueText(clean(v,k))]))
+ }
+ function extract(doc){
+  need(object(doc) && typeof doc.openapi==='string' && /^3\.[01]\.\d+$/.test(doc.openapi),'VERSION')
+  need(object(doc.paths))
+  const deref=guard(doc,true),ops=[]
+  let budget=0
+  function meter(v){budget+=JSON.stringify(v).length;need(budget<=maxBytes,'LIMIT');return v}
+  function sample(raw,depth=0){
+   need(depth<=32,'LIMIT')
+   const s=deref(raw)
+   if(s.format==='password'||s.writeOnly)return '[redacted]'
+   for(const k of ['example','default'])if(own(s,k))return meter(s[k])
+   for(const k of ['examples','enum'])if(Array.isArray(s[k])&&s[k].length)return meter(s[k][0])
+
+   const type=Array.isArray(s.type)?s.type[0]:s.type
+   if(type==='object'||s.properties){
+    const pairs=[]
+    for(const [k,v] of Object.entries(s.properties||{})){
+     if(!deref(v).readOnly)pairs.push([meter(k),sample(v,depth+1)])
+    }
+    return Object.fromEntries(pairs)
+   }
+   if(type==='array')return s.items?[sample(s.items,depth+1)]:[]
+   if(type==='boolean')return false
+   if(type==='number'||type==='integer')return 0
+   if(type==='null')return null
+   return ''
+  }
+  function example(x,fallback){
+   if(own(x,'example'))return meter(x.example)
+   if(object(x.examples))for(const e of Object.values(x.examples)){
+    const v=deref(e)
+    need(!own(v,'externalValue'),'EXTERNAL')
+    if(own(v,'value'))return meter(v.value)
+   }
+   return x.schema?sample(x.schema):fallback
+  }
+  for(const [path,value] of Object.entries(doc.paths)){
+   if(path.startsWith('x-'))continue
+   need(path.startsWith('/'),'PATH')
+   const item=deref(value)
+   for(const m of methods){
+    if(!own(item,m))continue
+    need(ops.length<1000,'LIMIT')
+    const op=deref(item[m]),params=new Map()
+    for(const owner of [item,op]){
+     if(!own(owner,'parameters'))continue
+     need(Array.isArray(owner.parameters))
+     const seen=new Set()
+     for(const raw of owner.parameters){
+      const v=deref(raw)
+      if(!['path','query'].includes(v.in))continue
+      const k=v.in+':'+label(v.name)
+      need(!seen.has(k));seen.add(k);params.set(k,v)
+     }
+    }
+    const query=[],vars=[]
+    for(const v of params.values()){
+     if(v.in==='query')query.push([v.name,example(v,'')])
+    }
+    for(const key of names(path)){
+     const p=params.get('path:'+key)
+     vars.push([key,p?example(p,''): ''])
+    }
+    const data={vars:parameters(vars),query:parameters(query)}
+    if(own(op,'requestBody')){
+     const media=deref(op.requestBody).content
+     need(object(media),'MEDIA')
+     const kind=Object.keys(media).find(k=>/^application\/json$/i.test(k))||
+      Object.keys(media).find(k=>/^application\/[\w.-]+\+json$/i.test(k))
+     need(kind,'MEDIA')
+     data.body=clean(example(deref(media[kind]),{}))
+     data.media=kind
+    }
+    if(own(op,'operationId'))label(op.operationId)
+    ops.push(meter(route(m.toUpperCase(),path,op.operationId||'',data)))
+   }
+  }
+  return ops
+ }
+ function asItem(op){
+  const {id,path,method,key,data,base}=op
+  const pathText=path.replace(/\{([\w.-]+)\}/g,':$1')
+  const pairs=o=>Object.entries(o).map(([key,value])=>({key,value}))
+  const query=pairs(data.query),variable=pairs(data.vars)
+  const suffix=query.map(({key,value})=>encodeURIComponent(key)+'='+encodeURIComponent(value)).join('&')
+  const url={raw:'{{baseUrl}}'+pathText+(suffix?'?'+suffix:''),host:['{{baseUrl}}'],path:pathText.slice(1).split('/'),query,variable}
+  const request={method,url,description:marker+JSON.stringify({id,path,base:base||data})}
+  if(own(data,'body')){
+   request.header=[{key:'Content-Type',value:data.media||'application/json'}]
+   request.body={mode:'raw',raw:JSON.stringify(data.body,null,2),options:{raw:{language:'json'}}}
+  }
+  return {name:id||key,request}
+ }
+ function collection(ops){
+  need(ops.length<=1000,'LIMIT')
+  const result={info:{name:'LXSpecSpindle',schema},variable:[{key:'baseUrl',value:'https://example.invalid'}],item:ops.map(asItem)}
+  need(size(print(result))<=maxBytes,'LIMIT')
+  return result
+ }
+function readBase(input){
+  if(input===undefined)return []
+  need(object(input)&&Array.isArray(input.item),'BASE')
+  guard(input,false)
+  const ops=[]
+  function pairs(list=[]){
+   need(Array.isArray(list),'BASE')
+   const result=parameters(list.map(p=>{
+    need(object(p)&&typeof p.key==='string'&&!p.disabled,'BASE')
+    return [p.key,p.value??'']
+   }))
+   need(Object.keys(result).length===list.length,'BASE')
+   return result
+  }
+  function walk(list){
+   for(const item of list){
+    need(object(item),'BASE')
+    if(Array.isArray(item.item)&&!item.request){walk(item.item);continue}
+    need(ops.length<1000,'LIMIT')
+    const r=item.request
+    need(object(r)&&typeof r.method==='string'&&(object(r.url)||typeof r.url==='string'),'BASE')
+    const url=object(r.url)?r.url:{raw:r.url}
+    const [raw,search]=(typeof url.raw==='string'?url.raw:'').split('?')
+    let path
+    if(Array.isArray(url.path)){
+     need(url.path.every(s=>typeof s==='string'),'BASE')
+     path='/'+url.path.join('/')
+    }else if(typeof url.path==='string')path='/'+url.path.replace(/^\//,'')
+    else path=raw.replace(/^(?:https?:\/\/[^/]+|\{\{[\w.-]+\}\})/i,'')
+    const rendered=path
+    path=path.replace(/:([\w.-]+)/g,'{$1}')
+    const query=url.query??Array.from(new URLSearchParams(search||''),([key,value])=>({key,value}))
+    const data={vars:pairs(url.variable),query:pairs(query)}
+    if(r.body!=null){
+     need(object(r.body)&&r.body.mode==='raw'&&typeof r.body.raw==='string','BASE')
+     let v
+     try{v=parse(r.body.raw)}catch{fail('BASE')}
+     guard(v,false)
+     data.body=clean(v)
+     const type=Array.isArray(r.header)?r.header.find(h=>h?.key?.toLowerCase?.()==='content-type')?.value:null
+     data.media=typeof type==='string'&&/^application\/(?:[\w.-]+\+)?json$/i.test(type)?type:'application/json'
+    }
+    const desc=object(r.description)?r.description.content:r.description
+    let id='',base
+    if(typeof desc==='string' && desc.startsWith(marker)){
+     const meta=parse(desc.slice(marker.length))
+     guard(meta,false)
+     need(object(meta)&&typeof meta.id==='string'&&object(meta.base)&&object(meta.base.query)&&object(meta.base.vars),'BASE')
+     id=meta.id
+     if(typeof meta.path==='string' && meta.path.replace(/\{([\w.-]+)\}/g,':$1')===rendered)path=meta.path
+     const b=meta.base
+     base={vars:parameters(Object.entries(b.vars)),query:parameters(Object.entries(b.query))}
+     if(own(b,'body')){
+      base.body=clean(b.body)
+      base.media=typeof b.media==='string'&&/^application\/(?:[\w.-]+\+)?json$/i.test(b.media)?b.media:'application/json'
+     }
+    }
+    const op=route(r.method.toUpperCase(),path,id,data)
+    // An unmarked collection has no known upstream values.
+    ops.push({...op,base:base||{vars:{},query:{}}})
+   }
+  }
+  walk(input.item)
+  return ops
+ }
+ function reconcile(next,old,policy){
+  const result=structuredClone(next.data), manual=[]
+  for(const group of ['vars','query']){
+   const fresh=new Map(Object.entries(result[group]))
+   for(const [name,value] of Object.entries(old.data[group])){
+    const changed=!own(old.base[group],name)||old.base[group][name]!==value
+    if(changed)manual.push(group+'.'+name)
+    if(group==='vars'&&!fresh.has(name))continue
+    if(policy==='local'||(policy==='smart'&&changed))fresh.set(name,value)
+   }
+   if(group==='query')for(const name of Object.keys(old.base.query)){
+    if(!own(old.data.query,name)){
+     manual.push('query.'+name)
+     if(policy!=='spec')fresh.delete(name)
+    }
+   }
+   result[group]=Object.fromEntries(fresh)
+  }
+  const edited=!same(old.data.body,old.base.body)
+  if(edited)manual.push('body')
+  if(policy==='local'||(policy==='smart'&&edited)){
+   if(own(old.data,'body')){
+    result.body=old.data.body
+    result.media=next.data.media||old.data.media
+   }else if(edited){
+    delete result.body;delete result.media
+   }
+  }
+  return {result,manual}
+ }
+ function review(doc,input,plan={}){
+  need(object(plan)&&Object.keys(plan).every(k=>['choices','strategy','hold'].includes(k)),'PLAN')
+  const {strategy='smart',choices={},hold=false}=plan
+  const modes=['smart','local','spec']
+  need(modes.includes(strategy)&&object(choices)&&typeof hold==='boolean','PLAN')
+  const next=extract(doc),prior=readBase(input),rows=[],out=[],allowed=new Set()
+  // Index both ways before selecting anything. A second claimant taints the whole pairing.
+  function index(list,field){
+   const map=new Map()
+   for(const op of list)if(op[field]){
+    if(!map.has(op[field]))map.set(op[field],[])
+    map.get(op[field]).push(op)
+   }
+   return map
+  }
+  const ids=index(prior,'id'),keys=index(prior,'key'),newIds=index(next,'id')
+  const claims=new Map(),collisions=new Set()
+  const candidates=next.map(op=>{
+   const set=new Set([...(ids.get(op.id)||[]),...(keys.get(op.key)||[])])
+   if(set.size>1 || newIds.get(op.id)?.length>1)collisions.add(op)
+   for(const old of set){
+    if(claims.has(old)){collisions.add(op);collisions.add(claims.get(old))}
+    claims.set(old,op)
+   }
+   return [...set]
+  })
+  const taken=new Set()
+  next.forEach((op,i)=>{
+   const hits=candidates[i],old=hits[0],key=op.key
+   if(collisions.has(op)){
+    rows.push({key,status:'conflict',next:op,candidates:hits.map(x=>x.key),manual:[]})
+    return
+   }
+   if(!old){
+    rows.push({key,status:'added',next:op,result:op,manual:[]})
+    out.push(op);return
+   }
+   taken.add(old)
+   const policy=own(choices,key)?choices[key]:strategy
+   need(modes.includes(policy),'PLAN');allowed.add(key)
+   const {result:data,manual}=reconcile(op,old,policy)
+   const result={...op,data,base:op.data}
+   const status=old.id===op.id&&old.key===key&&same(old.base,op.data)&&!manual.length?'same':'changed'
+   const match=old.id&&op.id===old.id?'id':'route'
+   rows.push({key,status,old,next:op,result,match,manual,policy})
+   out.push(result)
+  })
+  for(const old of prior){
+   if(taken.has(old))continue
+   const key=old.key,locked=claims.has(old)||keys.get(key).length>1
+   const policy=locked?'keep':own(choices,key)?choices[key]:'keep'
+   if(!locked)allowed.add(key)
+   need(['keep','drop'].includes(policy),'PLAN')
+   if(policy==='keep')out.push(old)
+   rows.push({key,status:locked?'held':'removed',old,result:policy==='keep'?old:null,policy,manual:[]})
+  }
+  need(Object.keys(choices).every(k=>allowed.has(k)),'PLAN')
+  const conflicts=collisions.size
+  return {rows,conflicts,collection:conflicts&&!hold?null:collection(out)}
+ }
+ return {review,parse,print,maxBytes}
+})()
+if(typeof module!=='undefined')module.exports=Spindle
+;
+'use strict'
+function message(code,lang){
+ const errors={
+  JSON:['Invalid JSON. Check commas, quotes and brackets.','JSON 无效，请检查逗号、引号和括号。'],
+  SPEC:['Check paths, operations and parameter arrays in the specification.','请检查规范中的路径、操作与参数数组。'],
+  VERSION:['Use an OpenAPI 3.0.x or 3.1.x JSON document with paths.','请使用含 paths 的 OpenAPI 3.0.x 或 3.1.x JSON。'],
+  BASE:['Check collection items, unique enabled parameters and raw JSON bodies.','请检查集合条目、参数名唯一性及启用状态和 raw JSON 请求体。'],
+  PLAN:['Invalid plan. Check the routes and choices against this comparison.','合并方案无效，请核对本次比较的路径和策略。'],
+  UNSAFE:['Remove unsafe or empty identifiers and template expressions.','请去除不安全或空白标识符及模板表达式。'],
+  MEDIA:['Only application/json and application/*+json bodies are supported.','请求体只支持 application/json 和 application/*+json。'],
+  PATH:['Use /paths with {name} variables and separate query parameters.','请使用 / 开头的路径和 {name} 变量，查询参数须单独定义。'],
+  POINTER:['Check the local JSON pointer and its ~0 and ~1 escapes.','请检查本地 JSON 指针和 ~0、~1 转义。'],
+  EXTERNAL:['External references are blocked. Inline the referenced data.','已拒绝外部引用，请把引用内容放入本地规范。'],
+  CYCLE:['Circular reference. Break the loop before importing.','发现循环引用，请解除循环后再导入。'],
+  LIMIT:['Reduce the size or complexity. Limit 8 MiB per file and 1,000 operations.','请减小文件或降低复杂度。每份文件上限 8 MiB，最多 1,000 个操作。'],
+  CONFLICT:['Resolve conflicts or use --hold-conflicts to skip ambiguous imports.','请解决冲突或用 --hold-conflicts 跳过歧义导入。'],
+  ARGS:['Invalid arguments. See --help.','参数无效，请查看 --help。'],
+  WRITE:['Cannot create output. Choose a new writable file.','无法创建输出，请换用可写的新文件名。'],
+  READ:['Cannot read file. Choose a local UTF-8 JSON file.','无法读取，请选择本地 UTF-8 JSON 文件。']
+ }
+ return (Object.hasOwn(errors,code)?errors[code]:errors.SPEC)[lang==='zh-CN'?1:0]
+}
+if(typeof module!=='undefined')module.exports=message
+;
+'use strict'
+function demo(engine){
+ const query=(name,example)=>({name,in:'query',example})
+ const operation=(operationId,...parameters)=>({operationId,parameters})
+ const id={name:'id',in:'path',required:true,example:'M-07'}
+ const scan=(band,passes)=>({...operation('scheduleScan',id,query('priority','normal')),
+  requestBody:{content:{'application/json':{example:{band,passes,notify:false}}}}})
+ const original={openapi:'3.1.0',info:{title:'Orbital Survey',version:'1.2'},paths:{
+  '/missions':{get:operation('listMissions',query('limit',12))},
+  '/missions/{id}':{get:operation('getMission',id)},
+  '/missions/{id}/scans':{post:scan('green',1)},
+  '/stations':{get:operation('listStations')},
+  '/stations/{id}':{patch:operation('updateStation',id,query('active',false))},
+  '/signals':{get:operation('listSignals')},
+  '/signals/archive':{delete:operation('clearArchive')}
+ }}
+ const base=engine.review(original).collection
+ base.info.name='Orbital Survey'
+ base.item[2].request.body.raw=JSON.stringify({band:'infrared',passes:6,notify:true},null,2)
+ const spec=structuredClone(original)
+ spec.info.version='1.3'
+ spec.paths['/missions'].get.parameters[0].example=25
+ spec.paths['/missions/{id}/scans'].post=scan('blue',3)
+ spec.paths['/missions/{id}/scans'].post.parameters[1].example='high'
+ spec.paths['/missions/{id}/scans'].get=operation('listScans',id)
+ spec.paths['/stations/{id}'].patch.parameters[1].example=true
+ spec.paths['/signals/{id}']={get:operation('getSignal',id)}
+ delete spec.paths['/signals/archive']
+ return {spec,base}
+}
+if(typeof module!=='undefined')module.exports=demo
+;
+'use strict'
+const $=id=>document.getElementById(id)
+const strings={
+ offline:['Offline','离线运行'],guide:['Guide','使用指南'],sample:['Sample','示例'],load:['Import JSON','导入 JSON'],review:['Review changes','核对变更'],preview:['Preview & export','预览并导出'],
+ hold:['Skip all conflicting operations and retain their original requests. Otherwise, correct the inputs to export.','跳过所有冲突操作并保留对应的旧请求。也可以先修正输入再导出。'],
+ strategy:['Merge strategy','合并策略'],original:['Local collection','本地集合'],incoming:['Incoming spec','新规范'],privacy:['Files stay on this device. No requests are sent.','文件仅在本机处理，不发送任何请求。'],
+ inputHelp:['Paste synthetic JSON or select local files up to 8 MiB each. Leave the collection blank for a first import. Comparing resets merge choices.','粘贴合成 JSON，或选择本地文件，每份上限 8 MiB。首次导入时旧集合留空。重新比较会重置合并选择。'],
+ spec:['OpenAPI 3.0 / 3.1','OpenAPI 3.0 / 3.1'],base:['Collection v2.1 · optional','集合 v2.1 · 可选'],choose:['Choose file','选择文件'],demo:['Load sample','加载示例'],clear:['Clear inputs','清空输入'],compare:['Compare','开始比较'],
+ exportHelp:['The base URL is example.invalid. Check examples before use. This file excludes auth, scripts and saved responses.','基础地址为 example.invalid。使用前请核对样例。集合不含认证、脚本和保存的响应。'],
+ download:['Download collection','下载集合'],plan:['Save merge plan','保存合并方案'],planHelp:['Replay plan.json with the same inputs using the CLI.','在命令行用相同输入和 plan.json 重放合并。'],
+ g1:['Use synthetic OpenAPI 3.0.x or 3.1.x JSON only. The importer reads paths, path and query parameters and one JSON body example per operation. Use only local, non-circular references. Never enter credentials.','请仅使用合成的 OpenAPI 3.0.x 或 3.1.x JSON。读取路径、路径与查询参数，以及每个操作的一份 JSON 请求体样例。只能用无循环的局部引用。切勿输入凭据。'],
+ g2:['Start with Import JSON. Select a row to compare. A unique operationId or exact method and path links requests. Smart keeps edited values and updates the rest. Local prefers existing examples. Spec replaces them. Row choices override the global strategy. Old-only requests stay unless you select Remove.','从“导入 JSON”开始，选择一行查看差异。通过唯一 operationId 或相同方法与路径配对。智能合并保留手工改动并更新其余值。本地优先沿用旧样例，规范优先替换旧值。单项选择优先于全局策略。旧请求只有明确选中移除才会删除。'],
+ g3:['Save the generated collection. Edit path variables, query values or raw JSON locally, preserving the request description that tracks original examples. Reopen this file with your next spec. Keep the original collection as a backup.','保存生成的集合。在本机编辑路径变量、查询值或原始 JSON，保留记录样例基线的请求描述。下次把此文件和新规范一起导入。请另存原集合备份。'],
+ g4:['Output is a flat request collection. Folders, custom headers, responses, tests, authentication, original hosts and non-JSON bodies are outside scope. Key-based masking has limits. Use synthetic data only.','仅输出扁平请求集合。文件夹、自定义请求头、响应、测试、认证、原主机和非 JSON 请求体不在范围内。字段脱敏有局限，请只用合成数据。'],
+ search:['Find a request','查找请求'],close:['Close','关闭'],smart:['Smart merge','智能合并'],local:['Prefer local','本地优先'],specMode:['Prefer spec','规范优先'],
+ all:['All','全部'],added:['Added','新增'],changed:['Changed','变更'],removed:['Removed','已移出'],same:['Unchanged','未变'],conflict:['Conflict','冲突'],held:['Held','锁定保留'],
+ requests:['requests','个请求'],manual:['Manual edits','手工修改'],matched:['Matched by','匹配依据'],route:['method + path','方法与路径'],
+ none:['No matching requests','没有符合条件的请求'],empty:['No operations in either input','两份输入中都没有操作'],reset:['Clear filters','清除筛选'],select:['Select a request to inspect its examples.','选择请求查看样例。'],details:['Request details','请求详情'],
+ path:['Path','路径'],query:['Query','查询'],body:['JSON body','JSON 请求体'],source:['Local','本地'],target:['Incoming','新规范'],result:['Result','合并结果'],noExamples:['No path, query or body examples.','没有路径、查询或请求体样例。'],
+ override:['For this request','此请求策略'],inherit:['Use global strategy','跟随全局策略'],keep:['Keep request','保留请求'],drop:['Remove from output','从结果移除'],
+ preserved:['Local edits kept','已保留手工修改'],updated:['Using incoming examples','采用新规范样例'],preferred:['Using local examples first','优先采用本地样例'],protected:['No match in the new spec. Kept until you confirm removal.','新规范中没有匹配项，默认保留，移除需要确认。'],
+ skipped:['This request will be omitted. Choose Keep to undo.','此请求将不再导出。选择保留即可撤销。'],newInfo:['New request from the specification.','来自新规范的新增请求。'],locked:['Original kept because of ambiguous matching.','因匹配存在歧义，保留原始请求。'],
+ blocked:['Duplicate ID or competing matches. Check these inputs.','标识重复或匹配结果不唯一。请核对输入。'],waiting:['Reading JSON…','正在读取 JSON…'],done:['Download requested','已发起下载'],blank:['Paste JSON here','在此粘贴 JSON'],
+ total:['Output requests','导出请求'],kept:['Old-only retained','保留的移出项'],dropped:['Confirmed removals','确认移除'],unchanged:['Examples unchanged','样例没有变化'],noTitle:['Request collection','请求集合'],readOnly:['Only the most relevant values are shown. Check the full export.','仅展示部分值，完整内容请查看导出预览。'],
+ summary:['Visible','当前显示'],pending:['Pending review','待确认'],edited:['Edited','手工修改'],group:['Group','分组'],keepHint:['Original request retained','保留原始请求'],newOnly:['New','新增'],smartHelp:['Incoming values apply to unedited examples.','未手改的样例采用新规范值。']
+}
+const icons={
+ shield:'M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z M8.5 12l2.5 2.5 5-5',help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 4 3q-1 .5-1 2 M12 17h.01',
+ right:'M4 12h15m-6-6 6 6-6 6',open:'M3 17V5h7l2 3h8v3 M3 19l3-8h16l-3 8Z',compare:'M3 7h17l-4-4 M21 17H4l4 4',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',stack:'m2 7 10-5 10 5-10 5Z M2 12l10 5 10-5 M2 17l10 5 10-5',
+ file:'M5 2h9l5 5v15H5Z M14 2v6h5 M9 12h6m-6 4h4',lock:'M5 10h14v11H5Z M8 10V7a4 4 0 1 1 8 0v3 M12 15v2',
+ close:'M6 6l12 12 M6 18 18 6',braces:'M9 3Q5 3 6 8q0 4-3 4 3 0 3 4-1 5 3 5 M15 3q4 0 3 5 0 4 3 4-3 0-3 4 1 5-3 5',
+ save:'M12 3v12l-5-5m5 5 5-5 M4 15v5h16v-5',folder:'M2 6q0-2 2-2h6l2 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2Z',chev:'m6 9 6 6 6-6',
+ pen:'M4 15 16 3l5 5L9 20l-6 1Z M13 6l5 5',check:'m4 12 5 5L20 6',added:'M5 12h14 M12 5v14',removed:'M5 12h14',same:'M5 9h14 M5 15h14',
+ changed:'M12 3 21 12 12 21 3 12Z M12 9v6',conflict:'M12 4v10 M12 19h.01',held:'M6 5v14 M18 5v14',link:'M9 15l6-6 M6 10l-2 2a6 6 0 0 0 8 8l2-2 M10 6l2-2a6 6 0 0 1 8 8l-2 2'
+}
+const svg=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[k]+'"/></svg>'
+document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=svg(el.dataset.i))
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const pref='lx-spec-spindle-language'
+let lang='en'
+try{if(localStorage.getItem(pref)==='zh-CN')lang='zh-CN'}catch{}
+const t=k=>strings[k][lang==='en'?0:1]
+const options=(keys,current)=>keys.map(k=>'<option value="'+k+'" '+(k===current?'selected':'')+'>'+t(k==='spec'?'specMode':k)+'</option>').join('')
+const modes=['smart','local','spec']
+const statuses=['added','changed','removed','same','conflict','held']
+const sample=demo(Spindle)
+let docs=sample,plan={strategy:'smart',choices:{},hold:false},report=Spindle.review(docs.spec,docs.base,plan)
+let selected=report.rows.findIndex(r=>r.manual.length),filter='all',collapsed=new Set(),issue='',pending=0,saved=''
+const total=k=>report.rows.filter(r=>r.status===k).length
+const tag=m=>'<span class="method '+m+'">'+esc(m)+'</span>'
+const mark=s=>'<span class="mark '+s+'">'+svg(s)+'</span>'
+const badge=s=>'<span class="badge '+s+'">'+mark(s)+t(s)+'</span>'
+function showIssue(code){
+ issue=code
+ $('issue').hidden=!issue
+ $('issue').textContent=issue?message(issue,lang):''
+}
+function translate(){
+ document.documentElement.lang=lang
+ for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t)
+ for(const el of document.querySelectorAll('.x'))el.setAttribute('aria-label',t('close'))
+ for(const k of ['spec','base'])$(k).placeholder=t('blank')
+ $('search').placeholder=t('search')
+ $('search').setAttribute('aria-label',t('search'))
+ $('detail').setAttribute('aria-label',t('details'))
+ $('compare').querySelector('span').textContent=t(pending?'waiting':'compare')
+ showIssue(issue)
+ paint()
+ if($('exportBox').open)preview()
+}
+function setLang(v){
+ lang=v
+ try{localStorage.setItem(pref,v)}catch{}
+ translate()
+}
+function paint(){
+ $('zh').setAttribute('aria-pressed',lang==='zh-CN')
+ $('en').setAttribute('aria-pressed',lang==='en')
+ const title=docs.spec.info?.title
+ $('title').textContent=typeof title==='string'&&title.trim()?title:t('noTitle')
+ $('version').textContent='OpenAPI '+docs.spec.openapi
+ $('sample').hidden=docs!==sample
+ $('nOld').textContent=report.rows.filter(x=>x.old).length
+ $('nNew').textContent=report.rows.filter(x=>x.next).length
+ $('strategy').innerHTML=options(modes,plan.strategy)
+ $('conflict').hidden=!report.conflicts
+ $('hold').checked=plan.hold
+ $('preview').disabled=!report.collection
+ $('filters').innerHTML=['all',...statuses.filter(s=>total(s)||!['held','conflict'].includes(s))].map(s=>
+  '<button data-filter="'+s+'" aria-pressed="'+(filter===s)+'">'+(s==='all'?'':mark(s))+t(s)+' <b>'+(s==='all'?report.rows.length:total(s))+'</b></button>').join('')
+ paintRows()
+}
+function paintRows(){
+ const text=$('search').value.toLowerCase().trim()
+ const items=report.rows.map((r,i)=>({r,i})).filter(({r})=>(filter==='all'||filter===r.status)&&
+  [r.key,r.next?.id,r.old?.id,r.old?.key].some(v=>v?.toLowerCase().includes(text)))
+ const groups=new Map()
+ for(const item of items){
+  const op=item.r.next||item.r.old,name=op.path.split('/')[1]||'/'
+  if(!groups.has(name))groups.set(name,[])
+  groups.get(name).push(item)
+ }
+ function side(op,manual){
+  return !op?'<span class="node missing">—</span>':'<span class="node">'+tag(op.method)+'<span class="route">'+esc(op.path)+'</span>'+(manual?'<span class="edit" title="'+t('edited')+'">'+svg('pen')+'</span>':'')+'</span>'
+ }
+ let html=''
+ for(const [name,group] of groups){
+  const closed=collapsed.has(name)
+  const folder=which=>'<span class="folder">'+svg('chev')+svg('folder')+esc(name)+'<small>'+group.filter(x=>x.r[which]).length+'</small></span>'
+  html+='<button class="group" data-group="'+esc(name)+'" aria-expanded="'+(!closed)+'">'+folder('old')+'<span></span>'+folder('next')+'</button>'
+  if(closed)continue
+  for(const {r,i} of group){
+   const sub=r.policy==='drop'?t('drop'):t(r.status)
+   const label=[r.old?.key,r.next?.key,sub,r.manual.length?t('edited'):''].filter(Boolean).join(' · ')
+   html+='<button class="pair '+(r.policy==='drop'?'drop':'')+'" data-key="'+esc(r.key)+'" data-index="'+i+'" aria-pressed="'+(selected===i)+'" title="'+esc(label)+'" aria-label="'+esc(label)+'">'+
+    side(r.old,r.manual.length)+'<span class="connector">'+mark(r.status)+'</span>'+side(r.next,false)+'</button>'
+  }
+ }
+ if(!items.length)html='<div class="empty">'+svg('search')+'<strong>'+t(report.rows.length?'none':'empty')+'</strong><button id="clearFilters">'+t(report.rows.length?'reset':'load')+'</button></div>'
+ const offset=$('rows').scrollTop
+ $('rows').innerHTML=html
+ $('rows').scrollTop=offset
+ $('summary').textContent=t('summary')+'  '+items.length+' / '+report.rows.length
+ $('hand').innerHTML=svg('pen')+t('manual')+'  '+report.rows.filter(r=>r.manual.length).length
+ paintDetail(items.find(x=>x.i===selected)?.r)
+}
+function paintDetail(r){
+ const el=$('detail')
+ if(!r){el.innerHTML='<div class="empty">'+svg('compare')+t('select')+'</div>';return}
+ const op=r.next||r.old, both=r.old&&r.next
+ const cell=v=>'<code>'+esc(v===undefined?'—':typeof v==='string'?JSON.stringify(v):v)+'</code>'
+ const data=[r.old?.data,r.next?.data,r.result?.data]
+ let lines=''
+ for(const group of ['vars','query']){
+  const keys=new Set(data.flatMap(d=>Object.keys(d?.[group]||{})))
+  for(const k of keys){
+   const values=data.map(d=>d&&Object.hasOwn(d[group],k)?d[group][k]:undefined)
+   lines+='<tr><th scope="row">'+esc(k)+' <small>'+t(group==='vars'?'path':group)+'</small></th>'+
+    values.map((v,i)=>'<td class="'+(i===2?'final':i===1&&values[0]!==v?'delta':'')+'">'+cell(v)+'</td>').join('')+'</tr>'
+  }
+ }
+ const hasBody=data.some(d=>d&&Object.hasOwn(d,'body'))
+ const useLocal=r.manual.includes('body')&&r.policy!=='spec'
+ function bodyBox(k,index){
+  const body=data[index]?.body
+  return '<div><div class="bodyLabel">'+t(k)+(index===0&&r.manual.includes('body')?' <span>'+svg('pen')+t('edited')+'</span>':'')+'</div><pre tabindex="0">'+esc(body===undefined?'—':JSON.stringify(body,null,2))+'</pre></div>'
+ }
+ const statusText={added:'newInfo',removed:r.policy==='drop'?'skipped':'protected',held:'locked',conflict:'blocked'}
+ let tip=statusText[r.status]||(r.policy==='spec'?'updated':r.policy==='local'?'preferred':r.manual.length?'preserved':'smartHelp')
+ const mode=both?options(['inherit',...modes],plan.choices[r.key]||'inherit'):r.status==='removed'?options(['keep','drop'],r.policy):''
+ el.innerHTML='<div class="detailTitle"><h2>'+esc(op.id||t('details'))+'</h2>'+badge(r.status)+'</div>'+
+  '<div class="endpoint">'+tag(op.method)+'<code>'+esc(op.path)+'</code></div>'+
+  (both?'<div class="match">'+svg('link')+t('matched')+' <b>'+(r.match==='id'?'operationId':t('route'))+'</b></div>':'')+
+  (r.candidates?.length?'<p>'+esc(r.candidates.join(' · '))+'</p>':'')+
+  (lines?'<table><thead><tr><th>'+t('details')+'</th><th>'+t('source')+'</th><th>'+t('target')+'</th><th>'+t('result')+'</th></tr></thead><tbody>'+lines+'</tbody></table>':'')+
+  (hasBody?'<h3>'+t('body')+'</h3><div class="bodies">'+bodyBox('source',0)+bodyBox('target',1)+'</div><div class="bodyResult">'+t('result')+' <code>'+esc(data[2]&&Object.hasOwn(data[2],'body')?JSON.stringify(data[2].body):'—')+'</code></div>':!lines?'<p>'+t('noExamples')+'</p>':'')+
+  '<div class="decision">'+(mode?'<label>'+t('override')+'<select id="choice">'+mode+'</select></label>':'')+
+  '<div class="tip">'+svg(tip==='skipped'||r.status==='conflict'?'conflict':useLocal?'shield':'check')+t(tip)+'</div></div>'
+ if($('choice'))$('choice').onchange=e=>{
+  const choices={...plan.choices}
+  if(e.target.value==='inherit')delete choices[r.key]
+  else choices[r.key]=e.target.value
+  update({...plan,choices},'choice')
+ }
+}
+function update(next,focus){
+ try{
+  report=Spindle.review(docs.spec,docs.base,next)
+  plan=next
+  paint()
+  $(focus)?.focus({preventScroll:true})
+ }catch(e){paint();$('live').textContent=message(e.message,lang);window.alert(message(e.message,lang))}
+}
+function preview(){
+ const bytes=Spindle.print(report.collection)
+ $('output').textContent=bytes
+ $('length').textContent=(new TextEncoder().encode(bytes).length/1024).toFixed(1)+' KiB'
+ $('resultTitle').innerHTML='<span class="seal">'+svg('stack')+'</span><div><b>'+report.collection.item.length+'</b> '+t('requests')+'<div>Postman Collection v2.1</div></div>'
+ const stats=[['added',total('added')],['changed',total('changed')],['same',total('same')],['kept',report.rows.filter(r=>r.policy==='keep').length],['dropped',report.rows.filter(r=>r.policy==='drop').length]]
+ $('breakdown').innerHTML=stats.map(([k,v])=>'<div><span>'+t(k)+'</span><b>'+v+'</b></div>').join('')
+ $('saved').textContent=saved?t('done')+' · '+saved:''
+}
+function save(name,value){
+ const a=document.createElement('a')
+ const url=URL.createObjectURL(new Blob([value],{type:'application/json'}))
+ a.href=url;a.download=name
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),60000)
+ saved=name
+ $('saved').textContent=t('done')+' · '+saved
+}
+function fill(data){
+ $('spec').value=data?Spindle.print(data.spec):''
+ $('base').value=data?.base?Spindle.print(data.base):''
+ showIssue('')
+}
+const languages=document.querySelector('.languages')
+function openDialog(dialog){
+ const head=dialog.querySelector('.dialogHead')
+ head.insertBefore(languages,head.lastElementChild)
+ dialog.onclose=()=>document.querySelector('.tools').append(languages)
+ dialog.showModal()
+}
+function load(){
+ fill(docs===sample?null:docs)
+ openDialog($('importBox'))
+ $('spec').focus()
+}
+function busy(n){
+ pending+=n
+ for(const k of ['compare','demo','clear','specOpen','baseOpen','spec','base'])$(k).disabled=!!pending
+ $('compare').querySelector('span').textContent=t(pending?'waiting':'compare')
+}
+function resetFilters(){
+ filter='all';$('search').value='';collapsed.clear();$('rows').scrollTop=0
+}
+$('en').onclick=()=>setLang('en')
+$('zh').onclick=()=>setLang('zh-CN')
+window.addEventListener('storage',e=>{if(e.key===pref){lang=e.newValue==='zh-CN'?'zh-CN':'en';translate()}})
+$('load').onclick=load
+$('demo').onclick=()=>fill(sample)
+$('clear').onclick=()=>{fill(null);$('spec').focus()}
+$('guide').onclick=()=>openDialog($('guideBox'))
+for(const el of document.querySelectorAll('.x'))el.onclick=()=>el.closest('dialog').close()
+for(const k of ['spec','base']){
+ $(k+'Open').onclick=()=>$(k+'File').click()
+ $(k+'File').onchange=async e=>{
+  const file=e.target.files[0]
+  if(!file)return
+  busy(1)
+  try{
+   if(file.size>Spindle.maxBytes)throw Error('LIMIT')
+   $(k).value=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+   showIssue('')
+  }catch(err){showIssue(err.message==='LIMIT'?'LIMIT':'READ')}
+  finally{e.target.value='';busy(-1)}
+ }
+}
+$('compare').onclick=async()=>{
+ busy(1)
+ await new Promise(res=>setTimeout(res,24))
+ try{
+  const data={spec:Spindle.parse($('spec').value),base:$('base').value.trim()?Spindle.parse($('base').value):undefined}
+  const initial={strategy:'smart',choices:{},hold:false}
+  const result=Spindle.review(data.spec,data.base,initial)
+  docs=JSON.stringify(data)===JSON.stringify(sample)?sample:data
+  plan=initial;report=result
+  selected=Math.max(0,report.rows.findIndex(r=>r.manual.length))
+  resetFilters()
+  paint()
+  $('importBox').close()
+  $('live').textContent=$('summary').textContent
+ }catch(err){showIssue(err.message)}
+ finally{busy(-1)}
+}
+$('filters').onclick=e=>{
+ const b=e.target.closest('[data-filter]')
+ if(!b)return
+ filter=b.dataset.filter
+ collapsed.clear()
+ if(!report.rows.some((r,i)=>i===selected&&(filter==='all'||r.status===filter)))selected=report.rows.findIndex(r=>filter==='all'||r.status===filter)
+ paint()
+ document.querySelector('[data-filter="'+filter+'"]').focus({preventScroll:true})
+}
+$('rows').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.id==='clearFilters'){
+  if(!report.rows.length)return load()
+  resetFilters();paint();$('search').focus();return
+ }
+ if(b.dataset.group!==undefined){
+  const name=b.dataset.group
+  if(collapsed.has(name))collapsed.delete(name);else collapsed.add(name)
+  paintRows()
+  Array.from(document.querySelectorAll('.group')).find(x=>x.dataset.group===name)?.focus({preventScroll:true})
+  return
+ }
+ selected=Number(b.dataset.index)
+ paintRows()
+ document.querySelector('[data-index="'+selected+'"]')?.focus({preventScroll:true})
+ $('live').textContent=report.rows[selected].key+' · '+t(report.rows[selected].status)
+}
+$('search').oninput=()=>{collapsed.clear();paintRows()}
+$('hold').onchange=e=>update({...plan,hold:e.target.checked},'hold')
+$('strategy').onchange=e=>update({...plan,strategy:e.target.value},'strategy')
+$('preview').onclick=()=>{saved='';preview();openDialog($('exportBox'));$('output').scrollTop=0}
+$('download').onclick=()=>save('collection.json',$('output').textContent)
+$('savePlan').onclick=()=>save('plan.json',Spindle.print(plan))
+translate()</script>
+</body>
+</html>

@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>LXSwarmTides</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#201f3b;--muted:#61647c;--line:#e0e1ec;--paper:#f5f6fb;--violet:#563ad6;--tint:#eeebff;--mint:#64f2cc;--sky:#231e51;--red:#ab2745;font:15px/1.45 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;scrollbar-color:#aaa7c6 transparent}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+::selection{background:#c2b7ff;color:#181439}
+button,input,textarea{font:inherit;color:inherit;caret-color:var(--violet)}
+button{border:1px solid #d7d8e5;background:white;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;min-height:38px;font-weight:600;font-size:14px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:background .14s,border-color .14s}
+button:hover:enabled{border-color:#a79dea;background:#f1eeff;color:#4227b8}
+button:active:enabled{background:#e0dbff}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #7b5bff;outline-offset:2px}
+.sky :focus-visible{outline-color:#fff;outline-offset:-2px}
+svg{flex-shrink:0;display:block}
+.wrap{width:min(1376px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.nav,.brand,.tools,.languages,.heading,.bar,.counter,.overview,#counts,.stat,.timer,.panelHead,.filters,.badge,.dialogHead,.editorBar,.taskTitle,.owner{display:flex;align-items:center}
+.nav,.heading,.bar,.overview,.panelHead,.dialogHead,.editorBar{justify-content:space-between;gap:14px;flex-wrap:wrap}
+.nav{min-height:72px;padding:12px 0}
+.brand{font-size:21px;font-weight:730;letter-spacing:-.65px;gap:11px}
+.brand svg{width:38px;height:38px}
+.product{font-size:15px;color:var(--muted);border-left:1px solid #dcdbe9;padding-left:17px;margin-left:3px}
+.tools{gap:10px;flex-wrap:wrap}
+.right{margin-left:auto;gap:20px}
+#offline{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+#offline:before{content:"";height:7px;width:7px;border-radius:50%;background:#178368}
+.flat,.filters button,.languages button,.counter button,.nameBtn,.close{border:0;background:transparent}
+.languages{padding:3px;background:#efeff6;border-radius:9px}
+.languages button,.filters button{min-height:30px;padding:0 12px;font-size:13px;color:#53566d;border-radius:6px}
+.languages [aria-pressed=true]{background:white;box-shadow:0 1px 4px #28234922;color:#4428bb}
+.heading{padding:26px 0 20px}
+h1{font-size:clamp(25px,2vw,30px);font-weight:680;letter-spacing:-.75px}
+h2{font-size:18px;letter-spacing:-.34px;font-weight:680}
+#sampleTag{padding:3px 10px;font-size:12px;background:#eae7fd;color:#513cab;border-radius:6px;font-weight:600;margin-left:4px}
+#sampleTag:empty{display:none}
+.exportBox{position:relative}
+#downloads{position:absolute;background:#fff;padding:6px;right:0;top:44px;z-index:5;border-radius:10px;box-shadow:0 6px 26px #16124b30}
+#downloads button{width:100%;border:0;justify-content:start}
+.plot,.panel{border-radius:16px;background:#fff;box-shadow:0 2px 8px #27225109,0 0 0 1px #2722510c;min-width:0}
+.sky{color:#fff;background:linear-gradient(117deg,#201b48,#302663 78%,#35296b);border-radius:16px 16px 0 0;padding:19px 27px 23px}
+.overview{padding-bottom:15px;border-bottom:1px solid #ffffff24}
+#counts{gap:clamp(16px,3vw,46px);flex-wrap:wrap}
+.stat{gap:9px;color:#e3e1fa;font-weight:500;font-size:14px}
+.stat strong{font-size:26px;color:white;font-weight:690;letter-spacing:-.6px;line-height:36px}
+.stat svg{color:#d6cbff}
+.stat.running strong,.stat.running svg{color:var(--mint)}
+.stat.failed svg{color:#ffb6c5}
+.timer{gap:10px;color:#d0cbf0;font-size:14px}
+.timer strong{font-size:20px;color:white;letter-spacing:.4px}
+.scroll,.tableScroll{overflow:auto}
+.scroll{scrollbar-width:thin;scrollbar-color:#998fd3 transparent}
+.tracks{--label:134px;position:relative;margin-right:26px;min-width:730px}
+.axis,.lane{display:grid;grid-template-columns:var(--label) minmax(0,1fr);align-items:center}
+.axis{height:43px;color:#d2ccef;font-size:12px}
+.axis>span{display:flex;align-items:center;gap:7px;font-weight:600}
+.ticks,.rail{position:relative}
+.ticks>span{position:absolute;transform:translate(-50%,-50%)}
+.lane{height:57px}
+.owner{gap:10px;font-weight:550;font-size:14px}
+.owner i{display:grid;place-items:center;background:#ffffff13;border:1px solid #ffffff26;border-radius:10px;width:33px;height:33px;color:var(--agent)}
+.rail{height:43px;background:#0d0a302e;border-radius:7px}
+.gridlines{position:absolute;inset:40px 0 0 var(--label);pointer-events:none}
+.gridlines i,.cursor{position:absolute;top:0;height:100%;border-left:1px dashed #ffffff2b}
+.cursor{height:calc(100% + 2px);border-left:2px solid #98ffe6;z-index:0}
+.cursor span{position:absolute;top:-30px;left:-1px;transform:translateX(-50%);background:#a3ffe6;font-size:12px;color:#103e3d;font-weight:700;padding:3px 8px;border-radius:5px}
+.cursor span:after{position:absolute;content:"";width:7px;height:7px;background:inherit;bottom:-3px;left:calc(50% - 3.5px);transform:rotate(45deg)}
+.block{position:absolute;top:0;height:100%;min-height:0;justify-content:flex-start;gap:7px;overflow:hidden;padding:0 11px;border-radius:7px;font-size:13px;text-align:left}
+.block span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.block small{font-size:12px;margin-left:auto;font-weight:600}
+.block.planned{color:#ece8ff;background:#494179;border:1px dashed #988dd0}
+.block.done{color:#251d54;background:#bfafff;border-color:#c7baff}
+.block.running{color:#103938;border-color:#8efce1;background:linear-gradient(to right,#63efc8 var(--at),transparent var(--at)),repeating-linear-gradient(-54deg,#a4f6df 0 6px,#8ae7cc 6px 9px)}
+.block.failed,.block.timeout{color:#591531;background:#ffc0ce;border-color:#ffdae3}
+.block.current{outline:2px solid white;outline-offset:2px}
+.block:hover:enabled{color:#180d50;background:#e4dffe;border-color:#fff}
+.bar{padding:17px 24px}
+.primary{background:var(--violet);border-color:var(--violet);color:white;padding:0 20px}
+.primary:hover:enabled{color:white;background:#4025b2;border-color:#4025b2}
+#play{min-width:104px}
+.accent{color:#4d31be;background:#f2efff;border-color:#ded7ff}
+#cap{font-size:14px;font-weight:600}
+.counter{border:1px solid #d7d8e5;border-radius:8px}
+.counter button{min-height:36px;padding:0 10px}
+.counter b{min-width:26px;text-align:center}
+.lower{display:grid;grid-template-columns:minmax(0,2.08fr) minmax(315px,1fr);gap:20px;margin-top:22px;align-items:start}
+.panelHead{min-height:66px;padding:15px 22px;border-bottom:1px solid var(--line)}
+.panelHead h2{display:flex;align-items:center;gap:10px}
+.panelHead h2 svg{color:var(--violet)}
+.panelHead h2 small,#taskId{font-weight:600;font-size:13px;color:#585b73;background:#eff0f6;border-radius:5px;padding:2px 8px;letter-spacing:0}
+.filters{gap:3px}
+.filters [aria-pressed=true]{color:#472bbd;background:var(--tint)}
+.tableScroll{max-height:470px;border-radius:0 0 16px 16px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+th{font-size:13px;position:sticky;top:0;background:#fafafe;z-index:1;color:#60637a;font-weight:600;white-space:nowrap}
+td,th{padding:10px 12px}
+td:first-child,th:first-child{padding-left:22px}
+td:last-child,th:last-child{padding-right:22px;text-align:right}
+td{border-top:1px solid #ececf4;height:52px}
+tr.selected{background:#f2f0ff}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#f6f5ff}
+.nameBtn{justify-content:start;padding:0;min-height:30px;gap:12px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.nameBtn small, .deps{font:13px/1.5 Consolas,monospace;color:#62647c;max-width:7em;overflow-wrap:anywhere}
+.selected .nameBtn,.selected .nameBtn small{color:#4a2dbf}
+.badge{font-size:12px;font-weight:620;gap:6px;display:inline-flex;white-space:nowrap;padding:4px 9px;border-radius:6px;background:#f0f1f7;color:#51536b}
+.badge.running{color:#036047;background:#d6f9ee}
+.badge.done{color:#5137ae;background:var(--tint)}
+.badge.failed,.badge.blocked{color:#a02344;background:#ffe6ec}
+#detail{padding:19px 22px 22px;overflow-wrap:anywhere}
+.taskTitle{justify-content:space-between;gap:10px}
+h3{font-size:19px;letter-spacing:-.3px}
+#detail p,#empty,#foot,dialog p{font-size:14px;color:var(--muted)}
+#detail p{margin-top:8px}
+#empty{padding:32px;text-align:center}
+dl{display:grid;grid-template-columns:1fr 1.35fr;align-items:baseline;font-size:14px;gap:12px;margin:19px 0}
+dt{color:var(--muted)}
+dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+.link{font-size:13px;color:#5235bf;background:var(--tint);min-height:26px;padding:2px 7px;border:0;white-space:normal;overflow-wrap:anywhere;margin:2px}
+meter{display:block;width:100%;height:8px;margin-top:16px;border:none;background:#eaeaf6;border-radius:5px;overflow:hidden}
+meter::-webkit-meter-bar{background:#eaeaf6;border:0;height:8px}
+meter::-webkit-meter-optimum-value{background:#158769;border-radius:5px}
+#fail{color:var(--red);border-color:#eccbd5}
+#foot{text-align:center;padding:22px 0 30px;font-size:13px}
+dialog{color:inherit;border:none;padding:26px;border-radius:18px;width:min(600px,94%);box-shadow:0 14px 60px #130e4a33;max-height:92vh}
+dialog::backdrop{background:#14103385}
+.dialogHead h2{font-size:22px;margin-right:auto}
+.close{padding:0;width:36px}
+dialog p{margin:12px 0;line-height:1.6}
+#choices button{width:100%;display:grid;grid-template-columns:92px 1fr 75px;gap:12px;border-color:transparent;padding:9px 14px;text-align:left}
+#choices .chosen{border-color:#b9abfc;background:#f3f1ff;color:#4932b5}
+#choices strong{text-align:right}
+.track{background:#ecebf7;border-radius:3px;height:13px}
+.track i{display:block;height:100%;background:#8770e9;border-radius:3px}
+.chosen i{background:#593ed6}
+#editor{width:min(880px,95%)}
+.editorBar{justify-content:start;margin:14px 0}
+.bottom{justify-content:end;margin-bottom:0}
+#config,.entry{display:grid;gap:8px;align-items:center}
+#config{grid-template-columns:repeat(3,1fr);margin:16px 0}
+.entry{grid-template-columns:1fr 2.7fr 2fr .9fr 34px;padding:4px}
+.entry label,#config label{font-size:13px;color:var(--muted)}
+.entry button{padding:0}
+#taskFields{max-height:36vh;overflow:auto;padding:4px 0;margin-bottom:10px}
+input,textarea{width:100%;min-width:0;border:1px solid #c3c4d6;padding:7px;border-radius:6px;background:white;color:var(--ink);font-size:14px;margin-top:3px}
+textarea{resize:vertical;min-height:260px;height:42vh;font:14px/1.5 Consolas,monospace}
+#invalid{color:var(--red);font-weight:600}
+#instructions h3{font-size:16px;margin:20px 0 4px}
+#instructions p{margin:4px 0}
+code{background:var(--paper);padding:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:1150px){
+  .wrap{width:95%}.bar{padding:14px}.bar .tools{gap:6px}.bar button{padding:0 10px}
+  .lower{gap:14px}.panelHead{padding:13px 16px}td,th{padding:9px 8px}
+  .sky{padding:16px 20px 18px}.tracks{--label:122px}
+}
+@media(max-width:945px){
+  .lower{grid-template-columns:minmax(0,1fr)}
+  .right{gap:7px}.product{display:none}
+  .overview{gap:8px}#counts{gap:18px}
+}
+@media(max-width:730px){
+  .wrap{width:94%}.right{margin-left:0}.nav{gap:8px}
+  #offline{display:none}.bar button{padding:0 9px}.stat{gap:4px}.stat strong{font-size:21px}
+  .sky{padding:13px}.heading{padding:16px 0}.filters button{padding:0 8px}
+  #counts{gap:12px}.stat svg{display:none}.bar .tools{flex-wrap:wrap}
+  dialog{padding:16px}.entry{grid-template-columns:1fr 2fr}.entry button{min-width:34px}
+  .panelHead,.dialogHead{gap:8px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<rect width="96" height="96" rx="23" fill="#28205e"/>
+<path d="M16 34H34Q41 34 46 26L48 23Q52 16 61 16H80V28H63Q58 28 54 35L52 38Q47 46 37 46H16Z" fill="#62f6cc"/>
+<path d="M16 53H41Q47 53 52 46Q58 37 68 37H80V49H69Q64 49 59 56Q53 65 43 65H16Z" fill="#fff"/>
+<path d="M34 73H48Q55 73 60 66Q66 58 75 58H80V70H76Q71 70 66 77Q60 85 49 85H34Z" fill="#aa94ff"/>
+</svg>
+</span>LXSwarmTides</div>
+  <span class="product" id="product"></span>
+  <div class="right tools"><span id="offline"></span><button class="flat" id="guide"></button>
+  <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div></div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div class="tools"><h1 id="name"></h1><span id="sampleTag"></span></div>
+    <div class="tools"><button id="edit"></button>
+    <div class="exportBox"><button id="export" aria-expanded="false" aria-controls="downloads"></button>
+      <div id="downloads" hidden><button id="definition"></button><button id="state"></button></div>
+    </div></div>
+  </div>
+  <section class="plot" aria-labelledby="chartTitle">
+    <div class="sky">
+      <h2 id="chartTitle" class="sr"></h2>
+      <div class="overview"><div id="counts"></div><div class="timer"><span id="timeLabel"></span><strong id="clock"></strong><span id="end"></span></div></div>
+      <div class="scroll" id="chart" tabindex="0" role="group" aria-labelledby="chartTitle"></div>
+    </div>
+    <div class="bar">
+      <div class="tools"><button class="primary" id="play"></button><button id="next"></button><button id="finish"></button><button id="reset" class="flat"></button></div>
+      <div class="tools"><strong id="cap"></strong><div class="counter"><button id="minus"></button><b id="limit"></b><button id="plus"></button></div><button id="compare" class="accent"></button></div>
+    </div>
+  </section>
+  <div class="lower">
+    <section class="panel" aria-labelledby="listTitle">
+      <div class="panelHead"><h2 id="listTitle"></h2>
+        <div class="filters"><button id="filterAll"></button><button id="filterWaiting"></button><button id="filterProblems"></button></div>
+      </div>
+      <div class="tableScroll" tabindex="0" role="group" aria-labelledby="listTitle">
+        <table><thead><tr id="cols"></tr></thead><tbody id="rows"></tbody></table>
+        <div id="empty" hidden></div>
+      </div>
+    </section>
+    <section class="panel inspector" aria-labelledby="inspectTitle">
+      <div class="panelHead"><h2 id="inspectTitle"></h2><span id="taskId"></span></div>
+      <div id="detail"></div>
+    </section>
+  </div>
+  <div id="foot"></div>
+  <div class="sr" role="status" id="announce"></div>
+</main>
+<dialog id="comparison" aria-labelledby="compareTitle">
+  <div class="dialogHead"><h2 id="compareTitle"></h2><button data-close></button></div>
+  <p id="compareNote"></p><div id="choices"></div><p id="compareHelp"></p>
+</dialog>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <div class="dialogHead"><h2 id="editorTitle"></h2><button id="toggleEditor"></button><button data-close></button></div>
+  <div class="editorBar"><div class="languages"><button id="tableMode"></button><button id="jsonMode">JSON</button></div>
+    <button id="example"></button><button id="import"></button><input hidden id="openFile" type="file" accept=".json,application/json">
+  </div>
+  <div id="gridMode">
+    <div id="config"></div><div id="taskFields"></div><button id="add"></button>
+  </div>
+  <textarea spellcheck="false" id="source" hidden></textarea>
+  <p id="syntax"></p><p id="invalid" role="alert"></p>
+  <div class="editorBar bottom"><button id="cancel" data-close></button><button class="primary" id="apply"></button></div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+  <div class="dialogHead"><h2 id="helpTitle"></h2><button data-close></button></div>
+  <div id="instructions"></div>
+</dialog>
+<script>'use strict';
+const errors={
+  fields:['Use only the documented fields and object types.','请按说明填写对象，移除未知字段。'],
+  tasks:['Provide 1–64 tasks in an array.','请用数组提供 1–64 个任务。'],
+  limit:['Set an integer limit from 1 to 8.','并发上限须为 1–8 的整数。'],
+  leaseSeconds:['Set leaseSeconds to 1–86400 whole seconds.','租期 leaseSeconds 须为 1–86400 整秒。'],
+  maxAttempts:['Set maxAttempts to an integer from 1 to 10.','尝试上限 maxAttempts 须为 1–10 的整数。'],
+  seconds:['Use 1–3600 whole seconds per simulated task.','每项模拟耗时须为 1–3600 整秒。'],
+  id:['Use 1–32 letters (A–Z, a–z), digits, _ or - for each ID.','ID 限 1–32 位英文字母、数字、下划线或连字符。'],
+  title:['Use a nonblank one-line title up to 120 characters.','请提供非空单行标题，最多 120 个字符。'],
+  deps:['Use an array of unique dependency IDs.','deps 须为无重复的依赖 ID 数组。'],
+  duplicate:['Duplicate ID. Give each task a unique ID.','ID 重复，请为每个任务使用唯一 ID。'],
+  missing:['Unknown dependency. Check every ID in deps.','找不到依赖，请核对 deps 中的 ID。'],
+  cycle:['Dependency cycle. Remove a circular link and try again.','依赖成环，请移除循环引用后重试。'],
+  worker:['Use a nonblank worker name up to 64 characters.','执行者名称须为非空单行文本，最多 64 个字符。'],
+  empty:['Submit a task definition first.','请先提交任务定义。'],
+  busy:['Finish the active graph before replacing it.','已有活动队列，请先处理完现有任务。'],
+  stale:['Missing, expired or incorrect receipt. Check status and claim again.','租约已过期或回执无效，请查看状态后重新领取。'],
+  json:['Invalid JSON. Check double quotes, brackets and commas.','JSON 无效，请检查双引号、括号和逗号。'],
+  file:['Cannot read this file. Choose a JSON file up to 256 KiB.','无法读取文件，请选取不大于 256 KiB 的 JSON 文件。']
+};
+if (typeof module!=='undefined') module.exports=errors;
+
+'use strict';
+
+// Both entry points use this file. Times in the queue are milliseconds.
+function check(ok,key) { if (!ok) throw new Error(key); }
+function fields(obj,allowed) {
+  check(obj && typeof obj==='object' && !Array.isArray(obj) &&
+    Object.keys(obj).every(k=>allowed.includes(k)),'fields');
+}
+function integer(x,min,max,key) {
+  check(Number.isInteger(x) && x>=min && x<=max,key);
+  return x;
+}
+function label(x,n,key) {
+  check(typeof x==='string' && x.trim() && x.length<=n && !/[\u0000-\u001f\u007f]/.test(x),key);
+  return x;
+}
+function normalize(input) {
+  fields(input,['tasks','limit','leaseSeconds','maxAttempts']);
+  const {tasks,limit=3,leaseSeconds=60,maxAttempts=2}=input;
+  integer(limit,1,8,'limit');
+  integer(leaseSeconds,1,86400,'leaseSeconds');
+  integer(maxAttempts,1,10,'maxAttempts');
+  check(Array.isArray(tasks) && tasks.length>=1 && tasks.length<=64,'tasks');
+  const ids=new Map();
+  const clean=tasks.map(t=>{
+    fields(t,['id','title','deps','seconds']);
+    const {id,title=id,deps=[],seconds=5}=t;
+    check(typeof id==='string' && /^[a-zA-Z0-9_-]{1,32}$/.test(id),'id');
+    check(!ids.has(id),'duplicate');
+    check(Array.isArray(deps) && deps.length<=64 && new Set(deps).size===deps.length,'deps');
+    label(title,120,'title'); integer(seconds,1,3600,'seconds');
+    ids.set(id,deps);
+    return {id,title,deps:[...deps],seconds};
+  });
+  const order=[], visiting=new Set(), seen=new Set();
+  function visit(id) {
+    check(ids.has(id),'missing');
+    check(!visiting.has(id),'cycle');
+    if (seen.has(id)) return;
+    visiting.add(id);
+    ids.get(id).forEach(visit);
+    visiting.delete(id);
+    seen.add(id); order.push(id);
+  }
+  ids.forEach((_,id)=>visit(id));
+  return {definition:{tasks:clean,limit,leaseSeconds,maxAttempts},order};
+}
+
+class Queue {
+  constructor(input) {
+    Object.assign(this,normalize(input));
+    this.items=new Map(this.definition.tasks.map(t=>[t.id,{
+      ...t,state:'pending',attempt:0,lastFailure:null,lease:null
+    }]));
+  }
+  end(item,outcome) {
+    item.lease=null;
+    if (outcome==='done') item.state='done';
+    else {
+      item.lastFailure=outcome;
+      item.state=item.attempt<this.definition.maxAttempts?'pending':'failed';
+    }
+  }
+  reap(now) {
+    const expired=[];
+    for (const item of this.items.values()) {
+      if (item.lease && now>=item.lease.expiresAt) {
+        this.end(item,'timeout');
+        expired.push(item.id);
+      }
+    }
+    return expired;
+  }
+  claim(worker,now) {
+    label(worker,64,'worker');
+    this.reap(now);
+    let count=0, next;
+    // No async boundary between capacity check, selection and lease assignment.
+    for (const item of this.items.values()) {
+      if (item.lease) {
+        count++;
+        if (item.lease.worker===worker) return null;
+      }
+      if (!next && item.state==='pending' &&
+          item.deps.every(id=>this.items.get(id).state==='done')) next=item;
+    }
+    if (!next || count>=this.definition.limit) return null;
+    const lease={worker,receipt:globalThis.crypto.randomUUID(),claimedAt:now,
+      expiresAt:now+this.definition.leaseSeconds*1000};
+    next.lease=lease; next.attempt++; next.state='running';
+    const {id,title,attempt,seconds,deps}=next;
+    return {id,title,attempt,seconds,deps:[...deps],...lease};
+  }
+  resolve(id,receipt,ok,now) {
+    this.reap(now);
+    const item=this.items.get(id);
+    check(item?.lease && item.lease.receipt===receipt,'stale');
+    this.end(item,ok?'done':'failed');
+  }
+  status(now) {
+    this.reap(now);
+    const {limit,leaseSeconds,maxAttempts}=this.definition;
+    const active=[...this.items.values()].filter(t=>t.lease).length;
+    const rows=new Map();
+    // Derive blocking in topological order, display in submission order.
+    for (const id of this.order) {
+      const {lease,...task}=this.items.get(id);
+      const waitingOn=task.deps.filter(dep=>rows.get(dep).state!=='done');
+      const failedRoots=task.state==='failed'?[id]:
+        [...new Set(waitingOn.flatMap(dep=>rows.get(dep).failedRoots))];
+      let reason=null;
+      if (task.state==='pending') {
+        task.state=failedRoots.length?'blocked':waitingOn.length?'waiting':'ready';
+        reason=failedRoots.length?'upstream':waitingOn.length?'dependencies':
+          active>=limit?'capacity':'available';
+      }
+      if (lease) {
+        const {worker,claimedAt,expiresAt}=lease;
+        Object.assign(task,{worker,claimedAt,expiresAt});
+      }
+      rows.set(id,{...task,deps:[...task.deps],waitingOn,failedRoots,reason});
+    }
+    const tasks=[...this.items.keys()].map(id=>rows.get(id));
+    return {now,limit,maxAttempts,leaseSeconds,active,
+      terminal:tasks.every(t=>['failed','done','blocked'].includes(t.state)),tasks};
+  }
+}
+
+// Virtual workers drive the same queue using explicit, deterministic time.
+class Simulator {
+  constructor(definition) {
+    this.queue=new Queue(definition);
+    this.time=0;
+    this.log=[];
+    this.fill();
+  }
+  get running() { return this.log.filter(x=>!x.outcome); }
+  status() { return this.queue.status(this.time*1000); }
+  fill() {
+    const occupied=new Set(this.running.map(x=>x.lane));
+    for (let lane=1;lane<=this.queue.definition.limit;lane++) {
+      if (occupied.has(lane)) continue;
+      const t=this.queue.claim('W'+lane,this.time*1000);
+      if (!t) break;
+      this.log.push({id:t.id,lane,attempt:t.attempt,start:this.time,
+        end:Math.min(t.expiresAt/1000,this.time+t.seconds),outcome:null});
+    }
+  }
+  close(job,outcome) {
+    const item=this.queue.items.get(job.id);
+    this.queue.resolve(job.id,item.lease.receipt,outcome==='done',this.time*1000);
+    job.outcome=outcome; job.end=this.time;
+  }
+  fail(id) {
+    const job=this.running.find(x=>x.id===id);
+    check(job,'stale');
+    this.close(job,'failed'); this.fill();
+  }
+  step(seconds=Infinity) {
+    const jobs=this.running;
+    if (!jobs.length) return;
+    this.time=Math.min(this.time+seconds,...jobs.map(j=>j.end));
+    const expired=this.queue.reap(this.time*1000);
+    for (const job of jobs) {
+      if (expired.includes(job.id)) job.outcome='timeout';
+      else if (job.end===this.time) this.close(job,'done');
+    }
+    this.fill();
+  }
+  tick() { this.step(1); }
+  forecast() {
+    const draft=Object.assign(Object.create(Simulator.prototype),structuredClone(this));
+    Object.setPrototypeOf(draft.queue,Queue.prototype);
+    while (draft.running.length) draft.step();
+    return {end:draft.time,log:draft.log};
+  }
+}
+if (typeof module!=='undefined') module.exports={Queue,Simulator,fields,label};
+
+'use strict';
+const $=id=>document.getElementById(id);
+const html=(id,value)=>{$(id).innerHTML=value;};
+const text=(id,value)=>{$(id).textContent=value;};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons={
+  play:'M6 4L19 12L6 20Z',pause:'M8 5V19M16 5V19',next:'M5 5L15 12L5 19ZM19 5V19',
+  finish:'M3 6L11 12L3 18ZM12 6L20 12L12 18Z',reset:'M4 10a8 8 0 1 1 2 8M4 4V10H10',
+  edit:'M14 5l5 5M5 14L16 3q1-1 2 0l3 3q1 1 0 2L10 19l-7 2Z',
+  down:'M5 9l7 7 7-7',download:'M12 3V15m-5-5 5 5 5-5M4 15v5h16v-5',
+  guide:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6V20',
+  compare:'M4 4v16h16M8 14h6M8 9h11M8 4h8',plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+  running:'M12 3a9 9 0 1 1-9 9M3.6 8.8l.2-.5M6.1 5.2l.5-.4M12 8v4l3 2',
+  waiting:'M5 3h14M5 21h14M7 3v4q0 2 5 5-5 3-5 5v4M17 3v4q0 2-5 5 5 3 5 5v4',
+  done:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
+  failed:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v6M12 16v.2',
+  blocked:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M6 6l12 12',
+  robot:'M12 4v3M10 3h4M6 7h12q3 0 3 3v7q0 3-3 3H6q-3 0-3-3v-7q0-3 3-3M8 12v2M16 12v2M1 12v3M23 12v3',
+  list:'M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2',
+  detail:'M4 4h16v16H4zM14 4v16M7 9h4M7 13h3',
+  close:'M6 6l12 12M18 6L6 18',check:'M4 12l5 5L20 6',lanes:'M3 5h11M7 12h14M3 19h14',
+  file:'M5 3h9l5 5v13H5ZM14 3v6h5M9 14h6M9 17h5',
+  import:'M12 16V3M7 8l5-5 5 5M4 15v5h16v-5'
+};
+function icon(name,size=17) {
+  if(!name)return '';
+  return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+
+    (name==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>';
+}
+const key='LXSwarmTides.lang';
+let zh=false;
+try{zh=localStorage.getItem(key)==='zh-CN';}catch{}
+const t=(en,cn)=>zh?cn:en;
+const seconds=n=>n+t('s',' 秒');
+const pad=n=>String(n).padStart(2,'0');
+const clock=n=>pad(Math.floor(n/60))+':'+pad(n%60);
+const nameOf=i=>'T'+pad(i);
+const example=[
+  ['Fetch sources','获取源码',6],['Check config','检查配置',9],['Load fixtures','载入样例',11],
+  ['Build client','构建前端',18,1],['Build API','构建接口',14,2],['Test schema','检查结构',10,3],
+  ['Unit tests','单元测试',12,5],['UI tests','界面测试',15,4],['Scan packages','扫描依赖',13,1,2],
+  ['Merge reports','合并报告',8,6,7,8,9],['Bundle files','打包文件',9,8],['Review build','复核构建',9,10,11]
+];
+function sampleData(){
+  return {limit:3,leaseSeconds:60,maxAttempts:2,tasks:example.map(([en,cn,seconds,...deps],i)=>
+    ({id:nameOf(i+1),title:t(en,cn),seconds,deps:deps.map(nameOf)}))};
+}
+let sample=true, sim, selected, filter='All', timer=null, plan;
+function title(row){
+  return sample?t(...example[Number(row.id.slice(1))-1]):row.title;
+}
+function definition(){
+  const data=structuredClone(sim.queue.definition);
+  data.tasks.forEach(row=>row.title=title(row));
+  return data;
+}
+const worker=n=>t('Worker ','执行者 ')+pad(n);
+const labelFor=s=>({
+  running:t('Running','进行中'),waiting:t('Waiting','等待中'),ready:t('Queued','排队中'),
+  done:t('Completed','已完成'),failed:t('Failed','失败'),blocked:t('Blocked','已阻塞'),
+  planned:t('Planned','待执行'),timeout:t('Timed out','已超时')
+})[s];
+const badge=s=>'<span class="badge '+s+'">'+icon(s==='ready'?'waiting':s,14)+labelFor(s)+'</span>';
+function button(id,symbol,caption,hint){
+  html(id,icon(symbol)+caption);
+  if(hint)$(id).title=hint;
+}
+function iconButton(el,symbol,hint){
+  el.innerHTML=icon(symbol);el.title=hint;el.setAttribute('aria-label',hint);
+}
+function press(id,yes){$(id).setAttribute('aria-pressed',String(yes));}
+function translate(){
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.title='LXSwarmTides · '+t('Queue simulator','队列模拟器');
+  press('en',!zh);press('zh',zh);
+  text('product',t('Queue simulator','队列模拟器'));text('offline',t('Local only','仅在本机'));
+  button('guide','guide',t('MCP guide','MCP 指南'));
+  button('edit','edit',t('Edit tasks','编辑任务'));
+  button('export','download',t('Export','导出')+icon('down',14));
+  button('definition','file',t('Task definition · JSON','任务定义 · JSON'));
+  button('state','list',t('Current state · JSON','当前状态 · JSON'));
+  text('chartTitle',t('Worker timeline in simulated seconds','执行者时间轴，单位为模拟秒'));
+  text('timeLabel',t('Simulated time','模拟时间'));
+  button('next','next',t('Next event','下一事件'),t('Jump to the next completion or timeout','前进至下一次完成或超时'));
+  button('finish','finish',t('Finish','推演到底'));
+  button('reset','reset',t('Reset','重置'),t('Restart at zero with this definition','使用当前任务定义从零开始'));
+  text('cap',t('Concurrency','并发上限'));
+  iconButton($('minus'),'minus',t('Lower limit and restart','降低上限并重新开始'));
+  iconButton($('plus'),'plus',t('Raise limit and restart','提高上限并重新开始'));
+  button('compare','compare',t('Compare','对比上限'));
+  html('inspectTitle',icon('detail',20)+t('Task details','任务详情'));
+  text('filterAll',t('All','全部'));text('filterWaiting',t('Waiting','等待中'));text('filterProblems',t('Issues','异常'));
+  html('cols',[t('Task','任务'),t('Status','状态'),t('Depends on','依赖'),t('Duration','耗时')].map(s=>'<th scope="col">'+s+'</th>').join(''));
+  text('empty',t('No matching tasks. Select All to see the queue.','没有符合条件的任务，请选“全部”查看队列。'));
+  text('foot',t('Local simulation only. No agents are started. Changing concurrency restarts the timeline.','仅在本机模拟，不启动任何 Agent。更改并发上限会从零重新推演。'));
+  document.querySelectorAll('[data-close]:not(#cancel)').forEach(el=>iconButton(el,'close',t('Close','关闭')));
+}
+function setLanguage(cn){
+  zh=cn;
+  try{localStorage.setItem(key,zh?'zh-CN':'en');}catch{}
+  translate();render();
+  if($('editor').open) editorLanguage();
+}
+function showCounts(status){
+  const counts={running:0,waiting:0,done:0,failed:0,blocked:0};
+  status.tasks.forEach(row=>counts[row.state==='ready'?'waiting':row.state]++);
+  if(!counts.blocked) delete counts.blocked;
+  html('counts',Object.entries(counts).map(([s,n])=>'<div class="stat '+s+'">'+icon(s,20)+'<strong>'+n+'</strong>'+labelFor(s)+'</div>').join(''));
+  text('clock',clock(sim.time));text('end','/ '+clock(plan.end));
+  text('limit',status.limit);
+  $('minus').disabled=status.limit<=1;$('plus').disabled=status.limit>=8;
+  for(const id of ['play','next','finish'])$(id).disabled=status.terminal;
+  button('play',timer?'pause':status.terminal?'check':'play',timer?t('Pause','暂停'):status.terminal?t('Ended','已结束'):t('Run','运行'));
+}
+function timeline(status){
+  const length=Math.max(1,plan.end),pct=n=>100*n/length+'%';
+  const slots=Math.min(length,6);
+  const ticks=Array.from({length:slots+1},(_,i)=>Math.round(length*i/slots));
+  const actual=new Map(sim.log.map(j=>[j.id+'-'+j.attempt,j]));
+  let out='<div class="tracks"><div class="axis"><span>'+icon('lanes',16)+t('Timeline','时间轴')+'</span><div class="ticks">';
+  out+=ticks.map(x=>Math.abs(x-sim.time)/length<.052?'':'<span style="left:'+pct(x)+'">'+clock(x)+'</span>').join('');
+  out+='</div></div><div class="gridlines">'+ticks.map(x=>'<i style="left:'+pct(x)+'"></i>').join('')+
+    '<div class="cursor" style="left:'+pct(sim.time)+'"><span>'+clock(sim.time)+'</span></div></div>';
+  for(let lane=1;lane<=status.limit;lane++){
+    const color=['#bbaaff','#87eedd','#ffbc93','#efd1ff'][(lane-1)%4];
+    out+='<div class="lane"><div class="owner"><i style="--agent:'+color+'">'+icon('robot',21)+'</i>'+worker(lane)+'</div><div class="rail">';
+    for(const entry of plan.log.filter(j=>j.lane===lane)){
+      const {id,start,end,attempt}=entry;
+      const job=actual.get(id+'-'+attempt), state=job?job.outcome||'running':'planned';
+      const span=end-start;
+      if(!span)continue;
+      const row=status.tasks.find(x=>x.id===id);
+      const name=esc(title(row));
+      const hint=id+' · '+name+' · '+labelFor(state)+' · '+clock(start)+' – '+clock(end);
+      const current=id===selected && row.attempt===attempt;
+      const width=100*span/length;
+      const style='left:calc('+pct(start)+' + 3px);width:max(2px, calc('+pct(span)+' - 6px));--at:'+100*(sim.time-start)/span+'%;'+(width<10?'padding:0 3px;':'');
+      out+='<button data-task="'+id+'" class="block '+state+(current?' current':'')+'" style="'+style+'" aria-label="'+hint+'" title="'+hint+'">'+
+        (width>12?icon(state==='done'?'check':state==='running'?'play':state==='planned'?'':'failed',14):'')+
+        '<span>'+(width<9?esc(id):name)+'</span>'+(width>=18?'<small>'+seconds(span)+'</small>':'')+'</button>';
+    }
+    out+='</div></div>';
+  }
+  html('chart',out+'</div>');
+}
+const waiting=row=>['waiting','ready'].includes(row.state);
+const problem=row=>['blocked','failed'].includes(row.state);
+function list(status){
+  const rows=status.tasks.filter(row=>filter==='All'||(filter==='Waiting'?waiting(row):problem(row)));
+  const priority={running:0,ready:1,waiting:2,failed:3,blocked:4,done:5};
+  rows.sort((a,b)=>priority[a.state]-priority[b.state]);
+  for(const f of ['All','Problems','Waiting'])press('filter'+f,filter===f);
+  html('listTitle',icon('list',20)+t('Task queue','任务队列')+'<small>'+rows.length+'</small>');
+  html('rows',rows.map(row=>'<tr class="'+(selected===row.id?'selected':'')+'"><td><button class="nameBtn" data-task="'+row.id+'" aria-pressed="'+(selected===row.id)+'"><small>'+row.id+'</small>'+esc(title(row))+'</button></td><td>'+badge(row.state)+'</td><td class="deps">'+(row.deps.join(', ')||'—')+'</td><td>'+seconds(row.seconds)+'</td></tr>').join(''));
+  $('empty').hidden=!!rows.length;
+}
+function inspect(status){
+  const row=status.tasks.find(x=>x.id===selected);
+  text('taskId',selected);
+  const active=row.state==='running';
+  const duration=active?sim.time-row.claimedAt/1000:0;
+  const reason={
+    running:t('Lease remaining','租期剩余')+' '+seconds(active?row.expiresAt/1000-sim.time:0),
+    done:t('Completed. Dependent tasks can proceed once all inputs are ready.','任务已完成。后续任务在所有依赖就绪后可以领取。'),
+    failed:t('Attempt limit reached. Reset to try again.','已用尽尝试次数。可重置后重试。'),
+    blocked:t('Blocked by failed tasks','上游失败')+' · '+row.failedRoots.join(', '),
+    ready:t('All workers are busy. Waiting for an open slot.','并发已满，正在等待空闲执行者。'),
+    waiting:t('Waiting for','等待依赖')+' · '+row.waitingOn.join(', ')
+  }[row.state];
+  const line=(k,v)=>'<dt>'+k+'</dt><dd>'+v+'</dd>';
+  const links=ids=>ids.map(id=>'<button class="link" data-task="'+id+'">'+id+'</button>').join('')||t('None','无');
+  const prev=row.lastFailure?labelFor(row.lastFailure):'';
+  html('detail','<div class="taskTitle"><h3>'+esc(title(row))+'</h3>'+badge(row.state)+'</div>'+
+    (active?'<meter min="0" max="'+row.seconds+'" value="'+duration+'" aria-label="'+t('Elapsed time','已耗时')+'"></meter>':'')+
+    '<p>'+(active?seconds(duration)+' / '+seconds(row.seconds)+' &nbsp;·&nbsp; ':'')+reason+'</p><dl>'+
+    (active?line(t('Assigned to','执行者'),worker(row.worker.slice(1))):'')+
+    line(t('Attempt','尝试次数'),row.attempt+' / '+status.maxAttempts)+
+    (prev?line(t('Last issue','上次异常'),prev):'')+
+    line(t('Depends on','依赖任务'),links(row.deps))+
+    line(t('Unlocks','后续任务'),links(status.tasks.filter(x=>x.deps.includes(row.id)).map(x=>x.id)))+
+    '</dl>'+(active?'<button id="fail">'+icon('failed')+t('Simulate failure','模拟失败')+'</button>':''));
+}
+function render(){
+  const active=document.activeElement;
+  const status=sim.status();
+  text('name',sample?t('Release pipeline','发布流水线'):t('Custom queue','自定义队列'));
+  text('sampleTag',sample?t('Sample','示例'):'');
+  showCounts(status);timeline(status);list(status);inspect(status);
+  if(active && !active.isConnected){
+    const newFocus=active.id==='fail'?$('fail'):document.querySelector(
+      (active.classList.contains('block')?'#chart ':'#rows ')+'[data-task="'+active.dataset.task+'"]');
+    (newFocus||$('reset')).focus({preventScroll:true});
+  }
+}
+function pause(){
+  clearInterval(timer);timer=null;
+}
+function update(){
+  plan=sim.forecast();
+  if(!sim.running.length)pause();
+  render();
+  if(!timer)text('announce',$('counts').innerText+' '+clock(sim.time));
+}
+function start(data,isSample,preview=false){
+  const fresh=new Simulator(data);
+  pause();sim=fresh;sample=isSample;
+  if(preview)while(sim.time<14)sim.tick();
+  selected=sim.running[0].id;filter='All'; update();
+  document.querySelector('.tableScroll').scrollTop=0;
+}
+function restart(limit=sim.queue.definition.limit){start({...definition(),limit},sample);}
+$('en').onclick=()=>setLanguage(false);$('zh').onclick=()=>setLanguage(true);
+$('minus').onclick=()=>restart(sim.queue.definition.limit-1);
+$('plus').onclick=()=>restart(sim.queue.definition.limit+1);
+$('play').onclick=()=>{
+  if(timer)pause();
+  else timer=setInterval(()=>{sim.tick();update();},300);
+  render();
+};
+$('next').onclick=()=>{pause();sim.step();update();};
+$('finish').onclick=()=>{pause();while(sim.running.length)sim.step();update();};
+$('reset').onclick=()=>restart();
+for(const f of ['All','Problems','Waiting'])$('filter'+f).onclick=()=>{filter=f;render();};
+document.querySelector('main').addEventListener('click',e=>{
+  const item=e.target.closest('[data-task]')||e.target.closest('tr')?.querySelector('[data-task]');
+  if(item) {selected=item.dataset.task;render();}
+  if(e.target.closest('#fail')){pause();sim.fail(selected);update();}
+});
+function openDialog(id){pause();render();$(id).showModal();}
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('compare').onclick=()=>{
+  text('compareTitle',t('Compare concurrency limits','对比并发上限'));
+  text('compareNote',t('Simulated finish time from zero, using the same tasks and lease rules. Manual failures are excluded.','从零开始，使用同一组任务和租约规则比较模拟结束时间，不计手动失败。'));
+  const times=Array.from({length:8},(_,i)=>{
+    const run=new Simulator({...definition(),limit:i+1});
+    while(run.running.length)run.step();
+    return {time:run.time,failed:run.status().tasks.some(problem)};
+  });
+  html('choices',times.map(({time,failed},i)=>{
+    const current=i+1===sim.queue.definition.limit;
+    return '<button data-limit="'+(i+1)+'" class="'+(current?'chosen':'')+'" aria-pressed="'+current+'"><span>'+ (i+1)+t(i?' workers':' worker',' 个执行者')+'</span><span class="track"><i style="width:'+100*time/Math.max(...times.map(x=>x.time))+'%"></i></span><strong>'+clock(time)+(failed?' !':'')+'</strong></button>';
+  }).join(''));
+  text('compareHelp',(times.some(x=>x.failed)?t('! Some tasks timed out. ','! 部分任务超时。'):'')+
+    t('Select a row to restart with that limit. Close to keep the current run.','选择一行，用该上限重新开始。关闭此窗口可保留当前进度。'));
+  openDialog('comparison');
+};
+$('choices').onclick=e=>{
+  const b=e.target.closest('button');if(b){$('comparison').close();restart(Number(b.dataset.limit));}
+};
+function download(state){
+  const status=sim.status();
+  status.tasks.forEach(row=>row.title=title(row));
+  const data=state?{...status,clock:'simulation-ms',historySeconds:sim.log}:definition();
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+  const a=document.createElement('a');
+  a.download=state?'queue-state.json':'queue-definition.json';a.href=url;a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+  text('announce',t('Download requested','已请求下载')+' '+a.download);
+  toggleExport(false);$('export').focus();
+}
+function toggleExport(open){
+  $('downloads').hidden=!open;$('export').setAttribute('aria-expanded',String(open));
+}
+$('definition').onclick=()=>download(false);$('state').onclick=()=>download(true);
+$('export').onclick=()=>toggleExport($('downloads').hidden);
+document.addEventListener('click',e=>{if(!e.target.closest('.exportBox'))toggleExport(false);});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!$('downloads').hidden){toggleExport(false);$('export').focus();}
+});
+
+let jsonMode=false, invalid='', draftSample=false;
+function invalidMessage(code=''){
+  invalid=code;
+  text('invalid',code?(errors[code]||errors.json)[Number(zh)]:'');
+}
+function mode(json){
+  jsonMode=json;$('source').hidden=!json;$('gridMode').hidden=json;
+  press('tableMode',!json);press('jsonMode',json);
+  invalidMessage();
+}
+function labels(){
+  return {limit:t('Concurrency','并发上限'),leaseSeconds:t('Lease (s)','租期（秒）'),maxAttempts:t('Attempts','尝试上限'),
+    id:'ID',title:t('Title','标题'),deps:t('Dependencies','依赖 ID'),seconds:t('Time (s)','耗时（秒）')};
+}
+function editorLanguage(){
+  text('editorTitle',t('Edit tasks','编辑任务'));text('toggleEditor',t('简体中文','English'));
+  text('tableMode',t('Table','表格'));text('example',t('Load sample','载入示例'));
+  button('import','import',t('Import JSON','导入 JSON'));button('add','plus',t('Add task','添加任务'));
+  text('syntax',t('Use unique IDs and comma-separated dependency IDs. A task must finish before its lease expires. Applying restarts the simulation.','ID 必须唯一，多个依赖 ID 用英文逗号分隔。任务须在租约到期前完成。应用后从零开始模拟。'));
+  text('cancel',t('Cancel','取消'));text('apply',t('Apply & restart','应用并重启'));
+  $('source').setAttribute('aria-label',t('Task definition JSON','任务定义 JSON'));
+  $('openFile').setAttribute('aria-label',t('Import JSON','导入 JSON'));
+  const names=labels();
+  document.querySelectorAll('[data-field]').forEach(s=>s.textContent=names[s.dataset.field]);
+  document.querySelectorAll('.entry button').forEach((b,i)=>iconButton(b,'close',t('Remove task ','移除任务 ')+(i+1)));
+  invalidMessage(invalid);
+}
+function field(k,v){
+  const numeric=['maxAttempts','seconds','leaseSeconds','limit'].includes(k);
+  return '<label><span data-field="'+k+'">'+labels()[k]+'</span><input name="'+k+'" type="'+(numeric?'number':'text')+'" value="'+esc(v)+'"></label>';
+}
+function entry(row){
+  const el=document.createElement('div');el.className='entry';
+  el.innerHTML=field('id',row.id)+field('title',row.title)+field('deps',row.deps.join(', '))+field('seconds',row.seconds)+'<button></button>';
+  const b=el.querySelector('button');
+  b.onclick=()=>{el.remove();draftSample=false;editorLanguage();$('add').focus();};
+  $('taskFields').append(el);
+}
+function fillGrid(def){
+  html('config',['limit','leaseSeconds','maxAttempts'].map(k=>field(k,def[k])).join(''));
+  $('taskFields').replaceChildren();def.tasks.forEach(entry);
+  mode(false);editorLanguage();
+}
+function fromForm(root){
+  const row={};
+  root.querySelectorAll('input').forEach(input=>{
+    row[input.name]=input.type==='number'?Number(input.value):input.value;
+  });
+  if('deps' in row)row.deps=row.deps.trim()?row.deps.split(',').map(s=>s.trim()):[];
+  return row;
+}
+function readEditor(){
+  let data;
+  if(jsonMode){
+    try{data=JSON.parse($('source').value);}catch{throw new Error('json');}
+  }else data={...fromForm($('config')),tasks:Array.from(document.querySelectorAll('.entry'),fromForm)};
+  return new Queue(data).definition;
+}
+$('edit').onclick=()=>{
+  draftSample=sample;fillGrid(definition());openDialog('editor');
+};
+$('toggleEditor').onclick=()=>setLanguage(!zh);
+$('editor').oninput=()=>{draftSample=false;invalidMessage();};
+$('add').onclick=()=>{
+  const used=Array.from(document.querySelectorAll('input[name="id"]'),el=>el.value);
+  if(used.length>=64){invalidMessage('tasks');return;}
+  let i=1;while(used.includes(nameOf(i)))i++;
+  entry({id:nameOf(i),title:nameOf(i),deps:[],seconds:5});
+  draftSample=false;editorLanguage();$('taskFields').lastElementChild.querySelector('[name=title]').select();
+};
+$('jsonMode').onclick=()=>{
+  if(jsonMode)return;
+  const data={...fromForm($('config')),tasks:Array.from(document.querySelectorAll('.entry'),fromForm)};
+  $('source').value=JSON.stringify(data,null,2);mode(true);
+};
+$('tableMode').onclick=()=>{
+  if(!jsonMode)return;
+  try{fillGrid(readEditor());}catch(e){invalidMessage(e.message);}
+};
+$('apply').onclick=()=>{
+  try{start(readEditor(),draftSample);$('editor').close();}
+  catch(e){invalidMessage(e.message);}
+};
+$('example').onclick=()=>{draftSample=true;fillGrid(sampleData());};
+$('import').onclick=()=>$('openFile').click();
+$('openFile').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value='';
+  if(file.size>262144){invalidMessage('file');return;}
+  try{
+    const content=await file.text();
+    if(!$('editor').open)return;
+    draftSample=false;mode(true);$('source').value=content;
+  }catch{invalidMessage('file');}
+};
+$('guide').onclick=()=>{
+  text('helpTitle',t('Simulator & MCP guide','模拟与 MCP 使用指南'));
+  const parts=[
+    [t('Explore the sample','体验示例'),t('The sample opens paused at 14 seconds. Run advances one simulated second every 0.3 seconds. Next event jumps to a completion or timeout. Reset starts at zero.','示例暂停在第 14 秒。运行时每 0.3 秒推演 1 秒。“下一事件”前进到完成或超时，“重置”回到零点。')],
+    [t('Read the timeline','阅读时间轴'),t('Check marks show finished tasks. Mint bars are leased. Dashed bars forecast future work. Select a task to see dependencies or simulate failure. Each failure or timeout uses one attempt.','对勾表示完成，薄荷色表示在途，虚线表示预测。选择任务可查看依赖或模拟失败。失败与超时均消耗一次尝试。')],
+    [t('Move a definition to MCP','将定义用于 MCP'),t('Export the task definition. Extract the adapter ZIP. In a trusted MCP client with Node.js 20+, set the command to node and pass the absolute path of main.cjs as one argument. Use one connection for all workers.','导出任务定义并解压适配器。安装有 Node.js 20+ 时，在可信 MCP 客户端中将命令设为 node，用一个参数传入 main.cjs 的绝对路径。所有执行者共用一个连接。')],
+    [t('Coordinate explicitly','显式协作'),t('Pass the definition to submit. Call claim with a distinct worker name, then complete or fail with id and receipt. Use status to inspect blockers. Reap runs on access or via reap. Closing the server discards state.','用定义调用 submit。以唯一 worker 名调用 claim，凭 id 和 receipt 调用 complete 或 fail。用 status 查询阻塞。操作时或调用 reap 回收到期租约。进程关闭后状态消失。')],
+    [t('Keep local copies','保留本地副本'),t('The page never connects to the server. Only a language choice is saved. Import a definition to start over. Current state is a report, not a resumable queue. No commands are run.','网页不连接服务器，只保存手动选择的语言。导入任务定义可重开模拟，当前状态仅供查看，不能续跑。不会执行命令。')]
+  ];
+  html('instructions',parts.map(([a,b])=>'<h3>'+a+'</h3><p>'+b+'</p>').join(''));openDialog('help');
+};
+translate();start(sampleData(),true,true);
+</script>
+</body>
+</html>

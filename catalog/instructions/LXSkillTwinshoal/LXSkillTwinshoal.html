@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>LXSkillTwinshoal</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f6f2e8;--pane:#fffdf7;--ink:#102f42;--muted:#506470;--rule:#d9d6c9;--copper:#87401b;--sand:#f7e6d4;--teal:#125e58;--foam:#dcefe9;--serif:Georgia,"Songti SC",SimSun,serif;--sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font:15px/1.45 var(--sans)}
+body,h1,h2,h3,p{margin:0}
+body{padding-bottom:10px;container-type:inline-size}
+header{border-bottom:1px solid var(--rule);background:var(--pane)}
+.shell{width:min(1320px,93%);margin:auto}
+.bar,.heading,.title,.brand,.tools,.langs,button,.find,#filters,.bankline,.row,.detail-head,.tags,.footer,#summary,#privacy,.line,.decision,.foot,.compare,.identity,.entry,.doc,.banner,.message,#meta{display:flex;align-items:center;gap:10px}
+.bar,.heading,.footer,.detail-head,.decision,.foot,.row,.bankline,#meta{justify-content:space-between}
+.bar{min-height:67px;gap:16px}
+.brand{font:700 23px var(--serif);letter-spacing:-.8px}
+.brand svg{display:block;width:37px;height:37px}
+button,input{font:inherit;color:inherit}
+/* Switch text and fill together on light/dark state changes. Only the edge fades. */
+button{font-size:14px;font-weight:600;border:1px solid #babeb7;background:var(--pane);padding:8px 14px;justify-content:center;gap:7px;min-height:37px;cursor:pointer;border-radius:7px;transition:border-color .12s}
+button:hover:not(:disabled){border-color:var(--ink);background:#e9eeed}
+button:disabled{cursor:default;opacity:.55}
+.text{background:transparent;border-color:transparent}
+button.text:hover:not(:disabled){border-color:transparent;background:#e8e6dc}
+svg.ico{width:18px;height:18px;flex-shrink:0;vertical-align:middle}
+.langs{gap:1px;background:var(--paper);border-radius:7px;padding:3px;border:1px solid var(--rule)}
+.langs button{border:0;padding:4px 13px;font-size:13px;min-height:29px;background:none}
+.langs [aria-pressed=true],.primary,button.primary:hover:not(:disabled),.decision button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.primary{min-height:43px;padding:10px 21px}
+.primary:hover:not(:disabled),.decision button[aria-pressed=true]:hover:not(:disabled),.langs [aria-pressed=true]:hover:not(:disabled){background:#22506a}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #cc6d28;outline-offset:2px;box-shadow:0 0 0 2px white;z-index:2}
+[hidden],#demo:empty,#live:empty,#alert:empty{display:none!important}
+.heading{padding:21px 0 16px;flex-wrap:wrap}
+h1{font:600 clamp(29px,2.7vw,38px)/1.12 var(--serif);letter-spacing:-1.1px}
+.zh h1{letter-spacing:1px;font-size:32px}
+.title{gap:15px;flex-wrap:wrap}
+#demo,.tag,.status{font-size:12px;letter-spacing:.01em;font-weight:650;padding:4px 9px;border-radius:5px;color:var(--copper);background:var(--sand);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#demo{border:1px solid #dec2a6;font-size:13px}
+#demo:before{content:"";background:#ab572c;width:7px;height:7px;border-radius:50%}
+#banks{display:grid;grid-template-columns:minmax(0,1fr) 29% minmax(0,1fr);background:#103247;color:#fff9eb;border-radius:12px;overflow:hidden;min-height:121px;position:relative}
+.sea{align-self:stretch;position:relative;overflow:hidden}
+.sea svg{position:absolute;width:100%;height:100%;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent)}
+#banks section{padding:21px 26px;min-width:0;align-self:center}
+#banks section:first-child{padding-right:6px}
+#banks section:last-child{padding-left:6px}
+.kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.6px;display:flex;gap:9px;align-items:center;color:#f0b981}
+.kicker svg{width:18px}
+.bankline{margin-top:6px;gap:14px}
+.bankline h2{font-size:21px;letter-spacing:-.4px;overflow-wrap:anywhere;line-height:1.28}
+.bankline p{color:#cedce2;font-size:13px;margin-top:4px}
+.bankline button{flex-shrink:0;color:white;background:#21465a;border-color:#73909f;font-size:13px;padding:8px 13px}
+.bankline button:hover:not(:disabled){background:#305973;border-color:#f0b981}
+#meta{font-size:13px;color:var(--muted);min-height:43px;padding:7px 1px;gap:12px;flex-wrap:wrap}
+#meta span{display:inline-flex;gap:7px;align-items:center}
+#bank-base{overflow-wrap:anywhere}
+#live,#alert{padding:9px 14px;border-radius:6px;margin-bottom:10px;background:var(--foam);color:var(--teal)}
+#alert{color:#812e20;background:#fbe4d6}
+.work{display:grid;grid-template-columns:31% minmax(0,1fr);gap:17px}
+#index,#details,.footer{border:1px solid #d5d1c2;background:var(--pane);border-radius:11px;box-shadow:0 2px 4px #3e311607;min-width:0}
+#index{display:flex;flex-direction:column;padding-top:17px}
+.find{border:1px solid #c9cabe;margin:0 16px;border-radius:7px;background:white;padding:6px 11px;color:var(--muted);height:39px}
+.find input{width:100%;border:none;min-width:0;outline:none;box-shadow:none;color:var(--ink);font-size:14px;background:white}
+.find:focus-within{outline:2px solid #cc6d28}
+#total{font-size:12px;white-space:nowrap}
+#filters{gap:14px;margin:6px 16px 0}
+#filters button{font-size:13px;min-height:39px;padding:7px 2px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--muted)}
+#filters button[aria-pressed=true]{border-color:var(--copper);color:var(--copper)}
+#list{border-top:1px solid var(--rule);max-height:clamp(332px,39vh,490px);overflow:auto;padding:0 0 4px;scrollbar-width:thin}
+.row{width:100%;border:none;border-radius:0;border-bottom:1px solid #e8e5dc;min-height:49px;text-align:left;padding:10px 17px;gap:8px;background:none;position:relative}
+.row:focus-visible,.file-row:focus-visible{outline-offset:-3px}
+.row[aria-current=true]{background:#f2e8d9;box-shadow:inset 4px 0 #ac5d2d}
+.row .ico{width:17px;color:var(--muted)}
+.row .chosen{color:var(--teal)}
+.row .item{flex:1;min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column}
+.row small{font-size:12px;font-weight:400;color:var(--muted)}
+.row:last-child{border-bottom:0}
+.tag.same,.tag.skip{color:#485e68;background:#e9eeed}
+.tag.leftOnly,.tag.rightOnly{color:#285672;background:#e0edf3}
+.tag.selected{color:var(--teal);background:var(--foam)}
+.tag.duplicate,.tag.casing{color:#963926;background:#f8e1d6}
+#details{padding:20px 23px 19px;display:flex;flex-direction:column}
+.detail-head{flex-wrap:wrap;gap:8px}
+h2{font:600 26px/1.23 var(--serif);letter-spacing:-.35px;overflow-wrap:anywhere}
+h3{font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.tags{gap:6px;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--muted);margin:7px 0 13px;overflow-wrap:anywhere}
+.compare{border:1px solid var(--rule);border-radius:7px;background:#f3f3eb;gap:0;align-items:stretch}
+.identity{flex:1;min-width:0;gap:13px;padding:11px 15px;align-items:flex-start}
+.identity+.identity{border-left:1px solid var(--rule)}
+.identity .kicker{color:var(--muted);letter-spacing:1px;font-size:11px;margin-bottom:3px}
+.identity strong{font-size:17px;line-height:1.25;display:block;overflow-wrap:anywhere}
+.identity code{word-break:break-word;color:#52636a;font-size:12px}
+.identity .ico{color:#31556a;margin-top:2px}
+.identity div{min-width:0}
+code,pre{font:13px/1.5 Consolas,"SFMono-Regular",monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.section-label{font-size:13px;font-weight:650;margin:15px 0 7px;display:flex;justify-content:space-between;gap:6px;align-items:center}
+.section-label span{font-weight:400;color:var(--muted)}
+.file-list{overflow:auto;max-height:166px;scrollbar-width:thin;border-block:1px solid var(--rule)}
+.file-row{display:grid;grid-template-columns:minmax(0,1fr) 20% 20% auto 18px;width:100%;gap:9px;padding:9px 3px;text-align:left;border-radius:0;background:none;border:0;border-bottom:1px solid #e8e5dc;min-height:40px;font-size:13px}
+.file-row:last-child{border:0}
+.file-row,.file-labels{display:grid;grid-template-columns:minmax(0,1fr) 20% 20% 102px 18px;gap:9px}
+.file-labels{padding:12px 3px 7px;color:var(--muted);font-size:13px;font-weight:600}
+.file-labels span:first-child{color:var(--ink)}
+.file-labels span:last-child{text-align:right}
+.file-row span:not(.tag){font-weight:450;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.file-row .doc{font-weight:600!important;color:var(--ink)!important;min-width:0;gap:7px;font-size:13px!important}
+.doc .ico{width:16px}
+.file-row .tag{background:none;padding:0;justify-self:end;white-space:normal;max-width:106px}
+.resolve{margin-top:auto}
+.decision{gap:8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.decision button{font-size:14px;padding:9px 4px}
+.impact{color:var(--muted);font-size:13px;margin-top:9px;min-height:19px;overflow-wrap:anywhere}
+.impact.picked{color:var(--teal);font-weight:600}
+.footer{margin-top:16px;padding:13px 20px}
+#summary{gap:14px;flex-wrap:wrap}
+#summary b{font-size:16px}
+#summary span{font-size:14px;color:var(--muted)}
+#summary>.ico{color:var(--copper);width:24px;height:24px}
+#privacy{justify-content:center;font-size:12px;color:var(--muted);padding:14px 0;gap:6px}
+.empty{margin:auto;padding:24px;text-align:center;color:var(--muted)}
+.empty p{max-width:420px;margin:9px auto}
+.empty button{margin:16px auto 0}
+dialog{width:min(720px,92%);max-height:90vh;border:1px solid var(--rule);border-radius:13px;padding:0;color:var(--ink);background:var(--pane);box-shadow:0 20px 90px #06182442}
+dialog::backdrop{background:#071d30a1}
+dialog .line{position:sticky;top:0;background:var(--pane);justify-content:space-between;padding:18px 25px;border-bottom:1px solid var(--rule);z-index:1}
+dialog article{padding:18px 25px;overflow-wrap:anywhere}
+dialog p,dialog li{margin:5px 0 12px;font-size:14px;line-height:1.58}
+dialog .foot{padding:16px 25px;border-top:1px solid var(--rule);background:var(--paper);flex-wrap:wrap}
+dialog .line button{padding:6px 9px;flex-shrink:0}
+dialog label{display:flex;gap:11px;align-items:flex-start;font-size:14px;font-weight:600}
+#consent{width:18px;height:18px;flex-shrink:0;margin:2px;accent-color:var(--ink)}
+.routes{display:grid;gap:10px;max-height:41vh;overflow:auto}
+.entry{border:1px solid var(--rule);padding:12px 15px;border-radius:8px;gap:15px;align-items:flex-start}
+.entry h3{margin-bottom:3px}
+.entry code{display:block;color:var(--muted)}
+.entry .tag{margin-top:2px}
+.entry small{color:var(--copper)}
+.banner{color:var(--copper);background:var(--sand);border-radius:7px;font-size:13px;padding:11px 14px;margin:14px 0 0}
+#preview{width:min(1120px,95%)}
+#preview .compare{display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+#preview section{min-width:0;padding:14px}
+#preview section+section{border-left:1px solid var(--rule)}
+pre{margin:10px 0;max-height:45vh;overflow:auto;background:var(--pane);padding:10px}
+mark{display:block;background:#f3dbbb;color:var(--ink)}
+@media(min-width:1100px) and (min-height:960px){.heading{padding:30px 0 24px}.row{min-height:54px}#details{padding:26px}.file-list{max-height:210px}}
+@media(min-width:901px) and (max-height:959px){
+.bar{min-height:60px}.heading{padding:16px 0 13px}#banks{min-height:110px}#banks section{padding-block:16px}
+#meta{min-height:39px}#details{padding-block:16px}#list{max-height:384px}.row{min-height:47px}
+.section-label{margin-top:12px}.footer{margin-top:13px;padding-block:10px}#privacy{padding-block:10px}
+.routes{max-height:51vh}
+}
+@container (max-width:1190px){
+.shell{width:95%}#banks{grid-template-columns:1fr 21% 1fr}#banks section{padding-inline:19px}.bankline h2{font-size:18px}.bankline button{padding-inline:9px}
+.work{grid-template-columns:32% minmax(0,1fr);gap:12px}#details{padding:16px}.row{padding-inline:11px}#filters{gap:9px}#filters button{font-size:12px}.file-row{grid-template-columns:minmax(0,1fr) 19% 19% auto 16px;gap:5px}.file-row .doc{gap:4px}.decision button{font-size:13px}
+}
+@container (max-width:1000px){
+#banks{grid-template-columns:1fr 14% 1fr}.decision .ico,.row>.ico{display:none}.row{font-size:13px}.tag{font-size:11px;padding:4px 6px}.file-row .doc>.ico{display:none}.footer{gap:12px}.footer .tools{flex-shrink:0}#filters{gap:8px;margin-inline:10px}
+}
+@container (max-width:1190px){
+.file-row,.file-labels{grid-template-columns:minmax(0,1fr) 19% 19% 92px 16px;gap:5px}
+}
+@container (max-width:900px){
+.bar,.heading,.footer,.tools,.langs{flex-wrap:wrap}.bar{padding:12px 0}.work{grid-template-columns:1fr}#list{max-height:210px}.row>.ico{display:inline-block}
+.sea{display:none}#banks{grid-template-columns:1fr 1fr}#banks section:first-child,#banks section:last-child{padding:15px}#banks section+div+section{border-left:1px solid #7494a5}
+.bankline{flex-wrap:wrap}.footer .tools{flex-shrink:1}.title{gap:9px}.find{margin-inline:10px}#filters{gap:16px}
+}
+@container (max-width:660px){
+.file-labels{grid-template-columns:1fr 1fr auto}
+.file-labels span:first-child{grid-column:1/-1}
+.decision{grid-template-columns:repeat(2,1fr)}.identity{padding:10px;gap:5px}.identity>.ico{display:none}.file-row{grid-template-columns:1fr 1fr auto}.file-row .doc{grid-column:1/-1}.file-row>.ico{display:none}.entry{flex-wrap:wrap;gap:7px}.small{gap:4px}.small button{padding:6px;font-size:13px}.footer{padding:12px}.tools{gap:5px}#summary{gap:6px}.heading{padding-top:14px}.bankline button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="shell bar">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="29" fill="#0e3146"/>
+<circle cx="88" cy="36" r="14" fill="#f5b36e"/>
+<path d="M58 19v51H21zM66 43v27h28z" fill="#fff2d7"/>
+<path d="M17 77h93L96 91H32z" fill="#f5b36e"/>
+<path d="M21 102q11-8 22 0t22 0 22 0 21 0" fill="none" stroke="#fff2d7" stroke-width="7" stroke-linecap="round"/>
+</svg>
+</span>LXSkillTwinshoal</div>
+  <div class="tools">
+    <button class="text" id="help"></button>
+    <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main class="shell">
+  <div class="heading">
+    <div class="title"><h1></h1><span id="demo"></span></div>
+    <div class="tools small"><button class="text" id="sample"></button><button id="pick-base"></button><button hidden id="remove-base"></button></div>
+  </div>
+  <div id="banks">
+    <section id="bank-left"></section>
+    <div class="sea" aria-hidden="true"><svg viewBox="0 0 440 122" width="440" height="122" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 4 4 0" stroke="#7c9cac" stroke-width=".65"/></pattern>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffd49c"/><stop offset="1" stop-color="#d58b56"/></linearGradient>
+</defs>
+<g stroke="#80a4b4" stroke-width=".9" opacity=".58">
+<path d="M0 40q36 25 70 4t57 4m-127-15q36 25 68 4t68 7M0 25q33 25 64 6t77 6M0 17q34 25 62 6t80 4M440 14q-21-6-58 9t-53 3M440 23q-21-6-58 9t-50 2M440 32q-23-6-57 9t-49-1"/>
+<path d="M0 86h440M42 91h87m24 0h64m35 0h130M25 98h64m44 0h46m14 0h48m39 0h22m12 0h94m-322 8h61m17 0h33m4 0h27m57 0h58m-285 8h49m22 0h30m74 0h30m30 0h87"/>
+</g>
+<circle cx="219" cy="62" r="24" fill="url(#sun)"/>
+<g stroke="#e3b77f" stroke-width="1"><path d="M219 30V13m-10 18-3-10m-6 15-11-15m3 23-9-6m46-7 3-10m6 15 11-15m-3 23 9-6M187 53l-12-3m76 3 12-3"/><path d="M201 90h38m-33 4h25m-22 5h13m-4 5h10m-15 5h6"/></g>
+<g stroke="#98b8bf" fill="#14384a" stroke-linejoin="round">
+<path d="m0 73 24-8 13 2 20-11 28 12 36 7 17 11H0m271 0 14-7 31-6 16 3 23-16 18 6 38-14 29 10v24z" fill="url(#hatch)"/>
+<path d="m26 86 22-10 41 3 29-13 7 5 22 4 24 11zm238 0 38-13 23-2 7-4 25 6 7 7 39 6z"/>
+<path d="m50 80 22 1m17-1 26-9m-14 9 17-6m17 6 14 2m144-1 18-5m12 1 10-7 14 5m-5 4 12 3"/>
+</g>
+<g fill="#fce4bc" stroke="#fce4bc" stroke-linejoin="round">
+<path d="m107 69 4-36h8l4 36zM108 32v-2h14v2zM110 22l5-5 5 5zM115 17v-5"/>
+<path d="M111 29v-6h8v6m-12-6h16" stroke-width="1.3" fill="none"/>
+<path d="m309 73 18 1-4 4h-10zm9-25v22h-13zm4 6v16h12z"/>
+</g>
+<path d="m110 41 10 3 1 7-12-3zm-2 15 13 3 1 6-14-3zM114 29v-5h2v5z" fill="#14384a"/>
+<path d="M147 38q5-2 9 2 1-4 8-5m-20-7q4-1 6 2 2-4 5-4m113 24q5-1 8 2 2-5 7-5m-4-9q3 0 5 2 1-3 5-4" stroke="#fce4bc" stroke-linecap="round"/>
+<path d="M8 102q50 13 115 0t86-21q39-17 74 11t153 6" stroke="#eeb574" stroke-width="1.6" stroke-dasharray="3 5"/>
+<g fill="#f3b971" stroke="#153448" stroke-width="2"><circle cx="21" cy="105" r="5"/><circle cx="415" cy="102" r="5"/></g>
+</svg>
+</div>
+    <section id="bank-right"></section>
+  </div>
+  <div id="meta"></div>
+  <div id="alert" role="alert"></div>
+  <div id="live" role="status"></div>
+  <div class="work">
+    <section id="index">
+      <div class="find"><span id="find-icon"></span><input type="search" autocomplete="off" id="search"><span id="total"></span></div>
+      <div id="filters"></div>
+      <div id="list"></div>
+    </section>
+    <section id="details"></section>
+  </div>
+  <div class="footer"><div id="summary"></div><div class="tools"><button class="text" id="undo"></button><button class="primary" id="review"></button></div></div>
+  <div id="privacy"></div>
+</main>
+<dialog aria-labelledby="dialog-title"></dialog>
+<input hidden id="folder" type="file" multiple webkitdirectory>
+<script>'use strict';
+const Twin = (() => {
+  const utf8 = new TextEncoder();
+  const fail = code => { throw new Error(code); };
+  const fold = name => name.normalize('NFKC').toUpperCase().toLowerCase();
+  const equal = (a,b) => a.length===b.length && a.every((v,i)=>v===b[i]);
+  const leaf = path => path.split('/').pop();
+  const parent = path => path.split('/').slice(0,-1).join('/');
+  const limit = 32*1024*1024;
+
+  function safe(path, entry={}) {
+    if (entry.link || entry.isSymbolicLink || entry.symlink || entry.target ||
+        /link|junction|reparse/i.test([entry.type,entry.kind].join()) ||
+        (entry.mode & 0o170000)===0o120000 || entry.nlink>1) fail('link');
+    if (!path || typeof path!=='string' || path.length>480 || path.split('/').length>40) fail('unsafe');
+    for (const raw of path.split('/')) {
+      const name=fold(raw);
+      if (!name || name.trim()!==name || name.endsWith('.') || utf8.encode(raw).length>240 ||
+          /[\p{Cc}\p{Cf}\p{Cs}\\/:*?"<>|]/u.test(name) ||
+          /^(?:con|prn|aux|nul|com[0-9]|lpt[0-9]|conin\$|conout\$) *(?:\.|$)/i.test(name)) fail('unsafe');
+      if (/\.(lnk|url|webloc|alias|desktop|symlink|library-ms|scf|website)$/.test(name)) fail('link');
+      if (name.startsWith('.') || /(?:^|[._ -])(credentials?|private|secrets?|tokens?|passwords?|passwd|auth|logins?|cookies?|api[-_]?keys?|id_rsa|id_ed25519|keychain|session|wallet|私密|凭据|密码|私钥|令牌|密钥)(?:[._ -]|$)/.test(name) ||
+          /^(node_modules|__pycache__|thumbs.db|desktop.ini|authorized_keys)$|\.(key|pem|p12|pfx|jks|kdbx|ppk|db|sqlite3?|exe|dll|com|msi|rar|zip|gz|7z|tar)$/.test(name)) fail('private');
+    }
+    return path;
+  }
+
+  // Check every prefix, not just complete file names, on case-insensitive disks.
+  function registry(){
+    const seen=new Map();
+    return (path,entry)=>{
+      safe(path,entry);
+      const parts=path.split('/');
+      for (let i=1; i<=parts.length; i++){
+        const part=parts.slice(0,i).join('/'), k=fold(part), dir=i<parts.length;
+        if(seen.has(k) && (!dir || seen.get(k)!==part)) fail('collision');
+        seen.set(k,dir?part:null);
+      }
+    };
+  }
+  function decode(bytes, manifest=false){
+    let enc='UTF-8', text;
+    if(bytes[0]===255 && bytes[1]===254) enc='UTF-16LE';
+    else if(bytes[0]===254 && bytes[1]===255) enc='UTF-16BE';
+    else if(bytes[0]===239 && bytes[1]===187 && bytes[2]===191) enc='UTF-8 BOM';
+    try {
+      text=new TextDecoder(enc.split(' ')[0],{fatal:true}).decode(bytes);
+      if(text.includes('\0')) text=undefined;
+    } catch { text=undefined; }
+    if(text===undefined){
+      if(manifest) fail('encoding');
+      enc='binary';
+    }
+    const probe=text ?? new TextDecoder('latin1').decode(bytes).replaceAll('\0','');
+    if(/\bbearer[ \t]+[\w.+/=-]{16,}|(?:密码|密钥|私钥|令牌)[\s"']*[:=：]\s*\S/i.test(probe)) fail('private');
+    if(/-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:["']?\b(?:passw(?:or)?d|api[_-]?key|access[_-]?token|client[_-]?secret|auth[_-]?token|secret|token)["']?\s*[:=]\s*["']?[^\s"']+)|\b(?:gh[pousr]_|github_pat_|sk-|AKIA)[\w-]{12,}|authorization\s*:\s*bearer\s+\S+|:\/\/[^/\s:@]+:[^/\s@]+@/i.test(probe)) fail('private');
+    if(bytes.length>100 && bytes[0]===76 && bytes[1]===0 && bytes[4]===1 && bytes[5]===20 && bytes[6]===2) fail('link');
+    return {enc,text};
+  }
+  function metadata(text,folder) {
+    const header=text.replace(/\r\n?/g,'\n').match(/^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/)?.[1] || '';
+    const field=regex=>(header.match(regex)?.[1]||'').replace(/[ \t]+#.*$/,'').trim().replace(/^(['"])(.*)\1$/,'$2');
+    const name=field(/^name:[ \t]*(.*)$/m);
+    const version=field(/^[ \t]*version:[ \t]*(.*)$/m) || field(/^metadata:.*?[{, ]version:[ \t]*([^,}]+)/m);
+    if(name.length>120 || /[\p{Cc}\p{Cf}]/u.test(name+version) || version.length>80) fail('unsafe');
+    return {name:name || leaf(folder),version,fallback:!name};
+  }
+  function validate(files) {
+    if(files.length>2000) fail('limit');
+    const add=registry();
+    let bytes=0;
+    for(const f of files){
+      add(f.path,f);
+      const size=f.bytes?.length ?? f.size;
+      if(!Number.isSafeInteger(size) || size<0 || size>8*1024*1024 || (bytes+=size)>limit) fail('limit');
+    }
+  }
+  function scan(files,root='skill'){
+    validate(files);
+    safe(root);
+    const roots=new Map();
+    for(const file of files){
+      if(leaf(file.path)!=='SKILL.md') continue;
+      const at=parent(file.path), folder=at || root;
+      const {text}=decode(file.bytes,true);
+      roots.set(at,{...metadata(text,folder),folder,files:[]});
+    }
+    if(!roots.size) fail('empty');
+    if(roots.size>400) fail('limit');
+    for(const f of files){
+      let folder=parent(f.path);
+      while(folder && !roots.has(folder)) folder=parent(folder);
+      const owner=roots.get(folder);
+      if(!owner) continue;
+      const path=f.path.slice(folder?folder.length+1:0);
+      const {enc}=decode(f.bytes);
+      owner.files.push({path,bytes:f.bytes,enc});
+    }
+    for(const s of roots.values()) s.files.sort((a,b)=>a.path===b.path?0:a.path==='SKILL.md'?-1:b.path==='SKILL.md'?1:a.path.localeCompare(b.path));
+    return [...roots.values()];
+  }
+
+  function index(list,key){
+    const groups=new Map();
+    for(const item of list){
+      const k=fold(item[key]);
+      if(!groups.has(k)) groups.set(k,[]);
+      groups.get(k).push(item);
+    }
+    return groups;
+  }
+  function filePairs(a,b){
+    const left=index(a?.files||[],'path'),right=index(b?.files||[],'path');
+    return Array.from(new Set([...left.keys(),...right.keys()]),key=>{
+      const l=left.get(key)?.[0], r=right.get(key)?.[0];
+      const same=!!(l && r && l.path===r.path && equal(l.bytes,r.bytes));
+      return {l,r,same};
+    });
+  }
+  function compare(left,right,base=[]){
+    const [a,b,c]=[left,right,base].map(side=>index(side,'name'));
+    const rows=[];
+    for (const key of new Set([...a.keys(),...b.keys()])){
+      const ls=a.get(key)||[], rs=b.get(key)||[], bs=c.get(key)||[];
+      const duplicate=ls.length>1 || rs.length>1;
+      // Never guess which same-name copy to overwrite in an ambiguous group.
+      const pairs=duplicate?[...ls.map(l=>[l,null]),...rs.map(r=>[null,r])]:[[ls[0],rs[0]]];
+      for(const [l,r] of pairs){
+        const files=filePairs(l,r), changes=files.filter(x=>!x.same);
+        const casing=!!(l && r && (l.name!==r.name ||
+          (fold(leaf(l.folder))===fold(leaf(r.folder)) && leaf(l.folder)!==leaf(r.folder)) ||
+          changes.some(x=>x.l && x.r && x.l.path!==x.r.path)));
+        const version=!!(l && r && l.version!==r.version);
+        const encoding=changes.some(x=>x.l && x.r && x.l.enc!==x.r.enc);
+        const status=duplicate?'duplicate':!r?'leftOnly':!l?'rightOnly':casing?'casing':!changes.length?'same':version?'version':encoding?'encoding':'changed';
+        const parallel=ls.length===1 && rs.length===1 && bs.length===1 && changes.length ?
+          [l,r].every(s=>filePairs(s,bs[0]).some(x=>!x.same)):null;
+        rows.push({id:rows.length,name:(l||r).name,l,r,files,changes,casing,version,encoding,status,duplicate,parallel});
+      }
+    }
+    const targets=new Map();
+    for(const skill of [...left,...right]){
+      const key=fold(leaf(skill.folder));
+      if(!targets.has(key)) targets.set(key,new Set());
+      targets.get(key).add(fold(skill.name));
+    }
+    for(const row of rows){
+      row.folderConflict=[row.l,row.r].some(s=>s && targets.get(fold(leaf(s.folder))).size>1);
+      if(row.folderConflict && row.status!=='same') row.status='duplicate';
+    }
+    return rows;
+  }
+
+  function plan(rows,picks) {
+    const routes=[];
+    for(const row of rows){
+      const choice=picks[row.id];
+      if(!choice || choice==='skip' || row.status==='same') continue;
+      if(!['left','right','both'].includes(choice) || (!row.l && choice!=='right') || (!row.r && choice!=='left')) fail('choice');
+      for(const side of choice==='both'?['left','right']:[choice]){
+        const [skill,other,to]=side==='left'?[row.l,row.r,'right']:[row.r,row.l,'left'];
+        const replace=!!other && choice!=='both';
+        const dir='to-'+to+'/'+String(row.id+1).padStart(3,'0')+'/'+leaf(skill.folder);
+        routes.push({to,side,dir,skill,replace,target:replace?other.folder:leaf(skill.folder),
+          review:row.duplicate || row.folderConflict || choice==='both' || row.casing,
+          lost:replace?row.files.filter(p=>side==='left'?!p.l:!p.r).map(p=>(p.l||p.r).path):[]});
+      }
+    }
+    return routes;
+  }
+
+  // Store-only ZIP, UTF-8 names, fixed DOS date, no external attributes or permissions.
+  const table=Uint32Array.from({length:256},(_,v)=>{
+    for(let i=0;i<8;i++) v=(v>>>1)^((v&1)?0xedb88320:0);
+    return v;
+  });
+  function crc(bytes){
+    let value=-1;
+    for(const v of bytes) value=table[(value^v)&255]^(value>>>8);
+    return (value^-1)>>>0;
+  }
+  function record(...fields){
+    const data=new Uint8Array(fields.reduce((sum,f)=>sum+(Array.isArray(f)?4:2),0));
+    const view=new DataView(data.buffer);
+    let i=0;
+    for(const field of fields){
+      if(Array.isArray(field)){view.setUint32(i,field[0],true);i+=4;}
+      else {view.setUint16(i,field,true);i+=2;}
+    }
+    return data;
+  }
+  function archive(routes,notes){
+    if(!routes.length) fail('choice');
+    const add=registry(), locals=[], central=[];
+    let offset=0,count=0;
+    function store(path,bytes){
+      add(path);
+      const name=utf8.encode(path);
+      const common=[20,2048,0,0,33,[crc(bytes)],[bytes.length],[bytes.length],name.length,0];
+      const header=record([0x04034b50],...common);
+      locals.push(header,name,bytes);
+      central.push(record([0x02014b50],20,...common,0,0,0,[0],[offset]),name);
+      offset+=header.length+name.length+bytes.length;
+      count++;
+    }
+    store('ROUTES.txt',utf8.encode(notes));
+    for(const r of routes) for(const f of r.skill.files) store(r.dir+'/'+f.path,f.bytes);
+    const length=central.reduce((n,v)=>n+v.length,0);
+    const end=record([0x06054b50],0,0,count,count,[length],[offset],0);
+    const result=new Uint8Array(offset+length+end.length);
+    let i=0;
+    for(const data of [...locals,...central,end]) {result.set(data,i);i+=data.length;}
+    return result;
+  }
+  return {scan,compare,plan,archive,safe,validate,decode};
+})();
+if(typeof module!=='undefined') module.exports=Twin;
+</script>
+<script>'use strict';
+(() => {
+const $=id=>document.getElementById(id);
+const modal=document.querySelector('dialog');
+const key='LXSkillTwinshoal.language';
+let lang='en';
+try{if(localStorage.getItem(key)==='zh-CN')lang='zh-CN';}catch{}
+const t=(en,zh)=>lang==='en'?en:zh;
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const labels={
+  left:['Left','左侧'],right:['Right','右侧'],base:['Common base','共同底稿'],
+  same:['Identical','一致'],version:['Version change','版本变化'],casing:['Case conflict','大小写冲突'],encoding:['Encoding','编码不同'],
+  leftOnly:['Left only','仅左侧'],rightOnly:['Right only','仅右侧'],changed:['Content edit','内容变化'],duplicate:['Name conflict','重名冲突'],
+  both:['Keep both','保留双方'],skip:['Skip','跳过'],fromLeft:['Use left','采用左侧'],fromRight:['Use right','采用右侧'],
+  all:['All','全部'],diff:['Differences','有差异'],picked:['Selected','已选'],none:['No choice','尚未选择'],
+  unsafe:['Invalid or unsafe path. Choose a clean folder with portable file names.','路径无效或不安全。请选用文件名可跨系统使用的干净目录。'],
+  private:['Possible private data or a restricted file. Remove it from a separate copy and try again.','检测到疑似私密内容或受限文件。请从单独的副本中排除后重试。'],
+  collision:['Some paths collide on a case-insensitive disk. Separate those files before importing.','部分路径在忽略大小写的磁盘上会重名。请先分开这些文件。'],
+  link:['Links and shortcuts are not allowed. Select a verified copy with regular files.','不接受链接或快捷方式。请改选已核实的普通文件副本。'],
+  empty:['No SKILL.md found. Check the spelling and choose a skill folder or its parent.','找不到 SKILL.md。请核对文件名，选择技能目录或其上级目录。'],
+  limit:['Choose a smaller tree. Limit per side is 400 skills, 2,000 files, 8 MiB each and 32 MiB total.','请选择更小的目录。每侧最多 400 项技能、2,000 个文件，单文件 8 MiB，合计 32 MiB。'],
+  read:['Could not read this folder. Check permissions and try a fresh copy.','读取失败。请检查权限并重选可读的副本。'],
+  badText:['Cannot read SKILL.md. Use UTF-8 or UTF-16 with a byte order mark.','无法读取 SKILL.md。请使用 UTF-8 或带字节序标记的 UTF-16。'],
+  download:['Could not create the ZIP. Review the selected files and try again.','未能创建 ZIP。请检查选定文件后重试。']
+};
+const L=id=>t(...labels[id]);
+const glyph={
+  folder:'M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M3 10h18',
+  box:'m12 3 9 5v9l-9 5-9-5V8z M3 8l9 5 9-5m-9 5v9M7.5 5.5l9 5',
+  undo:'M9 5 3 11l6 6M4 11h11a6 6 0 0 1 6 6v2',
+  base:'M12 8v6m-6 2v-3h12v3M9 2h6v6H9zM3 16h6v6H3zM15 16h6v6h-6z',
+  right:'M4 12h16m-6-6 6 6-6 6',left:'M20 12H4m6-6-6 6 6 6',both:'M4 8h16m-5-5 5 5-5 5M20 16H4m5-5-5 5 5 5',
+  skip:'M5 5 15 12 5 19zM19 5v14',help:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2m0 3v.1',
+  shield:'m12 2 8 4v6q-1 6-8 10-7-4-8-10V6zM8 12l3 3 5-6',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+  file:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4',
+  next:'m9 5 7 7-7 7',close:'M6 6l12 12M6 18 18 6',check:'m4 13 5 5L20 6',
+  reset:'M3 5v6h6M3 11a9 9 0 1 1 2 7',save:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+  stack:'m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5'
+};
+const ico=id=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+glyph[id]+'"/></svg>';
+const tag=(cls,txt)=>'<span class="tag '+cls+'">'+esc(txt)+'</span>';
+const bytes=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KiB':(n/1048576).toFixed(1)+' MiB';
+const total=files=>files.reduce((n,f)=>n+f.bytes.length,0);
+const countFiles=n=>t(n+' file'+(n===1?'':'s'),n+' 个文件');
+const countSkills=n=>t(n+' skill'+(n===1?'':'s'),n+' 项技能');
+const action=choice=>L(({left:'fromLeft',right:'fromRight'})[choice]||choice);
+const arrow=side=>L(side)+' → '+L(side==='left'?'right':'left');
+const encode=new TextEncoder();
+let sides, rows, demo, active, filter, choices, undo, error, notice, busy=false, sideToPick;
+const routes=()=>Twin.plan(rows,choices);
+
+function sample(){
+  const data={left:[],right:[],base:[]};
+  function push(side,name,version,body,extra={},folder=name){
+    const files={'SKILL.md':'---\nname: '+name+'\ndescription: '+body+'\nmetadata:\n  version: "'+version+'"\n---\n'+body+'\n',...extra};
+    for(const [path,text] of Object.entries(files))data[side].push({path:folder+'/'+path,bytes:encode.encode(text)});
+  }
+  for(const side of ['left','right','base']){
+    const west=side==='left',east=side==='right';
+    push(side,'tidal-report',west?'2.4.0':east?'2.1.0':'2.0.0','Summarize observations in a daily tide report.',{
+      'references/levels.csv':'time,height_m\n06:00,'+(west?'2.05':east?'2.30':'2.10')+'\n',
+      'templates/daily.md':'# Tide report\n\nStation | High | Low\n',
+      ...(west?{'notes/units.md':'Record heights in metres.\n'}:{})
+    });
+    push(side,'chart-labels','1.3.0','Prepare labels for a coastal chart.',{'labels.txt':west?'Bay\nHarbor\n':'Bay\nPoint\n'});
+    if(west)push(side,'lighthouse-log','1.0.0','Summarize lighthouse sightings.',{'example.txt':'North lantern'});
+    if(east)push(side,'soundings','1.5.0','Group depth readings by station.',{'records.csv':'station,depth\nC,15\n'});
+    push(side,'port-guide','1.2.2','Organize public harbor notes.',{'guide.txt':(west?'\uFEFF':'')+'Pier and pier head\n'});
+    push(side,'sail-plan','3.0.0','List waypoints for the next passage.',{[west?'Route.md':'route.md']:'# Waypoints\nCove\nQuay\n'},west?'sail-plan':'Sail-Plan');
+    push(side,'weather-notes','1.1.1','Format weather observations.');
+    push(side,'watch-list','1.0.1','Organize a list of watch times.',{'watch.txt':'08:00\n12:00\n16:00'});
+  }
+  demo=true;
+  sides={left:{name:'Harbor Studio',items:Twin.scan(data.left)},right:{name:'Field Notebook',items:Twin.scan(data.right)},base:{name:'Shared origin',items:Twin.scan(data.base)}};
+  reset();
+}
+function reset(){
+  rows=sides.left && sides.right?Twin.compare(sides.left.items,sides.right.items,sides.base?.items):[];
+  choices=[];undo=[];error=notice=null;active=0;filter='all';$('search').value='';$('list').scrollTop=0;
+  render();
+}
+function bank(side){
+  const node=$('bank-'+side), tree=sides[side];
+  node.dataset.label=tree?.name||'';
+  node.innerHTML='<div class="kicker">'+ico('folder')+t(L(side)+' folder',L(side)+'目录')+'</div><div class="bankline"><div><h2>'+
+    (tree?esc(tree.name):t('Choose a folder','请选择目录'))+'</h2><p>'+(tree?countSkills(tree.items.length)+' · '+countFiles(tree.items.reduce((n,s)=>n+s.files.length,0)):t('SKILL.md + files','SKILL.md 与附属文件'))+
+    '</p></div><button id="pick-'+side+'" aria-label="'+t('Choose '+side+' folder','选择'+L(side)+'目录')+'">'+ico('folder')+t('Choose folder','选择目录')+'</button></div>';
+  $('pick-'+side).onclick=()=>pick(side);
+}
+function messages(){
+  $('alert').textContent=error?L(error):'';
+  $('live').innerHTML=busy?t('Reading selected files…','正在读取选定文件…'):notice==='done'?'<span id="done">'+t('ZIP prepared. Check your downloads and open ROUTES.txt before copying.','ZIP 已生成。请查看浏览器下载，复制前先阅读 ROUTES.txt。')+'</span>':
+    notice==='undo'?t('Last decision undone.','已撤销上一次选择。'):notice==='loaded'?t('Folder loaded. Previous decisions cleared.','已载入目录，原有选择已清除。'):'';
+}
+function render(){
+  document.documentElement.lang=lang;
+  document.documentElement.className=t('','zh');
+  for(const id of ['en','zh'])$(id).setAttribute('aria-pressed',id===t('en','zh'));
+  const title=t('Compare skill folders','技能目录双向迁移');
+  document.querySelector('h1').textContent=title;
+  document.title='LXSkillTwinshoal · '+title;
+  $('help').innerHTML=ico('help')+t('Guide','使用说明');
+  $('demo').textContent=demo?t('Sample data','合成样例'):'';
+  $('sample').innerHTML=ico('reset')+(demo?t('Reset sample','重置样例'):t('Load sample','载入样例'));
+  $('pick-base').innerHTML=ico('base')+(sides.base?t('Change base','更换底稿'):t('Add base','添加底稿'));
+  $('pick-base').disabled=demo||!sides.left||!sides.right;
+  $('pick-base').hidden=demo;
+  $('remove-base').hidden=!sides.base||demo;
+  $('remove-base').textContent=t('Remove base','移除底稿');
+  bank('left');bank('right');
+  $('meta').innerHTML='<span>'+ico('shield')+(demo?t('Try a decision below, or choose a folder to start with your own files.','试选下方方案，或选择任一目录，开始对照自己的文件。'):t('Read-only copies. Changing a folder clears all decisions.','只读副本。更换目录将清空全部选择。'))+'</span>'+
+    '<span id="bank-base" data-label="'+esc(sides.base?.name||'')+'">'+ico('base')+(sides.base?L('base')+' · '+esc(sides.base.name):t('No base · History unknown','无底稿 · 修改历史未知'))+'</span>';
+  $('find-icon').innerHTML=ico('search');
+  $('search').placeholder=t('Find a skill or path','搜索技能或路径');
+  $('search').setAttribute('aria-label',$('search').placeholder);
+  $('privacy').innerHTML=ico('shield')+t('Offline · No files uploaded or changed · Scripts never run','离线处理 · 不上传或改写文件 · 不运行技能脚本');
+  messages(); refresh();
+}
+const selected=id=>choices[id] && choices[id]!=='skip';
+function visible(){
+  const query=$('search').value.toLowerCase().trim();
+  return rows.filter(row=>(filter==='all'||(filter==='diff'?row.status!=='same':selected(row.id))) &&
+    (!query || [row.name,row.l?.folder,row.r?.folder,...row.files.flatMap(x=>[x.l?.path,x.r?.path])].some(v=>v?.toLowerCase().includes(query))));
+}
+function refresh(focusId){
+  const list=visible(), scroll=$('list').scrollTop;
+  if(!list.some(r=>r.id===active)) active=list[0]?.id;
+  $('total').textContent=countSkills(list.length);
+  $('filters').innerHTML=['all','diff','picked'].map(id=>'<button id="filter-'+id+'" aria-pressed="'+(filter===id)+'">'+L(id)+' '+rows.filter(r=>id==='all'||(id==='diff'?r.status!=='same':selected(r.id))).length+'</button>').join('');
+  for(const id of ['all','diff','picked'])$('filter-'+id).onclick=()=>{filter=id;refresh('filter-'+id);};
+  $('list').innerHTML=list.map(row=>{
+    const choice=choices[row.id];
+    return '<button class="row" data-status="'+row.status+'" id="row-'+row.id+'" aria-current="'+(row.id===active)+'">'+
+      (selected(row.id)?'<span class="chosen">'+ico('check')+'</span>':ico('stack'))+'<span class="item">'+esc(row.name)+
+      (row.duplicate?'<small>'+esc((row.l||row.r).folder)+'</small>':'')+'</span>'+tag(choice?(choice==='skip'?'skip':'selected'):row.status,choice?(choice==='both'||choice==='skip'?action(choice):arrow(choice)):L(row.status))+'</button>';
+  }).join('') || '<p id="no-match" class="empty">'+(rows.length?t('No matches. Clear the search or choose All.','没有匹配项。请清空搜索或选择“全部”。'):t('Waiting for two folders','等待选择两侧目录'))+'</p>';
+  for(const row of list)$('row-'+row.id).onclick=()=>{active=row.id;refresh('row-'+active);};
+  $('list').scrollTop=scroll;
+  detail(rows[active]);
+  const plan=routes(), count=rows.filter(r=>selected(r.id)).length;
+  $('summary').innerHTML=ico('box')+'<b>'+t(count+' selected', '已选 '+count+' 项')+'</b><span>'+t('To left','复制到左侧')+' '+plan.filter(r=>r.to==='left').length+' &nbsp;·&nbsp; '+t('To right','复制到右侧')+' '+plan.filter(r=>r.to==='right').length+' &nbsp;·&nbsp; '+bytes(plan.reduce((n,r)=>n+total(r.skill.files),0))+'</span>';
+  $('undo').disabled=!undo.length;
+  $('undo').innerHTML=ico('undo')+t('Undo','撤销');
+  $('review').disabled=!plan.length;
+  $('review').innerHTML=t('Review & export','复查并导出')+ico('right');
+  if(focusId) ($(focusId)||$('search')).focus({preventScroll:true});
+}
+function describe(row){
+  if(row.duplicate||row.folderConflict) return t('Names overlap. Copies stay in separate numbered folders. Check their identities before installing.','名称存在冲突。副本用独立编号隔开，安装前请核实技能标识。');
+  if(row.status==='same')return t('All relative file paths and bytes match. No transfer is needed.','所有相对文件路径和字节都一致，无需迁移。');
+  if(!row.l||!row.r)return t('This skill appears on one side only. Copy the entire skill or skip it.','仅一侧存在这项技能。可以复制完整技能或跳过。');
+  if(row.casing)return t('Check capitalization. Some disks treat these spellings as the same path.','请检查大小写。某些磁盘会把不同写法视为同一路径。');
+  if(row.parallel===true)return t('Both copies changed from the common base. Check the files before choosing a side.','两侧都偏离了共同底稿。请先核对文件，再选择采用哪一侧。');
+  if(row.parallel===false)return t('Only one copy differs from the common base. Check the file changes below.','仅有一侧与共同底稿不同，请核对下方文件变化。');
+  return t('Same name, different files. Without a matching base, parallel edits are possible.','同名技能的文件不同。缺少匹配的共同底稿，可能存在并行修改。');
+}
+function identity(skill,side){
+  return '<div class="identity">'+ico('folder')+'<div><div class="kicker">'+L(side)+'</div><strong>'+
+    (skill?(skill.version?esc(skill.version):t('No version','未标版本'))+' · '+countFiles(skill.files.length)+' · '+bytes(total(skill.files)):t('Absent','无此技能'))+'</strong>'+
+    (skill?'<code>'+esc(skill.folder)+'/</code>'+(skill.fallback?'<small> · '+t('Folder as name','按目录名识别')+'</small>':''):'')+'</div></div>';
+}
+const enc=f=>f.enc==='binary'?t('Binary / other','二进制或其他'):f.enc;
+const stats=f=>f?esc(enc(f))+' · '+bytes(f.bytes.length):'—';
+function detail(row){
+  if(!row){
+    const next=!sides.left?'left':'right';
+    $('details').innerHTML='<div class="empty" id="waiting"><h2>'+(rows.length?t('No skills in view','没有可显示的技能'):t('Choose the '+next+' folder','请选择'+L(next)+'目录'))+'</h2><p>'+
+      (rows.length?t('Show the full list to continue.','恢复全部列表后继续。'):t('Select another authorized tree, or start with an empty destination.','选择另一份授权目录，也可以使用空白目标。'))+'</p><button id="recover">'+(rows.length?t('Show all','显示全部'):t('Use empty destination','使用空白目标'))+'</button></div>';
+    $('recover').onclick=()=>{
+      if(rows.length){filter='all';$('search').value='';refresh();}
+      else{sides[next]={name:'∅',items:[]};reset();}
+    };
+    return;
+  }
+  const {l,r}=row;
+  const status=[row.status,...['version','casing','encoding'].filter(k=>row[k]&&row.status!==k)];
+  const choice=choices[row.id];
+  const summary=choice==='both'?t('Two copies in separate folders. Neither original is replaced.','两份副本分开存放，均不替换原件。'):
+    selected(row.id)?arrow(choice)+' · '+(l&&r?t('Whole skill replacement. Review before copying.','按整个技能替换，复制前请核对。'):t('Copy as a new skill.','复制为新技能。')):
+    choice?t('Skipped. No files from this skill will be exported.','已跳过。该技能的文件不会导出。'):t('Choose the copy to send. Unselected skills stay out of the ZIP.','选择要迁移的副本。未选择的技能不会进入 ZIP。');
+  $('details').innerHTML='<div class="detail-head"><h2>'+esc(row.name)+'</h2><div class="tags">'+status.map(s=>tag(s,L(s))).join('')+
+    (row.parallel?'<span id="parallel" class="tag">'+t('Parallel edits','两侧均修改')+'</span>':'')+'</div></div><p class="hint">'+describe(row)+'</p>'+
+    '<div class="compare">'+identity(l,'left')+identity(r,'right')+'</div>'+
+    '<div class="file-labels"><span>'+t('Files','文件')+' · '+t(row.changes.length+' difference'+(row.changes.length===1?'':'s'),row.changes.length+' 处差异')+'</span><span>'+L('left')+'</span><span>'+L('right')+'</span><span>'+t('Change','变化')+'</span></div>'+
+    '<div class="file-list">'+row.files.map((pair,i)=>{
+      const {l,r,same}=pair, status=same?'same':!r?'leftOnly':!l?'rightOnly':l.path!==r.path?'casing':l.enc!==r.enc?'encoding':'changed';
+      return '<button class="file-row" id="file-'+i+'"><span class="doc">'+ico('file')+esc((l||r).path)+'</span><span aria-label="'+L('left')+'">'+stats(l)+'</span><span aria-label="'+L('right')+'">'+stats(r)+'</span>'+tag(status,L(status))+ico('next')+'</button>';
+    }).join('')+'</div>'+
+    (row.status==='same'?'':'<div class="resolve"><div class="section-label">'+t('Transfer decision','迁移方案')+'<span>'+t('Select a file above to preview it','选择上方文件可预览内容')+'</span></div><div class="decision">'+['left','right','both','skip'].map(k=>'<button id="choose-'+k+'" aria-pressed="'+(k===choice)+'" '+((!l&&['left','both'].includes(k)||!r&&['right','both'].includes(k))?'disabled':'')+'>'+ico(k==='left'?'right':k==='right'?'left':k)+action(k)+'</button>').join('')+
+    '</div><div role="status" class="impact '+(choice?'picked':'')+'">'+summary+'</div></div>');
+  row.files.forEach((pair,i)=>$('file-'+i).onclick=()=>preview(pair));
+  if(row.status==='same')return;
+  for(const k of ['left','right','both','skip'])$('choose-'+k).onclick=()=>{
+    if(choices[row.id]!==k){undo.push([row.id,choices[row.id]]);choices[row.id]=k;}
+    notice=error=null;messages();refresh('choose-'+k);
+  };
+}
+
+function popup(title,body,foot='',id='panel'){
+  modal.id=id;
+  modal.innerHTML='<div class="line"><h2 id="dialog-title">'+esc(title)+'</h2><button id="close" class="text" aria-label="'+t('Close','关闭')+'">'+ico('close')+'</button></div><article>'+body+'</article>'+(foot?'<div class="foot">'+foot+'</div>':'');
+  $('close').onclick=()=>modal.close();
+  modal.showModal();modal.scrollTop=0;
+}
+function preview(pair){
+  const texts=[pair.l,pair.r].map(f=>f && Twin.decode(f.bytes).text);
+  const lines=texts.map(text=>text?.slice(0,16000).split(/\r\n?|\n/).slice(0,300));
+  const start=pair.l && pair.r?pair.l.bytes.findIndex((b,i)=>pair.r.bytes[i]!==b):-1;
+  const offset=start<0 && !pair.same && pair.l && pair.r && pair.l.bytes.length!==pair.r.bytes.length?pair.l.bytes.length:start;
+  const content=[pair.l,pair.r].map((f,i)=>{
+    let body='';
+    if(f){
+      const data=lines[i]?lines[i].map((line,k)=>{
+        const value=esc(line)||' ';
+        return lines[1-i]?.[k]===line?'<div>'+value+'</div>':'<mark>'+value+'</mark>';
+      }).join(''):Array.from(f.bytes.slice(0,256),n=>n.toString(16).padStart(2,'0')).join(' ');
+      body='<h3>'+esc(f.path)+'</h3>'+stats(f)+'<pre tabindex="0">'+data+'</pre>';
+    }
+    return '<section><b>'+L(i?'right':'left')+'</b>'+(body||'<p>—</p>')+'</section>';
+  }).join('');
+  popup(t('File comparison','文件对照'),'<p>'+(offset>=0?t('First differing byte at offset '+offset+'. ','首个不同字节偏移量为 '+offset+'。'):'')+
+    t('Preview highlights by line number. Up to 300 lines or 16,000 characters, or 256 binary bytes.','按行号标出差异。预览最多 300 行或 16,000 字符，二进制显示前 256 字节。')+'</p><div class="compare">'+content+'</div>','','preview');
+}
+function pick(side){
+  if(busy)return;
+  sideToPick=side;
+  popup(side==='base'?L('base'):t('Choose '+side+' folder','选择'+L(side)+'目录'),
+    '<p>'+t('Choose a folder containing SKILL.md or a collection of skill folders. Exclude hidden files, credentials, shortcuts, links and private items first.','选择包含 SKILL.md 的目录或多个技能的上级目录。请事先排除隐藏文件、凭据、快捷方式、链接和私密项。')+'</p><p>'+
+    t('Browsers can hide link metadata. For an extra check, run check-tree.cjs from the source package first. The browser may call this “upload”. Files stay here.','浏览器可能隐藏链接属性。可先用源码包中的 check-tree.cjs 做额外预检。系统窗口可能显示“上传”，文件仍只在本机处理。')+
+    '</p><p>'+(demo?t('This will replace the entire sample.','成功选取后将移除全部样例。'):t('Loading a new folder will reset your decisions.','成功载入新目录会清空已作出的选择。'))+
+    '</p><label><input type="checkbox" id="consent">'+t('I verified this is an authorized, link-free folder with no private data.','我已核实该目录获得授权，且不含任何链接和私密资料。')+'</label>',
+    '<button id="cancel">'+t('Cancel','取消')+'</button><button id="browse" class="primary" disabled>'+ico('folder')+t('Browse folders','浏览目录')+'</button>');
+  $('cancel').onclick=()=>modal.close();
+  $('consent').onchange=()=>{$('browse').disabled=!$('consent').checked;};
+  $('browse').onclick=()=>{if($('consent').checked){$('folder').value='';$('folder').click();}};
+}
+$('folder').onchange=async()=>{
+  const files=Array.from($('folder').files);
+  if(!files.length || busy || !modal.open || !$('consent')?.checked)return;
+  modal.close();
+  busy=true;notice=error=null;messages();
+  document.querySelector('main').inert=true;
+  try{
+    const root=files[0].webkitRelativePath.split('/')[0];
+    Twin.safe(root);
+    const entries=files.map(file=>{
+      const path=file.webkitRelativePath;
+      if(!path.startsWith(root+'/') || !path.endsWith('/'+file.name)) throw Error('unsafe');
+      return {path:path.slice(root.length+1),size:file.size,file};
+    });
+    Twin.validate(entries);
+    // Do not read unrelated siblings. Only read files below an exact manifest.
+    const owners=entries.filter(e=>e.path==='SKILL.md'||e.path.endsWith('/SKILL.md')).map(e=>e.path.slice(0,-8));
+    if(owners.length>400) throw Error('limit');
+    const owned=entries.filter(e=>owners.some(p=>e.path.startsWith(p)));
+    for(const entry of owned){
+      entry.bytes=new Uint8Array(await entry.file.arrayBuffer());
+      if(entry.bytes.length!==entry.size)throw Error('read');
+      delete entry.file;
+    }
+    const items=Twin.scan(owned,root);
+    if(demo){sides={};demo=false;}
+    if(sideToPick!=='base')delete sides.base;
+    sides[sideToPick]={name:root,items};
+    reset();
+    notice='loaded';
+  }catch(e){
+    error=e.message==='encoding'?'badText':Object.hasOwn(labels,e.message)?e.message:'read';
+  }finally{
+    $('folder').value='';busy=false;document.querySelector('main').inert=false;
+    messages();$('pick-'+sideToPick)?.focus();
+  }
+};
+const routeType=r=>r.review?t('Keep separate · Check names','单独保留 · 核实重名'):r.replace?t('Replace whole skill','替换整个技能'):t('Add a copy','新增副本');
+function routeNotes(plan){
+  const lines=['LXSkillTwinshoal · '+t('Migration routes','迁移路线'),demo?t('Synthetic sample','合成样例'):'',
+    t('Extract to an empty staging folder. Each numbered folder contains a complete selected skill. Copy only its inner skill directory to the indicated side.','请解压到空白中转目录。每个编号目录包含一项选定技能。只把其中的技能文件夹复制到标明的一侧。'),
+    t('Back up first. Inspect scripts, nested skills and duplicate names. For a replacement, set aside the old folder first. Do not overlay or delete it. Keep variants outside active folders until their identities are distinct.','先备份。核实脚本、嵌套技能和重名。替换前请单独留存旧目录，不要覆盖合并或删除。双方副本应在启用目录外分开保管，直至技能标识互不冲突。'),
+    t('Original names and file bytes are preserved. Restore permissions manually when appropriate.','原始名称和文件字节保持不变。必要时请自行恢复权限。')];
+  for(const r of plan){
+    lines.push('',arrow(r.side)+' · '+r.skill.name+' · '+routeType(r),t('Source','来源')+'  '+r.skill.folder,
+      'ZIP  '+r.dir+'/',t('Target for review','待核实目标')+'  '+L(r.to)+' / '+r.target);
+    if(r.lost.length)lines.push(t('Only in old copy','仅旧副本有')+'  '+r.lost.join(' | '));
+    for(const f of r.skill.files) lines.push('  '+f.path+'    '+bytes(f.bytes.length));
+  }
+  return lines.join('\r\n')+'\r\n';
+}
+function review(){
+  const plan=routes();
+  if(!plan.length)return;
+  const fileCount=plan.reduce((n,r)=>n+r.skill.files.length,0);
+  const summary=countFiles(fileCount)+' · '+bytes(plan.reduce((n,r)=>n+total(r.skill.files),0))+' + ROUTES.txt';
+  popup(t('Review transfer routes','复查迁移路线'),
+    '<p>'+esc(summary)+'</p><div class="routes" tabindex="0">'+plan.map(r=>'<div class="entry">'+tag(r.to+'Only',arrow(r.side))+
+      '<div><h3>'+esc(r.skill.name)+' · '+countFiles(r.skill.files.length)+'</h3><code>'+esc(r.dir)+'/</code><small>'+routeType(r)+' · '+esc(r.target)+
+      (r.lost.length?'<br>'+t('Only in old copy','仅旧副本有')+' · '+esc(r.lost.join(', ')):'')+'</small></div></div>').join('')+'</div>'+
+      '<div class="banner">'+ico('shield')+t('Extract into an empty folder. Back up the destination and check ROUTES.txt before copying. Keep conflicting names separate.','请解压到空目录。复制前备份目标并阅读 ROUTES.txt。重名副本须分开存放。')+'</div>',
+    '<button id="notes">'+t('Save route notes','保存路线说明')+'</button><button class="primary" id="save">'+ico('save')+t('Download ZIP','下载 ZIP')+'</button>');
+  const notes=routeNotes(plan);
+  $('notes').onclick=()=>download(notes,'ROUTES.txt','text/plain;charset=utf-8');
+  $('save').onclick=()=>{
+    try{
+      const data=Twin.archive(plan,notes);
+      download(data,'LXSkillTwinshoal.zip','application/zip');
+      notice='done';error=null;
+    }catch(e){notice=null;error='download';}
+    modal.close();messages();
+  };
+}
+function download(data,name,type){
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([data],{type}));
+  link.download=name;
+  document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+function guide(){
+  const tips=[
+    [t('1. Choose two folders','1. 选择两个目录'),t('Try the synthetic sample, then choose one authorized folder on each side. Only files under a SKILL.md are included. A nested skill owns its own files. The first real selection clears both sample folders.','先体验合成样例，再各选一个授权目录。仅纳入 SKILL.md 所在目录及下级的文件。嵌套技能独立归属。首次选择真实目录后，两侧样例都会移除。')],
+    [t('2. Check the evidence','2. 核对差异'),t('Simple name and version fields are read from the header. Without a name, the folder identifies the skill. Select a file to preview it. Add the original common folder as a base to check for parallel changes. This cannot prove edit order.','读取清单头部简单的名称及版本字段。缺少名称时按目录名识别。点击文件可预览。可添加双方共同的原始目录作为底稿，核对是否两侧均有修改。无法由此推断先后顺序。')],
+    [t('3. Choose a source','3. 选择来源'),t('Use left sends a left copy to the right, and vice versa. Keep both prepares two separate copies. Skip, unselected and identical skills stay out. Undo changes only the plan.','采用左侧会将左侧副本发往右侧，反之亦然。保留双方会生成分开的两份副本。跳过、未选和一致的技能不会导出。撤销只作用于当前计划。')],
+    [t('4. Review and export','4. 复查与导出'),t('Review the directions, save the ZIP, then follow ROUTES.txt manually. Existing files are never modified. A reload clears the session. Only an explicit language preference is stored locally if available.','复查方向、保存 ZIP，按 ROUTES.txt 手工迁移。原件不会改动。重新加载会清空当前工作，仅在允许存储时记录主动选择的语言。')],
+    [t('Input limits','输入限制'),L('limit')+' '+t('Use ordinary, link-free files. Browsers may hide links. Sensitive name and content checks are partial. Inspect everything before selecting.','只选择无链接的普通文件。浏览器可能隐藏链接。敏感名称和内容检测有局限，请先自行核实全部文件。')]
+  ];
+  popup(t('How to transfer skills','技能迁移说明'),tips.map(([title,p])=>'<h3>'+title+'</h3><p>'+p+'</p>').join(''));
+}
+$('help').onclick=guide;
+$('sample').onclick=()=>{
+  if(demo && !undo.length){sample();return;}
+  popup(t('Reset to sample data?','重置为合成样例？'),
+    '<p>'+t('This clears the current folders and decisions. Source files will stay untouched.','这会清空当前目录选择和迁移方案。源文件保持不变。')+'</p>',
+    '<button id="cancel">'+t('Cancel','取消')+'</button><button class="primary" id="reset-confirm">'+t('Load sample','载入样例')+'</button>');
+  $('cancel').onclick=()=>modal.close();
+  $('reset-confirm').onclick=()=>{modal.close();sample();};
+};
+$('pick-base').onclick=()=>pick('base');
+$('remove-base').onclick=()=>{delete sides.base;reset();};
+$('review').onclick=review;
+$('search').oninput=()=>refresh();
+$('undo').onclick=()=>{
+  if(!undo.length)return;
+  const [id,prior]=undo.pop();
+  choices[id]=prior;active=id;
+  if(!visible().some(r=>r.id===id)){filter='all';$('search').value='';}
+  notice='undo';error=null;messages();refresh('row-'+id);$('row-'+id).scrollIntoView({block:'nearest'});
+};
+for(const id of ['en','zh'])$(id).onclick=()=>{
+  lang=id==='en'?'en':'zh-CN';
+  try{localStorage.setItem(key,lang);}catch{}
+  const scroll=document.querySelector('.file-list')?.scrollTop||0;
+  render();
+  if(document.querySelector('.file-list'))document.querySelector('.file-list').scrollTop=scroll;
+};
+sample();
+})();
+</script>
+</body></html>

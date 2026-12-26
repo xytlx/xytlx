@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>LXEntityThimble</title>
+<style>:root{color-scheme:dark;--bg:#11151b;--panel:#1d232c;--line:#37404d;--text:#eef3fa;--dim:#acb8c9;--blue:#81beff;--gold:#ffce70;--mint:#75dbb2;--warn:#ffae8c;--mono:"Cascadia Mono",Consolas,"SFMono-Regular",monospace;font:14px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);scrollbar-color:#57677b #1a202a;accent-color:var(--blue)}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+::selection{background:#235a99;color:white}
+button,select,textarea,input{font:inherit;color:inherit}
+button{display:inline-flex;justify-content:center;align-items:center;min-height:34px;min-width:34px;gap:8px;padding:6px 12px;border:0;border-radius:7px;background:transparent;font-weight:550;color:#dce5f2;cursor:pointer;white-space:nowrap}
+button:hover{background:#344050;color:#fff}
+button:active{background:#435269}
+:focus-visible{outline:2px solid #a1d8ff;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default;background:transparent}
+.square{width:34px;height:34px;padding:0;color:var(--dim)}
+.outline{box-shadow:inset 0 0 0 1px #49586b;background:#262f3b}
+.primary{background:#90c7ff;color:#091d34;font-weight:650}
+.primary:hover{background:#abd5ff;color:#07162b}
+.text{color:var(--blue)}
+.gold{color:var(--gold)}
+.blue{color:var(--blue)}
+.green{color:var(--mint)}
+.warn,.danger{color:var(--warn)}
+.red{background:#ffad97;color:#34110d}
+h1,h2,h3,p{margin:0}
+h1{display:flex;align-items:center;font-size:18px;letter-spacing:-.5px;font-weight:650;gap:11px}
+h1 svg,h1 span{display:block;width:37px;height:37px}
+h2{font-size:17px;font-weight:630;letter-spacing:-.25px}
+h3{font-size:15px;font-weight:600}
+p,small{font-size:13px;line-height:1.6;color:var(--dim);font-weight:400;overflow-wrap:anywhere;white-space:normal}
+.ico{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.spacer{flex:1}
+.divider{display:block;height:20px;width:1px;background:#3b4655;margin:0 6px}
+header,#tools,#project,footer,footer span,.languages,#toolbar,#zoom,.panelTop,.tabs,.field,.title,.dialogTop,#dialogTools,#actions,.fileBar{display:flex;align-items:center}
+header{background:#191e26;border-bottom:1px solid #333c48;min-height:68px;padding:12px 24px;gap:22px}
+#project{gap:2px;border-left:1px solid var(--line);padding-left:14px}
+#tools{margin-left:auto;gap:6px}
+.languages{background:#11161d;border:1px solid #36414e;border-radius:8px;padding:3px;margin-right:5px}
+.languages button{font-size:13px;min-height:27px;padding:3px 10px;color:var(--dim);border-radius:5px}
+.languages [aria-pressed=true]{background:#334356;color:#f0f6ff}
+#export{background:#2c3746}
+#export:hover{background:#394859}
+main{position:relative;isolation:isolate;flex:1;min-height:0;overflow:hidden}
+#view{position:absolute;inset:0;overflow:clip;touch-action:none;cursor:grab;user-select:none;
+background-color:#12161d;background-image:radial-gradient(#353e4d 1px,transparent 1.3px),linear-gradient(#252d394d 1px,transparent 1px),linear-gradient(90deg,#252d394d 1px,transparent 1px);background-size:20px 20px,100px 100px,100px 100px}
+#view:focus-visible{outline-offset:-3px}
+#view:active,.title:active{cursor:grabbing}
+#world{position:absolute;top:0;left:0;width:1px;height:1px;transform-origin:0 0}
+#toolbar,#zoom,aside{position:absolute;background:#1b212b;box-shadow:0 6px 26px #070c124f,inset 0 0 0 1px #394350;border-radius:12px}
+#toolbar{top:20px;left:22px;gap:4px;padding:7px}
+#zoom{bottom:20px;left:22px;gap:1px;padding:5px}
+#normal{min-width:60px;font:14px var(--mono)}
+#zero{position:absolute;inset:0 340px 0 0;display:grid;place-content:center;justify-items:center;gap:14px;cursor:auto;text-align:center}
+#zero:empty,#toast:empty,#error:empty{display:none}
+#zero h2{font-size:22px}
+#zero p{font-size:15px}
+.card{position:absolute;width:258px;padding:0 0 6px;background:#1e252e;border-radius:11px;box-shadow:0 8px 18px #060b124d,inset 0 0 0 1px #435060;overflow:hidden}
+.card.lit{box-shadow:0 7px 20px #07122280,inset 0 0 0 1.8px #72baff}
+.title,.field{border-radius:0;width:100%;justify-content:flex-start;gap:9px}
+.title{height:46px;padding:0 15px;background:#303b4a90;border-bottom:1px solid #404b5b;cursor:grab;font-weight:650;font-size:16px;letter-spacing:.08px}
+.title .ico:first-child{color:var(--hue);height:19px;width:19px}
+.title .ico:last-child{color:#a6b3c4;margin-left:auto;width:15px}
+.card button:focus-visible{outline-offset:-3px}
+.title span,.fnameText,.typeText{overflow:hidden;text-overflow:ellipsis}
+.field{font:14px var(--mono);height:34px;gap:7px;padding:0 14px;box-shadow:inset 0 1px #778ca010}
+.field:nth-child(2){box-shadow:none}
+.symbol{width:18px;display:grid;place-items:center;flex:none}
+.symbol i{display:block;background:#6b7888;width:4px;height:4px;border-radius:50%}
+.symbol svg{width:15px;height:15px;stroke-width:2}
+.typeText{margin-left:auto;font-size:13px;color:var(--dim);max-width:86px;flex:none}
+.tag{font:600 10.5px/16px var(--mono);padding:0 4px;border-radius:4px;letter-spacing:.1px;background:#31455e}
+.tag.gold{background:#493d28}
+.glow{background:#24496bd6;color:#fff}
+.glow .typeText{color:#d0e4fb}
+#lines{position:absolute;z-index:4;overflow:visible;pointer-events:none;color:#62a9fb}
+.wire,.hit{stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.bridge{stroke:#12161d;stroke-width:6;fill:none}
+.hit{pointer-events:stroke;cursor:pointer;stroke:transparent;stroke-width:15}
+.dot{fill:currentColor;stroke:currentColor;stroke-width:2;pointer-events:none}
+.hollow{fill:#131923}
+.muted{color:#466083}
+.wire.on,.wire.on~circle,.hit:hover~*{color:#88dfff}
+.wire.on,.hit:hover+.wire{stroke-width:3.6}
+aside{right:22px;top:20px;width:308px;max-height:calc(100% - 40px);display:flex;flex-direction:column;overflow:hidden}
+aside.small{width:auto;padding:5px}
+.panelTop{padding:14px 12px 9px 18px;gap:10px}
+.panelTop>.ico{color:var(--blue);width:21px;height:21px}
+.count{background:#354255;color:#dce9fb;font:13px var(--mono);border-radius:5px;padding:3px 6px}
+#collapse{margin-left:auto}
+.tabs{border-bottom:1px solid var(--line);padding:0 10px;gap:4px}
+.tabs button{font-size:13px;color:var(--dim);flex:1;min-height:40px;border-radius:4px 4px 0 0;padding:5px 6px}
+.tabs button[aria-pressed=true]{color:#9eceff;box-shadow:inset 0 -2px #70b5ff}
+.scroll{overflow:auto;padding:6px 10px;min-height:0}
+.panelFoot{padding:12px 14px 14px;border-top:1px solid var(--line)}
+.panelFoot button{width:100%}
+.relation{display:flex;align-items:center;border-bottom:1px solid #303947;min-height:75px;padding:4px 0;gap:2px}
+.relation:last-child{border:0}
+.relation.current{background:#253e58;box-shadow:inset 3px 0 #83c6ff;border-radius:6px}
+.relation button:first-child{flex:1;text-align:left;min-width:0;white-space:normal;justify-content:flex-start;gap:9px;padding:9px 2px 9px 8px}
+.relation .square{flex:none;width:29px;min-width:29px;margin-right:2px}
+.relation .square .ico{width:15px;height:15px}
+.pair{display:grid;gap:5px;font:13px/1.4 var(--mono);overflow-wrap:anywhere;min-width:0;color:#e2eaf5}
+.pair strong{font-weight:400;color:#acbed3}
+.branch{font:600 14px var(--mono);color:var(--blue);display:grid;place-items:center;min-width:17px}
+.branch.warn{color:var(--warn)}
+.branch svg{height:22px;width:18px}
+.traceForm{padding:10px;display:grid;gap:12px}
+.sub,.intro{padding:12px 10px}
+.sub{font-weight:600;color:var(--blue)}
+.empty{padding:32px 16px;text-align:center;display:grid;gap:8px;justify-items:center}
+.empty .ico{color:var(--mint);width:30px;height:30px}
+.issue,.fileChoice{width:100%;padding:14px 10px;text-align:left;justify-content:flex-start;white-space:normal;gap:12px}
+.issue .ico{color:var(--warn)}
+.issue span,.fileChoice span{min-width:0;overflow-wrap:anywhere}
+small{display:block;margin-top:4px}
+footer{background:#191e26;min-height:37px;border-top:1px solid #333c48;padding:0 22px 0 12px;gap:14px;font-size:12.5px;color:var(--dim)}
+footer span{gap:6px}
+footer .ico{width:15px;height:15px}
+footer button{font-size:13px;min-height:30px}
+#toast{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);max-width:50%;background:#e6f3ff;color:#152030;padding:10px 17px;border-radius:9px;font-weight:550;box-shadow:0 6px 20px #03081266;pointer-events:none}
+dialog{padding:0;overflow:hidden;background:#202733;color:var(--text);border:1px solid #455369;border-radius:14px;width:min(580px,95vw);max-height:94dvh;box-shadow:0 18px 60px #04091070}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#060a10b8}
+.dialogTop,#actions{padding:14px 20px;gap:8px;border-bottom:1px solid var(--line)}
+#dialogTools{gap:10px;margin-left:auto}
+#swap{color:var(--blue);font-size:13px}
+#actions{border:0;border-top:1px solid var(--line)}
+#form{padding:18px 22px;overflow:auto}
+#form p{margin:10px 0 16px;font-size:14px}
+#form p:first-child{margin-top:0}
+#form p:last-child{margin-bottom:0}
+#form h3{color:var(--blue)}
+#form pre{padding:14px;background:#131921;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;color:#d3e6ff}
+#error{padding:10px 20px;color:#ffc3ac;background:#482f28;max-height:24vh;overflow:auto}
+label{display:grid;gap:7px;font-size:13px;font-weight:550;color:#c8d3e4;min-width:0}
+input:not([type=checkbox]),select,textarea{border:1px solid #566377;border-radius:6px;background:#151b24;padding:8px 10px;color:var(--text);width:100%;min-width:0;font:14px/1.45 var(--mono);caret-color:var(--blue)}
+input[type=checkbox]{width:18px;height:18px;justify-self:center;cursor:pointer}
+textarea{resize:vertical}
+textarea::placeholder{color:#95a4ba}
+.fieldEdit,.pairEdit,.tableMeta,.two{display:grid;align-items:center;gap:10px;margin-bottom:9px}
+.tableMeta{grid-template-columns:2fr 1fr 1fr}
+.two{grid-template-columns:1fr 1fr}
+.fieldEdit{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 28px 34px}
+.pairEdit{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr) 34px}
+.fieldHeader{font-size:13px;color:var(--dim)}
+.fileBar{margin-bottom:15px;gap:12px}
+.fileChoice{background:#273240;margin-bottom:8px}
+.fileChoice svg{color:var(--blue)}
+@media(max-width:1160px){aside{width:286px;right:14px}#toolbar,#zoom{left:14px}#zero{right:300px}header{padding:10px 16px;gap:12px}.pair{font-size:12px}}
+@media(max-width:960px){#project button span,#tools .divider{display:none}header{gap:10px}#tools{gap:3px}#project{padding-left:6px}button{padding-inline:9px}footer{gap:8px}}
+@media(max-width:849px){#zero{right:0}aside:not(.small){z-index:5;max-height:calc(100% - 100px);top:80px}footer .legend{display:none}#project{border:none}#project button{width:34px}#toolbar{gap:1px}#tools #import span,#tools #export span{display:none}}
+@media(max-width:710px){header{flex-wrap:wrap;row-gap:4px;padding:6px 10px}#tools{margin-left:0;flex:1;justify-content:flex-end}h1{font-size:16px}#toolbar{left:6px;top:8px;padding:4px}#toolbar .divider{margin:0 2px}#arrange span,#connect span{display:none}#zoom{left:6px;bottom:6px}aside{right:6px;top:8px}aside:not(.small){top:58px;max-height:calc(100% - 64px)}footer{padding:0 5px;font-size:12px;gap:4px}#zero{padding:16px}.dialogTop,#actions,#form{padding:10px 14px}.tableMeta{grid-template-columns:1.65fr 1fr 1fr}.fieldEdit,.pairEdit{gap:5px}}
+</style>
+</head>
+<body>
+<header>
+  <h1><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#173053"/>
+  <path d="M18 20h17a9 9 0 0 1 9 9v16M18 20v17a8 8 0 0 0 8 8h18" fill="none" stroke="#83c7ff" stroke-width="5"/>
+  <rect x="8" y="9" width="23" height="22" rx="5" fill="#ffce65"/>
+  <rect x="33" y="33" width="23" height="22" rx="5" fill="#62acff"/>
+  <path d="M14 20h11m14 24h11" stroke="#122438" stroke-width="4" stroke-linecap="round"/>
+</svg>
+</span>LXEntityThimble</h1>
+  <div id="project"></div>
+  <div id="tools"></div>
+</header>
+<main>
+  <div id="view" tabindex="0" role="region">
+    <div id="world">
+      <svg id="lines" aria-hidden="true" width="1" height="1"></svg>
+      <div id="tables"></div>
+    </div>
+    <div id="zero"></div>
+  </div>
+  <nav id="toolbar"></nav>
+  <aside id="panel"></aside>
+  <div id="zoom"></div>
+  <div role="status" id="toast"></div>
+</main>
+<footer></footer>
+<dialog aria-labelledby="heading">
+  <div class="dialogTop"><h2 id="heading"></h2><div id="dialogTools"></div></div>
+  <div id="form"></div>
+  <p role="alert" id="error"></p>
+  <div id="actions"></div>
+</dialog>
+<script>'use strict';
+const Model = (() => {
+  const W=258, H=46, R=34, max=1048576;
+  const height=t=>H+R*t.fields.length+6;
+  const blank=()=>({version:1,tables:[],links:[]});
+  const id=/^[\p{L}_][\p{L}\p{N}_]{0,31}$/u;
+  const type=/^[\p{L}_][\p{L}\p{N}_]{0,23}(?:\(\d{1,4}(?:,\d{1,4})?\))?$/u;
+  function need(b,code='format',line=0) {
+    if(!b)throw Object.assign(new Error(code),{code,line});
+  }
+  const exact=(o,keys)=>o && typeof o==='object' && !Array.isArray(o) &&
+    Object.keys(o).length===keys.length && keys.every(k=>Object.hasOwn(o,k));
+  const valid=(v,re=id)=>typeof v==='string'&&re.test(v);
+  const coord=n=>Number.isInteger(n)&&n>=0&&n<=60000;
+  function validate(m){
+    need(exact(m,['version','tables','links']) && m.version===1 && Array.isArray(m.tables)&&Array.isArray(m.links));
+    need(m.tables.length<=36 && m.links.length<=96,'size');
+    const seen=new Set();
+    for(const t of m.tables){
+      need(exact(t,['name','fields','x','y'])&&Array.isArray(t.fields));
+      need(valid(t.name),'name');
+      need(!seen.has(t.name),'unique');seen.add(t.name);
+      need(coord(t.x)&&coord(t.y),'position');
+      need(t.fields.length>=1&&t.fields.length<=32,'size');
+      for(const f of t.fields){
+        need(exact(f,['name','type','pk'])&&typeof f.pk==='boolean');
+        need(valid(f.name)&&valid(f.type,type),'name');
+      }
+    }
+    for(const l of m.links){
+      need(exact(l,['from','to','pairs'])&&valid(l.from)&&valid(l.to)&&Array.isArray(l.pairs));
+      need(l.pairs.length>0 && l.pairs.length<=8,'size');
+      for(const pair of l.pairs)need(Array.isArray(pair)&&pair.length===2&&pair.every(v=>valid(v)),'format');
+    }
+    return m;
+  }
+  function parse(raw){
+    need(typeof raw==='string' && raw.length<=max && new TextEncoder().encode(raw).length<=max,'size');
+    const text=raw.trim();
+    need(text,'empty');
+    if(text.startsWith('{')){
+      let doc;
+      try{doc=JSON.parse(text)}catch{need(false,'json')}
+      return validate(doc);
+    }
+    const m=blank();
+    if(text==='empty')return m;
+    let t,auto=false;
+    const lines=text.split(/\r?\n/);
+    need(lines.length<=4096,'size');
+    for(let i=0;i<lines.length;i++){
+      const s=lines[i].trim();
+      if(!s||s.startsWith('#'))continue;
+      const a=s.split(/\s+/);
+      if(a[0]==='table'){
+        need((a.length===2 || (a.length===4 && a.slice(2).every(v=>/^\d{1,5}$/.test(v))))&&valid(a[1]),'syntax',i+1);
+        if(a.length===2)auto=true;
+        t={name:a[1],fields:[],x:Number(a[2]||0),y:Number(a[3]||0)};
+        m.tables.push(t);
+        need(m.tables.length<=36,'size');
+      }else if(a[0]==='field'||a[0]==='key'){
+        need(t&&a.length===3&&valid(a[1])&&valid(a[2],type),'syntax',i+1);
+        t.fields.push({name:a[1],type:a[2],pk:a[0]==='key'});
+        need(t.fields.length<=32,'size');
+      }else{
+        const hit=/^link\s+([^\s()]+)\(([^()\s]+)\)\s*->\s*([^\s()]+)\(([^()\s]+)\)$/.exec(s);
+        need(hit,'syntax',i+1);
+        const left=hit[2].split(','),right=hit[4].split(',');
+        need(left.length<=8&&left.length===right.length&&[hit[1],hit[3],...left,...right].every(v=>valid(v)),'syntax',i+1);
+        m.links.push({from:hit[1],to:hit[3],pairs:left.map((v,j)=>[v,right[j]])});
+        need(m.links.length<=96,'size'); t=null;
+      }
+    }
+    need(m.tables.length,'empty');
+    validate(m);
+    if(auto)arrange(m);
+    return m;
+  }
+  function define(m){
+    const lines=[];
+    for(const t of m.tables){
+      lines.push('table '+t.name+' '+t.x+' '+t.y);
+      for(const f of t.fields)lines.push((f.pk?'key ':'field ')+f.name+' '+f.type);
+    }
+    for(const l of m.links){
+      const end=i=>(i?l.to:l.from)+'('+l.pairs.map(p=>p[i]).join(',')+')';
+      lines.push('link '+end(0)+' -> '+end(1));
+    }
+    return lines.join('\n')||'empty';
+  }
+  const table=(m,n)=>m.tables.find(t=>t.name===n);
+  const col=(t,n)=>t?.fields.find(f=>f.name===n);
+  function check(m){
+    const issues=[];
+    m.tables.forEach((t,i)=>{
+      const names=new Set();
+      for(const f of t.fields){
+        if(names.has(f.name))issues.push({code:'duplicate',table:i,detail:t.name+'.'+f.name});
+        names.add(f.name);
+      }
+    });
+    m.links.forEach((l,i)=>{
+      const a=table(m,l.from),b=table(m,l.to);
+      const add=(code,detail)=>issues.push({code,link:i,detail});
+      const label=l.from+' → '+l.to;
+      const left=new Set(),right=new Set();
+      let missing=false;
+      for(const [x,y] of l.pairs){
+        const f=col(a,x),g=col(b,y);
+        if(left.has(x)||right.has(y))add('repeat',x+' → '+y);
+        left.add(x);right.add(y);
+        if(!f||!g){
+          missing=true;
+          add('missing',[!f?l.from+'.'+x:'',!g?l.to+'.'+y:''].filter(Boolean).join(' / '));
+        }else if(f.type.toLowerCase()!==g.type.toLowerCase()){
+          add('type',l.from+'.'+x+' ('+f.type+') → '+l.to+'.'+y+' ('+g.type+')');
+        }
+      }
+      if(!missing&&(b.fields.filter(f=>f.pk).length!==right.size || [...right].some(n=>!col(b,n).pk)))add('key',label);
+    });
+    return issues;
+  }
+  // An index map protects renames and simultaneous swaps. Removed fields stay unresolved.
+  function replace(m,index,t,origins){
+    const old=m.tables[index];
+    const names=new Map();
+    origins.forEach((n,j)=>{
+      if(n<0)return;
+      const name=old.fields[n].name;
+      // An ambiguous source name has no unique identity. Keep the original reference.
+      if(old.fields.filter(f=>f.name===name).length===1)names.set(name,t.fields[j].name);
+    });
+    for(const l of m.links){
+      ['from','to'].forEach((side,i)=>{
+        if(l[side]!==old.name)return;
+        l[side]=t.name;
+        for(const p of l.pairs)p[i]=names.get(p[i])??p[i];
+      });
+    }
+    m.tables[index]=t;
+  }
+  function trace(m,from,to){
+    if(!table(m,from)||!table(m,to))return null;
+    const skip=new Set(check(m).filter(x=>x.code==='missing').map(x=>x.link));
+    const queue=[[from,[]]],seen=new Set([from]);
+    for(const [name,path] of queue){
+      if(name===to)return path;
+      m.links.forEach((l,i)=>{
+        const next=l.from===name?l.to:l.to===name?l.from:null;
+        if(next && !skip.has(i) && !seen.has(next)){
+          seen.add(next);queue.push([next,[...path,i]]);
+        }
+      });
+    }
+    return null;
+  }
+  function arrange(m){
+    // Keep direct neighbors nearby, including cycles and disconnected components.
+    const order=[],seen=new Set(),todo=[];
+    const visit=t=>{if(t&&!seen.has(t)){seen.add(t);todo.push(t)}};
+    for(const t of m.tables){
+      visit(t);
+      while(todo.length){
+        const current=todo.shift();order.push(current);
+        for(const l of m.links){
+          if(current.name===l.from)visit(table(m,l.to));
+          if(current.name===l.to)visit(table(m,l.from));
+        }
+      }
+    }
+    const cols=Math.max(1,Math.ceil(Math.sqrt(order.length*1.3)));
+    let y=48;
+    for(let i=0;i<order.length;i+=cols){
+      const group=order.slice(i,i+cols),h=Math.max(...group.map(height));
+      group.forEach((t,j)=>{t.x=62+j*(W+124);t.y=y+Math.floor((h-height(t))/2)});
+      y+=h+92;
+    }
+    return m;
+  }
+  function bounds(m){
+    if(!m.tables.length)return {x:0,y:0,w:500,h:320};
+    const x=Math.min(...m.tables.map(t=>t.x))-68,y=Math.min(...m.tables.map(t=>t.y))-28;
+    return {x,y,w:Math.max(...m.tables.map(t=>t.x+W))-x+68,h:Math.max(...m.tables.map(t=>t.y+height(t)))-y+28};
+  }
+  function elbow(x1,y1,x2,y2,mid){
+    if(y1===y2&&mid>=Math.min(x1,x2)&&mid<=Math.max(x1,x2))return 'M'+x1+' '+y1+' H'+x2;
+    const r=Math.min(11,Math.abs(y2-y1)/2,Math.abs(mid-x1)/2,Math.abs(x2-mid)/2);
+    const a=Math.sign(mid-x1)*r,b=Math.sign(x2-mid)*r,c=Math.sign(y2-y1)*r;
+    return ['M',x1,y1,'H',mid-a,'Q',mid,y1,mid,y1+c,'V',y2-c,'Q',mid,y2,mid+b,y2,'H',x2].join(' ');
+  }
+  // For non-adjacent cards, try corridors just outside each row of obstacles.
+  // The open side of each port stays horizontal even when the route detours.
+  function bypass(m,a,b,x1,y1,x2,y2,mid,j){
+    const collision=(p,q)=>m.tables.some(t=>
+      Math.min(p[0],q[0])<t.x+W && Math.max(p[0],q[0])>t.x &&
+      Math.min(p[1],q[1])<t.y+height(t) && Math.max(p[1],q[1])>t.y);
+    const clear=points=>points.every((p,i)=>!i||!collision(points[i-1],p));
+    const first=[x1,y1],last=[x2,y2];
+    if(clear([first,[mid,y1],[mid,y2],last]))return null;
+    const offset=18+j*5;
+    const x=x1+(x1===a.x?-offset:offset),z=x2+(x2===b.x?-offset:offset);
+    const candidates=new Set(m.tables.flatMap(t=>[t.y-15-j*1.6,t.y+height(t)+15+j*1.6]));
+    const cost=y=>Math.abs(y1-y)+Math.abs(y2-y);
+    for(const y of [...candidates].sort((u,v)=>cost(u)-cost(v))){
+      const points=[first,[x,y1],[x,y],[z,y],[z,y2],last];
+      if(!clear(points))continue;
+      let d='M '+first.join(' ');
+      for(let k=1;k<points.length-1;k++){
+        const p=points[k],q=points[k-1],r=points[k+1];
+        const radius=Math.min(9,Math.hypot(q[0]-p[0],q[1]-p[1])/2,Math.hypot(r[0]-p[0],r[1]-p[1])/2);
+        const cut=v=>p.map((n,i)=>n+Math.sign(v[i]-n)*radius).join(' ');
+        d+=' L '+cut(q)+' Q '+p.join(' ')+' '+cut(r);
+      }
+      return d+' L '+last.join(' ');
+    }
+    return null;
+  }
+  function routes(m){
+    const out=[];
+    m.links.forEach((l,i)=>{
+      const a=table(m,l.from),b=table(m,l.to);
+      if(!a||!b)return;
+      l.pairs.forEach(([u,v],j)=>{
+        const f=a.fields.findIndex(k=>k.name===u),g=b.fields.findIndex(k=>k.name===v);
+        if(f<0||g<0)return;
+        const y1=a.y+H+R*(f+.5),y2=b.y+H+R*(g+.5);
+        let x1=a.x,x2=b.x,mid;
+        if(Math.abs(a.x-b.x)>W+28){
+          if(a.x>b.x)x2+=W;else x1+=W;
+          const lane=(j-(l.pairs.length-1)/2)*Math.min(15,(Math.abs(x2-x1)-24)/l.pairs.length);
+          mid=(x1+x2)/2-lane*(Math.sign((x2-x1)*(y2-y1))||1);
+        }else{
+          if(a===b){x1+=W;x2+=W;mid=x1+33+j*4}
+          else mid=Math.min(x1,x2)-30-j*4;
+        }
+        const d=x1===x2&&y1===y2?'M '+x1+' '+y1+' c 52 -33 52 33 0 0':
+          bypass(m,a,b,x1,y1,x2,y2,mid,j)||elbow(x1,y1,x2,y2,mid);
+        out.push({i,j,x1,y1,x2,y2,d});
+      });
+    });
+    return out;
+  }
+  const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+  const fk=(m,t,f)=>m.links.some(l=>l.from===t.name&&l.pairs.some(p=>p[0]===f.name));
+  function svg(m,selected=[]){
+    validate(m);
+    const {x,y,w,h}=bounds(m);
+    const s=['<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'" viewBox="'+[x,y,w,h].join(' ')+'">',
+      '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#13171e"/>'];
+    const text=(x,y,value,color,size,limit,right=false)=>{
+      const width=Array.from(value).reduce((a,c)=>a+(c.charCodeAt(0)>255?1:.62)*size,0);
+      s.push('<text x="'+x+'" y="'+y+'" fill="'+color+'" font-family="monospace" font-size="'+size+'"'+
+        (right?' text-anchor="end"':'')+(width>limit?' textLength="'+limit+'" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(value)+'</text>');
+    };
+    for(const t of m.tables){
+      s.push('<rect x="'+t.x+'" y="'+t.y+'" width="'+W+'" height="'+height(t)+'" rx="10" fill="#222933" stroke="#59677a"/>');
+      text(t.x+15,t.y+29,t.name,'#f9fbff',17,W-30);
+      t.fields.forEach((f,j)=>{
+        const cy=t.y+H+j*R;
+        const foreign=fk(m,t,f);
+        s.push('<path d="M '+t.x+' '+cy+' h '+W+'" stroke="#343f50"/>');
+        text(t.x+10,cy+22,(f.pk?'PK':'')+(foreign?'FK':''),f.pk?'#ffd067':'#8acbff',12,30);
+        text(t.x+44,cy+22,f.name,'#e8effa',14,117);
+        text(t.x+W-10,cy+22,f.type,'#b2bfd2',13,78,true);
+      });
+    }
+    for(const r of routes(m)){
+      const on=selected.includes(r.i);
+      const c=on?'#91e5ff':selected.length?'#526c91':'#64abff';
+      s.push('<path data-link="'+r.i+'" d="'+r.d+'" stroke="'+c+'" stroke-width="'+(on?4:2.3)+'" fill="none"/>');
+      for(const k of [1,2])s.push('<circle cx="'+r['x'+k]+'" cy="'+r['y'+k]+'" r="4" stroke="'+c+'" stroke-width="2" fill="'+(k===1?c:'#13171e')+'"/>');
+    }
+    return s.join('')+'</svg>';
+  }
+  const sample=()=>parse([
+    'table customers 64 88','key id uuid','field full_name varchar','field email varchar','field joined_at timestamp','field region text',
+    'table orders 448 42','key id uuid','field customer_id uuid','field status varchar','field total decimal','field currency char','field placed_at timestamp',
+    'table payments 832 104','key id uuid','field order_id uuid','field amount decimal','field method varchar','field paid_at timestamp',
+    'table products 64 414','key id uuid','field sku varchar','field name varchar','field unit_price decimal','field stock int',
+    'table order_items 448 394','key order_id uuid','key line_no int','field product_id uuid','field quantity int','field unit_price decimal',
+    'table returns 832 434','key id uuid','field order_id uuid','field line_no int','field reason text','field received_at timestamp',
+    'link orders(customer_id) -> customers(id)','link payments(order_id) -> orders(id)',
+    'link order_items(order_id) -> orders(id)','link order_items(product_id) -> products(id)',
+    'link returns(order_id,line_no) -> order_items(order_id,line_no)'
+  ].join('\n'));
+  return {W,H,R,max,height,blank,parse,define,validate,check,replace,trace,arrange,bounds,routes,svg,sample,fk,esc,table};
+})();
+if(typeof module!=='undefined')module.exports=Model;
+
+'use strict';
+// Only product strings are localized. User identifiers and type names remain unchanged.
+const labels={
+  schema:['Schema editor','数据结构编辑器'], open:['Import','导入'], export:['Export','导出'], help:['Help','帮助'],
+  fresh:['New','新建'], sample:['Sample','载入示例'], sampleTitle:['Load the store sample','载入商店示例'],
+  add:['Add table','添加表'], connect:['Connect','建立关联'], arrange:['Auto layout','自动排版'], undo:['Undo','撤销'], redo:['Redo','重做'],
+  edit:['Edit table','编辑表'], update:['Edit relationship','编辑关系'], nameTable:['Table name','表名'],
+  save:['Save','保存'], cancel:['Cancel','取消'], remove:['Delete','删除'], close:['Close','关闭'], newField:['Add field','添加字段'],
+  fname:['Field name','字段名'], ftype:['Data type','数据类型'], pk:['Primary key','主键'], fk:['Foreign key','外键'],
+  drop:['Remove field','移除字段'], plusPair:['Add field pair','添加字段对'], minusPair:['Remove field pair','移除字段对'],
+  from:['Source table · FK','引用表 · 外键'],to:['Target table · PK','目标表 · 主键'],src:['Source field','引用字段'],dest:['Target field','目标字段'],
+  tableHint:['Check PK for each part of the primary key. Use Connect to assign foreign keys.','逐项勾选主键字段。用“建立关联”指定外键。'],
+  keysHint:['Match one source field to each part of the target primary key.','为目标主键的每个字段分别指定一个引用字段。'],
+  moveHint:['Drag a table header or focus it and use the arrow keys.','拖动表头，或聚焦表头后按方向键。'],
+  posX:['X position','横坐标'],posY:['Y position','纵坐标'],
+  all:['Relationships','关联关系'],links:['Links','关系'],trace:['Trace path','追踪路径'],checks:['Checks','检查'],
+  checksOk:['No issues','未发现问题'],okHint:['Field names, references and types passed the model checks.','字段名、引用和类型已通过模型检查。'],
+  select:['Select a relationship','选择关联'],noLinks:['No relationships yet','尚无关联关系'],first:['Add a table first.','请先添加表。'],
+  guide:['Connect two fields to inspect their relationship.','连接两个字段即可检查关联。'],
+  spot:['Show tables','定位数据表'], collapse:['Hide panel','收起面板'], expand:['Show relationships','显示关联关系'],
+  start:['Start table','起点表'],end:['End table','终点表'],route:['Shortest path','最短路径'],none:['No path between these tables.','两表之间没有路径。'],
+  same:['Choose two different tables.','请选择两张不同的表。'],traceHint:['Follows links in either direction. Missing references are skipped.','沿两个方向查找连接，跳过引用缺失的关系。'],
+  inspect:['Select an issue to edit the affected table or link.','选择问题即可编辑对应的表或关系。'],
+  type:['Incompatible types','类型不兼容'],missing:['Missing reference','引用缺失'],duplicate:['Duplicate field','字段重复'],
+  key:['Target must match the full primary key','目标须匹配完整主键'],repeat:['Repeated member in a relationship','同一关系内有重复字段'],
+  fit:['Fit diagram','适应画布'],out:['Zoom out','缩小'],in:['Zoom in','放大'],normal:['Reset zoom','恢复原始比例'],
+  tables:['tables','张表'],fields:['fields','个字段'],relationships:['links','条关系'],issues:['issues','个问题'],
+  offline:['Offline','离线运行'],legend:['Key legend','键标记说明'],view:['Diagram canvas','数据表画布'],
+  zero:['Start a diagram','创建关联图'],zeroHint:['Add a table, open a local file or try the sample.','添加一张表，导入本地文件或试用示例。'],
+  imported:['Diagram imported','已导入关联图'],saved:['Changes applied','更改已应用'],done:['Download requested','已请求下载'],loading:['Reading local file…','正在读取本地文件…'],
+  local:['Choose local file','选择本地文件'],paste:['Paste JSON or definitions','粘贴 JSON 或定义文本'],example:['Insert example','填入示例'],
+  importHint:['Use version 1 JSON or one definition per line. Import replaces the canvas. Undo restores it. No SQL.','使用版本 1 JSON 或每行一条定义。导入会替换当前画布，可撤销。不可输入 SQL。'],
+  jsonLabel:['JSON project','JSON 项目'],txtLabel:['Text definitions','定义文本'],svgLabel:['SVG diagram','SVG 关联图'],
+  jsonHelp:['Save all tables, field pairs and positions for later editing.','保存全部表、字段对和坐标，方便下次继续编辑。'],
+  txtHelp:['Editable plain text with positions and key mappings.','包含位置和键对应关系的可编辑纯文本。'],
+  svgHelp:['Static image with current highlights. Missing endpoints are omitted.','静态图片，保留当前高亮。无法定位的连线会省略。'],
+  exportHint:['Downloads use your browser’s save location. Save a project before closing this page.','文件下载到浏览器指定的位置。关闭页面前请保存项目。'],
+  size:['Limit exceeded or empty table. Use 1 MiB, 36 tables, 1–32 fields each, 96 links and 1–8 pairs per link at most.','超出限制或表为空。文件不超过 1 MiB，最多 36 张表，每表 1–32 个字段，最多 96 条关系，每条 1–8 对字段。'],
+  name:['Use letters, digits or _ for names (1–32, no leading digit). Use a simple type such as int or decimal(10,2).','名称用 1–32 个字母、汉字、数字或下划线，首位不能是数字。类型示例为 int 或 decimal(10,2)。'],
+  unique:['Table names must be unique. Rename the table.','表名必须唯一，请修改。'],position:['Use whole coordinates between 0 and 60000.','坐标须为 0 至 60000 的整数。'],
+  format:['Invalid project. Try an exported version 1 JSON file.','格式无效，请尝试导入本程序导出的版本 1 JSON。'],
+  syntax:['Invalid definition on line','定义有误，所在行号'],json:['Invalid JSON. Check brackets and quotes.','JSON 格式有误，请检查括号和引号。'],
+  empty:['Enter definitions or choose a project file.','请输入定义或选择项目文件。'],fileError:['Cannot read this file as UTF-8. Choose another file.','无法按 UTF-8 读取，请选择其他文件。'],
+  storage:['Language changed for this session only.','语言仅在本次打开期间生效。'],clean:['New diagram. Undo to restore the previous one.','已新建关联图，可撤销恢复之前的内容。'],
+  basics:['Working with tables','编辑数据表'],manual:['Click any table or field to edit. Connect assigns foreign keys. Add more pairs for a composite key. Select a wire or a list item to highlight both ends.','点击表或字段进行编辑。通过“建立关联”指定外键，添加多对字段即可定义复合关联。点击连线或列表项可高亮两端。'],
+  nav:['Drag the empty grid to pan, or focus it and use arrows. Focus a table header and press arrows to move it by 16 units, or set its X and Y in the editor. Use Ctrl/⌘ + Z to undo and Shift + Ctrl/⌘ + Z to redo.','拖动画布空白处或聚焦后按方向键平移。聚焦表头后，按方向键移动 16 个单位，也可在编辑器设置坐标。用 Ctrl/⌘ + Z 撤销，加按 Shift 可重做。'],
+  definitions:['Text format','定义文本格式'],grammar:['One command per line. Use key or field after table. Coordinates are optional. Omitting any position arranges all tables. Link columns pair in order. Use # for whole-line comments.','每行一条定义。table 后写 key 或 field，坐标可选。省略任一表的位置会自动排版全部表。link 按顺序配对字段，以 # 开头的整行是注释。'],
+  policy:['Checks and privacy','检查与隐私'],explain:['Names are case-sensitive. Types must match apart from case. Checks do not simulate a database. A deleted field may leave a missing reference. Click Checks to repair it.','名称区分大小写。类型须一致，忽略大小写。检查不模拟数据库。删除字段可能留下失效引用，打开“检查”可修复。'],
+  privacy:['Only your chosen language is stored locally. Export before closing. No queries, accounts or network requests.','仅在本机记住所选语言。关闭前请导出。无需账户，不运行查询，不访问网络。'],
+  erase:['Delete this table and its links?','删除这张表及其全部关联？'],yes:['Confirm deletion','确认删除'],noData:['No tables to export.','暂无可导出的表。'],
+  pathCount:['links on this path','条路径关联'],moved:['Table moved','表已移动'],again:['Load sample data','载入示例数据'],
+  fieldsLabel:['Fields','字段'],pairLabel:['Field pairs','字段配对'],restore:['This can be undone.','可通过撤销恢复。']
+};
+
+'use strict';
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const key='LXEntityThimble.language';
+let lang='en';
+try{if(localStorage.getItem(key)==='zh-CN')lang='zh-CN'}catch{}
+const L=k=>labels[k][lang==='en'?0:1], e=Model.esc;
+const icons={
+  plus:'M12 4v16M4 12h16',minus:'M4 12h16',close:'m6 6 12 12M6 18 18 6',
+  arrow:'M4 12h16m-6-6 6 6-6 6',down:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',
+  box:'M4 4h16v16H4zM4 9h16M10 9v11M4 14.5h16',
+  add:'M3 5h18v14H3zM3 10h18M10 10v9',
+  connect:'M8 7h6a4 4 0 0 1 4 4v3M4 4h5v5H4zm11 11h5v5h-5z',
+  undo:'M9 5 3 11l6 6M4 11h10a6 6 0 0 1 6 6v2',
+  redo:'m15 5 6 6-6 6m5-6H10a6 6 0 0 0-6 6v2',
+  arrange:'M3 4h7v6H3zm12 0h6v6h-6zM3 15h7v5H3zm12 0h6v5h-6z',
+  fit:'M3 9V4h5M16 4h5v5m0 6v5h-5m-8 0H3v-5M8 9h8v6H8z',
+  open:'M3 14v5a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-5M12 4v11m-5-6 5-5 5 5',
+  export:'M3 15v4a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-4M12 3v12m-5-5 5 5 5-5',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3m0 3h.01',
+  edit:'m15 5 4 4M4 20l4-1L21 6l-3-3L5 16z',
+  trash:'M3 6h18M9 6V3h6v3M6 7l1 14h10l1-14M10 10v7m4-7v7',
+  key:'M13 8a5 5 0 1 1 3 4L7 21H3v-4l10-9Zm4 0h.01',
+  fk:'m7 9-2 2a5 5 0 1 0 7 7l2-2m-4-8 2-2a5 5 0 0 1 7 7l-2 2M9 15l6-6',
+  check:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6',
+  warn:'M12 3 2 21h20L12 3Zm0 6v5m0 3h.01',
+  sample:'M4 6c0-4 16-4 16 0s-16 4-16 0v12c0 4 16 4 16 0V6M4 12c0 4 16 4 16 0',
+  new:'M5 3h10l4 4v14H5zM12 10v7m-3.5-3.5h7',
+  focus:'M3 12h4m10 0h4m-9-9v4m0 10v4M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z',
+  panel:'M3 4h18v16H3zM15 4v16',
+  trace:'M7 5h9a4 4 0 0 1 0 8H8a3 3 0 0 0 0 6h9M7 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM21 19a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+  link:'M5 5h2a4 4 0 0 1 4 4v6a4 4 0 0 0 4 4h5m-4-4 4 4-4 4M7 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3'
+};
+const I=k=>k?`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[k]}"/></svg>`:'';
+const btn=(id,label,icon='',cls='',off=false)=>`<button type="button" id="${id}" class="${cls}" title="${L(label)}" aria-label="${L(label)}" ${off?'disabled':''}>${I(icon)}${cls.includes('square')?'':'<span>'+L(label)+'</span>'}</button>`;
+const opts=(list,v)=>list.map(n=>`<option ${v===n?'selected':''} value="${e(n)}">${e(n)}</option>`).join('');
+let m=Model.sample(),tab='links',selected=[],start='customers',end='returns',collapsed=false;
+let scale=1,ox=0,oy=0,fitMode=true,prev=[],next=[],issues=[],timer;
+const dialog=$('dialog'),view=$('#view'),world=$('#world'),panel=$('#panel');
+const example='table teams\nkey id int\n\ntable members\nkey id int\nfield team_id int\n\nlink members(team_id) -> teams(id)';
+const names=()=>m.tables.map(t=>t.name);
+const active=i=>selected.includes(i);
+const cp=v=>structuredClone(v);
+const color=['#75baff','#b7a1ff','#66d4be','#f1a576','#74c4ff','#f093b2'];
+function notice(msg){
+  clearTimeout(timer);$('#toast').textContent=msg;
+  timer=setTimeout(()=>$('#toast').textContent='',2400);
+}
+function language(code){
+  lang=code;
+  let denied=false;
+  try{localStorage.setItem(key,lang)}catch{denied=true}
+  clearTimeout(timer);$('#toast').textContent='';
+  render();
+  if(dialog.open){drawDialog();$('#swap').focus()}
+  else $(lang==='en'?'#en':'#zh').focus();
+  if(denied)notice(L('storage'));
+}
+function top(){
+  document.documentElement.lang=lang;
+  document.title='LXEntityThimble · '+L('schema');
+  view.ariaLabel=L('view');
+  $('#project').innerHTML=btn('new','fresh','new')+btn('sample','sample','sample');
+  $('#tools').innerHTML=`<div class="languages"><button lang="en" id="en" aria-pressed="${lang==='en'}">English</button><button lang="zh-CN" id="zh" aria-pressed="${lang!=='en'}">简体中文</button></div>`+
+    btn('help','help','help','square')+'<b class="divider"></b>'+btn('import','open','open')+btn('export','export','export','outline',!m.tables.length);
+  $('#toolbar').innerHTML=btn('add','add','plus','primary')+btn('connect','connect','connect','',!m.tables.length)+'<b class="divider"></b>'+
+    btn('undo','undo','undo','square',!prev.length)+btn('redo','redo','redo','square',!next.length)+'<b class="divider"></b>'+btn('arrange','arrange','arrange','',!m.tables.length);
+  $('#toolbar').ariaLabel=L('schema');
+  $('#zoom').innerHTML=btn('out','out','minus','square')+`<button id="normal" aria-label="${L('normal')}" title="${L('normal')}"></button>`+btn('in','in','plus','square')+'<b class="divider"></b>'+btn('fit','fit','fit','square');
+  $('footer').innerHTML=`<button id="diagnose" class="${issues.length?'warn':'green'}">${I(issues.length?'warn':'check')}${issues.length?issues.length+' '+L('issues'):L('checksOk')}</button>
+    <b class="divider"></b><span>${m.tables.length} ${L('tables')} · ${m.tables.reduce((n,t)=>n+t.fields.length,0)} ${L('fields')} · ${m.links.length} ${L('relationships')}</span>
+    <span class="spacer"></span><span class="legend gold">${I('key')}${L('pk')}</span><span class="legend blue">${I('fk')}${L('fk')}</span>
+    <b class="divider legend"></b><span>${I('lock')}${L('offline')}</span>`;
+}
+function path(){
+  if(!names().includes(start))start=names()[0]||'';
+  if(!names().includes(end))end=names().at(-1)||'';
+  const result=Model.trace(m,start,end);
+  selected=result||[];
+  return result;
+}
+function linkItem(i,step){
+  const l=m.links[i],bad=issues.some(x=>x.link===i);
+  const fields=side=>l.pairs.map(p=>p[side]).join(', ');
+  const line=(name,k)=>`<span>${e(name)}<strong>.${e(fields(k))}</strong></span>`;
+  return `<div class="relation ${active(i)?'current':''}">
+    <button data-rel="${i}" aria-pressed="${active(i)}">
+      <span class="branch ${bad?'warn':''}">${bad?I('warn'):step||I('link')}</span>
+      <span class="pair">${line(l.from,0)}${line(l.to,1)}</span>
+    </button><button aria-label="${L('update')} ${i+1}" title="${L('update')}" class="square" data-edit="${i}">${I('edit')}</button></div>`;
+}
+function side(){
+  panel.classList.toggle('small',collapsed);
+  let body='';
+  if(tab==='trace'){
+    const found=path();
+    body=`<div class="traceForm">
+      <label>${L('start')}<select id="start">${opts(names(),start)}</select></label>
+      <label>${L('end')}<select id="end">${opts(names(),end)}</select></label>
+      <p>${L('traceHint')}</p></div>
+      <div class="sub">${found?.length?L('route')+' · '+found.length:found?L('same'):L('none')}</div>`+
+      selected.map((i,j)=>linkItem(i,j+1)).join('');
+  }else if(tab==='checks'){
+    body=issues.length?'<p class="intro">'+L('inspect')+'</p>'+issues.map((v,i)=>`<button class="issue" data-issue="${i}">${I('warn')}<span>${L(v.code)}<small>${e(v.detail)}</small></span></button>`).join(''):
+      `<div class="empty">${I('check')}<h3>${L('checksOk')}</h3><p>${L('okHint')}</p></div>`;
+  }else{
+    body=m.links.length?m.links.map((l,i)=>linkItem(i)).join(''):
+      `<div class="empty"><h3>${L('noLinks')}</h3><p>${L(m.tables.length?'guide':'first')}</p></div>`;
+  }
+  panel.innerHTML=collapsed?btn('expand','expand','panel','square'):
+    `<div class="panelTop">${I('connect')}<h2>${L('all')}</h2><span class="count">${m.links.length}</span>${btn('collapse','collapse','panel','square')}</div>
+    <div class="tabs">${['links','trace','checks'].map(k=>`<button id="${k}" aria-pressed="${tab===k}">${L(k)}${k==='checks'&&issues.length?' ('+issues.length+')':''}</button>`).join('')}</div>
+    <div class="scroll">${body}</div>
+    <div class="panelFoot">${tab==='links'?btn('linkAdd','connect','plus','outline',!m.tables.length):btn('showAll','fit','fit','outline',!m.tables.length)}</div>`;
+}
+function row(t,j){return 'r'+m.tables.indexOf(t)+'-'+j}
+function wires(){
+  $('#lines').innerHTML=Model.routes(m).sort((a,b)=>Number(active(a.i))-Number(active(b.i))).map(r=>{
+    const l=m.links[r.i];
+    const ends=[l.from,l.to].map((n,k)=>{
+      const t=Model.table(m,n),j=t.fields.findIndex(f=>f.name===l.pairs[r.j][k]);
+      return `<circle data-row="${row(t,j)}" class="dot ${k?'hollow':''}" cx="${r['x'+(k+1)]}" cy="${r['y'+(k+1)]}" r="${active(r.i)?5:4}"/>`;
+    });
+    return `<g data-wire="${r.i}" class="${selected.length&&!active(r.i)?'muted':''}"><path class="bridge" d="${r.d}"/><path class="hit" d="${r.d}"/><path class="wire ${active(r.i)?'on':''}" d="${r.d}"/>${ends.join('')}</g>`;
+  }).join('');
+}
+function cards(){
+  $('#zero').innerHTML=m.tables.length?'':`<h2>${L('zero')}</h2><p>${L('zeroHint')}</p>${btn('create','add','plus','primary')}`;
+  const hot=selected.map(i=>m.links[i]).filter(Boolean);
+  $('#tables').innerHTML=m.tables.map((t,i)=>{
+    const lit=hot.some(l=>[l.from,l.to].includes(t.name));
+    return `<section class="card ${lit?'lit':''}" style="left:${t.x}px;top:${t.y}px;--hue:${color[i%6]}" data-t="${i}">
+      <button class="title" aria-label="${L('edit')} ${e(t.name)}" title="${e(t.name)} · ${L('moveHint')}" data-table="${i}">${I('box')}<span>${e(t.name)}</span>${I('edit')}</button>
+      ${t.fields.map((f,j)=>{
+        const fk=Model.fk(m,t,f),lit=hot.some(l=>l.pairs.some(([a,b])=>(l.from===t.name&&a===f.name)||(l.to===t.name&&b===f.name)));
+        const role=[f.pk?'PK':'',fk?'FK':''].filter(Boolean).join('/');
+        return `<button data-table="${i}" data-field="${j}" id="${row(t,j)}" class="field ${lit?'glow':''}" title="${e(t.name+'.'+f.name+' · '+f.type+' '+role)}">
+          <span class="symbol ${f.pk?'gold':fk?'blue':''}">${f.pk?I('key'):fk?I('fk'):'<i></i>'}</span>
+          <span class="fnameText">${e(f.name)}</span>${role?`<b class="tag ${f.pk?'gold':'blue'}">${role}</b>`:''}<span class="typeText">${e(f.type)}</span></button>`;
+      }).join('')}</section>`;
+  }).join('');
+  wires();
+}
+function position(){
+  world.style.transform=`translate(${ox}px,${oy}px) scale(${scale})`;
+  view.style.backgroundPosition=`${ox}px ${oy}px`;
+  $('#normal').textContent=Math.round(scale*100)+'%';
+}
+function area(){
+  const pad=$('#toolbar').offsetHeight+24;
+  const bottom=$('#zoom').offsetHeight+22;
+  return {w:view.clientWidth-(collapsed?0:panel.offsetWidth+20),h:Math.max(140,view.clientHeight-pad-bottom),pad};
+}
+function fit(tables=m.tables){
+  fitMode=tables===m.tables;
+  const {x,y,w,h}=Model.bounds({tables}),a=area();
+  scale=Math.max(.004,Math.min(1.15,a.w/w,a.h/h));
+  ox=(a.w-w*scale)/2-x*scale;oy=a.pad+(a.h-h*scale)/2-y*scale;
+  position();
+}
+function zoom(value){
+  const {w,h,pad}=area(),x=w/2,y=pad+h/2;
+  const z=Math.max(.004,Math.min(3,value));
+  ox=x-(x-ox)*z/scale;oy=y-(y-oy)*z/scale;
+  scale=z;fitMode=false;position();
+}
+function render(reframe=false){
+  issues=Model.check(m);
+  top();side();cards();
+  if(reframe||fitMode)fit();else position();
+}
+function updateSide(id){
+  const scroll=$('.scroll')?.scrollTop||0;
+  side();cards();
+  if($('.scroll'))$('.scroll').scrollTop=scroll;
+  if(id)$(id)?.focus({preventScroll:true});
+}
+function apply(doc,reframe=false,msg='saved',keepSelection=false){
+  Model.validate(doc);
+  prev.push(m);if(prev.length>60)prev.shift();
+  next=[];m=doc;
+  if(!keepSelection){selected=[];tab='links'}
+  if(dialog.open)dialog.close();
+  render(reframe);
+  if(issues.length&&!keepSelection){tab='checks';collapsed=false;updateSide();if(fitMode)fit()}
+  notice(L(msg));
+}
+function history(redo){
+  const a=redo?next:prev,b=redo?prev:next;
+  if(!a.length)return;
+  b.push(m);m=a.pop();selected=[];tab='links';render(true);notice(L(redo?'redo':'undo'));
+}
+
+let draft;
+const emptyField=()=>({name:'',type:'int',pk:false});
+const options=(side,v)=>{
+  const cols=Model.table(m,side)?.fields.map(f=>f.name)||[];
+  return opts(cols.includes(v)||!v?cols:[v,...cols],v);
+};
+function defaultPair(l){
+  const first=(name,pk)=>Model.table(m,name)?.fields.find(f=>!pk||f.pk)?.name||Model.table(m,name)?.fields[0].name||'';
+  return [first(l.from,false),first(l.to,true)];
+}
+function open(kind,index=-1,focus=-1){
+  const d=draft={kind,index,raw:'',error:null};
+  if(kind==='table'){
+    const last=m.tables.at(-1);
+    const w=Model.bounds(m);
+    d.t=index>=0?cp(m.tables[index]):{name:'',x:last?Math.min(60000,last.x):64,y:last?Math.min(60000,w.y+w.h+42):60,fields:[{name:'id',type:'uuid',pk:true}]};
+    d.origins=d.t.fields.map((_,i)=>index<0?-1:i);
+  }
+  if(kind==='link'){
+    d.l=index>=0?cp(m.links[index]):{from:names()[0],to:names()[1]||names()[0],pairs:[]};
+    if(index<0)d.l.pairs.push(defaultPair(d.l));
+  }
+  drawDialog();dialog.showModal();
+  $('#form').scrollTop=0;
+  const target=kind==='table'?(focus>=0?$$('.fname')[focus]:$('#tableName')):kind==='link'?$('#from'):kind==='import'?$('#raw'):$('#close');
+  target?.focus();
+}
+function errorText(){
+  const v=draft.error;
+  $('#error').textContent=v?L(labels[v.code]?v.code:'format')+(v.line?' '+v.line:''):'';
+}
+function drawDialog(){
+  const {kind:k,index,t,l}=draft;
+  const heading=k==='table'?index<0?'add':'edit':k==='link'?index<0?'connect':'update':k==='import'?'open':k==='erase'?'erase':k;
+  $('#heading').textContent=L(heading);
+  $('#dialogTools').innerHTML=`<button id="swap" lang="${lang==='en'?'zh-CN':'en'}">${lang==='en'?'简体中文':'English'}</button>`+btn('close','close','close','square');
+  let form='';
+  if(k==='table'){
+    form=`<div class="tableMeta"><label>${L('nameTable')}<input id="tableName" autocomplete="off" value="${e(t.name)}"></label>
+    ${['x','y'].map(a=>`<label>${L(a==='x'?'posX':'posY')}<input id="${a}" type="number" min="0" max="60000" value="${e(t[a])}"></label>`).join('')}</div>
+    <p>${L('tableHint')}</p>
+    <div class="fieldEdit fieldHeader"><span>${L('fname')}</span><span>${L('ftype')}</span><span>PK</span></div>
+    ${t.fields.map((f,i)=>`<div class="fieldEdit">
+      <input aria-label="${L('fname')} ${i+1}" class="fname" autocomplete="off" value="${e(f.name)}">
+      <input aria-label="${L('ftype')} ${i+1}" class="ftype" list="types" autocomplete="off" value="${e(f.type)}">
+      <input type="checkbox" class="pk" aria-label="${L('pk')} ${i+1}" ${f.pk?'checked':''}>
+      ${btn('drop'+i,'drop','trash','square',t.fields.length===1)}</div>`).join('')}
+    <datalist id="types">${opts(['int','bigint','uuid','varchar','text','date','timestamp','decimal','boolean','char'])}</datalist>
+    ${btn('fieldAdd','newField','plus','text',t.fields.length>=32)}`;
+  }else if(k==='link'){
+    form=`<div class="two">${['from','to'].map(a=>`<label>${L(a)}<select id="${a}">${opts(names().includes(l[a])?names():[l[a],...names()],l[a])}</select></label>`).join('')}</div>
+    <p>${L('keysHint')}</p>
+    <div class="pairEdit fieldHeader"><span>${L('src')}</span><span></span><span>${L('dest')}</span></div>
+    ${l.pairs.map(([u,v],j)=>`<div class="pairEdit">
+      <select aria-label="${L('src')} ${j+1}" class="src">${options(l.from,u)}</select>${I('arrow')}
+      <select aria-label="${L('dest')} ${j+1}" class="dest">${options(l.to,v)}</select>${btn('minus'+j,'minusPair','trash','square',l.pairs.length===1)}</div>`).join('')}
+    ${btn('pairAdd','plusPair','plus','text',l.pairs.length>=8)}`;
+  }else if(k==='import'){
+    form=`<p>${L('importHint')}</p><div class="fileBar">${btn('choose','local','open','outline',draft.busy)}${btn('example','example','','text',draft.busy)}</div>
+      <input type="file" hidden id="file" accept=".json,.txt,text/plain,application/json">
+      <label>${L('paste')}<textarea rows="9" spellcheck="false" id="raw" ${draft.busy?'disabled':''} placeholder="${e(example)}">${e(draft.raw)}</textarea></label>
+      <span role="status">${draft.busy?L('loading'):''}</span>`;
+  }else if(k==='export'){
+    form=['json','txt','svg'].map(f=>`<button id="${f}" class="fileChoice">${I(f==='svg'?'box':'export')}<span>${L(f+'Label')}<small>${L(f+'Help')}</small></span></button>`).join('')+`<p>${L('exportHint')}</p>`;
+  }else if(k==='help'){
+    form=`<h3>${L('basics')}</h3><p>${L('manual')}</p><p>${L('nav')}</p><h3>${L('definitions')}</h3>
+      <p>${L('grammar')}</p><pre>${e(example)}</pre><h3>${L('policy')}</h3><p>${L('explain')}</p><p>${L('privacy')}</p>`;
+  }else if(k==='erase')form=`<p>${e(t.name)} · ${L('restore')}</p>`;
+  $('#form').innerHTML=form;
+  const canSave=['table','link','import','erase'].includes(k);
+  $('#actions').innerHTML=(index>=0&&k!=='erase'?btn('delete','remove','trash','danger'):'')+'<span class="spacer"></span>'+
+    btn('cancel',canSave?'cancel':'close')+(canSave?btn('save',k==='import'?'open':k==='erase'?'yes':'save','',k==='erase'?'red':'primary',draft.busy):'');
+  errorText();
+}
+function readDraft(){
+  const d=draft;
+  if(d.kind==='table'){
+    const t=d.t;
+    t.name=$('#tableName').value;
+    t.x=$('#x').value;t.y=$('#y').value;
+    const types=$$('.ftype'),pks=$$('.pk');
+    t.fields=$$('.fname').map((f,i)=>({name:f.value,type:types[i].value,pk:pks[i].checked}));
+  }else if(d.kind==='link'){
+    const dest=$$('.dest');
+    d.l.pairs=$$('.src').map((s,i)=>[s.value,dest[i].value]);
+  }else if(d.kind==='import'&&!d.busy)d.raw=$('#raw').value;
+}
+function save(){
+  readDraft();
+  const d=draft,doc=cp(m);
+  try{
+    if(d.kind==='import')return apply(Model.parse(d.raw),true,'imported');
+    if(d.kind==='table'){
+      const t=cp(d.t);
+      for(const a of ['x','y'])t[a]=t[a]===''?NaN:Number(t[a]);
+      if(d.index<0)doc.tables.push(t);
+      else Model.replace(doc,d.index,t,d.origins);
+    }else if(d.kind==='erase'){
+      doc.tables.splice(d.index,1);
+      doc.links=doc.links.filter(l=>l.from!==d.t.name&&l.to!==d.t.name);
+    }else if(d.kind==='link'){
+      if(d.index<0)doc.links.push(d.l);else doc.links[d.index]=d.l;
+    }
+    apply(doc,true);
+  }catch(err){if(!err.code)throw err;d.error=err;errorText()}
+}
+function download(format){
+  const text=format==='json'?JSON.stringify(m,null,2):format==='txt'?Model.define(m):Model.svg(m,selected);
+  const mime={svg:'image/svg+xml',json:'application/json',txt:'text/plain'}[format];
+  const url=URL.createObjectURL(new Blob([text],{type:mime+';charset=utf-8'}));
+  const a=document.createElement('a');a.href=url;a.download='LXEntityThimble.'+format;
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  dialog.close();notice(L('done'));
+}
+dialog.addEventListener('change',async ev=>{
+  const el=ev.target,d=draft;
+  if(el.id==='file'&&el.files.length){
+    const file=el.files[0];
+    d.busy=true;d.error=null;drawDialog();
+    try{
+      if(file.size>Model.max)d.error={code:'size'};
+      else d.raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    }catch{d.error={code:'fileError'}}
+    d.busy=false;
+    if(draft===d&&dialog.open){drawDialog();$('#raw').focus()}
+  }else if(el.id==='from'||el.id==='to'){
+    readDraft();d.l[el.id]=el.value;
+    const k=el.id==='from'?0:1;
+    const fields=Model.table(m,el.value)?.fields||[];
+    const preferred=k?fields.filter(f=>f.pk):fields;
+    d.l.pairs.forEach((p,i)=>p[k]=preferred[i]?.name||fields[0]?.name||p[k]);
+    drawDialog();$('#'+el.id).focus();
+  }
+});
+dialog.addEventListener('click',ev=>{
+  const id=ev.target.closest('button')?.id;
+  if(!id)return;
+  if(id==='close'||id==='cancel')return dialog.close();
+  if(id==='save')return save();
+  if(['json','txt','svg'].includes(id))return download(id);
+  if(id==='choose')return $('#file').click();
+  readDraft();const d=draft;
+  if(id==='swap')return language(lang==='en'?'zh-CN':'en');
+  d.error=null;
+  if(id==='fieldAdd'){d.t.fields.push(emptyField());d.origins.push(-1)}
+  if(id.startsWith('drop')){const i=Number(id.slice(4));d.t.fields.splice(i,1);d.origins.splice(i,1)}
+  if(id==='pairAdd'){
+    const values=defaultPair(d.l);
+    ['from','to'].forEach((a,k)=>{
+      const options=Model.table(m,d.l[a])?.fields||[];
+      const best=options.find(f=>(!k||f.pk)&&!d.l.pairs.some(p=>p[k]===f.name));
+      if(best)values[k]=best.name;
+    });
+    d.l.pairs.push(values);
+  }
+  if(id.startsWith('minus'))d.l.pairs.splice(Number(id.slice(5)),1);
+  if(id==='example')d.raw=example;
+  if(id==='delete'){
+    if(d.kind==='link'){
+      const doc=cp(m);doc.links.splice(d.index,1);apply(doc);return;
+    }
+    d.t=m.tables[d.index];d.kind='erase';
+  }
+  drawDialog();
+  (id==='fieldAdd'?$$('.fname').at(-1):id==='pairAdd'?$$('.src').at(-1):id==='example'?$('#raw'):$('#cancel')).focus();
+});
+
+function choose(i){
+  const keep=active(i)&&tab==='links';
+  tab='links';selected=keep?[]:[i];collapsed=false;
+  updateSide('[data-rel="'+i+'"]');
+  const el=$('[data-rel="'+i+'"]');
+  el?.scrollIntoView({block:'nearest'});
+  if(fitMode)fit();
+  if(!keep&&!fitMode){
+    const l=m.links[i],t=m.tables.filter(t=>[l.from,l.to].includes(t.name));
+    if(t.length)fit(t);
+  }
+}
+const actions={
+  en:()=>language('en'),zh:()=>language('zh-CN'),add:()=>open('table'),create:()=>open('table'),
+  connect:()=>open('link'),linkAdd:()=>open('link'),import:()=>open('import'),export:()=>open('export'),help:()=>open('help'),
+  new:()=>apply(Model.blank(),true,'clean'),sample:()=>apply(Model.sample(),true),
+  undo:()=>history(false),redo:()=>history(true),arrange:()=>apply(Model.arrange(cp(m)),true,'saved',true),
+  in:()=>zoom(scale*1.2),out:()=>zoom(scale/1.2),normal:()=>zoom(1),fit:()=>fit(),showAll:()=>fit()
+};
+let ignoreClick=false;
+document.addEventListener('click',ev=>{
+  if(dialog.contains(ev.target))return;
+  if(ignoreClick){ignoreClick=false;return}
+  const el=ev.target.closest('button,[data-wire]');
+  if(!el){
+    if(view.contains(ev.target)&&tab==='links'&&selected.length){selected=[];updateSide()}
+    return;
+  }
+  const {id,dataset:data}=el;
+  if(Object.hasOwn(actions,id))return actions[id]();
+  if('table'in data)return open('table',+data.table,+(data.field??-1));
+  if('wire'in data||'rel'in data)return choose(+(data.wire??data.rel));
+  if('edit'in data)return open('link',+data.edit);
+  if('issue'in data){
+    const v=issues[+data.issue];
+    return 'link'in v?open('link',v.link):open('table',v.table);
+  }
+  if(['links','trace','checks','diagnose'].includes(id)){
+    tab=id==='diagnose'?'checks':id;collapsed=false;selected=[];
+    updateSide('#'+tab);if(fitMode)fit();
+  }
+  if(id==='expand'||id==='collapse'){
+    collapsed=id==='collapse';side();if(fitMode)fit();$(collapsed?'#expand':'#collapse').focus();
+  }
+});
+panel.addEventListener('change',ev=>{
+  if(ev.target.id==='start')start=ev.target.value;
+  else if(ev.target.id==='end')end=ev.target.value;
+  else return;
+  updateSide('#'+ev.target.id);
+});
+const clamp=x=>Math.max(0,Math.min(60000,Math.round(x)));
+let drag=null;
+view.addEventListener('pointerdown',ev=>{
+  if(ev.button!==0)return;
+  const title=ev.target.closest('.title');
+  if(!title&&ev.target.closest('button,[data-wire]'))return;
+  const index=title?+title.dataset.table:-1;
+  drag={index,x:ev.clientX,y:ev.clientY,ox,oy,old:cp(m),id:ev.pointerId,fitMode};
+});
+view.addEventListener('pointermove',ev=>{
+  if(!drag||ev.pointerId!==drag.id)return;
+  const dx=ev.clientX-drag.x,dy=ev.clientY-drag.y;
+  if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<4)return;
+  if(!drag.moved)view.setPointerCapture(ev.pointerId);
+  drag.moved=true;fitMode=false;
+  if(drag.index<0){ox=drag.ox+dx;oy=drag.oy+dy;position();return}
+  const i=drag.index,t=m.tables[i],old=drag.old.tables[i];
+  t.x=clamp(old.x+dx/scale);t.y=clamp(old.y+dy/scale);
+  const el=$('[data-t="'+i+'"]');
+  el.style.left=t.x+'px';el.style.top=t.y+'px';el.style.zIndex='3';
+  wires();
+});
+function stop(cancel){
+  const d=drag;drag=null;
+  if(!d?.moved)return;
+  ignoreClick=true;setTimeout(()=>ignoreClick=false,0);
+  const doc=m;m=d.old;
+  if(cancel){ox=d.ox;oy=d.oy;fitMode=d.fitMode;render();return}
+  if(d.index>=0)apply(doc,false,'moved',true);
+}
+window.addEventListener('pointerup',()=>stop(false));
+window.addEventListener('pointercancel',()=>stop(true));
+window.addEventListener('blur',()=>stop(true));
+view.addEventListener('wheel',ev=>{
+  if(ev.ctrlKey||ev.metaKey)return;
+  ev.preventDefault();
+  ox-=ev.deltaX;oy-=ev.deltaY;fitMode=false;position();
+},{passive:false});
+document.addEventListener('keydown',ev=>{
+  if(dialog.open)return;
+  if(ev.key==='Escape'){stop(true);tab='links';selected=[];updateSide();view.focus();return}
+  if(drag)return;
+  if((ev.ctrlKey||ev.metaKey)&&['z','y'].includes(ev.key.toLowerCase())){
+    ev.preventDefault();history(ev.shiftKey||ev.key.toLowerCase()==='y');return;
+  }
+  const step={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}[ev.key];
+  if(!step)return;
+  const [dx,dy]=step;
+  if(ev.target===view){
+    ev.preventDefault();ox-=dx*2;oy-=dy*2;fitMode=false;position();
+  }else if(ev.target.matches('.title')){
+    ev.preventDefault();
+    const i=+ev.target.dataset.table,doc=cp(m),t=doc.tables[i];
+    t.x=clamp(t.x+dx);t.y=clamp(t.y+dy);fitMode=false;
+    apply(doc,false,'moved',true);$$('.title')[i].focus({preventScroll:true});
+  }
+});
+view.addEventListener('focusin',ev=>{
+  const card=ev.target.closest('.card');
+  if(!card||ev.target.matches(':focus-visible')===false||drag)return;
+  const t=m.tables[+card.dataset.t],a=area(),rect=ev.target.getBoundingClientRect(),vr=view.getBoundingClientRect();
+  if(rect.left<0||rect.right>a.w||rect.top<vr.top+a.pad||rect.bottom>vr.top+a.pad+a.h){
+    const j=Number(ev.target.dataset.field??-1);
+    ox=a.w/2-(t.x+Model.W/2)*scale;oy=a.pad+a.h/2-(t.y+Model.H+Model.R*(j+.5))*scale;
+    fitMode=false;position();
+  }
+});
+function resize(){
+  if(view.clientWidth<850&&!collapsed){collapsed=true;side()}
+  if(fitMode)fit();
+}
+render(true);resize();
+new ResizeObserver(resize).observe(view);
+})();
+</script>
+</body>
+</html>

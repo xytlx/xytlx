@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXTabMandrel</title>
+<style>
+:root {
+  --ink:#142f45; --muted:#50697b; --line:#d8e3e9; --soft:#edf6fc; --sky:#096bb2; --deep:#07578f;
+  --paper:#fffefa; --surface:#fff; --warn:#943322;
+  font:15px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+  color:var(--ink); background:#f6f7f4; font-variant-numeric:tabular-nums;
+  caret-color:var(--sky); scrollbar-color:#91b4c9 transparent;
+}
+* {box-sizing:border-box}
+body,p,h1,h2,h3 {margin:0}
+body{font:inherit}
+[hidden]{display:none!important}
+::selection{background:#c9ebff;color:#153751}
+button,input,select,textarea {font:inherit;color:inherit}
+button {border:1px solid #c7d6df; border-radius:8px; background:white; padding:8px 13px; display:inline-flex; align-items:center; justify-content:center; gap:7px; cursor:pointer; min-height:36px; font-size:14px;line-height:1.3;font-weight:600}
+button:hover:not(:disabled){background:#eaf5fe;border-color:#8cb9d3}
+button:disabled {opacity:.56;cursor:default}
+:focus-visible {outline:3px solid #126db7;outline-offset:2px}
+button.primary {background:var(--sky);color:white;border-color:transparent;padding:10px 17px}
+button.primary:hover:not(:disabled) {background:var(--deep);border-color:transparent}
+button.light {color:var(--deep);background:var(--soft);border-color:#b9d7ed}
+button.plain {background:transparent;border-color:transparent;color:var(--muted);padding:7px}
+button.danger {color:var(--warn);margin-right:auto}
+button.danger:hover:not(:disabled){background:#fff1ea;border-color:#e9b09d}
+.icon{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1320px,93%);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.top,.tools,.brand,.languages,.heading,h2,.bottom,.fileActions,footer,.dialogHead,.dialogActions,.groupHead,.line,.filters,.tabname,.badge,.step,.note{display:flex;align-items:center;gap:10px}
+.top{min-height:72px;gap:16px;flex-wrap:wrap;padding:12px 0}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.6px}
+#mode{font-size:13px;font-weight:600;color:#255d7d;background:#e7f2f9;border-radius:6px;padding:4px 9px}
+.tools{margin-left:auto;gap:22px}
+.languages{border:1px solid #d2e0e7;background:#eef2f4;border-radius:9px;padding:3px;gap:1px}
+.languages button{font-size:13px;min-height:29px;padding:5px 12px;background:transparent;border:0;color:var(--muted);border-radius:6px}
+.languages button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #183f5f24;color:var(--deep)}
+.banner{display:flex;align-items:center;position:relative;isolation:isolate;background:linear-gradient(100deg,#e1f3fd,#d5effd);border-radius:16px;margin:24px 0 20px;min-height:142px;padding:25px 32px;overflow:hidden}
+.banner div{width:62%}
+.banner svg{width:40%;max-height:100%;position:absolute;right:1%;z-index:-1}
+h1{font-size:clamp(27px,2.5vw,36px);line-height:1.22;letter-spacing:-.03em;font-weight:700;color:#123b5c}
+.banner p{color:#335d77;font-size:15px;margin-top:8px}
+.columns{display:grid;grid-template-columns:minmax(0, .89fr) minmax(0,1.11fr);gap:20px;align-items:start}
+section{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.heading{padding:18px 22px;justify-content:space-between;flex-wrap:wrap}
+h2{font-size:20px;line-height:1.25;letter-spacing:-.015em;font-weight:650}
+h2 .icon{color:var(--sky);width:22px;height:22px}
+.count{color:var(--muted);font-size:13px;background:#eef3f6;min-width:24px;text-align:center;padding:4px 6px;border-radius:6px}
+.ruleGrid,.tabGrid{display:grid;align-items:center;padding:0 22px;column-gap:14px;overflow-wrap:anywhere}
+.ruleGrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 36px}
+.tabGrid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.78fr)}
+.labels{background:#f4f7f9;font-size:13px;font-weight:600;color:#476175;padding-top:9px;padding-bottom:9px;border-block:1px solid #e6edf1}
+#ruleLabels span:first-child{padding-left:14px}
+.rule,.result{border-bottom:1px solid #e8eef1}
+.rule{min-height:66px;padding-block:10px}
+.result{min-height:46px;padding-block:8px;font-size:14px}
+.rule:hover,.result:hover{background:#f6fbff}
+.pattern{border-left:4px solid var(--stripe);padding-left:10px}
+.mono,.via,textarea{font:14px/1.4 Consolas,"SFMono-Regular",monospace}
+.pattern .mono{font-weight:600;font-size:15px}
+small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.blue{--stripe:#4297ef;--tint:#e6f2ff;--text:#115c9a}
+.purple{--stripe:#9166df;--tint:#f2ecff;--text:#6840a8}
+.cyan{--stripe:#11a497;--tint:#e0f7f2;--text:#08685d}
+.green{--stripe:#549438;--tint:#edf6df;--text:#386522}
+.orange,.yellow{--stripe:#e79c2b;--tint:#fff3dc;--text:#87490a}
+.red,.pink{--stripe:#dd5c78;--tint:#ffeaf1;--text:#972d46}
+.grey{--stripe:#bdcbd6;--tint:#eef2f5;--text:#4d6273}
+.badge{background:var(--tint);color:var(--text);padding:5px 10px;line-height:1.35;gap:7px;max-width:100%;width:fit-content;border-radius:7px;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.badge .icon{width:14px;height:14px}
+.badge:has(.icon) .dot{display:none}
+.dot{background:var(--stripe);width:9px;height:9px;flex:none;border-radius:50%}
+.edit .icon{width:16px}
+.fileActions{padding:15px 22px;flex-wrap:wrap}
+#clear{margin-left:auto}
+.note{align-items:flex-start;margin:0 22px 20px;background:#f1f8fc;border-radius:10px;padding:14px 16px;color:#27536c;font-size:13px;line-height:1.55}
+.note .icon{margin-top:2px}
+.note b{font-size:14px}
+.note p{margin-top:4px}
+#summary{padding:0 22px 16px}
+.filters{flex-wrap:wrap;gap:6px}
+.filters button{min-height:30px;gap:7px;border:0;background:transparent;color:var(--muted);font-weight:500;padding:6px 11px;font-size:14px}
+.filters [aria-pressed=true]{background:#e5f2fe;color:var(--deep);font-weight:600}
+.bar{display:flex;border-radius:4px;gap:3px;overflow:hidden;margin-top:13px}
+.bar span{height:6px;flex:1;background:var(--stripe)}
+.tabname{font-weight:550;gap:9px}
+.tabname .icon{color:#7090a5;width:16px;height:16px}
+.via{color:#526879;font-size:13px}
+.reason,.muted{color:var(--muted);font-size:13px}
+.except,.multiple,.shared{color:#905316}
+.bottom{padding:15px 22px;flex-wrap:wrap}
+#review{flex-direction:row-reverse;gap:12px}
+#scope{margin-right:auto;color:var(--muted);font-size:13px}
+footer{padding:18px 2px 24px;font-size:13px;color:var(--muted)}
+footer span:last-child{margin-left:auto}
+.empty{display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;gap:15px;min-height:180px;padding:24px;color:var(--muted)}
+.empty .icon{width:36px;height:36px;color:#6a8ba2}
+#storage,#notice{padding:12px 18px;border-radius:9px;margin-bottom:14px;background:#dbf4ec;color:#125849;font-weight:600}
+#storage,#notice.warning{background:#fff0dd;color:#823c10}
+dialog{position:fixed;inset:0 0 0 auto;margin:0;max-width:100%;height:100%;max-height:100%;width:490px;background:var(--paper);color:var(--ink);border:none;padding:24px 28px;box-shadow:-8px 0 40px #17364a24;overflow-wrap:anywhere}
+dialog::backdrop{background:#152f4361}
+.dialogHead{margin-bottom:22px;padding-bottom:18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.dialogHead h2{margin-right:auto;font-size:23px}
+.dialogActions{justify-content:flex-end;flex-wrap:wrap;margin:25px 0 12px}
+h3{margin:22px 0 10px;font-size:17px}
+#content p{margin-bottom:12px}
+label{display:block;font-weight:600;margin:18px 0 8px}
+textarea,input,select{width:100%;margin-top:7px;background:white;border:1px solid #849dad;border-radius:8px;padding:10px;font-weight:400}
+textarea{height:320px;max-height:45vh;resize:vertical;line-height:1.7}
+input::placeholder{color:#617585}
+.hint,.step,#content>p{font-size:14px;color:var(--muted);line-height:1.6}
+#content .summaryText{font-size:18px;color:var(--ink);font-weight:600}
+.step{align-items:flex-start;margin:16px 0}
+.step .icon{margin-top:2px;color:var(--sky)}
+#error{font-weight:600;color:var(--warn)}
+.line,.groupHead{justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.line small{text-align:right}
+.groupHead{color:var(--muted);padding-top:21px}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(prefers-reduced-motion:no-preference){
+  dialog[open]{animation:slide .2s ease-out}
+  @keyframes slide{from{transform:translateX(22px)}}
+}
+@media(max-width:1150px){
+  .wrap{width:96%}.columns{gap:12px;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+  .heading,.ruleGrid,.tabGrid,.bottom,.fileActions,#summary{padding-inline:14px;column-gap:8px}
+  .note{margin-inline:14px}.result{font-size:13px}.tabname{gap:5px}.badge{padding-inline:7px}
+  h2{font-size:18px}.banner{padding:22px 26px;min-height:122px}
+}
+@media(max-width:900px){
+  .columns{grid-template-columns:minmax(0,1fr)}.wrap{width:94%}.top{gap:10px}.tools{gap:8px}
+  .banner svg{width:33%}.banner div{width:67%}
+}
+@media(max-width:680px){
+  .tools{width:100%;justify-content:space-between}.banner svg{display:none}.banner div{width:100%}
+  .heading{padding-block:12px}.banner{margin:14px 0;padding:16px}dialog{padding:16px}
+  .tabname .icon{display:none}.badge{font-size:12px}.ruleGrid,.tabGrid{padding-inline:10px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAC4UlEQVRoge2azWsTQRjG95TsJNVQsZ4UoZdqi7F4URFCRP8BD8F0JqIIIuKlUiP2VsSi1pOiyUyTmChEKaLFg6il0oMXKVKNOdim6YeNUsRLLHjamFdm8aMhyWbz4c5G8sJz2+z8nuy7M+F9Ikk6y4ED7RYS7LaSoNuK2eF/IhJ08zX4WlIjynIstBNhNoIISyHCwGCl+NqcoWpwuy+wBREWRoTmBIBDoWhOxizU5ol06IPHbBcibEk8OCuQjGnGRtgeTXibL7gbYbomGhaVE6Zrdm/IqdE2dFk4JKmopZLthDCNmAAOdLUToaPFu40pXlimV4qlj+34++0Tet0EUFClrq5vnzkTAEGVSqnw/NQzAQzUonYPc0h272iP5kWn7sChe5NwdOI1kKnpktp3+6kQAxZ+SsuYuspdsOFEGM4kkjD4Ka2pi5l56Bl+ZLgBGVOXxH9AlbvAeW28IvxvDSzMwdaBuKEGrCTo1jTgCr3QbYDr7PskbDodNY+Bg9GJqgxwHX/1BrqGHtal7Rfug+NkWIyBRsm/nIID9FnzGhj8tTlsOx83h4GR1Y8Q+fq5ah25OyXewM0vGfj+Iwe1VOzdglgD9cDzir0VaKBeeKEGGgEvzECj4Os2wD8sumItA4Ir1noCJerW8yT0+seg+9yDhqjXP6be05AnML+aBZuv8T+NbT6m3rtlAP3vLWR0xeoxEJ1Jg+iKzqRrNzD8MiGaHy5PJrQNaI1V9l8ah1w+Lww+l8+rDJpjFZ5JaW1v/ifTkFUUw+GziqKurcWmDnj1jhY7++Owd+ixIersj+sfLTbxcPfDuum0mkRCUwmzK80dcJBAV0FKw6NME4CBHsmY0qKMrK2PbTZjvIqKWocuctbSSaU35DR3zMq+8Ry7JHxB0I3ponBYUqSVikH3n3byRDp4lMlfFhOAKzJhrGzbaBU/6XgaiDCbFdAus3ztot2m1uKnnlF/t5HIjY16uX4C+mHestyUxFYAAAAASUVORK5CYII=" width="36" height="36" alt="">LXTabMandrel</div>
+  <span id="mode"></span>
+  <div class="tools">
+    <button id="help" class="plain" data-icon="help"></button>
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="banner">
+    <div><h1 id="title"></h1><p id="intro"></p></div>
+    <svg viewBox="0 0 530 150" fill="none" aria-hidden="true">
+      <defs>
+        <pattern id="grid" patternUnits="userSpaceOnUse" width="18" height="18">
+          <circle cx="1.8" cy="1.8" r=".95" fill="#7db9d8"/>
+        </pattern>
+        <linearGradient id="cover" x1="0" y1="0" x2="0.4" y2="1">
+          <stop stop-color="#369ee2"/><stop offset="1" stop-color="#1065b0"/>
+        </linearGradient>
+      </defs>
+      <path d="M26 0H530V150H26Z" fill="url(#grid)" opacity=".58"/>
+      <g stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 6">
+        <path d="M170 27h43c47 0 19 50 66 50h45" stroke="#328bd1"/>
+        <path d="M145 76h187" stroke="#058e87"/>
+        <path d="M198 122h20c41 0 20-46 65-46h45" stroke="#9667da"/>
+      </g>
+      <g stroke-width="1.8" fill="#fff">
+        <rect x="70" y="10" width="108" height="34" rx="8" stroke="#328bd1"/>
+        <rect x="32" y="59" width="122" height="34" rx="8" stroke="#169989"/>
+        <rect x="96" y="105" width="109" height="34" rx="8" stroke="#9672d9"/>
+      </g>
+      <path d="M104 27h55M66 76h69M130 122h56" stroke="#a6bed1" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="88" cy="27" r="7" fill="#328bd1"/><circle cx="50" cy="76" r="7" fill="#169989"/>
+      <circle cx="115" cy="122" r="7" fill="#9672d9"/>
+      <ellipse cx="383" cy="132" rx="100" ry="7" fill="#b6ddf2"/>
+      <path d="M300 42q-1-11 11-11h38l15 14h79q9 0 10 10l7 74H310Z" fill="#125386"/>
+      <g transform="rotate(8 415 80)">
+        <rect x="369" y="13" width="80" height="86" rx="7" fill="#a688ee"/>
+        <rect x="378" y="25" width="60" height="6" rx="3" fill="#f5edff"/>
+      </g>
+      <g transform="rotate(-6 355 73)">
+        <rect x="321" y="39" width="100" height="78" rx="7" fill="#69d6be"/>
+        <rect x="332" y="51" width="66" height="5" rx="2.5" fill="white"/>
+      </g>
+      <path d="M310 129l8-52q2-9 11-9h57l16-12h63q10 0 8 10l-11 57q-1 7-11 7H320q-8 0-10-1" fill="url(#cover)"/>
+      <path d="M333 88h38m-40 11h24" stroke="white" stroke-width="4" stroke-linecap="round"/>
+      <path d="M270 21v16m-8-8h16m214 51v14m-7-7h14" stroke="#3388c6" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div id="storage" role="status" hidden></div>
+  <div id="notice" role="status" hidden></div>
+  <div class="columns">
+    <section aria-labelledby="rulesTitle">
+      <div class="heading">
+        <h2><i data-icon="branch"></i><span id="rulesTitle"></span><span id="ruleCount" class="count"></span></h2>
+        <button id="add" class="light" data-icon="plus"></button>
+      </div>
+      <div class="labels ruleGrid" id="ruleLabels"></div>
+      <div id="rules"></div>
+      <div class="fileActions">
+        <input id="file" type="file" accept=".json,application/json" hidden>
+        <button id="import" data-icon="import"></button><button id="export" data-icon="export"></button>
+        <button id="examples" data-icon="sample"></button><button id="clear" data-icon="trash" class="plain"></button>
+      </div>
+      <div class="note"><i data-icon="info"></i><div><b id="priority"></b><p id="explain"></p></div></div>
+    </section>
+    <section aria-labelledby="previewTitle">
+      <div class="heading">
+        <h2><i data-icon="tabs"></i><span id="previewTitle"></span><span id="tabCount" class="count"></span></h2>
+        <button id="editTabs" data-icon="edit"></button><button id="scan" class="primary" data-icon="scan"></button>
+      </div>
+      <div id="summary"></div>
+      <div class="labels tabGrid" id="tabLabels"></div>
+      <div id="results"></div>
+      <div class="bottom">
+        <span id="scope"></span>
+        <button id="undo" data-icon="undo" disabled></button>
+        <button id="review" class="primary" data-icon="next"></button>
+      </div>
+    </section>
+  </div>
+  <footer><i data-icon="shield"></i><span id="privacy"></span><span>v0.1.0</span></footer>
+</main>
+<dialog aria-labelledby="dialogTitle">
+  <div class="dialogHead"><h2 id="dialogTitle"></h2>
+    <button class="plain" id="zhDialog"></button><button class="plain" id="close" data-icon="close"></button>
+  </div>
+  <div id="content"></div>
+  <div id="error" role="alert"></div>
+</dialog>
+<script>
+'use strict';
+const Mandrel = (() => {
+  const fail = code => { throw new Error(code); };
+
+  function host(value) {
+    if (typeof value !== 'string' || value.length > 512 ||
+        /[\s\/\\:?#%@*\[\]\u0000-\u001f\u007f]/u.test(value)) fail('domain');
+    let name;
+    try {
+      name = new URL('https://' + value).hostname.replace(/\.$/,'');
+    } catch { fail('domain'); }
+    const labels = name.split('.');
+    if (name.length > 253 || labels.length < 2 || /^\d+$/.test(labels.at(-1)) ||
+        labels.some(part => !/^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$/.test(part))) fail('domain');
+    return name;
+  }
+
+  function validate(rules) {
+    if (!Array.isArray(rules)) fail('format');
+    if (rules.length > 500) fail('limit');
+    const seen = new Map();
+    return rules.map((r,index) => {
+      try {
+        if (!r || typeof r.pattern !== 'string' || !Object.hasOwn(r,'group') ||
+            Object.keys(r).length !== 2) fail('format');
+        const {pattern,group} = r;
+        const wild = pattern.startsWith('*.');
+        const base = host(wild ? pattern.slice(2) : pattern);
+        if (group !== null && (typeof group !== 'string' || !group.trim() || group !== group.trim() ||
+            group.length > 48 || /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(group))) fail('group');
+        const key = (wild ? '*.' : '') + base;
+        if (seen.has(key)) fail(seen.get(key) === group ? 'duplicate' : 'conflict');
+        seen.set(key,group);
+        return {pattern,group,wild,base,index};
+      } catch (e) { e.row = index+1; throw e; }
+    });
+  }
+
+  function match(name,compiled) {
+    let best = null;
+    for (const item of compiled) {
+      if (item.wild ? !name.endsWith('.'+item.base) : name !== item.base) continue;
+      // Exceptions always win. Within either class prefer exact, then the longest suffix.
+      if (!best || (item.group === null && best.group !== null) ||
+          ((item.group === null) === (best.group === null) &&
+           ((!item.wild && best.wild) || (item.wild === best.wild && item.base.length > best.base.length))))
+        best = item;
+    }
+    return best;
+  }
+
+  function tab({id,url,pinned=false,groupId=-1,windowId=0,pendingUrl}) {
+    const row = {id,pinned,groupId,windowId,host:''};
+    if (!url || pendingUrl) return row;
+    try {
+      const u = new URL(url);
+      if (!['http:','https:'].includes(u.protocol)) return row;
+      const name = host(u.hostname);
+      if (name === 'chromewebstore.google.com' || name === 'chrome.google.com' ||
+          name === 'microsoftedge.microsoft.com') return row;
+      row.host = name;
+    } catch { /* Unsupported addresses stay anonymous. */ }
+    return row;
+  }
+
+  function plan(tabs,rules,groups=[]) {
+    const compiled = validate(rules);
+    return tabs.map(t => {
+      const r = t.pinned || !t.host ? null : match(t.host,compiled);
+      const targets = r?.group ? groups.filter(g => g.title === r.group) : [];
+      const dest = targets[0]?.id;
+      const shared = targets.some(g=>g.shared) || groups.some(g=>g.id===t.groupId && g.shared);
+      const reason = t.pinned ? 'pin' : !t.host ? 'special' : !r ? 'none' :
+        r.group === null ? 'except' : shared ? 'shared' : targets.length > 1 ? 'multiple' :
+        t.groupId === dest ? 'same' : 'move';
+      return {...t,rule:r,dest,reason};
+    });
+  }
+
+  function parse(text) {
+    if (typeof text !== 'string' || text.length > 1048576) fail('limit');
+    let data;
+    try { data = JSON.parse(text); } catch { fail('format'); }
+    if (data?.version !== 1 || Object.keys(data).length !== 2) fail('format');
+    validate(data.rules);
+    return data.rules;
+  }
+  function serialize(rules) {
+    validate(rules);
+    return JSON.stringify({version:1,rules},null,2)+'\n';
+  }
+  return {host,validate,match,tab,plan,parse,serialize};
+})();
+if (typeof module !== 'undefined') module.exports = Mandrel;
+</script>
+<script>
+'use strict';
+const words = {
+  offline:['Offline lab','离线实验室'], live:['Browser extension','浏览器扩展'],
+  title:['Group tabs by domain','按域名归组标签'],
+  introLab:['Try rules on sample addresses or paste your own. Your browser tabs stay unchanged.','用示例地址或粘贴的网址预演规则。离线版不会更改浏览器标签。'],
+  introLive:['Scan this window, check the matches and confirm before moving tabs.','扫描当前窗口，核对命中规则，确认后再移动标签。'],
+  help:['Help & setup','帮助与安装'], rulesTitle:['Domain rules','域名规则'], add:['Add rule','添加规则'],
+  domainLabel:['Domain pattern','域名模式'], target:['Target group','目标标签组'], exact:['Exact','精确'], wild:['Subdomains','子域通配'], except:['Exception','例外'],
+  skip:['Skip','跳过'], edit:['Edit rule','编辑规则'], import:['Import','导入'], export:['Export','导出'], clear:['Clear rules','清空规则'],
+  examples:['Load sample rules','载入示例规则'], priority:['How rules are chosen','匹配优先级'],
+  explain:['Exceptions win, then exact domains, then the longest wildcard. *.atlas.test excludes atlas.test itself.','例外优先，其次是精确域名，最后取匹配范围最窄的通配规则。*.atlas.test 不包含 atlas.test 本身。'],
+  previewTitle:['Tab preview','标签预览'], editTabs:['Edit addresses','编辑地址'], scan:['Scan window','扫描窗口'], rescan:['Rescan','重新扫描'],
+  ready:['To group','待分组'], same:['In group','已在组内'], skipped:['Skipped','跳过'], all:['All','全部'],
+  hiddenAddress:['Unavailable','地址不可用'], pin:['Pinned','已固定'], special:['Special or unsupported','特殊或不支持的页面'], shared:['Shared group','共享组'], multiple:['Ambiguous group','同名组不唯一'],
+  none:['No match','无匹配'], move:['Move','移入'], host:['Tab domain','标签域名'], via:['Matched rule','命中规则'], result:['Result','结果'],
+  scopeLab:['Preview only','仅预演'], scopeLive:['This window only','仅当前窗口'], undo:['Undo','撤销'], review:['Review changes','核对更改'],
+  privacy:['Only rules and your language choice are saved locally. No browsing history or background monitoring.','本地只保存规则和手动选择的语言。不保存浏览记录，不持续监控。'],
+  noRules:['Add a domain or load sample rules to get started.','添加域名或载入示例规则即可开始。'],
+  noTabs:['No addresses yet. Add a list to preview matches.','尚无地址。请添加地址列表以预演匹配。'],
+  noScan:['Scan this window to see which tabs match.','点击“扫描窗口”查看标签匹配结果。'],
+  noOther:['No other tabs here. Open a website and scan again.','此窗口没有其他标签。打开网页后重新扫描。'],
+  noResults:['No tabs in this filter. Select All to see the full list.','此筛选条件下没有标签。选择“全部”查看完整列表。'],
+  temporary:['Local storage is unavailable. Export your rules before closing.','本地存储不可用。关闭前请导出规则。'],
+  invalidSaved:['Saved rules could not be loaded. Import a valid backup to recover them.','无法读取已存规则。请导入有效备份。'],
+  close:['Close','关闭'], cancel:['Cancel','取消'], save:['Save rule','保存规则'], delete:['Delete rule','删除规则'],
+  kind:['Action','动作'], assign:['Group matching tabs','放入目标组'], exclude:['Exclude from grouping','排除匹配标签'],
+  hint:['Enter a domain like studio.test or use *.atlas.test for subdomains. No paths, ports or IP addresses.','输入 studio.test 等域名，或用 *.atlas.test 匹配子域。请勿填写路径、端口或 IP 地址。'],
+  groupHint:['Name of a new or existing group','新组或已有组的名称'], domain:['Enter a valid domain with at least two labels, without a URL scheme.','请输入至少两段的有效域名，去掉网址协议。'],
+  group:['Enter a group name of 1–48 characters without control characters.','请输入 1 至 48 个字符的组名，不含控制字符。'],
+  duplicate:['Duplicate rule. Edit the existing rule instead.','规则重复，请编辑已有规则。'], conflict:['Conflict with another rule for this pattern. Edit or remove that rule first.','同一模式已有其他动作。请先编辑或删除该规则。'],
+  format:['Invalid rule file. Choose a version 1 JSON export.','规则文件无效，请选择版本 1 的 JSON 导出文件。'],
+  limit:['Use at most 500 rules and a file up to 1 MiB.','最多 500 条规则，文件不能超过 1 MiB。'],
+  row:['Rule {n}','规则 {n}'], saved:['Rule saved. The preview is up to date.','已保存规则，预览已更新。'],
+  removed:['Rule deleted.','已删除规则。'], replaced:['Loaded {n} rules.','已载入 {n} 条规则。'],
+  replace:['Replace rules','替换规则'], replaceText:['Replace these {n} rules with the {m} rules below? Export first to keep a copy.','用下方 {m} 条规则替换当前 {n} 条规则？如要保留副本，请先导出。'],
+  empty:['Clear all','全部清空'], emptyText:['Remove all rules from this workspace and local storage? Existing tab groups will stay as they are.','清空当前工作区和本地存储中的规则？已有标签组将保持不变。'],
+  exported:['JSON export requested. The file contains rules only.','已请求导出 JSON 文件，其中只包含规则。'],
+  addresses:['One domain or HTTP(S) address per line','每行一个域名或 HTTP(S) 网址'], sample:['Use samples','填入示例'], preview:['Update preview','更新预览'],
+  addressesHint:['Up to 500 lines. Nothing is opened or saved. Only the domain is used for matching.','最多 500 行。不会打开或保存网址，仅使用域名匹配。'],
+  tooMany:['Use up to 500 addresses and 100,000 characters.','请限制在 500 个地址和 100,000 个字符内。'],
+  reviewTitle:['Batch review','批量核对'], labNote:['Simulation only. Install the extension to group real tabs.','这是模拟结果。安装扩展后才能对真实标签分组。'],
+  reviewNote:['Move these tabs in this window? Existing groups may change or disappear. Undo covers the latest batch while this page stays open. Order may change.','要移动当前窗口中的这些标签吗？原组可能改变或消失。仅在此页保持打开时可尝试撤销最近一批，顺序可能改变。'],
+  confirm:['Confirm grouping','确认分组'], matched:['{n} tabs in {m} target groups','{n} 个标签将归入 {m} 个目标组'],
+  created:['New group','新建组'], reuse:['Existing group','已有组'], before:['From','原组'], ungrouped:['Ungrouped','未分组'], untitled:['Unnamed group','未命名组'],
+  done:['Grouped {n} tabs.','已将 {n} 个标签分组。'], partial:['Moved {n} tabs. {m} operations were skipped or incomplete. Check the groups before retrying.','已移动 {n} 个标签。{m} 次操作跳过或未完全执行，请检查标签组后再试。'],
+  undone:['Restored {n} tabs. Skipped {m}.','已还原 {n} 个标签，跳过 {m} 个。'],
+  changed:['The window changed. Scan again and review the new matches.','窗口已变化，请重新扫描并核对新的匹配。'],
+  failure:['Could not finish. Check the window and scan again.','操作未完成，请检查当前窗口并重新扫描。'], busy:['Working…','正在处理…'],
+  how:['Use the browser extension','使用浏览器扩展'],
+  step1:['Extract LXTabMandrel-Extension.zip to a folder you will keep.','将 LXTabMandrel-Extension.zip 解压到长期保留的文件夹。'],
+  step2:['Open chrome://extensions or edge://extensions and enable Developer mode.','打开 chrome://extensions 或 edge://extensions，开启开发人员模式。'],
+  step3:['Choose Load unpacked and select the folder containing manifest.json.','选择“加载已解压的扩展程序”，选中包含 manifest.json 的文件夹。'],
+  step4:['Click LXTabMandrel in Extensions. Add or import rules, scan, review and confirm.','在扩展菜单中点击 LXTabMandrel。添加或导入规则，扫描后核对并确认。'],
+  tips:['Rules & privacy','规则与隐私'],
+  helpRules:['Group names are case-sensitive. A unique matching group is reused. Duplicate group names, shared groups, pinned tabs and special pages are skipped. Domain matching ignores case and normalizes international names. It does not check public suffixes.','组名区分大小写。唯一同名组会复用，多个同名组、共享组、固定标签和特殊页将跳过。域名忽略大小写，国际化域名会规范化。不检查公共后缀。'],
+  helpPrivacy:['Export and import a rules-only JSON file to move rules between the lab and extension. Tab URLs are available through the tabs permission. The extension uses only hosts and grouping metadata. It does not read pages or cookies. Native groups do not isolate accounts.','离线版与扩展之间可通过仅含规则的 JSON 导入导出。标签权限允许获取网址，扩展只使用主机名与分组所需信息。不读取网页内容或 Cookie。原生标签组没有账号隔离功能。'],
+  helpUndo:['Undo skips tabs that closed, changed domain, moved to another group or window, or became pinned. Recreated groups can have new IDs.','撤销会跳过已关闭、切换域名、移组、移窗或已固定的标签。重建的组可能有新 ID。']
+};
+</script>
+
+<script>
+'use strict';
+(() => {
+  const live = location.protocol==='chrome-extension:' && typeof Native!=='undefined';
+  const $ = id=>document.getElementById(id);
+  const modal=document.querySelector('dialog');
+  const paths={
+    help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 5 2.3c-1 .8-2 1-2 2.7m0 3v.1',
+    branch:'M4 3h6v5H4zM14 9h6v5h-6zM14 17h6v5h-6zM7 8v10q0 2 2 2h5M7 11h7',
+    plus:'M5 12h14M12 5v14', close:'M5 5l14 14M19 5 5 19',
+    edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',
+    tabs:'M3 6h16v14H3zM6 3h16v14M3 10h16',info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 11v6m0-10v.2',
+    export:'M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5',
+    import:'M4 15v5h16v-5M12 15V3m-5 5 5-5 5 5',
+    trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7',
+    shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 11l3 3 5-5',
+    next:'M4 12h16m-6-6 6 6-6 6', undo:'M9 5l-6 6 6 6m-6-6h11q7 0 7 8',
+    scan:'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5m3-3h10',
+    sample:'M4 3h16v18H4zM8 8h8m-8 4h6m-6 4h4',
+    folder:'M2 5h8l2 3h10v12H2z',check:'M4 12l5 5L20 6',skip:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M6 18 18 6',
+    globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2'
+  };
+  function el(tag,cls='',...children){
+    const e=document.createElement(tag);
+    e.className=cls;
+    e.append(...children);
+    return e;
+  }
+  function icon(name){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('aria-hidden','true');
+    svg.setAttribute('class','icon');
+    path.setAttribute('d',paths[name]);
+    svg.append(path);
+    return svg;
+  }
+  const examples=[
+    {pattern:'*.atlas.test',group:'Research'},
+    {pattern:'private.atlas.test',group:null},
+    {pattern:'studio.test',group:'Design'},
+    {pattern:'paper.test',group:'Reading'},
+    {pattern:'*.paper.test',group:'Reading'}
+  ];
+  const sample=['docs.atlas.test','map.atlas.test','private.atlas.test','studio.test',
+      'paper.test','blog.paper.test','news.test','chrome://settings'].join('\n');
+  let text=sample;
+  const key='mandrel.rules', langKey='mandrel.language';
+  let temp=false,invalid=false;
+  function read(k){try{return localStorage.getItem(k);}catch{temp=true;return null;}}
+  function write(k,value){try{localStorage.setItem(k,value);}catch{temp=true;}}
+  let lang=read(langKey)==='zh-CN'?'zh-CN':'en';
+  let rules=live?[]:examples;
+  const cached=read(key);
+  if(cached!==null) try {rules=Mandrel.parse(cached);} catch {invalid=true;rules=[];}
+  let state=null, receipt=null, filter='all', rows=[], moves=[], message=null, busy=false;
+  let draft=null;
+  function t(key,vars={}){
+    return words[key][lang==='en'?0:1].replace(/\{(\w+)\}/g,(_,k)=>vars[k]);
+  }
+  function label(id,key=id,only=false){
+    const e=$(id);
+    e.replaceChildren();
+    if(e.dataset.icon) e.append(icon(e.dataset.icon));
+    if(only){ e.title=t(key); e.setAttribute('aria-label',t(key)); }
+    else e.append(t(key));
+  }
+  function button(id,key,action,cls=''){
+    const b=el('button',cls,t(key));
+    b.type='button';
+    if(id) b.id=id;
+    b.onclick=action;
+    return b;
+  }
+  const colors=['blue','purple','cyan','orange','green','pink','red','yellow','grey'];
+  function color(group){
+    const existing=state?.groups.find(g=>g.title===group);
+    if(existing && colors.includes(existing.color)) return existing.color;
+    const names=[...new Set(rules.map(r=>r.group).filter(Boolean))];
+    return colors[names.indexOf(group)%colors.length]||'grey';
+  }
+  function badge(group){
+    return group===null ? el('span','badge grey',icon('skip'),t('skip')) :
+      el('span','badge '+color(group),el('span','dot'),el('bdi','',group));
+  }
+  function announce(key,vars={},error=false){
+    message=key?{key,vars,error}:null;
+    status();
+  }
+  function status(){
+    $('storage').hidden=!temp&&!invalid;
+    $('storage').textContent=temp?t('temporary'):invalid?t('invalidSaved'):'';
+    $('notice').hidden=!message&&!busy;
+    $('notice').className=message?.error?'warning':'';
+    $('notice').textContent=busy?t('busy'):message?t(message.key,message.vars):'';
+  }
+  function localTabs(){
+    return text.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map((value,id)=>{
+      const url=/^[a-z][a-z\d+.-]*:\/\//i.test(value)?value:'https://'+value;
+      return Mandrel.tab({url,id});
+    });
+  }
+  function paintRules(){
+    $('rules').replaceChildren();
+    $('ruleCount').textContent=rules.length;
+    $('ruleLabels').replaceChildren(el('span','',t('domainLabel')),el('span','',t('target')));
+    $('ruleLabels').hidden=!rules.length;
+    if(!rules.length) $('rules').append(el('p','empty',t('noRules')));
+    rules.forEach(({pattern,group},index)=>{
+      const type=group===null?'except':pattern.startsWith('*.')?'wild':'exact';
+      const btn=button('','edit',()=>show('edit',{index,pattern,group:group??'',exclude:group===null}),'plain edit');
+      btn.replaceChildren(icon('edit'));
+      btn.title=t('edit')+' '+pattern;
+      btn.setAttribute('aria-label',btn.title);
+      const e=el('div','rule ruleGrid '+(group===null?'grey':color(group)),
+        el('div','pattern',el('bdi','mono',pattern),el('small','',t(type))),badge(group),btn);
+      $('rules').append(e);
+    });
+    $('examples').hidden=rules.length>0;
+    $('export').disabled=$('clear').disabled=!rules.length;
+  }
+  function paintResults(){
+    const tabs=live?state?.tabs||[]:localTabs();
+    rows=Mandrel.plan(tabs,rules,state?.groups);
+    moves=rows.filter(r=>r.reason==='move');
+    const same=rows.filter(r=>r.reason==='same');
+    const skipped=rows.filter(r=>!['move','same'].includes(r.reason));
+    const choices={all:rows,ready:moves,same,skipped};
+    if (!choices[filter].length) filter='all';
+    $('tabCount').textContent=rows.length;
+    $('summary').replaceChildren();
+    $('summary').hidden=!tabs.length;
+    $('tabLabels').hidden=!tabs.length;
+    $('tabLabels').replaceChildren(...['host','via','result'].map(k=>el('span','',t(k))));
+    const filters=el('div','filters');
+    for(const [key,set] of Object.entries(choices)){
+      if(key==='same'&&!set.length) continue;
+      const b=button('',key,()=>{filter=key;paintResults();$('summary').querySelector('[aria-pressed=true]').focus();});
+      b.append(el('b','',set.length));
+      b.setAttribute('aria-pressed',filter===key);
+      filters.append(b);
+    }
+    const bar=el('div','bar');
+    bar.setAttribute('aria-hidden','true');
+    for(const r of rows) {
+      const part=el('span',['same','move'].includes(r.reason)?color(r.rule.group):'grey');
+      bar.append(part);
+    }
+    $('summary').append(filters,bar);
+    const list=$('results');
+    list.replaceChildren();
+    if(!tabs.length) list.append(el('p','empty',icon('tabs'),t(!live?'noTabs':state?'noOther':'noScan')));
+    choices[filter].forEach(row=>{
+      const {reason,rule,host}=row;
+      const dest=['move','same'].includes(reason);
+      const why=rule?el('div','via',el('bdi','',rule.pattern)):el('span','via','—');
+      if(rule) why.title=t('row',{n:rule.index+1})+' · '+t(rule.group===null?'except':rule.wild?'wild':'exact');
+      const result=dest?badge(rule.group):el('span','reason '+reason,t(reason));
+      if(reason==='same') result.prepend(icon('check'),el('span','sr',t('same')));
+      const name=el('div','tabname',icon('globe'),el('bdi','',host||t('hiddenAddress')));
+      if(!host)name.classList.add('muted');
+      list.append(el('div','result tabGrid',name,why,result));
+    });
+    $('review').disabled=!moves.length;
+    $('undo').disabled=!receipt;
+    $('undo').hidden=!receipt;
+  }
+  function paint(){
+    document.documentElement.lang=lang;
+    document.title='LXTabMandrel · '+t('title');
+    $('en').setAttribute('aria-pressed',lang==='en');
+    $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+    for(const k of ['help','title','rulesTitle','add','import','export','examples','priority','explain','previewTitle','editTabs','undo','review','privacy']) label(k);
+    label('mode',live?'live':'offline');
+    label('intro',live?'introLive':'introLab');
+    label('scope',live?'scopeLive':'scopeLab');
+    label('clear','clear',true);
+    $('scan').hidden=!live;
+    $('editTabs').hidden=live;
+    label('scan',state?'rescan':'scan');
+    $('scan').className=state?'':'primary';
+    paintRules();
+    paintResults();
+    status();
+  }
+
+  function switchLanguage(to,persist=true){
+    const pos=[$('rules').scrollTop,$('results').scrollTop,modal.scrollTop];
+    lang=to;
+    if(persist) write(langKey,to);
+    paint();
+    if(modal.open) drawDialog();
+    $('rules').scrollTop=pos[0];
+    $('results').scrollTop=pos[1];
+    modal.scrollTop=pos[2];
+  }
+  function useRules(next,msg){
+    try { Mandrel.validate(next); } catch(e){return invalidRule(e);}
+    write(key,Mandrel.serialize(next));
+    rules=next;
+    invalid=false;
+    filter='all';
+    if(modal.open) modal.close();
+    announce(msg,{n:rules.length});
+    paint();
+  }
+
+  function show(kind,data={}){
+    draft={kind,...data};
+    drawDialog();
+    modal.showModal();
+    modal.scrollTop=0;
+    ($('pattern')||$('inputTabs')||$('close')).focus();
+  }
+  function invalidRule(error){
+    const key=Object.hasOwn(words,error.message)?error.message:'format';
+    if(!modal.open) return announce(key,{},true);
+    draft.error=key;
+    $('error').textContent=t(key);
+  }
+  const cancel=()=>modal.close();
+  const actions=(...buttons)=>el('div','dialogActions',...buttons);
+  function drawDialog(){
+    const d=draft;
+    const body=$('content');
+    const back=button('cancel','cancel',cancel);
+    body.replaceChildren();
+    $('dialogTitle').textContent=t(d.kind);
+    $('zhDialog').textContent=lang==='en'?'简体中文':'English';
+    $('zhDialog').lang=lang==='en'?'zh-CN':'en';
+    label('close','close',true);
+    $('error').textContent=d.error?t(d.error):'';
+    if(d.kind==='edit'||d.kind==='add'){
+      const form=el('form');
+      const field=(id,key)=>{
+        const i=el('input');
+        i.id=id;
+        i.autocomplete='off';
+        i.spellcheck=false;
+        i.value=d[id];
+        i.oninput=()=>{d[id]=i.value;};
+        form.append(el('label','',t(key),i));
+        return i;
+      };
+      const pattern=field('pattern','domainLabel');
+      pattern.placeholder='*.atlas.test';
+      form.append(el('p','hint',t('hint')));
+      const select=el('select');
+      select.id='kind';
+      select.add(new Option(t('assign'),'group'));
+      select.add(new Option(t('exclude'),'except'));
+      select.value=d.exclude?'except':'group';
+      form.append(el('label','',t('kind'),select));
+      const group=field('group','target');
+      group.placeholder=t('groupHint');
+      group.parentElement.hidden=d.exclude;
+      const suggestions=el('datalist');
+      suggestions.id='existing';
+      group.setAttribute('list',suggestions.id);
+      for(const value of new Set([...rules.map(r=>r.group),...(state?.groups||[]).map(g=>g.title)])){
+        if(value) suggestions.append(new Option(value,value));
+      }
+      form.append(suggestions);
+      select.onchange=()=>{
+        d.exclude=select.value==='except';
+        group.parentElement.hidden=d.exclude;
+      };
+      const save=button('save','save',null,'primary');
+      save.type='submit';
+      form.onsubmit=event=>{
+        event.preventDefault();
+        const next=rules.slice();
+        next[d.index]={pattern:pattern.value.trim(),group:d.exclude?null:group.value.trim()};
+        useRules(next,'saved');
+      };
+      const foot=actions(back,save);
+      if(d.kind==='edit') foot.prepend(button('delete','delete',
+        ()=>useRules(rules.filter((_,i)=>i!==d.index),'removed'),'danger plain'));
+      form.append(foot);
+      body.append(form);
+    }
+    if(d.kind==='editTabs'){
+      const input=el('textarea');
+      input.id='inputTabs';
+      input.spellcheck=false;
+      input.value=d.text;
+      input.oninput=()=>{d.text=input.value;};
+      body.append(el('label','',t('addresses'),input),el('p','hint',t('addressesHint')),
+        actions(button('sample','sample',()=>{d.text=input.value=sample;}),back,
+          button('preview','preview',()=>{
+            if(input.value.length>100000||input.value.split('\n').length>500) return invalidRule(Error('tooMany'));
+            text=input.value;
+            filter='all';
+            announce(null);
+            modal.close();
+            paintResults();
+          },'primary')));
+    }
+    if(d.kind==='replace'){
+      body.append(el('p','',t('replaceText',{n:rules.length,m:d.rules.length})));
+      for(const r of d.rules) body.append(el('div','line',el('bdi','mono',r.pattern),badge(r.group)));
+      body.append(actions(back,button('replace','replace',()=>useRules(d.rules,'replaced'),'primary')));
+    }
+    if(d.kind==='clear') body.append(el('p','',t('emptyText')),actions(back,
+      button('empty','empty',()=>useRules([],'replaced'),'danger')));
+    if(d.kind==='reviewTitle'){
+      const names=new Set(moves.map(r=>r.rule.group));
+      body.append(el('p','summaryText',t('matched',{n:moves.length,m:names.size})),
+        el('p','hint',t(live?'reviewNote':'labNote')));
+      for(const group of names){
+        const tabs=moves.filter(r=>r.rule.group===group);
+        body.append(el('div','groupHead',badge(group),el('span','',t(tabs[0].dest===undefined?'created':'reuse'))));
+        for(const tab of tabs){
+          const old=state?.groups.find(g=>g.id===tab.groupId);
+          const line=el('div','line',el('bdi','mono',tab.host));
+          line.append(live?el('small','',t('before')+' · '+(old?old.title||t('untitled'):t('ungrouped'))):
+            el('small','',tab.rule.pattern));
+          body.append(line);
+        }
+      }
+      body.append(live?actions(back,button('confirm','confirm',()=>run('apply'),'primary')):
+        actions(button('dismiss','close',cancel,'primary')));
+    }
+    if(d.kind==='help'){
+      body.append(el('h3','',t('how')));
+      for(let i=1;i<=4;i++) body.append(el('div','step',icon(['','folder','edit','import','tabs'][i]),el('span','',t('step'+i))));
+      body.append(el('h3','',t('tips')));
+      for(const k of ['helpRules','helpPrivacy','helpUndo']) body.append(el('p','',t(k)));
+      body.append(actions(button('dismiss','close',cancel,'primary')));
+    }
+  }
+  async function run(action){
+    if(!live||busy) return;
+    if(modal.open) modal.close();
+    busy=true;
+    document.querySelector('main').inert=true;
+    status();
+    try {
+      if(action==='apply'){
+        const info=await Native.apply(state,moves,color);
+        if(info.changes.length) receipt=info;
+        announce(info.failed?'partial':'done',{n:info.changes.length,m:info.failed},!!info.failed);
+      } else if(action==='undo'&&receipt){
+        const r=await Native.undo(receipt);
+        receipt=null;
+        announce('undone',{n:r.restored,m:r.skipped},!!r.skipped);
+      } else announce(null);
+      state=await Native.snapshot();
+    } catch(e){
+      state=null;
+      announce(e.message==='changed'?'changed':'failure',{},true);
+    } finally {
+      filter='all';
+      busy=false;
+      document.querySelector('main').inert=false;
+      paint();
+    }
+  }
+  $('add').onclick=()=>show('add',{index:rules.length,pattern:'',group:'',exclude:false});
+  $('editTabs').onclick=()=>show('editTabs',{text});
+  $('help').onclick=()=>show('help');
+  $('examples').onclick=()=>useRules(examples,'replaced');
+  $('clear').onclick=()=>show('clear');
+  $('close').onclick=cancel;
+  $('review').onclick=()=>show('reviewTitle');
+  $('scan').onclick=()=>run('scan');
+  $('undo').onclick=()=>run('undo');
+  $('en').onclick=()=>switchLanguage('en');
+  $('zh').onclick=()=>switchLanguage('zh-CN');
+  $('zhDialog').onclick=()=>switchLanguage(lang==='en'?'zh-CN':'en');
+  $('import').onclick=()=>$('file').click();
+  $('file').onchange=async()=>{
+    const file=$('file').files[0];
+    if(!file) return;
+    $('file').value='';
+    try {
+      if(file.size>1048576) throw Error('limit');
+      const next=Mandrel.parse(await file.text());
+      if(!modal.open&&!busy) show('replace',{rules:next});
+    } catch(e){invalidRule(e);}
+  };
+  $('export').onclick=()=>{
+    try{
+      const file=new Blob([Mandrel.serialize(rules)],{type:'application/json'});
+      const a=el('a');
+      a.href=URL.createObjectURL(file);
+      a.download='LXTabMandrel-rules.json';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+      announce('exported');
+    }catch{announce('failure',{},true);}
+  };
+  addEventListener('storage',event=>{
+    if(event.key===langKey) switchLanguage(event.newValue==='zh-CN'?'zh-CN':'en',false);
+  });
+  document.querySelectorAll('i[data-icon]').forEach(i=>i.replaceWith(icon(i.dataset.icon)));
+  paint();
+})();
+</script>
+</body>
+</html>

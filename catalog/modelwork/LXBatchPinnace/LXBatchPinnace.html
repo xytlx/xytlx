@@ -1,0 +1,941 @@
+<!doctype html>
+<!-- LXBatchPinnace 0.1.0
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXBatchPinnace</title>
+<style>:root{color-scheme:light;--ink:#153535;--muted:#506967;--line:#d7e3df;--paper:#fff;--mint:#007862;--pale:#e5f7ef;--radius:14px;--mono:Consolas,"SFMono-Regular",monospace;font:14px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;background:#f2f7f5;color:var(--ink);font-variant-numeric:tabular-nums;caret-color:var(--mint);scrollbar-color:#73958b transparent}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,pre{margin:0}
+button,input,select{font:inherit;color:inherit}
+button,select,input[type=checkbox]{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:40px;padding:0 15px;border:1px solid #bdcfca;background:white;font-weight:600;border-radius:8px;white-space:nowrap;transition:background .15s,color .15s}
+button:hover:not(:disabled){color:#005947;background:#e9f5f0}
+button:disabled{cursor:default;opacity:.5}
+button.primary{background:var(--mint);border-color:var(--mint);color:white}
+button.primary:hover:not(:disabled){background:#005d50;color:white}
+input:not([type=checkbox]),select{background:#fff;border:1px solid #bbcec9;width:100%;min-width:0;height:39px;padding:0 10px;border-radius:7px;overflow:hidden;text-overflow:ellipsis}
+select{padding-right:4px}
+input:hover,select:hover{border-color:#629888}
+input::placeholder{color:#5a706d}
+input[type=checkbox]{accent-color:var(--mint);width:18px;height:18px;vertical-align:middle;margin:0}
+:focus-visible{outline:3px solid #00756c;outline-offset:2px}
+::selection{background:#a3f5d6;color:#102e2b}
+[hidden]{display:none!important}
+.sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%);white-space:nowrap}
+.skip:focus{display:block;padding:8px}
+.glyph{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+.wrap{width:min(1320px,93%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.top,.brand,nav,.tools,.offline,.languages,.heading,.between,.actions,.bar,.switch,.ready,.fileNo,.badge,#summary{display:flex;align-items:center}
+.top{gap:clamp(24px,4.2vw,76px);min-height:72px}
+.brand{gap:10px;font-size:20px;font-weight:700;letter-spacing:-.65px}
+.brand svg,.brand span{display:block;width:38px;height:38px}
+nav{gap:16px;align-self:stretch}
+nav button,.tools button,.switch button,.link,.inspect,#summary button{background:none;border-color:transparent}
+nav button{height:100%;color:var(--muted);border-radius:0;border-bottom:3px solid transparent;padding:3px 8px 0}
+nav button[aria-pressed=true]{border-bottom-color:var(--mint);color:#006c57}
+.tools{gap:12px;margin-left:auto}
+.offline{color:#326357;gap:6px;font-size:13px;font-weight:600}
+.offline .glyph{color:var(--mint)}
+#help{padding:0;width:36px}
+#help .glyph{width:21px;height:21px}
+.languages,.switch{padding:3px;background:#edf3f0;border-radius:9px;gap:2px}
+.languages button,.switch button{font-size:13px;color:#49615d;min-height:31px;border-radius:6px;padding:0 11px;gap:6px}
+.languages [aria-pressed=true],.switch [aria-pressed=true]{background:white;color:#07594e;box-shadow:0 1px 3px #234c432a}
+.heading,.between{justify-content:space-between;gap:12px}
+.heading{padding:28px 0 24px}
+h1{font-size:32px;line-height:1.2;letter-spacing:-1px;font-weight:670}
+h2{font-size:17px;line-height:1.4;letter-spacing:-.34px;font-weight:650}
+h3{font-size:15px;margin:20px 0 8px}
+p,.pager{color:var(--muted)}
+.heading p{margin-top:6px;font-size:15px}
+.actions{gap:10px}
+.heading button{min-height:43px;padding:0 18px}
+#notice{padding:12px 16px;border-radius:9px;background:#def1e8;color:#155c48;margin:0 0 15px;overflow-wrap:anywhere}
+#notice.error{background:#ffede7;color:#8f2d1c}
+body[aria-busy]{cursor:progress}
+.work{display:grid;grid-template-columns:clamp(300px,24vw,338px) minmax(0,1fr);gap:22px;align-items:start;margin-bottom:32px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+aside{padding:16px 23px 18px;min-width:0}
+.link{font-size:13px;color:#006c57;min-height:34px;padding:0 3px;gap:5px}
+.link .glyph{width:15px;height:15px}
+.file{white-space:normal;justify-content:flex-start;text-align:left;gap:12px;width:100%;padding:13px;margin-top:12px;border-color:#c1e4d8;background:#edf9f4}
+.filePic{color:#00715c;display:flex}
+.filePic .glyph{width:26px;height:26px;stroke-width:1.65}
+.file span:nth-child(2){min-width:0;flex:1}
+.file b,.file small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.file b{font-size:14px;font-weight:620}
+.file small{font-size:12.5px;color:var(--muted);font-weight:400;margin-top:2px}
+.file span:last-child{color:#347469}
+.rule{margin:18px 0;border-top:1px solid var(--line)}
+label{display:block;min-width:0;margin-top:12px}
+label>span{display:block;font-size:13px;margin-bottom:6px;color:#3c5652;font-weight:600}
+.duo{display:grid;gap:12px;grid-template-columns:2fr 3fr}
+.hint,#loaded{font-size:13px;line-height:1.55;margin-top:10px;overflow-wrap:anywhere}
+.stretch{width:100%;margin-top:16px}
+#exampleResults{margin-top:8px}
+#join{padding-top:6px}
+.workspace{min-width:0}
+#summary{position:relative;min-height:106px;overflow:hidden;background:#093c3b;color:white;border-radius:var(--radius);margin-bottom:18px;padding:20px 30px;gap:0}
+.current{mask-image:linear-gradient(to right,transparent,#000 27%);position:absolute;right:0;bottom:0;height:100%;width:42%;fill:none;stroke:#60d6b4;stroke-width:1;pointer-events:none}
+.measure{z-index:1;padding:0 clamp(24px,3vw,48px);border-left:1px solid #386260}
+.measure:nth-child(2){padding-left:0;border:0}
+#summary b{display:block;font-weight:570;line-height:1.18;font-size:27px;letter-spacing:-.65px}
+.measure span,.review button span{display:block;font-size:13px;font-weight:500;color:#c3dcd6;margin-top:5px}
+.ready{position:relative;gap:7px;margin-left:auto;background:#0d4b45;border:1px solid #40776a;color:#b2ffe2;border-radius:24px;font-size:13px;padding:6px 12px;font-weight:600}
+#summary.review{justify-content:space-between;gap:5px;padding:8px 19px 16px}
+#summary button{display:block;flex:1;color:white;text-align:left;padding:6px 10px}
+#summary button:hover,#summary button:focus-visible{background:#245351;color:white;outline-color:white}
+.strip{position:absolute;bottom:0;left:0;display:flex;gap:3px;width:100%;height:8px}
+.strip span{background:var(--tone)}
+.success{--tone:#67ddb6;--bg:#def6eb;--fg:#066345}
+.failed{--tone:#fd927c;--bg:#ffe8e0;--fg:#9a301b}
+.missing{--tone:#ffd484;--bg:#fff0cd;--fg:#7a4900}
+.duplicate{--tone:#c4afff;--bg:#f1ebff;--fg:#5e3ca3}
+.unknown{--tone:#91cfff;--bg:#e6f3ff;--fg:#24557a}
+.invalid{--tone:#d9e8e0;--bg:#e9efeb;--fg:#3d5553}
+.review b{color:var(--tone)}
+.badge{display:inline-flex;font-size:12.5px;background:var(--bg);color:var(--fg);font-weight:600;border-radius:6px;padding:4px 9px;gap:6px}
+.badge:before{content:"";width:6px;height:6px;border-radius:100%;background:currentColor}
+.bar{padding:16px 22px;gap:12px;flex-wrap:wrap}
+.bar h2{margin-right:auto}
+.find{position:relative;width:clamp(140px,15vw,215px)}
+.find span{position:absolute;left:11px;top:8px;color:var(--muted)}
+#search{padding-left:36px;height:37px;font-size:13px}
+#filter{width:146px;height:37px}
+.switch .glyph{width:16px;height:16px}
+#grid{overflow:auto;position:relative}
+table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;min-width:580px}
+th,td{border-bottom:1px solid #e3ebe8;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;padding:0 10px}
+th{height:39px;background:#f5f8f7;font-size:12.5px;font-weight:600;color:#526966;border-top:1px solid #e3ebe8}
+td{height:49px;font-size:14px}
+.c-line,.c-retry{width:64px}
+.c-key{width:16%}
+.c-part{width:11%}
+.c-sizeCol{width:12%}
+.c-status{width:20%}
+.c-detail{width:51px}
+td:last-child{padding:0 10px 0 0}
+th:first-child,td:first-child{text-align:center}
+.tasks .c-key{padding-left:31px}
+tr:hover td{background:#f4fbf8}
+tbody tr{cursor:pointer}
+.mono,.fileNo{font:13.5px var(--mono);color:#36524f}
+.line{color:#59716c}
+.group0{--node:#119976;--tint:#e0f5ec;--deep:#07664f;--rail:#72c7ac}
+.group1{--node:#8270c0;--tint:#f1edff;--deep:#564294;--rail:#bbaee0}
+.group2{--node:#b97a18;--tint:#fff3d9;--deep:#805008;--rail:#dfb885}
+.node{padding-left:31px;position:relative;color:#23423e}
+.node:before,.node:after{content:"";position:absolute;left:13px}
+.node:after{width:7px;height:7px;border-radius:50%;background:white;border:2px solid var(--node);top:50%;transform:translate(-50%,-50%)}
+.node:before{top:50%;bottom:50%;width:2px;margin-left:-1px;background:var(--rail)}
+.node.up:before{top:-1px}
+.node.down:before{bottom:-1px}
+.fileNo{display:inline-flex;padding:4px 8px;gap:5px;border-radius:6px;font-size:13px;background:var(--tint);color:var(--deep);font-weight:bold}
+.fileNo .glyph{width:15px;height:15px}
+.inspect,.pager button,#close{min-height:34px;width:34px;padding:0;color:var(--muted)}
+.inspect .glyph,.pager .glyph{width:16px;height:16px}
+.inspect:focus-visible{outline-offset:-2px}
+.pager{padding:11px 22px;font-size:13px}
+.pager button{border-color:var(--line)}
+#page{min-width:42px;text-align:center}
+.empty{text-align:center;padding:90px 15px}
+pre{font:13.5px/1.65 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f8f6;border-radius:8px;padding:16px}
+.code{border-radius:0;padding:0 22px;max-height:431px;overflow:auto}
+.code:focus-visible{outline-offset:-3px}.code em{font-style:normal;color:#714491}.code .val{color:#006655}.code span{display:block;padding:13px 0;border-bottom:1px solid var(--line);color:#174b46}
+dialog{border:0;max-width:min(90%,680px);width:100%;border-radius:16px;color:var(--ink);padding:24px 28px;max-height:85vh;overflow-wrap:anywhere}
+dialog::backdrop{background:#0c343365}
+dialog p{margin:14px 0;line-height:1.65}
+#close{flex:none}
+@media(max-width:1160px){
+  .wrap{width:95%}.work{gap:14px;grid-template-columns:280px minmax(0,1fr)}
+  aside{padding:16px}.top{gap:22px}nav,.tools{gap:6px}.heading{padding:22px 0}
+  #summary{padding:18px 20px}.measure{padding:0 20px}.current{width:34%}
+  .bar{padding:14px;gap:8px}.switch button{padding:0 8px}
+  .c-key{width:125px}.c-line,.c-retry{width:50px}.c-part{width:76px}.c-sizeCol{width:85px}.c-detail{width:38px}
+  #summary.review{padding-inline:8px;gap:0}#summary button{padding:6px}
+}
+@media(max-width:930px){
+  .top,.heading{flex-wrap:wrap}.top{gap:0;padding-top:10px}nav{order:3;width:100%;height:48px}
+  .work{grid-template-columns:minmax(0,1fr)}#setup,#join{max-width:100%}
+  #setup{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+  #setup>:not(label){grid-column:1/-1}.heading{gap:14px}.offline{display:none}
+  .duo{grid-template-columns:1fr 1fr;gap:18px}
+}
+@media(max-width:640px){
+  .top{gap:8px}.tools{margin:0}.heading button{padding:0 12px}.brand{font-size:18px}
+  .ready{display:none}.measure{padding:0 14px}#summary.review{display:grid;grid-template-columns:repeat(3,1fr)}
+  .current{width:25%}.find{width:155px}.bar{gap:10px}
+  #summary b{font-size:22px}.bar h2{width:100%}.pager{padding:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip"></a>
+<header><div class="wrap top">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#083e3d"/>
+  <path fill="#67e2bd" d="M11 39 35 9l-6 30z"/>
+  <path fill="#fff" d="m34 39 5-24 13 24z"/>
+  <path fill="#67e2bd" d="M9 44h46l-9 9H18z"/>
+</svg></span>LXBatchPinnace</div>
+  <nav>
+    <button id="build" data-i="layers" data-t="build"></button>
+    <button id="match" data-i="link" data-t="match"></button>
+  </nav>
+  <div class="tools">
+    <span class="offline" data-i="shield" data-t="offline"></span>
+    <button id="help" data-i="help" data-title="help"></button>
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main class="wrap" id="main">
+  <div class="heading">
+    <div><h1 id="title"></h1><p id="intro"></p></div>
+    <div class="actions"><button id="open" data-i="upload"></button><button id="export" class="primary" data-i="download"></button></div>
+  </div>
+  <div role="status" id="notice" hidden></div>
+  <div class="work">
+    <aside class="panel">
+      <div id="setup">
+        <div class="between"><h2 data-t="sourceTitle"></h2><button id="sample" class="link" data-i="reset" data-t="sample"></button></div>
+        <button id="sourceButton" class="file"><span class="filePic" data-i="sheet"></span><span><b id="fileName"></b><small id="fileMeta"></small></span><span data-i="replace"></span></button>
+        <div class="rule"></div>
+        <h2 data-t="requestSettings"></h2>
+        <label><span data-t="endpoint"></span><select id="endpoint"><option value="chat">/v1/chat/completions</option><option value="responses">/v1/responses</option></select></label>
+        <label><span data-t="model"></span><input id="model" value="gpt-4.1-mini" autocomplete="off" spellcheck="false"></label>
+        <label><span data-t="id"></span><select id="idField"></select></label>
+        <label><span data-t="text"></span><select id="textField"></select></label>
+        <div class="rule"></div>
+        <h2 data-t="split"></h2>
+        <div class="duo">
+          <label><span data-t="requests"></span><input id="limit" type="number" min="1" max="50000" value="4"></label>
+          <label><span data-t="bytes"></span><input id="bytes" type="number" min="1" max="200000000" value="200000000"></label>
+        </div>
+        <p class="hint" data-t="first"></p>
+      </div>
+      <div id="join" hidden>
+        <h2 data-t="map"></h2>
+        <button class="file" id="mapOpen"><span class="filePic" data-i="map"></span><span><b id="mapName"></b><small id="mapMeta"></small></span><span data-i="replace"></span></button>
+        <p class="hint" data-t="mapInfo"></p>
+        <button id="useCurrent" class="link" data-i="reset" data-t="useCurrent"></button>
+        <div class="rule"></div>
+        <h2 data-t="results"></h2>
+        <p id="loaded"></p>
+        <button id="loadResults" class="stretch" data-i="upload" data-t="importResults"></button>
+        <button id="exampleResults" class="link" data-i="play" data-t="example"></button>
+        <div class="rule"></div>
+        <div class="between"><h2 data-t="retry"></h2><button class="link" id="selectFailed"></button></div>
+        <p class="hint" data-t="only"></p>
+        <button id="retry" class="stretch" data-i="download"></button>
+      </div>
+      <input type="file" accept=".csv,.jsonl" hidden id="source">
+      <input type="file" accept=".json" hidden id="mapping">
+      <input type="file" accept=".jsonl" multiple hidden id="results">
+    </aside>
+    <section class="workspace" aria-labelledby="gridTitle">
+      <div id="summary"></div>
+      <div class="panel tablePanel">
+        <div class="bar">
+          <h2 id="gridTitle"></h2>
+          <div class="find"><span data-i="search"></span><input type="search" id="search" data-title="search"></div>
+          <div class="switch" id="views"><button id="rows" data-i="rows" data-t="rows"></button><button id="json" data-i="code">JSONL</button></div>
+          <select id="filter" data-title="filter" hidden></select>
+        </div>
+        <div id="grid"></div>
+        <div class="between pager"><span id="pageInfo"></span><div class="actions"><button id="prev" data-i="left" data-title="prev"></button><span id="page"></span><button id="next" data-i="right" data-title="next"></button></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog id="detail" aria-labelledby="detailTitle"><div class="between"><h2 id="detailTitle"></h2><button id="close" data-i="close" data-title="close"></button></div><div id="content"></div></dialog>
+<script>
+'use strict';
+const Batch = (() => {
+  const enc = new TextEncoder();
+  const messages = {
+    empty:['No data rows. Choose a populated CSV or JSONL file.','没有数据行。请选择有内容的 CSV 或 JSONL。'],
+    header:['Use unique, nonempty CSV headers.','请使用非空且不重复的 CSV 表头。'],
+    quote:['Check the CSV quotes on this line.','请检查这一行的 CSV 引号。'],
+    width:['Field count differs from the CSV header.','这一行的字段数与 CSV 表头不符。'],
+    json:['Expected a JSON object with unique keys and safe numbers.','请使用键名唯一、数值在安全范围内的 JSON 对象。'],
+    field:['Choose an existing text field and ID field or generate IDs.','请选择有效的文本字段和编号字段，或自动编号。'],
+    prompt:['Missing or blank prompt. Supply text for this row.','提示词缺失或为空。请补全这一行的文本。'],
+    id:['Use a nonempty ID (up to 128 characters), without spaces or controls.','编号须为 1 至 128 个字符，不得含空白或控制字符。'],
+    duplicate:['Duplicate ID. Check the indicated lines or generate IDs.','编号重复。请检查所列行，或选择自动编号。'],
+    model:['Enter a model name without whitespace.','请填写不含空白的模型名。'],
+    endpoint:['Choose chat or responses.','请选择 chat 或 responses。'],
+    caps:['Use 1–50,000 requests and 1–200,000,000 bytes per part.','每份限 1–50,000 条请求、1–200,000,000 字节。'],
+    large:['One request exceeds the byte limit. Raise it or shorten the prompt.','单条请求超出字节上限。请提高上限或缩短提示词。'],
+    map:['Invalid map. Choose the original map.json from the request pack.','映射无效。请选择请求包中的原始 map.json。'],
+    selection:['Select one or more unique failed IDs only.','请只选择一项或多项唯一匹配的失败编号。'],
+    input:['Use a UTF-8 CSV or JSONL file.','请选择 UTF-8 编码的 CSV 或 JSONL 文件。'],
+    io:['Check file access and use a new output directory.','请检查读写权限，并使用新的输出目录。'],
+    args:['Invalid arguments. See --help.','参数错误。请查看 --help。'],
+    limit:['Too much data for one run. Use smaller files.','本次数据过大。请分成多个较小的文件。']
+  };
+  function fail(code,line) {
+    throw Object.assign(new Error(code),{code,line});
+  }
+  function message(e,lang) {
+    const zh=lang==='zh-CN';
+    return (e.line ? (zh?'行 ':'Line ')+e.line+' · ':'')+
+      (Object.hasOwn(messages,e.code)?messages[e.code]:messages.io)[+zh];
+  }
+  const object=x=>x!==null && typeof x==='object' && !Array.isArray(x);
+  function readObject(s) {
+    // JSON.parse rejects syntax errors but silently overwrites duplicate object members.
+    const stack=[];
+    for(const t of s.matchAll(/"(?:[^"\\]|\\.)*"(\s*:)?|[{}[\]]/g)) {
+      const k=t[0][0];
+      if(k==='{'||k==='[') {
+        if(stack.length>64) fail('json');
+        stack.push(new Set());
+      } else if(k==='}'||k===']') stack.pop();
+      else if(t[1]) {
+        const key=JSON.parse(t[0].slice(0,-t[1].length)), seen=stack.at(-1);
+        if(!seen||seen.has(key)) fail('json');
+        seen.add(key);
+      }
+    }
+    const v=JSON.parse(s,(_,x)=>{
+      if(typeof x==='number' && (!Number.isFinite(x) || Math.abs(x)>Number.MAX_SAFE_INTEGER)) fail('json');
+      return x;
+    });
+    if(!object(v)) fail('json');
+    return v;
+  }
+  function csv(s) {
+    let fields, record=[],cell='',quoted=false,closed=false,line=1,start=1;
+    const rows=[];
+    function end() {
+      record.push(cell);
+      if(!fields) {
+        if(record.some(x=>!x.trim())||new Set(record).size!==record.length) fail('header',start);
+        fields=record;
+      } else {
+        if(record.length!==fields.length) fail('width',start);
+        rows.push({line:start,source:Object.fromEntries(fields.map((f,i)=>[f,record[i]]))});
+      }
+      record=[];cell='';closed=false;
+    }
+    for(let i=0;i<s.length;i++) {
+      const ch=s[i];
+      if(ch==='\r'||ch==='\n') {
+        const nl=ch==='\r'&&s[i+1]==='\n'?(i++,'\r\n'):ch;
+        if(quoted) cell+=nl;
+        else {if(record.length||cell||closed) end(); start=line+1;}
+        line++; continue;
+      }
+      if(quoted) {
+        if(ch!=='"') cell+=ch;
+        else if(s[i+1]==='"'){cell+='"';i++;}
+        else {quoted=false;closed=true;}
+      } else if(ch===','){record.push(cell);cell='';closed=false;}
+      else if(closed) fail('quote',line);
+      else if(ch==='"'){if(cell) fail('quote',line);quoted=true;}
+      else cell+=ch;
+    }
+    if(quoted) fail('quote',start);
+    if(record.length||cell||closed) end();
+    return {fields,rows};
+  }
+  function parse(text,format) {
+    const s=text.replace(/^\ufeff/,'');
+    let out;
+    if(format==='csv') out=csv(s);
+    else if(format==='jsonl') {
+      const keys=new Set(), rows=[];
+      s.split(/\r\n?|\n/).forEach((raw,i)=>{
+        if(!raw.trim()) return;
+        let source;
+        try {source=readObject(raw);} catch {fail('json',i+1);}
+        for(const key of Object.keys(source)) keys.add(key);
+        rows.push({source,line:i+1});
+      });
+      out={fields:[...keys],rows};
+    } else fail('input');
+    if(!out.rows.length) fail('empty');
+    return out;
+  }
+  const validId=x=>typeof x==='string'&& x.length>0 && x.length<=128 && !/[\s\x00-\x1f\x7f-\x9f]|\p{Cs}/u.test(x);
+  function prepare(raw,settings,original=false) {
+    const {id='',text,model,endpoint='chat',limit=50000,bytes=200000000}=settings;
+    const options={id,text,model,endpoint,limit,bytes};
+    if(typeof model!=='string'||!model||/[\s\x00-\x1f\x7f]/.test(model)) fail('model');
+    if(!['chat','responses'].includes(endpoint)) fail('endpoint');
+    if(!Number.isInteger(limit)||!Number.isInteger(bytes)||limit<1||bytes<1||limit>50000||bytes>200000000) fail('caps');
+    if(!raw.fields.includes(text)||!text||(id!==''&&!raw.fields.includes(id))) fail('field');
+    const seen=new Map(),parts=[],rows=[], map={schema:'pinnace/1',options,rows:[]};
+    let part,total=0;
+    for(const [i,r] of raw.rows.entries()) {
+      const {source,line}=r;
+      const index=original?r.index:i+1;
+      if(!Number.isSafeInteger(index)||index<1||!Number.isSafeInteger(line)||line<1||
+        (i&&(rows.at(-1).index>=index||rows.at(-1).line>=line))) fail('map');
+      const key=id?(Object.hasOwn(source,id)?source[id]:null):'row-'+String(index).padStart(6,'0');
+      const custom_id=Number.isSafeInteger(key)?String(key):key;
+      if(!validId(custom_id)) fail('id',line);
+      if(seen.has(custom_id)) fail('duplicate',seen.get(custom_id)+', '+line);
+      seen.set(custom_id,line);
+      const value=source[text];
+      if(!Object.hasOwn(source,text)||typeof value!=='string'||!value.trim()) fail('prompt',line);
+      const request={custom_id,method:'POST',url:endpoint==='chat'?'/v1/chat/completions':'/v1/responses',
+        body:endpoint==='chat'?{model,messages:[{role:'user',content:value}]}:{model,input:value}};
+      const data=JSON.stringify(request)+'\n',size=enc.encode(data).length;
+      if(size>bytes) fail('large',line);
+      if(!part||part.count===limit||part.bytes+size>bytes) {
+        part={count:0,bytes:0,data:''};parts.push(part);
+      }
+      part.count++;part.bytes+=size;part.data+=data;total+=size;
+      const entry={line,index,id:custom_id,source,part:parts.length};
+      map.rows.push(entry);
+      rows.push({...entry,request,bytes:size});
+    }
+    if(!rows.length) fail('empty');
+    return {options,rows,map,parts,total};
+  }
+  function restore(s) {
+    try {
+      const m=readObject(s.replace(/^\ufeff/,''));
+      if(m.schema!=='pinnace/1'||!Array.isArray(m.rows)||!object(m.options)) fail('map');
+      if(!['id','text','model','endpoint','limit','bytes'].every(k=>Object.hasOwn(m.options,k))) fail('map');
+      const fields=Object.keys(m.rows[0].source);
+      const b=prepare({fields,rows:m.rows},m.options,true);
+      if(m.rows.some((r,i)=>r.id!==b.rows[i].id||r.part!==b.rows[i].part||!object(r.source))) fail('map');
+      return b;
+    } catch {fail('map');}
+  }
+  function pack(b,retry=false) {
+    const files={[retry?'retry-map.json':'map.json']:JSON.stringify(b.map)+'\n'};
+    b.parts.forEach((p,i)=>{files[(retry?'retry-':'requests-')+String(i+1).padStart(3,'0')+'.jsonl']=p.data;});
+    return files;
+  }
+  function classify(x) {
+    const r=x.response, err=x.error;
+    if(err!=null) {
+      if(!object(err)||r!=null) return;
+      const reason=[err.message,err.code].find(t=>typeof t==='string'&&t.trim());
+      if(!reason) return;
+      return ['failed',reason];
+    }
+    if(!object(r)||!Number.isInteger(r.status_code)||r.status_code<100||r.status_code>599) return;
+    const body=r.body;
+    if(r.status_code<200||r.status_code>=300) return ['failed',typeof body?.error?.message==='string'?body.error.message:'HTTP '+r.status_code];
+    if(!object(body)) return;
+    if(body.error||['failed','incomplete','cancelled'].includes(body.status)) {
+      const reason=[body.error?.message,body.incomplete_details?.reason,body.status].find(t=>typeof t==='string'&&t.trim());
+      return ['failed',reason||JSON.stringify(body.error)];
+    }
+    let value=body.choices?.[0]?.message?.content??body.output_text;
+    if(value==null&&Array.isArray(body.output)) {
+      const chunks=body.output.flatMap(o=>Array.isArray(o?.content)?o.content:[]).filter(c=>typeof c?.text==='string');
+      if(chunks.length) value=chunks.map(c=>c.text).join('\n');
+    }
+    return ['success',typeof value==='string'?value:JSON.stringify(body)];
+  }
+  function match(batch,files) {
+    const groups=new Map(),invalid=[],unknown=[],duplicates=[];
+    const keys=new Set(batch.rows.map(r=>r.id));
+    files.forEach((s,f)=>s.replace(/^\ufeff/,'').split(/\r\n?|\n/).forEach((raw,i)=>{
+      if(!raw.trim()) return;
+      const pos={file:f+1,line:i+1};
+      let result;
+      try {result=readObject(raw);} catch {invalid.push({...pos,reason:'json'});return;}
+      const id=result.custom_id;
+      if(!validId(id)){invalid.push({...pos,reason:'custom_id'});return;}
+      const summary=classify(result);
+      if(!summary) invalid.push({...pos,id,reason:'response'});
+      if(!groups.has(id)) groups.set(id,[]);
+      groups.get(id).push({...pos,result,summary});
+    }));
+    for(const [id,hits] of groups) {
+      const info={id,hits};
+      if(!keys.has(id)) unknown.push(info);
+      if(hits.length>1) duplicates.push(info);
+    }
+    const missing=[];
+    const rows=batch.rows.map(({line,id,source,index,part})=>{
+      const hits=groups.get(id)||[];
+      const [status,value]=hits.length>1?['duplicate','']:hits[0]?.summary||['missing',''];
+      if(status==='missing') missing.push(id);
+      return {line,index,id,part,source,status,value,results:hits.map(({result,file,line})=>({file,line,result}))};
+    });
+    return {rows,missing,invalid,unknown,duplicates};
+  }
+  function retry(b,m,ids) {
+    const selected=new Set(ids);
+    const allowed=new Set(m.rows.filter(r=>r.status==='failed').map(r=>r.id));
+    const rows=b.rows.filter(r=>selected.has(r.id)&&allowed.has(r.id));
+    if(!rows.length||rows.length!==ids.length||selected.size!==ids.length) fail('selection');
+    return prepare({fields:Object.keys(rows[0].source),rows},b.options,true);
+  }
+  function cell(x) {
+    let s=typeof x==='string'?x:JSON.stringify(x)??'';
+    if(/^[\s\u0000-\u001f]*[=+\-@＝＋－＠]|^[\t\r\n]/u.test(s)) s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  }
+  function reports({rows,...issues}) {
+    const keys=new Set();
+    for(const r of rows) for(const k of Object.keys(r.source)) keys.add(k);
+    if(keys.size*rows.length>5000000) fail('limit');
+    const fields=[...keys];
+    const table=[['custom_id','source_line','status','value',...fields.map(k=>'source.'+k)].map(cell).join(',')];
+    for(const r of rows) table.push([r.id,r.line,r.status,r.value,...fields.map(k=>Object.hasOwn(r.source,k)?r.source[k]:'')].map(cell).join(','));
+    return {'joined.jsonl':rows.map(r=>JSON.stringify(r)).join('\n')+'\n',
+      'joined.csv':'\ufeff'+table.join('\r\n')+'\r\n','issues.json':JSON.stringify(issues,null,2)+'\n'};
+  }
+  return {parse,prepare,restore,pack,match,retry,reports,fail,message};
+})();
+if(typeof module!=='undefined') module.exports=Batch;
+// Uncompressed ZIP. Only application-defined ASCII names are written.
+function zip(files) {
+  const names=Object.keys(files);
+  if(names.length>65535) Batch.fail('limit');
+  const table=Array.from({length:256},(_,n)=>{
+    for(let i=0;i<8;i++) n=(n>>>1)^((n&1)?0xedb88320:0);
+    return n;
+  });
+  const chunks=[],directory=[],encoder=new TextEncoder();
+  let cursor=0,dirSize=0;
+  for(const name of names) {
+    const data=encoder.encode(files[name]),key=encoder.encode(name);
+    let crc=0xffffffff;
+    for(const byte of data) crc=(crc>>>8)^table[(crc^byte)&255];
+    const local=new Uint8Array(30+key.length),v=new DataView(local.buffer);
+    v.setUint32(0,0x04034b50,true);v.setUint16(4,20,true);v.setUint16(12,33,true);
+    v.setUint32(14,~crc,true);v.setUint32(18,data.length,true);v.setUint32(22,data.length,true);
+    v.setUint16(26,key.length,true);local.set(key,30);
+    const central=new Uint8Array(46+key.length),c=new DataView(central.buffer);
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);central.set(local.subarray(4,30),6);
+    c.setUint32(42,cursor,true);central.set(key,46);
+    chunks.push(local,data);directory.push(central);
+    dirSize+=central.length;cursor+=local.length+data.length;
+    if(cursor+dirSize>0xffffffff) Batch.fail('limit');
+  }
+  const tail=new Uint8Array(22),v=new DataView(tail.buffer);
+  v.setUint32(0,0x06054b50,true);v.setUint16(8,names.length,true);v.setUint16(10,names.length,true);
+  v.setUint32(12,dirSize,true);v.setUint32(16,cursor,true);
+  return new Blob([...chunks,...directory,tail],{type:'application/zip'});
+}
+const words={
+  skip:['Skip to workspace','跳至工作区'],build:['Build requests','生成请求'],match:['Match results','配对结果'],
+  offline:['Offline','完全离线'],help:['Quick guide','快速指南'],close:['Close','关闭'],
+  builder:['Batch builder','批次工作台'],matcher:['Result matching','结果配对'],
+  buildIntro:['Turn CSV or JSONL rows into requests, split by count and size.','把 CSV 或 JSONL 的每一行转成请求，按条数和字节数拆包。'],
+  matchIntro:['Pair responses with source rows by custom_id, in the original order.','按 custom_id 匹配返回结果，并恢复来源顺序。'],
+  import:['Import source','导入源文件'],export:['Export batch','导出请求包'],report:['Export report','导出报告'],
+  sourceTitle:['Source file','源文件'],sample:['Reset sample','重置示例'],exampleTag:['Sample','示例'],records:['rows','行'],
+  requestSettings:['Request settings','请求设置'],endpoint:['Endpoint','端点'],model:['Model name','模型名'],
+  id:['Custom ID field','编号字段'],text:['Prompt field','提示词字段'],generated:['Generate row IDs','按行自动编号'],
+  split:['Limits per file','每文件上限'],requests:['Requests','请求数'],bytes:['Bytes','字节数'],
+  first:['A new file starts when either limit is reached.','达到任一上限，下一条请求将写入新文件。'],
+  map:['Source map','来源映射'],mapInfo:['Use the current batch or open map.json from a previous export.','可沿用当前批次，也可打开之前导出的 map.json。'],
+  useCurrent:['Use current batch','改用当前批次'],current:['Current batch','当前批次'],noMap:['Open map.json','打开 map.json'],results:['Result files','结果文件'],
+  importResults:['Import results','导入结果'],loadInfo:['Select success and error JSONL files together. New files replace the previous set.','请同时选择成功和错误 JSONL 文件。新文件会替换之前的结果。'],
+  example:['Try sample results','试用示例结果'],demoLoaded:['Sample results','示例结果'],retry:['Retry failed rows','重试失败项'],
+  only:['Select failed rows to rebuild just those requests. Check the cause before retrying.','勾选明确失败的行，只重新生成这些请求。请先检查失败原因。'],
+  select:['Select all','全选'],clear:['Clear','取消全选'],retryOut:['Export retry','导出重试包'],
+  requestPreview:['Request preview','请求预览'],matched:['Paired rows','配对明细'],rows:['Rows','表格'],
+  search:['Search rows','搜索记录'],filter:['Filter results','筛选结果'],prev:['Previous page','上一页'],next:['Next page','下一页'],
+  fileCount:['JSONL files','JSONL 文件'],size:['Total size','请求总量'],valid:['IDs verified','编号校验通过'],
+  line:['Line','行号'],key:['Custom ID','自定义编号'],prompt:['Prompt','提示词'],part:['File','文件'],sizeCol:['Size','大小'],
+  detail:['Inspect row','查看详情'],result:['Result','结果'],status:['Status','状态'],response:['Response','返回内容'],
+  success:['Success','成功'],failed:['Failed','失败'],missing:['Missing','缺失'],duplicate:['Duplicate','重复'],
+  unknown:['Unknown','未知'],invalid:['Invalid','坏行'],all:['All rows','全部记录'],noResult:['No result for this ID','该编号没有返回结果'],
+  conflict:['Multiple results for this ID','同一编号有多条结果'],other:['No matching source','未找到对应来源'],bad:['Check the JSONL line','请检查 JSONL 行'],
+  empty:['No matching rows. Try a different search or filter.','没有匹配的记录。请修改关键词或筛选条件。'],
+  wait:['Import results to match this batch.','请导入此批次的结果文件。'],fix:['Check the source and settings to preview requests.','请检查源文件和设置后再预览。'],
+  busy:['Reading local files…','正在读取本地文件…'],packing:['Preparing ZIP…','正在生成 ZIP…'],
+  saved:['Download started. Keep the map with your source.','下载已开始。请将映射与源文件一起保管。'],
+  reportSaved:['Download started. Check issues.json for unmatched and invalid rows.','下载已开始。请查阅 issues.json 中的异常记录。'],
+  unchanged:['The previous workspace is unchanged.','已保留原工作区。'],changed:['Settings changed. Import results again for this batch.','设置已更改，请为该批次重新导入结果。'],
+  selection:['Include in retry','加入重试包'],ready:['Ready to match','可导入结果'],sourceData:['Source row','原始行'],request:['Request','请求'],
+  guide1:['Choose Import source and open a UTF-8 CSV with headers or a JSONL file with one object per line. Pick a text field and unique IDs, or generate IDs. Click a row to see its complete request.','点击“导入源文件”，选择有表头的 UTF-8 CSV 或每行一个对象的 JSONL。选择文本字段和唯一编号，或自动编号。点击行查看完整请求。'],
+  guide2:['Set the model and endpoint. Export batch creates a ZIP with request files and map.json. Keep the map private. It contains all source columns. Only the request JSONL files are intended for external processing.','设置模型与端点，导出包含请求文件和 map.json 的 ZIP。映射包含所有源列，请妥善保管。只有请求 JSONL 适合交给外部服务处理。'],
+  guide3:['In Match results, open that map or keep the current batch. Import all success and error files together. The report includes joined.jsonl, joined.csv and issues.json. Review CSV as text before opening in a spreadsheet.','在“配对结果”中打开映射或沿用当前批次。一起导入所有成功与错误文件。报告包含 joined.jsonl、joined.csv 和 issues.json。请先按文本检查 CSV，再导入表格软件。'],
+  guide4:['Only unique failures can be retried. Missing, duplicate, unknown and malformed entries are listed separately. Changing the batch clears its results. Each file number follows import order.','仅可重试唯一匹配的失败项。缺失、重复、未知和坏行分别列出。更改批次会清除关联结果。文件编号遵循导入顺序。'],
+  guide5:['No requests are sent. Only your language preference is stored here. Save your work before closing. Model availability, token limits and provider acceptance are not checked.','本工具不发送请求，只在本机记住语言偏好。关闭前请先导出。不会检查模型可用性、令牌限额或服务端是否接受。'],
+  guide6:['Use 1–128 characters per ID without whitespace. Each file can contain up to 50,000 requests and 200,000,000 bytes, including line breaks.','编号限 1 至 128 个字符，不得含空白。每份文件上限为 50,000 条请求、200,000,000 字节，包含换行符。']
+};
+const paths={
+  layers:'M2 7 12 2 22 7 12 12Z M2 12l10 5 10-5M2 17l10 5 10-5',
+  link:'M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2',
+  sheet:'M5 2h10l5 5v15H5zM14 2v6h6M8 12h9M8 16h9M11 12v4',
+  map:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17',
+  upload:'M12 16V3M7 8l5-5 5 5M4 15v5h16v-5', download:'M12 3v13M7 11l5 5 5-5M4 16v5h16v-5',
+  replace:'M3 8h17l-4-4M21 16H4l4 4',reset:'M3 4v6h6M3 10a9 9 0 1 1 1 7',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2M12 17h.01',
+  shield:'M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6',
+  check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+  rows:'M3 4h18v16H3zM3 10h18M3 15h18M9 4v16',code:'m7 6-5 6 5 6M17 6l5 6-5 6M14 3l-4 18',
+  left:'m15 5-7 7 7 7',right:'m9 5 7 7-7 7',close:'M5 5l14 14M19 5 5 19',play:'M6 3l14 9-14 9z',
+  file:'M5 2h9l5 5v15H5zM14 2v6h5'
+};
+'use strict';
+const $=id=>document.getElementById(id);
+const el=(tag,cls,text)=>{
+  const e=document.createElement(tag);
+  if(cls) e.className=cls;
+  if(text!=null) e.textContent=text;
+  return e;
+};
+function icon(key) {
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  const path=document.createElementNS(svg.namespaceURI,'path');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('class','glyph');path.setAttribute('d',paths[key]);svg.append(path);
+  return svg;
+}
+const statuses=['success','failed','missing','duplicate','unknown','invalid'];
+let lang='en';
+try {if(localStorage.getItem('pinnace.lang')==='zh-CN') lang='zh-CN';}catch {}
+const t=k=>words[k][+(lang==='zh-CN')];
+function label(id,text) {
+  const e=$(id);
+  e.textContent=text;
+  if(e.dataset.i) e.prepend(icon(e.dataset.i));
+}
+const press=(id,yes)=>$(id).setAttribute('aria-pressed',String(yes));
+function localize() {
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-title]').forEach(e=>{
+    e.title=t(e.dataset.title);e.setAttribute('aria-label',e.title);
+  });
+  document.querySelectorAll('[data-i]').forEach(e=>{
+    e.querySelector('.glyph')?.remove();e.prepend(icon(e.dataset.i));
+  });
+  press('en',lang==='en');press('zh',lang==='zh-CN');
+  $('search').placeholder=t('search');
+  if($('idField').options.length) $('idField').options[0].textContent=t('generated');
+}
+const demo=[
+  ['Summarize the tide report in one sentence.','High tide peaks just before sunrise.'],
+  ['Translate “harbor light” into French.','Feu de port'],
+  ['Classify this observation: dense sea fog.','Low visibility'],
+  ['Extract the wind speed from “NE 18 knots”.','18 knots'],
+  ['Write a short caption for a coral reef.','A living mosaic below the waves.'],
+  ['Convert 12 nautical miles to kilometers.','22.224 km'],
+  ['List two signs of an incoming storm.','Falling pressure and building swell.'],
+  ['Name the main colors of a coastal sunset.','Amber, rose and violet.'],
+  ['Explain how a tide gauge works.','It tracks changes in water level.'],
+  ['Write a glossary entry for “estuary”.','A tidal river mouth.'],
+  ['Summarize the lighthouse log.','Clear skies after midnight.'],
+  ['Translate “calm water” into Spanish.','Agua tranquila']
+];
+let raw,batch,external,report,filename,mapName,resultNames=[],sample=true,matching=false,view='rows';
+let page=0,filtered=[],failure=null,notice='',noticeError=null,busy=false;
+const selected=new Set(), pageSize=8;
+const active=()=>external||batch;
+const fmt=n=>n.toLocaleString('en-US');
+const size=n=>n<1000?n+' B':n<1e6?(n/1000).toFixed(2)+' KB':(n/1e6).toFixed(2)+' MB';
+function resetList() {page=0;$('search').value='';$('filter').value='all';}
+function clearResults() {report=null;selected.clear();resultNames=[];resetList();}
+function source(data,name,isSample=false) {
+  raw=data;filename=name;sample=isSample;
+  const fields=data.fields.filter(Boolean);
+  const id=['custom_id','id','ref','编号'].find(k=>fields.includes(k))||'';
+  const prompt=['prompt','text','input','提示词','内容'].find(k=>fields.includes(k))||fields.find(k=>k!==id)||fields[0];
+  const options=()=>fields.map(k=>new Option(k,k));
+  $('idField').replaceChildren(new Option(t('generated'),''),...options());
+  $('textField').replaceChildren(...options());
+  $('idField').value=id;$('textField').value=prompt||'';
+  $('limit').value=isSample?4:50000;
+  $('bytes').value=200000000;
+  if(isSample){$('model').value='gpt-4.1-mini';$('endpoint').value='chat';}
+  view='rows';calculate(false);
+}
+function example() {
+  const data=demo.map(([prompt],i)=>JSON.stringify({custom_id:'SEA-'+String(i+1).padStart(3,'0'),prompt})).join('\n');
+  source(Batch.parse(data,'jsonl'),'coastal-notes.jsonl',true);
+}
+function calculate(changed=true) {
+  notice=changed&&report?'changed':'';noticeError=null;external=null;failure=null;
+  clearResults();
+  try {
+    batch=Batch.prepare(raw,{id:$('idField').value,text:$('textField').value,model:$('model').value,
+      endpoint:$('endpoint').value,limit:Number($('limit').value),bytes:Number($('bytes').value)});
+  } catch(e) {failure=e;batch=null;}
+  render();
+}
+function tryResults() {
+  const line=(i,j=i)=>({custom_id:active().rows[i].id,response:{status_code:200,
+    body:{output:[{content:[{type:'output_text',text:demo[j][1]}]}]}},error:null});
+  const list=[7,1,10,0,5,1,3,11,8].map(i=>line(i));
+  list.push({...line(4),custom_id:'SEA-099'});
+  const errors=[2,6].map((i,j)=>({custom_id:active().rows[i].id,response:null,
+    error:{code:j?'batch_expired':'timeout',message:j?'Batch expired':'Request timed out'}}));
+  const encode=items=>items.map(x=>JSON.stringify(x)).join('\n');
+  acceptResults([encode(list),encode(errors)],[]);
+}
+function acceptResults(texts,names) {
+  const paired=Batch.match(active(),texts);
+  clearResults();report=paired;resultNames=names;notice='';noticeError=null;render();
+}
+function displayNotice() {
+  const problem=noticeError||(!busy&&!matching&&failure);
+  const panel=$('notice');
+  panel.hidden=!notice&&!problem;
+  panel.className=problem?'error':'';
+  panel.textContent=[problem?Batch.message(problem,lang):'',notice?t(notice):''].filter(Boolean).join(' ');
+}
+function render() {
+  const b=active();
+  press('build',!matching);press('match',matching);
+  $('setup').hidden=matching;$('join').hidden=!matching;
+  $('title').textContent=t(matching?'matcher':'builder');
+  $('intro').textContent=t(matching?'matchIntro':'buildIntro');
+  label('open',t(matching?'importResults':'import'));
+  label('export',t(matching?'report':'export'));
+  $('open').disabled=matching&&!b;
+  $('export').disabled=matching?!report:!batch;
+  $('sourceButton').title=t('import');
+  $('fileName').textContent=filename;$('fileName').title=filename;
+  $('fileMeta').textContent=(sample?t('exampleTag')+'  ·  ':'')+fmt(raw.rows.length)+' '+t('records');
+  $('mapName').textContent=external?mapName:b?(sample?t('exampleTag')+' · ':'')+t('current'):t('noMap');
+  $('mapMeta').textContent=b?fmt(b.rows.length)+' '+t('requests')+'  ·  '+b.options.model:'JSON';
+  $('useCurrent').hidden=!external||!batch;
+  $('mapOpen').title=t('noMap');
+  $('loaded').textContent=report?(resultNames.length?resultNames.join(' · '):t('demoLoaded')):t('loadInfo');
+  $('loadResults').disabled=!b;
+  $('exampleResults').hidden=!!external||!sample||!b;
+  $('gridTitle').textContent=t(matching?'matched':'requestPreview');
+  $('views').hidden=matching;$('filter').hidden=!matching;
+  $('search').disabled=!(matching?report:batch);
+  $('filter').disabled=!report;
+  const filter=$('filter').value||'all';
+  $('filter').replaceChildren(...['all',...statuses].map(k=>new Option(t(k),k)));
+  $('filter').value=filter;
+  press('rows',view==='rows');press('json',view==='json');
+  summary();draw();retryControls();displayNotice();
+}
+function currentLines() {
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 370 112');svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('class','current');
+  for(let i=0;i<23;i++) {
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    path.setAttribute('d','M-5 '+(58+i*3)+' C90 '+(122+i*3)+' 123 '+(-32+i*1.7)+' 215 '+(24+i*3.5)+' S330 '+(65-i*3)+' 385 '+(8-i*1.7));
+    path.setAttribute('opacity',String(.18+i*.019));svg.append(path);
+  }
+  return svg;
+}
+function summary() {
+  const s=$('summary');s.replaceChildren();s.className=matching&&report?'review':'';
+  if(matching&&report) {
+    const counts={success:0,failed:0,missing:0,duplicate:report.duplicates.length,unknown:report.unknown.length,invalid:report.invalid.length};
+    for(const r of report.rows) if(r.status!=='duplicate') counts[r.status]++;
+    const strip=el('div','strip');
+    for(const k of statuses) {
+      const btn=el('button',k);
+      btn.append(el('b','',fmt(counts[k])),el('span','',t(k)));
+      btn.onclick=()=>{resetList();$('filter').value=k;draw();};
+      s.append(btn);
+      if(counts[k]) {const piece=el('span',k);piece.style.flex=String(counts[k]);strip.append(piece);}
+    }
+    s.append(strip);
+  } else {
+    const b=matching?active():batch;
+    s.append(currentLines());
+    for(const [k,v] of [['requests',b?fmt(b.rows.length):'—'],['fileCount',b?fmt(b.parts.length):'—'],['size',b?size(b.total):'—']]){
+      const div=el('div','measure');div.append(el('b','',v),el('span','',t(k)));s.append(div);
+    }
+    if(b){const ready=el('span','ready',t(matching?'ready':'valid'));ready.prepend(icon('check'));s.append(ready);}
+  }
+}
+function retryControls() {
+  const n=report?.rows.filter(r=>r.status==='failed').length||0;
+  $('selectFailed').disabled=!n;
+  $('selectFailed').textContent=t(selected.size===n&&n?'clear':'select');
+  $('retry').disabled=!selected.size;
+  label('retry',t('retryOut')+' ('+selected.size+')');
+}
+function list() {
+  if(!matching) return batch?.rows||[];
+  if(!report) return [];
+  const k=$('filter').value;
+  const extra=(arr,status)=>arr.map(x=>({...x,status}));
+  if(k==='invalid') return extra(report.invalid,k);
+  if(k==='unknown') return extra(report.unknown,k);
+  if(k==='duplicate') return extra(report.duplicates,k);
+  return k==='all'?report.rows:report.rows.filter(r=>r.status===k);
+}
+function draw() {
+  const grid=$('grid'),q=$('search').value.trim().toLowerCase();
+  filtered=list();
+  if(q) filtered=filtered.filter(r=>[r.id,r.value,r.source?.[(matching?active():batch)?.options.text],r.status&&t(r.status)].some(x=>typeof x==='string'&&x.toLowerCase().includes(q)));
+  const pages=Math.ceil(filtered.length/pageSize);
+  page=Math.max(0,Math.min(page,pages-1));
+  const start=page*pageSize, shown=filtered.slice(start,start+pageSize);
+  $('page').textContent=(pages?page+1:0)+' / '+pages;
+  $('prev').disabled=!page;$('next').disabled=page>=pages-1;
+  $('pageInfo').textContent=shown.length?fmt(start+1)+'–'+fmt(start+shown.length)+' / '+fmt(filtered.length)+' '+t('records'):'';
+  grid.replaceChildren();
+  if(!shown.length) {
+    grid.append(el('p','empty',t((matching?report:batch)?'empty':matching?'wait':'fix')));return;
+  }
+  if(!matching&&view==='json') {
+    const pre=el('pre','code');
+    pre.tabIndex=0;
+    for(const r of shown) {
+      const line=el('span'),data=JSON.stringify(r.request);
+      let last=0;
+      for(const m of data.matchAll(/"(?:[^"\\]|\\.)*"/g)) {
+        line.append(data.slice(last,m.index));
+        last=m.index+m[0].length;
+        line.append(el('em',data[last]===':'?'key':'val',m[0]));
+      }
+      line.append(data.slice(last));pre.append(line);
+    }
+    grid.append(pre);return;
+  }
+  const table=el('table',matching?'pairs':'tasks'),head=table.createTHead().insertRow(),body=table.createTBody();
+  table.setAttribute('aria-label',$('gridTitle').textContent);
+  const cols=matching?['retry','key','status','response','detail']:['line','key','prompt','part','sizeCol','detail'];
+  for(const key of cols) {
+    const th=el('th','c-'+key);
+    th.scope='col';
+    if(['detail','retry'].includes(key)) th.append(el('span','sr',t(key)));
+    else th.textContent=t(key);
+    head.append(th);
+  }
+  for(const r of shown) {
+    const tr=body.insertRow();
+    const add=(v,cls='')=>{const td=tr.insertCell();td.className=cls;td.textContent=v??'';return td;};
+    if(matching) {
+      const cell=add('');
+      if(r.status==='failed') {
+        const check=el('input');check.type='checkbox';check.checked=selected.has(r.id);
+        check.setAttribute('aria-label',t('selection')+' '+r.id);
+        check.onchange=()=>{if(check.checked)selected.add(r.id);else selected.delete(r.id);retryControls();};
+        cell.append(check);
+      }
+      add(r.id||'#'+r.file+' · '+r.line,'mono');
+      add('').append(el('span','badge '+r.status,t(r.status)));
+      add(r.value||({missing:t('noResult'),duplicate:t('conflict'),unknown:t('other'),invalid:t('bad')})[r.status]||'—');
+    } else {
+      tr.className='group'+((r.part-1)%3);
+      add(r.line,'line mono');
+      const id=add('','node mono');id.append(el('span','',r.id));
+      const before=batch.rows[r.index-2],after=batch.rows[r.index];
+      if(before?.part===r.part) id.classList.add('up');
+      if(after?.part===r.part) id.classList.add('down');
+      add(r.source[batch.options.text]);
+      const part=el('span','fileNo',String(r.part).padStart(2,'0'));part.prepend(icon('file'));add('').append(part);
+      add(size(r.bytes),'mono');
+    }
+    const button=el('button','inspect');button.setAttribute('aria-label',t('detail')+' '+(r.id||r.line));
+    button.append(icon('right'));button.onclick=()=>inspect(r);add('').append(button);
+    tr.onclick=e=>{if(!e.target.closest('button,input')&&!window.getSelection().toString()) button.click();};
+  }
+  grid.append(table);
+}
+function openDialog(title) {
+  $('detailTitle').textContent=title;$('content').replaceChildren();$('detail').showModal();
+}
+function inspect(r) {
+  openDialog(r.id||t('detail'));
+  for(const [k,data] of [['sourceData',r.source],[matching?'result':'request',matching?r:r.request]]) {
+    if(data) $('content').append(el('h3','',t(k)),el('pre','',JSON.stringify(data,null,2)));
+  }
+}
+$('help').onclick=()=>{
+  openDialog(t('help'));
+  for(let i=1;i<=6;i++) $('content').append(el('p','',t('guide'+i)));
+};
+$('close').onclick=()=>$('detail').close();
+function switchMode(next) {
+  if(matching===next) return;
+  matching=next;notice='';noticeError=null;resetList();render();
+}
+$('build').onclick=()=>switchMode(false);$('match').onclick=()=>switchMode(true);
+$('open').onclick=()=>$(matching?'results':'source').click();
+$('sourceButton').onclick=()=>$('source').click();$('mapOpen').onclick=()=>$('mapping').click();
+$('useCurrent').onclick=()=>{external=null;clearResults();notice='';noticeError=null;render();};
+$('loadResults').onclick=()=>$('results').click();
+$('sample').onclick=example;$('exampleResults').onclick=tryResults;
+$('selectFailed').onclick=()=>{
+  const ids=report.rows.filter(r=>r.status==='failed').map(r=>r.id);
+  if(ids.length===selected.size) selected.clear();else for(const id of ids) selected.add(id);
+  retryControls();draw();
+};
+for(const k of ['rows','json']) $(k).onclick=()=>{view=k;render();};
+for(const k of ['endpoint','model','idField','textField','limit','bytes']) $(k).oninput=()=>calculate();
+for(const k of ['search','filter']) $(k).oninput=()=>{page=0;draw();};
+$('next').onclick=()=>{page++;draw();};$('prev').onclick=()=>{page--;draw();};
+for(const code of ['en','zh']) $(code).onclick=()=>{
+  lang=code==='zh'?'zh-CN':'en';
+  try {localStorage.setItem('pinnace.lang',lang);} catch {}
+  localize();render();
+};
+async function work(kind,fn) {
+  if(busy) return;
+  busy=true;notice=kind;noticeError=null;displayNotice();
+  const prior=document.activeElement;
+  document.body.setAttribute('aria-busy','true');$('main').inert=true;document.querySelector('header').inert=true;
+
+  try {
+    await new Promise(done=>setTimeout(done,30));
+    await fn();
+  } catch(e) {noticeError=e;notice=kind==='busy'?'unchanged':'';}
+  finally {
+    document.body.removeAttribute('aria-busy');$('main').inert=false;document.querySelector('header').inert=false;
+    busy=false;render();prior?.focus({preventScroll:true});
+  }
+}
+for(const id of ['source','mapping','results']) $(id).onchange=()=>{
+  const files=[...$(id).files];$(id).value='';
+  if(!files.length) return;
+  work('busy',async()=>{
+    const texts=[];
+    for(const file of files) {
+      const buf=await file.arrayBuffer();
+      try {texts.push(new TextDecoder('utf-8',{fatal:true}).decode(buf));} catch {Batch.fail('input');}
+    }
+    const name=files[0].name;
+    if(id==='source') source(Batch.parse(texts[0],name.split('.').pop().toLowerCase()),name);
+    else if(id==='mapping') {
+      external=Batch.restore(texts[0]);mapName=name;clearResults();notice='';
+    } else acceptResults(texts,files.map(f=>f.name));
+  });
+};
+function download(retry) {
+  work('packing',()=>{
+    const files=retry?Batch.pack(Batch.retry(active(),report,[...selected]),true):matching?Batch.reports(report):Batch.pack(batch);
+    const a=el('a');a.href=URL.createObjectURL(zip(files));
+    a.download=retry?'retry.zip':matching?'report.zip':'batch.zip';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    notice=matching&&!retry?'reportSaved':'saved';
+  });
+}
+$('export').onclick=()=>download(false);$('retry').onclick=()=>download(true);
+localize();example();
+</script>
+</body></html>

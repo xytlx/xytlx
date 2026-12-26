@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXGrantGleam</title>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:dark;
+  --base:#0e1727;--bar:#141f32;--rail:#121e30;--panel:#1c2a3e;
+  --edge:#2b3b51;--line:#243249;--text:#edf2fa;--mid:#b2c1d5;--soft:#97abc5;
+  --butter:#ffe393;--mint:#79e2bb;--peach:#ff9a9f;--blue:#90c6ff;
+  --mono:Consolas,"SFMono-Regular",Menlo,"Liberation Mono",monospace;
+  --inset:20px;--files:94px;--side:254px;
+  background:var(--base);color:var(--text);font:15px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;scrollbar-color:#465973 var(--base);scrollbar-width:thin
+}
+[hidden]{display:none!important}
+::selection{background:#516c91;color:white}
+html{container-type:inline-size;height:100%}
+body{margin:0;display:flex;flex-direction:column;height:100%;min-height:620px}
+h1,h2,p{margin:0}
+button,textarea,input,select{font:inherit;color:inherit}
+button,select,input[type=checkbox],label{cursor:pointer}
+button{border:0;background:none;font-weight:550;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:34px;padding:6px 11px;border-radius:7px;transition:background-color 100ms,color 100ms}
+button:hover:not(:disabled){background-color:#273952;color:#fff}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--butter);outline-offset:2px}
+button:active:not(:disabled){filter:brightness(.91)}
+button.primary{font-size:15px;background:var(--butter);color:#202738;font-weight:650;border-radius:8px;min-height:39px}
+button.primary:hover:not(:disabled){color:#111a26;background:#ffebaf}
+button.primary:focus-visible{outline-color:white}
+svg{height:18px;width:18px;flex:none;vertical-align:middle}
+.icon{width:34px;min-height:34px;padding:5px;color:var(--mid);flex:none}
+.outlined{border:1px solid #41516a;background:var(--panel)}
+header,footer,.brand,.tools,.heading,.meta,.nav,#jump,.segments,.counts,.safety,.detailTop{display:flex;align-items:center}
+header{flex-wrap:wrap;background:var(--rail);min-height:70px;padding:12px 25px;gap:18px;border-bottom:1px solid var(--edge)}
+.brand{gap:12px}
+.brand svg{width:35px;height:35px}
+h1{letter-spacing:-.035em;font-weight:650;font-size:21px}
+h2{font-size:17px;letter-spacing:-.016em;font-weight:620}
+.title{color:var(--mid);padding-left:18px;border-left:1px solid #394659;font-size:15px}
+.flex{flex:1}
+#help svg{width:20px;height:20px}
+#export{padding:8px 15px;min-height:38px;font-size:14px}
+#export svg{color:var(--butter)}
+.segments{background:#0c1524;border:1px solid var(--edge);border-radius:8px;padding:3px;gap:2px}
+.segments button{border-radius:5px;color:var(--mid);min-height:27px;padding:4px 12px;font-size:13px}
+.segments [aria-pressed=true]{background:#2c3e57;color:white}
+.segments.languages [aria-pressed=true]{color:var(--butter)}
+.languages button{min-width:74px}
+main{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:0;flex:1}
+aside{background:var(--rail);border-right:1px solid var(--edge);min-height:0;display:flex;flex-direction:column}
+.entry,.files{height:var(--files);flex:none;border-bottom:1px solid var(--edge)}
+.entry{padding:17px var(--inset) 12px;text-align:center}
+.tools{gap:9px}
+#open{flex:1}
+#clear{height:39px;width:39px}
+.hint{display:block;color:var(--soft);font-size:13px;margin-top:7px}
+.index{padding:21px var(--inset) 12px}
+.heading{justify-content:space-between;gap:10px}
+#fieldCount{font:14px var(--mono);color:var(--mid)}
+label{margin:12px 0 3px;color:var(--mid);font-size:13px;display:inline-flex;align-items:center;gap:8px}
+input[type=checkbox]{accent-color:var(--butter);margin:0;width:15px;height:15px}
+#fields{padding:0 10px 10px;flex:1;min-height:60px;overflow:auto}
+#fields button{width:100%;text-align:left;justify-content:space-between;gap:6px;padding:8px 10px;min-height:39px;margin:1px 0;border:1px solid transparent}
+#fields button[aria-pressed=true]{background:#353435;border-color:#796944;color:var(--butter)}
+#fields button[aria-pressed=true] .fieldName{color:var(--butter)}
+.fieldName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#e2eaf6;font:15px var(--mono)}
+.reason{display:flex;align-items:center;gap:6px;font:500 12px "Segoe UI",system-ui,sans-serif;color:var(--soft);white-space:nowrap}
+.reason:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+.edit,.order,.accent{color:var(--butter)}
+.add,.plus{color:var(--mint)}
+.remove,.minus{color:var(--peach)}
+.same:before{background:transparent;border:1px solid currentColor}
+.same{font-weight:400}
+#fields p{padding:8px 10px;color:var(--mid);font-size:14px}
+.secondary{border-top:1px solid var(--edge);padding:10px;display:grid;gap:2px}
+.secondary button{justify-content:flex-start;gap:11px;color:var(--mid);min-height:38px;font-size:14px}
+#hasNote,#offline:before{content:"";border-radius:50%;width:7px;height:7px;background:var(--butter)}
+.work{display:flex;flex-direction:column;min-height:0;min-width:0}
+.files{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--bar)}
+.file{padding:12px 36px 12px 24px;justify-content:flex-start;gap:14px;min-width:0;border-radius:0;text-align:left}
+.file:focus-visible,#viewer:focus-visible{outline-offset:-3px}
+#right{padding-left:36px;padding-right:24px;border-left:1px solid var(--edge)}
+.fileIcon svg{width:34px;height:40px;color:#a5bad6}
+#right .fileIcon svg{color:var(--butter)}
+.fileText{display:block;min-width:0;flex:1}
+.meta{gap:10px;white-space:nowrap;color:var(--mid);font-size:13px;margin-bottom:4px}
+.meta span:nth-child(2){color:var(--butter);font:13px var(--mono);overflow:hidden;text-overflow:ellipsis}
+.fileText strong{font-size:17px;letter-spacing:-.01em;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.replace{color:var(--soft)}
+#swap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--panel)}
+#swap:hover{color:var(--butter);border-color:currentColor}
+#bar{display:flex;align-items:center;gap:14px;padding:11px 21px;background:#111c2f;border-bottom:1px solid var(--edge);flex-wrap:wrap}
+.counts{gap:11px;font:600 14px var(--mono)}
+#fold{color:var(--mid);font-size:13px;gap:6px;padding-inline:6px}
+#jump{border-radius:6px;border:1px solid #394b62;overflow:hidden;font-size:13px}
+#jump:focus-within{outline:2px solid var(--butter)}
+#jump select,#line{padding:5px 4px;background:var(--base);color:var(--mid);border:0;height:32px}
+#jump select{width:87px}
+#line{border-left:1px solid var(--edge);width:55px;padding-left:8px;color:var(--text);font-family:var(--mono)}
+#line::placeholder,textarea::placeholder{color:var(--soft)}
+#jump button{min-height:30px;width:31px;border-radius:0}
+#jump :focus-visible{outline-offset:-2px}
+.nav{gap:2px}
+#counter{font:14px var(--mono);color:var(--mid);margin-right:5px}
+#detail{border-bottom:1px solid #635b41;background:#202b3a;padding:8px 0;min-height:90px;flex-shrink:0}
+.detailTop{gap:14px;padding:0 var(--inset)}
+.detailTop strong{font:600 16px var(--mono);color:var(--butter);max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#values,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#values{max-height:155px;overflow:auto}
+#values>div{padding:0 15px 5px}
+#values>div+div{border-left:1px solid #40516b}
+#values button{font:14px/1.55 var(--mono);display:flex;text-align:left;justify-content:flex-start;width:100%;align-items:baseline;overflow-wrap:anywhere;white-space:pre-wrap}
+#values .num{font-size:13px;color:var(--soft);flex:none}
+#notice,#warning,#error{background:#233550;padding:8px var(--inset);font-size:14px}
+#warning{color:#ffe5a2;background:#3d3422}
+#error{color:#ffc7c7;background:#4c2734}
+.surface{display:flex;min-height:135px;flex:1;position:relative}
+#viewer{flex:1;min-width:0;overflow:auto;scrollbar-width:thin;overflow-anchor:none;font:14px/1.65 var(--mono);padding:7px 0 30px}
+#map{position:absolute;right:10px;top:0;bottom:0;width:4px;pointer-events:none}
+#map i{position:absolute;left:0;right:0;background:#ecce7c;min-height:3px;opacity:.72}
+.pair{min-height:28px}
+.cell{display:flex;align-items:baseline;min-width:0;padding:3px 10px 3px 0;border-left:3px solid transparent}
+.cell+.cell{box-shadow:-1px 0 var(--edge)}
+.cell code{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;font:inherit;min-width:0;unicode-bidi:isolate}
+.gutter{user-select:none;color:#91a5bf;font-size:13px;min-width:5.6em;display:flex;text-align:right;justify-content:flex-end;gap:6px;padding:0 7px 0 2px}
+.sign{font-size:15px;text-align:center;width:14px;line-height:1}
+.del{background:#392331;border-color:#d76478}
+.ins{background:#14342f;border-color:#55b999}
+.del .gutter{color:#ffb2b5}
+.ins .gutter{color:#99e3c4}
+.blank{background:#111d2e}
+.comment{color:#98adc7}
+.key{color:#9acbff}
+.control{color:#c9affb}
+.literal{color:#a4e3c5}
+.digit{color:#f5cca0}
+.del mark,.ins mark{color:inherit;border-radius:3px;padding-block:2px}
+.del mark{background:#773749}
+.ins mark{background:#1c5c49}
+.pair:hover{background:#1b2b42}
+.pair.target{outline:1px solid var(--butter);outline-offset:-1px;position:relative}
+.target .cell{border-left-color:var(--butter)}
+.target:after{content:"";position:absolute;left:3px;top:8px;border:6px solid transparent;border-left-color:var(--butter)}
+.fold{display:flex;gap:9px;color:#b6c9e5;font:500 13px "Segoe UI",system-ui,sans-serif;border-block:1px solid var(--edge);background:#17253a;width:100%;border-radius:0;margin:3px 0}
+.fold:focus-visible{outline-offset:-2px}
+#empty{margin:auto;text-align:center;max-width:460px;padding:16px;color:var(--mid)}
+#empty h2{margin:14px 0 7px;color:var(--text);font-size:21px}
+#empty svg{width:36px;height:36px;color:var(--butter)}
+footer{border-top:1px solid var(--edge);background:var(--bar);color:var(--mid);padding:10px 23px;gap:20px;font-size:13px}
+#offline{color:var(--mint);display:flex;gap:8px;align-items:center}
+#offline:before{background:currentColor}
+.safety{gap:8px;padding-left:17px;border-left:1px solid #435069}
+.safety svg{width:16px;height:16px;color:var(--butter)}
+#demo{padding:3px 9px;border-radius:5px;background:#393328;color:var(--butter);font-size:12px;font-weight:600}
+#release{margin-left:auto;color:var(--soft);font:13px var(--mono)}
+@container(max-width:780px){#release{display:none}}
+dialog{color:var(--text);background:var(--bar);width:min(540px,92vw);padding:24px;border:1px solid #455775;border-radius:16px}
+dialog::backdrop{background:#050b16bc}
+dialog li,dialog p{margin:12px 0;color:var(--mid);line-height:1.6}
+dialog ol{padding-left:23px}
+dialog h2{font-size:20px}
+dialog li::marker{color:var(--butter)}
+textarea{resize:vertical;width:100%;height:160px;background:var(--base);border:1px solid #62728b;border-radius:8px;padding:12px;margin:6px 0 12px}
+dialog .primary{float:right;padding-inline:24px}
+.dragging .files,.file.over{outline:2px dashed var(--butter);outline-offset:-5px;background:#37362d}
+@media(min-width:1550px){:root{--side:280px}#viewer{font-size:15px}.pair{min-height:31px}}
+@media(max-width:1200px){
+  :root{--side:220px;--inset:14px}
+  .file{gap:9px;padding-left:14px}#right{padding-right:15px}
+  #bar{gap:8px;padding-inline:10px}.segments button{padding-inline:8px}
+  #viewer{font-size:13px}.gutter{min-width:4.7em;font-size:12px;gap:4px;padding-right:3px}
+  #fields button{padding-inline:6px}.fieldName{font-size:14px}.reason{font-size:12px}
+}
+@media(max-width:1020px){
+  header{padding-inline:15px;gap:12px}.title{display:none}
+  #bar .flex{display:none}#bar{justify-content:space-between}
+  .fileIcon,.replace{display:none}
+}
+@container(max-width:860px){
+  body{--side:188px;--inset:10px}
+  header{flex-wrap:wrap;gap:9px}
+  .entry{padding-inline:10px}.tools{gap:5px}
+  #fields{padding:0 4px 4px}.fieldName{font-size:13px}.reason{font-size:11px;gap:3px}
+  #viewer{font-size:13px}.gutter{min-width:3.8em;gap:0;font-size:11px}
+  .cell{padding-right:5px}
+  .fileIcon,.replace,.title{display:none}
+  .fileText strong{font-size:14px}
+  .file{padding-right:23px}
+  #right{padding-left:23px}
+  footer{padding:8px;gap:10px}
+  .meta{gap:5px;font-size:12px}
+}
+@container(max-width:780px){
+  body{min-height:910px}
+  header{padding:10px 13px}
+  header .flex{display:none}
+  #export{margin-left:auto}
+  .languages{margin-left:auto}
+  main{display:flex;flex-direction:column}
+  aside{display:grid;grid-template-columns:190px minmax(0,1fr);grid-template-rows:90px minmax(0,1fr);border-bottom:1px solid var(--edge);height:220px;min-height:220px}
+  .entry{grid-column:1;grid-row:1;border:0;padding-top:12px}
+  #open{white-space:nowrap;padding-inline:6px}
+  .secondary{align-content:start}
+  .hint{font-size:12px}
+  .index{grid-column:2;grid-row:1;padding-top:12px}
+  #fields{grid-column:2;grid-row:2;min-height:90px}
+  .secondary{grid-column:1;grid-row:2;padding:3px}
+  .work{flex:1}#detail{max-height:180px}#values{max-height:120px}
+  .meta{flex-wrap:wrap}.safety{padding-left:9px}
+}
+@media(max-height:710px) and (min-width:781px){:root{--files:84px}.entry{padding-top:10px}.index{padding-block:12px 6px}header{min-height:59px;padding-block:8px}#fields button{min-height:34px;padding-block:5px}body{min-height:760px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#ffe393"/>
+  <path d="M23 14H12v36h11m18 0h11V32" stroke="#132237" stroke-width="5" fill="none" stroke-linejoin="round"/>
+  <path d="M33 18 24 46h7l9-28zM49 5c1.6 8.8 3.3 10.4 11 12-7.7 1.7-9.4 3.4-11 12-1.6-8.6-3.3-10.3-11-12 7.7-1.6 9.4-3.2 11-12Z" fill="#132237"/>
+</svg>
+<h1>LXGrantGleam</h1></div>
+  <span class="title" data-t="title"></span>
+  <span id="demo" data-t="demo"></span>
+  <div class="flex"></div>
+  <button class="icon" id="help" data-icon="help" data-label="help"></button>
+  <div class="segments languages" role="group" data-label="languages">
+    <button lang="en" id="en">English</button><button lang="zh-CN" id="zh">简体中文</button>
+  </div>
+  <button id="export" class="outlined" data-icon="download"><span data-t="export"></span></button>
+</header>
+<main>
+  <aside data-label="index">
+    <div class="entry">
+      <div class="tools">
+        <button class="primary" id="open" data-icon="open"><span data-t="open"></span></button>
+        <button class="icon outlined" id="clear" data-icon="clear" data-label="clear"></button>
+      </div>
+      <span data-t="drop" class="hint"></span>
+      <input id="picker" type="file" multiple hidden>
+    </div>
+    <div class="index">
+      <div class="heading"><h2 data-t="declarations"></h2><span id="fieldCount"></span></div>
+      <label><input type="checkbox" id="filter"><span data-t="filter"></span></label>
+    </div>
+    <div id="fields"></div>
+    <div class="secondary">
+      <button id="notes" data-icon="note"><span data-t="notes"></span><span id="hasNote" hidden></span></button>
+      <button id="sample" data-icon="restart"><span data-t="sample"></span></button>
+    </div>
+  </aside>
+  <section class="work" data-label="title">
+    <div class="files">
+      <button class="file" id="left" data-side="a">
+        <span class="fileIcon" data-icon="file"></span>
+        <span class="fileText"><span class="meta"><span data-t="before"></span><span id="leftVersion"></span></span>
+          <strong id="leftName"></strong></span>
+        <span class="replace" data-icon="browse"></span>
+      </button>
+      <button id="swap" class="icon outlined" data-label="swap" data-icon="swap"></button>
+      <button class="file" id="right" data-side="b">
+        <span class="fileIcon" data-icon="file"></span>
+        <span class="fileText"><span class="meta"><span data-t="after"></span><span id="rightVersion"></span></span>
+          <strong id="rightName"></strong></span>
+        <span class="replace" data-icon="browse"></span>
+      </button>
+    </div>
+    <div id="notice" role="status" hidden></div>
+    <div id="error" role="alert" hidden></div>
+    <div id="warning" role="status" hidden></div>
+    <div id="bar">
+      <div class="segments" role="group" data-label="view">
+        <button id="full" data-t="all"></button><button id="bodyOnly" data-t="body"></button>
+      </div>
+      <div class="counts"><span class="plus" id="plus"></span><span class="minus" id="minus"></span></div>
+      <div class="flex"></div>
+      <button id="fold" data-icon="fold"><span id="foldText"></span></button>
+      <form id="jump">
+        <select id="side" data-label="which"><option value="a" data-t="before"></option><option value="b" data-t="after" selected></option></select>
+        <input id="line" type="text" inputmode="numeric" maxlength="5" autocomplete="off" data-label="go">
+        <button class="icon" data-label="go" data-icon="go"></button>
+      </form>
+      <div class="nav">
+        <span id="counter" aria-live="polite"></span>
+        <button id="prev" class="icon" data-label="prev" data-icon="up"></button>
+        <button id="next" class="icon" data-label="next" data-icon="down"></button>
+      </div>
+    </div>
+    <div id="detail" hidden>
+      <div class="detailTop"><strong id="detailKey"></strong><span id="kind"></span><div class="flex"></div>
+        <button id="closeDetail" class="icon" data-label="close" data-icon="close"></button>
+      </div>
+      <div id="values"></div>
+    </div>
+    <div class="surface">
+      <div id="empty" hidden><span data-icon="open"></span><h2 data-t="emptyState"></h2><p id="prompt"></p></div>
+      <div id="viewer" role="region" tabindex="0" data-label="diff"></div>
+      <div id="map" aria-hidden="true"></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span id="offline" data-t="local"></span>
+  <span class="safety" data-icon="info"><span data-t="safety"></span></span>
+  <span id="release">v0.1.0</span>
+</footer>
+<dialog id="helpDialog" aria-labelledby="guideTitle">
+  <div class="heading"><h2 id="guideTitle" data-t="help"></h2><button class="icon" data-close data-icon="close" data-label="close"></button></div>
+  <ol><li data-t="guide1"></li><li data-t="guide2"></li><li data-t="guide3"></li><li data-t="guide4"></li></ol>
+  <p data-t="normalized"></p><p class="accent" data-t="safety"></p>
+</dialog>
+<dialog id="noteDialog" aria-labelledby="noteTitle">
+  <div class="heading"><h2 id="noteTitle" data-t="notes"></h2><button class="icon" data-close data-icon="close" data-label="close"></button></div>
+  <p data-t="notesHint"></p>
+  <textarea id="memo" spellcheck="false" maxlength="10000" data-label="notes" autofocus></textarea>
+  <button class="primary" data-close data-t="done"></button>
+</dialog>
+<script>
+'use strict';
+const Review=(()=>{
+  const limits={bytes:1048576,lines:10000,width:16384};
+  function decode(bytes){
+    if(bytes.byteLength>limits.bytes)throw Error('large');
+    try{return new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes)}
+    catch{throw Error('encoding')}
+  }
+  function parse(text,name){
+    if(new TextEncoder().encode(text).length>limits.bytes)throw Error('large');
+    if(!text.trim())throw Error('empty');
+    if(/[\x00-\x08\x0b\x0e-\x1f]/.test(text))throw Error('binary');
+    const lines=text.replace(/^\uFEFF/,'').split(/\r\n?|\n/);
+    if(lines.length>limits.lines)throw Error('lines');
+    if(lines.some(l=>l.length>limits.width))throw Error('wide');
+    const base={name,lines,tags:[],end:0,start:0,status:'missing'};
+    const open=/^[ \t]*\/\/[ \t]*==UserScript==[ \t]*$/;
+    const close=/^[ \t]*\/\/[ \t]*==\/UserScript==[ \t]*$/;
+    const tag=/^[ \t]*\/\/[ \t]*@([a-zA-Z0-9_:-]+)(?:[ \t]+(.*))?$/;
+    let start=0;
+    const tags=[];
+    // Only scan the leading run of blank and line-comment lines.
+    for(let i=0;i<lines.length;i++){
+      const line=lines[i];
+      if(!/^[ \t]*(?:\/\/|$)/.test(line))break;
+      if(open.test(line)){
+        if(start)break;
+        start=i+1;
+      }else if(close.test(line)){
+        if(!start)break;
+        return {name,lines,tags,start,end:i+1,status:'ok'};
+      }else if(start){
+        const m=tag.exec(line);
+        if(m)tags.push({key:m[1],value:(m[2]||'').trim(),line:i+1});
+      }
+    }
+    return start?{...base,status:'broken'}:base;
+  }
+
+  function group(doc){
+    const buckets=new Map();
+    for(const t of doc.tags){
+      if(!buckets.has(t.key))buckets.set(t.key,[]);
+      buckets.get(t.key).push(t);
+    }
+    return buckets;
+  }
+  // Match by multiplicity. Keep the original order and source lines for inspection.
+  function excess(a,b){
+    const available=new Map();
+    for(const t of b)available.set(t.value,(available.get(t.value)||0)+1);
+    return a.filter(t=>{
+      const count=available.get(t.value)||0;
+      if(count)available.set(t.value,count-1);
+      return !count;
+    });
+  }
+  function index(a,b){
+    const left=group(a),right=group(b);
+    return [...new Set([...left.keys(),...right.keys()])].map(key=>{
+      const old=left.get(key)||[], next=right.get(key)||[];
+      const added=excess(next,old),removed=excess(old,next);
+      const kind=added.length&&removed.length?'edit':added.length?'add':removed.length?'remove':
+        old.some((v,i)=>v.value!==next[i].value)?'order':'same';
+      return {key,old,next,added,removed,kind};
+    });
+  }
+
+  // Find a strictly increasing chain of unique line pairs in a large window.
+  function anchors(a,b,l,r,x,y){
+    function positions(lines,start,end){
+      const found=new Map();
+      for(let k=start;k<end;k++)found.set(lines[k],found.has(lines[k])?-1:k);
+      return found;
+    }
+    const left=positions(a,l,r),right=positions(b,x,y),tails=[];
+    for(const [line,i] of left){
+      const j=right.get(line);
+      if(i<0||j===undefined||j<0)continue;
+      let low=0,high=tails.length;
+      while(low<high){
+        const mid=(low+high)>>1;
+        if(tails[mid].j<j)low=mid+1;else high=mid;
+      }
+      tails[low]={i,j,prev:tails[low-1]};
+    }
+    const result=[];
+    for(let node=tails.at(-1);node;node=node.prev)result.push(node);
+    return result.reverse();
+  }
+  function align(a,b,l,r,x,y,budget,keys){
+    // A complete exact match outweighs all same-key substitutions combined.
+    const weight=(i,j)=>a[i]===b[j]?limits.lines+1:
+      keys&&keys[0][i]&&keys[0][i]===keys[1][j]?1:0;
+    const rows=[];
+    const same=(i,j)=>rows.push({a:i+1,b:j+1,changed:false});
+    function edits(i,j,endA,endB){
+      while(i<endA||j<endB){
+        const separate=keys&&i<endA&&j<endB&&keys[0][i]!==keys[1][j];
+        const u=i<endA?++i:null,v=!separate&&j<endB?++j:null;
+        rows.push({a:u,b:v,changed:!u||!v||a[u-1]!==b[v-1]});
+      }
+    }
+    function window(i,j,endA,endB,canSplit){
+      while(i<endA&&j<endB&&a[i]===b[j])same(i++,j++);
+      let after=endA;
+      while(i<endA&&j<endB&&a[endA-1]===b[endB-1]){endA--;endB--}
+      const n=endA-i,m=endB-j,stride=m+1,cost=(n+1)*stride;
+      if(n&&m&&cost<=budget.left){
+        budget.left-=cost;
+        const lengths=new Uint32Array(cost);
+        for(let u=n-1;u>=0;u--)for(let v=m-1;v>=0;v--){
+          const k=u*stride+v;
+          lengths[k]=Math.max(weight(u+i,v+j)+lengths[k+stride+1],lengths[k+1],lengths[k+stride]);
+        }
+        const baseA=i,baseB=j;
+        let p=i,q=j;
+        while(p<endA&&q<endB){
+          const k=(p-baseA)*stride+q-baseB;
+          const score=weight(p,q);
+          if(score&&lengths[k]===score+lengths[k+stride+1]){
+            edits(i,j,p,q);
+            rows.push({a:++p,b:++q,changed:score===1});
+            // Indices into the matrix must remain relative to the window.
+            i=p;j=q;
+          }else if(lengths[k+stride]>=lengths[k+1])p++;
+          else q++;
+        }
+      }else if(n&&m){
+        budget.coarse=true;
+        if(canSplit)for(const hit of anchors(a,b,i,endA,j,endB)){
+          window(i,j,hit.i,hit.j,false);
+          same(hit.i,hit.j);
+          i=hit.i+1;j=hit.j+1;
+        }
+      }
+      edits(i,j,endA,endB);
+      while(endA<after)same(endA++,endB++);
+    }
+    window(l,x,r,y,true);
+    return rows;
+  }
+  function compare(a,b){
+    const budget={left:4000000,coarse:false};
+    const diff=(l,r,x,y)=>align(a.lines,b.lines,l,r,x,y,budget);
+    const keys=[a,b].map(doc=>{
+      const byLine=[];
+      for(const tag of doc.tags)byLine[tag.line-1]=tag.key;
+      return byLine;
+    });
+    const header=align(a.lines,b.lines,0,a.end,0,b.end,budget,keys);
+    const body=diff(a.end,a.lines.length,b.end,b.lines.length);
+    const rows=(Boolean(a.end)!==Boolean(b.end))?diff(0,a.lines.length,0,b.lines.length):header.concat(body);
+    return {a,b,fields:index(a,b),rows,body,coarse:budget.coarse};
+  }
+  function folds(rows){
+    const ranges=[];
+    for(let i=0;i<rows.length;){
+      if(rows[i].changed){i++;continue}
+      const start=i;
+      while(i<rows.length&&!rows[i].changed)i++;
+      const l=start===0?0:start+2,r=i===rows.length?i:i-2;
+      if(r-l>=4)ranges.push([l,r]);
+    }
+    return ranges;
+  }
+  function report(model,t,note){
+    const {a,b,fields,rows,coarse}=model;
+    const out=['LXGrantGleam · '+t.title,t.safety,t.normalized,''];
+    for(const [doc,label] of [[a,t.before],[b,t.after]]){
+      out.push(label+' — '+doc.name);
+      if(doc.status!=='ok')out.push(t[doc.status]);
+    }
+    if(coarse)out.push(t.coarse);
+    out.push('',t.declarations);
+    for(const f of fields){
+      out.push('@'+f.key+' · '+t[f.kind]);
+      for(const [items,label] of [[f.old,t.before],[f.next,t.after]])
+        for(const v of items)out.push('  '+label+' '+v.line+' | '+v.value);
+    }
+    out.push('',t.edits,'− '+t.before+' / + '+t.after);
+    if(!rows.some(r=>r.changed))out.push(t.identical);
+    for(const r of rows)if(r.changed){
+      if(r.a)out.push('- '+r.a+' | '+a.lines[r.a-1]);
+      if(r.b)out.push('+ '+r.b+' | '+b.lines[r.b-1]);
+    }
+    out.push('',t.notes,note,'');
+    return out.join('\n');
+  }
+  return {parse,compare,folds,report,limits,decode};
+})();
+if(typeof module!=='undefined')module.exports=Review;
+
+const messages={
+  "en": {
+    "title": "Userscript review",
+    "safety": "External references are shown as text only. This comparison cannot establish script safety.",
+    "normalized": "UTF-8 BOM and line ending styles are ignored. Line numbers start at 1.",
+    "before": "Previous",
+    "after": "Update",
+    "declarations": "Declarations",
+    "edits": "Changed lines",
+    "notes": "Review notes",
+    "placeholder": "Add a note for the exported review…",
+    "add": "Added",
+    "remove": "Removed",
+    "edit": "Changed",
+    "order": "Reordered",
+    "same": "Unchanged",
+    "identical": "No line changes",
+    "missing": "No leading header. Reviewing the full text.",
+    "broken": "Incomplete or invalid header. Reviewing the full text.",
+    "coarse": "Large change. Some lines are paired by position. Check both originals.",
+    "open": "Open files",
+    "drop": "Or drop two files here",
+    "clear": "Clear files and notes",
+    "swap": "Swap versions",
+    "replace": "Choose file",
+    "help": "How to use",
+    "export": "Export review",
+    "sample": "Load example",
+    "demo": "Example",
+    "local": "Offline",
+    "index": "Review index",
+    "all": "Full script",
+    "body": "Body only",
+    "fold": "Fold unchanged",
+    "expand": "Expand all",
+    "show": "Show {n} unchanged lines",
+    "go": "Go to line",
+    "which": "Version for line number",
+    "line": "Line",
+    "invalidLine": "Choose a line in this version.",
+    "prev": "Previous change",
+    "next": "Next change",
+    "of": "Change {i} of {n}",
+    "diff": "Side-by-side source comparison",
+    "close": "Close",
+    "done": "Done",
+    "noTags": "No declarations found",
+    "wait": "Reading local text…",
+    "emptyState": "Choose two userscripts",
+    "emptyHint": "Open both files together or choose one for each side.",
+    "needLeft": "Choose the previous version on the left.",
+    "needRight": "Choose the update on the right.",
+    "error": "Could not read the file. Try a UTF-8 text file.",
+    "encoding": "Cannot read this encoding. Choose UTF-8 text.",
+    "binary": "This looks like binary data. Choose plain text.",
+    "empty": "The file is empty. Choose a script with text.",
+    "large": "File too large. Choose a file up to 1 MiB.",
+    "wide": "A line is too long. Use at most 16,384 UTF-16 units per line.",
+    "lines": "Too many lines. Choose a file with at most 10,000 lines.",
+    "count": "Choose one or two local text files.",
+    "readError": "Read failed",
+    "finished": "Review prepared as a text file.",
+    "exportError": "Export failed. Allow local downloads and try again.",
+    "guide1": "Open two local UTF-8 files or drop them onto the page. The first goes on the left. Use the arrows between files to swap them. Each file can contain up to 1 MiB and 10,000 lines.",
+    "guide2": "Choose a declaration to see its values and line numbers. Only a complete leading // ==UserScript== block is indexed. The full script shows spacing and order changes too.",
+    "guide3": "Use the up and down buttons for change blocks. Enter a source line to reveal folded text. Body only starts after the header. No scripts are run, installed or fetched.",
+    "guide4": "Export writes a local .txt file with both file names, declarations, changed lines and notes. Check it before sharing. Only your language choice is saved. Replacing files clears notes.",
+    "confirm": "Replace this comparison and discard your notes?",
+    "none": "No value",
+    "unlisted": "Not declared",
+    "changeMap": "Change locations",
+    "notesHint": "Included in the text export. Kept in this tab until files change or the tab closes.",
+    "view": "View",
+    "lineCount": "{n} lines",
+    "filter": "Changed only",
+    "noChanges": "No changed declarations",
+    "languages": "Language",
+    "noBody": "No body lines in either file",
+    "showLine": "Show source line {n}",
+    "more": "More declarations",
+    "addedLines": "{n} added lines",
+    "removedLines": "{n} removed lines",
+    "status": "Comparison status",
+    "pairNotice": "Two files loaded. Check the order before reviewing."
+  },
+  "zh-CN": {
+    "title": "用户脚本更新对照",
+    "safety": "外部引用仅显示为文字。对照结果不能证明脚本安全。",
+    "normalized": "忽略 UTF-8 文件头标记和换行符格式差异。行号从 1 开始。",
+    "before": "旧版",
+    "after": "新版",
+    "declarations": "元数据声明",
+    "edits": "改动行",
+    "notes": "审阅笔记",
+    "placeholder": "在导出的审阅记录中添加笔记…",
+    "add": "新增",
+    "remove": "删除",
+    "edit": "修改",
+    "order": "重排",
+    "same": "未变",
+    "identical": "没有行改动",
+    "missing": "未找到开头的元数据块，已对照全文。",
+    "broken": "元数据块不完整或格式有误，已对照全文。",
+    "coarse": "改动范围较大，部分行按位置配对。请核对两边原文。",
+    "open": "打开文件",
+    "drop": "或将两份文件拖到此处",
+    "clear": "清空文件和笔记",
+    "swap": "交换版本",
+    "replace": "选择文件",
+    "help": "使用帮助",
+    "export": "导出审阅记录",
+    "sample": "载入示例",
+    "demo": "示例",
+    "local": "离线",
+    "index": "审阅索引",
+    "all": "完整脚本",
+    "body": "仅看正文",
+    "fold": "折叠未变行",
+    "expand": "全部展开",
+    "show": "展开 {n} 行未变内容",
+    "go": "跳转到行",
+    "which": "行号所属版本",
+    "line": "行号",
+    "invalidLine": "请输入该版本中存在的行号。",
+    "prev": "上一处改动",
+    "next": "下一处改动",
+    "of": "第 {i} 处，共 {n} 处",
+    "diff": "双栏原文对照",
+    "close": "关闭",
+    "done": "完成",
+    "noTags": "未发现声明",
+    "wait": "正在读取本地文本…",
+    "emptyState": "选择两份用户脚本",
+    "emptyHint": "可同时打开两份文件，也可分别为左、右栏选择文件。",
+    "needLeft": "请在左栏选择旧版。",
+    "needRight": "请在右栏选择新版。",
+    "error": "文件读取失败，请重试或选择 UTF-8 文本。",
+    "encoding": "无法读取此编码，请选择 UTF-8 文本。",
+    "binary": "检测到疑似二进制内容，请选择纯文本。",
+    "empty": "文件为空，请选择有内容的脚本。",
+    "large": "文件过大，请选择不超过 1 MiB 的文件。",
+    "wide": "单行过长。每行最多 16,384 个 UTF-16 码元。",
+    "lines": "行数过多，请选择不超过 10,000 行的文件。",
+    "count": "请选择一份或两份本地文本文件。",
+    "readError": "读取失败",
+    "finished": "已生成纯文本审阅记录。",
+    "exportError": "导出失败，请允许本地下载后重试。",
+    "guide1": "打开两份本地 UTF-8 文件，或将它们拖入页面。第一份在左边，可用中间的双箭头交换。每份最多 1 MiB、10,000 行。",
+    "guide2": "选择声明可查看对应值和行号。仅索引开头完整的 // ==UserScript== 块。完整脚本也会显示空格与顺序变化。",
+    "guide3": "用上下按钮切换改动段。输入原始行号可展开对应内容。仅看正文从元数据块之后开始。程序不会运行、安装或下载脚本。",
+    "guide4": "导出的本地 .txt 包含文件名、声明、改动行和笔记，分享前请先检查。仅语言偏好会保存，更换文件会清空笔记。",
+    "confirm": "替换当前对照并丢弃笔记？",
+    "none": "无值",
+    "unlisted": "未声明",
+    "changeMap": "改动位置",
+    "notesHint": "随审阅记录一起导出。仅保留在本页，更换文件或关闭页面后清除。",
+    "view": "视图",
+    "lineCount": "{n} 行",
+    "filter": "只看改动",
+    "noChanges": "没有改动的声明",
+    "languages": "语言",
+    "noBody": "两份文件都没有正文",
+    "showLine": "定位原文第 {n} 行",
+    "more": "更多声明",
+    "addedLines": "新增 {n} 行",
+    "removedLines": "删除 {n} 行",
+    "status": "对照状态",
+    "pairNotice": "已读取两份文件，请先核对新旧顺序。"
+  }
+}
+;
+'use strict';
+(()=>{
+  const $=id=>document.getElementById(id);
+  const icons={
+    open:'M3 17V5h7l2 3h9v3M3 20l2-9h17l-2 9H3Z',
+    help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14M12 17h.01',
+    download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    note:'M13 4H4v16h16v-9M9 15l1-4 9-9 3 3-9 9-4 1Z',
+    swap:'M3 8h17l-4-4m5 12H4l4 4',
+    file:'M5 2h9l5 5v15H5zM14 2v6h5M10 12l-2 2 2 2m4-4 2 2-2 2',
+    browse:'M5 4h14v16H5zM9 4V2h6v2M9 11h6M12 8v6',
+    clear:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7',
+    fold:'M4 12h16M8 4l4 4 4-4M8 20l4-4 4 4',
+    unfold:'M4 12h16M8 8l4-4 4 4m-8 8 4 4 4-4',
+    up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',
+    close:'M6 6l12 12M6 18 18 6',go:'M20 5v10H4m5-5-5 5 5 5',
+    restart:'M3 5v6h6M3.5 11a8.5 8.5 0 1 1 2.1 7',
+    info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10h.01'
+  };
+  function icon(id){
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+    const path=document.createElementNS(ns,'path');
+    path.setAttribute('d',icons[id]);
+    for(const [key,value] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',
+      'stroke-width':id==='file'?1.4:1.75,'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'})){
+      svg.setAttribute(key,value);
+    }
+    svg.append(path);
+    return svg;
+  }
+  document.querySelectorAll('[data-icon]').forEach(e=>e.prepend(icon(e.dataset.icon)));
+  function node(tag,cls='',text=''){
+    const e=document.createElement(tag);
+    e.className=cls;
+    e.textContent=text;
+    return e;
+  }
+  const sample=v=>[
+    '// ==UserScript==',
+    '// @name        Reading Lens',
+    '// @namespace   lens.example',
+    '// @version     '+(v?'1.5.0':'1.4.0'),
+    '// @description A quiet view for long articles',
+    '// @match       https://journal.example/*',
+    ...(v?['// @match       https://notes.example/*']:[]),
+    '// @include     https://books.example/read/*',
+    ...(!v?['// @exclude     https://journal.example/drafts/*']:[]),
+    '// @grant       GM_getValue',
+    ...(v?['// @grant       GM_setValue']:[]),
+    '// @require     https://cdn.example/lens-'+(v?'2':'1')+'.js',
+    ...(v?['// @connect     archive.example']:[]),
+    '// @run-at      '+(v?'document-end':'document-idle'),
+    '// ==/UserScript==',
+    '',
+    'const settings = {',
+    '  fontSize: '+(v?'18':'16')+',',
+    '  lineHeight: 1.6,',
+    '  theme: "'+(v?'paper':'light')+'",',
+    ...(v?['  remember: true,']:[]),
+    '};',
+    '',
+    'function readingTime(words) {',
+    '  const pace = 220;',
+    '  const minutes = Math.ceil(words / pace);',
+    '  return Math.max(1, minutes);',
+    '}',
+    '',
+    'function articleLabel(title, words) {',
+    '  const time = readingTime(words);',
+    '  return title + " · " + time + " min";',
+    '}',
+    '',
+    'function layout(width) {',
+    '  const margin = '+(v?'32':'24')+';',
+    '  return Math.min(width - margin, '+(v?'760':'680')+');',
+    '}',
+    '',
+    ...(v?['const theme = "paper";','const mode = "focus";']:['const mode = "default";'])
+  ].join('\n');
+
+  const storageKey='LXGrantGleam.language';
+  let lang='en';
+  try{if(localStorage.getItem(storageKey)==='zh-CN')lang='zh-CN'}catch{}
+  let t=messages[lang],a,b,model,demo=false,onlyBody=false,folded=true;
+  let opened=new Set(),rows=[],changes=[],ranges=[],selected=null,target=-1;
+  let busy=false,issue='',message='',timer,side=null;
+  const tr=(key,args={})=>t[key].replace(/\{(\w+)\}/g,(_,k)=>args[k]);
+  const pressed=(e,value)=>e.setAttribute('aria-pressed',String(value));
+  function label(el,s){
+    el.title=s;
+    el.setAttribute('aria-label',s);
+  }
+  function localize(){
+    t=messages[lang];
+    document.documentElement.lang=lang;
+    document.title='LXGrantGleam · '+t.title;
+    document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+    document.querySelectorAll('[data-label]').forEach(e=>label(e,t[e.dataset.label]));
+    pressed($('en'),lang==='en');
+    pressed($('zh'),lang==='zh-CN');
+    $('memo').placeholder=t.placeholder;
+    $('line').placeholder=t.line;
+  }
+  function notify(){
+    $('notice').hidden=!busy&&!message;
+    $('notice').textContent=busy?t.wait:t[message]||'';
+    $('error').hidden=!issue;
+    $('error').textContent=t[issue]||'';
+    $('open').disabled=busy;
+    $('left').disabled=busy;
+    $('right').disabled=busy;
+    $('clear').disabled=busy;
+    $('sample').disabled=busy;
+    $('swap').disabled=busy||!a||!b;
+    $('export').disabled=$('notes').disabled=busy||!model;
+    $('viewer').setAttribute('aria-busy',String(busy));
+  }
+  function status(key='',error=false){
+    clearTimeout(timer);
+    issue=error?key:'';
+    message=error?'':key;
+    notify();
+    if(message)timer=setTimeout(()=>status(),3500);
+  }
+  function files(){
+    const warnings=[];
+    for(const [doc,id,title] of [[a,'left',t.before],[b,'right',t.after]]){
+      const version=doc?.tags.find(tag=>tag.key==='version')?.value;
+      $(id+'Version').textContent=version||'';
+      $(id+'Name').textContent=doc?.name||t.replace;
+      label($(id),[title,doc?.name,version,doc&&tr('lineCount',{n:doc.lines.length}),t.replace].filter(Boolean).join(' · '));
+      if(doc&&doc.status!=='ok')warnings.push(title+' — '+t[doc.status]);
+    }
+    if(model?.coarse)warnings.push(t.coarse);
+    $('warning').textContent=warnings.join('  ');
+    $('warning').hidden=!warnings.length;
+    $('demo').hidden=!demo;
+    $('filter').disabled=!model;
+    $('bar').hidden=!model;
+    $('empty').hidden=!!model;
+    $('viewer').hidden=!model;
+    $('prompt').textContent=a?t.needRight:b?t.needLeft:t.emptyHint;
+    notify();
+  }
+
+  function renderIndex(){
+    const list=$('fields'),offset=list.scrollTop,items=document.createDocumentFragment();
+    const fields=model?.fields||[];
+    $('fieldCount').textContent=fields.length;
+    for(const f of fields){
+      if($('filter').checked&&f.kind==='same')continue;
+      const btn=node('button'),name='@'+f.key;
+      btn.dataset.key=f.key;
+      btn.title=name+' · '+t[f.kind];
+      btn.append(node('span','fieldName',name),node('span','reason '+f.kind,t[f.kind]));
+      pressed(btn,selected===f);
+      btn.onclick=()=>{
+        if(selected===f){closeDetail();return}
+        selected=f;
+        if(onlyBody){setRows(false);renderRows()}
+        for(const other of list.querySelectorAll('button'))pressed(other,btn===other);
+        detail();
+        const line=f.added[0]||f.removed[0]||f.next[0]||f.old[0];
+        jumpTo(f.next.includes(line)?'b':'a',line.line);
+      };
+      items.append(btn);
+    }
+    if(!items.childNodes.length)items.append(node('p','',fields.length?t.noChanges:t.noTags));
+    list.replaceChildren(items);
+    list.scrollTop=offset;
+  }
+  function closeDetail(){
+    selected=null;
+    $('detail').hidden=true;
+    $('values').replaceChildren();
+    const btn=$('fields').querySelector('[aria-pressed="true"]');
+    if(btn){pressed(btn,false);btn.focus({preventScroll:true})}
+  }
+  function detail(){
+    $('detail').hidden=!selected;
+    $('values').replaceChildren();
+    if(!selected)return;
+    $('detailKey').textContent='@'+selected.key;
+    $('kind').className='reason '+selected.kind;
+    $('kind').textContent=t[selected.kind];
+    for(const [items,key,diffs] of [[selected.old,'a',selected.removed],[selected.next,'b',selected.added]]){
+      const group=node('div');
+      const changed=new Set(diffs);
+      if(!items.length)group.append(node('span','comment',t.unlisted));
+      for(const item of items){
+        const btn=node('button',changed.has(item)?key==='a'?'minus':'plus':'');
+        btn.title=tr('showLine',{n:item.line});
+        const sign=changed.has(item)?key==='a'?'−':'+':'';
+        btn.append(node('span','num',item.line+' '+sign),node('span','',item.value||t.none));
+        btn.onclick=()=>jumpTo(key,item.line);
+        group.append(btn);
+      }
+      $('values').append(group);
+    }
+  }
+  function setRows(body){
+    onlyBody=body;
+    rows=(body?model?.body:model?.rows)||[];
+    changes=[];
+    for(let i=0;i<rows.length;i++)if(rows[i].changed&&!rows[i-1]?.changed)changes.push(i);
+    ranges=Review.folds(rows);
+    opened.clear();
+    target=changes.length&&changes[0]<9?changes[0]:-1;
+    $('viewer').scrollTop=0;
+  }
+  function toolbar(){
+    pressed($('full'),!onlyBody);
+    pressed($('bodyOnly'),onlyBody);
+    const plus=rows.filter(r=>r.changed&&r.b).length,minus=rows.filter(r=>r.changed&&r.a).length;
+    $('plus').textContent='+'+plus;
+    $('minus').textContent='−'+minus;
+    label($('plus'),tr('addedLines',{n:plus}));
+    label($('minus'),tr('removedLines',{n:minus}));
+    $('fold').disabled=!ranges.length;
+    const collapsed=folded&&ranges.some(([l])=>!opened.has(l));
+    $('foldText').textContent=collapsed?t.expand:t.fold;
+    $('fold').firstElementChild.replaceWith(icon(collapsed?'unfold':'fold'));
+    $('prev').disabled=$('next').disabled=!changes.length;
+    const i=changes.findLastIndex(n=>n<=target);
+    $('counter').textContent=changes.length?(i+1)+' / '+changes.length:t.identical;
+    $('counter').title=changes.length?tr('of',{i:i+1,n:changes.length}):t.identical;
+  }
+  function tint(code,text){
+    // Small visual hints only. Nothing in the input is interpreted as markup.
+    if(text.length>800){code.textContent=text;return}
+    if(/^\s*\/\//.test(text)){
+      const m=/^(\s*\/\/\s*)(@[\w:-]+)(.*)$/.exec(text);
+      if(!m)code.append(node('span','comment',text));
+      else code.append(node('span','comment',m[1]),node('span','key',m[2]),m[3]);
+      return;
+    }
+    let pos=0;
+    for(const m of text.matchAll(/("[^"]*"|'[^']*')|(\b(?:const|function|return|let|var|if|else|true|false)\b)|(\b\d+(?:\.\d+)?\b)/g)){
+      code.append(text.slice(pos,m.index),node('span',m[1]?'literal':m[2]?'control':'digit',m[0]));
+      pos=m.index+m[0].length;
+    }
+    code.append(text.slice(pos));
+  }
+  function highlight(code,text,other){
+    let n=0,m=0;
+    const len=Math.min(text.length,other.length);
+    while(n<len&&text[n]===other[n])n++;
+    while(m<len-n&&text.at(-1-m)===other.at(-1-m))m++;
+    if(n&&/[\uD800-\uDBFF]/.test(text[n-1]))n--;
+    if(m&&/[\uDC00-\uDFFF]/.test(text[text.length-m]))m--;
+    const end=text.length-m;
+    tint(code,text.slice(0,n));
+    if(n<end)code.append(node('mark','',text.slice(n,end)));
+    code.append(text.slice(end));
+  }
+  function cell(r,side){
+    const left=side==='a',line=r[side],other=left?r.b:r.a;
+    const el=node('div','cell'+(!line?' blank':r.changed?left?' del':' ins':''));
+    if(!line)return el;
+    const gutter=node('span','gutter',String(line));
+    gutter.append(node('span','sign',r.changed?left?'−':'+':''));
+    const code=node('code'),text=model[side].lines[line-1];
+    if(r.changed&&other)highlight(code,text,(left?b:a).lines[other-1]);
+    else tint(code,text);
+    el.append(gutter,code);
+    return el;
+  }
+  function renderRows(){
+    toolbar();
+    const viewer=$('viewer'),out=document.createDocumentFragment(),map=document.createDocumentFragment();
+    const offset=viewer.scrollTop;
+    const hidden=new Map(folded?ranges.filter(([l])=>!opened.has(l)):[]);
+    for(let i=0;i<rows.length;i++){
+      if(hidden.has(i)){
+        const from=i,to=hidden.get(i);
+        const button=node('button','fold',tr('show',{n:to-from}));
+        button.prepend(icon('unfold'));
+        button.onclick=()=>{
+          const y=button.getBoundingClientRect().top;
+          opened.add(from);
+          renderRows();
+          viewer.scrollTop+=$('row'+from).getBoundingClientRect().top-y;
+          viewer.focus({preventScroll:true});
+        };
+        out.append(button);
+        i=to-1;
+        continue;
+      }
+      const pair=node('div','pair'+(target===i?' target':''));
+      pair.id='row'+i;
+      pair.append(cell(rows[i],'a'),cell(rows[i],'b'));
+      out.append(pair);
+    }
+    if(model&&!rows.length)out.append(node('div','fold',t.noBody));
+    for(const n of changes){
+      const tick=node('i');
+      tick.style.top=(100*n/rows.length)+'%';
+      map.append(tick);
+    }
+    $('map').replaceChildren(map);
+    viewer.replaceChildren(out);
+    viewer.scrollTop=offset;
+  }
+  function reveal(i){
+    if(i<0)return status('invalidLine',true);
+    status();
+    const old=$('row'+target);
+    if(old)old.classList.remove('target');
+    target=i;
+    if(!$('row'+i)){
+      for(const [l,r] of ranges)if(i>=l&&i<r)opened.add(l);
+      renderRows();
+    }
+    const e=$('row'+i),viewer=$('viewer');
+    e.classList.add('target');
+    viewer.scrollTop+=(e.getBoundingClientRect().top-viewer.getBoundingClientRect().top)/(viewer.currentCSSZoom||1)-viewer.clientHeight*.3;
+    toolbar();
+  }
+  function jumpTo(side,line){
+    const i=rows.findIndex(r=>r[side]===line);
+    if(i<0&&onlyBody&&Number.isInteger(line)&&line>0&&line<=model[side].end){
+      setRows(false);
+      renderRows();
+      jumpTo(side,line);
+    }else reveal(i);
+  }
+  function render(){
+    files();
+    renderIndex();
+    detail();
+    renderRows();
+  }
+  function reset(left,right,example=false,keepNote=false){
+    a=left;
+    b=right;
+    model=a&&b?Review.compare(a,b):null;
+    demo=example;
+    selected=null;
+    folded=true;
+    $('filter').checked=false;
+    $('fields').scrollTop=0;
+    $('line').value='';
+    if(!keepNote){
+      $('memo').value='';
+      $('hasNote').hidden=true;
+    }
+    setRows(false);
+    status();
+    render();
+  }
+  function canReplace(){return !$('memo').value||window.confirm(t.confirm)}
+  function example(){
+    if(canReplace())reset(Review.parse(sample(false),'reading-lens-1.4.user.js'),Review.parse(sample(true),'reading-lens-1.5.user.js'),true);
+  }
+  async function load(files,where){
+    if(busy)return;
+    if(!files.length||files.length>2)return status('count',true);
+    busy=true;
+    status();
+    try{
+      const docs=await Promise.all([...files].map(async f=>{
+        if(f.size>Review.limits.bytes)throw Error('large');
+        return Review.parse(Review.decode(await f.arrayBuffer()),f.name);
+      }));
+      if($('helpDialog').open||$('noteDialog').open)return;
+      if(!canReplace())return;
+      const left=demo?null:a,right=demo?null:b;
+      if(docs.length===2){
+        reset(...docs);
+        status('pairNotice');
+      }else if(where==='b'||(!where&&left&&!right))reset(left,docs[0]);
+      else reset(docs[0],right);
+    }catch(err){
+      const known=['empty','large','wide','lines','binary','encoding'];
+      status(known.includes(err.message)?err.message:'error',true);
+    }finally{
+      busy=false;
+      notify();
+    }
+  }
+  for(const id of ['open','left','right'])$(id).onclick=()=>{
+    side=$(id).dataset.side;
+    $('picker').click();
+  };
+  $('picker').onchange=()=>{
+    load(Array.from($('picker').files),side);
+    $('picker').value='';
+    side=null;
+  };
+  function endDrag(){
+    document.body.classList.remove('dragging');
+    document.querySelectorAll('.over').forEach(e=>e.classList.remove('over'));
+  }
+  window.addEventListener('dragover',e=>{
+    e.preventDefault();
+    endDrag();
+    if(!e.dataTransfer.types.includes('Files'))return;
+    document.body.classList.add('dragging');
+    e.target.closest('[data-side]')?.classList.add('over');
+  });
+  window.addEventListener('dragleave',e=>{if(!e.relatedTarget)endDrag()});
+  window.addEventListener('drop',e=>{
+    e.preventDefault();
+    endDrag();
+    if(!$('helpDialog').open&&!$('noteDialog').open)load(e.dataTransfer.files,e.target.closest('[data-side]')?.dataset.side);
+  });
+  $('clear').onclick=()=>{if(canReplace())reset(null,null)};
+  $('swap').onclick=()=>reset(b,a,demo,true);
+  $('sample').onclick=example;
+  $('closeDetail').onclick=closeDetail;
+  $('filter').onchange=()=>{
+    if($('filter').checked&&selected?.kind==='same')closeDetail();
+    renderIndex();
+  };
+  for(const id of ['full','bodyOnly'])$(id).onclick=()=>{
+    selected=null;
+    setRows(id==='bodyOnly');
+    render();
+  };
+  $('fold').onclick=()=>{
+    const collapsed=folded&&ranges.some(([l])=>!opened.has(l));
+    folded=!collapsed;
+    opened.clear();
+    if(folded)target=-1;
+    renderRows();
+  };
+  $('jump').onsubmit=e=>{
+    e.preventDefault();
+    const v=$('line').value.trim();
+    if(!/^\d+$/.test(v))return status('invalidLine',true);
+    jumpTo($('side').value,Number(v));
+  };
+  $('next').onclick=()=>reveal(changes.find(i=>i>target)??changes[0]);
+  $('prev').onclick=()=>reveal(changes.findLast(i=>i<target)??changes.at(-1));
+  $('help').onclick=()=>$('helpDialog').showModal();
+  $('notes').onclick=()=>$('noteDialog').showModal();
+  $('memo').oninput=()=>$('hasNote').hidden=!$('memo').value;
+  document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+  $('export').onclick=()=>{
+    try{
+      const blob=new Blob([Review.report(model,t,$('memo').value)],{type:'text/plain;charset=utf-8'});
+      const url=URL.createObjectURL(blob);
+      const link=node('a');
+      link.href=url;
+      link.download='LXGrantGleam-review.txt';
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      status('finished');
+    }catch{status('exportError',true)}
+  };
+  function choose(value){
+    const y=$('viewer').scrollTop,detailY=$('values').scrollTop;
+    lang=value;
+    try{localStorage.setItem(storageKey,lang)}catch{}
+    localize();
+    render();
+    $('viewer').scrollTop=y;
+    $('values').scrollTop=detailY;
+  }
+  $('en').onclick=()=>choose('en');
+  $('zh').onclick=()=>choose('zh-CN');
+  localize();
+  example();
+})();
+
+</script>
+</body>
+</html>
