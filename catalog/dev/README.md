@@ -2,11 +2,11 @@
 
 [All categories](https://github.com/xytlx/xytlx) · [Alphabetical index](https://github.com/xytlx/xytlx/tree/main/catalog)
 
-Manage local repositories and editor preferences.
+Work with Git, editor fonts and settings.
 
-Use a project name for the guide and source code, or a version for the full release and SHA-256 checksums.
+Open the project name for instructions. Choose a download to get just that tool. The version links to the corresponding release and checksums.
 
-| Project | Use it to | Download | Release |
+| Guide and source | What it does | Download | Version |
 | --- | --- | --- | --- |
 | [LXCommitPier](https://github.com/xytlx/LXCommitPier) | A graphical client for Git on Linux and Windows with a disposable practice repository. | [Windows ZIP](https://github.com/xytlx/LXCommitPier/releases/download/v0.2.0/LXCommitPier-Windows-x64.zip) · [Debian](https://github.com/xytlx/LXCommitPier/releases/download/v0.2.0/lxcommitpier_0.2.0_all.deb) · [Linux](https://github.com/xytlx/LXCommitPier/releases/download/v0.2.0/LXCommitPier-Linux.tar.gz) | [v0.2.0](https://github.com/xytlx/LXCommitPier/releases/tag/v0.2.0) |
 | [LXGlyphDeck](https://github.com/xytlx/LXGlyphDeck) | Preview editor workbench fonts in a Windows desktop app. | [Windows ZIP](https://github.com/xytlx/LXGlyphDeck/releases/download/v0.2.0/LXGlyphDeck-Windows-x64.zip) | [v0.2.0](https://github.com/xytlx/LXGlyphDeck/releases/tag/v0.2.0) |
@@ -14,6 +14,14 @@ Use a project name for the guide and source code, or a version for the full rele
 
 ## Before you start
 
-The Windows x64 programs are unsigned. Check the file and read the notices in the ZIP. LXCommitPier requires Git. Start with its disposable practice project. LXGlyphDeck can preview fonts without an editor. Use the optional editor copy only when you have permission.
+Save the HTML file and open it in a desktop browser. A browser preview of the source code will not start the tool.
 
-Try a sample first and keep a separate backup. Check the project guide for supported formats and limits. Avoid sending private data in issue reports.
+Windows x64 builds are unsigned. Check the download and extract the entire Windows ZIP. Open the EXE in File Explorer. Read the guide for system requirements.
+
+LXCommitPier requires Git. Try its practice repository first. LXGlyphDeck can preview fonts without an editor. Use an optional editor copy only when you have permission.
+
+## Related collection
+
+[LXDSHPlugins](https://github.com/xytlx/LXDSHPlugins) is an additional collection of plugins for DeepSeek Harness Web on Windows, maintained separately. Check the supported host version in the project guide.
+
+Try a sample first. Keep backups and use files you have permission to process. Remove personal data before sharing results or reporting an issue.

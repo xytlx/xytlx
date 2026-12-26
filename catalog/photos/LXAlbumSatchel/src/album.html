@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo album</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f9f6ec;color:#143d3e;margin:0;font:16px/1.45 "Segoe UI","Microsoft YaHei",sans-serif}
+::selection{color:#fff;background:#11645a}
+header{display:flex;align-items:center;gap:18px;padding:24px 5%;background:#103b40;color:#fff8e2}
+h1{font:normal clamp(24px,3vw,52px)/1.25 Georgia,"Microsoft YaHei",serif;margin:0 auto 0 0;overflow-wrap:anywhere}
+button{font:inherit;color:inherit;background:none;border:1px solid #9abeb7;min-height:42px;border-radius:5px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#ffdb98;color:#13383b;border-color:#ffdb98}
+button:focus-visible,a:focus-visible{outline:3px solid #c15d14;outline-offset:4px}
+button:focus-visible{outline-color:#fff}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:28px 22px;margin:34px 5%}
+a{display:block;text-decoration:none;color:inherit;min-width:0;overflow-wrap:anywhere}
+a:hover img{outline:3px solid #2b6b62}
+img{display:block;object-fit:contain}
+a img{background:#e5e6dc;width:100%;height:200px;margin-bottom:9px}
+span{font:14px Consolas,monospace;color:#775222;margin-right:10px}
+em{font-style:normal}
+dialog{margin:auto;border:0;background:#102f33;color:white;height:100%;width:100%;max-width:none;max-height:none;padding:16px max(18px,4vw)}
+dialog[open]{display:grid;grid-template-rows:auto 1fr auto;gap:12px}
+dialog img{width:100%;height:100%;min-height:0;min-width:0}
+section,footer{display:flex;gap:14px;align-items:center;justify-content:space-between}
+p{overflow-wrap:anywhere;margin:0;max-height:22vh;overflow:auto}
+small{font-size:15px;white-space:nowrap}
+@media(max-width:860px){header{flex-wrap:wrap;gap:10px}h1{width:100%}small{margin-right:auto}}
+</style>
+<header>
+<h1 dir="auto"><!--TITLE--></h1>
+<small data-en="<!--COUNT--> <!--NOUN-->" data-zh="共 <!--COUNT--> 张照片"><!--COUNT--> <!--NOUN--></small>
+<button id="en" lang="en" aria-pressed="true">English</button>
+<button id="zh" lang="zh-CN" aria-pressed="false">简体中文</button>
+</header>
+<main>
+<!--PLATES-->
+</main>
+<dialog aria-labelledby="position">
+<section><strong id="position" aria-live="polite"></strong><button id="close" autofocus data-en="Close" data-zh="关闭">Close</button></section>
+<img id="picture" alt="">
+<footer><button id="prev" data-en="Previous" data-zh="上一张">Previous</button><p dir="auto"></p><button id="next" data-en="Next" data-zh="下一张">Next</button></footer>
+</dialog>
+<script>
+'use strict';
+const find=s=>document.querySelector(s), dialog=find('dialog'), links=[...document.links];
+const title=find('h1'), custom=title.textContent, key='LXAlbumSatchel.viewer.language';
+let current=0, chinese=false;
+function language(code,save){
+  chinese=code==='zh-CN';
+  document.documentElement.lang=chinese?'zh-CN':'en';
+  document.querySelectorAll('[data-en]').forEach(el=>el.textContent=chinese?el.dataset.zh:el.dataset.en);
+  find('#en').setAttribute('aria-pressed',!chinese);
+  find('#zh').setAttribute('aria-pressed',chinese);
+  title.textContent=custom||(chinese?'离线相册':'Photo album');
+  document.title=title.textContent;
+  links.forEach((a,i)=>a.setAttribute('aria-label',(chinese?'照片 ':'Photo ')+(i+1)+' '+a.querySelector('em').textContent));
+  if(save)try{localStorage.setItem(key,document.documentElement.lang)}catch{}
+}
+let saved;
+try{saved=localStorage.getItem(key)}catch{}
+language(saved,false);
+find('#en').onclick=()=>language('en',true);
+find('#zh').onclick=()=>language('zh-CN',true);
+function show(i){
+  current=(i+links.length)%links.length;
+  const a=links[current], img=find('#picture');
+  img.src=a.getAttribute('href');
+  img.alt=a.getAttribute('aria-label');
+  find('p').textContent=a.querySelector('em').textContent;
+  find('#position').textContent=(chinese?'照片 ':'Photo ')+(current+1)+' / '+links.length;
+}
+links.forEach((a,i)=>a.onclick=e=>{
+  if(!dialog.showModal||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();show(i);dialog.showModal();
+});
+find('#prev').onclick=()=>show(current-1);
+find('#next').onclick=()=>show(current+1);
+find('#close').onclick=()=>dialog.close();
+dialog.onkeydown=e=>{
+  if(e.key==='ArrowRight')show(current+1);
+  if(e.key==='ArrowLeft')show(current-1);
+};
+</script>
+</html>

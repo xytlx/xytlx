@@ -1,0 +1,1089 @@
+<!doctype html>
+<!--
+LXMailKnotter 0.1.0
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXMailKnotter</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20x%3D%221%22%20y%3D%221%22%20width%3D%2262%22%20height%3D%2262%22%20rx%3D%2217%22%20fill%3D%22%233258db%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M9%2021%2030%208a4%204%200%200%201%204%200l21%2013v24H9Z%22%20fill%3D%22%239cbaff%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M17%2029V16q0-3%203-3h24q3%200%203%203v13L32%2041Z%22%20fill%3D%22white%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M24%2021h16m-16%206h10%22%20stroke%3D%22%233258db%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M9%2021%2032%2037%2055%2021v24a5%205%200%200%201-5%205H14a5%205%200%200%201-5-5Z%22%20fill%3D%22%23e4ecff%22%2F%3E%0A%20%20%3Cpath%20d%3D%22m10%2048%2018-14%204%203%204-3%2018%2014q-2%202-5%202H15q-3%200-5-2%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20%3Cpath%20d%3D%22m27%2044%209%209%2020-21%22%20fill%3D%22none%22%20stroke%3D%22%23162e69%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3Cpath%20d%3D%22m27%2044%209%209%2020-21%22%20fill%3D%22none%22%20stroke%3D%22%2368f0cb%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E">
+<style>
+:root {
+  --ink:#192a43; --muted:#53647b; --line:#dce3ee; --blue:#294fc9; --navy:#122443;
+  --pad:clamp(24px,3.45vw,68px); --top:76px;
+  font:15px/1.48 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:white; font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body,h1,h2,p,dl,dd {margin:0}
+body {display:grid; grid-template-columns:clamp(306px,27vw,425px) minmax(0,1fr); height:100vh}
+aside,main {display:flex;flex-direction:column;min-height:0;min-width:0}
+button,input {font:inherit;color:inherit;border:0;background:transparent;min-width:0}
+button {display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-weight:600;min-height:38px;padding:7px 13px;border-radius:8px;line-height:1.35}
+button:hover {background:#edf2fc}
+button:active {background:#dbe5fc}
+button:disabled {opacity:.52;cursor:default}
+input {caret-color:var(--blue)}
+input[type=checkbox] {width:18px;height:18px;margin:0;accent-color:var(--blue);cursor:pointer}
+input[type=date],input[type=search] {background:white;border:1px solid #a5b4c9;border-radius:7px;padding:7px 9px;color:var(--ink);min-height:38px}
+input[type=date] {font-size:14px;min-width:0;width:100%;color-scheme:light}
+input[type=date]:hover {border-color:var(--blue)}
+input::-webkit-calendar-picker-indicator {cursor:pointer;opacity:.72}
+:focus-visible {outline:3px solid #3260eb;outline-offset:2px}
+::selection {color:#112447;background:#afdaff}
+::placeholder {opacity:1;color:#63728a}
+h1 {font-size:clamp(26px,2.24vw,36px);letter-spacing:-.03em;line-height:1.25;font-weight:680}
+h2 {font-size:21px;line-height:1.33;letter-spacing:-.02em}
+p {color:var(--muted)}
+.ico {width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+.defs {position:absolute;width:0;height:0}
+.skip {position:fixed;top:6px;left:6px;z-index:4;transform:translateY(-160%);color:var(--ink);background:white}
+.skip:focus {transform:none}
+.dateBox {position:relative}
+.dateHint {position:absolute;inset:3px 32px 3px 4px;padding-left:6px;display:flex;align-items:center;pointer-events:none;background:white;color:var(--muted);font-size:14px}
+.dateBox:focus-within .dateHint {display:none}
+aside {background:var(--navy);color:#fff;--rail:clamp(18px,2vw,35px);scrollbar-color:#647898 transparent}
+aside :focus-visible {outline-color:#7df3d7}
+.brand,header,.route,.privacy,.sidehead,.headline,.toolbar,.outbar,.taskLabel,.summary,.actions,.info {display:flex;align-items:center}
+.brand,header {height:var(--top);flex:none}
+.brand {gap:12px;padding:0 var(--rail);font-size:21px;font-weight:650;letter-spacing:-.03em}
+.brand svg {display:block;width:40px;height:40px}
+.import {margin:15px var(--rail) 17px;border:1px dashed #6889bb;background:#1a3157;border-radius:12px;text-align:center;padding:21px 8px 17px}
+#pick {background:#ecf3ff;color:#1c3977;min-height:41px;padding-inline:19px}
+#pick:hover {background:white}
+.import p,.noMatch {font-size:14px;color:#c4d2ee;margin-top:9px}
+.sidehead {margin:0 var(--rail) 6px;gap:10px}
+.sidehead h2 {font-size:17px;font-weight:600}
+#nmail {color:#d1e1ff;font-weight:600;font-size:13px;background:#29436b;border-radius:6px;padding:1px 7px}
+#find {margin-left:auto;width:38px;padding:0;color:#d4e1fa}
+#search {margin:2px var(--rail) 14px;flex:none}
+#find:hover,.source:hover {background:#203a60}
+#sources {overflow:auto;min-height:72px;flex:1;padding:2px calc(var(--rail) - 12px) 10px;scrollbar-width:thin}
+.noMatch {margin-inline:12px}
+.source {text-align:left;justify-content:flex-start;width:100%;gap:13px;padding:17px 12px;position:relative;border-radius:9px;margin-bottom:3px;font-weight:400}
+.source:focus-visible {outline-offset:-3px}
+.source[aria-current] {background:#264671}
+.source[aria-current]::before {content:"";position:absolute;left:0;height:32px;width:3px;background:#7ee6d1;border-radius:5px}
+.avatar {display:grid;place-items:center;flex:none;width:37px;height:37px;border-radius:50%;background:#c3d6ff;color:#18386e;font-size:13px;font-weight:700}
+.tone1 {background:#b8e8d9;color:#135649}
+.tone2 {background:#fed7bc;color:#703712}
+.tone3 {background:#dcd4ff;color:#432f8d}
+.tone4 {background:#ffd4df;color:#703246}
+.mailText {min-width:0;flex:1}
+.mailTop,.subject {display:flex;gap:7px;align-items:center}
+.mailTop strong,.subject span,.sender {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mailTop strong {font-weight:600}
+.stamp {margin-left:auto;color:#c1d1eb;font-size:12px;white-space:nowrap}
+.subject {margin-top:5px;color:#d0ddf6;font-size:14px}
+.subject .ico {width:15px;height:15px}
+.privacy {gap:9px;margin-top:auto;border-top:1px solid #314668;color:#d0ddf4;padding:21px var(--rail);font-size:14px}
+.privacy .ico {color:#77e3cb}
+header {border-bottom:1px solid var(--line);padding:0 var(--pad);gap:18px}
+.route {gap:11px;font-size:17px;font-weight:620;letter-spacing:-.015em}
+.route .ico {color:var(--blue);width:22px;height:22px}
+#help {margin-left:auto;font-size:14px;color:var(--muted);padding-inline:7px}
+.switch {display:inline-flex;align-items:stretch;gap:3px;background:#edf1f7;border-radius:9px;padding:4px;flex:none}
+.switch button {font-weight:560;color:#475873;border-radius:6px;min-height:32px;font-size:14px;padding:5px 13px}
+.switch button[aria-pressed=true] {background:#fff;color:#2047b7;box-shadow:0 1px 4px #1e375a29}
+.switch button:hover {background:#dce5f6}
+.board {padding:0 var(--pad) 20px;overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#96a8c5 transparent}
+.intro {padding:clamp(21px,4vh,48px) 0 25px}
+.headline {gap:15px;flex-wrap:wrap}
+#sample,.thread,.warn {background:#eaf0ff;color:#2b4caa;font-size:13px;font-weight:600;border-radius:5px;padding:3px 8px}
+#guide {margin-top:8px;line-height:1.6}
+.toolbar {gap:13px;margin:0 0 16px;flex-wrap:wrap}
+#count {font-size:15px;font-weight:620}
+#clear {margin-left:auto}
+#clear:hover {color:#9d2a23;background:#fff1ee}
+.plain,.primary,.link,.danger {font-size:14px}
+.plain {border:1px solid #aebdd2;color:#2c405f;background:white}
+.plain:hover {background:#eff4ff;border-color:#879ab8}
+.link {padding-inline:7px;color:#465976}
+#undo {color:var(--blue)}
+.primary,.danger {background:var(--blue);color:white;padding-inline:20px}
+.primary:hover {background:#1c3eac}
+.danger {background:#b33027}
+.danger:hover {background:#98231c}
+.grid {display:grid;grid-template-columns:24px minmax(0,1fr) 161px 58px;column-gap:clamp(14px,1.5vw,30px);padding-inline:16px;align-items:center}
+.columns {font-size:14px;background:#f0f4f9;color:#445975;font-weight:600;min-height:44px;border-radius:8px 8px 0 0;border-bottom:1px solid var(--line)}
+.taskLabel {gap:9px}
+.taskLabel .ico {width:15px;height:15px}
+.last,.detail {justify-self:center}
+.task {min-height:82px;padding-block:12px;border-bottom:1px solid var(--line)}
+.task.current {background:#f5f8ff;box-shadow:inset 3px 0 #4267d9}
+.taskBody {min-width:0}
+.title {display:block;width:calc(100% + 12px);margin-left:-6px;border:1px solid transparent;border-radius:5px;padding:3px 5px;font-weight:610;font-size:16px;line-height:1.35;text-overflow:ellipsis}
+.title:is(:hover,:focus) {background:white;border-color:#96aace}
+.title[aria-invalid=true],input[type=date]:invalid {border-color:#ac361d}
+.info {gap:4px 10px;flex-wrap:wrap;margin-top:3px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.time {border-left:1px solid #b4c0d2;padding-left:10px}
+.thread,.warn {font-weight:550;font-size:12px;padding:2px 6px}
+.warn {color:#873c0d;background:#ffeed6}
+.off .title {font-weight:500;color:#56647b}
+.detail {color:#506785;min-width:38px;padding:6px}
+.detail:hover {background:#dce7ff;color:#1b41b4}
+footer {padding:18px var(--pad) 22px;border-top:1px solid var(--line)}
+.outbar {gap:12px;flex-wrap:wrap}
+#preview {margin-left:auto}
+#preview,#save {min-height:43px;padding-inline:17px;font-size:15px}
+#notice:not(:empty) {margin-bottom:10px;font-size:14px;color:#146553}
+#notice.problem {color:#983720}
+#report {background:#edf6f8;color:#1a535f;border-left:3px solid #208779;margin-bottom:20px;padding:6px 12px;font-size:14px;overflow-wrap:anywhere}
+.summary {justify-content:space-between}
+.errors {margin:4px 0 6px;padding:0 0 0 24px;color:#8d3015;max-height:120px;overflow:auto}
+#empty {text-align:center;padding:10vh 0}
+#empty .ico {width:46px;height:46px;color:#375cd6;margin-bottom:13px}
+#empty p {margin:10px 0 20px}
+dialog {width:min(92vw,510px);max-height:90vh;overflow:auto;border:none;padding:28px;color:var(--ink);border-radius:14px;box-shadow:0 18px 75px #0b22483b}
+dialog::backdrop {background:#081b3d77}
+dialog p,dialog dl,dialog ol {margin-top:15px}
+dialog li+li {margin-top:12px}
+dialog ol {padding-left:20px}
+.actions {margin-top:24px;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+dl {display:grid;grid-template-columns:1fr 2fr;overflow-wrap:anywhere;gap:12px}
+dt {color:var(--muted)}
+#schedule label {display:block;margin:20px 0 6px;font-weight:600}
+#removeDates {margin-right:auto}
+#view {width:min(90vw,920px)}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace;background:#f0f4fa;border-radius:8px;padding:17px;max-height:48vh;overflow:auto}
+body.drag::after {content:attr(data-drop);position:fixed;inset:12px;display:grid;place-items:center;border:3px dashed var(--blue);color:var(--blue);font-size:24px;font-weight:600;background:#eff6ffef;pointer-events:none}
+@media(max-width:1120px) {
+  :root {--pad:24px;--top:68px}
+  body {grid-template-columns:280px minmax(0,1fr)}
+  .grid {grid-template-columns:20px minmax(0,1fr) 148px 53px;gap:12px;padding-inline:12px}
+  .source {gap:9px}
+  .title {font-size:15px}
+}
+@media(max-width:930px) {
+  :root {--pad:16px;--top:62px}
+  body {grid-template-columns:226px minmax(0,1fr)}
+  aside {--rail:14px}
+  .brand {font-size:18px;gap:8px}
+  .brand svg {width:33px;height:33px}
+  .import {margin-block:8px;padding:13px 5px}
+  .import p {font-size:13px}
+  #pick {font-size:14px;padding-inline:10px}
+  .avatar {display:none}
+  .source {padding:12px}
+  .privacy {font-size:13px;padding-block:12px}
+  .route {font-size:15px;gap:6px}
+  header {gap:6px}
+  .grid {grid-template-columns:20px minmax(0,1fr) 137px 46px;gap:9px;padding-inline:9px}
+  input[type=date] {font-size:13px;padding:6px 4px}
+  .columns {font-size:13px}
+  .info {gap:3px 7px}
+  .time {padding-left:7px}
+  .intro {padding:17px 0}
+  .toolbar,.outbar {gap:7px}
+  #count,.plain,.link,#guide {font-size:14px}
+  footer {padding:11px var(--pad)}
+  .switch button {padding:5px 9px;font-size:13px}
+  #preview,#save {font-size:14px;padding-inline:9px;gap:5px;min-height:38px}
+}
+@media(max-width:800px) {
+  #preview .ico,#save .ico,.route .ico {display:none}
+  .grid {grid-template-columns:20px minmax(0,1fr) 134px 40px}
+  .summary {align-items:flex-start}
+  .title {font-size:14px}
+  .outbar {gap:6px}
+  .toolbar {gap:5px}
+  #batch,#clear {padding-inline:6px}
+  #undo {order:4}
+}
+@media(max-width:690px) {
+  body {grid-template-columns:minmax(0,1fr);height:auto}
+  aside {max-height:370px}
+  .privacy {display:none}
+  header {position:sticky;top:0;background:white;z-index:2;flex-wrap:wrap;height:auto;padding-block:10px}
+  .board {overflow:visible}
+  .grid {grid-template-columns:22px minmax(0,1fr) 42px}
+  .columns span:nth-child(3) {display:none}
+  .dateBox {grid-column:2}
+  .detail {grid-column:3;grid-row:1}
+}
+@media(max-height:630px) and (min-width:691px) {
+  .source {padding-block:10px}
+  .import {margin-block:5px;padding-block:10px}
+  .privacy {padding-block:10px}
+  .task {padding-block:9px}
+  .intro {padding-block:14px}
+  footer {padding-block:10px}
+}
+@media(forced-colors:active) {
+  button,.title {border:1px solid ButtonText}
+  button[aria-pressed=true],.source[aria-current] {outline:2px solid Highlight}
+}
+</style>
+</head>
+<body>
+<button id="skipInbox" class="skip" data-t="skipInbox"></button>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-pick" viewBox="0 0 24 24"><path d="M3 13v6q0 2 2 2h14q2 0 2-2v-6M12 15V3m-5 5 5-5 5 5"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M3 16v3q0 2 2 2h14q2 0 2-2v-3M12 15V3m-5 7 5 5 5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13m-9 4v7m4-7v7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3l-1 1v1m0 3h.01"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="m3 6 2 2 3-4m-5 9 2 2 3-4m3-5h10m-10 7h10M3 20h18"/></symbol>
+  <symbol id="i-thread" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6v-4q8 0 12 6 0-10-12-10Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5q0-2 2-2h10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="i-write" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1Zm10-10 4 4"/></symbol>
+</svg>
+<aside aria-labelledby="inbox">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="1" y="1" width="62" height="62" rx="17" fill="#3258db"/>
+  <path d="M9 21 30 8a4 4 0 0 1 4 0l21 13v24H9Z" fill="#9cbaff"/>
+  <path d="M17 29V16q0-3 3-3h24q3 0 3 3v13L32 41Z" fill="white"/>
+  <path d="M24 21h16m-16 6h10" stroke="#3258db" stroke-width="3" stroke-linecap="round"/>
+  <path d="M9 21 32 37 55 21v24a5 5 0 0 1-5 5H14a5 5 0 0 1-5-5Z" fill="#e4ecff"/>
+  <path d="m10 48 18-14 4 3 4-3 18 14q-2 2-5 2H15q-3 0-5-2" fill="#fff"/>
+  <path d="m27 44 9 9 20-21" fill="none" stroke="#162e69" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m27 44 9 9 20-21" fill="none" stroke="#68f0cb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>LXMailKnotter</div>
+  <div class="import">
+    <input type="file" id="files" accept=".eml" multiple hidden>
+    <button id="pick"><svg class="ico" aria-hidden="true"><use href="#i-pick"/></svg><span data-t="import"></span></button>
+    <p data-t="drop"></p>
+  </div>
+  <div class="sidehead"><h2 id="inbox" data-t="inbox"></h2><b id="nmail"></b>
+    <button id="find" data-label="search" aria-expanded="false" aria-controls="search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+  </div>
+  <input type="search" id="search" data-label="search" hidden>
+  <div id="sources"></div>
+  <div class="privacy"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span data-t="local"></span></div>
+</aside>
+<main>
+  <header>
+    <div class="route"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span data-t="route"></span></div>
+    <button id="help"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span data-t="help"></span></button>
+    <div class="switch" role="group" data-label="language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </header>
+  <div class="board">
+    <div class="intro">
+      <div class="headline"><h1 data-t="review"></h1><span id="sample" data-t="sample"></span></div>
+      <p id="guide"></p>
+    </div>
+    <div id="report" role="status" hidden></div>
+    <div id="empty" hidden>
+      <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>
+      <h2 data-t="empty"></h2><p data-t="start"></p><button id="example" class="plain" data-t="example"></button>
+    </div>
+    <div id="sheet">
+      <button id="skipTasks" class="skip" data-t="skipTasks"></button>
+      <div class="toolbar">
+        <strong id="count" aria-live="polite"></strong>
+        <button id="batch" class="plain"><svg class="ico" aria-hidden="true"><use href="#i-date"/></svg><span data-t="batch"></span></button>
+        <button id="undo" class="link" data-t="undo" hidden></button>
+        <button id="clear" class="link"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg><span data-t="clear"></span></button>
+      </div>
+      <div class="columns grid">
+        <input id="all" type="checkbox" data-label="selectAll">
+        <span class="taskLabel"><span data-t="name"></span><svg class="ico" aria-hidden="true"><use href="#i-write"/></svg></span>
+        <span data-t="due"></span><span class="last" data-t="source"></span>
+      </div>
+      <div id="rows"></div>
+    </div>
+  </div>
+  <footer>
+    <div id="notice" role="status"></div>
+    <div class="outbar">
+      <div class="switch" role="group" data-label="format"><button id="csv">CSV</button><button id="md">Markdown</button></div>
+      <button class="plain" id="preview"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span data-t="preview"></span></button>
+      <button class="primary" id="save"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg><span id="exportLabel"></span></button>
+    </div>
+  </footer>
+</main>
+<dialog id="detail" aria-labelledby="details">
+  <h2 id="details" data-t="details"></h2><dl id="meta"></dl>
+  <div class="actions"><button class="plain close" data-t="close"></button><button id="edit" class="primary" data-t="edit"></button></div>
+</dialog>
+<dialog id="schedule" aria-labelledby="batchHeading">
+  <h2 id="batchHeading" data-t="batch"></h2><p id="batchHint"></p>
+  <label for="bulkDate" data-t="due"></label><input id="bulkDate" type="date" max="9999-12-31" autofocus>
+  <div class="actions"><button id="removeDates" class="link" data-t="removeDates"></button><button class="plain close" data-t="cancel"></button><button id="apply" class="primary" data-t="apply"></button></div>
+</dialog>
+<dialog id="confirmBox" aria-labelledby="warning">
+  <h2 id="warning" data-t="warning"></h2><p data-t="loss"></p>
+  <div class="actions"><button class="plain close" data-t="cancel" autofocus></button><button id="confirm" class="danger" data-t="clear"></button></div>
+</dialog>
+<dialog id="about" aria-labelledby="how">
+  <h2 id="how" data-t="how"></h2><ol><li data-t="one"></li><li data-t="two"></li><li data-t="three"></li></ol>
+  <p data-t="limits"></p><p data-t="security"></p><p>LXMailKnotter 0.1.0 · MIT</p><div class="actions"><button class="primary close" data-t="close"></button></div>
+</dialog>
+<dialog id="view" aria-labelledby="caption">
+  <h2 id="caption"></h2><p data-t="privacy"></p><pre id="content" tabindex="0"></pre>
+  <div class="actions"><button class="plain close" data-t="close"></button><button id="download" class="primary"></button></div>
+</dialog>
+<script>
+'use strict'
+
+const Mail = (() => {
+  const limit = 256 * 1024
+  const singleLine = str => str.replace(/[\x00-\x1f\x7f-\x9f\u2028\u2029]/g,' ').trim()
+
+  // Retain the original word if its encoding is unsupported or malformed.
+  function decode(text, issues) {
+    const words = /=\?([^\s?]{1,64})\?([bq])\?([^?\s]+)\?=/ig
+    let out = '', end = 0, lastSuccess = false
+    for (const match of text.matchAll(words)) {
+      const [source, charset, kind, value] = match
+      const gap = text.slice(end, match.index)
+      try {
+        let binary
+        if (kind.toLowerCase() === 'b') binary = atob(value)
+        else {
+          if (/=(?![\da-f]{2})|[^\x21-\x7e]/i.test(value)) throw Error('malformed')
+          binary = value.replace(/_/g,' ').replace(/=([\da-f]{2})/ig, (_, hex) => String.fromCharCode(parseInt(hex,16)))
+        }
+        const bytes = Uint8Array.from(binary, c => c.charCodeAt(0))
+        const decoded = new TextDecoder(charset,{fatal:true}).decode(bytes)
+        if (!lastSuccess || gap.trim()) out += gap
+        out += decoded
+        lastSuccess = true
+      } catch {
+        issues.add('encoding')
+        out += gap + source
+        lastSuccess = false
+      }
+      end = match.index + source.length
+    }
+    const result = singleLine(out + text.slice(end))
+    if (result.includes('\ufffd') || /=\?[^?\s]+\?/.test(result)) issues.add('encoding')
+    return result
+  }
+
+  function stamp(raw) {
+    const m = /^(?:[a-z]{3},\s*)?(\d{1,2})\s+([a-z]{3})\s+(\d{4})\s+(\d\d):(\d\d)(:\d\d)?\s+([+-]\d\d:?\d\d|UTC?|GMT|[ECMP][SD]T)(?:\s+\([^()]*\))?$/i.exec(raw)
+    if (!m) return ''
+    const [,day,month,year,h,min,sec='',zone] = m
+    const mm = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').indexOf(month.toLowerCase()) + 1
+    if (!mm || +year<1900 || +day<1 || +day>new Date(Date.UTC(+year,mm,0)).getUTCDate() ||
+        +h>23 || +min>59 || +(sec.slice(1))>59) return ''
+    const zones = {UT:'+0000',UTC:'+0000',GMT:'+0000',EST:'-0500',EDT:'-0400',CST:'-0600',
+      CDT:'-0500',MST:'-0700',MDT:'-0600',PST:'-0800',PDT:'-0700'}
+    const z = zones[zone.toUpperCase()] || zone.replace(':','')
+    if (+z.slice(1,3)>23 || +z.slice(3)>59) return ''
+    return year + '-' + String(mm).padStart(2,'0') + '-' + day.padStart(2,'0') + ' ' +
+      h + ':' + min + sec + ' ' + z.slice(0,3) + ':' + z.slice(3)
+  }
+
+  function ids(raw) {
+    const result = []
+    for (const m of raw.matchAll(/<([^<>\s@]+)@([^<>\s@]+)>/g)) result.push(m[1]+'@'+m[2].toLowerCase())
+    return result
+  }
+
+  function parse(raw, name) {
+    const fields = new Map(), issues = new Set()
+    const head = raw.split(/\r\n\r\n|\n\n|\r\r/,1)[0].replace(/[\r\n]+$/,'')
+    if (head.includes('\0')) throw Error('invalid')
+    let field
+    for (const line of head.replace(/^\ufeff/,'').split(/\r\n|\r|\n/)) {
+      if (/^[ \t]/.test(line)) {
+        if (field) fields.get(field).push(line.trim())
+        continue
+      }
+      const match = /^([!-9;-~]+):(.*)$/su.exec(line)
+      if (!match) throw Error('invalid')
+      field = match[1].toLowerCase()
+      if (!['subject','from','date','message-id','in-reply-to','references'].includes(field)) field = null
+      if (!field) continue
+      if (fields.has(field)) {
+        issues.add('repeated')
+        field = null
+      } else fields.set(field,[match[2].trim()])
+    }
+    if (!fields.size) throw Error('invalid')
+    const get = key => (fields.get(key) || []).join(' ').trim()
+    const subject = decode(get('subject'), issues)
+    const from = decode(get('from'), issues)
+    const date = get('date'), sent = stamp(date)
+    const id = ids(get('message-id'))[0] || ''
+    const refs = [...new Set(ids(get('references')+' '+get('in-reply-to')))]
+    if (!subject) issues.add('noSubject')
+    if (!from) issues.add('noSender')
+    if (!sent) issues.add(date ? 'badDate' : 'noDate')
+    if (!id) issues.add('noId')
+    return {name, subject, from, sent, date, id, refs, issues:[...issues],
+      title:subject, due:'', checked:!!subject, duplicate:0, thread:0}
+  }
+
+  async function read(file) {
+    if (!/\.eml$/i.test(file.name)) throw Error('wrong')
+    const bytes = new Uint8Array(Math.min(limit, file.size))
+    const finish = n => parse(new TextDecoder().decode(bytes.subarray(0,n)), file.name)
+    for (let start=0; start<bytes.length; start+=4096) {
+      const stop = Math.min(bytes.length,start+4096)
+      const block = new Uint8Array(await file.slice(start,stop).arrayBuffer())
+      if (block.length !== stop-start) throw Error('unreadable')
+      bytes.set(block,start)
+      // Only decode bytes before the first empty line. Ignore the rest of the block.
+      for (let i=start; i<stop; i++) {
+        if ((bytes[i]===10 || bytes[i]===13) && bytes[i]===bytes[i-1]) return finish(i-1)
+        if (bytes[i]===10 && bytes[i-1]===13 && bytes[i-2]===10 && bytes[i-3]===13) return finish(i-3)
+      }
+    }
+    if (file.size>limit) throw Error('large')
+    return finish(bytes.length)
+  }
+
+  // Group by connected IDs, including ancestors outside this batch. Never merge tasks.
+  function index(rows) {
+    const first = new Map(), owners = new Map(), roots = rows.map((_,i)=>i)
+    function root(i) {
+      while (i!==roots[i]) {
+        roots[i] = roots[roots[i]]
+        i = roots[i]
+      }
+      return i
+    }
+    rows.forEach((row,i) => {
+      if (row.id && first.has(row.id)) {
+        if (!row.duplicate) row.checked = false
+        row.duplicate = first.get(row.id)+1
+      } else if (row.id) first.set(row.id,i)
+      for (const key of [row.id,...row.refs]) {
+        if (!key) continue
+        if (owners.has(key)) roots[root(i)] = root(owners.get(key))
+        else owners.set(key,i)
+      }
+    })
+    const groups = new Map()
+    rows.forEach((r,i) => {
+      if (r.refs.length && !groups.has(root(i))) groups.set(root(i),groups.size+1)
+    })
+    rows.forEach((r,i) => { r.thread = groups.get(root(i)) || 0 })
+  }
+
+  function cell(value) {
+    let text = singleLine(value)
+    if (/^[\s\p{Cf}]*[=+\-@＝＋－＠]/u.test(text)) text = "'" + text
+    return '"' + text.replace(/"/g,'""') + '"'
+  }
+
+  function literal(value) {
+    const text = singleLine(value)
+    if (!text) return ''
+    let length = 1
+    for (const match of text.matchAll(/\x60+/g)) length = Math.max(length, match[0].length+1)
+    const fence = '\x60'.repeat(length)
+    return fence + ' ' + text + ' ' + fence
+  }
+
+  function output(rows, format, language) {
+    const labels = language==='zh-CN'
+      ? ['任务','截止日期','发件人','发送时间','原始主题','源文件','会话','重复行对应的原序号']
+      : ['Task','Due date','From','Sent','Original subject','Source file','Thread','Duplicate of source row']
+    const data = rows.filter(r => r.checked).map(r =>
+      [r.title,r.due,r.from,r.sent,r.subject,r.name,String(r.thread || ''),String(r.duplicate || '')])
+    if (format==='csv') return '\ufeff'+[labels,...data].map(row => row.map(cell).join(',')).join('\r\n')+'\r\n'
+    return data.map(row => {
+      const meta = row.slice(1).map((value,i) => value ? '  - '+labels[i+1]+'  '+literal(value) : '').filter(Boolean)
+      return ['- [ ] '+literal(row[0]), ...meta].join('\n')
+    }).join('\n\n')+'\n'
+  }
+  return {parse,read,index,output}
+})()
+
+if (typeof module !== 'undefined') module.exports = Mail
+</script>
+<script>
+const messages = {
+  "en": {
+    "import": "Choose .eml files",
+    "drop": "or drop them anywhere",
+    "inbox": "Inbox",
+    "search": "Search mail headers and filenames",
+    "local": "Offline  ·  Headers only",
+    "route": "Mail to tasks",
+    "help": "Help",
+    "language": "Language",
+    "review": "Review tasks",
+    "sample": "Example batch",
+    "guide": "Edit names and due dates, then export the checked tasks.",
+    "demo": "Try editing these tasks. Your first valid import replaces the examples.",
+    "empty": "Start with your email files",
+    "start": "Choose or drop .eml files to create your list.",
+    "example": "Load examples",
+    "count": "{n} of {total} selected",
+    "batch": "Set due date",
+    "undo": "Undo dates",
+    "clear": "Clear list",
+    "selectAll": "Select all rows, including duplicates",
+    "name": "Task name",
+    "due": "Due date",
+    "source": "Source",
+    "format": "Export format",
+    "preview": "Preview",
+    "save": "Export {format}",
+    "details": "Email headers",
+    "close": "Close",
+    "edit": "Edit task",
+    "batchHint": "This replaces the due dates of {n} checked tasks. You can undo this change.",
+    "removeDates": "Remove dates",
+    "cancel": "Cancel",
+    "apply": "Apply",
+    "warning": "Clear the entire list?",
+    "loss": "All rows and edits will be removed from this window. Your files stay unchanged.",
+    "how": "From email to task list",
+    "one": "Save messages as .eml files in your mail app. Drop them here or choose several files. Later imports add to this list.",
+    "two": "Open a source to see its headers. We keep replies separate and label threads by referenced IDs. Repeated Message-IDs and messages without subjects start unchecked.",
+    "three": "Check the rows you want. Edit each name, set optional due dates and preview the export. Save before closing or refreshing. Only your language preference is stored.",
+    "limits": "Up to 500 messages per list and 256 KiB per header. Dates use the sender’s time zone. Missing or uncertain fields are flagged. The app never opens attachments or renders email bodies.",
+    "security": "CSV protects formula-like values with an apostrophe. Import as text in spreadsheets. Markdown uses literal code spans. Review private details before sharing.",
+    "privacy": "Downloads include sender, subject and filename. Check before sharing.",
+    "caption": "{format} preview",
+    "from": "From",
+    "sent": "Sent",
+    "subject": "Subject",
+    "file": "File",
+    "refs": "Referenced IDs",
+    "unknown": "Unavailable",
+    "noSubject": "No subject",
+    "noSender": "Missing sender",
+    "noDate": "Missing date",
+    "noId": "Missing or invalid ID",
+    "badDate": "Check date or zone",
+    "encoding": "Check encoding",
+    "repeated": "Repeated header",
+    "duplicate": "Duplicate of #{n}",
+    "thread": "Thread {n}",
+    "check": "Include row {n}",
+    "taskLabel": "Task name, row {n}",
+    "dateLabel": "Due date, row {n}",
+    "sourceLabel": "View headers for row {n}",
+    "enter": "Enter a task name",
+    "none": "Check at least one task to export.",
+    "fix": "Check the name or date in row {n}.",
+    "downloaded": "Download requested for {n} tasks. Check your browser’s downloads.",
+    "pending": "Reading file {n} of {total}…",
+    "summary": "Added {n} · Skipped {bad} · Duplicates in list {copies}",
+    "wrong": "Choose an .eml file.",
+    "invalid": "No usable email headers. Save as EML again.",
+    "large": "Headers exceed 256 KiB. Check the file.",
+    "unreadable": "Cannot read this file. Try a local copy.",
+    "full": "List full. Export and clear before importing more.",
+    "storage": "Storage unavailable. Language applies to this tab only.",
+    "noMatch": "No matches. Try a shorter search.",
+    "changed": "Due dates updated for {n} tasks.",
+    "restored": "Previous dates restored.",
+    "unset": "No date",
+    "skipInbox": "Skip inbox",
+    "skipTasks": "Skip to export",
+    "discard": "Close import results",
+    "batchLimit": "Choose up to 500 files at once. This batch was skipped.",
+    "add": "Drop .eml files here",
+    "failed": "Download failed. Retry in a window that allows downloads."
+  },
+  "zh-CN": {
+    "import": "选择 .eml 文件",
+    "drop": "或将文件拖到窗口任意位置",
+    "inbox": "收件索引",
+    "search": "搜索邮件头和文件名",
+    "local": "离线处理 · 仅读邮件头",
+    "route": "邮件批量转待办",
+    "help": "帮助",
+    "language": "语言",
+    "review": "核对待办",
+    "sample": "示例批次",
+    "guide": "修改任务名和截止日期，勾选需要导出的待办。",
+    "demo": "可直接编辑这些待办。首次导入有效邮件时会替换示例。",
+    "empty": "从本地邮件开始",
+    "start": "选择或拖入 .eml 文件，生成待办清单。",
+    "example": "载入示例",
+    "count": "已选 {n} / {total}",
+    "batch": "批量设截止日",
+    "undo": "撤销改期",
+    "clear": "清空清单",
+    "selectAll": "全选所有行，含重复邮件",
+    "name": "任务名称",
+    "due": "截止日期",
+    "source": "来源",
+    "format": "导出格式",
+    "preview": "预览",
+    "save": "导出 {format}",
+    "details": "邮件头详情",
+    "close": "关闭",
+    "edit": "编辑待办",
+    "batchHint": "将替换 {n} 条已选待办的截止日。更改后可以撤销。",
+    "removeDates": "移除日期",
+    "cancel": "取消",
+    "apply": "应用",
+    "warning": "清空整个清单？",
+    "loss": "将移除本窗口的所有待办和编辑记录。原文件不受影响。",
+    "how": "如何从邮件生成待办",
+    "one": "在邮件客户端将邮件另存为 .eml 文件，拖入此处或多选导入。后续导入会追加到清单。",
+    "two": "打开来源查看邮件头。根据引用的 ID 标记会话，每封回复各占一行。重复的 Message-ID 和无主题邮件默认不勾选。",
+    "three": "勾选要导出的行，编辑名称，按需填写截止日并预览。请在关闭或刷新前导出。仅语言偏好保存在本机。",
+    "limits": "清单最多 500 封，单封邮件头最多 256 KiB。发送时间保留发件时区，缺失或不确定的字段会标出。程序不打开附件，也不显示正文。",
+    "security": "CSV 为疑似公式的值加英文单引号，请按文本导入表格。Markdown 用行内代码保留文字。分享前请检查隐私信息。",
+    "privacy": "下载内容含发件人、主题和文件名，分享前请核对。",
+    "caption": "{format} 预览",
+    "from": "发件人",
+    "sent": "发送时间",
+    "subject": "主题",
+    "file": "文件",
+    "refs": "引用的 ID",
+    "unknown": "缺失",
+    "noSubject": "无主题",
+    "noSender": "缺少发件人",
+    "noDate": "缺少发送时间",
+    "noId": "ID 缺失或无效",
+    "badDate": "请核对日期或时区",
+    "encoding": "请核对编码",
+    "repeated": "邮件头字段重复",
+    "duplicate": "与第 {n} 行重复",
+    "thread": "会话 {n}",
+    "check": "勾选第 {n} 行",
+    "taskLabel": "第 {n} 行任务名",
+    "dateLabel": "第 {n} 行截止日",
+    "sourceLabel": "查看第 {n} 行邮件头",
+    "enter": "填写任务名",
+    "none": "请至少勾选一项待办。",
+    "fix": "请检查第 {n} 行的名称或日期。",
+    "downloaded": "已请求下载 {n} 项待办，请在浏览器下载记录中查看。",
+    "pending": "正在读取第 {n} 个文件，共 {total} 个…",
+    "summary": "新增 {n} 封 · 跳过 {bad} 封 · 清单内重复 {copies} 封",
+    "wrong": "请选择 .eml 文件。",
+    "invalid": "邮件头无效，请重新另存为 EML。",
+    "large": "邮件头超过 256 KiB，请检查文件。",
+    "unreadable": "无法读取，请改用本机副本。",
+    "full": "已达上限，请先导出并清空再导入。",
+    "storage": "无法保存偏好，语言仅在当前标签页生效。",
+    "noMatch": "没有匹配的邮件，请缩短关键词。",
+    "changed": "已更新 {n} 项待办的截止日。",
+    "restored": "已恢复之前的日期。",
+    "unset": "未设置",
+    "skipInbox": "跳过收件索引",
+    "skipTasks": "跳至导出区",
+    "discard": "关闭导入结果",
+    "batchLimit": "一次最多选择 500 个文件。本批次未导入。",
+    "add": "松开鼠标导入 .eml 文件",
+    "failed": "下载失败，请在允许下载的窗口中重试。"
+  }
+}
+;(() => {
+  'use strict'
+  const by = id => document.getElementById(id)
+  const key = 'LXMailKnotter.language'
+  let lang = 'en', format = 'csv', sample = false, busy = false, storage = true
+  let rows = [], history = null, report = null, progress = null, note = null, active = -1
+  const nodes = []
+  try { if (localStorage.getItem(key)==='zh-CN') lang='zh-CN' } catch { storage=false }
+  const t = (id, values={}) => messages[lang][id].replace(/\{(\w+)\}/g,(_,name)=>values[name])
+  const tag = (el,label) => {
+    el.setAttribute('aria-label',label)
+    el.title = label
+  }
+  function make(name,cls,text) {
+    const node = document.createElement(name)
+    if (cls) node.className = cls
+    if (text!==undefined) node.textContent = text
+    return node
+  }
+  function icon(name) {
+    const ns = 'http://www.w3.org/2000/svg'
+    const svg = document.createElementNS(ns,'svg')
+    svg.classList.add('ico')
+    svg.setAttribute('aria-hidden','true')
+    const use = document.createElementNS(ns,'use')
+    use.setAttribute('href','#i-'+name)
+    svg.append(use)
+    return svg
+  }
+  const label = () => format==='csv'?'CSV':'Markdown'
+  const selected = () => rows.filter(r=>r.checked)
+  const out = () => Mail.output(rows,format,lang)
+  const titleOf = row => row.subject || t('noSubject')
+  const sender = row => row.from.replace(/\s*<[^<>]*>$/,'').trim().replace(/^"|"$/g,'') || row.from || t('noSender')
+  const summary = row => [
+    row.duplicate && t('duplicate',{n:row.duplicate}),
+    row.thread && t('thread',{n:row.thread}),
+    ...row.issues.map(issue=>t(issue))
+  ].filter(Boolean)
+  const show = id => by(id).showModal()
+  const close = id => by(id).close()
+  const pressed = (id,state) => by(id).setAttribute('aria-pressed',String(state))
+  const setNote = (id,values) => { note = id ? [id,values] : null; refresh() }
+
+  // Sample headers pass through the same parser and grouping as a file import.
+  function example() {
+    const demo = [
+      ['Design studio','Review the summer catalog','studio','proof',18,''],
+      ['Events team','Confirm workshop dates','events','dates',17,''],
+      ['Print desk','Re: Review the summer catalog','print','reply',17,'proof'],
+      ['Field office','Share the visitor guide','field','guide',16,''],
+      ['Events team','Confirm workshop dates','events','dates',17,''],
+      ['Research group','Send the field notes','research','notes',15,'']
+    ]
+    rows = demo.map(([from,subject,mail,id,day,parent],i) => {
+      const row = Mail.parse(['Subject: '+subject,'From: '+from+' <'+mail+'@example.invalid>',
+        'Date: '+day+' May 2026 10:35:00 +0800','Message-ID: <'+id+'@example.invalid>',
+        parent ? 'In-Reply-To: <'+parent+'@example.invalid>' : ''].join('\r\n'),(i+1)+'-'+id+'.eml')
+      row.due = ['2026-05-21','2026-05-23','','2026-05-28','',''][i]
+      return row
+    })
+    Mail.index(rows)
+    sample = true
+    report = history = note = null
+    render()
+  }
+
+  function drawReport() {
+    const box = by('report')
+    box.replaceChildren()
+    box.hidden = !report && !progress
+    if (progress) {
+      box.textContent = t('pending',progress)
+    } else if (report) {
+      const header = make('div','summary')
+      header.append(make('span','',report.limit ? t('batchLimit') : t('summary',{
+        n:report.n,bad:report.errors.length,copies:rows.filter(r=>r.duplicate).length
+      })))
+      const dismiss = make('button','link',t('close'))
+      tag(dismiss,t('discard'))
+      dismiss.onclick = () => { report=null; drawReport(); by('pick').focus() }
+      header.append(dismiss)
+      box.append(header)
+      if (report.errors.length) {
+        const list = make('ul','errors')
+        list.tabIndex=0
+        for (const {name,code} of report.errors) list.append(make('li','',name+' — '+t(code)))
+        box.append(list)
+      }
+    }
+  }
+
+  async function add(input) {
+    const files = Array.from(input)
+    if (busy || !files.length) return
+    if (files.length>500) {
+      report = {limit:true,errors:[]}
+      drawReport()
+      by('report').scrollIntoView({block:'nearest'})
+      return
+    }
+    busy = true
+    history = note = null
+    refresh()
+    const batch = [], errors = []
+    for (const file of files) {
+      progress = {n:batch.length+errors.length+1,total:files.length}
+      drawReport()
+      try {
+        if ((sample?0:rows.length)+batch.length>=500) throw Error('full')
+        batch.push(await Mail.read(file))
+      } catch (err) {
+        const code = ['invalid','large','wrong','full'].includes(err.message) ? err.message : 'unreadable'
+        errors.push({name:file.name,code})
+      }
+    }
+    if (batch.length) {
+      if (sample) rows = []
+      rows.push(...batch)
+      Mail.index(rows)
+      sample = false
+      by('search').value = ''
+    }
+    progress = null
+    busy = false
+    report = {n:batch.length,errors}
+    render()
+    by('report').scrollIntoView({block:'nearest'})
+  }
+
+  function highlight(i) {
+    if (nodes[active]) {
+      nodes[active].source.removeAttribute('aria-current')
+      nodes[active].line.classList.remove('current')
+    }
+    active = i
+    if (nodes[i]) {
+      nodes[i].source.setAttribute('aria-current','true')
+      nodes[i].line.classList.add('current')
+    }
+  }
+
+  function details(i) {
+    const r = rows[i]
+    highlight(i)
+    const meta = by('meta')
+    meta.replaceChildren()
+    for (const [key,value] of [['file',r.name],['subject',r.subject],['from',r.from],['sent',r.sent||r.date],
+      ['Message-ID',r.id],['refs',r.refs.join(', ')],['inbox',summary(r).join(' · ')]]) {
+      if (!value && (key==='refs' || key==='inbox')) continue
+      meta.append(make('dt','',key==='Message-ID'?key:t(key)),make('dd','',value||t('unknown')))
+    }
+    by('edit').onclick = () => {
+      close('detail')
+      nodes[i].title.focus()
+      nodes[i].title.select()
+    }
+    show('detail')
+  }
+
+  function addSource(r,i) {
+    const source = make('button','source')
+    const words = sender(r).split(/\s+/)
+    const monogram = words.slice(0,2).map(s=>Array.from(s)[0]).join('').toUpperCase()
+    const initials = make('span','avatar tone'+i%5,r.from ? monogram : '?')
+    initials.setAttribute('aria-hidden','true')
+    const body = make('span','mailText')
+    const heading = make('span','mailTop')
+    heading.append(make('strong','',sender(r)),make('span','stamp',r.sent.slice(5,10)))
+    const subject = make('span','subject')
+    if (r.duplicate || r.refs.length) subject.append(icon(r.duplicate?'copy':'thread'))
+    subject.append(make('span','',titleOf(r)))
+    body.append(heading,subject)
+    source.append(initials,body)
+    source.title = [r.name,titleOf(r),r.from,r.sent].join('\n')
+    source.onclick = () => details(i)
+    by('sources').append(source)
+    return source
+  }
+
+  function addLine(r,i) {
+    const n = i+1
+    const line = make('div','task grid')
+    const check = make('input','check')
+    check.type='checkbox'
+    check.checked=r.checked
+    tag(check,t('check',{n}))
+    check.onchange = () => { r.checked=check.checked; setNote(null) }
+    const body = make('div','taskBody')
+    const title = make('input','title')
+    title.value=r.title
+    title.placeholder=t('enter')
+    title.autocomplete='off'
+    title.spellcheck=false
+    tag(title,t('taskLabel',{n}))
+    title.title=r.title || t('enter')
+    title.oninput = () => {
+      r.title=title.value
+      title.title=r.title || t('enter')
+      setNote(null)
+    }
+    const info = make('div','info')
+    info.append(make('span','sender',sender(r)))
+    if (r.sent) info.append(make('span','time',r.sent.slice(0,10)))
+    if (r.thread) info.append(make('span','thread',t('thread',{n:r.thread})))
+    if (r.duplicate) info.append(make('span','warn',t('duplicate',{n:r.duplicate})))
+    if (r.issues.length) info.append(make('span','warn',r.issues.map(issue=>t(issue)).join(' · ')))
+    body.append(title,info)
+    const date = make('input','date')
+    date.type='date'
+    date.max='9999-12-31'
+    date.value=r.due
+    tag(date,t('dateLabel',{n}))
+    date.oninput = () => { r.due=date.value; history=null; setNote(null) }
+    const detail = make('button','detail')
+    detail.append(icon('mail'))
+    tag(detail,t('sourceLabel',{n}))
+    detail.onclick=()=>details(i)
+    const box = make('div','dateBox')
+    const hint = make('span','dateHint',t('unset'))
+    hint.setAttribute('aria-hidden','true')
+    box.append(date,hint)
+    line.append(check,body,box,detail)
+    line.onfocusin = () => highlight(i)
+    by('rows').append(line)
+    nodes.push({source:addSource(r,i),line,check,title,date,hint})
+  }
+
+  function filter() {
+    const term = by('search').value.trim().toLowerCase()
+    let shown = 0
+    rows.forEach((r,i)=>{
+      const ok = !term || [r.from,r.subject,r.name,r.sent].join('\n').toLowerCase().includes(term)
+      nodes[i].source.hidden=!ok
+      if (ok) shown++
+    })
+    by('nmail').textContent=term ? shown+' / '+rows.length : rows.length
+    by('noMatch').hidden=!!shown || !term
+  }
+
+  function refresh() {
+    const n = selected().length
+    let invalid = -1
+    rows.forEach((r,i)=>{
+      const el = nodes[i]
+      const bad = r.checked && (!r.title.trim() || !el.date.validity.valid)
+      el.title.setAttribute('aria-invalid',String(r.checked && !r.title.trim()))
+      el.line.classList.toggle('off',!r.checked)
+      el.check.checked=r.checked
+      el.hint.hidden=!!r.due || !el.date.validity.valid
+      if (bad && invalid<0) invalid=i
+    })
+    by('all').checked=n>0 && n===rows.length
+    by('all').indeterminate=n>0 && n<rows.length
+    by('count').textContent=t('count',{n,total:rows.length})
+    by('batch').disabled=busy || !n
+    by('save').disabled=by('preview').disabled=busy || !n || invalid>=0
+    for (const id of ['pick','clear','example','all']) by(id).disabled=busy
+    by('sheet').inert=busy
+    by('undo').hidden=!history
+    pressed('csv',format==='csv')
+    pressed('md',format==='md')
+    by('exportLabel').textContent=by('download').textContent=t('save',{format:label()})
+    const message = invalid>=0 ? t('fix',{n:invalid+1}) : !n ? t('none') : note ? t(...note) : ''
+    by('notice').textContent = [message,!storage?t('storage'):''].filter(Boolean).join(' ')
+    by('notice').classList.toggle('problem',invalid>=0)
+  }
+
+  function render() {
+    document.documentElement.lang=lang
+    document.title='LXMailKnotter · '+t('route')
+    document.querySelectorAll('[data-t]').forEach(el=>{ el.textContent=t(el.dataset.t) })
+    document.querySelectorAll('[data-label]').forEach(el=>tag(el,t(el.dataset.label)))
+    pressed('en',lang==='en')
+    pressed('zh',lang==='zh-CN')
+    by('search').placeholder=t('search')
+    by('guide').textContent=t(sample?'demo':'guide')
+    by('sample').hidden=!sample
+    by('sheet').hidden=!rows.length
+    by('empty').hidden=!!rows.length
+    by('rows').replaceChildren()
+    by('sources').replaceChildren()
+    nodes.length=0
+    rows.forEach(addLine)
+    const msg = make('p','noMatch',t('noMatch'))
+    msg.id='noMatch'
+    by('sources').append(msg)
+    highlight(active>=0 && active<rows.length ? active : 0)
+    filter()
+    drawReport()
+    refresh()
+  }
+
+  function language(choice) {
+    const positions = ['sources','board'].map(id => document.querySelector('#'+id+',.'+id))
+    const scroll = positions.map(e=>e.scrollTop)
+    lang=choice
+    try { localStorage.setItem(key,lang); storage=true } catch { storage=false }
+    render()
+    positions.forEach((el,i)=>{ el.scrollTop=scroll[i] })
+  }
+
+  function schedule(value) {
+    history=selected().map(r=>[r,r.due])
+    for (const [r] of history) r.due=value
+    nodes.forEach(({date},i)=> { date.value=rows[i].due })
+    close('schedule')
+    setNote('changed',{n:history.length})
+  }
+  function download() {
+    if (by('save').disabled) return
+    try {
+      const type = format==='csv'?'text/csv':'text/markdown'
+      const url = URL.createObjectURL(new Blob([out()],{type:type+';charset=utf-8'}))
+      const link = make('a')
+      link.href=url
+      link.download='LXMailKnotter-tasks.'+format
+      document.body.append(link)
+      link.click()
+      link.remove()
+      setTimeout(()=>URL.revokeObjectURL(url),15000)
+      setNote('downloaded',{n:selected().length})
+    } catch { setNote('failed') }
+  }
+  by('en').onclick=()=>language('en')
+  by('skipInbox').onclick=()=>by('help').focus()
+  by('skipTasks').onclick=()=>by('csv').focus()
+  by('zh').onclick=()=>language('zh-CN')
+  by('help').onclick=()=>show('about')
+  by('example').onclick=example
+  by('clear').onclick=()=>show('confirmBox')
+  by('confirm').onclick=()=>{
+    close('confirmBox')
+    rows=[]
+    history=report=note=null
+    sample=false
+    by('search').value=''
+    render()
+    by('pick').focus()
+  }
+  document.querySelectorAll('.close').forEach(el=>{el.onclick=()=>el.closest('dialog').close()})
+  by('pick').onclick=()=>by('files').click()
+  by('files').onchange=e=>{ add(e.target.files); e.target.value='' }
+  window.ondragover=e=>{
+    e.preventDefault()
+    if (!busy && !document.querySelector('dialog[open]') && e.dataTransfer.types.includes('Files')) {
+      document.body.classList.add('drag')
+      document.body.dataset.drop=t('add')
+    }
+  }
+  window.ondragleave=e=>{ if (!e.relatedTarget) document.body.classList.remove('drag') }
+  window.ondrop=e=>{
+    e.preventDefault()
+    document.body.classList.remove('drag')
+    if (!document.querySelector('dialog[open]')) add(e.dataTransfer.files)
+  }
+  by('find').onclick=()=>{
+    const s = by('search')
+    s.hidden=!s.hidden
+    by('find').setAttribute('aria-expanded',String(!s.hidden))
+    if (s.hidden) {s.value='';filter()} else s.focus()
+  }
+  by('search').oninput=filter
+  by('all').onchange=()=>{
+    rows.forEach(r=>{r.checked=by('all').checked})
+    setNote(null)
+  }
+  by('batch').onclick=()=>{
+    by('batchHint').textContent=t('batchHint',{n:selected().length})
+    by('bulkDate').value=''
+    by('apply').disabled=true
+    show('schedule')
+  }
+  by('bulkDate').oninput=e=>{by('apply').disabled=!e.target.value || !e.target.validity.valid}
+  by('apply').onclick=()=>schedule(by('bulkDate').value)
+  by('removeDates').onclick=()=>schedule('')
+  by('undo').onclick=()=>{
+    for (const [r,value] of history) r.due=value
+    history=null
+    nodes.forEach(({date},i)=>{date.value=rows[i].due})
+    by('batch').focus()
+    setNote('restored')
+  }
+  for (const f of ['md','csv']) by(f).onclick=()=>{format=f;setNote(null)}
+  by('preview').onclick=()=>{
+    by('caption').textContent=t('caption',{format:label()})
+    by('content').textContent=out()
+    show('view')
+  }
+  by('view').onclose=()=>{by('content').textContent=''}
+  by('detail').onclose=()=>by('meta').replaceChildren()
+  by('save').onclick=download
+  by('download').onclick=()=>{ close('view'); download() }
+  example()
+})()
+</script>
+</body>
+</html>

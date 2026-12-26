@@ -1,0 +1,1134 @@
+<!doctype html>
+<!-- LXEntrySieve 0.1.0
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-a91fGuO3M6aM6s9LpiHbx8I/l76MGeOx6n3/bMttwNI='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXEntrySieve</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzZWEiIHgyPSIuOCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMxMjY1OGIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDQyNTAiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNzZWEpIi8+CiAgPHBhdGggZD0iTTIwIDEzaDI1YTQgNCAwIDAgMSA0IDR2MzBhNCA0IDAgMCAxLTQgNEgyMGE1IDUgMCAwIDEtNS01VjE4YTUgNSAwIDAgMSA1LTVaIiBmaWxsPSIjZWRmY2Y4Ii8+CiAgPHBhdGggZD0iTTE2IDE5djI2TTIyIDE0djM2IiBzdHJva2U9IiM1N2Q5YmMiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0yOSAyMmgxM00yOSAyOWg5TTI5IDM2aDUiIHN0cm9rZT0iIzAwNjA2YSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8Y2lyY2xlIGN4PSI0NiIgY3k9IjQ0IiByPSIxMyIgZmlsbD0iIzY1ZWJjNSIgc3Ryb2tlPSIjMDA0YzU4IiBzdHJva2Utd2lkdGg9IjIiLz4KICA8cGF0aCBkPSJtNDAgNDQgNCA0IDgtOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDY0NTU1IiBzdHJva2Utd2lkdGg9IjMuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPg==">
+<style>
+*{box-sizing:border-box}
+:root{
+  --ink:#133444;--sub:#516977;--sea:#006d69;--deep:#005750;--line:#d8e5e7;--pale:#ebf8f5;--red:#9f341c;
+  font:15px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);background:#f0f6f7;scroll-padding-block:86px 92px;
+}
+body{margin:0;min-height:100vh;background:linear-gradient(130deg,#e6f4f1,transparent 38%),linear-gradient(215deg,#e4eff9,transparent 35%)}
+::selection{background:#a4ecde;color:#003943}
+button,select,input{font:inherit;color:inherit;accent-color:var(--sea)}
+button,select{border:1px solid transparent;background:none;border-radius:8px;padding:7px 12px;min-height:36px;max-width:100%;font-size:14px;font-weight:600;cursor:pointer}
+button{display:inline-flex;gap:8px;align-items:center;justify-content:center;line-height:1.35}
+button:hover:not(:disabled),button.over{background:#e0f3ef;color:var(--deep)}
+button:disabled,input:disabled{cursor:default}
+button:disabled{color:#63757a}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #1864b1;outline-offset:2px}
+input[type=checkbox]{width:18px;height:18px;cursor:pointer;margin:0;vertical-align:middle}
+:disabled[type=checkbox]{cursor:default}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1,h2,h3{line-height:1.25;font-weight:650}
+h1{font-size:32px;letter-spacing:-.03em}
+h2{font-size:19px;letter-spacing:-.018em}
+h3{font-size:15px}
+p,small{color:var(--sub)}
+small{font-size:13px;display:block;font-weight:400}
+bdi,td,p,dd,dt,strong,small,label,.amount,.bad,.selection,#error,.detail,.modalBody{overflow-wrap:anywhere;min-width:0}
+.glyph{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1440px;width:94%;margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar,.brand,.language,.heading,.intro,.tools,#offline,.reviewTitle,#output,.selection,.modalBottom,.modalTop,.check,.tip,.warning,.filename{display:flex;align-items:center}
+.bar{height:68px;gap:20px}
+.brand{gap:11px;font-size:20px;letter-spacing:-.025em;font-weight:700}
+.brand svg{display:block;width:39px}
+#offline{color:var(--sea);gap:6px;font-size:13px;font-weight:600;border-left:1px solid var(--line);padding-left:20px}
+#help{margin-left:auto}
+.language{border-radius:10px;padding:3px;background:#edf3f5}
+.language button{min-height:31px;font-size:13px;padding:6px 13px;color:var(--sub)}
+.language button[aria-pressed=true]{color:var(--deep);background:white;box-shadow:0 1px 4px #13405226}
+.intro{margin:24px 0 22px;justify-content:space-between;gap:16px}
+.heading{gap:14px}
+.sample{display:inline-block;font-size:12px;font-weight:650;color:#115687;background:#e2f1ff;border:1px solid #b7d9f3;border-radius:6px;padding:4px 9px}
+.intro p{margin-top:7px}
+.tools{gap:7px;flex-shrink:0}
+.tools button{font-weight:550;color:#34505d}
+.tools #clear,.modalBottom button:not(.primary){background:white;border-color:#c6d8db}
+.tools #clear:hover:not(:disabled){color:var(--red);border-color:#b3715a}
+.workspace{display:grid;grid-template-columns:clamp(276px,23%,324px) minmax(0,1fr);gap:24px;align-items:start;padding-bottom:36px}
+aside,.ledger,.book,.file,.filename>div{min-width:0}
+.sourceBox,.book{background:#fff;border-radius:16px;box-shadow:0 5px 24px #1236400a,0 1px 2px #14334312}
+.sourceBox{padding:22px}
+.sourceBox h2{display:flex;align-items:center;gap:10px;margin-bottom:23px}
+.sourceBox h2 svg{color:var(--sea);width:21px;height:21px}
+.source+.source{margin-top:21px;padding-top:19px;border-top:1px solid var(--line)}
+.drop{width:100%;min-height:60px;margin-top:12px;border:1.5px dashed #67a59f;background:#f1fbf8;color:var(--sea);border-radius:10px}
+.old .drop{border-color:#86a7be;background:#f4f9fd;color:#275779}
+.drop:where(:hover,.over){border-color:var(--deep);border-style:solid}
+.source p,.tip{font-size:13px;line-height:1.55;margin-top:13px}
+.tip{align-items:flex-start;gap:8px;margin:18px 12px}
+.tip .glyph{margin-top:1px}
+.file{margin-top:18px}
+.file+.file{border-top:1px solid var(--line);padding-top:14px}
+.filename{gap:9px;font-size:14px;font-weight:600}
+.filename>.glyph{width:26px;height:26px;color:var(--sea);stroke-width:1.55}
+.old .filename>.glyph{color:#33668d}
+.filename small{margin-top:2px}
+.square{padding:5px;min-height:32px;min-width:30px;flex-shrink:0;color:#57717d}
+.filename .square{margin-left:auto}
+.mapping,.link{color:var(--sea)}
+.mapping{margin-top:10px;padding:6px 10px;background:#eff6f6;min-height:34px;font-size:13px}
+.file .mapping{margin-left:34px}
+.mapping svg,.link svg{width:16px}
+.summary{display:grid;grid-template-columns:1.32fr 1fr 1fr;align-items:center;position:relative;isolation:isolate;color:white;
+  background:linear-gradient(114deg,#103d5a,#075367 50%,#00685f);padding:21px 30px;border-radius:16px;overflow:hidden}
+.summary>div{min-width:0}
+.waves{position:absolute;pointer-events:none;right:-4%;bottom:-10px;z-index:-1;width:48%;fill:none;stroke:#5ce7c7;stroke-width:1.15;opacity:.23}
+.summary span{display:flex;align-items:center;gap:7px;font-size:14px;color:#e1f9fc;font-weight:500;overflow-wrap:anywhere}
+.summary strong{display:block;font-size:24px;letter-spacing:-.02em;margin-top:6px;font-weight:600;line-height:1.24}
+.total{padding-right:12px}
+.total strong{font-size:32px;margin:3px 0 4px}
+.summary small{color:#c4e4eb}
+.subtotal{border-left:1px solid #ffffff4a;padding:4px 10px 4px clamp(16px,3vw,50px)}
+.subtotal .glyph{color:#80f8d3}
+.subtotal:last-child .glyph{color:#ffcda8}
+.book{margin-top:18px}
+.reviewTitle{padding:16px 24px 6px;justify-content:space-between}
+#filters{display:flex;flex-wrap:wrap;gap:5px;padding:0 18px 12px}
+#filters button{font-size:13px;padding:5px 10px;min-height:32px;color:#49616f;gap:6px}
+#filters [aria-pressed=true]{background:#d9f4ee;color:var(--deep)}
+#filters span{font-size:12px}
+table{table-layout:fixed;width:100%;border-spacing:0;border-collapse:collapse;text-align:left;font-size:14px}
+col:first-child{width:6%}col:nth-child(3){width:18%}col:nth-child(4){width:19%}col:nth-child(5){width:21%}col:last-child{width:5%}
+th,td{padding:6px 8px;border-block:1px solid #e1ebed}
+th{background:#f4f8fa;font-size:13px;color:#476473;font-weight:600;padding-block:10px}
+td:first-child{text-align:center}
+td:last-child{padding-inline:0}
+td.amount,th.amount{text-align:right;padding-right:clamp(16px,3vw,54px)}
+td.amount{font-size:15px;font-weight:650}
+.positive{color:#007357}
+.date{color:#3c5968}
+.inspect{display:block;text-align:left;padding:1px 0;min-height:38px;font-weight:600;border-radius:3px}
+.inspect:hover:not(:disabled){color:var(--sea);background:transparent;text-decoration:underline}
+.inspect small{margin-top:3px;font-size:12px}
+tr.marked{background:#ecfaf6}
+tbody tr:hover{background:#f1f8fa}
+tbody tr.marked:hover{background:#e1f5ef}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.tag{max-width:100%;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;line-height:1.35;padding:5px 9px;border-radius:6px;vertical-align:middle}
+.tag .glyph{width:15px;height:15px;stroke-width:2}
+.match{color:#894700;background:#fff1d6}
+.transfer{color:#215997;background:#e7f1ff}
+.refund{color:#713f93;background:#f4eafb}
+.ready{color:#066451;background:#e4f7f0}
+.issue,.warning,#error{background:#fff0e9;color:var(--red)}
+.bad{color:var(--red)}
+.warning,#error{border-radius:9px;padding:12px 18px;font-size:14px}
+.warning{gap:12px;margin-top:16px}
+#error{margin-bottom:14px}
+#output{padding:15px 24px;justify-content:space-between;gap:10px;background:#fafeff;border-radius:0 0 16px 16px;flex-wrap:wrap;border-top:1px solid #cfdee1;position:sticky;bottom:0;box-shadow:0 -5px 10px #23485908}
+#output small{width:100%}
+.selection{gap:10px;font-size:14px;flex-wrap:wrap}
+.selection span{display:inline-block;color:var(--sub);margin-left:20px}
+.selection b{margin-left:5px;color:var(--ink)}
+.primary{color:white;background:var(--sea);padding:10px 20px;min-height:41px}
+.primary:hover:not(:disabled){color:white;background:#004e4d}
+.primary:disabled{background:#dce9eb;color:#4d6872}
+.empty{text-align:center;padding:34px}
+.empty svg{width:34px;height:34px;color:var(--sea);margin-bottom:10px}
+#pages:not(:empty){display:flex;align-items:center;justify-content:center;padding:10px;gap:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#progress:not(:empty){position:fixed;left:50%;top:90px;transform:translateX(-50%);background:var(--ink);color:white;padding:12px;border-radius:10px;z-index:6}
+dialog{width:min(568px,94%);max-height:92vh;margin:auto;padding:0;overflow:auto;border:0;border-radius:16px;color:var(--ink);box-shadow:0 15px 48px #00000029;scroll-padding-block:80px}
+dialog::backdrop{background:#08253470}
+dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.modalBody{overflow-y:auto;scroll-padding-block:16px;overscroll-behavior:contain}
+.modalTop .language{margin-left:auto}
+#filters [data-filter=old]{margin-left:auto}
+#filters [data-filter=old][aria-pressed=true]{background:#e2effe;color:#134f80}
+td>.glyph{color:var(--sub)}
+.modalTop,.modalBottom{background:#fff;position:sticky;z-index:2;gap:12px}
+.modalTop{top:0;justify-content:space-between;padding:18px 24px 12px;border-bottom:1px solid var(--line)}
+.modalTop h2{font-size:21px}
+.modalBottom{bottom:0;justify-content:flex-end;padding:14px 24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.modalBody{padding:20px 24px;font-size:14px}
+.modalBody p{margin:6px 0 12px;line-height:1.55}
+.modalBody h3{margin-top:18px;font-size:16px}
+.modalBody h3:first-child{margin-top:0}
+.detail,#mapPreview{background:#edf8f7;padding:16px;border-radius:10px}
+.detail h3{font-size:21px;margin:8px 0}
+.detail p:last-child,#mapPreview p{margin-bottom:0}
+ul{padding:0;list-style:none}
+li{display:grid;grid-template-columns:2fr 1fr;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}
+li b{text-align:right}
+li small{grid-column:1/-1}
+dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:8px 16px}
+dt{color:var(--sub)}
+dd{white-space:pre-wrap}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:13px 18px}
+label{display:block;font-size:14px;font-weight:600}
+select{font-weight:400;background:#fff;border-color:#9fb7bf;width:100%;margin-top:5px;padding:6px 8px}
+.check{gap:10px;margin:16px 0 8px;font-weight:500}
+.check input{flex-shrink:0}
+@media(max-width:1160px){
+ .wrap{width:96%}.workspace{grid-template-columns:248px minmax(0,1fr);gap:16px}
+ .sourceBox{padding:18px 15px}.summary{padding:18px 20px}
+ .subtotal{padding-left:18px}.summary strong{font-size:21px}.total strong{font-size:27px}
+ #filters{gap:1px;padding-inline:9px}#filters button{padding-inline:6px;gap:4px}
+ .intro{margin:19px 0}.intro p{font-size:14px}.tools button{font-size:13px;padding:6px}
+ td,th{padding-inline:4px}td.amount,th.amount{padding-right:14px}
+ col:nth-child(3){width:16%}col:nth-child(4){width:17%}col:nth-child(5){width:23%}col:last-child{width:6%}
+ .tag{padding:4px 6px;gap:4px}
+ #output{padding:12px 16px}.selection span{margin-left:10px}
+ .reviewTitle{padding-inline:16px}
+}
+@media(max-width:930px){
+ .workspace{display:flex;flex-direction:column}.workspace>*{width:100%}
+ .sourceBox{display:grid;grid-template-columns:1fr 1fr;gap:14px 25px;padding:16px 20px}
+ .source{min-width:0}.source+.source{margin:0;padding:0;border:0}
+ .sourceBox h2{grid-column:1/-1;margin:0}.drop{min-height:40px;margin-top:7px}
+ .file{margin-top:10px}.tip{margin:10px 0 0}.source p{margin-top:7px}
+ #offline{display:none}.bar{gap:8px;height:56px}
+ .intro{align-items:start}.tools{flex-direction:column;gap:0;align-items:flex-end}h1{font-size:26px}
+ .summary{padding:14px 20px}.book{margin-top:12px}
+}
+@media(max-width:760px){
+ .wrap{width:95%}.selection>div span{display:block;margin-left:0}
+ .brand{font-size:18px;gap:7px}.brand svg{width:33px}
+ .intro p{max-width:52ch}.language button{padding-inline:9px}
+ td,th,.inspect{font-size:13px}.inspect small,.tag{font-size:12px}
+ #output{padding:9px 14px}
+}
+@media(max-height:600px){
+ .modalTop,.modalBottom{padding-block:9px}
+ #output{position:static}
+ .modalBody{padding-block:12px}
+ .form{gap:10px 16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ button{transition:color .14s,background-color .14s,border-color .14s}
+ dialog[open]{animation:appear .16s ease-out}
+ @keyframes appear{from{transform:translateY(5px)}}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><linearGradient id="sea" x2=".8" y2="1"><stop stop-color="#12658b"/><stop offset="1" stop-color="#004250"/></linearGradient></defs>
+  <rect width="64" height="64" rx="16" fill="url(#sea)"/>
+  <path d="M20 13h25a4 4 0 0 1 4 4v30a4 4 0 0 1-4 4H20a5 5 0 0 1-5-5V18a5 5 0 0 1 5-5Z" fill="#edfcf8"/>
+  <path d="M16 19v26M22 14v36" stroke="#57d9bc" stroke-width="3"/>
+  <path d="M29 22h13M29 29h9M29 36h5" stroke="#00606a" stroke-linecap="round" stroke-width="3"/>
+  <circle cx="46" cy="44" r="13" fill="#65ebc5" stroke="#004c58" stroke-width="2"/>
+  <path d="m40 44 4 4 8-9" fill="none" stroke="#064555" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>LXEntrySieve</div>
+<span id="offline"></span>
+<button id="help"></button>
+<div class="language"><button lang="en" id="en">English</button><button lang="zh-CN" id="zh">简体中文</button></div>
+</div></header>
+<main class="wrap" aria-busy="false"></main>
+<dialog aria-labelledby="modalTitle"></dialog>
+<input id="newFiles" type="file" accept=".csv,.tsv,text/csv" multiple hidden>
+<input id="oldFiles" type="file" accept=".csv,.tsv,text/csv" multiple hidden>
+<script>'use strict';
+
+const Ledger = (() => {
+  const fields = {
+    date: ['date','transactiondate','posteddate','交易日期','日期','记账日期','时间','交易时间'],
+    amount: ['amount','valueamount','金额','交易金额','金额(元)','金额（元）','发生额'],
+    flow: ['direction','flow','type','收支','方向','收支方向','收/支','交易类型'],
+    label: ['description','memo','name','note','payee','merchant','备注','说明','摘要','交易对方','商户','商品'],
+    account: ['account','wallet','账户','账号','账户名','支付方式'],
+    currency: ['currency','currencycode','币别','币种','货币']
+  };
+
+  function parse(text) {
+    if (text.includes('\0')) throw Error('syntax');
+    text = text.replace(/^\uFEFF/, '');
+    // Only count separators outside quotes in the header.
+    const counts = new Map([[',',0],[';',0],['\t',0]]);
+    let quoted = false;
+    for (const c of text.trimStart()) {
+      if (c === '"') quoted = !quoted;
+      if (quoted) continue;
+      if (/[\n\r]/.test(c)) break;
+      if (counts.has(c)) counts.set(c,counts.get(c)+1);
+    }
+    const sep = [...counts].sort((a,b)=>b[1]-a[1])[0][0];
+    const rows = [];
+    let row = [], cell = '', closed = false, used = false;
+    quoted = false;
+    function endCell() {
+      if (row.length >= 80 || cell.length > 8192) throw Error('limit');
+      row.push(cell);
+      cell = '';
+      closed = false;
+    }
+    for (let i=0;i<=text.length;i++) {
+      const c = text[i] ?? '\n';
+      if (quoted) {
+        if (c !== '"') cell += c;
+        else if (text[i+1] === '"') { cell += '"'; i++; }
+        else { quoted = false; closed = true; }
+      } else if (c === '\n' || c === '\r') {
+        if (used) {
+          endCell();
+          rows.push(row);
+          if (rows.length > 10001) throw Error('limit');
+          row = [];
+          used = false;
+        }
+      } else {
+        used = true;
+        if (c === sep) endCell();
+        else if (closed) throw Error('syntax');
+        else if (c === '"' && !cell) quoted = true;
+        else if (c === '"') throw Error('syntax');
+        else cell += c;
+      }
+    }
+    if (quoted) throw Error('syntax');
+    return rows;
+  }
+
+  function source(id,name,role,text) {
+    const [head,...data] = parse(text);
+    if (!head || !data.length) throw Error('empty');
+    const headers = head.map(c=>c.trim().toLowerCase().replace(/[\s_-]/g,''));
+    const map = {};
+    for (const [key,aliases] of Object.entries(fields)) {
+      const indices = headers.flatMap((h,i)=>aliases.includes(h)?[i]:[]);
+      map[key] = indices.length === 1 ? indices[0] : -1;
+    }
+    // A normalized copy includes an empty currency column for an unlabeled batch.
+    if (map.currency>=0 && data.every(row=>!row[map.currency]?.trim())) map.currency=-1;
+    return {id,name,role,head,data,map,decimal:'.',order:'auto',refundIn:false};
+  }
+
+  const scale = 100000000n;
+  function amount(s, decimal='.') {
+    let value = s.trim();
+    const neg = value.startsWith('-') || value.startsWith('(');
+    if (/^\(.+\)$/.test(value)) value = value.slice(1,-1);
+    else value = value.replace(/^[+-]/,'');
+    if (decimal === ',') value = value.replace(/[.,]/g,c=>c===','?'.':',');
+    // A lone thousands separator can also be a decimal mark. Reject that case.
+    if (/^\d{1,3}(,\d{3})+\.\d{1,8}$/.test(value)) value = value.replaceAll(',','');
+    if (!/^\d{1,24}(\.\d{1,8})?$/.test(value)) return null;
+    const [whole,fraction=''] = value.split('.');
+    const n = BigInt(whole)*scale + BigInt(fraction.padEnd(8,'0'));
+    return neg ? -n : n;
+  }
+  const abs = n=>n<0n?-n:n;
+  function money(n) {
+    const p=abs(n);
+    const tail = String(p%scale).padStart(8,'0').replace(/0+$/,'').padEnd(2,'0');
+    return (n<0n?'-':'') + (p/scale) + '.' + tail;
+  }
+
+  function date(raw, order='auto') {
+    const s = raw.trim();
+    let y,m,d;
+    const iso = /^(\d{4})([-./])(\d{1,2})\2(\d{1,2})$/.exec(s);
+    if (iso) [,y,,m,d] = iso;
+    else {
+      const match = /^(\d{1,2})([-./])(\d{1,2})\2(\d{4})$/.exec(s);
+      if (!match) return 'badDate';
+      const [,a,,b,year]=match;
+      y=year;
+      if (order==='auto' && +a>0 && +b>0 && +a<=12 && +b<=12 && +a!==+b) return 'ambiguous';
+      [d,m] = order==='dmy' || (order==='auto' && +a>12) ? [a,b] : [b,a];
+    }
+    if (+y<1000 || +m<1 || +m>12 || +d<1 || +d>new Date(Date.UTC(+y,+m,0)).getUTCDate()) return 'badDate';
+    return [y,m.padStart(2,'0'),d.padStart(2,'0')].join('-');
+  }
+
+  function normalize(src,raw,index) {
+    const {map} = src;
+    const read = key=>raw[map[key]] ?? '';
+    const r = {src,raw,id:src.id+'-'+index,record:index+2,label:read('label'),account:read('account'),
+      unit:read('currency').trim().toUpperCase(),rawDate:read('date'),rawAmount:read('amount'),
+      flags:[],peers:[],peerCount:0,error:null};
+    const fail = error=>Object.assign(r,{error});
+    if (map.date<0 || map.amount<0) return fail('missing');
+    const mapped=Object.values(map).filter(i=>i>=0);
+    if (new Set(mapped).size!==mapped.length) return fail('reused');
+    if (raw.length!==src.head.length) return fail('width');
+    if (map.currency>=0 && !r.unit) return fail('currencyMissing');
+    const day=date(r.rawDate,src.order);
+    if (day==='ambiguous' || day==='badDate') return fail(day);
+    r.day = day;
+    let n=amount(r.rawAmount,src.decimal);
+    if (n===null) return fail('badAmount');
+    const flow=read('flow').trim().toLowerCase();
+    const refund=/^(refund|refunded|退款|退货|退回)$/.test(flow);
+    const transfer=/^(transfer|转账|划转)$/.test(flow);
+    if (map.flow>=0) {
+      if (/^(out|outflow|debit|expense|payment|withdrawal|支出|出|付款|转出|transfer out)$/.test(flow)) n=-abs(n);
+      else if (/^(in|inflow|credit|income|deposit|收入|入|收款|转入|transfer in)$/.test(flow)) {
+        if (n<0n) return fail('conflict');
+      } else if (refund) {
+        if (src.refundIn) n=abs(n);
+      } else if (!transfer && !(flow==='zero' && n===0n)) return fail('badFlow');
+    }
+    r.n=n;
+    if (refund || /refund|退款|退货|退回/i.test(r.label)) r.flags.push('refund');
+    if (transfer || /transfer|转账|转入|转出|划转/i.test(flow+' '+r.label)) r.flags.push('transfer');
+    return r;
+  }
+
+  // Signed groups give exact match counts. Store small samples per account
+  // for opposite-sign evidence without building every pair of rows.
+  function review(sources) {
+    const rows=sources.flatMap(src=>src.data.map((raw,i)=>normalize(src,raw,i)));
+    const units=new Set(rows.map(r=>r.unit).filter(Boolean));
+    const groups=new Map();
+    const key=(r,n)=>r.day+'/'+n;
+    for (const r of rows) {
+      if (r.error) continue;
+      if (units.size>1) { r.error='mixed'; continue; }
+      const k=key(r,r.n);
+      if (!groups.has(k)) groups.set(k,{all:[],byAccount:new Map(),named:0});
+      const group=groups.get(k);
+      group.all.push(r);
+      const a=r.account.trim();
+      if (a) {
+        if (!group.byAccount.has(a)) group.byAccount.set(a,[]);
+        group.byAccount.get(a).push(r);
+        group.named++;
+      }
+    }
+    for (const r of rows) {
+      if (r.error) continue;
+      const same=groups.get(key(r,r.n)).all;
+      const other=groups.get(key(r,-r.n));
+      const account=r.account.trim();
+      const cross=(r.n!==0n && account && other) ? other.named-(other.byAccount.get(account)?.length||0) : 0;
+      if (same.length>1) {
+        r.flags.push('match');
+        r.peerCount+=same.length-1;
+        r.peers=same.slice(0,cross?3:6).filter(p=>p!==r).slice(0,cross?2:5);
+      }
+      if (cross) {
+        if (!r.flags.includes('transfer')) r.flags.push('transfer');
+        r.peerCount+=cross;
+        for (const [a,list] of other.byAccount) {
+          if (a!==account) r.peers.push(...list.slice(0,5-r.peers.length));
+          if (r.peers.length===5) break;
+        }
+      }
+    }
+    return rows;
+  }
+  function included(r,ids) { return r.src.role==='new' && !r.error && (!ids || ids.has(r.id)); }
+  function totals(rows,ids) {
+    const sum = {in:0n,out:0n,net:0n,count:0};
+    for (const r of rows) if (included(r,ids)) {
+      sum[r.n<0n?'out':'in']+=abs(r.n);
+      sum.net+=r.n;
+      sum.count++;
+    }
+    return sum;
+  }
+  function safeText(value) {
+    let s=String(value);
+    if (/^[\s\p{Cf}\p{Cc}]*[=+@\-＝＋＠－]|^[\t\r\n]/u.test(s)) s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+  }
+  function csv(rows,ids) {
+    const chosen=rows.filter(r=>ids?.has(r.id) && included(r,ids));
+    if (!chosen.length) throw Error('noSelection');
+    const lines=['date,amount,direction,description,account,currency,source,record'];
+    for (const r of chosen) {
+      lines.push([r.day,money(r.n),r.n<0n?'out':r.n>0n?'in':'zero',
+        safeText(r.label),safeText(r.account),safeText(r.raw[r.src.map.currency]??''),
+        safeText(r.src.name),r.record].join(','));
+    }
+    return '\uFEFF'+lines.join('\r\n')+'\r\n';
+  }
+  return {source,parse,date,amount,money,review,totals,csv};
+})();
+if (typeof module !== 'undefined') module.exports=Ledger;
+const messages = {
+  "en": {
+    "title": "Import preview",
+    "offline": "Local only",
+    "help": "How to use",
+    "intro": "Check the column mapping, inspect possible matches and select entries to export.",
+    "sample": "Sample data",
+    "clear": "Clear workspace",
+    "demo": "Load sample",
+    "resetDemo": "Reset sample",
+    "files": "Source files",
+    "new": "New statements",
+    "old": "Existing records",
+    "oldHint": "For comparison only. Excluded from totals and downloads.",
+    "add": "Drop CSVs or browse",
+    "map": "Map columns",
+    "remove": "Remove file",
+    "demoHint": "Adding a file replaces the sample.",
+    "realHint": "Files stay in this tab. Reload to clear them.",
+    "oneUnit": "Use one currency per batch.",
+    "rowCount": "{n} rows",
+    "total": "Preview net",
+    "in": "Money in",
+    "out": "Money out",
+    "valid": "{n} valid new entries",
+    "review": "Review entries",
+    "all": "All",
+    "match": "Possible match",
+    "matches": "Matches",
+    "transfer": "Transfer",
+    "transfers": "Transfers",
+    "refund": "Refund",
+    "refunds": "Refunds",
+    "issue": "Check row",
+    "issues": "Issues",
+    "selected": "Selected",
+    "ready": "Ready",
+    "select": "Select",
+    "deselect": "Clear selection",
+    "unselect": "Uncheck entry",
+    "past": "Existing",
+    "date": "Date",
+    "amount": "Amount",
+    "flow": "Direction",
+    "label": "Description",
+    "account": "Account",
+    "currency": "Currency",
+    "status": "Review",
+    "details": "Entry details",
+    "peek": "Inspect",
+    "unnamed": "No description",
+    "row": "Row {n}",
+    "batch": "Select page",
+    "unbatch": "Uncheck page",
+    "net": "Selected net",
+    "export": "Export CSV",
+    "chosen": "{n} selected",
+    "success": "CSV requested for {n} entries. Check your browser’s downloads.",
+    "emptyView": "Add a statement or load the sample to begin.",
+    "none": "No entries match this filter.",
+    "prev": "Previous page",
+    "next": "Next page",
+    "apply": "Apply mapping",
+    "cancel": "Cancel",
+    "close": "Close",
+    "order": "Date order",
+    "auto": "Only unambiguous dates",
+    "dmy": "Day / month / year",
+    "mdy": "Month / day / year",
+    "decimal": "Decimal mark",
+    "dot": "Period (12.34)",
+    "comma": "Comma (12,34)",
+    "sign": "Use amount sign",
+    "skip": "Skip",
+    "choose": "Choose a column",
+    "guideMap": "Match the required fields (*) to your header. A change clears this file’s selection.",
+    "signHelp": "Out is negative. In cannot be negative. Refund and transfer keep their sign unless you change the refund rule below.",
+    "refundIn": "Count rows marked Refund in Direction as inflows",
+    "original": "Original fields",
+    "preview": "Mapped values",
+    "peers": "Related entries · {n}",
+    "limited": "Showing up to five examples.",
+    "whyMatch": "Same date and signed amount. These may be separate purchases.",
+    "whyTransfer": "Transfer wording or equal and opposite amounts across accounts on the same date. Check both sides.",
+    "whyRefund": "Refund wording found. Check the sign against the original amount.",
+    "whyReady": "No rule flagged this entry. Check it against your statement.",
+    "missing": "Map the date and amount columns.",
+    "reused": "Use a different column for each field.",
+    "width": "This row has extra or missing cells. Fix the source copy and reload it.",
+    "badAmount": "Check the decimal mark and use plain numbers with up to 8 decimal places.",
+    "badFlow": "Check the direction or use signed amounts instead.",
+    "badDate": "Use a valid date such as 2026-04-30 without a time.",
+    "conflict": "Negative income conflicts with Direction. Check the original or use the amount sign.",
+    "ambiguous": "Choose day or month first in Map columns.",
+    "mixed": "Multiple currencies found. Separate the files into single-currency batches.",
+    "currencyMissing": "A currency is missing. Check this row and the mapped column.",
+    "invalid": "{n} issues",
+    "fix": "Review the flagged rows in each file. They are excluded from matching, totals and export.",
+    "syntax": "Check quotes and delimiters. Save a UTF-8 CSV and try again.",
+    "empty": "Include a header and at least one data row.",
+    "read": "Could not read this file. Save a local UTF-8 CSV and retry.",
+    "limit": "Split the batch into at most 20 files, 10 MiB and 10,000 rows. Use up to 80 columns and 8,192 characters per cell.",
+    "loading": "Reading files locally…",
+    "failed": "No files added.",
+    "noSelection": "Select valid new entries first.",
+    "downloadFailed": "Browser blocked the download. Check download settings and try again.",
+    "help1": "Add your files",
+    "help1b": "Drop one or more UTF-8 CSVs with a header into New statements. Add existing records separately. Comma, semicolon and tab separators work. A batch must use a single currency, including files without currency labels.",
+    "help2": "Map and compare",
+    "help2b": "Check each file’s mapping. Choose the decimal mark and date order. Year-first dates always work. Use signed amounts or a direction column with In, Out, Income, Expense, Debit, Credit, Refund or Transfer. Open a row to compare the original and any matches.",
+    "help3": "Save a copy",
+    "help3b": "Review flags yourself. No rows are removed automatically. Selection spans filters and pages. Export downloads only selected new entries, with normalized dates, signed amounts and stable English headers. Formula-like text gets a leading apostrophe. Treat CSV as text when opening in a spreadsheet.",
+    "privacy": "No bank connection or uploads. Only language preference is saved when available. Your original files stay unchanged."
+  },
+  "zh-CN": {
+    "title": "账单导入预演",
+    "offline": "仅在本机",
+    "help": "使用帮助",
+    "intro": "核对列映射，查看疑似重复的记录，再勾选要导出的条目。",
+    "sample": "示例数据",
+    "clear": "清空工作区",
+    "demo": "载入示例",
+    "resetDemo": "重置示例",
+    "files": "来源文件",
+    "new": "新账单",
+    "old": "已有记录",
+    "oldHint": "只用于比对，不计入合计或导出。",
+    "add": "拖入 CSV 或点击选择",
+    "map": "映射列",
+    "remove": "移除此文件",
+    "demoHint": "添加文件后会替换全部示例。",
+    "realHint": "文件仅保留在当前页面，刷新即清空。",
+    "oneUnit": "每批请使用同一币种。",
+    "rowCount": "{n} 行",
+    "total": "预演净额",
+    "in": "流入",
+    "out": "流出",
+    "valid": "{n} 条有效新记录",
+    "review": "核对记录",
+    "all": "全部",
+    "match": "疑似重复",
+    "matches": "重复候选",
+    "transfer": "转账",
+    "transfers": "转账",
+    "refund": "退款",
+    "refunds": "退款",
+    "issue": "需核对",
+    "issues": "异常",
+    "selected": "已选",
+    "ready": "可选",
+    "select": "勾选",
+    "deselect": "取消全部勾选",
+    "unselect": "取消勾选",
+    "past": "已有记录",
+    "date": "日期",
+    "amount": "金额",
+    "flow": "收支方向",
+    "label": "摘要",
+    "account": "账户",
+    "currency": "币种",
+    "status": "核对标记",
+    "details": "记录详情",
+    "peek": "查看",
+    "unnamed": "无摘要",
+    "row": "第 {n} 行",
+    "batch": "勾选本页",
+    "unbatch": "取消本页",
+    "net": "已选净额",
+    "export": "导出 CSV",
+    "chosen": "已选 {n} 条",
+    "success": "已请求下载 {n} 条记录，请在浏览器下载列表中查看。",
+    "emptyView": "添加新账单，或载入示例开始核对。",
+    "none": "当前筛选条件下没有记录。",
+    "prev": "上一页",
+    "next": "下一页",
+    "apply": "应用映射",
+    "cancel": "取消",
+    "close": "关闭",
+    "order": "日期顺序",
+    "auto": "仅接受无歧义日期",
+    "dmy": "日 / 月 / 年",
+    "mdy": "月 / 日 / 年",
+    "decimal": "小数符号",
+    "dot": "点号 (12.34)",
+    "comma": "逗号 (12,34)",
+    "sign": "采用金额正负号",
+    "skip": "忽略",
+    "choose": "请选择列",
+    "guideMap": "将必填项（*）对应到表头。修改映射后，此文件的勾选会清空。",
+    "signHelp": "支出按负值计算，收入不能为负。退款和转账保留原符号，可单独更改退款规则。",
+    "refundIn": "收支方向明确标为退款时，按流入计算",
+    "original": "原始字段",
+    "preview": "映射结果",
+    "peers": "关联记录 · {n} 条",
+    "limited": "最多显示 5 条供比对。",
+    "whyMatch": "日期与有符号金额相同，可能是两笔不同的消费。",
+    "whyTransfer": "文字提到转账，或同日不同账户有等额反向记录。请核对双方。",
+    "whyRefund": "检测到退款字样，请对照原始金额确认正负号。",
+    "whyReady": "规则未标出异常，请与原账单核对。",
+    "missing": "请映射日期和金额列。",
+    "reused": "请为不同字段选择不同的列。",
+    "width": "此行列数与表头不一致，请修正副本后重新载入。",
+    "badAmount": "请检查小数符号，并使用最多 8 位小数的纯数字。",
+    "badFlow": "请核对收支方向，或选择采用金额正负号。",
+    "badDate": "请使用有效日期，例如 2026-04-30，不含时间。",
+    "conflict": "收入与负金额冲突。请核对原始记录，或采用金额正负号。",
+    "ambiguous": "日期有歧义，请在映射列中指定日月顺序。",
+    "mixed": "检测到多种币种，请按币种分批处理。",
+    "currencyMissing": "币种为空，请核对本行和映射列。",
+    "invalid": "{n} 条异常",
+    "fix": "请检查各文件中标记的异常行。这些行不参与比对、合计和导出。",
+    "syntax": "请核对引号和分隔符，另存为 UTF-8 CSV 后重试。",
+    "empty": "请包含表头和至少一行数据。",
+    "read": "无法读取文件，请另存为本机 UTF-8 CSV 后重试。",
+    "limit": "请分批导入。每批最多 20 个文件、10 MiB、10,000 行，每行最多 80 列，每格最多 8,192 个字符。",
+    "loading": "正在本机读取文件…",
+    "failed": "未添加文件。",
+    "noSelection": "请先勾选有效的新记录。",
+    "downloadFailed": "下载请求失败，请核对浏览器下载设置并重试。",
+    "help1": "添加文件",
+    "help1b": "将一个或多个有表头的 UTF-8 CSV 拖入新账单，已有记录请单独添加。支持逗号、分号和制表符。每批必须使用同一币种，未标注币种的文件也一样。",
+    "help2": "映射与核对",
+    "help2b": "请逐个检查文件的列映射、小数符号和日月顺序。年在前的日期始终按年月日读取。可按金额正负号计算，或映射收入、支出、转入、转出、退款、转账等方向。打开记录可核对原文和相关记录。",
+    "help3": "保存副本",
+    "help3b": "请自行核对标记，程序不会自动删除记录。切换筛选和翻页都会保留勾选。仅已选新记录会导出，日期和带符号金额会标准化，表头固定为英文。类似公式的文本会加前置单引号。建议在表格软件中按文本导入。",
+    "privacy": "不连接银行，不上传数据。仅在浏览器允许时记住语言偏好。原文件不会改动。"
+  }
+};
+(() => {
+  const $ = s=>document.querySelector(s);
+  const main=$('main'), dialog=$('dialog');
+  const key='LXEntrySieve.lang';
+  let lang='en';
+  try { if (localStorage.getItem(key)==='zh-CN') lang='zh-CN'; } catch {}
+  const t = (k,n)=>messages[lang][k].replace('{n}',String(n));
+  const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const paths={
+    shield:'M12 2 3.5 6v5q0 7 8.5 11 8.5-4 8.5-11V6Z M8 12l3 3 5-6',
+    help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M9 9a3 3 0 1 1 5 2.2q-2 1-2 2.8 M12 17v.2',
+    reset:'M3 10a9 9 0 1 1 2 8 M3 4v6h6',
+    add:'M12 3v12M7 8l5-5 5 5M3 14v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5',
+    file:'M6 2h8l5 5v15H5V2Z M14 2v6h5 M8 12h8M8 16h8 M11 12v4',
+    match:'M5 16H3V3h13v2 M8 8h13v13H8Z',
+    refund:'M9 4 3 10l6 6M3 10h11a6 6 0 0 1 6 6v4',
+    transfer:'M3 7h17l-4-4M21 17H4l4 4',
+    ready:'M4 12l5 5L20 6',
+    issue:'M12 3 2 21h20ZM12 10v4M12 17v.3',
+    next:'M9 5l7 7-7 7',prev:'M15 5l-7 7 7 7',
+    close:'M6 6l12 12M18 6 6 18',
+    map:'M3 7h5m4 0h9M3 17h9m4 0h5 M12 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M16 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+    export:'M3 16v5h18v-5M12 3v13m-5-5 5 5 5-5',
+    in:'M18 6 6 18m0-10v10h10',out:'M6 18 18 6M8 6h10v10',
+    trash:'M4 6h16 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7M14 10v7',
+    info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 11v6 M12 7v.2',
+    sum:'M18 4H6l7 8-7 8h12',
+    folder:'M2 6V4h7l3 3h10v13H2Z',
+    sheet:'M3 4h18v16H3Z M3 10h18 M9 10v10 M3 15h18'
+  };
+  const icon=k=>`<svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[k]}"/></svg>`;
+  const fmt = (n,sign=false)=>(sign && n>0n?'+':'')+Ledger.money(n).replace('-','−')
+    .replace(/\B(?=(\d{3})+\.)/g,',');
+  const check = b=>b?'checked':'';
+  const disable = b=>b?'disabled':'';
+  const pageSize=40;
+  let sources=[], rows=[], fresh=[], page=0, filter='all', demo=false, sequence=0;
+  let selection=new Set(), shown=[], lastError=null, busy=false, notice='', modal=null;
+  const filters={all:'all',match:'matches',transfer:'transfers',refund:'refunds',issue:'issues',selected:'selected',old:'past'};
+  const has=(r,k)=>k==='all' || (k==='selected'?selection.has(r.id):k==='issue'?!!r.error:!r.error && r.flags.includes(k));
+  const sourceName=s=>`<bdi>${esc(s.name)}</bdi>`;
+  const rowName=r=>`<bdi>${esc(r.label||t('unnamed'))}</bdi>`;
+  const demoNew=`Date,Description,Amount,Direction,Account
+2026-04-08,North Pier Coffee · 08:10,6.40,Out,Everyday
+2026-04-08,North Pier Coffee · 14:35,6.40,Out,Everyday
+2026-04-09,Studio payment,1250.00,In,Everyday
+2026-04-10,Move to savings,320.00,Out,Everyday
+2026-04-10,From checking,320.00,In,Savings
+2026-04-11,Bookshop refund,-18.50,Refund,Everyday
+2026-04-12,Harbor Market,48.75,Out,Everyday
+2026-04-13,Transit pass,24.00,Out,Everyday`;
+  function create(file,role,text) {
+    return Object.assign(Ledger.source(++sequence,file.name,role,text),{size:file.size||0});
+  }
+  function reset(sample) {
+    demo=sample;
+    sources=sample?[
+      create({name:'April statement.csv'},'new',demoNew),
+      create({name:'My ledger.csv'},'old','Date,Description,Amount,Account\n2026-04-12,Market groceries,-48.75,Everyday\n2026-04-02,Train,-14.00,Everyday')
+    ]:[];
+    selection.clear();
+    refresh();
+  }
+  function refresh() {
+    rows=Ledger.review(sources);
+    fresh=rows.filter(r=>r.src.role==='new');
+    const valid=new Set(fresh.filter(r=>!r.error).map(r=>r.id));
+    selection=new Set([...selection].filter(id=>valid.has(id)));
+    filter='all'; page=0; lastError=null; notice='';
+    render();
+  }
+  async function ingest(files,role) {
+    if (!files.length || busy || dialog.open) return;
+    busy=true;
+    lastError=null;
+    main.setAttribute('aria-busy','true');
+    main.inert=true;
+    $('#error').hidden=true;
+    $('#progress').textContent=t('loading');
+    const next=demo?[]:[...sources];
+    let file;
+    try {
+      if (next.length+files.length>20 || [...next,...files].reduce((sum,f)=>sum+f.size,0)>10485760) throw Error('limit');
+      let count=next.reduce((n,s)=>n+s.data.length,0);
+      for (file of files) {
+        const buf=await file.arrayBuffer();
+        const raw=new TextDecoder('utf-8',{fatal:true}).decode(buf);
+        const src=create(file,role,raw);
+        count+=src.data.length;
+        if (count>10000) throw Error('limit');
+        next.push(src);
+      }
+      if (demo) selection.clear();
+      demo=false;
+      sources=next;
+      refresh();
+    } catch(e) {
+      lastError={name:file?.name||'',key:['limit','syntax','empty'].includes(e.message)?e.message:'read'};
+      render();
+    } finally {
+      busy=false;
+      main.inert=false;
+      main.setAttribute('aria-busy','false');
+      $('#progress').textContent='';
+      const target=lastError?$('#error'):$('[data-issue]')||$('#review');
+      target?.focus({preventScroll:true});
+      target?.scrollIntoView({block:'nearest'});
+    }
+  }
+
+  function files(role) {
+    const list=sources.filter(s=>s.role===role);
+    return `<section class="source ${role}">
+      <h3>${t(role)}</h3>
+      <button class="drop" id="${role}Drop" data-load="${role}" aria-label="${t(role)} · ${t('add')}">
+        ${icon('add')}${t('add')}</button>
+      ${list.map(s=>{
+        const bad=rows.filter(r=>r.src===s && r.error);
+        return `<div class="file">
+          <div class="filename">${icon('file')}<div>${sourceName(s)}
+          <small>${t('rowCount',s.data.length)}${bad.length?` · <strong class="bad">${t('invalid',bad.length)}</strong>`:''}</small></div>
+          <button class="square" data-remove="${s.id}" aria-label="${t('remove')} · ${esc(s.name)}" title="${t('remove')}">${icon('close')}</button></div>
+          ${bad.length?`<p class="bad">${t(bad[0].error)}</p>`:''}
+          <button class="mapping" data-map="${s.id}" ${bad.length?'data-issue':''} aria-label="${t('map')} · ${esc(s.name)}">${icon('map')}${t('map')}</button>
+        </div>`;
+      }).join('')}
+      ${role==='old'?`<p>${t('oldHint')}</p>`:''}
+    </section>`;
+  }
+  function summary() {
+    const sum=Ledger.totals(fresh);
+    const currency=fresh.find(r=>!r.error && r.unit)?.unit||'';
+    const waves=Array.from({length:20},(_,i)=>`<path d="M0 ${82+i*4} Q100 ${130-i*3} 191 ${70+i*2} T385 ${20+i*4}"/>`).join('');
+    return `<div class="summary">
+      <svg viewBox="0 0 375 140" aria-hidden="true" class="waves">${waves}</svg>
+      <div class="total"><span>${t('total')} ${esc(currency)}</span><strong>${fmt(sum.net,true)}</strong><small>${t('valid',sum.count)}</small></div>
+      ${['in','out'].map(k=>`<div class="subtotal"><span>${icon(k)}${t(k)}</span><strong>${fmt(sum[k])}</strong></div>`).join('')}
+    </div>`;
+  }
+
+  function badges(r) {
+    const flags=r.error?['issue']:r.flags.length?r.flags:['ready'];
+    return flags.map(k=>`<span class="tag ${k}">${icon(k)}${t(k)}</span>`).join('');
+  }
+  function rowView(r) {
+    const id=esc(r.id);
+    const a=`${esc(r.src.name)} · ${t('row',r.record)} · ${esc(r.label)}`;
+    return `<tr class="${selection.has(r.id)?'marked':''}">
+      <td>${r.src.role==='old'?icon('file'):`<input type="checkbox" data-id="${id}" aria-label="${t('select')} · ${a}" ${disable(r.error)} ${check(selection.has(r.id))}>`}</td>
+      <td><button class="inspect" data-detail="${id}" aria-label="${t('details')} · ${a}">${rowName(r)}
+        <small><bdi>${esc(r.account || r.src.name)}</bdi> · ${t('row',r.record)}</small></button></td>
+      <td class="date">${esc(r.day||r.rawDate||'—')}</td>
+      <td class="amount ${r.n>0n?'positive':''}">${r.error?esc(r.rawAmount||'—'):fmt(r.n,true)}</td>
+      <td><div class="tags">${badges(r)}</div>${r.error?`<small class="bad">${t(r.error)}</small>`:''}</td>
+      <td><button class="square" data-detail="${id}" aria-label="${t('peek')} · ${a}">${icon('next')}</button></td>
+    </tr>`;
+  }
+  function output() {
+    const selected=Ledger.totals(fresh,selection);
+    return `<div class="selection"><div><strong>${t('chosen',selected.count)}</strong>
+      <span>${t('net')} <b id="selectedNet">${fmt(selected.net,true)}</b></span></div>
+      ${selection.size?`<button class="link" id="deselect">${t('deselect')}</button>`:''}</div>
+      <button class="primary" id="export" ${disable(!selection.size)}>${icon('export')}${t('export')}</button>
+      ${notice?`<small role="status">${t(notice,selected.count)}</small>`:''}`;
+  }
+  function paintTable() {
+    const old=rows.filter(r=>r.src.role==='old');
+    const filtered=filter==='old'?old:fresh.filter(r=>has(r,filter));
+    const pages=Math.ceil(filtered.length/pageSize);
+    page=Math.max(0,Math.min(page,pages-1));
+    shown=filtered.slice(page*pageSize,(page+1)*pageSize);
+    const valid=shown.filter(r=>!r.error && r.src.role==='new');
+    const checked=valid.length && valid.every(r=>selection.has(r.id));
+    $('#filters').innerHTML=Object.entries(filters).map(([k,label])=>
+      `<button data-filter="${k}" aria-pressed="${k===filter}">${t(label)} <span>${k==='old'?old.length:fresh.filter(r=>has(r,k)).length}</span></button>`).join('');
+    $('#pageSelect').innerHTML=filter==='old'?`<small>${t('oldHint')}</small>`:`<button id="batch" class="link" ${disable(!valid.length)}>${t(checked?'unbatch':'batch')}</button>`;
+    $('tbody').innerHTML=shown.length?shown.map(rowView).join(''):
+      `<tr><td colspan="6" class="empty">${icon('sheet')}<p>${t(fresh.length?'none':'emptyView')}</p>
+      <button class="mapping" ${fresh.length?'data-filter="all"':'data-load="new"'}>${t(fresh.length?'all':'new')}</button></td></tr>`;
+    $('#pages').innerHTML=pages>1?`<button class="square" data-step="-1" aria-label="${t('prev')}" ${disable(!page)}>${icon('prev')}</button>
+      ${page+1} / ${pages}<button class="square" data-step="1" aria-label="${t('next')}" ${disable(page+1===pages)}>${icon('next')}</button>`:'';
+    $('#output').innerHTML=output();
+  }
+  function render() {
+    document.documentElement.lang=lang;
+    document.title='LXEntrySieve · '+t('title');
+    $('#en').setAttribute('aria-pressed',lang==='en');
+    $('#zh').setAttribute('aria-pressed',lang==='zh-CN');
+    $('#help').innerHTML=icon('help')+t('help');
+    $('#offline').innerHTML=icon('shield')+t('offline');
+    const issues=rows.filter(r=>r.error).length;
+    main.innerHTML=`<div class="intro">
+      <div><div class="heading"><h1>${t('title')}</h1>${demo?`<span class="sample">${t('sample')}</span>`:''}</div>
+      <p>${t('intro')}</p></div>
+      <div class="tools">${demo||!sources.length?`<button id="demo">${icon('reset')}${t(demo?'resetDemo':'demo')}</button>`:''}
+      <button id="clear" ${disable(!sources.length)}>${icon('trash')}${t('clear')}</button></div>
+      </div>
+      <div role="alert" id="error" tabindex="-1" ${lastError?'':'hidden'}>${lastError?`${t('failed')} <bdi>${esc(lastError.name)}</bdi> ${t(lastError.key)}`:''}</div>
+      <div class="workspace">
+        <aside><div class="sourceBox">
+          <h2>${icon('folder')}${t('files')}</h2>
+          ${files('new')}${files('old')}
+        </div>
+        <p class="tip">${icon('info')}<span>${t(demo?'demoHint':'realHint')} ${t('oneUnit')}</span></p></aside>
+        <section class="ledger">
+          ${summary()}
+          ${issues?`<div class="warning">${icon('issue')}<span><strong>${t('invalid',issues)}</strong> · ${t('fix')}</span></div>`:''}
+          <div class="book">
+            <div class="reviewTitle"><h2 id="review" tabindex="-1">${t('review')}</h2><div id="pageSelect"></div></div>
+            <div id="filters"></div>
+            <table aria-labelledby="review"><colgroup><col><col><col><col><col><col></colgroup>
+              <thead><tr><th scope="col"><span class="sr">${t('select')}</span></th>
+              <th scope="col">${t('label')}</th><th scope="col">${t('date')}</th><th class="amount" scope="col">${t('amount')}</th>
+              <th scope="col">${t('status')}</th><th scope="col"><span class="sr">${t('peek')}</span></th></tr></thead><tbody></tbody>
+            </table>
+            <div id="pages"></div>
+            <div id="output" aria-live="polite"></div>
+          </div>
+        </section>
+      </div>`;
+    paintTable();
+  }
+
+  function openModal(title,body,actions='') {
+    const languages=`<div class="language"><button lang="en" data-locale="en" aria-pressed="${lang==='en'}">English</button>
+      <button lang="zh-CN" data-locale="zh-CN" aria-pressed="${lang==='zh-CN'}">简体中文</button></div>`;
+    dialog.innerHTML=`<div class="modalTop"><h2 id="modalTitle">${t(title)}</h2>${languages}
+      <button class="square" data-close aria-label="${t('close')}">${icon('close')}</button></div>
+      <div class="modalBody" tabindex="0" role="region" aria-labelledby="modalTitle">${body}</div>
+      <div class="modalBottom"><button data-close>${t(actions?'cancel':'close')}</button>${actions}</div>`;
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop=0;
+    dialog.querySelector('button').focus({preventScroll:true});
+  }
+  let dialogView;
+  dialog.addEventListener('close',()=>{
+    if (dialog.open) return;
+    dialog.replaceChildren();
+    dialogView=null;
+    modal=null;
+  });
+  function showMap(src) {
+    modal=sources.find(s=>s.id===src.id);
+    dialogView=()=>showMap(draft());
+    const options=(items,current)=>items.map(([value,label])=>
+      `<option value="${esc(value)}" ${String(current)===String(value)?'selected':''}>${esc(label)}</option>`).join('');
+    const columns=src.head.map((h,i)=>[i,(i+1)+' · '+(h || '—')]);
+    const fields=Object.entries(src.map).map(([k,v])=>{
+      const required=k==='date'||k==='amount';
+      const first=required?'choose':k==='flow'?'sign':'skip';
+      return `<label>${t(k)}${required?' *':''}<select id="m-${k}">${options([[-1,t(first)],...columns],v)}</select></label>`;
+    }).join('');
+    openModal('map',`<strong>${sourceName(src)}</strong><p>${t('guideMap')}</p>
+      <div class="form">${fields}
+      <label>${t('order')}<select id="order">${options(['auto','dmy','mdy'].map(k=>[k,t(k)]),src.order)}</select></label>
+      <label>${t('decimal')}<select id="decimal">${options([['.',t('dot')],[',',t('comma')]],src.decimal)}</select></label>
+      </div>
+      <label class="check"><input id="refundIn" type="checkbox" ${check(src.refundIn)}>${t('refundIn')}</label>
+      <p>${t('signHelp')}</p>
+      <div id="mapPreview" role="status"></div>`,
+      `<button id="apply" class="primary">${t('apply')}</button>`);
+    previewMap();
+  }
+  function draft() {
+    const map=Object.fromEntries(Object.keys(modal.map).map(k=>[k,Number($('#m-'+k).value)]));
+    return {...modal,map,order:$('#order').value,decimal:$('#decimal').value,refundIn:$('#refundIn').checked};
+  }
+  function previewMap() {
+    const src=draft();
+    const r=Ledger.review([{...src,data:src.data.slice(0,1)}])[0];
+    const invalid=['missing','reused'].includes(r.error);
+    $('#apply').disabled=invalid;
+    $('#refundIn').disabled=src.map.flow<0;
+    $('#mapPreview').innerHTML=`<strong>${t('row',2)} · ${t('preview')}</strong>
+      <p>${esc(r.rawDate||'—')} → ${esc(r.day||'—')} &nbsp; · &nbsp; ${esc(r.rawAmount||'—')} → ${r.error?'—':fmt(r.n,true)}</p>
+      ${r.error?`<span class="bad">${t(r.error)}</span>`:''}`;
+  }
+  function showDetail(r) {
+    dialogView=()=>showDetail(r);
+    const info=r.error?[t(r.error)]:r.flags.length?r.flags.map(k=>t('why'+k[0].toUpperCase()+k.slice(1))):[t('whyReady')];
+    const peers=r.peers.map(p=>`<li><strong>${rowName(p)}</strong><b class="amount">${fmt(p.n,true)}</b>
+      <small>${t(p.src.role)} · ${sourceName(p.src)} · ${t('row',p.record)} · ${esc(p.account)}</small></li>`).join('');
+    const fields=Array.from({length:Math.max(r.raw.length,r.src.head.length)},(_,i)=>
+      `<dt>${esc(r.src.head[i]||'#'+(i+1))}</dt><dd>${esc(r.raw[i]||'—')}</dd>`).join('');
+    openModal('details',`<div class="detail">${badges(r)}<h3>${rowName(r)}</h3>
+        <strong>${esc(r.day||r.rawDate)} &nbsp; ${r.error?esc(r.rawAmount):fmt(r.n,true)}</strong>
+        ${info.map(s=>`<p>${s}</p>`).join('')}</div>
+      ${peers?`<h3>${t('peers',r.peerCount)}</h3><ul>${peers}</ul>${r.peerCount>5?`<p>${t('limited')}</p>`:''}`:''}
+      <h3>${t('original')}</h3><p>${sourceName(r.src)} · ${t('row',r.record)}</p><dl>${fields}</dl>`,
+      `<button data-map="${r.src.id}">${t('map')}</button>
+      ${r.error||r.src.role==='old'?'':`<button data-toggle="${r.id}" class="primary">${t(selection.has(r.id)?'unselect':'select')}</button>`}`);
+  }
+  function showHelp() {
+    dialogView=showHelp;
+    openModal('help',[1,2,3].map(i=>`<h3>${i}. ${t('help'+i)}</h3><p>${t('help'+i+'b')}</p>`).join('')+`<p class="detail">${t('privacy')}</p>`);
+  }
+  function toggle(id,on) {
+    if (on) selection.add(id);
+    else selection.delete(id);
+    notice='';
+  }
+  function save() {
+    try {
+      const url=URL.createObjectURL(new Blob([Ledger.csv(fresh,selection)],{type:'text/csv;charset=utf-8'}));
+      const a=document.createElement('a');
+      a.href=url;
+      a.download=demo?'LXEntrySieve-sample.csv':'LXEntrySieve-selected.csv';
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      notice='success';
+    } catch { notice='downloadFailed'; }
+    $('#output').innerHTML=output();
+    $('#export').focus({preventScroll:true});
+  }
+
+  for (const role of ['new','old']) {
+    const input=$('#'+role+'Files');
+    input.onchange=()=>{
+      ingest([...input.files],role);
+      input.value='';
+    };
+  }
+  document.body.insertAdjacentHTML('beforeend','<div id="progress" role="status"></div>');
+  document.addEventListener('dragover',e=>{
+    e.preventDefault();
+    const drop=e.target.closest('[data-load]');
+    if (drop) drop.classList.add('over');
+  });
+  document.addEventListener('dragleave',e=>e.target.closest('[data-load]')?.classList.remove('over'));
+  document.addEventListener('drop',e=>{
+    e.preventDefault();
+    const drop=e.target.closest('[data-load]');
+    if (drop) {
+      drop.classList.remove('over');
+      ingest([...e.dataTransfer.files],drop.dataset.load);
+    }
+  });
+  document.addEventListener('change',e=>{
+    if (dialog.open && $('#apply')) return previewMap();
+    const id=e.target.dataset.id;
+    if (!id) return;
+    toggle(id,e.target.checked);
+    paintTable();
+    ($('[data-id="'+id+'"]') || $('#review')).focus({preventScroll:true});
+  });
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if (!b || busy) return;
+    const d=b.dataset;
+    const find=id=>sources.find(s=>s.id===Number(id));
+    if (d.locale) {
+      const scroll=$('.modalBody').scrollTop;
+      lang=d.locale;
+      try { localStorage.setItem(key,lang); } catch {}
+      render();
+      dialogView();
+      $('.modalBody').scrollTop=scroll;
+      $('[data-locale="'+lang+'"]').focus();
+      return;
+    }
+    if ('close' in d) return dialog.close();
+    if (d.load) return $('#'+d.load+'Files').click();
+    if (d.map) return showMap(find(d.map));
+    if (d.detail) return showDetail(rows.find(r=>r.id===d.detail));
+    if (d.remove) {
+      sources=sources.filter(s=>s!==find(d.remove));
+      if (!sources.length) demo=false;
+      refresh();
+      return $('#newDrop').focus();
+    }
+    if (d.toggle) {
+      toggle(d.toggle,!selection.has(d.toggle));
+      dialog.close();
+      paintTable();
+      return ($('[data-id="'+d.toggle+'"]')||$('#review')).focus();
+    }
+    if (d.filter) {
+      filter=d.filter; page=0;
+      paintTable();
+      return $('[data-filter="'+filter+'"]').focus({preventScroll:true});
+    }
+    if (d.step) {
+      page+=Number(d.step);
+      paintTable();
+      return $('#review').focus();
+    }
+    switch (b.id) {
+      case 'help': return showHelp();
+      case 'en': case 'zh': {
+        lang=b.id==='en'?'en':'zh-CN';
+        try { localStorage.setItem(key,lang); } catch {}
+        render();
+        break;
+      }
+      case 'demo': case 'clear':
+        reset(b.id==='demo');
+        $('#newDrop').focus({preventScroll:true});
+        break;
+      case 'apply': {
+        const next=draft();
+        if (JSON.stringify([next.map,next.order,next.decimal,next.refundIn])!==
+          JSON.stringify([modal.map,modal.order,modal.decimal,modal.refundIn])) {
+          for (const r of fresh) if (r.src===modal) selection.delete(r.id);
+          Object.assign(modal,next);
+        }
+        dialog.close();
+        refresh();
+        $('[data-map="'+modal.id+'"]').focus();
+        break;
+      }
+      case 'batch': {
+        const valid=shown.filter(r=>!r.error && r.src.role==='new');
+        const all=valid.every(r=>selection.has(r.id));
+        valid.forEach(r=>toggle(r.id,!all));
+        paintTable();
+        $('#batch').focus({preventScroll:true});
+        break;
+      }
+      case 'deselect':
+        selection.clear();
+        notice='';
+        paintTable();
+        $('#review').focus();
+        break;
+      case 'export': save(); break;
+    }
+  });
+  reset(true);
+})();</script>
+</body>
+</html>

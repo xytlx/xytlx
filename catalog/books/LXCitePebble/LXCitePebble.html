@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<title>LXCitePebble</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%2381243b%22%2F%3E%0A%20%20%3Cg%20stroke-linejoin%3D%22round%22%20stroke-width%3D%222.6%22%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%23e6b578%22%20stroke%3D%22%23e6b578%22%20d%3D%22m11%2019%2015-5%204%204%2017-5%207%2027-36%2010z%22%2F%3E%0A%20%20%20%20%3Cpath%20fill%3D%22%23fff8e8%22%20stroke%3D%22%2381243b%22%20d%3D%22M9%2024h20l4-5h15q4%200%204%204v25q0%204-4%204H13q-4%200-4-4z%22%2F%3E%0A%20%20%20%20%3Cpath%20stroke%3D%22%2381243b%22%20stroke-linecap%3D%22round%22%20d%3D%22M17%2032h13m-13%206h8m-8%206h5%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M33%2034c4-6%2014-6%2017%201s-4%2013-11%2013-10-8-6-14z%22%20fill%3D%22%2381243b%22%20stroke%3D%22%2381243b%22%2F%3E%0A%20%20%20%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23fff8e8%22%20stroke-linecap%3D%22round%22%20d%3D%22m36%2039%203.5%203.5%206-7%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E">
+<style>* { box-sizing:border-box }
+:root {
+  --paper:#fffdf7; --warm:#faf7ef; --ink:#302626; --wine:#85243d; --dark:#65172e;
+  --sub:#655b55; --rule:#d8cfc0; --tint:#f6e8e6; --green:#245e4b;
+  --serif:Georgia,'Times New Roman','Songti SC',SimSun,serif;
+  --pad:clamp(22px,2.5vw,36px);
+  font:16px/1.48 'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  color:var(--ink); background:#f4f0e7; scroll-padding-top:88px;
+  font-variant-numeric:tabular-nums; caret-color:var(--wine); scrollbar-color:#90746b var(--warm);
+}
+body,h1,h2,h3,p { margin:0 }
+body { background:linear-gradient(105deg,#f3efe6,#f8f5ee 63%,#f3eee4); min-height:100vh }
+[hidden] {display:none!important}
+::selection {color:#fff;background:var(--wine)}
+:focus-visible {outline:3px solid #24627c; outline-offset:3px}
+::placeholder { color:#796f67; opacity:1 }
+button,textarea {font:inherit; color:inherit}
+button,.private,.line,.tools,.bar,.brand,.step,.filters,.languages,#pager,.note,.target {display:flex;align-items:center}
+button {
+  background:var(--paper); border:1px solid #aa9686; border-radius:7px;
+  justify-content:center; min-height:38px; gap:8px; padding:7px 14px;
+  font-size:14px; font-weight:600; cursor:pointer; color:var(--wine)
+}
+button:disabled {color:#73685f; border-color:var(--rule); cursor:default}
+button:not(:disabled):hover {background:#f8ece9; border-color:var(--wine);color:var(--dark)}
+button.plain {background:transparent;border-color:transparent;color:var(--sub);padding:6px 10px}
+button.solid {color:white; background:var(--wine); border-color:var(--wine)}
+button.solid:hover:not(:disabled) {background:var(--dark);color:white}
+button.solid:disabled {background:#71625e}
+button svg,.private svg,.note svg,.target svg {width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.frame {width:min(90%,1216px); margin-inline:auto}
+header {position:sticky;top:0;z-index:2;border-bottom:1px solid var(--rule);background:#fffcf5}
+.bar,.line {justify-content:space-between;gap:12px}
+.bar {min-height:74px}
+.brand {font: bold 24px var(--serif);letter-spacing:-.035em;gap:12px}
+.brand svg {width:40px;height:40px}
+.brand b {color:var(--wine)}
+.tools {gap:20px}
+.languages {padding:3px;border:1px solid var(--rule);border-radius:9px;background:#f2eee6}
+.languages button {font-size:14px;padding:4px 14px;min-height:32px;color:var(--sub);background:none;border:0;border-radius:6px}
+.languages button[aria-pressed="true"] {background:var(--wine);color:white}
+h1,h2,h3 {font-family:var(--serif);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+:lang(zh-CN):is(h1,h2,h3) {letter-spacing:.035em}
+h1 {font-size:clamp(32px,3vw,42px)}
+h2 {font-size:24px}
+h3 {font-size:22px}
+p {color:var(--sub);overflow-wrap:anywhere}
+.intro {margin:clamp(26px,4.5vh,52px) 0 26px}
+.intro p {margin-top:7px}
+#reset {flex:none}
+.spread {
+  display:grid;grid-template-columns:37% minmax(0,1fr);min-height:562px;
+  border:1px solid #cfc2af;background:var(--paper);border-radius:12px;
+  box-shadow:0 14px 34px #4937150b,0 3px 5px #49371509
+}
+.setup {padding:var(--pad);min-width:0;border-right:1px solid var(--rule);background:var(--warm);border-radius:12px 0 0 12px}
+.step {font-size:22px;position:relative;padding-left:22px;min-height:34px}
+.tab {
+  position:absolute;left:calc(-1 * var(--pad) - 6px);width:calc(var(--pad) + 14px);height:31px;
+  background:var(--wine);color:white;font: bold 17px/31px Georgia,serif;text-align:center;
+  clip-path:polygon(0 0,100% 0,85% 50%,100% 100%,0 100%);padding-right:6px
+}
+#pick {margin-top:18px;flex-direction:column;gap:4px;border:1.5px dashed #a08078;background:#fffdf8;color:var(--sub);min-height:131px;width:100%;font-weight:400}
+#pick strong {color:var(--wine);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+#pick svg {width:27px;height:27px;color:var(--wine);margin-bottom:7px}
+#pick.over,#pick:hover {background:var(--tint);border-color:var(--wine)}
+#pick.loaded {min-height:48px;flex-direction:row;flex-wrap:wrap;gap:8px}
+#pick.loaded svg {width:18px;height:18px;margin:0}
+#pick.loaded .formats {display:none}
+.formats,#lineCount,.note,footer {font-size:13px;color:var(--sub)}
+#library,#error,#prompt {font-size:14px;overflow-wrap:anywhere}
+#library:not(:empty),#error:not(:empty),#prompt:not(:empty) {margin-top:12px}
+#error,#prompt {color:var(--dark);font-weight:600}
+#library small {font-size:13px;color:var(--sub)}
+#library summary {color:var(--wine);margin-top:6px;font-weight:600}
+#library .file {display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:3px 0}
+.file span {min-width:0;overflow-wrap:anywhere}
+.file small,.file span:first-child {flex:none}
+.file span:nth-child(2) {flex:1}
+.file span:first-child {color:var(--sub)}
+.second {margin-top:28px}
+#hint {font-size:14px;margin:7px 0 12px}
+textarea {
+  display:block;resize:vertical;width:100%;min-height:120px;height:clamp(156px,19vh,204px);
+  padding:13px 14px;color:var(--ink);background:#fffefa;border:1px solid #a99a88;border-radius:7px;
+  font:14px/1.8 Consolas,Menlo,monospace
+}
+#check {width:100%;font-size:16px;min-height:48px;margin-top:20px}
+#check svg {width:21px;height:21px}
+.results {padding:var(--pad) var(--pad) 0;min-width:0;display:flex;flex-direction:column}
+.reportTitle h2 {font-size:28px}
+#export {gap:7px}
+.filters {margin-top:22px;column-gap:clamp(10px,1.5vw,24px);border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.filters button {background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:10px 1px 12px;gap:7px;color:var(--sub)}
+.filters button[aria-pressed=true] {border-color:var(--wine);color:var(--wine)}
+.filters button[aria-pressed=true] span+span {background:var(--wine);color:#fff}
+.filters button span+span {font-size:12px;min-width:23px;padding:1px 6px;border-radius:10px;background:#f2ede5}
+#empty {text-align:center;align-items:center;justify-content:center;display:flex;flex-direction:column;padding-block:26px 32px;flex:1}
+.drawer {width:min(75%,288px);margin-bottom:12px}
+#empty p {max-width:365px;margin-top:8px;font-size:15px;line-height:1.55}
+#example {margin-top:18px;background:#fbf0ed;border-color:#ba8c8d;padding-inline:18px}
+#example:hover {background:var(--tint)}
+.note {gap:9px;margin-top:auto;border-top:1px solid var(--rule);padding:17px 0;align-items:flex-start}
+.note svg {margin-top:1px}
+footer {padding:20px 0 28px}
+.private {gap:7px}
+.private svg {width:15px;height:15px}
+footer>span:last-child {flex:none}
+dialog {padding:30px;border-radius:12px;border:1px solid var(--rule);max-width:min(94%,560px);background:var(--paper);color:var(--ink)}
+dialog::backdrop {background:#24101766}
+dialog h3 {font:600 16px 'Segoe UI','Microsoft YaHei',sans-serif;margin:18px 0 5px}
+dialog p {font-size:15px}
+dialog button {margin:24px 0 0 auto}
+.sr {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+details {font-size:14px;overflow-wrap:anywhere}
+summary {cursor:pointer}
+#rows {margin-bottom:18px}
+#rows details+details {border-top:1px solid #e9e1d5}
+#rows summary {display:grid;grid-template-columns:28px minmax(0,1fr) auto 12px;align-items:center;gap:10px;padding:15px 4px;list-style:none}
+summary::-webkit-details-marker {display:none}
+#rows summary:after {content:'';width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin-bottom:4px}
+#rows [open] summary:after {transform:rotate(225deg);margin:4px 0 0}
+#rows summary:hover,#rows [open] summary {background:var(--warm)}
+.number {color:var(--sub);font-size:13px}
+.raw {font:15px/1.45 Consolas,Menlo,monospace;white-space:pre-wrap}
+.meta {font-size:13px;color:var(--sub);display:block;margin-top:3px}
+.status {font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:5px;border-radius:5px;padding:4px 9px}
+.found {background:#e2efe6;color:#205441}
+.miss {background:#e9edf4;color:#364c70}
+.unknown {background:#f8eace;color:#794a12}
+.evidence {background:var(--warm);padding:2px 18px 14px 42px}
+.record {border-top:1px solid var(--rule);margin-top:9px;padding-top:9px;white-space:pre-wrap}
+.record p {font-size:13px;margin-top:3px}
+#pager {gap:16px;justify-content:center;font-size:14px;margin:0 0 18px}
+@media(max-width:1150px){
+  .frame {width:94%}
+  :root {--pad:22px}
+  .filters {column-gap:12px}
+  .filters button {font-size:13px;gap:5px}
+  .filters button span+span {min-width:20px}
+  .step {font-size:20px}
+  .spread {grid-template-columns:38% minmax(0,1fr)}
+}
+@media(min-width:901px) and (max-height:820px){
+  :root {--pad:22px}
+  .bar {min-height:62px}
+  .intro {margin:18px 0}
+  h1 {font-size:32px}
+  .spread {min-height:0}
+  #pick {min-height:110px;margin-top:14px}
+  #empty {padding-block:18px 24px}
+  .drawer {width:232px}
+  .second {margin-top:20px}
+  textarea {height:144px}
+  .filters {margin-top:12px}
+  #check {margin-top:16px}
+}
+@media(max-width:900px){
+  .frame {width:91%}
+  .bar {min-height:64px}
+  .spread {grid-template-columns:minmax(0,1fr)}
+  .setup {border-right:0;border-bottom:1px solid var(--rule);border-radius:12px 12px 0 0}
+  .bar,.tools {gap:8px}
+  .intro {margin:20px 0}
+  #pick {min-height:92px}
+  .second {margin-top:18px}
+  textarea {height:126px}
+  .filters {margin-top:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+  button {transition:border-color .16s}
+  #rows summary:after {transition:transform .16s ease-out}
+}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></symbol>
+  </defs>
+</svg>
+<header><div class="bar frame">
+  <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#81243b"/>
+  <g stroke-linejoin="round" stroke-width="2.6">
+    <path fill="#e6b578" stroke="#e6b578" d="m11 19 15-5 4 4 17-5 7 27-36 10z"/>
+    <path fill="#fff8e8" stroke="#81243b" d="M9 24h20l4-5h15q4 0 4 4v25q0 4-4 4H13q-4 0-4-4z"/>
+    <path stroke="#81243b" stroke-linecap="round" d="M17 32h13m-13 6h8m-8 6h5"/>
+    <path d="M33 34c4-6 14-6 17 1s-4 13-11 13-10-8-6-14z" fill="#81243b" stroke="#81243b"/>
+    <path fill="none" stroke="#fff8e8" stroke-linecap="round" d="m36 39 3.5 3.5 6-7"/>
+  </g>
+</svg><span><b>LX</b>CitePebble</span></div>
+  <div class="tools">
+    <button class="plain" id="help"><svg aria-hidden="true"><use href="#book"/></svg><span data-i="help"></span></button>
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main class="frame">
+  <div class="intro line">
+    <div><h1 data-i="title"></h1><p data-i="intro"></p></div>
+    <button id="reset" class="plain" disabled><svg aria-hidden="true"><use href="#resetIcon"/></svg><span data-i="reset"></span></button>
+  </div>
+  <div class="spread">
+    <section class="setup" aria-labelledby="libTitle">
+      <h2 class="step" id="libTitle"><span class="tab">1</span><span data-i="library"></span></h2>
+      <input type="file" id="files" accept=".csv,.ris,.bib,.bibtex" multiple hidden>
+      <button id="pick">
+        <svg aria-hidden="true"><use href="#upload"/></svg>
+        <span><strong id="pickText"></strong> <span data-i="drop"></span></span>
+        <span class="formats">CSV &nbsp;·&nbsp; RIS &nbsp;·&nbsp; BibTeX</span>
+      </button>
+      <div id="library" aria-live="polite"></div>
+      <div id="error" role="alert"></div>
+      <div class="line second">
+        <h2 class="step"><span class="tab">2</span><label for="paste" data-i="paste"></label></h2>
+        <span id="lineCount"></span>
+      </div>
+      <p id="hint" data-i="hint"></p>
+      <textarea id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="hint" dir="ltr"></textarea>
+      <button id="check" class="solid" aria-keyshortcuts="Control+Enter Meta+Enter">
+        <svg aria-hidden="true"><use href="#search"/></svg><span data-i="check"></span>
+      </button>
+      <p id="prompt" role="alert"></p>
+    </section>
+    <section class="results" aria-labelledby="resultTitle">
+      <div class="line reportTitle">
+        <h2 tabindex="-1" id="resultTitle" data-i="results"></h2>
+        <button id="export" disabled><svg aria-hidden="true"><use href="#download"/></svg><span data-i="save"></span></button>
+      </div>
+      <div class="filters" role="group" id="filters">
+        <button id="filter-all"><span data-i="all"></span><span id="n-all">0</span></button>
+        <button id="filter-found"><span data-i="found"></span><span id="n-found">0</span></button>
+        <button id="filter-miss"><span data-i="miss"></span><span id="n-miss">0</span></button>
+        <button id="filter-unknown"><span data-i="unknown"></span><span id="n-unknown">0</span></button>
+      </div>
+      <div id="empty">
+        <svg class="drawer" aria-hidden="true" viewBox="0 0 352 196" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#692737" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M-1 1 1-1M0 4 4 0M3 5 5 3" stroke-width=".6" stroke="#702339"/></pattern>
+  <pattern id="lines" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M1 0v3" stroke-width=".5" stroke="#fff2db"/></pattern>
+</defs>
+<ellipse cx="180" cy="168" rx="133" ry="10" fill="#eae0ce" stroke="none"/>
+<path d="M32 168h281m-218 9h123m-144-4h15m149 0h46" stroke="#beab8f"/>
+<g stroke="#7b7354" stroke-width="1.35">
+  <path d="M112 159Q83 138 60 65m23 61q-12-23-42-28m39 17q-10-25-2-52m15 76q-8-10-41-12m31-8q-1-10 9-26"/>
+  <g fill="#cacaab">
+    <path d="M63 76q-24-4-22-29 20 11 22 29Zm12 13q-5-23 9-40 8 19-9 40Zm-9 17Q39 108 29 88q22 0 37 18ZM79 132q-24 13-42-8 18-6 42 8Zm7-19q-1-24 14-35-1 20-14 35Z"/>
+  </g>
+  <path d="m47 56 15 19m20-17-6 29m-36 6 25 13m-17 21 28 5m12-25 9-21" stroke-width=".8"/>
+</g>
+<g stroke-width="1.7">
+  <path fill="#b06a53" d="m93 81 119-20 46 23-15 65-120 7z"/>
+  <path fill="#f0cd95" d="M107 108 92 53q-1-5 3-6l12-2 3-9 32-6 6 6 65-11q6-1 7 4l10 61z"/>
+  <path fill="#fff8e6" d="m116 109-10-56q0-4 4-5l87-14 5-8 29-4q5-1 6 4l13 65z"/>
+  <path fill="#f7e6c7" d="m111 113-9-47q-1-5 3-6l35-6 3-8 33-5 6 7 58-8q4 0 4 5l6 47z"/>
+  <path fill="#fff9e8" d="m120 111-3-53q0-5 4-5l113-6q5 0 5 4l3 53z"/>
+  <path d="m119 68 120-6m-110-1 35-2m12 0 21-1m-68 19 96-5m-95 12 85-5" stroke-width="1" stroke="#bb826e"/>
+  <path fill="#dbaf7b" d="m104 108 5-33 26 3 6 8 84 4 16 28z"/>
+  <path fill="#982e44" d="m94 81 136 12-5 75-122-10z"/>
+  <path fill="url(#lines)" opacity=".48" d="m94 81 136 12-5 75-122-10z"/>
+  <path fill="#632338" d="m230 93 28-9-8 65-25 19z"/>
+  <path d="m98 87 129 11-5 64-115-9z" stroke="#dea388" stroke-width=".9"/>
+  <g transform="rotate(5 162 118)">
+    <rect x="131" y="103" width="62" height="30" rx="4" fill="#d19c5a"/>
+    <rect x="139" y="109" width="46" height="17" rx="1" fill="#fff6dc"/>
+    <path d="M146 115h31m-26 5h21" stroke-width="1"/>
+    <path d="M135 117h.5m53 0h.5"/>
+    <path fill="#dca86c" d="M142 133v6q19 9 40 0v-6l-5 1v2q-14 5-30 0v-2z"/>
+  </g>
+  <g transform="rotate(-39 246 100)">
+    <rect x="240" y="129" width="12" height="62" rx="6" fill="#73293a"/>
+    <path d="M243 151v33" stroke="#e4b48c" stroke-width="1"/>
+    <rect x="238" y="134" width="16" height="13" rx="3" fill="#e4b573"/>
+    <circle cx="246" cy="99" r="39" fill="#d8a266"/>
+    <circle cx="246" cy="99" r="36" fill="url(#hatch)" stroke-width=".8"/>
+    <circle cx="246" cy="99" r="32" fill="#fff6de"/>
+    <path d="M222 89q5-12 18-15m31 31q-2 10-13 16" stroke="#dab47c" stroke-width="2"/>
+    <path d="m232 99 9 9 19-19" stroke-width="4" transform="rotate(39 246 99)"/>
+  </g>
+</g>
+<path d="M272 34v16m-8-8h16m18 35v10m-5-5h10M83 24v8m-4-4h8" stroke="#af7843" stroke-width="1.6"/>
+</svg>
+
+        <h3 id="emptyHeading"></h3><p id="emptyMessage"></p>
+        <button id="example"><span data-i="example"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div id="rows"></div>
+      <div id="pager" hidden><button id="prev" data-i="prev"></button><span id="page"></span><button id="next" data-i="next"></button></div>
+      <div class="note"><svg aria-hidden="true"><use href="#info"/></svg><span data-i="notice"></span></div>
+      <div class="sr" id="announcement" role="status"></div>
+    </section>
+  </div>
+</main>
+<footer class="frame line">
+  <span class="private"><svg aria-hidden="true"><use href="#lock"/></svg><span data-i="privacy"></span></span>
+  <span>LXCitePebble &nbsp; 0.1.0</span>
+</footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle" data-i="help"></h2>
+  <h3 data-i="library"></h3><p data-i="formatHelp"></p>
+  <h3 data-i="compareHelp"></h3><p data-i="rules"></p>
+  <h3 data-i="save"></h3><p data-i="reportHelp"></p>
+  <button id="close" class="solid" data-i="close"></button>
+</dialog>
+<script>
+'use strict'
+
+const Pebble = (() => {
+  function fail(code = 'syntax') { throw new Error(code) }
+  const fold = s => s.replace(/[A-Z]/g, c => c.toLowerCase())
+
+  // Resolve wrappers locally. Only bare resolver paths represent DOI names.
+  function key(input) {
+    const tagged = /^doi\s*[:：]/i.test(input.trim())
+    let address
+    let s = input.trim().replace(/^doi\s*[:：]\s*/i, '')
+    if (/[\s\x00-\x1f\x7f\\]/.test(s)) return null
+    if (/^(?:dx\.)?doi\.org\//i.test(s)) s = 'https://' + s
+    if (/^https?:\/\//i.test(s)) {
+      if (!/^https?:\/\/[^/?#]+/i.test(s) || /%(?![a-f\d]{2})|[<>"]/i.test(s)) return null
+      let url
+      try { url = new URL(s) } catch { return null }
+      if (url.username || url.password || /^https?:\/\/[^/?#]*@/i.test(s)) return null
+      if (!/^(?:dx\.)?doi\.org$/i.test(url.host)) return tagged ? null : url.href
+      if (/[?#]/.test(s)) address = url.href
+      try { s = decodeURIComponent(url.pathname.slice(1)) } catch { return null }
+    }
+    if (!/^10\.\d{4,9}(?:\.\d+)*\/[^\s\x00-\x1f\x7f\\]+$/.test(s)) return null
+    if (/[,;](?:doi:)?10\.\d{4,9}\//i.test(s)) return null
+    return address || fold(s)
+  }
+
+  const maxRecords = 20000
+  function addRecord(records, record) {
+    if (records.length >= maxRecords) fail('size')
+    records.push(record)
+  }
+
+  function csvRecords(text) {
+    const first = text.trimStart().split('\n',1)[0].replace(/"(?:[^"]|"")*"/g,'')
+    const sep = first.includes('\t') ? '\t' : first.includes(';') ? ';' : ','
+    let field = '', quoted = false, closed = false, row = []
+    const records = []
+    let fields
+    function emit() {
+      if (!row.some(value => value.trim())) return
+      if (!fields) {
+        fields = row.map(s => {
+          const h = s.trim().toLowerCase()
+          if (['title','article title','document title','标题','题名','文献题名','篇名'].includes(h)) return 'title'
+          if (['doi','digital object identifier','url','link','网址','链接','网页地址','电子资源地址'].includes(h)) return 'id'
+          return ''
+        })
+        if (!fields.some(Boolean)) fail('columns')
+      } else {
+        if (row.length !== fields.length) fail()
+        const ids = row.filter((_,i) => fields[i] === 'id')
+        addRecord(records,{title:row[fields.indexOf('title')] || '', ids})
+      }
+    }
+    for (let i=0; i<=text.length; i++) {
+      const c = text[i] ?? '\n'
+      if (quoted) {
+        if (c !== '"') field += c
+        else if (text[i+1] === '"') { field += c; i++ }
+        else { quoted = false; closed = true }
+      } else if (c === sep || c === '\n') {
+        row.push(field)
+        field = ''
+        closed = false
+        if (c === '\n') { emit(); row = [] }
+      } else if (closed) {
+        if (c !== ' ') fail()
+      } else if (c === '"') {
+        if (field) fail()
+        quoted = true
+      } else field += c
+    }
+    if (quoted) fail()
+    return records
+  }
+
+  function risRecords(text) {
+    const records = []
+    let current, tag
+    for (const line of text.split('\n')) {
+      if (!line.trim()) continue
+      const pair = /^([A-Z][A-Z0-9])\s*-\s*(.*)$/i.exec(line)
+      if (!pair) {
+        if (!current || !/^\s/.test(line)) fail()
+        if (tag === 'TI' || tag === 'T1') current.title += ' ' + line.trim()
+        if (tag === 'DO' || tag === 'UR') current.ids[current.ids.length-1] += '\n' + line.trim()
+        continue
+      }
+      tag = pair[1].toUpperCase()
+      if (tag === 'TY') {
+        if (current) fail()
+        current = {title:'', ids:[]}
+      } else if (!current) fail()
+      else if (tag === 'ER') { addRecord(records,current); current = null }
+      else if (tag === 'TI' || (tag === 'T1' && !current.title)) current.title = pair[2]
+      else if (tag === 'DO' || tag === 'UR') current.ids.push(pair[2])
+    }
+    if (current) fail()
+    return records
+  }
+
+  function bibRecords(text) {
+    const records = []
+    let i = 0
+    function space() {
+      while (i < text.length) {
+        if (/\s/.test(text[i])) i++
+        else if (text[i] === '%') while (i < text.length && text[i] !== '\n') i++
+        else break
+      }
+    }
+    function until(delims) {
+      const start = i
+      while (i < text.length && !delims.includes(text[i])) i++
+      if (i === text.length) fail()
+      return text.slice(start,i).trim()
+    }
+    function balanced() {
+      const open = text[i++], start = i
+      const close = open === '"' ? '"' : open === '(' ? ')' : '}'
+      let depth = 0
+      while (i < text.length) {
+        const c = text[i++]
+        if (c === '\\') { i++; continue }
+        if (c === close && !depth) return text.slice(start,i-1)
+        if (c === '{') depth++
+        if (c === '}' && --depth < 0) fail()
+      }
+      fail()
+    }
+    space()
+    while (i < text.length) {
+      if (text[i++] !== '@') fail()
+      const type = until('{(').toLowerCase()
+      if (!/^[a-z][\w-]*$/.test(type)) fail()
+      if (['comment','preamble','string'].includes(type)) { balanced(); space(); continue }
+      const close = text[i++] === '(' ? ')' : '}'
+      const record = {title:'',ids:[]}
+      if (!until(','+close)) fail()
+      while (text[i] === ',') {
+        i++
+        space()
+        if (text[i] === close) break
+        const field = until('=,'+close).toLowerCase()
+        if (!/^[\w.-]+$/.test(field) || text[i++] !== '=') fail()
+        space()
+        let value
+        if (text[i] === '"' || text[i] === '{') value = balanced()
+        else {
+          value = until(','+close)
+          if (!value || value.includes('#') || field === 'doi' || field === 'url') fail()
+        }
+        if (field === 'title') record.title = value
+        if (field === 'doi' || field === 'url') record.ids.push(value)
+        space()
+      }
+      if (text[i++] !== close) fail()
+      addRecord(records,record)
+      space()
+    }
+    return records
+  }
+
+  function parse(file, text, order=1) {
+    const clean = text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')
+    if (clean.includes('\0')) fail('encoding')
+    const ext = file.split('.').pop().toLowerCase()
+    const reader = new Map([['csv',csvRecords],['ris',risRecords],['bib',bibRecords],['bibtex',bibRecords]]).get(ext)
+    if (!reader) fail('format')
+    const records = reader(clean)
+    if (!records.length) fail('empty')
+    return records.map(({title,ids},i) => ({file,order,number:i+1,title,ids:ids.filter(v=>v.trim())}))
+  }
+
+  // Index each source record once per key. Multiple records remain independent.
+  function compare(library, text) {
+    const index = new Map(), missing = [], rows = []
+    for (const record of library) {
+      const keys = new Set(record.ids.map(key).filter(Boolean))
+      if (!keys.size) missing.push(record)
+      for (const k of keys) {
+        if (!index.has(k)) index.set(k,[])
+        index.get(k).push(record)
+      }
+    }
+    text.split(/\r\n?|\n/).forEach((raw,i) => {
+      if (!raw.trim()) return
+      const k = key(raw), hits = index.get(k) || []
+      const status = !k || !index.size ? 'unknown' : hits.length ? 'found' : 'miss'
+      rows.push({raw,line:i+1,key:k,status,hits})
+    })
+    return {rows,missing,files:library.filter(r=>r.number===1)}
+  }
+
+  function csv(fields) {
+    return fields.map(field => {
+      let s = String(field ?? '')
+      if (/^\s*[=+\-@＝＋－＠]|^[\t\n\r]/.test(s)) s = "'" + s
+      return '"' + s.replace(/"/g,'""') + '"'
+    }).join(',')
+  }
+
+  // Evidence is a second set of rows linked by key. Repeated queries share it.
+  function report(result, labels) {
+    const lines = [csv(labels.headers.split('|'))]
+    const seen = new Set()
+    for (const row of result.rows)
+      lines.push(csv([labels.input,labels[row.status],row.line,row.raw,row.key,'','','','','',labels.snapshot]))
+    for (const source of result.files)
+      lines.push(csv([labels.source,'','','','',source.file,source.order,'','','',labels.snapshot]))
+    const add = (record, k, kind) => lines.push(csv([kind,'','','',k,record.file,record.order,record.number,
+      record.title,record.ids.join('\n'),labels.snapshot]))
+    for (const row of result.rows) {
+      if (seen.has(row.key)) continue
+      seen.add(row.key)
+      for (const record of row.hits) add(record,row.key,labels.evidence)
+    }
+    for (const record of result.missing) add(record,'',labels.missing)
+    return '\uFEFF' + lines.join('\r\n') + '\r\n'
+  }
+  return {key,parse,compare,csv,report,maxRecords}
+})()
+
+if (typeof module !== 'undefined') module.exports = Pebble
+
+const messages = {"en":{"title":"Reference check","intro":"Compare DOIs and URLs with an exported bibliography before you import.","help":"How it works","reset":"Start over","confirm":"Clear all files, pasted text and results from this page? Your original files will stay unchanged.","library":"Bibliography","pick":"Choose files","replace":"Replace files","drop":"or drop them here","paste":"DOIs and URLs","hint":"Paste one DOI or web address per line.","placeholder":"10.5555/shore.1\nhttps://atlas.example/map?v=2\ndoi:10.5555/field.3","lines":"{n} entries","one":"1 entry","check":"Check references","results":"Results","save":"Export CSV","all":"All","found":"In library","miss":"Unmatched","unknown":"Needs info","notice":"Only the selected exports are checked. A missing match doesn’t rule out a duplicate.","privacy":"Works offline. Your library stays unchanged.","empty":"Ready to check","emptyHint":"Choose your files and paste your list, or try a check with five sample entries.","example":"Run example","waiting":"One step left","both":"Ready to compare","bothHint":"Select Check references or press Ctrl + Enter (⌘ + Enter on Mac).","noFiles":"Choose at least one exported bibliography to compare against.","noInput":"Paste a DOI or full web address to check it against these files.","noRows":"No entries in this group","other":"Select All to see the full list.","sourceReview":"{n} records without usable IDs","oneMissing":"1 record without a usable ID","record":"1 record","records":"{n} records","demo":"Example files and entries","demoEdit":"Example bibliography","more":"Show more","prev":"Previous","next":"Next","untitled":"No title","noID":"No DOI or URL","normalized":"Comparison key","invalid":"Enter one complete DOI or HTTP(S) address. Titles alone cannot identify a work.","unusable":"No usable IDs in these files. Export the DOI or URL fields and try again.","notFound":"No identical key in the selected files. Check other versions manually.","multiple":"{n} matching records","summary":"{n} entries checked. In library {f}, unmatched {m}, needs info {u}.","reading":"Reading files…","waitingFiles":"Wait until all files have been read.","errorRetain":"The previous files are still active.","format":"Choose CSV, RIS, .bib or .bibtex files.","emptyFile":"No records. Export a bibliography with at least one record.","columns":"Include a DOI, URL or Title column in the first row.","syntax":"Check the file structure or export it again as CSV.","encoding":"Save the file as UTF-8 and try again.","size":"Choose up to 20 files, 8 MiB and 20,000 records in total. Split larger batches.","tooMuch":"Paste up to 5,000 entries and 500,000 characters at a time.","readError":"Cannot read this file. Choose a local copy and try again.","compareHelp":"What counts as a match?","formatHelp":"Select up to 20 UTF-8 files together (8 MiB, 20,000 records total). A new batch replaces the last one. Use CSV with Title, DOI or URL headers, RIS with TY and ER tags, or BibTeX with literal DOI and URL fields.","rules":"Use one DOI or HTTP(S) URL per line, up to 5,000 entries. We strip DOI prefixes and ignore ASCII letter case in DOIs. URL paths, versions, query strings and fragments matter. A DOI link with a query or fragment stays a URL. Titles never decide a match. Open a result to inspect its evidence.","reportHelp":"The report includes all groups. Match evidence is linked by comparison key. Records without usable IDs appear separately. Check sensitive text before sharing. Only your language choice is saved in this browser.","close":"Got it","source":"Source file","input":"Input","evidence":"Evidence","missing":"Unusable source","headers":"Type|Result|Line|Input|Comparison key|File|File order|Record|Title|Source identifiers|Scope","snapshot":"Export snapshot only","sampleScope":"Example snapshot only"},"zh-CN":{"title":"文献导入前查重","intro":"导入前，用已导出的文献清单核对一批 DOI 和网页地址。","help":"使用说明","reset":"重新开始","confirm":"清空本页的书目、粘贴内容和结果吗？原文件不受影响。","library":"已有书目","pick":"选择文件","replace":"更换文件","drop":"或将文件拖到这里","paste":"DOI 和网页地址","hint":"每行粘贴一个 DOI 或完整网址。","placeholder":"10.5555/shore.1\nhttps://atlas.example/map?v=2\ndoi:10.5555/field.3","lines":"{n} 条","one":"1 条","check":"开始查重","results":"查重结果","save":"导出 CSV","all":"全部","found":"已收录","miss":"未匹配","unknown":"信息不足","notice":"仅核对导出时的清单。未匹配的条目仍可能已收录。","privacy":"全程离线，不会改动文献库。","empty":"准备开始核对","emptyHint":"选择书目并粘贴待查内容，也可以先试查五条示例。","example":"运行示例","waiting":"还差一步","both":"可以开始查重了","bothHint":"选择“开始查重”或按 Ctrl + Enter（Mac 上按 ⌘ + Enter）。","noFiles":"请选择至少一份已导出的文献清单。","noInput":"请粘贴要与这些书目核对的 DOI 或完整网址。","noRows":"这组没有条目","other":"选择“全部”查看完整清单。","sourceReview":"{n} 条书目无可用编号","oneMissing":"1 条书目无可用编号","record":"1 条书目","records":"{n} 条书目","demo":"示例书目和待查项","demoEdit":"示例书目","more":"显示更多","prev":"上一页","next":"下一页","untitled":"无题名","noID":"未提供 DOI 或网址","normalized":"比对键","invalid":"请提供单个完整 DOI 或 HTTP(S) 网址。仅凭题名无法确认。","unusable":"清单中没有可用编号。请导出 DOI 或网址字段再试。","notFound":"在所选清单中找不到相同比对键。请人工核对其他版本。","multiple":"命中 {n} 条书目","summary":"已核对 {n} 条。已收录 {f} 条，未匹配 {m} 条，信息不足 {u} 条。","reading":"正在读取文件…","waitingFiles":"请等所有文件读取完毕。","errorRetain":"仍在使用之前的文件。","format":"请选择 CSV、RIS、.bib 或 .bibtex 文件。","emptyFile":"没有书目记录。请导出至少一条书目。","columns":"请在首行包含 DOI、URL 或题名列。","syntax":"请检查文件结构，或重新导出为 CSV。","encoding":"请用 UTF-8 编码保存文件后重试。","size":"每批最多 20 份文件、共 8 MiB、2 万条书目。请分批核对。","tooMuch":"每批最多 5,000 条、50 万字符。请分批粘贴。","readError":"文件读取失败。请选择本地副本重试。","compareHelp":"如何判定已收录？","formatHelp":"一次选择最多 20 份 UTF-8 文件（总计 8 MiB、2 万条书目）。新批次会替换旧批次。CSV 首行需含题名、DOI 或 URL，RIS 用 TY 和 ER 分隔，BibTeX 的 DOI 和 URL 需为文本值。","rules":"每行一个 DOI 或 HTTP(S) 网址，最多 5,000 条。去掉 DOI 前缀后忽略英文字母大小写。网址保留路径大小写、版本、查询参数和片段。带参数或片段的 DOI 链接按网址比较。不按题名判断。展开结果即可查看证据。","reportHelp":"报告包含所有组，通过比对键关联命中证据。没有可用编号的书目单独列出。分享前请检查敏感信息。浏览器只保存你的语言选择。","close":"知道了","source":"来源文件","input":"待查项","evidence":"命中证据","missing":"无可用编号的书目","headers":"类别|结果|行号|原始输入|比对键|文件|文件顺序|记录序号|题名|原始标识符|范围","snapshot":"仅反映导出时的清单","sampleScope":"仅为示例导出清单"}}
+const $ = id => document.getElementById(id)
+const storageKey = 'LXCitePebble.lang'
+const exampleText = [
+  'doi:10.5555/shore.1',
+  'https://atlas.example/map?v=2',
+  '10.5555/shore.3',
+  'Coastal field notes',
+  'https://atlas.example/map?v=1'
+].join('\n')
+const exampleData = [
+  'Title,DOI,URL',
+  'Coastal field notes,10.5555/SHORE.1,',
+  'Coastal field notes,10.5555/shore.2,',
+  'Tidal atlas,,https://atlas.example/map?v=1',
+  'Sand samples,,'
+].join('\n')
+let language = 'en', records = [], result = null, filter = 'all', page = 0
+let demo = false, loading = false, problem = null, promptKey = ''
+const groups = ['all','found','miss','unknown']
+const perPage = 50
+const expanded = new Set()
+const shown = new Map()
+let reviewOpen = false
+try { if (localStorage.getItem(storageKey) === 'zh-CN') language = 'zh-CN' } catch {}
+
+function t(k, values={}) {
+  return messages[language][k].replace(/\{(\w+)\}/g, (_,name)=>values[name])
+}
+function node(type, content, cls) {
+  const el = document.createElement(type)
+  if (content != null) el.textContent = content
+  if (cls) el.className = cls
+  return el
+}
+function text(id, value) { $(id).textContent = value }
+function press(el, on) { el.setAttribute('aria-pressed',String(on)) }
+function countInput() { return $('paste').value.split('\n').filter(v=>v.trim()).length }
+function translate(code) {
+  language = code
+  document.documentElement.lang = language
+  document.title = 'LXCitePebble · ' + t('title')
+  press($('en'),language === 'en')
+  press($('zh'),language === 'zh-CN')
+  document.querySelectorAll('[data-i]').forEach(el=>{el.textContent = t(el.dataset.i)})
+  $('paste').placeholder = t('placeholder')
+  $('filters').setAttribute('aria-label',t('results'))
+  render()
+}
+function setLanguage(code) {
+  try { localStorage.setItem(storageKey,code) } catch {}
+  translate(code)
+}
+function invalidate() {
+  filter = 'all'
+  page = 0
+  expanded.clear()
+  shown.clear()
+  promptKey = ''
+  result = null
+}
+function recordCard(record) {
+  const card = node('div',null,'record')
+  card.append(node('strong',record.title || t('untitled')),
+    node('p','['+record.order+'] '+record.file+' · #'+record.number),
+    node('p',record.ids.join('\n') || t('noID')))
+  return card
+}
+function appendRecords(parent, list, token) {
+  const more = node('button',t('more'))
+  let start = 0
+  function chunk(end) {
+    for (; start < Math.min(end,list.length); start++) parent.append(recordCard(list[start]))
+    if (start < list.length) parent.append(more)
+  }
+  more.onclick = () => {
+    const first = start
+    more.remove()
+    shown.set(token, start+20)
+    chunk(start+20)
+    const item = parent.querySelectorAll('.record')[first]
+    item.tabIndex = -1
+    item.focus()
+  }
+  chunk(shown.get(token) || 20)
+}
+function renderLibrary() {
+  const box = $('library')
+  box.replaceChildren()
+  $('pick').classList.toggle('loaded',!!records.length)
+  text('pickText',t(records.length ? 'replace' : 'pick'))
+  $('pick').disabled = loading
+  if (loading) box.append(node('p',t('reading')))
+  if (demo) box.append(node('strong',t($('paste').value === exampleText ? 'demo' : 'demoEdit')))
+  let entry
+  for (const record of records) {
+    if (record.number === 1) {
+      const file = node('div',null,'file')
+      entry = node('small')
+      file.append(node('span','['+record.order+']'),node('span',record.file),entry)
+      box.append(file)
+    }
+    entry.textContent = t(record.number === 1 ? 'record' : 'records',{n:record.number})
+  }
+  const missing = result ? result.missing : records.filter(r=>!r.ids.some(Pebble.key))
+  if (missing.length) {
+    const d = node('details')
+    d.id = 'sourceReview'
+    d.open = reviewOpen
+    d.append(node('summary',t(missing.length === 1 ? 'oneMissing' : 'sourceReview',{n:missing.length})))
+    appendRecords(d,missing,'missing')
+    d.ontoggle = ()=>{ if(d.isConnected) reviewOpen = d.open }
+    box.append(d)
+  }
+  const error = $('error')
+  error.replaceChildren()
+  if (problem) {
+    const {file, code} = problem
+    error.append(node('p',(file ? file+' — ' : '')+t(code)+(records.length ? ' '+t('errorRetain') : '')))
+  }
+}
+function resultRow(row) {
+  const d = node('details'), summary = node('summary')
+  const value = node('span')
+  value.append(node('span',row.raw,'raw'))
+  if (row.hits.length) {
+    const hit = row.hits[0]
+    value.append(node('span',row.hits.length > 1 ? t('multiple',{n:row.hits.length})
+      : (hit.title || t('untitled'))+' · ['+hit.order+'] '+hit.file+' #'+hit.number,'meta'))
+  }
+  summary.append(node('span',String(row.line).padStart(2,'0'),'number'),value,node('span',t(row.status),'status '+row.status))
+  d.append(summary)
+  function details() {
+    if (d.children.length>1) return
+    const panel = node('div',null,'evidence')
+    if (row.key) panel.append(node('p',t('normalized')+' — '+row.key))
+    if (row.hits.length) appendRecords(panel,row.hits,row.line)
+    else panel.append(node('p',t(!row.key ? 'invalid' : row.status==='miss' ? 'notFound' : 'unusable')))
+    d.append(panel)
+  }
+  if (expanded.has(row.line)) { details(); d.open = true }
+  d.ontoggle = () => {
+    if (!d.isConnected) return
+    if (d.open) { expanded.add(row.line); details() }
+    else expanded.delete(row.line)
+  }
+  return d
+}
+function renderResults() {
+  const n = countInput(), hasFiles = records.length > 0
+  const rows = result?.rows || []
+  const counts = {all:rows.length,found:0,miss:0,unknown:0}
+  for (const row of rows) counts[row.status]++
+  const list = filter === 'all' ? rows : rows.filter(row=>row.status === filter)
+  for (const k of groups) {
+    text('n-'+k,counts[k])
+    const button = $('filter-'+k)
+    button.disabled = !result
+    press(button,k === filter)
+  }
+  text('announcement',result ? t('summary',{n:rows.length,f:counts.found,m:counts.miss,u:counts.unknown}) : '')
+  text('lineCount',n ? t(n===1?'one':'lines',{n}) : '')
+  text('prompt',promptKey ? t(promptKey) : '')
+  $('reset').disabled = loading || !(hasFiles || $('paste').value || problem)
+  $('export').disabled = !result || loading
+  $('check').disabled = loading
+  $('example').hidden = !!(loading || hasFiles || $('paste').value)
+  $('empty').hidden = !!list.length
+  if (!list.length) {
+    const [heading,msg] = loading ? ['reading','waitingFiles'] : result ? ['noRows','other'] :
+      hasFiles && n ? ['both','bothHint'] : hasFiles ? ['waiting','noInput'] : n ? ['waiting','noFiles'] : ['empty','emptyHint']
+    text('emptyHeading',t(heading))
+    text('emptyMessage',t(msg))
+  }
+  const slice = list.slice(page*perPage,(page+1)*perPage)
+  $('rows').replaceChildren(...slice.map(resultRow))
+  $('pager').hidden = list.length <= perPage
+  text('page',(page+1)+' / '+Math.ceil(list.length/perPage))
+  $('prev').disabled = page === 0
+  $('next').disabled = (page+1)*perPage >= list.length
+}
+function render() { renderLibrary(); renderResults() }
+function focusResults() {
+  if (matchMedia('(max-width:900px)').matches) {
+    $('resultTitle').focus({preventScroll:true})
+    $('resultTitle').scrollIntoView({block:'start'})
+  }
+}
+function compare() {
+  if (loading) return
+  invalidate()
+  if (!records.length) promptKey = 'noFiles'
+  else if (!$('paste').value.trim()) promptKey = 'noInput'
+  else if (countInput()>5000 || $('paste').value.length>500000) promptKey = 'tooMuch'
+  if (promptKey) {
+    renderResults()
+    $(promptKey==='noFiles'?'pick':'paste').focus()
+    return
+  }
+  result = Pebble.compare(records,$('paste').value)
+  render()
+  focusResults()
+}
+async function loadFiles(files) {
+  if (!files.length || loading) return
+  problem = null
+  loading = true
+  promptKey = ''
+  render()
+  const next = []
+  let name = ''
+  try {
+    if (files.length > 20 || files.reduce((n,f)=>n+f.size,0)>8*1024*1024) throw new Error('size')
+    for (const [i,file] of files.entries()) {
+      name = file.name
+      const buffer = await file.arrayBuffer()
+      const input = new TextDecoder('utf-8',{fatal:true}).decode(buffer)
+      const parsed = Pebble.parse(name,input,i+1)
+      if (parsed.length + next.length > Pebble.maxRecords) throw new Error('size')
+      next.push(...parsed)
+    }
+    if (demo && $('paste').value === exampleText) $('paste').value = ''
+    demo = false
+    records = next
+    reviewOpen = false
+    invalidate()
+  } catch (err) {
+    const allowed = ['empty','columns','format','size','syntax','encoding']
+    const code = err instanceof TypeError ? 'encoding' : allowed.includes(err.message) ? err.message : 'readError'
+    problem = {file:name,code:code==='empty'?'emptyFile':code}
+  } finally {
+    loading = false
+    render()
+  }
+}
+
+$('en').onclick = () => setLanguage('en')
+$('zh').onclick = () => setLanguage('zh-CN')
+$('help').onclick = () => $('guide').showModal()
+$('close').onclick = () => $('guide').close()
+$('pick').onclick = () => $('files').click()
+$('files').onchange = e => { loadFiles([...e.target.files]); e.target.value = '' }
+document.addEventListener('dragover',e=>e.preventDefault())
+document.addEventListener('drop',e=>e.preventDefault())
+$('pick').ondragover = () => $('pick').classList.add('over')
+$('pick').ondragleave = () => $('pick').classList.remove('over')
+$('pick').ondrop = e => {
+  $('pick').classList.remove('over')
+  loadFiles([...e.dataTransfer.files])
+}
+$('paste').oninput = () => {
+  invalidate()
+  renderResults()
+  if (demo) renderLibrary()
+}
+// Insert large clipboard batches as a single edit, independent of line count.
+$('paste').onpaste = e => {
+  const value = e.clipboardData?.getData('text/plain')
+  if (!value || (value.length < 8192 && value.split(/\r\n?|\n/,201).length <= 200)) return
+  e.preventDefault()
+  const area = e.currentTarget
+  area.setRangeText(value.replace(/\r\n?/g,'\n'),area.selectionStart,area.selectionEnd,'end')
+  area.dispatchEvent(new Event('input',{bubbles:true}))
+}
+$('paste').onkeydown = e => {
+  if ((e.ctrlKey || e.metaKey) && e.key==='Enter') { e.preventDefault(); compare() }
+}
+$('check').onclick = compare
+$('example').onclick = () => {
+  demo = true
+  problem = null
+  records = Pebble.parse('Shoreline.csv',exampleData)
+  $('paste').value = exampleText
+  compare()
+}
+$('reset').onclick = () => {
+  if (!confirm(t('confirm'))) return
+  records = []
+  problem = null
+  demo = reviewOpen = false
+  $('paste').value = ''
+  invalidate()
+  render()
+  $('pick').focus()
+}
+for (const k of groups) $('filter-'+k).onclick = () => {
+  page = 0
+  filter = k
+  renderResults()
+}
+function changePage(step) {
+  page += step
+  renderResults()
+  $('rows').querySelector('summary').focus()
+}
+$('prev').onclick = ()=>changePage(-1)
+$('next').onclick = ()=>changePage(1)
+$('export').onclick = () => {
+  const data = Pebble.report(result,{...messages[language],snapshot:t(demo?'sampleScope':'snapshot')})
+  const link = node('a')
+  link.href = URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}))
+  link.download = demo ? 'LXCitePebble-example.csv' : 'LXCitePebble.csv'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+translate(language)
+
+</script>
+</body>
+</html>

@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LXTimeBillet</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTciIGZpbGw9IiMxNjU0OWMiLz4KICA8cGF0aCBkPSJNMTQgNDRhMjIgMjIgMCAxIDEgMTcgMTAiIHN0cm9rZT0iIzllZDlmYSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTQgNDRhMjIgMjIgMCAwIDEgMjYtMzIiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTMyIDIwdjEzbDEwIDZNOSA1M2gxMW0tOS03aDEzIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjQuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0ibTMyIDMzIDE1LTEzIiBzdHJva2U9IiNmZmMwNzgiIHN0cm9rZS13aWR0aD0iMy4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIzMiIgY3k9IjMzIiByPSI0IiBmaWxsPSIjZmZjMDc4Ii8+Cjwvc3ZnPg==">
+<style>:root {
+  --ink:#142e49; --soft:#48617a; --blue:#155ba4; --night:#0f437f; --line:#d5e0eb;
+  --mist:#e5f0fc; --rust:#a73918; --paper:#fff; --ring:#ad4306;
+  font:15px/1.48 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:#f4f8fc; font-variant-numeric:tabular-nums;
+  accent-color:var(--blue); caret-color:var(--blue); scrollbar-color:#93afca transparent;
+}
+* {box-sizing:border-box}
+body,h1,h2,p {margin:0}
+button,input,select {scroll-margin-top:95px;color:inherit;font:inherit;min-width:0}
+::selection {color:#fff;background:#175991}
+button,select {cursor:pointer}
+button {
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:white;border:1px solid #afc4d8;border-radius:8px;padding:0 15px;
+  min-height:40px;font-weight:600;font-size:14px;white-space:nowrap;
+  transition:background .15s,border-color .15s;
+}
+button:hover {background:#eaf3fd;border-color:#7b9cbf}
+button:active {background:#dceaff}
+:focus-visible,.projectPick:focus-within {outline:3px solid var(--ring);outline-offset:3px}
+h1:focus {outline:none}
+svg {width:18px;height:18px;flex:none}
+button.primary,.languages [aria-pressed=true] {background:var(--blue);border-color:var(--blue);color:white}
+button.primary:hover,.languages [aria-pressed=true]:hover {background:var(--night)}
+.dark {background:var(--ink);color:white;border-color:var(--ink)}
+.dark:hover {background:#214a74}
+.flat,.pick {background:transparent;border-color:transparent}
+.flat:hover,.pick:hover {border-color:transparent;background:#e1ecf7}
+.square {width:40px;padding:0;color:var(--soft)}
+.square:hover {color:var(--blue)}
+.row,.split,.bar,.brand,.languages,.tools,#storage,.heading,.clock,.eyebrow,.projectPick,.subhead,.tabs,.other,.formActions {
+  display:flex;align-items:center;gap:10px;min-width:0
+}
+.split,.heading,.subhead {justify-content:space-between}
+header {background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.bar,main {width:min(calc(100% - 96px),1160px);margin:auto}
+.bar {min-height:74px;gap:22px}
+.brand {font-size:21px;letter-spacing:-.035em;font-weight:700;margin-right:auto;white-space:nowrap}
+.brand span,.brand svg {width:37px;height:37px}
+#storage {color:#326656;gap:7px;font-size:14px}
+.tools {gap:2px}
+.tools button,.panel .flat {padding:0 10px}
+.languages {gap:2px;border:1px solid #c2d2e2;border-radius:9px;padding:3px}
+.languages button {transition:none;min-height:33px;padding:0 12px;font-size:13px;border-color:transparent;border-radius:6px}
+main {padding:30px 0 50px}
+.heading {margin-bottom:22px}
+.heading>.row,.square,.timer,.round {flex:none}
+.title {flex:1}
+.projectPick h1 {min-width:0}
+.heading>.title>.row {max-width:100%}
+@media(max-width:900px) {
+  .heading:has(h1.long) {align-items:flex-start;flex-direction:column}
+  .title {max-width:100%}
+}
+.eyebrow {font-size:13px;font-weight:600;color:var(--soft);margin-bottom:4px;gap:6px}
+.eyebrow svg {width:17px}
+.sample {border:1px solid #bad4ee;background:#e7f2ff;color:#215991;border-radius:5px;padding:1px 8px;font-size:12px;margin-left:4px}
+.title {min-width:0}
+.projectPick {position:relative;gap:12px;border-radius:4px}
+.projectPick svg {width:24px;height:24px;color:var(--blue)}
+.projectPick select {position:absolute;inset:0;opacity:0;width:100%;height:100%}
+h1 {font-size:30px;line-height:1.24;letter-spacing:-.03em;font-weight:670;overflow-wrap:anywhere}
+h2 {font-size:17px;line-height:1.4;font-weight:650}
+.focus {
+  border:1px solid #bed6ed;border-radius:18px;display:grid;grid-template-columns:1.15fr 1fr;
+  align-items:center;padding:28px 4% 28px 3%;gap:3%;
+  background:linear-gradient(108deg,#dcecfb,#edf5fe 61%,#e4f0fc);
+}
+.clock {gap:clamp(18px,2.3vw,36px)}
+.dial {width:clamp(134px,12.4vw,180px);height:auto;filter:drop-shadow(0 4px 5px #34507913)}
+.digits {min-width:0}
+.taskLabel {font-size:17px;font-weight:600;overflow-wrap:anywhere}
+#elapsed {font-size:clamp(37px,4vw,58px);letter-spacing:-.035em;line-height:1.14;font-weight:620;margin:3px 0 17px;color:#112f50;overflow-wrap:anywhere}
+.timer {padding:0 20px;min-height:44px;font-size:15px}
+.status {font-size:13px;color:#405e7b;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.status:before {content:'';width:7px;height:7px;background:#627e97;border-radius:50%}
+.live {color:#126849}
+.live:before {background:#087352}
+.digits .row {gap:15px;flex-wrap:wrap}
+.summary {min-width:0;border-left:1px solid #b7cfe5;padding:6px 0 6px 9%}
+.summary h2 {font-size:18px;letter-spacing:-.015em}
+#percent {font-size:14px;font-weight:600;color:var(--night)}
+.measure {background:#c6d9ec;height:10px;position:relative;border-radius:4px;margin:22px 0 31px}
+#fill {background:var(--blue);position:relative;height:100%;border-radius:inherit}
+#fill:after {content:'';position:absolute;right:-1px;top:-4px;width:3px;height:19px;background:#bd421b;border-radius:2px}
+.measure:after,.measure:before {
+  content:'';position:absolute;inset:14px 0 auto 0;height:5px;
+  background:repeating-linear-gradient(to right,#91adc7 0 1px,transparent 1px 2%);
+}
+.measure:before {height:8px;background:repeating-linear-gradient(to right,#587c9e 0 1px,transparent 1px 10%);border-right:1px solid #587c9e}
+.stats {display:flex;justify-content:space-between;gap:7px;color:var(--soft);font-size:14px}
+.stats>div {min-width:0;overflow-wrap:anywhere}
+.stats>div:last-child {text-align:right}
+.stats span {text-transform:capitalize}
+.stats b {display:block;color:var(--ink);font-weight:650;font-size:clamp(17px,1.6vw,23px);line-height:1.35}
+.stats b.over,.sheet .excess .diff,.excess small,.danger {color:var(--rust)}
+.over #fill,.excess .meter i {background:#b34a27}
+.subhead {margin:28px 0 13px}
+.tabs {gap:21px;align-self:stretch}
+.tabs button {padding:0 2px;font-size:16px;border:none;border-radius:0;background:transparent;color:var(--soft);position:relative}
+.tabs button:hover,.tabs button[aria-pressed=true] {color:var(--blue)}
+.tabs button[aria-pressed=true]:after {content:'';height:3px;background:currentColor;position:absolute;inset:auto 0 -6px;border-radius:3px}
+.tabs span {background:#e1ebf6;color:var(--night);border-radius:5px;padding:1px 7px;font-size:12px}
+table {width:100%;border-spacing:0;table-layout:fixed;border:1px solid var(--line);border-radius:13px;background:white;overflow:hidden;text-align:right}
+th {height:45px;background:#eaf1f9;padding:0 16px;font-size:13px;color:#385574;font-weight:620}
+td {padding:10px 16px;border-top:1px solid #dee8f2;font-size:15px;overflow-wrap:anywhere}
+.sheet th:first-child {width:31%}
+.sheet th:nth-child(5) {width:20%}
+.sheet th:last-child {width:124px}
+th:first-child,td:first-child {text-align:left;padding-left:23px}
+td:first-child {font-weight:600}
+th:last-child,td:last-child {text-align:center}
+td:last-child .row {gap:0;justify-content:center}
+.sheet .spent {font-weight:630}
+.sheet .diff {color:#385574}
+.sheet .current {background:#edf6ff;box-shadow:inset 4px 0 var(--blue)}
+.sheet .current .pick {color:#124f8d}
+.sheet tr:hover td,.entries tr:hover td {background:#1d68ae08}
+.pick {padding:0 4px;font-size:15px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.round {border-radius:50%;width:34px;min-height:34px;padding:0;flex:none;color:var(--blue);border-color:#bed2e6}
+.round svg {width:15px;height:15px}
+.round:hover,.current .round,.counting .round {color:white;background:var(--blue);border-color:var(--blue)}
+.counting .round,.entries .round {background:var(--ink);color:white}
+.usage {position:relative}
+.meter {height:12px;background:#dce8f4;position:absolute;left:16px;right:68px;top:calc(50% - 6px);border-radius:2px;
+  mask-image:repeating-linear-gradient(to right,black 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)}
+.meter i {background:#397abe;display:block;height:100%}
+small {font-size:13px;color:var(--soft);font-weight:600}
+.entries th:nth-child(2),.entries th:nth-child(3) {width:26%}
+.entries th:last-child {width:100px}
+.entries td {font-size:14px}
+.entries td:first-child {font-size:15px}
+.hint {display:flex;gap:8px;align-items:flex-start;color:var(--soft);font-size:13px;line-height:1.6;margin-top:15px}
+.hint svg {margin-top:2px;width:16px;height:16px}
+.foot {display:flex;gap:6px 20px;justify-content:space-between;flex-wrap:wrap}
+.empty {text-align:center;background:white;padding:55px 25px;border:1px dashed #a3bdd8;border-radius:15px}
+.empty>svg {color:var(--blue);width:54px;height:54px;margin-bottom:12px}
+.empty button {margin-top:22px}
+.other,.confirm,#warning:not(:empty),#message.error:not(:empty) {background:#fff1dc;padding:12px 16px;border-radius:9px;margin-bottom:16px;color:#783a13;overflow-wrap:anywhere}
+.other {flex-wrap:wrap}
+.other b {margin-right:auto}
+#warning .hint {margin:0;color:inherit;font-size:15px}
+#message:not(:empty) {scroll-margin-top:95px}
+#message:not(.error):not(:empty) {position:fixed;z-index:4;bottom:24px;left:50%;transform:translateX(-50%);color:white;padding:10px 20px;border-radius:10px;background:var(--ink);pointer-events:none}
+.panel {max-width:680px;margin:auto}
+.panel>.split {color:var(--soft);margin-bottom:10px;overflow-wrap:anywhere}
+.panel section {background:white;border:1px solid var(--line);border-radius:15px;padding:30px 34px}
+.panel h1 {margin-bottom:23px;font-size:26px}
+.panel h2 {margin:18px 0 5px;overflow-wrap:anywhere}
+.panel p,.panel li {margin:9px 0 17px;color:#344f6a;line-height:1.7}
+.panel ol {padding-left:23px}
+.panel li {padding-left:7px}
+hr {border:0;border-top:1px solid var(--line);margin:24px 0}
+label {display:block;min-width:0;font-size:14px;font-weight:600;color:#2c4967}
+input,select {display:block;background:white;padding:9px 11px;border:1px solid #819db6;border-radius:7px;font-size:15px;font-weight:400;line-height:1.45}
+label input,label select {width:100%;margin-top:7px}
+input:focus,select:focus {outline:3px solid var(--blue);outline-offset:1px}
+#filter {max-width:220px}
+.pair {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.formActions {margin-top:25px;justify-content:flex-end}
+.formActions span {flex:1}
+.destructive {background:var(--rust);color:white;border-color:var(--rust)}
+.destructive:hover {background:#792b15}
+.confirm {margin:15px auto 0}
+@media(max-width:1120px) {
+  .bar,main {width:calc(100% - 54px)}
+  .focus {padding:23px 2.8%;gap:2%}
+  .summary {padding-left:6%}
+  .dial {width:128px}
+  .clock {gap:18px}
+  td,th {padding:9px 10px}
+  td:first-child,th:first-child {padding-left:14px}
+  .sheet th:last-child {width:100px}
+  .meter {left:10px;right:57px}
+  .bar {gap:12px}
+}
+@media(max-width:900px) {
+  .bar,main {width:calc(100% - 36px)}
+  .bar {min-height:64px;gap:9px}
+  .brand {font-size:18px;gap:6px}
+  .brand svg,.brand span {width:30px;height:30px}
+  #storage {font-size:12px;gap:4px}
+  .languages button,.tools button {padding:0 7px;font-size:13px;gap:5px}
+  main {padding-top:22px}
+  h1 {font-size:25px}
+  .heading {margin-bottom:16px}
+  .focus {grid-template-columns:1fr 1fr;padding:19px 15px}
+  .clock {gap:11px}
+  .dial {width:99px}
+  .summary {padding-left:15px}
+  #elapsed {font-size:33px;margin:5px 0 10px}
+  .timer {font-size:14px;min-height:38px;padding:0 12px}
+  .digits .row {gap:8px}
+  .status {font-size:12px}
+  .summary h2,.taskLabel {font-size:15px}
+  #percent,.stats {font-size:13px}
+  .stats b {font-size:16px}
+  .measure {margin:14px 0 24px}
+  .subhead {margin-top:20px}
+  .tabs {gap:12px}
+  .tabs button {font-size:14px;gap:5px}
+  td,th {padding:7px 5px;font-size:13px}
+  .sheet th:first-child {width:30%}
+  .sheet th:nth-child(5) {width:17%}
+  .sheet th:last-child {width:83px}
+  .square {width:35px;min-height:36px}
+  td:first-child,th:first-child {padding-left:10px}
+  .pick,.entries td:first-child,.entries td {font-size:13px}
+  .entries th:nth-child(2),.entries th:nth-child(3) {width:24%}
+  .entries th:last-child {width:77px}
+  .meter {left:5px;right:48px;mask-image:repeating-linear-gradient(to right,black 0 calc(10% - 2px),transparent calc(10% - 2px) 10%)}
+  .row {gap:6px}
+  #filter {max-width:135px}
+  .foot {display:block}
+  .foot .hint {margin-top:9px}
+}
+@media(max-width:760px) {
+  .pair {grid-template-columns:1fr}
+  .timer {padding:0 8px}
+  .dial {width:92px}
+  .tools button {padding:0 5px}
+}
+@media(prefers-reduced-motion:reduce) {button {transition:none}}</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="17" fill="#16549c"/>
+  <path d="M14 44a22 22 0 1 1 17 10" stroke="#9ed9fa" stroke-width="5" stroke-linecap="round"/>
+  <path d="M14 44a22 22 0 0 1 26-32" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  <path d="M32 20v13l10 6M9 53h11m-9-7h13" stroke="white" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m32 33 15-13" stroke="#ffc078" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="32" cy="33" r="4" fill="#ffc078"/>
+</svg></span>LXTimeBillet</div>
+    <div id="storage"></div>
+    <div class="tools" id="tools"></div>
+    <div class="languages">
+      <button id="en" lang="en">English</button>
+      <button id="zh" lang="zh-CN">简体中文</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="warning" role="alert"></div>
+  <div id="message" role="status"></div>
+  <div id="view"></div>
+</main>
+<script>
+const messages={"en":{"title":"Time budget","saved":"Saved locally","local":"Local storage","temporary":"Temporary session","backup":"Backup","help":"Help","project":"Project","projectName":"Project name","projects":"Projects","example":"Example","newProject":"New project","editProject":"Edit project","newTask":"Add task","editTask":"Edit task","name":"Task name","export":"Export CSV","start":"Start timer","resume":"Resume","pause":"Pause","switch":"Switch timer","idle":"Ready","paused":"Paused","running":"Running","started":"Timer started","stopped":"Timer paused","budget":"Project budget","used":"used","left":"remaining","over":"over budget","exact":"On budget","tasks":"Tasks","log":"Time log","task":"Task","plan":"Planned","actual":"Actual","delta":"Difference","usage":"Budget used","actions":"Actions","addTime":"Add entry","editTime":"Edit entry","from":"Start","to":"End","duration":"Duration","localTime":"Local time","today":"Today","emptyProject":"Set a time budget for your first task.","emptyLog":"Start a timer or add a past entry here.","empty":"Create a project to start tracking time.","choose":"Choose a task below to track its time.","returnTimer":"Go to timer","keep":"Closing this page or putting the computer to sleep keeps the timer running. Pause to stop it.","hint":"Difference = actual − planned. Times are in hours, minutes and seconds.","exampleHint":"Try the example or create a separate project for your work.","budgetHint":"Enter a total between 1 minute and 10,000 hours.","hours":"Hours","minutes":"Minutes","save":"Save","create":"Create project","cancel":"Cancel","back":"Back","remove":"Delete","confirm":"Confirm deletion","deleteNote":"This also removes all its time entries. This cannot be undone. Save a backup first if you may need them.","pauseFirst":"Pause the running timer before deleting its task or project.","changed":"Changes saved","applied":"Changes applied","deleted":"Deleted","badName":"Enter a name of 1 to 100 characters.","duplicate":"That name is already in use here. Choose another name.","badPlan":"Use whole numbers. Minutes must be 0–59 and the total must be 1 minute to 10,000 hours.","badRange":"Check both local dates and times. The end must be later than the start.","overlap":"This time overlaps another entry. Check the time log in your projects.","clock":"A time is in the future. Check the entry and the computer clock, then retry.","invalid":"Unrecognized data. Choose a valid LXTimeBillet backup.","stale":"Records changed in another window. Cancel and reopen this view before editing.","writeError":"Could not save. Your previous data is unchanged. Back up and check storage space and permissions.","noStore":"Local storage or safe window coordination is unavailable. Use only this window. Download a backup before closing or refreshing.","damaged":"Saved data cannot be opened. Check the clock or download the original for recovery. The workspace below is temporary and will not overwrite it.","raw":"Download original","restore":"Restore backup","replace":"Replace projects","restoreNote":"This replaces all current projects, including any running timer. Save your current backup first.","restored":"Backup restored. Timers are paused.","backupTitle":"Backup and restore","download":"Download backup","backupNote":"Save every project as a JSON file. Running time is included up to download. Restored timers are paused.","storageNote":"Records stay in this browser profile for this file. Moving or renaming it, clearing browser data or using a private window may make them unavailable. Back up before changes.","chooseFile":"Choose a backup file","fileNote":"Choose an LXTimeBillet JSON backup up to 8 MB. Review the contents before replacing your projects.","reading":"Reading backup…","tooLarge":"Choose a file no larger than 8 MB.","fileError":"Cannot read that file. Check access or choose a different backup.","csvNote":"Export the current project in UTF-8. Both reports include time up to download. The originals stay unchanged.","summaryCsv":"Task report","detailCsv":"Time entries","summaryNote":"One row per task, including tasks with no entries. Positive differences mean extra time.","detailNote":"One row per interval with UTC timestamps and seconds. A running entry is marked 1.","summaryHeader":"Project,Task,Planned seconds,Actual seconds,Difference seconds,Planned h:mm:ss,Actual h:mm:ss,Entries","detailHeader":"Project,Task,Start UTC,End UTC,Seconds,Running","exported":"Download requested. Check your browser downloads.","noEntries":"No time entries yet.","how":"How to track a project","step1":"Create a project, then add tasks with estimated hours and minutes. The sample is editable and separate from new projects.","step2":"Select a task and start the timer. Starting another task pauses the first, even in another project. Use the same browser profile and file for all windows.","step3":"Use Time log to add or correct a past interval. Times use the system clock. If you forgot to pause, pause now and edit the end time. Work intervals cannot overlap. Example hours are separate.","step4":"Compare actual time with planned time, then export CSV for the current project. Use Backup to keep a restorable copy of all projects.","editNote":"Use local dates and times. Only completed intervals can be edited. Example hours are checked separately from your own projects.","more":"View entries","all":"All tasks","select":"Select task","since":"Since","planShort":"Plan","guide":"Coastal field guide","guide0":"Outline chapters","guide1":"Draw route maps","guide2":"Edit field notes","guide3":"Page layout","guide4":"Final proof","temporaryKeep":"Temporary session. Download a backup before closing or refreshing.","synced":"Updated from another window. Check the timer before continuing."},"zh-CN":{"title":"工时预算","saved":"已保存到本机","local":"本地存储","temporary":"临时会话","backup":"备份","help":"帮助","project":"项目","projectName":"项目名称","projects":"项目列表","example":"示例","newProject":"新建项目","editProject":"编辑项目","newTask":"添加任务","editTask":"编辑任务","name":"任务名称","export":"导出 CSV","start":"开始计时","resume":"继续计时","pause":"暂停","switch":"切换计时","idle":"待开始","paused":"已暂停","running":"计时中","started":"计时已开始","stopped":"计时已暂停","budget":"项目工时预算","used":"已使用","left":"剩余","over":"超出预算","exact":"已用完预算","tasks":"任务","log":"计时明细","task":"任务","plan":"预计","actual":"实际","delta":"差额","usage":"预算用量","actions":"操作","addTime":"补录时段","editTime":"修正时段","from":"开始时间","to":"结束时间","duration":"时长","localTime":"本地时间","today":"今天","emptyProject":"添加第一个任务，设置预计用时。","emptyLog":"开始计时，或在这里补录已结束的时段。","empty":"新建一个项目即可开始记录工时。","choose":"从下表选择任务开始计时。","returnTimer":"查看计时","keep":"关闭页面或电脑休眠期间仍会计时。离开前可点击暂停。","hint":"差额 = 实际 − 预计，时长按时、分、秒显示。","exampleHint":"可直接试用示例，也可新建独立项目记录自己的工时。","budgetHint":"合计时长可填 1 分钟至 10,000 小时。","hours":"小时","minutes":"分钟","save":"保存","create":"创建项目","cancel":"取消","back":"返回","remove":"删除","confirm":"确认删除","deleteNote":"相关时段也会一并删除，无法撤销。如需保留，请先备份。","pauseFirst":"请先暂停计时，再删除正在计时的任务或项目。","changed":"更改已保存","applied":"更改已应用","deleted":"已删除","badName":"请输入 1 至 100 个字符的名称。","duplicate":"这里已使用该名称，请换一个名称。","badPlan":"请输入整数。分钟为 0 至 59，合计为 1 分钟至 10,000 小时。","badRange":"请检查本地日期与时间，结束时间须晚于开始时间。","overlap":"此时段与已有记录重叠，请检查项目中的计时明细。","clock":"存在未来时间，请检查时段和系统时钟后重试。","invalid":"数据格式无效，请选择有效的 LXTimeBillet 备份。","stale":"其他窗口已更改记录，请取消后重新打开此页面再编辑。","writeError":"保存失败，原数据未改动。请先备份，再检查存储空间与权限。","noStore":"无法使用本地存储或协调多个窗口。请只用当前窗口，并在关闭或刷新前下载备份。","damaged":"存档无法打开，请检查系统时间或下载原始文件以便恢复。当前工作区为临时会话，不会覆盖原存档。","raw":"下载原始文件","restore":"恢复备份","replace":"替换全部项目","restoreNote":"此操作会替换所有项目及正在运行的计时。请先备份当前数据。","restored":"备份已恢复，计时均已暂停。","backupTitle":"备份与恢复","download":"下载备份","backupNote":"将全部项目保存为 JSON 文件。备份计入下载前的工时，恢复后保持暂停。","storageNote":"记录保存在当前浏览器配置中，与本文件关联。移动或改名、清理浏览器数据、使用隐私窗口都可能使记录不可用。请提前备份。","chooseFile":"选择备份文件","fileNote":"选择不超过 8 MB 的 LXTimeBillet JSON 备份。在替换前可核对内容。","reading":"正在读取备份…","tooLarge":"请选择不超过 8 MB 的文件。","fileError":"文件读取失败，请检查访问权限或选择其他备份。","csvNote":"以 UTF-8 导出当前项目。两种报表均统计到下载时刻，原记录不变。","summaryCsv":"任务对照表","detailCsv":"时段明细表","summaryNote":"每个任务一行，包含未计时任务。正差额表示超时。","detailNote":"每段工时一行，含 UTC 时间戳和秒数。正在计时的时段标为 1。","summaryHeader":"项目,任务,预计秒数,实际秒数,差额秒数,预计时分秒,实际时分秒,时段数","detailHeader":"项目,任务,开始 UTC,结束 UTC,秒数,计时中","exported":"已发起下载，请查看浏览器下载列表。","noEntries":"尚无计时记录。","how":"如何记录项目工时","step1":"先新建项目，再添加任务并填写预计小时和分钟。示例可以编辑，与新项目分开统计。","step2":"选择任务并开始计时。启动另一项任务会暂停上一项，即使它们属于不同项目。多个窗口请使用同一浏览器配置和同一文件。","step3":"可在计时明细中补录或修正时段。计时使用系统时钟，忘记暂停时可先暂停再修改结束时间。项目工时不可重叠，示例单独计算。","step4":"核对实际和预计用时，导出当前项目的 CSV 报表。使用备份保存所有项目的可恢复副本。","editNote":"请填写本地日期与时间。仅可编辑已结束的时段，示例与个人项目分开检查。","more":"查看明细","all":"全部任务","select":"选择任务","since":"开始于","planShort":"预算","guide":"海岸观察手册","guide0":"拟定章节提纲","guide1":"绘制路线图","guide2":"编辑观察笔记","guide3":"内页排版","guide4":"终稿校对","temporaryKeep":"当前为临时会话。请在关闭或刷新页面前下载备份。","synced":"已同步其他窗口的记录，请确认当前计时状态。"}}
+'use strict'
+const Ledger = (() => {
+  const tasks = s => s.projects.flatMap(p => p.tasks)
+  const task = (s,id) => tasks(s).find(t => t.id === id)
+  const active = t => t.logs.at(-1)?.[1] === null
+  const running = s => tasks(s).find(active)
+  const seconds = (t,now) => t.logs.reduce((n,[a,b]) => n + Math.max(0,(b ?? now)-a),0)
+  function total(p,now) {
+    const plan = p.tasks.reduce((n,t) => n + t.minutes*60,0)
+    const actual = p.tasks.reduce((n,t) => n + seconds(t,now),0)
+    return {plan,actual,delta:actual-plan}
+  }
+  function hms(n) {
+    return [Math.floor(n/3600),Math.floor(n/60)%60,n%60].map(v=>String(v).padStart(2,'0')).join(':')
+  }
+  const signed = n => (n<0?'−':n>0?'+':'') + hms(Math.abs(n))
+  function requireValid(ok,code='invalid') {
+    if (!ok) throw new Error(code)
+  }
+  // Rebuild trust at every persistence boundary, including imported JSON.
+  function check(s,now) {
+    const ids = new Set(), work = [], examples = []
+    let open = 0
+    function shape(o,keys) {
+      requireValid(o && typeof o === 'object' && !Array.isArray(o) &&
+        Object.keys(o).sort().join(' ') === keys && keys.split(' ').every(k => Object.hasOwn(o,k)))
+    }
+    function named(o,keys) {
+      shape(o,keys)
+      requireValid(typeof o.id==='string' && /^[\w-]{1,60}$/.test(o.id) && !ids.has(o.id))
+      ids.add(o.id)
+      requireValid(typeof o.name==='string' && o.name.trim() && o.name.length<=100 && !/[\x00-\x1f]/.test(o.name),'badName')
+    }
+    shape(s,'projects rev version')
+    requireValid(s.version===1 && Number.isSafeInteger(s.rev) && s.rev>=0 && Array.isArray(s.projects))
+    for (const p of s.projects) {
+      named(p,'id name tasks')
+      requireValid(Array.isArray(p.tasks))
+      for (const t of p.tasks) {
+        named(t,'id logs minutes name')
+        requireValid(Number.isInteger(t.minutes) && t.minutes>=1 && t.minutes<=600000,'badPlan')
+        requireValid(Array.isArray(t.logs))
+        let last=0
+        for (const pair of t.logs) {
+          requireValid(Array.isArray(pair) && pair.length===2)
+          const [start,end]=pair
+          requireValid(Number.isSafeInteger(start) && start>=0 &&
+            (end===null || (Number.isSafeInteger(end) && end>start)),'badRange')
+          requireValid(start<=now && (end===null || end<=now),'clock')
+          requireValid(start>=last,'overlap')
+          last=end ?? Infinity
+          if (end===null) requireValid(++open<=1,'overlap')
+          const group=example(p)?examples:work
+          group.push(pair)
+        }
+      }
+    }
+    for(const spans of [work,examples]) {
+      spans.sort((a,b)=>a[0]-b[0])
+      for(let i=1;i<spans.length;i++) requireValid(spans[i][0]>=(spans[i-1][1] ?? Infinity),'overlap')
+    }
+    return s
+  }
+  function update(s,rev,now,edit) {
+    requireValid(s.rev===rev,'stale')
+    const next=structuredClone(s)
+    edit(next)
+    next.rev=s.rev+1
+    return check(next,now)
+  }
+  function timer(s,id,action,now) {
+    const current=running(s)
+    const next=task(s,id)
+    requireValid(next && (action==='start' || action==='pause'))
+    if (action==='pause' ? current!==next : current===next) return
+    if (current) {
+      const log=current.logs.at(-1)
+      requireValid(now>=log[0],'clock')
+      if (now===log[0]) current.logs.pop()
+      else log[1]=now
+    }
+    if (action==='start') next.logs.push([now,null])
+  }
+  function snapshot(s,now) {
+    const copy=structuredClone(s)
+    const current=running(copy)
+    if(current) timer(copy,current.id,'pause',now)
+    return check(copy,now)
+  }
+  function csv(p,now,header,detail) {
+    function cell(value) {
+      if (typeof value==='number') return String(value)
+      const safe=/^[\s\uFEFF]*[=+\-@＝＋－＠]/u.test(value) ? "'"+value : value
+      return '"'+safe.replaceAll('"','""')+'"'
+    }
+    const iso=n=>new Date(n*1000).toISOString()
+    const lines=[header]
+    for(const t of p.tasks) {
+      const base=[p.name,t.name]
+      const actual=seconds(t,now), plan=t.minutes*60
+      const rows=detail ? t.logs.map(([a,b])=>[...base,iso(a),iso(b ?? now),Math.max(0,(b ?? now)-a),b===null?1:0])
+        : [[...base,plan,actual,actual-plan,hms(plan),hms(actual),t.logs.length]]
+      for(const row of rows) lines.push(row.map(cell).join(','))
+    }
+    return '\uFEFF'+lines.join('\r\n')+'\r\n'
+  }
+  function sample(now) {
+    const day=Math.floor(now/86400)*86400-86400
+    const rows=[
+      ['Outline chapters',45,[1650,720]],
+      ['Draw route maps',120,[3420,1985]],
+      ['Edit field notes',60,[4050]],
+      ['Page layout',90,[1920]],
+      ['Final proof',45,[]]
+    ]
+    let cursor=day+8*3600
+    const items=rows.map(([name,minutes,times],i)=>({
+      name,minutes,id:'guide'+i,logs:times.map(duration=>{
+        const start=cursor
+        cursor+=duration+600
+        return [start,start+duration]
+      })
+    }))
+    return {version:1,rev:0,projects:[{name:'Coastal field guide',id:'guide',tasks:items}]}
+  }
+  const example=p=>p.id==='guide' || p.id.startsWith('example-')
+  return {example,task,active,running,seconds,total,hms,signed,check,update,timer,snapshot,csv,sample}
+})()
+if (typeof module!=='undefined') module.exports=Ledger
+;(async () => {
+  const C=Ledger, $=id=>document.getElementById(id)
+  const now=()=>Math.floor(Date.now()/1000)
+  const key='LXTimeBillet.v1', pref='LXTimeBillet.lang'
+  const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+  const uid=()=>crypto.randomUUID()
+  const text=k=>messages[lang][k]
+  const label=o=> /^guide[0-4]?$/.test(o.id) && o.name===messages.en[o.id] ? text(o.id) : o.name
+  const paths={
+    folder:'M3 6q0-1 1-1h6l2 2h8q1 0 1 1v10q0 1-1 1H4q-1 0-1-1Z M4 10h16',
+    play:'M7 4.7q0-1 1-.4L19 11.5q.8.5 0 1L8 19.7q-1 .6-1-.4Z',
+    pause:'M6 5h4v14H6zM14 5h4v14h-4z',
+    plus:'M12 5v14M5 12h14', down:'m6 9 6 6 6-6',
+    pencil:'m4 16 12-12q1-1 2 0l2 2q1 1 0 2L8 20l-5 1ZM14 6l4 4',
+    export:'M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5',
+    save:'M5 4h12l3 3v13H4V4zM8 4v6h8V4M8 20v-6h8v6',
+    database:'M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0v12a8 3 0 0 0 16 0V6M4 12a8 3 0 0 0 16 0',
+    check:'M21 12a9 9 0 1 1-9-9q2 0 3 .5M8 11l4 4 9-10',
+    help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9.4 9a2.7 2.7 0 1 1 4.4 2q-1.8 1-1.8 2.5M12 17h.01',
+    list:'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11',
+    time:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v5l3 2',
+    back:'M20 12H4m7-7-7 7 7 7', close:'m6 6 12 12M6 18 18 6',
+    trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+    info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5M12 7h.01',
+    upload:'M12 3v12M7 8l5-5 5 5M4 15v5h16v-5'
+  }
+  function icon(name) {
+    return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="${['play','pause'].includes(name)?'currentColor':'none'}" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[name]}"/></svg>`
+  }
+  function btn(action,k,ic='',cls='',value='',extra='',only=false) {
+    const name=esc(text(k)+(extra?' · '+extra:''))
+    return `<button type="button" class="${cls}${only?' square':''}" data-act="${action}" data-value="${value}" aria-label="${name}" title="${name}">${ic?icon(ic):''}${only?'':text(k)}</button>`
+  }
+  const solo=(a,k,ic,v='',extra='')=>btn(a,k,ic,'flat',v,extra,true)
+  const hint=(k,ic='info')=>`<p class="hint">${icon(ic)}<span>${text(k)}</span></p>`
+  const opt=(v,l,selected)=>`<option value="${v}"${v===selected?' selected':''}>${esc(l)}</option>`
+  const when=n=>new Date(n*1000).toLocaleString(lang,{year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'})
+  const inputTime=n=>{
+    const d=new Date(n*1000)
+    return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,19)
+  }
+  let lang='en', temporary=false, original=null, s=C.sample(now()), error='', notice=''
+  try { if(localStorage.getItem(pref)==='zh-CN') lang='zh-CN' } catch { temporary=true }
+  let db,raw=null,channel
+  // IndexedDB serializes a revision check and its replacement across renderers.
+  // Broadcasts are refresh hints only. They never carry task names or times.
+  function transact(edit) {
+    return new Promise((resolve,reject)=>{
+      const tx=db.transaction('books',edit?'readwrite':'readonly')
+      const books=tx.objectStore('books')
+      const read=books.get(location.pathname)
+      let result,problem
+      tx.oncomplete=()=>resolve(result)
+      tx.onabort=()=>reject(problem || Error('writeError'))
+      read.onsuccess=()=>{
+        try {
+          result=read.result
+          if(edit) {
+            const next=edit(result)
+            if(next!==result) books.put(next,location.pathname)
+            result=next
+          }
+        } catch(e) {
+          problem=e
+          tx.abort()
+        }
+      }
+    })
+  }
+  try {
+    if(temporary || !navigator.locks) throw Error('noStore')
+    localStorage.setItem(key+'.available','1')
+    db=await new Promise((resolve,reject)=>{
+      const req=indexedDB.open(key,1)
+      req.onupgradeneeded=()=>req.result.createObjectStore('books')
+      req.onsuccess=()=>resolve(req.result)
+      req.onerror=req.onblocked=()=>reject(Error('noStore'))
+    })
+    db.onversionchange=()=>db.close()
+    channel=new BroadcastChannel(key)
+    raw=await transact(value=>value===undefined?JSON.stringify(s):value)
+    s=C.check(JSON.parse(raw),now())
+  } catch {
+    temporary=true
+    original=raw
+  }
+  let screen='main', tab='tasks', filter='', pid='', tid='', editId='', index=-1, expected=s.rev
+  let pending=null, busy=false, flash, ticket=0
+  const project=()=>s.projects.find(p=>p.id===pid)
+  const selected=()=>project()?.tasks.find(t=>t.id===tid)
+  function choose(id) {
+    pid=s.projects.find(p=>p.tasks.some(t=>t.id===id))?.id || s.projects[0]?.id || ''
+    tid=id || project()?.tasks[0]?.id || ''
+  }
+  let last={}
+  try {last=JSON.parse(localStorage.getItem(key+'.selection')) || {}} catch {}
+  if(!C.running(s) && s.projects.some(p=>p.id===last.pid)) {
+    pid=last.pid
+    tid=last.tid
+    reconcile()
+  } else choose(C.running(s)?.id || (s.projects[0]?.id==='guide'?'guide1':undefined))
+  reconcile()
+  function remember() {
+    if(temporary) return
+    try {localStorage.setItem(key+'.selection',JSON.stringify({pid,tid}))} catch {}
+  }
+  function reconcile() {
+    if(!project()) choose(C.running(s)?.id)
+    if(!selected()) tid=project()?.tasks[0]?.id || ''
+    if(!project()?.tasks.some(t=>t.id===filter)) filter=''
+  }
+  function fail(code) {
+    error=Object.hasOwn(messages.en,code)?code:'invalid'
+    notice=''
+    alerts()
+    $('message').scrollIntoView({block:'nearest'})
+  }
+  function alerts() {
+    $('warning').innerHTML=temporary?hint(original!==null?'damaged':'noStore')+(original!==null?btn('raw','raw','export'):''):''
+    $('message').className=error?'error':''
+    $('message').textContent=error?text(error):notice?text(notice):''
+  }
+  function notify(k) {
+    error=''
+    notice=k
+    alerts()
+    clearTimeout(flash)
+    flash=setTimeout(()=>{notice='';alerts()},3200)
+  }
+  async function refresh() {
+    if(temporary || busy) return
+    try {
+      const before=raw
+      const disk=await transact()
+      if(busy || raw!==before || raw===disk) return
+      if(disk===undefined) throw Error('stale')
+      if(screen!=='main') return fail('stale')
+      s=C.check(JSON.parse(disk),now())
+      raw=disk
+      reconcile()
+      render()
+    } catch(e) { fail(e.message==='clock'?'clock':'stale') }
+  }
+  // Serialize the read/check/write cycle. Never turn a stale start click into a pause.
+  async function commit(edit,after,success='changed') {
+    if(busy) return
+    busy=true
+    const revision=screen==='main'?s.rev:expected
+    let next
+    const write=previous=>{
+      if(!temporary && previous!==raw) throw Error('stale')
+      const at=now()
+      next=C.update(s,revision,at,d=>edit(d,at))
+      const data=JSON.stringify(next)
+      if(new Blob([data]).size>8000000) throw Error('tooLarge')
+      return data
+    }
+    try {
+      if(temporary) write()
+      else {
+        raw=await navigator.locks.request(key,()=>transact(write))
+        channel.postMessage('saved')
+      }
+      s=next
+      after?.()
+      reconcile()
+      remember()
+      go('main')
+      notify(temporary && success==='changed'?'applied':success)
+    } catch(e) {
+      busy=false
+      if(e.message==='stale') await refresh()
+      if(e.message==='stale' && screen==='main') notify('synced')
+      else fail(e.name==='Error'?e.message:'writeError')
+    } finally {busy=false}
+  }
+  function go(next,id='',idx=-1) {
+    screen=next
+    expected=s.rev
+    editId=id
+    index=idx
+    pending=null
+    error=notice=''
+    ticket++
+    if(screen==='main') reconcile()
+    render()
+    window.scrollTo(0,0)
+    ;(document.querySelector('#view input:not([type=file])') || $('heading'))?.focus({preventScroll:true})
+  }
+  function dial() {
+    const ticks=Array.from({length:60},(_,i)=>`<path d="M80 10v${i%5?5:10}" transform="rotate(${i*6} 80 80)" stroke="${i%5?'#86a9c7':'#204a75'}" stroke-width="${i%5?1.3:2.4}"/>`).join('')
+    return `<svg class="dial" viewBox="0 0 160 160" aria-hidden="true">
+      <circle cx="80" cy="80" r="76" fill="#f8fcff" stroke="#bdd4e8" stroke-width="2"/>
+      ${ticks}<circle cx="80" cy="80" r="55" stroke="#dae7f4" stroke-width="5" fill="none"/>
+      <circle id="arc" cx="80" cy="80" r="55" pathLength="100" transform="rotate(-90 80 80)" stroke="#2165b0" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <g fill="#325574" text-anchor="middle" font-weight="600" font-size="12"><text x="80" y="43">60</text><text x="121" y="84">15</text><text x="80" y="126">30</text><text x="39" y="84">45</text></g>
+      <path id="hand" d="M80 96V13" stroke="#ca4a24" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="80" cy="80" r="6" fill="#153e6f"/><circle cx="80" cy="80" r="2.6" fill="white"/>
+    </svg>`
+  }
+  function timerButton(t,small=false) {
+    const active=C.active(t)
+    const k=active?'pause':C.running(s)?'switch':t.logs.length?'resume':'start'
+    return btn(active?'pause':'start',k,active?'pause':'play',small?'round':active?'dark timer':'primary timer',t.id,label(t),small)
+  }
+  function dashboard(p,t) {
+    const live=C.running(s)
+    const banner=live && live!==t?`<div class="other">${icon('time')}<b>${text('running')} · ${esc(label(live))}</b><span id="otherTime"></span>${btn('jump','returnTimer','back','flat',live.id)}${btn('pause','pause','pause','dark',live.id)}</div>`:''
+    if(!p) return `<section class="empty"><h1 id="heading" tabindex="-1">${text('empty')}</h1>${btn('newProject','newProject','plus','primary')}</section>`
+    const example=C.example(p)
+    const top=`<div class="heading">
+      <div class="title"><div class="eyebrow">${icon('folder')}${text('project')}${example?' <span class="sample">'+text('example')+'</span>':''}</div>
+      <div class="row"><div class="projectPick"><h1 id="heading" tabindex="-1" class="${label(p).length>26?'long':''}">${esc(label(p))}</h1>${icon('down')}
+      <select id="project" aria-label="${text('projects')}">${s.projects.map(q=>opt(q.id,label(q),pid)).join('')}</select></div>
+      ${solo('editProject','editProject','pencil',pid)}</div></div>
+      <div class="row">${btn('newProject','newProject','plus')}${t?btn('export','export','export'):''}</div></div>`
+    if(!t) return top+banner+`<section class="empty">${icon('time')}<h2>${text('emptyProject')}</h2>${btn('newTask','newTask','plus','primary')}</section>`
+    const active=C.active(t)
+    const selectedName=esc(label(t))
+    const focus=`<section class="focus">
+      <div class="clock">${dial()}<div class="digits">
+      <div class="taskLabel">${selectedName}</div>
+      <div id="elapsed" aria-label="${selectedName}" role="timer"></div>
+      <div class="row">${timerButton(t)}<span class="status ${active?'live':''}">${text(active?'running':t.logs.length?'paused':'idle')}</span></div>
+      </div></div>
+      <div class="summary">
+        <div class="split"><h2>${text('budget')}</h2><strong id="percent"></strong></div>
+        <div class="measure"><div id="fill"></div></div>
+        <div class="stats"><div>${text('plan')}<b id="plan"></b></div><div>${text('actual')}<b id="actual"></b></div><div><span id="kind"></span><b id="balance"></b></div></div>
+      </div>
+    </section>`
+    const controls=`<div class="subhead"><div class="tabs">${['tasks','log'].map(k=>`<button data-act="${k}" aria-pressed="${tab===k}">${icon(k==='tasks'?'list':'time')}${text(k)}<span>${k==='tasks'?p.tasks.length:p.tasks.reduce((n,v)=>n+v.logs.length,0)}</span></button>`).join('')}</div>
+      <div class="row">${tab==='tasks'?btn('newTask','newTask','plus','primary'):`<select aria-label="${text('task')}" id="filter">${opt('',text('all'),filter)}${p.tasks.map(v=>opt(v.id,label(v),filter)).join('')}</select>${btn('newLog','addTime','plus','primary')}`}</div></div>`
+    return top+banner+focus+(active?hint(temporary?'temporaryKeep':'keep','time'):'')+controls+
+      (tab==='tasks'?taskTable(p):logTable(p))+
+      `<div class="foot">${hint(tab==='tasks'?'hint':'editNote')}${example?hint('exampleHint','folder'):''}</div>`
+  }
+  const head=keys=>'<thead><tr>'+keys.map(k=>' <th scope="col">'+text(k)+'</th>').join('')+'</tr></thead>'
+  function taskTable(p) {
+    const rows=p.tasks.map(t=>{
+      const name=esc(label(t))
+      return `<tr data-id="${t.id}" class="${t.id===tid?'current':''} ${C.active(t)?'counting':''}">
+        <td><div class="row">${timerButton(t,true)}<button class="pick" data-act="select" data-value="${t.id}" aria-pressed="${t.id===tid}">${name}</button></div></td>
+        <td>${C.hms(t.minutes*60)}</td><td class="spent"></td><td class="diff"></td>
+        <td class="usage"><div class="meter"><i></i></div><small></small></td>
+        <td><div class="row">${solo('entries','more','time',t.id,label(t))}${solo('editTask','editTask','pencil',t.id,label(t))}</div></td></tr>`
+    }).join('')
+    return `<table aria-label="${text('tasks')}" class="sheet">${head(['task','plan','actual','delta','usage','actions'])}<tbody>${rows}</tbody></table>`
+  }
+  function logTable(p) {
+    const logs=p.tasks.filter(t=>!filter || t.id===filter).flatMap(t=>t.logs.map(([a,b],i)=>({t,a,b,i}))).sort((u,v)=>v.a-u.a)
+    if(!logs.length) return `<div class="empty">${text('emptyLog')}</div>`
+    return `<table aria-label="${text('log')}" class="entries">${head(['task','from','to','duration','actions'])}<tbody>${logs.map(({t,a,b,i})=>`<tr>
+      <td>${esc(label(t))}</td><td>${esc(when(a))}</td><td>${b===null?text('running'):esc(when(b))}</td>
+      <td ${b===null?'id="openLog"':''}>${C.hms(Math.max(0,(b??now())-a))}</td>
+      <td>${b===null?timerButton(t,true):solo('editLog','editTime','pencil',t.id+':'+i,label(t)+' '+when(a))}</td></tr>`).join('')}</tbody></table>`
+  }
+  function tick() {
+    const at=now(),p=project(),t=selected(),live=C.running(s)
+    if($('otherTime') && live) $('otherTime').textContent=C.hms(C.seconds(live,at))
+    if(!$('elapsed') || !p || !t) return
+    if(live && live.logs.at(-1)[0]>at && error!=='clock') fail('clock')
+    const spent=C.seconds(t,at)
+    const {plan,actual,delta}=C.total(p,at)
+    const progress=actual/plan*100
+    $('hand').setAttribute('transform',`rotate(${spent%60*6} 80 80)`)
+    $('arc').setAttribute('stroke-dasharray',Math.min(100,spent/(t.minutes*60)*100)+' 100')
+    $('elapsed').textContent=C.hms(spent)
+    $('percent').textContent=Math.floor(progress)+'% '+text('used')
+    $('fill').style.width=Math.min(100,progress)+'%'
+    $('fill').parentElement.classList.toggle('over',delta>0)
+    $('plan').textContent=C.hms(plan)
+    $('actual').textContent=C.hms(actual)
+    $('balance').textContent=C.hms(Math.abs(delta))
+    $('balance').className=delta>0?'over':''
+    $('kind').textContent=text(delta>0?'over':delta===0?'exact':'left')
+    if($('openLog') && live) $('openLog').textContent=C.hms(Math.max(0,at-live.logs.at(-1)[0]))
+    const rows=document.querySelectorAll('tr[data-id]')
+    rows.forEach((row,i)=>{
+      const item=p.tasks[i]
+      const actual=C.seconds(item,at), plan=item.minutes*60, pct=Math.floor(actual/plan*100)
+      row.querySelector('.spent').textContent=C.hms(actual)
+      row.querySelector('.diff').textContent=C.signed(actual-plan)
+      row.classList.toggle('excess',actual>plan)
+      row.querySelector('i').style.width=Math.min(100,pct)+'%'
+      row.querySelector('small').textContent=pct+'%'
+    })
+  }
+
+  const field=(id,k,value,type='text',attrs='')=>`<label>${text(k)}<input id="${id}" name="${id}" type="${type}" value="${esc(value)}" ${attrs}></label>`
+  const saveBar=(remove=false,k='save')=>`<div class="formActions">${remove?btn('delete','remove','trash','danger'):''}<span></span>${btn('cancel','cancel')}<button type="submit" class="primary">${text(k)}</button></div>`
+  function formView(p) {
+    const t=C.task(s,editId), editing=screen.startsWith('edit')
+    let title=screen, body=''
+    if(screen==='help') {
+      title='how'
+      body=`<ol>${['step1','step2','keep','step3','step4'].map(k=>`<li>${text(k)}</li>`).join('')}</ol>${hint('storageNote')}`
+    } else if(screen==='backup') {
+      title='backupTitle'
+      body=`<p>${text('storageNote')}</p><h2>${text('backup')}</h2><p>${text('backupNote')}</p>
+        ${btn('download','download','export','primary')}
+        <hr><h2>${text('restore')}</h2><p>${text('fileNote')}</p>
+        <label class="file">${text('chooseFile')}<input id="file" type="file" accept=".json,application/json"></label>
+        ${pending?`<div class="confirm"><strong>${esc(pending.name)}</strong>
+        <p>${text('projects')} · ${pending.s.projects.length} &nbsp; ${text('tasks')} · ${pending.s.projects.reduce((n,q)=>n+q.tasks.length,0)}</p>
+        <p>${text('restoreNote')}</p>${btn('restore','replace','upload','dark')}</div>`:''}`
+    } else if(screen==='export') {
+      body=`<p>${text('csvNote')}</p><h2>${text('summaryCsv')}</h2><p>${text('summaryNote')}</p>${btn('summary','summaryCsv','export','primary')}
+      <hr><h2>${text('detailCsv')}</h2><p>${text('detailNote')}</p>${p.tasks.some(v=>v.logs.length)?btn('detail','detailCsv','export','primary'):hint('noEntries')}`
+    } else if(screen==='delete') {
+      title='confirm'
+      body=`<h2>${esc(label(t||p))}${index>=0?' · '+esc(when(t.logs[index][0])):''}</h2>
+        <p>${text('deleteNote')}</p><div class="formActions">${btn('cancel','cancel')}${btn('confirm','remove','trash','destructive')}</div>`
+    } else if(screen.endsWith('Project')) {
+      body=field('name','projectName',editing?label(p):'','text','maxlength="100"')+saveBar(editing,editing?'save':'create')
+    } else if(screen.endsWith('Task')) {
+      const mins=t?.minutes??30
+      body=field('name','name',t?label(t):'','text','maxlength="100"')+
+        `<div class="pair">${field('hours','hours',Math.floor(mins/60),'number','min="0" max="10000"')}${field('minutes','minutes',mins%60,'number','min="0" max="59"')}</div>${hint('budgetHint')}${saveBar(editing)}`
+    } else {
+      title=editing?'editTime':'addTime'
+      const [a,b]=t?.logs[index] || [now()-1800,now()]
+      body=`<label>${text('task')}<select id="logTask" name="logTask" ${editing?'disabled':''}>${p.tasks.map(v=>opt(v.id,label(v),editing?t.id:filter||tid)).join('')}</select></label>
+       <div class="pair">${field('from','from',inputTime(a),'datetime-local','step="1"')}${field('to','to',inputTime(b),'datetime-local','step="1"')}</div>${hint('editNote')}${saveBar(editing)}`
+    }
+    const form=/^(edit|new)/.test(screen)
+    return `<div class="panel"><div class="split">${btn('cancel','back','back','flat')}<span>${p?esc(label(p)):''}</span></div>
+      <section><h1 id="heading" tabindex="-1">${text(title)}</h1>${form?' <form novalidate autocomplete="off">'+body+'</form>':body}</section></div>`
+  }
+  function render(preserve=false) {
+    const draft=preserve?[...document.querySelectorAll('form input,form select')].map(el=>[el.id,el.value]):[]
+    const focus=document.activeElement
+    document.documentElement.lang=lang
+    document.title='LXTimeBillet · '+text('title')
+    $('en').setAttribute('aria-pressed',lang==='en')
+    $('zh').setAttribute('aria-pressed',lang==='zh-CN')
+    $('storage').innerHTML=icon(temporary?'info':'check')+text(temporary?'temporary':'saved')
+    $('tools').innerHTML=screen==='main'?btn('backup','backup','database','flat')+btn('help','help','help','flat'):''
+    $('view').innerHTML=screen==='main'?dashboard(project(),selected()):formView(project())
+    for(const [id,value] of draft) if($(id)) $(id).value=value
+    if(preserve && focus?.id && $(focus.id)!==focus) $(focus.id)?.focus({preventScroll:true})
+    alerts()
+    tick()
+  }
+  function switchLanguage(next) {
+    lang=next==='zh-CN'?next:'en'
+    try {localStorage.setItem(pref,lang)} catch { if(!temporary) fail('writeError') }
+    render(true)
+  }
+  function download(name,data,type='application/json') {
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}))
+    a.download='LXTimeBillet-'+name
+    a.click()
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+    notify('exported')
+  }
+  function report(detail) {
+    const q=structuredClone(project())
+    for(const o of [q,...q.tasks]) o.name=label(o)
+    download(detail?'Entries.csv':'Tasks.csv',C.csv(q,now(),text(detail?'detailHeader':'summaryHeader'),detail),'text/csv')
+  }
+  async function readFile(file) {
+    const token=++ticket
+    pending=null
+    render()
+    if(!file) return
+    if(file.size>8000000) return fail('tooLarge')
+    notify('reading')
+    try {
+      const data=await file.text()
+      if(ticket!==token) return
+      const valid=C.check(JSON.parse(data.replace(/^\uFEFF/,'')),now())
+      pending={name:file.name,s:C.snapshot(valid,now())}
+      notice=''
+      render()
+      document.querySelector('[data-act=restore]').focus()
+    } catch(e) {
+      if(token===ticket) fail(e.name==='SyntaxError'?'invalid':e.name==='Error'?e.message:'fileError')
+    }
+  }
+  function editLog(d) {
+    const t=C.task(d,$('logTask').value)
+    const logs=t.logs
+    const dates=['from','to'].map((key,i)=>{
+      const value=$(key).value
+      // Preserve which occurrence of a repeated local time an existing record used.
+      const orig=logs[index]?.[i]
+      if(orig!=null && inputTime(orig)===value) return orig
+      const n=Date.parse(value)/1000
+      if(!Number.isInteger(n) || inputTime(n)!==(value.length===16?value+':00':value)) throw Error('badRange')
+      return n
+    })
+    if(index>=0) logs.splice(index,1)
+    logs.push(dates)
+    logs.sort((a,b)=>a[0]-b[0])
+  }
+  function submit(e) {
+    e.preventDefault()
+    if(screen.endsWith('Log')) return commit(editLog)
+    const name=$('name').value.trim()
+    if(!name) return fail('badName')
+    const isProject=screen.endsWith('Project')
+    const items=isProject?s.projects:project().tasks
+    if(items.some(o=>o.id!==editId && [o.name,label(o)].includes(name))) return fail('duplicate')
+    const id=editId || uid()
+    if(isProject) {
+      return commit(d=>{
+        if(editId) d.projects.find(q=>q.id===id).name=name
+        else d.projects.push({id,name,tasks:[]})
+      },()=>{pid=id;tab='tasks';filter=''})
+    }
+    const h=$('hours').value, m=$('minutes').value
+    if(!/^\d+$/.test(h) || !/^\d+$/.test(m) || +m>59) return fail('badPlan')
+    const minutes=Number(h)*60+Number(m)
+    commit(d=>{
+      if(editId) Object.assign(C.task(d,id),{name,minutes})
+      else d.projects.find(q=>q.id===pid).tasks.push({id,name,minutes,logs:[]})
+    },()=>{tid=id;tab='tasks';filter=''})
+  }
+  function remove() {
+    commit(d=>{
+      const p=d.projects.find(q=>q.id===pid)
+      if(index>=0) C.task(d,editId).logs.splice(index,1)
+      else if(editId===pid) d.projects=d.projects.filter(q=>q.id!==pid)
+      else p.tasks=p.tasks.filter(v=>v.id!==editId)
+    },null,'deleted')
+  }
+  function click(e) {
+    const button=e.target.closest('button')
+    if(!button || busy) return
+    if(button.id==='en' || button.id==='zh') return switchLanguage(button.id==='zh'?'zh-CN':'en')
+    const {act,value}=button.dataset
+    if(!act) return
+    switch(act) {
+      case 'cancel': go('main');refresh();break
+      case 'select': tid=value;remember();render();document.querySelector('.timer')?.focus();break
+      case 'jump': choose(value);filter='';go('main');break
+      case 'start': case 'pause':
+        return commit((d,at)=>C.timer(d,value,act,at),()=>{
+          if(project()?.tasks.some(v=>v.id===value)) tid=value
+        },act==='start'?'started':'stopped').then(()=>document.querySelector('.timer')?.focus({preventScroll:true}))
+      case 'entries': tid=filter=value;tab='log';render();$('filter').focus();break
+      case 'tasks': case 'log': tab=act;filter='';render();document.querySelector('.tabs [aria-pressed=true]').focus();break
+      case 'editLog': {
+        const [id,idx]=value.split(':')
+        go(act,id,Number(idx));break
+      }
+      case 'delete': {
+        const live=C.running(s)
+        if(index<0 && live && (live.id===editId || (editId===pid && project().tasks.includes(live)))) return fail('pauseFirst')
+        const rev=expected
+        go(act,editId,index)
+        expected=rev
+        break
+      }
+      case 'confirm': return remove()
+      case 'summary': case 'detail': report(act==='detail');break
+      case 'raw': download('Recovery.json',original);break
+      case 'download':
+        try {download('Backup.json',JSON.stringify(C.snapshot(s,now())))}
+        catch(err) {fail(err.message)}
+        break
+      case 'restore':
+        if(pending) return commit(d=>{
+          d.projects=structuredClone(pending.s.projects)
+          // Imported labels are data, even if they match a built-in example.
+          for(const p of d.projects) for(const v of [p,...p.tasks]) if(/^guide[0-4]?$/.test(v.id)) v.id=(v===p?'example-':'')+uid()
+        },()=>{choose();tab='tasks';filter=''},'restored')
+        break
+      default: go(act,value)
+    }
+  }
+  document.addEventListener('click',click)
+  document.addEventListener('submit',submit)
+  document.addEventListener('change',e=>{
+    if(e.target.id==='project') {
+      pid=e.target.value
+      tid=project().tasks.find(C.active)?.id || project().tasks[0]?.id || ''
+      filter=''
+      tab='tasks'
+      remember()
+      render()
+      $('project').focus()
+    }
+    if(e.target.id==='filter') {filter=e.target.value;render();$('filter').focus()}
+    if(e.target.id==='file') readFile(e.target.files[0])
+  })
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape' && screen!=='main' && !busy) {go('main');refresh()}
+  })
+  window.addEventListener('storage',e=>{
+    if(e.key===pref || e.key===null) {lang=e.newValue==='zh-CN'?'zh-CN':'en';render(true)}
+  })
+  if(channel) channel.onmessage=refresh
+  window.addEventListener('focus',refresh)
+  window.addEventListener('pageshow',refresh)
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden) {refresh();tick()}})
+  setInterval(()=>{if(!document.hidden && C.running(s)) tick()},500)
+  render()
+})()
+</script>
+</body>
+</html>

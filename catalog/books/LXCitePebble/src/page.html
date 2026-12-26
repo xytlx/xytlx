@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<!--
+{{license}}
+-->
+<title>LXCitePebble</title>
+<link rel="icon" href="{{favicon}}">
+<style>{{css}}</style>
+</head>
+<body>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10l2 2 4-4"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></symbol>
+  </defs>
+</svg>
+<header><div class="bar frame">
+  <div class="brand">{{icon}}<span><b>LX</b>CitePebble</span></div>
+  <div class="tools">
+    <button class="plain" id="help"><svg aria-hidden="true"><use href="#book"/></svg><span data-i="help"></span></button>
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main class="frame">
+  <div class="intro line">
+    <div><h1 data-i="title"></h1><p data-i="intro"></p></div>
+    <button id="reset" class="plain" disabled><svg aria-hidden="true"><use href="#resetIcon"/></svg><span data-i="reset"></span></button>
+  </div>
+  <div class="spread">
+    <section class="setup" aria-labelledby="libTitle">
+      <h2 class="step" id="libTitle"><span class="tab">1</span><span data-i="library"></span></h2>
+      <input type="file" id="files" accept=".csv,.ris,.bib,.bibtex" multiple hidden>
+      <button id="pick">
+        <svg aria-hidden="true"><use href="#upload"/></svg>
+        <span><strong id="pickText"></strong> <span data-i="drop"></span></span>
+        <span class="formats">CSV &nbsp;·&nbsp; RIS &nbsp;·&nbsp; BibTeX</span>
+      </button>
+      <div id="library" aria-live="polite"></div>
+      <div id="error" role="alert"></div>
+      <div class="line second">
+        <h2 class="step"><span class="tab">2</span><label for="paste" data-i="paste"></label></h2>
+        <span id="lineCount"></span>
+      </div>
+      <p id="hint" data-i="hint"></p>
+      <textarea id="paste" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="hint" dir="ltr"></textarea>
+      <button id="check" class="solid" aria-keyshortcuts="Control+Enter Meta+Enter">
+        <svg aria-hidden="true"><use href="#search"/></svg><span data-i="check"></span>
+      </button>
+      <p id="prompt" role="alert"></p>
+    </section>
+    <section class="results" aria-labelledby="resultTitle">
+      <div class="line reportTitle">
+        <h2 tabindex="-1" id="resultTitle" data-i="results"></h2>
+        <button id="export" disabled><svg aria-hidden="true"><use href="#download"/></svg><span data-i="save"></span></button>
+      </div>
+      <div class="filters" role="group" id="filters">
+        <button id="filter-all"><span data-i="all"></span><span id="n-all">0</span></button>
+        <button id="filter-found"><span data-i="found"></span><span id="n-found">0</span></button>
+        <button id="filter-miss"><span data-i="miss"></span><span id="n-miss">0</span></button>
+        <button id="filter-unknown"><span data-i="unknown"></span><span id="n-unknown">0</span></button>
+      </div>
+      <div id="empty">
+        {{illustration}}
+        <h3 id="emptyHeading"></h3><p id="emptyMessage"></p>
+        <button id="example"><span data-i="example"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div id="rows"></div>
+      <div id="pager" hidden><button id="prev" data-i="prev"></button><span id="page"></span><button id="next" data-i="next"></button></div>
+      <div class="note"><svg aria-hidden="true"><use href="#info"/></svg><span data-i="notice"></span></div>
+      <div class="sr" id="announcement" role="status"></div>
+    </section>
+  </div>
+</main>
+<footer class="frame line">
+  <span class="private"><svg aria-hidden="true"><use href="#lock"/></svg><span data-i="privacy"></span></span>
+  <span>LXCitePebble &nbsp; 0.1.0</span>
+</footer>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle" data-i="help"></h2>
+  <h3 data-i="library"></h3><p data-i="formatHelp"></p>
+  <h3 data-i="compareHelp"></h3><p data-i="rules"></p>
+  <h3 data-i="save"></h3><p data-i="reportHelp"></p>
+  <button id="close" class="solid" data-i="close"></button>
+</dialog>
+<script>
+{{core}}
+const messages = {{messages}}
+{{app}}
+</script>
+</body>
+</html>

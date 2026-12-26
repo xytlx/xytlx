@@ -1,0 +1,973 @@
+<!doctype html>
+<!-- LXPauseShoal 0.1.0
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LXPauseShoal</title>
+<style>
+* {box-sizing:border-box}
+:root {
+  color-scheme:dark; --night:#0c0f20; --deck:#15192f; --panel:#191e38;
+  --line:#303756; --dim:#adb7d4; --ink:#f4f5ff; --mint:#69ecd5; --iris:#b5a9ff;
+  --mono:Consolas,"SFMono-Regular","Liberation Mono",monospace;
+  font:15px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+  color:var(--ink); background:var(--night); font-variant-numeric:tabular-nums;
+  scrollbar-color:#556187 var(--night); scroll-padding-top:84px;
+}
+::selection {background:var(--mint);color:#09192a}
+[hidden] {display:none!important}
+body,h1,h2,h3,p {margin:0}
+button,input,select {font:inherit;color:inherit;cursor:pointer;margin:0;accent-color:var(--mint)}
+button, select {
+  display:inline-flex; gap:8px; justify-content:center; align-items:center;
+  min-height:40px; padding:0 16px; background:#222943; border:1px solid #424b6c;
+  font-size:14px; font-weight:600; border-radius:9px;
+}
+button:hover:enabled,select:hover {background:#303957;border-color:#6d7ba5}
+button:active:enabled {transform:translateY(1px)}
+button:disabled,input:disabled {cursor:default;opacity:.52}
+:focus-visible,#graph:focus-within {outline:3px solid #ffe093;outline-offset:3px}
+button.primary {color:#072731;background:var(--mint); border-color:transparent;font-weight:700}
+button.primary:hover:enabled {background:#95f7e6;border-color:transparent}
+.icon {width:18px;height:18px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.plain {border-color:transparent;background:transparent;color:#c9d0ec;min-width:36px;min-height:36px;padding:0 8px}
+button.plain:hover:enabled {border-color:transparent;background:#2b3250;color:white}
+.wrap {width:min(1344px,94%);margin:0 auto}
+header {position:sticky;top:0;z-index:4;background:#11152a;border-bottom:1px solid #252c49}
+.bar,.brand,.local,.languages,.toolbar,.actions,.recording,.line,.wavehead,.meter,h2,.transport,.buttons,.mode,.reviewhead,footer,#pages,#queue {
+  display:flex;align-items:center;gap:12px;
+}
+.bar {height:68px;gap:20px}
+.brand {font-size:21px;font-weight:700;letter-spacing:-.6px;gap:10px}
+.brand svg {display:block;width:37px;height:37px}
+.tagline {border-left:1px solid #394260;padding-left:20px;font-size:14px;color:var(--dim)}
+.local {margin-left:auto;color:#9ddbcf;gap:7px;font-size:13px}
+.local .icon {width:16px}
+.languages {padding:3px;background:#0b0e1e;border:1px solid var(--line);border-radius:10px;gap:2px}
+.languages button {background:transparent;border:0;font-size:13px;border-radius:6px;min-height:30px;color:var(--dim);padding:2px 13px}
+.languages button[aria-pressed=true] {background:#333956;color:white}
+.toolbar {justify-content:space-between;padding:26px 0 23px}
+.recording {gap:15px;min-width:0;flex:1}
+.fileIcon {display:grid;place-items:center;width:52px;height:52px;border:1px solid #393966;background:#222345;color:var(--iris);border-radius:14px;flex:none}
+.fileIcon svg {width:30px;height:30px}
+.identity,.deck {min-width:0}
+.line {justify-content:space-between}
+.identity .line {justify-content:start}
+h1 {font-weight:650;font-size:26px;line-height:1.22;letter-spacing:-.55px;overflow-wrap:anywhere}
+.badge,#count {background:#292749;color:#cec3ff;padding:3px 10px;font-size:12px;border-radius:6px;font-weight:600;white-space:nowrap}
+#info {color:var(--dim);font-size:14px;margin-top:5px;word-spacing:2px}
+#queue {margin:0 0 16px;flex-wrap:wrap;font-size:14px}
+select {flex:1;max-width:620px;min-width:120px}
+#errors,#storage,#loading {color:#ffdaa5;margin:12px 0;overflow-wrap:anywhere}
+#loading {color:var(--mint)}
+.desk,.review {background:var(--deck);border:1px solid var(--line);border-radius:16px}
+.desk {display:grid;grid-template-columns:minmax(0,1fr) clamp(288px,24vw,330px)}
+.deck {display:flex;flex-direction:column;padding:0 24px}
+h2 {font-size:18px;font-weight:640;letter-spacing:-.25px;gap:9px}
+h2 .icon {color:var(--iris);width:20px;height:20px}
+.wavehead {justify-content:space-between;min-height:61px}
+.meter {gap:9px;font-size:13px;color:var(--dim)}
+.meter i {background:#343959;width:95px;height:7px;display:block;border-radius:2px;overflow:hidden;mask-image:repeating-linear-gradient(to right,#000 0 4px,transparent 4px 6px)}
+#led {height:100%;display:block;background:var(--mint)}
+#level {min-width:82px;text-align:right;color:var(--mint);font:14px var(--mono)}
+#graph {position:relative;isolation:isolate;height:clamp(200px,24vh,290px);flex:1 0 auto;background:#0e1227;border:1px solid var(--line);border-radius:9px}
+#wave,#seek {position:absolute;inset:0;width:100%;height:100%;border-radius:inherit}
+#seek {opacity:0;cursor:crosshair}
+#cursor {position:absolute;width:2px;top:8px;bottom:27px;background:#ffcd86;pointer-events:none}
+#cursor:before {content:"";position:absolute;left:-4px;top:-3px;width:10px;height:10px;background:inherit;clip-path:polygon(0 0,100% 0,100% 60%,50% 100%,0 60%)}
+.transport {min-height:78px;gap:20px}
+.buttons {gap:6px}
+#play {width:46px;height:46px;border-radius:50%;padding:0}
+.buttons svg {width:21px;height:21px}
+.time {display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;font:600 20px var(--mono)}
+.total {font-weight:400;font-size:14px;color:var(--dim)}
+.mode {margin-left:auto;gap:9px;cursor:pointer;font-size:14px;min-height:36px}
+#skipMode {appearance:none;background:#373f61;width:36px;height:21px;border-radius:15px;border:1px solid #717ca3;padding:3px}
+#skipMode:before {content:"";display:block;background:white;border-radius:100%;width:13px;height:13px}
+#skipMode:checked {background:var(--mint);border-color:var(--mint)}
+#skipMode:checked:before {transform:translateX(15px);background:#123241}
+.settings {background:var(--panel);border-left:1px solid var(--line);padding:14px 23px 21px;border-radius:0 16px 16px 0;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+#reset {margin-right:-6px}
+.control {display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;font-size:14px}
+output {color:var(--mint);font:600 15px var(--mono)}
+.control input {grid-column:1/-1;width:100%;appearance:none;height:21px;background:transparent}
+.control input::-webkit-slider-runnable-track {height:5px;border-radius:5px;background:linear-gradient(to right,var(--mint) var(--fill),#444c70 var(--fill))}
+.control input::-webkit-slider-thumb {appearance:none;width:15px;height:15px;border-radius:50%;background:var(--mint);margin-top:-5px;box-shadow:0 0 0 3px #191e38}
+.control input::-moz-range-track {height:5px;background:#444c70}
+.control input::-moz-range-progress {background:var(--mint);height:5px}
+.control input::-moz-range-thumb {background:var(--mint)}
+.settings p {font-size:13px;color:#c4cbe2;line-height:1.5}
+#scan {background:#373362;color:#e3dfff;border-color:#585085}
+#scan:hover {background:#4a437a}
+.review {margin-top:21px}
+.reviewhead {padding:16px 23px}
+.reviewhead h2 {font-size:20px}
+#count {font-size:13px}
+#sum {margin-left:auto;font-size:14px;color:var(--dim)}
+#undo {min-height:34px;padding:0 12px}
+.cells {display:grid;grid-template-columns:4% 25% 15% 14% 14% 28%;align-items:center;padding:0 23px}
+.labels {background:#101429;color:var(--dim);font-size:12px;letter-spacing:.7px;font-weight:600;text-transform:uppercase;min-height:36px}
+.labels span:last-child {text-align:right}
+.pause {border-top:1px solid #2c3350;min-height:59px;font-size:14px}
+.pause:last-child {border-radius:0 0 16px 16px}
+.pause.current {background:#242945}
+.idx {font:14px var(--mono);color:var(--dim)}
+.current .idx {display:grid;place-items:center;width:27px;height:24px;border-radius:5px;color:#181532;background:var(--iris);font-weight:bold}
+.jump {padding:0;border:0;justify-self:start;font:15px var(--mono);background:none;min-height:36px;gap:8px}
+.jump span {color:#9ca9cc}
+.length,.db {display:flex;gap:10px;align-items:center;font:14px var(--mono)}
+.length i {height:5px;background:#3c4464;width:clamp(38px,5vw,74px);border-radius:4px}
+.length b {display:block;background:var(--iris);height:100%;border-radius:inherit}
+.db {color:#c9d1ed}
+.state {display:flex;gap:7px;align-items:center;color:#c0c8e3}
+.state svg {width:15px}
+[data-choice=keep] .state {color:var(--mint)}
+[data-choice=skip] .state {color:#ffd18f}
+.decisions {display:flex;gap:7px;justify-content:end}
+.decisions button {min-height:34px;font-size:13px;padding:0 12px;gap:6px;border-radius:7px}
+.decisions .icon {width:16px;height:16px}
+.listen {color:#d4cdff;background:#302d57;border-color:#524b82}
+.listen[aria-pressed=true],.decisions .keep[aria-pressed=true] {color:var(--mint);border-color:#5db8b4;background:#173f4a}
+.skip[aria-pressed=true] {background:#483748;border-color:#b69371;color:#ffdd9c}
+#none {text-align:center;padding:34px;color:var(--dim)}
+#pages {padding:14px;justify-content:center}
+footer {padding:14px 3px 23px;justify-content:space-between;color:var(--dim);font-size:13px}
+#message {color:#b6ebdf}
+dialog {width:min(560px,90%);background:var(--panel);border:1px solid #545b7d;padding:24px;border-radius:16px;color:var(--ink)}
+dialog::backdrop {background:#070919b8}
+dialog h3 {margin:16px 0 0;font-size:16px;color:var(--mint)}
+dialog p {margin-top:13px;color:#d5dbf4;line-height:1.55}
+@media(max-width:1160px){
+  .wrap {width:96%}
+  .cells {padding:0 16px;grid-template-columns:4% 24% 13% 13% 13% 33%}
+  .decisions button {padding:0 9px}
+  .jump {gap:5px;font-size:14px}
+  .reviewhead {padding:14px 16px}
+  .deck {padding:0 16px}
+  .transport {gap:12px}
+  .settings {padding:12px 18px 18px}
+  .buttons {gap:1px}
+  .time {font-size:18px}
+  #sum {font-size:13px}
+}
+@media(max-width:990px){
+  .length i,.tagline {display:none}
+  .jump {font-size:13px}
+  .decisions button {padding:0 7px}
+  .cells {grid-template-columns:4% 25% 10% 14% 13% 34%}
+  .bar {gap:12px}
+  .decisions {gap:5px}
+  .reviewhead {gap:10px}
+  .transport {gap:8px}
+  .total {font-size:13px}
+  .settings {gap:12px}
+}
+@media(max-width:915px){
+  .desk {grid-template-columns:1fr}
+  .settings {border:0;border-top:1px solid var(--line);border-radius:0 0 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+  .settings .line {grid-column:1/-1}
+  .bar {height:60px}
+  .local,#help span,.fileIcon {display:none}
+  #help {margin-left:auto}
+  .toolbar {padding:18px 0;flex-wrap:wrap}
+  .toolbar .actions {gap:8px}
+  .actions button {padding:0 11px}
+  h1 {font-size:22px}
+  #info {font-size:13px}
+  .wrap {width:95%}
+  .reviewhead {flex-wrap:wrap}
+  #sum {order:4;width:100%}
+  #undo {margin-left:auto}
+  .labels {display:none}
+  .pause {grid-template-columns:36px 1fr auto;gap:6px 12px;padding:9px 16px}
+  .idx {grid-row:1/3}
+  .length {grid-row:2;grid-column:2}
+  .db {grid-row:2;grid-column:2;justify-self:end}
+  .state {justify-self:end}
+  .decisions {grid-column:3;grid-row:2}
+  .jump {font-size:15px}
+  .deck {padding:0 16px}
+  .transport {min-height:68px;gap:16px}
+  .wavehead {min-height:51px}
+  #graph {height:184px}
+  footer {flex-wrap:wrap}
+}
+@media(max-width:670px){
+  .recording {flex-basis:100%}
+  .pause {grid-template-columns:24px 1fr auto}
+  .length,.db {grid-column:2/4}
+  .decisions {grid-row:3;grid-column:2/4;justify-content:start}
+  .transport {flex-wrap:wrap;padding:10px 0}
+  .meter i {display:none}
+  .settings {display:flex}
+  .brand {font-size:17px}
+  .languages button {padding:0 6px}
+}
+@media(forced-colors:active){
+  #skipMode,.control input {appearance:auto}
+  button[aria-pressed=true] {border:2px solid Highlight}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="17" fill="#22204b"/>
+  <path d="M8 32h5l4-11 4 22 4-11m14 0 4-16 4 33 4-17h5" fill="none" stroke="#71efdb" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M28 14v36m8-36v36" stroke="#b3a4ff" stroke-width="5.5" stroke-linecap="round"/>
+</svg></span>LXPauseShoal</div>
+    <span class="tagline" data-t="title"></span>
+    <div class="local" data-icon="shield"><span data-t="local"></span></div>
+    <button id="help" class="plain" data-icon="help" data-label="help"><span data-t="help"></span></button>
+    <div class="languages" role="group" data-label="language">
+      <button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="storage" hidden data-t="unavailable"></div>
+  <div class="toolbar">
+    <div class="recording">
+      <span class="fileIcon" data-icon="signal"></span>
+      <div class="identity">
+        <div class="line">
+          <h1 id="name"></h1>
+          <span class="badge" id="sample" data-t="sample"></span>
+        </div>
+        <div id="info"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <input type="file" id="files" accept="audio/*,.wav,.flac,.m4a,.mp3,.ogg,.aac,.opus,.webm" hidden multiple>
+      <button id="open" class="primary" data-icon="folder"><span data-t="open"></span></button>
+      <button id="export" data-tip="exportHint" data-icon="export"><span data-t="export"></span></button>
+    </div>
+  </div>
+  <div id="queue" hidden>
+    <label for="track" data-t="track"></label><select id="track" dir="auto"></select>
+    <button id="remove" data-icon="close" data-tip="removeTip"><span data-t="remove"></span></button>
+  </div>
+  <p id="loading" role="status" hidden></p>
+  <div id="errors" role="alert" hidden></div>
+  <section class="desk" data-label="wave">
+    <div class="deck">
+      <div class="wavehead">
+        <h2 data-icon="wave"><span data-t="wave"></span></h2>
+        <div class="meter"><span data-t="level"></span><i><b id="led"></b></i><span id="level"></span></div>
+      </div>
+      <div id="graph">
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <div id="cursor"></div>
+        <input id="seek" type="range" min="0" step="0.01" value="0" data-label="seek">
+      </div>
+      <div class="transport">
+        <div class="buttons">
+          <button id="prev" class="plain" data-icon="prev" data-label="prev"></button>
+          <button id="play" class="primary" data-mode="idle" data-label="play"></button>
+          <button id="next" class="plain" data-icon="next" data-label="next"></button>
+        </div>
+        <div class="time" data-label="position" role="group"><span id="position"></span><span class="total" id="total"></span></div>
+        <label class="mode"><input type="checkbox" id="skipMode"><span data-t="skipMode"></span></label>
+      </div>
+    </div>
+    <div class="settings">
+      <div class="line"><h2 data-icon="tune"><span data-t="detection"></span></h2>
+        <button id="reset" class="plain" data-label="reset" data-icon="reset"></button>
+      </div>
+      <div class="control">
+        <label for="limit" data-t="limit"></label><output for="limit" id="threshold"></output>
+        <input type="range" id="limit" min="-78" max="-18" step="1" value="-42">
+      </div>
+      <div class="control">
+        <label for="minimum" data-t="minimum"></label><output for="minimum" id="seconds"></output>
+        <input type="range" id="minimum" min="0.2" max="4" step="0.1" value="0.8">
+      </div>
+      <p data-t="risk"></p>
+      <button id="scan" data-icon="scan"><span data-t="scan"></span></button>
+    </div>
+  </section>
+  <section class="review" aria-labelledby="reviewTitle">
+    <div class="reviewhead">
+      <h2 id="reviewTitle" data-t="review"></h2><span id="count"></span>
+      <span id="sum"></span>
+      <button id="undo" data-icon="undo"><span data-t="undo"></span></button>
+    </div>
+    <div class="labels cells" aria-hidden="true">
+      <span>#</span><span data-t="segment"></span><span data-t="duration"></span>
+      <span data-t="level"></span><span data-t="status"></span><span data-t="action"></span>
+    </div>
+    <div id="rows"></div>
+    <p id="none" hidden data-t="none"></p>
+    <div id="pages" hidden>
+      <button id="back" data-label="back" data-icon="left"></button>
+      <span id="page"></span>
+      <button id="forward" data-label="forward" data-icon="right"></button>
+    </div>
+  </section>
+  <footer><span id="message" role="status"></span><span data-t="hint"></span></footer>
+</main>
+<dialog aria-labelledby="guideTitle">
+  <div class="line"><h2 id="guideTitle" data-t="help"></h2><button class="plain" id="close" data-icon="close" data-label="close"></button></div>
+  <h3 data-t="batch"></h3>
+  <p data-t="guide1"></p><p data-t="guide2"></p><p data-t="guide3"></p><p data-t="guide4"></p><p data-t="guide5"></p>
+</dialog>
+<script>
+const messages = {"en":{"title":"Pause review","local":"Local only","help":"How to use","language":"Language","open":"Open audio","export":"Export CSV","sample":"Example","sampleName":"Signal study","synthetic":"Generated noise","track":"Current recording","remove":"Remove current recording","channels":"{n} channels","mono":"Mono","stereo":"Stereo","wave":"Waveform","level":"Peak","seek":"Seek in recording","prev":"Previous pause","next":"Next pause","play":"Play","pause":"Pause","stop":"Stop preview","skipMode":"Skip marked","detection":"Detection","reset":"Reset settings","limit":"Peak threshold","minimum":"Minimum pause","scan":"Find pauses","rescan":"Rescan & clear decisions","risk":"Soft speech can fall below the threshold. Listen before skipping.","review":"Review pauses","count":"{n} found","undo":"Undo","segment":"Interval","duration":"Duration","status":"Decision","action":"Review","pending":"Pending","heard":"Played","keep":"Keep","skip":"Skip","listen":"Listen ±2s","listenTip":"Play the original interval with up to two seconds on each side","blocked":"Finish the preview to enable Skip.","empty":"No pauses","none":"No matching pauses. Try a higher threshold or a shorter minimum.","silent":"Silent","page":"{a}–{b} of {n}","back":"Previous page","forward":"Next page","sum":"{n} marked to skip · {s} s","drop":"Drop one or more recordings here to open them.","summary":"Listen to each pause with two seconds on either side.","hint":"Playback only. Original files stay unchanged.","close":"Close","batch":"Open one or more recordings","guide1":"Drop files here or choose Open audio. Try WAV, MP3, FLAC or M4A. Support depends on your browser. The example returns when you remove the last file.","guide2":"Set a peak threshold and minimum duration, then choose Find pauses. A lower threshold protects quieter sounds. Rescanning resets decisions for the current recording.","guide3":"Listen ±2s includes the entire original pause. Only a completed preview unlocks Skip. Toggle Skip marked to compare playback. Undo restores the last decision. Use the arrow keys on the timeline to seek.","guide4":"Export CSV lists all loaded recordings, names, source times in seconds and decisions. No audio is saved. Only your language preference is remembered. Closing clears the session.","guide5":"Decoding uses memory. Files over 256 MiB or batches above 512 MiB of decoded audio are rejected. For long recordings, open smaller copies one at a time.","loading":"Reading {i} of {n}…","failed":"Could not decode {name}. Try a valid PCM WAV file.","large":"{name} exceeds the memory limit. Try a smaller clip or remove other files.","playError":"Audio could not start. Check browser sound permissions and retry.","saved":"CSV prepared for {n} recording(s). Check your downloads.","allSkipped":"Nothing left to play. Turn off Skip marked to hear the original.","inReview":"Previewing pause {n} · original audio","reviewed":"Pause {n} played. Choose Keep or Skip.","decision":"Pause {n} · {choice}","loaded":"Loaded {n} recording(s).","scanned":"Scan complete · {n} found","unavailable":"Language changes apply to this session only.","columns":"File,File number,Start (s),End (s),Duration (s),Peak (dBFS),Decision,Threshold (dBFS),Minimum (s),Recording (s)","s":"s","selection":"Go to pause {n}","exportHint":"All loaded files · original times and decisions","dirty":"Apply settings to update the list.","position":"Playback position","removeTip":"Remove from this session only","exportFail":"Download failed. Allow downloads and try again."},"zh-CN":{"title":"录音静音段回看","local":"仅在本机","help":"使用说明","language":"语言","open":"打开录音","export":"导出 CSV","sample":"示例","sampleName":"波形练习","synthetic":"合成噪声","track":"当前录音","remove":"移除当前录音","channels":"{n} 声道","mono":"单声道","stereo":"立体声","wave":"波形","level":"峰值","seek":"在录音中定位","prev":"上一处停顿","next":"下一处停顿","play":"播放","pause":"暂停","stop":"停止试听","skipMode":"跳过已标记段","detection":"停顿检测","reset":"恢复默认设置","limit":"音量门限","minimum":"最短停顿","scan":"检测停顿","rescan":"重新检测并清除选择","risk":"轻声说话也可能低于门限。请先试听，再决定是否跳过。","review":"停顿复核","count":"发现 {n} 段","undo":"撤销","segment":"时间区间","duration":"时长","status":"复核结果","action":"复核操作","pending":"待复核","heard":"已试听","keep":"保留","skip":"跳过","listen":"试听 ±2 秒","listenTip":"播放原始区间及前后各两秒，超出录音的部分自动截短","blocked":"完整试听后才能选择跳过。","empty":"无候选停顿","none":"没有符合条件的停顿。请调高门限或缩短最短停顿后重新检测。","silent":"静音","page":"第 {a}–{b} 段，共 {n} 段","back":"上一页","forward":"下一页","sum":"已标记跳过 {n} 段 · {s} 秒","drop":"可将一份或多份录音拖到这里打开。","summary":"逐段试听，包含停顿前后各两秒。","hint":"仅影响播放，原始录音保持不变。","close":"关闭","batch":"打开一份或多份录音","guide1":"拖入文件或选择“打开录音”。可尝试 WAV、MP3、FLAC 或 M4A，支持情况取决于浏览器。移除最后一份录音后会重新显示示例。","guide2":"设置峰值门限与最短时长，选择“检测停顿”。降低门限有助于保留轻声。重新检测会清除当前录音的复核结果。","guide3":"“试听 ±2 秒”包含整个原始停顿，完整试听后才可选择“跳过”。切换“跳过已标记段”可对比原始播放，撤销可还原上次选择。在时间条上按方向键定位。","guide4":"“导出 CSV”包含所有已载入的录音名称、按原始录音计算的秒数及复核结果，不含音频。仅记住语言偏好，关闭后本次工作会清空。","guide5":"解码需要内存。单个文件超过 256 MiB 或整批解码音频超过 512 MiB 时无法载入。长录音请分成较小的副本逐个打开。","loading":"正在读取第 {i} 份，共 {n} 份…","failed":"无法解码 {name}。请尝试有效的 PCM WAV 文件。","large":"{name} 超过容量限制。请改用较短片段，或先移除其他文件。","playError":"无法开始播放。请检查浏览器声音权限后重试。","saved":"已为 {n} 份录音生成 CSV。请查看浏览器下载记录。","allSkipped":"剩余区间均已标记跳过。请关闭“跳过已标记段”以听取原始录音。","inReview":"正在试听第 {n} 段 · 原始录音","reviewed":"第 {n} 段试听完成，请选择保留或跳过。","decision":"第 {n} 段 · {choice}","loaded":"已载入 {n} 份录音。","scanned":"检测完成 · 找到 {n} 段","unavailable":"无法存储语言偏好，切换仅对本次会话有效。","columns":"文件名,文件序号,开始（秒）,结束（秒）,时长（秒）,峰值（dBFS）,复核结果,门限（dBFS）,最短停顿（秒）,录音时长（秒）","s":"秒","selection":"定位到第 {n} 段","exportHint":"全部已载入录音 · 原始时间与复核结果","dirty":"应用新设置后更新列表。","position":"播放位置","removeTip":"仅从本次会话移除","exportFail":"下载未成功。请允许下载后重试。"}};
+'use strict';
+const Shoal = (() => {
+  const level = x => 20 * Math.log10(x);
+  // Per-channel peaks are useful for rendering. Any peak can veto a whole frame.
+  function analyze(channels, rate) {
+    const size = channels[0]?.length;
+    if (!size || channels.some(ch => ch.length !== size) || !(rate > 0))
+      throw new Error('Invalid buffer');
+    const step = Math.max(1, Math.round(rate / 100));
+    const count = Math.ceil(size / step);
+    const peaks = new Float32Array(count);
+    const lanes = channels.map(ch => {
+      const lane = new Float32Array(count);
+      for (let frame = 0; frame < count; frame++) {
+        const end = Math.min(size, (frame + 1) * step);
+        let peak = 0;
+        for (let i = frame * step; i < end; i++) peak = Math.max(peak, Math.abs(ch[i]));
+        if (!Number.isFinite(peak)) throw new Error('Invalid signal');
+        lane[frame] = peak;
+        peaks[frame] = Math.max(peaks[frame], peak);
+      }
+      return lane;
+    });
+    return {lanes, peaks, rate, step, size, duration:size/rate};
+  }
+
+  function find({peaks, step, rate, size}, db, minimum) {
+    const limit = 10 ** (db/20);
+    const rows = [];
+    let begin = 0, peak = 0;
+    for (let i = 0; i <= peaks.length; i++) {
+      if (peaks[i] < limit) {
+        peak = Math.max(peak, peaks[i]);
+        continue;
+      }
+      const end = Math.min(i * step, size);
+      if (end > begin && end - begin >= Math.round(minimum * rate)) {
+        rows.push({start:begin/rate,end:end/rate,db:level(peak),choice:'pending',heard:false});
+      }
+      begin = (i + 1) * step;
+      peak = 0;
+    }
+    return rows;
+  }
+
+  function context(row, duration) {
+    return [Math.max(0, row.start - 2), Math.min(duration, row.end + 2)];
+  }
+
+  // Produce disjoint spans on the original source clock.
+  function plan(rows, from, duration, skip) {
+    const spans = [];
+    if (skip) for (const row of rows) {
+      if (row.choice !== 'skip' || !row.heard || row.end <= from) continue;
+      if (from < row.start) spans.push([from,row.start]);
+      from = row.end;
+    }
+    if (from < duration) spans.push([from,duration]);
+    return spans;
+  }
+
+  function decide(file, i, choice) {
+    const row = file.rows[i];
+    if (!row || !['skip','keep'].includes(choice) || row.choice === choice ||
+        (choice === 'skip' && !row.heard)) return false;
+    file.history.push([i,row.choice]);
+    row.choice = choice;
+    return true;
+  }
+
+  function undo(file) {
+    const last = file.history.pop();
+    if (last) file.rows[last[0]].choice = last[1];
+    return last?.[0];
+  }
+
+  function time(sec) {
+    const ms = Math.round(sec * 1000);
+    const pad = n => String(n).padStart(2,'0');
+    const hours = Math.floor(ms/3600000);
+    return (hours ? hours + ':' : '') + pad(Math.floor(ms/60000)%60) +
+      ':' + pad(Math.floor(ms/1000)%60) + '.' + String(ms%1000).padStart(3,'0');
+  }
+
+  function csv(files, t) {
+    const output = [t.columns];
+    const quote = s => '"' + String(s).replaceAll('"','""') + '"';
+    files.forEach((file,index) => {
+      // Keep a leading formula marker inert even if a spreadsheet trims whitespace.
+      const name = /^[\s\u200B-\u200F\uFEFF]*[=+@\-＝＋＠－]|^[\r\n\t]/u.test(file.name)
+        ? "'" + file.name : file.name;
+      for (const r of file.rows.length ? file.rows : [null]) {
+        const values = r ? [r.start.toFixed(3),r.end.toFixed(3),(r.end-r.start).toFixed(3),
+          Number.isFinite(r.db) ? r.db.toFixed(2) : t.silent,t[r.choice]] : ['','','','',t.empty];
+        output.push([quote(name),index+1,...values,file.db,file.min,file.duration.toFixed(3)].join(','));
+      }
+    });
+    return '\uFEFF' + output.join('\r\n') + '\r\n';
+  }
+
+  // Seeded, band-limited noise with uneven envelopes. No recordings or melodies.
+  function example(rate) {
+    const gaps = [[3.2,4.55,.00046],[7.65,9.85,.0013],[13.05,14.1,.00026],[17.4,19.15,.0031]];
+    return [0,1].map(side=>{
+      const samples = new Float32Array(rate * 22);
+      let seed = 712 + side, filtered = 0, index = 0;
+      for (let i=0; i<samples.length; i++) {
+        const t = i/rate;
+        seed = (Math.imul(1664525,seed) + 1013904223) >>> 0;
+        filtered = .76*filtered + .24*(seed/2147483648-1);
+        if (index < gaps.length && t >= gaps[index][1]) index++;
+        const gap = gaps[index];
+        if (gap && t >= gap[0]) {
+          samples[i] = filtered * gap[2];
+          continue;
+        }
+        const pulse = Math.abs(Math.sin(5*t + 1.9*Math.sin(3.2*t+side*.36)));
+        const body = (.11+.5*pulse**1.5)*(.62+.36*Math.sin(8.5*t+side*.87));
+        const fade = Math.min(1,(t-(gaps[index-1]?.[1]??0))*34,((gap?.[0]??22)-t)*34);
+        samples[i] = filtered * body * fade;
+      }
+      return samples;
+    });
+  }
+  return {analyze,find,context,plan,decide,undo,time,csv,example,level};
+})();
+if (typeof module !== 'undefined') module.exports = Shoal;
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const paths = {
+    shield:'M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5ZM8 12l3 3 5-6',
+    help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17v.2',
+    signal:'M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4',
+    wave:'M1 12h4l3-9 5 18 3-13 3 4h4',
+    folder:'M3 18V5a1 1 0 0 1 1-1h5l3 3h7a1 1 0 0 1 1 1v2M3 19l3-9h16l-3 9Z',
+    export:'M12 3v12M7 10l5 5 5-5M4 15v5h16v-5',
+    close:'M6 6l12 12M6 18 18 6',left:'M14 5l-7 7 7 7',right:'M10 5l7 7-7 7',
+    prev:'M5 5v14M19 5 9 12l10 7Z',next:'M19 5v14M5 5l10 7-10 7Z',
+    play:'M7 4l13 8-13 8Z',pause:'M6 5h4v14H6ZM14 5h4v14h-4Z',stop:'M6 6h12v12H6Z',
+    tune:'M3 7h5m4 0h9M3 17h10m4 0h4M8 4h4v6H8Zm5 10h4v6h-4Z',
+    reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+    scan:'M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M6 12h3l2-4 3 8 2-4h2',
+    undo:'M9 4 3 10l6 6M3 10h12a6 6 0 0 1 6 6v3',
+    listen:'M3 15v-3a9 9 0 0 1 18 0v3M3 14h4v7H5a2 2 0 0 1-2-2Zm18 0h-4v7h2a2 2 0 0 0 2-2Z',
+    skip:'M4 5l8 7-8 7Zm9 0 8 7-8 7Z',keep:'M4 12l5 5L20 6',
+    pending:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2',
+    heard:'M3 12l5 5 12-12'
+  };
+  function icon(key) {
+    const fill = ['play','prev','next','pause','stop'].includes(key) ? 'currentColor' : 'none';
+    return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path fill="'+fill+'" d="'+paths[key]+'"/></svg>';
+  }
+  document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
+
+  const key = 'LXPauseShoal.language';
+  let language = 'en';
+  try { if (localStorage.getItem(key)==='zh-CN') language='zh-CN'; }
+  catch { $('storage').hidden = false; }
+  const t = (id,args={}) => messages[language][id].replace(/\{(\w+)\}/g,(_,k)=>args[k]);
+  const label = (el,s) => { el.setAttribute('aria-label',s); el.title=s; };
+  const pad = n => String(n).padStart(2,'0');
+  const dbText = n => (Number.isFinite(n) ? n.toFixed(1).replace('-','−') : '−∞') + ' dBFS';
+  const defaults = { db:-42, min:.8 };
+  const rate = 24000;
+  const pageSize = 10;
+  const mib = 1024*1024;
+  const decoder = new OfflineAudioContext(2,1,rate);
+  let output, session, pending = 0, busy = false, progress, errors = [];
+  let notice = ['drop'], page=0;
+  function recording(name,buffer,demo=false) {
+    const channels = Array.from({length:buffer.numberOfChannels},(_,i)=>buffer.getChannelData(i));
+    const analysis = Shoal.analyze(channels,buffer.sampleRate);
+    return {name,buffer,demo,analysis,duration:analysis.duration, ...defaults,
+      staged:{...defaults},rows:Shoal.find(analysis,defaults.db,defaults.min),history:[],
+      current:0,pos:0,skip:false};
+  }
+  function makeDemo() {
+    const data = Shoal.example(rate);
+    const buffer = decoder.createBuffer(2,data[0].length,rate);
+    data.forEach((ch,i)=>buffer.copyToChannel(ch,i));
+    return recording('',buffer,true);
+  }
+  const demo=makeDemo();
+  const files = [];
+  let file = demo;
+  const nameOf = item => item.demo ? t('sampleName') : item.name;
+  const totalMarked = () => file.rows.filter(r=>r.choice==='skip');
+  const changed = () => file.staged.db!==file.db || file.staged.min!==file.min;
+
+  function say(id,args) {
+    notice=[id,args];
+    showNotice();
+  }
+  function showNotice() {
+    let [id,args]=notice;
+    if (session?.preview != null) {
+      id='inReview'; args={n:session.preview+1};
+    } else if (id==='decision') args={...args,choice:t(args.choice)};
+    $('message').textContent=t(id,args);
+    $('loading').hidden=!busy;
+    if (busy) $('loading').textContent=t('loading',progress);
+    $('errors').hidden=!errors.length;
+    $('errors').replaceChildren(...errors.map(([kind,name])=>{
+      const p=document.createElement('p');
+      p.textContent=t(kind,{name});
+      return p;
+    }));
+  }
+  function localize() {
+    document.documentElement.lang=language;
+    document.title='LXPauseShoal · '+t('title');
+    $('en').setAttribute('aria-pressed',language==='en');
+    $('zh').setAttribute('aria-pressed',language==='zh-CN');
+    document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+    document.querySelectorAll('[data-label]').forEach(el=>label(el,t(el.dataset.label)));
+    document.querySelectorAll('[data-tip]').forEach(el=>el.title=t(el.dataset.tip));
+    render();
+  }
+  function switchTo(value) {
+    language=value;
+    try {localStorage.setItem(key,value);$('storage').hidden=true;}
+    catch { $('storage').hidden=false; }
+    localize();
+  }
+
+  // Schedule source offsets on the audio clock. The UI clock only moves the cursor.
+  function clock(s) {
+    const now=output.currentTime;
+    while (s.index+1<s.blocks.length && now>=s.blocks[s.index+1].when) s.index++;
+    const block=s.blocks[s.index];
+    return Math.min(block.end,block.start+Math.max(0,now-block.when));
+  }
+  function halt() {
+    pending++;
+    if (!session) return;
+    const old=session;
+    file.pos=clock(old);
+    session=null;
+    cancelAnimationFrame(old.frame);
+    for (const node of old.nodes) {
+      node.onended=null;
+      node.stop();
+      node.disconnect();
+    }
+    controls();
+    tick();
+  }
+  async function startPlayback(preview=null) {
+    halt();
+    const token=++pending;
+    if (preview===null && file.pos>=file.duration-.00001) file.pos=0;
+    const spans=preview!==null ? [Shoal.context(file.rows[preview],file.duration)]
+      : Shoal.plan(file.rows,file.pos,file.duration,file.skip);
+    if (!spans.length) {
+      file.pos=file.duration;
+      tick();
+      say('allSkipped');
+      return;
+    }
+    try {
+      output ??= new AudioContext();
+      if (output.state!=='running') await output.resume();
+      if (pending!==token) return;
+      const s={nodes:[],blocks:[],index:0,preview};
+      session=s;
+      let when=output.currentTime+.035;
+      for (const [start,end] of spans) {
+        const source=output.createBufferSource();
+        source.buffer=file.buffer;
+        source.connect(output.destination);
+        s.nodes.push(source);
+        s.blocks.push({start,end,when});
+        source.start(when,start,end-start);
+        when+=end-start;
+      }
+      s.nodes.at(-1).onended=()=>{
+        if (session!==s) return;
+        session=null;
+        cancelAnimationFrame(s.frame);
+        s.nodes.forEach(node=>node.disconnect());
+        file.pos=s.blocks.at(-1).end;
+        if (preview!==null) {
+          file.rows[preview].heard=true;
+          say('reviewed',{n:preview+1});
+        }
+        controls();
+        tick();
+      };
+      function animate() {
+        if (session!==s) return;
+        file.pos=clock(s);
+        tick();
+        s.frame=requestAnimationFrame(animate);
+      }
+      notice=['drop'];
+      controls();
+      animate();
+    } catch {
+      halt();
+      say('playError');
+    }
+  }
+
+  function tick() {
+    const {peaks,rate,step}=file.analysis;
+    const sec=file.pos;
+    const peak=peaks[Math.min(peaks.length-1,Math.floor(sec*rate/step))];
+    $('position').textContent=Shoal.time(sec);
+    $('seek').value=sec;
+    $('seek').setAttribute('aria-valuetext',Shoal.time(sec));
+    $('level').textContent=dbText(Shoal.level(peak));
+    $('led').style.width=Math.max(0,Math.min(100,100+Shoal.level(peak)*1.35))+'%';
+    $('cursor').style.left=(sec/file.duration*100)+'%';
+  }
+
+  function draw() {
+    const canvas=$('wave'), w=canvas.clientWidth, h=canvas.clientHeight;
+    if (!w || !h) return;
+    const dpr=window.devicePixelRatio||1;
+    canvas.width=Math.round(w*dpr);
+    canvas.height=Math.round(h*dpr);
+    const ctx=canvas.getContext('2d');
+    ctx.scale(dpr,dpr);
+    const x=t=>t/file.duration*w;
+    const bottom=h-26;
+    ctx.font='12px Consolas, monospace';
+    const factor=Math.max(1,Math.ceil(w/76));
+    const tickSize=[.1,.2,.5,1,2,3,5,10,15,20,30,60,120,300,600,900,1800,3600].find(n=>file.duration/n<=factor)||7200;
+    for (let sec=0;sec<file.duration;sec+=tickSize) {
+      const a=Math.round(x(sec));
+      ctx.fillStyle='#242a46';
+      ctx.fillRect(a,0,1,bottom+4);
+      ctx.fillStyle='#a9b4d6';
+      const word=Shoal.time(sec).slice(0,tickSize<1 ? -2 : -4);
+      if (a+ctx.measureText(word).width<w) ctx.fillText(word,a+3,h-7);
+      for (let m=1;m<5;m++) ctx.fillRect(a+x(tickSize*m/5),bottom,1,3);
+    }
+    let last=-30;
+    file.rows.forEach((row,i)=>{
+      const a=x(row.start), b=x(row.end), center=(a+b)/2;
+      const active=file.current===i;
+      const color=row.choice==='skip'?'#ffd191':row.choice==='keep'?'#6cebd9':'#b8adff';
+      ctx.fillStyle=color+(active?'35':'17');
+      ctx.fillRect(a,0,b-a,bottom);
+      ctx.fillStyle=color+(active?'dd':'70');
+      ctx.fillRect(a,0,1,bottom);ctx.fillRect(b-1,0,1,bottom);
+      if (b-a>=24 && center>last+24) {
+        const word=pad(i+1), width=ctx.measureText(word).width+10;
+        ctx.fillStyle=active?color:'#343958';
+        ctx.beginPath();
+        ctx.roundRect(center-width/2,6,width,19,4);ctx.fill();
+        ctx.fillStyle=active?'#151632':color;
+        ctx.fillText(word,center-width/2+5,20);
+        last=center;
+      }
+    });
+    const {lanes,peaks}=file.analysis;
+    const tracks=lanes.length===2?lanes:[peaks];
+    const laneHeight=(bottom-23)/tracks.length;
+    tracks.forEach((lane,j)=>{
+      const y=23+laneHeight*(j+.5);
+      ctx.fillStyle='#39415f';ctx.fillRect(0,y,w,1);
+      let tint=j?'#53dcc9':'#a596ff';
+      if (tracks.length===1) {
+        tint=ctx.createLinearGradient(0,y-4,0,y+4);
+        tint.addColorStop(0,'#a596ff');
+        tint.addColorStop(1,'#53dcc9');
+      }
+      ctx.fillStyle=tint;
+      const stride=2.65;
+      for (let left=0;left<w;left+=stride) {
+        const end=Math.min(lane.length,Math.ceil((left+stride)*lane.length/w));
+        let peak=0;
+        for (let k=Math.floor(left*lane.length/w);k<end;k++) peak=Math.max(peak,lane[k]);
+        const amp=Math.min(1,Math.pow(peak,.55)*1.65)*laneHeight*.48;
+        ctx.fillRect(left,y-amp,1.8,Math.max(.8,amp*2));
+      }
+      if (tracks.length===2) {
+        ctx.fillStyle='#10152e';ctx.fillRect(6,y-10,17,20);
+        ctx.fillStyle=tint;ctx.fillText(j?'R':'L',11,y+4);
+      }
+    });
+  }
+
+  function settings() {
+    const {db,min}=file.staged;
+    $('limit').value=db;
+    $('minimum').value=min;
+    $('threshold').textContent=String(db).replace('-','−')+' dBFS';
+    $('seconds').textContent=min.toFixed(1)+' '+t('s');
+    for (const [id,out] of [['limit','threshold'],['minimum','seconds']]) {
+      const el=$(id);
+      el.style.setProperty('--fill',100*(+el.value-el.min)/(el.max-el.min)+'%');
+      el.setAttribute('aria-valuetext',$(out).textContent);
+    }
+    $('scan').querySelector('span').textContent=t(file.history.length || file.rows.some(r=>r.heard)?'rescan':'scan');
+  }
+  function controls() {
+    const mode=!session?'idle':session.preview===null?'play':'preview';
+    const glyph={idle:'play',play:'pause',preview:'stop'}[mode];
+    $('play').dataset.mode=mode;
+    label($('play'),t(glyph));
+    $('play').innerHTML=icon(glyph);
+    const marked=totalMarked();
+    if (!marked.length) file.skip=false;
+    $('skipMode').disabled=!marked.length;
+    $('skipMode').checked=file.skip;
+    $('undo').disabled=!file.history.length;
+    $('prev').disabled=$('next').disabled=!file.rows.length;
+    $('sum').textContent=changed()?t('dirty'):marked.length?t('sum',{
+      n:marked.length,s:marked.reduce((n,r)=>n+r.end-r.start,0).toFixed(2)
+    }):file.rows.length?t('summary'):'';
+    $('count').textContent=t('count',{n:file.rows.length});
+    $('count').title=t('limit')+' '+file.db+' dBFS · '+t('minimum')+' '+file.min+' '+t('s');
+    $('rows').querySelectorAll('.pause').forEach(el=>{
+      const i=+el.dataset.index;
+      const r=file.rows[i];
+      el.dataset.choice=r.choice;
+      el.classList.toggle('current',file.current===i);
+      const state=r.choice==='pending' && r.heard?'heard':r.choice;
+      const active=session?.preview===i;
+      const listen=el.querySelector('.listen');
+      listen.setAttribute('aria-pressed',active);
+      listen.innerHTML=icon(active?'stop':'listen')+t(active?'stop':'listen');
+      listen.title=t(active?'stop':'listenTip');
+      const skip=el.querySelector('.skip');
+      skip.disabled=!r.heard;
+      skip.title=t(r.heard?'skip':'blocked');
+      skip.setAttribute('aria-pressed',r.choice==='skip');
+      el.querySelector('.keep').setAttribute('aria-pressed',r.choice==='keep');
+      el.querySelector('.state').innerHTML=icon(state)+t(state);
+    });
+    settings();
+    showNotice();
+  }
+  function list() {
+    const rows=file.rows, start=page*pageSize;
+    const root=$('rows');
+    root.replaceChildren();
+    const longest=rows.reduce((n,r)=>Math.max(n,r.end-r.start),.001);
+    rows.slice(start,start+pageSize).forEach((r,k)=>{
+      const i=start+k;
+      const el=document.createElement('div');
+      el.className='pause cells';
+      el.dataset.index=i;
+      el.setAttribute('role','group');
+      el.setAttribute('aria-label',t('segment')+' '+(i+1));
+      const length=r.end-r.start;
+      el.innerHTML='<span class="idx">'+pad(i+1)+'</span>'+
+        '<button class="jump">'+Shoal.time(r.start)+'<span> → </span>'+Shoal.time(r.end)+'</button>'+
+        '<span class="length">'+length.toFixed(2)+' '+t('s')+'<i><b style="width:'+length/longest*100+'%"></b></i></span>'+
+        '<span class="db">'+dbText(r.db)+'</span><span class="state"></span>'+
+        '<div class="decisions"><button class="listen"></button>'+
+        '<button class="keep">'+icon('keep')+t('keep')+'</button>'+
+        '<button class="skip">'+icon('skip')+t('skip')+'</button></div>';
+      const jump=el.querySelector('.jump');
+      jump.title=t('selection',{n:i+1});
+      jump.onclick=()=>focusRow(i);
+      el.querySelector('.listen').onclick=()=>{
+        if (session?.preview===i) { halt(); return; }
+        file.current=i;
+        draw();
+        startPlayback(i);
+      };
+      for (const choice of ['skip','keep']) el.querySelector('.'+choice).onclick=()=>{
+        if (!Shoal.decide(file,i,choice)) return;
+        halt();
+        file.current=i;
+        if (choice==='skip') file.skip=true;
+        say('decision',{n:i+1,choice});
+        controls();draw();
+      };
+      root.append(el);
+    });
+    $('none').hidden=!!rows.length;
+    $('pages').hidden=rows.length<=pageSize;
+    $('back').disabled=page===0;
+    $('forward').disabled=start+pageSize>=rows.length;
+    $('page').textContent=t('page',{a:start+1,b:Math.min(start+pageSize,rows.length),n:rows.length});
+    controls();
+  }
+  function render() {
+    $('name').textContent=nameOf(file);
+    $('name').dir='auto';
+    $('sample').hidden=!file.demo;
+    const channels=file.buffer.numberOfChannels;
+    $('info').textContent=[file.demo?t('synthetic'):'',Shoal.time(file.duration).slice(0,file.duration<1?-1:-4),
+      rate/1000+' kHz',channels===1?t('mono'):channels===2?t('stereo'):t('channels',{n:channels})]
+      .filter(Boolean).join('  ·  ');
+    $('queue').hidden=file.demo;
+    $('track').replaceChildren(...files.map((f,i)=>new Option((i+1)+' / '+files.length+'   '+f.name,i,false,f===file)));
+    $('open').disabled=$('remove').disabled=$('export').disabled=$('track').disabled=busy;
+    $('seek').max=Math.max(.01,Math.ceil(file.duration*100)/100);
+    $('total').textContent='/ '+Shoal.time(file.duration);
+    list();
+    draw();
+    tick();
+  }
+  function select(item) {
+    halt();
+    file=item;
+    page=Math.floor(file.current/pageSize);
+    notice=['drop'];
+    render();
+  }
+  function focusRow(i) {
+    halt();
+    file.current=i;
+    file.pos=file.rows[i].start;
+    const nextPage=Math.floor(i/pageSize);
+    if (page!==nextPage) {page=nextPage;list();}
+    say('drop');
+    controls();draw();tick();
+  }
+  function step(delta) {
+    const n=file.rows.length;
+    if (n) focusRow((file.current+delta+n)%n);
+  }
+
+  async function load(items) {
+    if (busy || !items.length) return;
+    halt();
+    busy=true;
+    errors=[];
+    let first=null, n=0;
+    let bytes=files.reduce((acc,f)=>acc+f.buffer.length*f.buffer.numberOfChannels*4,0);
+    progress={i:1,n:items.length};
+    render();
+    try {
+      for (const [index,item] of items.entries()) {
+        progress.i=index+1;
+        showNotice();
+        try {
+          if (item.size>256*mib || bytes>=512*mib) throw new RangeError();
+          const audio=await decoder.decodeAudioData(await item.arrayBuffer());
+          const size=audio.numberOfChannels*audio.length*4;
+          if (bytes+size>512*mib) throw new RangeError();
+          const entry=recording(item.name,audio);
+          first??=entry;
+          files.push(entry);
+          n++;
+          bytes+=size;
+        } catch (err) {
+          errors.push([err instanceof RangeError?'large':'failed',item.name]);
+        }
+        await new Promise(resolve=>setTimeout(resolve,0));
+      }
+    } finally {
+      busy=false;
+      select(first||file);
+      if (n) say('loaded',{n});
+    }
+  }
+
+  $('open').onclick=()=>$('files').click();
+  $('files').onchange=e=>{load([...e.target.files]);e.target.value='';};
+  window.addEventListener('dragover',e=>e.preventDefault());
+  window.addEventListener('drop',e=>{e.preventDefault();load([...e.dataTransfer.files]);});
+  $('track').onchange=()=>select(files[+$('track').value]);
+  $('remove').onclick=()=>{
+    const i=files.indexOf(file);
+    if (i<0) return;
+    files.splice(i,1);
+    errors=[];
+    select(files[i]||files.at(-1)||demo);
+  };
+  $('export').onclick=()=>{
+    const batch=files.length?files:[demo];
+    try {
+      const text=Shoal.csv(batch.map(f=>({...f,name:nameOf(f)})),messages[language]);
+      const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+      const link=document.createElement('a');
+      link.href=url;
+      link.download='LXPauseShoal.csv';
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      say('saved',{n:batch.length});
+    } catch { say('exportFail'); }
+  };
+
+  $('play').onclick=()=>session?halt():startPlayback();
+  $('seek').oninput=e=>{
+    const value=+e.target.value;
+    halt();
+    file.pos=Math.min(file.duration,value);
+    tick();
+  };
+  $('skipMode').onchange=e=>{
+    const on=e.target.checked;
+    const resume=session?.preview===null;
+    halt();
+    file.skip=on;
+    controls();
+    if (resume) startPlayback();
+  };
+  $('prev').onclick=()=>step(-1);
+  $('next').onclick=()=>step(1);
+  $('forward').onclick=()=>focusRow((page+1)*pageSize);
+  $('back').onclick=()=>focusRow((page-1)*pageSize);
+  $('undo').onclick=()=>{
+    const i=Shoal.undo(file);
+    if (i==null) return;
+    if (file.rows[i].choice==='skip') file.skip=true;
+    focusRow(i);
+    say('decision',{n:i+1,choice:file.rows[i].choice});
+  };
+  $('limit').oninput=$('minimum').oninput=()=>{
+    file.staged={db:+$('limit').value,min:+$('minimum').value};
+    controls();
+  };
+  $('reset').onclick=()=>{file.staged={...defaults};controls();};
+  $('scan').onclick=()=>{
+    halt();
+    Object.assign(file,file.staged);
+    file.rows=Shoal.find(file.analysis,file.db,file.min);
+    file.current=page=0;
+    file.history=[];
+    file.skip=false;
+    say('scanned',{n:file.rows.length});
+    render();
+  };
+  $('en').onclick=()=>switchTo('en');
+  $('zh').onclick=()=>switchTo('zh-CN');
+  const dialog=document.querySelector('dialog');
+  $('help').onclick=()=>dialog.showModal();
+  $('close').onclick=()=>dialog.close();
+  new ResizeObserver(draw).observe($('graph'));
+  localize();
+})();
+</script>
+</body>
+</html>

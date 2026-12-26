@@ -1,0 +1,1067 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="application-name" content="LXTurnParcel">
+<meta name="version" content="0.1.0">
+<title>LXTurnParcel</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwNzU4NGEiLz4KICA8cGF0aCBmaWxsPSIjOGJlNWMxIiBkPSJNMTIgMTZxMC00IDQtNGgyMXE0IDAgNCA0djVIMjV2MTJsLTEzIDl6Ii8+CiAgPHBhdGggZmlsbD0iI2ZmZmRmNiIgZD0iTTIwIDI1cTAtNCA0LTRoMjRxNCAwIDQgNHYyMXEwIDQtNCA0SDMybC0xMiA2eiIvPgogIDxwYXRoIGQ9Ik0yNyAzNmgxNm0tNi02IDYgNi02IDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzA3NTg0YSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2Utd2lkdGg9IjMuNiIvPgo8L3N2Zz4=">
+<style>* {box-sizing:border-box}
+[hidden] {display:none!important}
+:root {
+  --ink:#172f2b; --muted:#4f6963; --accent:#08634f; --dark:#074c40;
+  --line:#d5e2dd; --mint:#d6f3e6; --soft:#f3f8f5; --paper:#fffefa;
+  font:15px/1.5 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink); background:white; accent-color:var(--accent);
+  scrollbar-color:#a1bab0 transparent; scrollbar-width:thin; caret-color:var(--accent);
+}
+::selection {background:#b7ead5;color:#142f27}
+body,h1,h2,h3,p,pre {margin:0}
+body {height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr)}
+button,input,textarea {font:inherit;color:inherit}
+button,.bar,header,.brand,.switch,.toolbar,.inputs,.outputBar,.actions,.tip,.role,.private,label {
+  display:flex;align-items:center;gap:8px
+}
+button {
+  justify-content:center;min-height:38px;padding:7px 15px;
+  background:#fff;border:1px solid #b7cdc4;border-radius:8px;
+  cursor:pointer;white-space:nowrap;font-weight:600;font-size:14px;
+  transition:background-color .15s ease-out,border-color .15s ease-out
+}
+button:hover {background:#e9f8f0;border-color:#6ea28c}
+button:active {background:var(--mint)}
+button:disabled {opacity:.55;cursor:default}
+button.primary {background:var(--accent);border-color:var(--accent);color:white}
+button.primary:hover:enabled {background:var(--dark)}
+button.quiet {color:var(--muted);background:transparent;border-color:transparent;padding-inline:8px}
+button.quiet:hover {background:#eaf5ee;color:var(--dark)}
+:focus-visible {outline:3px solid #146ebe;outline-offset:2px}
+.icon {width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.grow {flex:1}
+header {gap:18px;padding:15px clamp(20px,2.6vw,48px);border-bottom:1px solid var(--line);background:#fff}
+.brand {font-size:21px;font-weight:700;letter-spacing:-.65px;gap:11px}
+.brand span,.brand svg {display:block;width:38px;height:38px}
+.subtitle {border-left:1px solid var(--line);padding:2px 0 2px 18px}
+.subtitle,.private,.tip {color:var(--muted);font-size:14px}
+.private {color:var(--accent);font-weight:500}
+.switch {padding:3px;background:#edf3ef;gap:2px;border-radius:9px;border:1px solid #dde8e2}
+.switch button {min-height:30px;padding:4px 12px;background:transparent;color:#466259;border-color:transparent;border-radius:6px;font-size:13px}
+.switch button:hover {color:var(--dark);background:#dcece4}
+.switch [aria-pressed=true],.switch [aria-pressed=true]:hover {background:#fff;color:var(--dark);box-shadow:0 1px 4px #133c2d20}
+main {display:grid;grid-template-columns:minmax(355px,40%) minmax(0,1fr);min-height:0}
+.pane {min-width:0;min-height:0;display:grid}
+.source {grid-template-rows:auto auto minmax(0,1fr) auto;border-right:1px solid #c8dcd3;--pad:clamp(20px,2.6vw,48px)}
+.tools {padding:24px var(--pad) 20px}
+.bar {gap:12px}
+h1,h2 {font-weight:650;letter-spacing:-.55px;font-size:23px;line-height:1.3}
+#editNotes {color:var(--dark)}
+#sample {color:#18624d;font-size:12px;font-weight:650;padding:3px 9px;background:#e1f5eb;border-radius:6px}
+.inputs {margin-top:17px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.inputs button {height:42px}
+#paste {color:var(--dark);background:var(--mint);border-color:#9ad5be}
+#paste:hover {background:#c2ebd9}
+.toolbar {
+  padding:10px var(--pad);background:#f6f9f7;border-block:1px solid var(--line);
+  font-size:14px;flex-wrap:wrap
+}
+label {cursor:pointer;font-weight:600;min-height:26px}
+input[type=checkbox] {width:18px;height:18px;flex:none;cursor:pointer;margin:0}
+#count {font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+.hide {margin-left:auto;font-weight:500}
+#turns,#desk {overflow:auto;overscroll-behavior:contain;min-height:0;min-width:0}
+#turns:focus-visible,#desk:focus-visible {outline-offset:-4px}
+#turns {padding:0 var(--pad)}
+#turns>p {padding:50px 8px;text-align:center;color:var(--muted)}
+.turn {display:flex;align-items:flex-start;gap:14px;padding:15px 0 18px;border-bottom:1px solid var(--line)}
+.turn:last-child {border:0}
+.turn>input {margin-top:8px}
+.turnInner {flex:1;min-width:0}
+.role {font-size:14px;gap:7px;overflow-wrap:anywhere;min-width:0}
+.role b {font-weight:650;min-width:0}
+.role.agent {color:#096451}
+.number {font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.edit {margin-left:auto;min-height:34px}
+.edit .icon {width:16px}
+.turn .body {padding-top:5px;color:#2a403c;font-size:15px}
+.turn:has(input:not(:checked)) .body {color:#5b6f68;background:#f5f7f6;padding:8px;border-radius:6px}
+.turn:has(input:not(:checked)) .role {text-decoration:line-through}
+.tip {padding:17px var(--pad);border-top:1px solid var(--line);font-size:13px;gap:10px}
+.tip .icon {width:16px;color:var(--accent)}
+.output {
+  grid-template-rows:auto minmax(0,1fr) auto;
+  background-color:#e3f4ed;
+  background-image:radial-gradient(#badaca 0.8px,transparent 0.95px);background-size:14px 14px;
+  --pad:clamp(22px,3vw,58px)
+}
+.heading {justify-content:space-between;padding:23px var(--pad) 18px}
+.view {background:#d1e9df;border-color:#c4dfd3}
+.view button {color:#304e45}
+#desk {padding:0 var(--pad) 24px}
+#paper {
+  max-width:900px;min-height:100%;margin:auto;background:var(--paper);
+  border:1px solid #c5dbcf;border-radius:7px;box-shadow:0 5px 14px #264e3e0c,0 2px 4px #264e3e08;
+  padding:clamp(24px,2.5vw,48px) clamp(26px,3.5vw,60px) 40px;
+  overflow-wrap:anywhere
+}
+.titleLine {display:flex;align-items:center;gap:14px;border-bottom:2px solid #254b40;padding-bottom:18px}
+.stamp {width:106px;flex:none;transform:rotate(-5deg)}
+textarea,#speaker {border:1px solid #98b2aa;border-radius:6px;padding:10px;width:100%;display:block;background:#fff}
+textarea {resize:vertical;min-height:2em}
+#paper textarea {
+  min-height:0;resize:none;overflow:hidden;margin:-3px -6px;padding:2px 5px;
+  background:transparent;border:1px solid transparent;width:calc(100% + 12px);
+  line-height:1.5;border-radius:4px
+}
+textarea::placeholder {color:#59736a;opacity:1}
+#paper textarea:hover,#paper textarea:focus {background:#f3fbf6;border-color:#9dc9b8}
+#paper #docTitle {min-width:0;font:700 clamp(27px,2.45vw,39px)/1.2 Georgia,"Times New Roman","Songti SC",serif;letter-spacing:-.025em}
+.notes {display:grid;gap:17px;padding:23px 0 25px;border-bottom:1px solid #d2ded6}
+.notes label {font-size:14px;line-height:1.4;color:var(--accent);font-weight:700;margin-bottom:3px}
+.notes textarea {font-size:16px}
+#excerptHeading {font:700 22px/1.3 Georgia,"Times New Roman","Songti SC",serif;margin:23px 0 18px}
+.rich {line-height:1.55;overflow-wrap:anywhere;min-width:0;overflow-x:auto}
+.rich h3 {font-size:14px;font-weight:700;margin:20px 0 6px;color:var(--accent)}
+.rich h3:first-child {margin-top:0}
+.rich p+p,.rich table,.rich pre,.rich blockquote {margin-top:10px}
+.rich p,.rich td,.rich th {white-space:pre-wrap}
+.rich table {width:100%;text-align:left;border-collapse:collapse;font-size:14px}
+.rich td,.rich th {border:1px solid #cedfd6;padding:6px 10px;min-width:44px}
+.rich th {background:#eaf5ef;color:#214c3e;font-weight:650}
+.rich ol,.rich ul {margin:3px 0;padding-left:23px}
+.rich li+li {margin-top:3px}
+.rich blockquote {margin-inline:0;padding:6px 15px;border-left:3px solid #8bbaa5;color:#445f54}
+pre,code,#source,#bodyText {font:14px/1.6 Consolas,"SFMono-Regular",monospace}
+.rich code {background:#eaf2ee;padding:1px 3px;border-radius:4px}
+.rich pre {padding:12px;border-radius:6px;background:#eaf2ee}
+.rich pre code {padding:0}
+pre {white-space:pre-wrap;overflow-wrap:anywhere}
+#raw {color:#243f36;font-size:15px}
+.outputBar {padding:17px var(--pad);gap:12px;justify-content:flex-end;border-top:1px solid #c0dace;background:#f4fcf8}
+.outputBar button {min-height:44px}
+#summary {margin-right:auto;font-size:14px;color:var(--muted)}
+#notice {position:fixed;z-index:3;bottom:88px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:8px;background:#143e34;color:white;box-shadow:0 5px 25px #1f352025;max-width:90vw;pointer-events:none}
+#notice.error {background:#8a3327}
+dialog {max-height:90dvh;width:min(580px,92vw);border:1px solid #bcd4c8;border-radius:13px;color:inherit;padding:26px;box-shadow:0 12px 38px #20202024}
+dialog::backdrop {background:#112f294d}
+dialog p,dialog li {color:var(--muted);margin:12px 0}
+dialog ol {padding-left:22px}
+dialog label {margin:14px 0 5px}
+dialog textarea {max-height:43dvh}
+.error {color:#972a1a}
+.actions {margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
+#selection {max-height:44vh;border:1px solid var(--line);padding:10px}
+#selection h1,#selection h2 {font-size:19px;margin:10px 0}
+@media (max-width:1160px) {
+  .output,.source {--pad:20px}
+  .tip,#summary {font-size:13px}
+  .outputBar button {padding-inline:12px}
+  .toolbar {gap:6px;font-size:13px}
+  .bar {gap:8px}
+  .turn {gap:10px}
+  .stamp {width:80px}
+  #paper {padding:24px}
+  header {gap:12px}
+}
+@media (max-width:1050px) {
+  #summary {display:none}
+  .subtitle {font-size:13px}
+}
+@media (max-width:900px) {
+  .subtitle,.private {display:none}
+  main {grid-template-columns:minmax(292px,41%) minmax(0,1fr)}
+  .output,.source {--pad:14px}
+  .tools,.heading {padding-top:15px;padding-bottom:12px}
+  .bar h1,.bar h2 {font-size:19px}
+  button,.switch button {font-size:13px;padding-inline:8px;gap:5px}
+  #editNotes {font-size:12px;padding-inline:4px}
+  .stamp,#editNotes .icon,.view .icon,.tools .quiet .icon {display:none}
+  .inputs {gap:8px;margin-top:10px}
+  .toolbar {gap:5px}
+  #count {display:none}
+  .turn {gap:8px}
+  .turn .body {font-size:14px}
+  .rich td,.rich th {padding:4px;font-size:13px}
+  .outputBar {gap:6px;justify-content:center;padding:10px}
+  .outputBar button {min-height:38px;padding-inline:9px}
+  .tip {padding-block:9px}
+  #notice {bottom:65px}
+  .bar {flex-wrap:wrap}
+  .turnInner .bar {flex-wrap:nowrap}
+  .tools .bar {gap:5px}
+  .tools .bar button {font-size:12px;padding-inline:5px}
+}
+@media (max-height:650px) {
+  header {padding-block:8px}
+  .tools,.heading {padding-block:10px}
+  .inputs {margin-top:6px}
+  .toolbar {padding-block:6px}
+  dialog {padding:16px 22px}
+  dialog p,dialog li {margin-block:8px}
+  dialog label {margin-top:8px}
+  dialog textarea {max-height:31dvh}
+  .actions {margin-top:12px}
+  .tip {display:none}
+  .source {grid-template-rows:auto auto minmax(0,1fr)}
+  .outputBar {padding-block:9px}
+}
+@media (max-width:690px) {
+  body {height:auto;display:block}
+  header {position:sticky;top:0;background:white;z-index:1;flex-wrap:wrap;gap:6px}
+  main {display:block}
+  #turns,#desk {max-height:65vh}
+  .outputBar,.inputs {display:flex;flex-wrap:wrap}
+  .view {flex-wrap:wrap}
+  .heading {flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce) {button {transition:none}}
+</style>
+</head>
+<body hidden spellcheck="false">
+<header>
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#07584a"/>
+  <path fill="#8be5c1" d="M12 16q0-4 4-4h21q4 0 4 4v5H25v12l-13 9z"/>
+  <path fill="#fffdf6" d="M20 25q0-4 4-4h24q4 0 4 4v21q0 4-4 4H32l-12 6z"/>
+  <path d="M27 36h16m-6-6 6 6-6 6" fill="none" stroke="#07584a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6"/>
+</svg></span>LXTurnParcel</div>
+  <span class="subtitle" data-t="subtitle"></span>
+  <div class="grow"></div>
+  <span class="private" data-i="shield" data-t="local"></span>
+  <button id="help" class="quiet" data-i="help" data-t="help"></button>
+  <div class="switch" role="group" data-label="language">
+    <button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button>
+  </div>
+</header>
+<main>
+  <section class="pane source" aria-labelledby="leftHeading">
+    <div class="tools">
+      <div class="bar">
+        <h1 id="leftHeading" data-t="conversation"></h1>
+        <span id="sample" data-t="sample"></span>
+        <div class="grow"></div>
+        <button id="example" class="quiet" data-i="example" data-t="example"></button>
+        <button id="clear" class="quiet" data-i="clear" data-t="clear"></button>
+      </div>
+      <div class="inputs">
+        <button id="paste" data-i="paste" data-t="paste"></button>
+        <button id="open" data-i="open" data-t="open"></button>
+        <input id="files" type="file" accept=".md,.txt,.markdown,text/plain,text/markdown" hidden multiple>
+      </div>
+    </div>
+    <div class="toolbar">
+      <label><input type="checkbox" id="all"><span data-t="all"></span></label>
+      <span id="count"></span>
+      <label class="hide"><input type="checkbox" id="hide"><span data-t="hide"></span></label>
+    </div>
+    <div id="turns" data-label="turnList" role="region" tabindex="0"></div>
+    <div class="tip" data-i="edit" data-t="tip"></div>
+  </section>
+  <section class="pane output" aria-labelledby="rightHeading">
+    <div class="bar heading">
+      <h2 id="rightHeading" data-t="handoff"></h2>
+      <div class="grow"></div>
+      <button class="quiet" id="editNotes" data-i="edit" data-t="editNotes"></button>
+      <div class="switch view" role="group" data-label="view">
+        <button id="preview" data-t="preview" data-i="eye" aria-pressed="true"></button>
+        <button id="markdown" data-t="markdown" data-i="code" aria-pressed="false"></button>
+      </div>
+    </div>
+    <div id="desk" tabindex="0" role="region" data-label="view">
+      <div id="paper">
+        <div id="formatted">
+          <div class="titleLine">
+            <textarea autocomplete="off" id="docTitle" rows="1" spellcheck="false" data-label="docTitle" data-hint="title"></textarea>
+            <svg class="stamp" aria-hidden="true" viewBox="0 0 120 64" fill="none">
+              <path d="M2 48c32 3 41-28 24-23C7 31 42 63 69 33" stroke="#4ba28b" stroke-width="1.6" stroke-dasharray="3.5 4" stroke-linecap="round"/>
+              <circle cx="88" cy="31" r="29" fill="#effbf4" stroke="#83bca9" stroke-width="1.4"/>
+              <circle cx="88" cy="31" r="24.5" stroke="#83bca9" stroke-dasharray="2 3"/>
+              <path d="m70 29 36-13-12 30-10-10-4 6-1-9z" fill="#9de6c8" stroke="#196955" stroke-width="1.6" stroke-linejoin="round"/>
+              <path d="m79 33 27-17-22 20-4 6z" fill="white" stroke="#196955" stroke-linejoin="round" stroke-width="1.4"/>
+            </svg>
+          </div>
+          <div class="notes">
+            <div>
+              <label for="decisions" data-i="done" data-t="decisions"></label>
+              <textarea autocomplete="off" id="decisions" rows="1" data-hint="decisionHint"></textarea>
+            </div>
+            <div>
+              <label for="tasks" data-i="next" data-t="tasks"></label>
+              <textarea autocomplete="off" id="tasks" rows="1" data-hint="taskHint"></textarea>
+            </div>
+          </div>
+          <h3 id="excerptHeading" data-t="conversation"></h3>
+          <div id="excerpts" class="rich"></div>
+        </div>
+        <pre id="raw" hidden></pre>
+      </div>
+    </div>
+    <div class="outputBar">
+      <span id="summary"></span>
+      <button id="copy" data-i="copy" data-t="copy"></button>
+      <button id="save" class="primary" data-i="save" data-t="save"></button>
+    </div>
+  </section>
+</main>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<dialog id="paster" aria-labelledby="pasteTitle">
+  <h2 id="pasteTitle" data-t="paste"></h2>
+  <p data-t="pasteHint"></p>
+  <textarea autocomplete="off" id="source" rows="9" autofocus data-label="paste" spellcheck="false" placeholder="User: …&#10;Assistant: …"></textarea>
+  <p id="pasteError" class="error" role="alert" hidden></p>
+  <div class="actions"><button data-close data-t="cancel"></button><button class="primary" id="useText" data-t="useText"></button></div>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+  <h2 id="editTitle" data-t="edit"></h2>
+  <label for="speaker" data-t="speaker"></label><input id="speaker" autocomplete="off">
+  <label for="bodyText" data-t="body"></label>
+  <textarea autocomplete="off" id="bodyText" rows="8" spellcheck="false"></textarea>
+  <p data-t="lineHint"></p>
+  <p class="error" id="editError" role="alert" hidden></p>
+  <div class="actions"><button id="remove" data-t="remove" data-i="clear"></button><div class="grow"></div><button data-close data-t="cancel"></button><button class="primary" id="apply" data-t="apply"></button></div>
+</dialog>
+<dialog id="question" aria-labelledby="prompt">
+  <h2 id="prompt"></h2><p data-t="warning"></p>
+  <div class="actions"><button data-close data-t="cancel" autofocus></button><button class="primary" id="confirm"></button></div>
+</dialog>
+<dialog id="manual" aria-labelledby="fallback">
+  <h2 id="fallback" data-t="fallback"></h2><p data-t="manual"></p>
+  <div id="selection" class="rich" tabindex="0"></div>
+  <div class="actions"><button id="reselect" data-t="reselect"></button><button class="primary" data-close data-t="close"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle" data-t="guide"></h2>
+  <ol><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li></ol>
+  <p data-t="privacy"></p>
+  <p data-t="limits"></p>
+  <div class="actions"><button class="primary" data-close data-t="close"></button></div>
+</dialog>
+<script type="application/json" id="messages">{
+  "en": {
+    "subtitle": "AI conversation handoff",
+    "local": "Local only",
+    "help": "Help",
+    "language": "Language",
+    "conversation": "Conversation",
+    "turnList": "Choose and edit turns",
+    "sample": "Example",
+    "example": "Load example",
+    "clear": "Clear",
+    "paste": "Paste text",
+    "open": "Open files",
+    "all": "Select all",
+    "hide": "Hide speakers",
+    "count": "{n} of {total}",
+    "tip": "Edit a turn to remove names or private details.",
+    "handoff": "Handoff",
+    "view": "Document view",
+    "editNotes": "Edit notes",
+    "preview": "Preview",
+    "markdown": "Markdown",
+    "title": "Conversation handoff",
+    "docTitle": "Document title",
+    "decisions": "Decisions",
+    "tasks": "Open items",
+    "decisionHint": "What did you decide?",
+    "taskHint": "What still needs work?",
+    "copy": "Copy rich text",
+    "save": "Export Markdown",
+    "summary": "{n} turns selected",
+    "one": "1 turn selected",
+    "solo": "Text",
+    "edit": "Edit turn",
+    "editN": "Edit turn {n}",
+    "keepN": "Include turn {n}",
+    "empty": "Paste a conversation or open text files to begin.",
+    "none": "Select at least one turn to export.",
+    "pasteHint": "Start each turn with User: or Assistant: on a new line. Unmarked text stays together. You can also paste Markdown.",
+    "exampleHint": "User: …\nAssistant: …",
+    "cancel": "Cancel",
+    "useText": "Load conversation",
+    "speaker": "Speaker (optional)",
+    "body": "Text",
+    "lineHint": "Select text or place the cursor on a line to remove it. Changes apply only to this draft.",
+    "remove": "Remove lines",
+    "apply": "Apply changes",
+    "warning": "This discards your current turns and notes. Export first if you want to keep them.",
+    "replace": "Replace draft",
+    "replaceTitle": "Replace this draft?",
+    "clearTitle": "Clear this draft?",
+    "fallback": "Copy manually",
+    "manual": "Automatic copying is unavailable. The formatted text is selected. Press Ctrl+C or ⌘C to copy it.",
+    "reselect": "Select again",
+    "close": "Close",
+    "guide": "Create a handoff",
+    "step1": "Paste a chat or open UTF-8 .txt, .md or .markdown files. Multiple files form one draft in the order supplied by the file picker. File names stay out.",
+    "step2": "Check the turns to include. Use the pencil to edit a name or delete lines. Hide speakers removes the labels only. Review the text for other identifying details.",
+    "step3": "Edit the title, decisions and open items on the page. Blank notes are omitted. Check Markdown before saving handoff.md or copy rich text into a document.",
+    "privacy": "No uploads or chat history access. Only the language preference is saved. Closing or reloading discards the draft. Review links and raw markup before opening exported Markdown elsewhere.",
+    "limits": "Up to 32 files, 512 KiB of input and 1,000 turns. Use top-level User: and Assistant: labels. Rich text supports simple tables, fenced code and nested lists.",
+    "emptyInput": "No usable text. Remove empty files or enter at least one message.",
+    "encoding": "Use only UTF-8 text files. The draft has not changed.",
+    "tooLarge": "Try a smaller batch of up to 32 files, 512 KiB total and 1,000 turns.",
+    "badEdit": "Keep some text or cancel and uncheck this turn to exclude it.",
+    "unsupported": "Choose .txt, .md or .markdown files only.",
+    "reading": "Reading files locally…",
+    "loaded": "Draft loaded. Check the turns before sharing.",
+    "copied": "Rich text copied. Paste into your document.",
+    "saved": "Download requested. Check your downloads for handoff.md.",
+    "noPref": "Language changed for this session only.",
+    "demoTitle": "Rooftop garden plan",
+    "demoDecisions": "Start with three herbs in separate pots.",
+    "demoTasks": "Measure the sunny ledge and order potting mix.",
+    "demoText": "User: Which herbs can we grow on a sunny rooftop? I’d like a small starter garden.\nAssistant: These three work well in containers.\n\n| Herb | Light | Water |\n| --- | --- | --- |\n| Basil | Full sun | Regularly |\n| Mint | Part shade | Often |\n| Thyme | Full sun | Sparingly |\nUser: How should we arrange the pots?\nAssistant: 1. Set basil and thyme along the sunny edge.\n2. Give mint its own spot.\n   - Keep it in light afternoon shade.\n   - Use a tray to catch excess water."
+  },
+  "zh-CN": {
+    "subtitle": "AI 对话交接文稿",
+    "local": "仅在本机处理",
+    "help": "帮助",
+    "language": "语言",
+    "conversation": "对话",
+    "turnList": "选择与编辑对话",
+    "sample": "示例",
+    "example": "载入示例",
+    "clear": "清空",
+    "paste": "粘贴文本",
+    "open": "选择文件",
+    "all": "全选",
+    "hide": "隐藏发言人",
+    "count": "{n} / {total}",
+    "tip": "点击编辑，删除姓名或敏感信息。",
+    "handoff": "交接文稿",
+    "view": "文稿视图",
+    "editNotes": "编辑笔记",
+    "preview": "预览",
+    "markdown": "Markdown",
+    "title": "对话交接",
+    "docTitle": "文稿标题",
+    "decisions": "结论",
+    "tasks": "待办事项",
+    "decisionHint": "写下已确定的结论",
+    "taskHint": "写下接下来要做的事",
+    "copy": "复制富文本",
+    "save": "导出 Markdown",
+    "summary": "已选 {n} 条",
+    "one": "已选 1 条",
+    "solo": "文本",
+    "edit": "编辑本条对话",
+    "editN": "编辑第 {n} 条",
+    "keepN": "选入第 {n} 条",
+    "empty": "粘贴对话或选择文本文件即可开始。",
+    "none": "请至少选择一条对话再导出。",
+    "pasteHint": "每条对话另起一行，以“用户：”或“助手：”开头。没有标记的文本会保留为一条，也可以粘贴 Markdown。",
+    "exampleHint": "用户：…\n助手：…",
+    "cancel": "取消",
+    "useText": "载入对话",
+    "speaker": "发言人（可留空）",
+    "body": "正文",
+    "lineHint": "选择文字或将光标放在要删除的行内。修改只影响当前草稿。",
+    "remove": "删除所在行",
+    "apply": "应用修改",
+    "warning": "当前对话和笔记会丢失。如需保留，请先导出。",
+    "replace": "替换草稿",
+    "replaceTitle": "替换当前草稿？",
+    "clearTitle": "清空当前草稿？",
+    "fallback": "手动复制",
+    "manual": "浏览器无法自动复制。已选中富文本，按 Ctrl+C 或 ⌘C 即可复制。",
+    "reselect": "重新选择",
+    "close": "关闭",
+    "guide": "制作交接文稿",
+    "step1": "粘贴对话或选择 UTF-8 编码的 .txt、.md、.markdown 文件。多个文件按选择器提供的顺序合成一稿，文件名不写入文稿。",
+    "step2": "勾选要保留的对话，点击铅笔修改姓名或删除整行。“隐藏发言人”只去掉标签，请自行检查正文中的其他身份信息。",
+    "step3": "在稿纸上直接填写标题、结论和待办事项。空白笔记会省略。查看 Markdown，下载 handoff.md 或复制富文本到文档。",
+    "privacy": "不上传、不访问聊天记录库。只保存语言偏好，关闭或刷新页面会丢失草稿。用其他工具打开导出的 Markdown 前请检查链接和原始标记。",
+    "limits": "最多 32 个文件，输入合计 512 KiB、1,000 条对话。请让“用户：”和“助手：”顶格书写。富文本支持简单表格、代码围栏和嵌套列表。",
+    "emptyInput": "没有可用正文。请移除空文件或输入至少一条消息。",
+    "encoding": "请使用 UTF-8 纯文本文件。原稿已保留。",
+    "tooLarge": "请缩小批次，最多 32 个文件，合计不超过 512 KiB 和 1,000 条对话。",
+    "badEdit": "请保留部分正文。若要排除整条，请取消编辑并取消勾选。",
+    "unsupported": "请只选择 .txt、.md 或 .markdown 文件。",
+    "reading": "正在本机读取文件…",
+    "loaded": "草稿已载入，请在分享前核对所选对话。",
+    "copied": "富文本已复制，可以粘贴到文档中。",
+    "saved": "已请求下载，请在浏览器下载列表中查看 handoff.md。",
+    "noPref": "本次语言切换仅在当前页面有效。",
+    "demoTitle": "屋顶花园计划",
+    "demoDecisions": "先种三种香草，每种各用一个花盆。",
+    "demoTasks": "测量向阳窗台的尺寸，订购培养土。",
+    "demoText": "用户：向阳的屋顶适合种哪些香草？我想先做一个小花园。\n助手：这三种香草都适合盆栽。\n\n| 香草 | 光照 | 浇水 |\n| --- | --- | --- |\n| 罗勒 | 全日照 | 定期 |\n| 薄荷 | 半阴 | 经常 |\n| 百里香 | 全日照 | 少量 |\n用户：花盆该怎么摆放？\n助手：1. 把罗勒和百里香沿向阳一侧摆放。\n2. 为薄荷留出单独的位置。\n   - 午后略有遮阴。\n   - 用托盘接住多余的水。"
+  }
+}
+</script>
+<script>'use strict';
+
+const Parcel = (() => {
+  const limit = 512 * 1024;
+  const normalize = value => value.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  function compact(text) {
+    let a = 0, b = text.length;
+    while (a < b && text[a] === '\n') a++;
+    while (b > a && text[b-1] === '\n') b--;
+    return text.slice(a,b);
+  }
+  const escape = text => text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  const rolePattern = /^(#{1,6}[ \t]+)?(?:\*\*|__|\[)?(user|human|you|assistant|ai|system|bot|chatgpt|claude|gemini|copilot|用户|人类|我|你|助手|助理|系统|机器人|提问|回答|问题|回复)(?:\*\*|__|\])?(?:[ \t]*[:：](?:\*\*|__)?[ \t]?(.*))?$/iu;
+  const quotePairs = { '"""':'"""', "'''":"'''", '“':'”', '「':'」', '«':'»', '‘':'’', '『':'』', '"':'"' };
+  const fenceStart = line => line.match(/^[ \t]*(`{3,}|~{3,})/u)?.[1];
+  function fenceEnd(line, marker) {
+    const token = line.trim();
+    return token.length >= marker.length && token[0] === marker[0] &&
+      (token[0] === '`' ? /^`+$/.test(token) : /^~+$/.test(token));
+  }
+
+  // Pipes inside single-backtick code spans and escaped pipes belong to the cell.
+  function cells(line) {
+    const fields = [];
+    let token = '', code = false;
+    for (const c of line.trim()) {
+      if (c === '`') code = !code;
+      if (c === '|' && !code) {
+        if (token.endsWith('\\')) token = token.slice(0,-1) + '|';
+        else { fields.push(token.trim()); token = ''; }
+      } else token += c;
+    }
+    fields.push(token.trim());
+    if (!fields[0]) fields.shift();
+    if (!fields.at(-1)) fields.pop();
+    return fields;
+  }
+
+  function startsTable(lines, i) {
+    if (!lines[i]?.includes('|') || !lines[i+1]?.includes('|')) return false;
+    const divider = cells(lines[i+1]);
+    return divider.length > 0 && divider.every(x => /^:?-+:?$/.test(x)) &&
+      cells(lines[i]).length === divider.length;
+  }
+
+  function parse(value) {
+    const lines = normalize(value).split('\n'), turns = [];
+    let fence, quote, table = false, role = '', body = [];
+    function finish() {
+      const text = compact(body.join('\n'));
+      if (text.trim()) turns.push({role, text, keep:true});
+      body = [];
+    }
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (fence || quote) {
+        if (fence && fenceEnd(line, fence)) fence = null;
+        else if (quote && line.includes(quote)) quote = null;
+        body.push(line);
+        continue;
+      }
+      if (table && !line.includes('|')) table = false;
+      if (!table) table = startsTable(lines, i);
+      let content = line;
+      const header = !table && line.match(rolePattern);
+      if (header && (header[1] || header[3] !== undefined || /^(?:\*\*|__|\[)/.test(line))) {
+        finish();
+        role = header[2];
+        content = header[3] || '';
+      }
+      if (!table) {
+        fence = fenceStart(content);
+        if (!fence) {
+          const opening = content.trimStart();
+          for (const [left,right] of Object.entries(quotePairs)) {
+            if (opening.startsWith(left)) {
+              if (!opening.slice(left.length).includes(right)) quote = right;
+              break;
+            }
+          }
+        }
+      }
+      body.push(content);
+    }
+    finish();
+    return turns;
+  }
+
+  function removeLines(text, start, end) {
+    const from = start ? text.lastIndexOf('\n', start - 1) + 1 : 0;
+    const to = text.indexOf('\n', Math.max(start, end - 1));
+    if (to < 0) return text.slice(0, Math.max(0, from - 1));
+    return text.slice(0, from) + text.slice(to + 1);
+  }
+
+  const selected = draft => draft.turns.filter(t => t.keep && t.text.trim());
+  const heading = (turn,i,hide) => String(i+1).padStart(2,'0') + (!hide && turn.role ? ' · ' + turn.role : '');
+  // Keep an unfinished fence in one source from swallowing later handoff sections.
+  function sectionBody(text) {
+    const body = compact(text);
+    let open;
+    for (const line of body.split('\n')) {
+      if (!open) open = fenceStart(line);
+      else if (fenceEnd(line,open)) open = null;
+    }
+    return open ? body + '\n' + open : body;
+  }
+
+  function markdown(draft, labels) {
+    const blocks = ['# ' + (draft.title.trim() || labels.title)];
+    for (const name of ['decisions','tasks']) {
+      if (draft[name].trim()) blocks.push('## ' + labels[name], sectionBody(draft[name]));
+    }
+    blocks.push('## ' + labels.conversation);
+    selected(draft).forEach((turn,i) => {
+      blocks.push('### ' + heading(turn,i,draft.hide), sectionBody(turn.text));
+    });
+    return blocks.join('\n\n') + '\n';
+  }
+
+  // Recognize only a complete, canonical handoff. Other Markdown stays editable as input.
+  function readDraft(value, locales) {
+    const source = normalize(value);
+    for (const labels of locales) {
+      const chunks = source.replace(/\n$/, '').split('\n\n');
+      if (!/^# .+$/.test(chunks[0])) continue;
+      const draft = {title:chunks[0].slice(2), decisions:'', tasks:'', hide:false, turns:[]};
+      let pos = 1;
+      for (const name of ['decisions','tasks']) {
+        if (chunks[pos] !== '## ' + labels[name]) continue;
+        const start = ++pos;
+        while (pos < chunks.length && chunks[pos] !== '## ' + labels.conversation &&
+          !(name === 'decisions' && chunks[pos] === '## ' + labels.tasks)) pos++;
+        draft[name] = chunks.slice(start,pos).join('\n\n');
+      }
+      if (chunks[pos++] !== '## ' + labels.conversation) continue;
+      while (pos < chunks.length) {
+        const h = chunks[pos++].match(/^### (\d+)(?: · (.+))?$/);
+        if (!h || Number(h[1]) !== draft.turns.length + 1) break;
+        const start = pos;
+        let fence;
+        while (pos < chunks.length) {
+          if (!fence && /^### \d+(?: · .+)?$/.test(chunks[pos])) break;
+          for (const line of chunks[pos++].split('\n')) {
+            if (!fence) fence = fenceStart(line);
+            else if (fenceEnd(line,fence)) fence = null;
+          }
+        }
+        draft.turns.push({role:h[2] || '',text:chunks.slice(start,pos).join('\n\n'),keep:true});
+      }
+      if (draft.turns.length && markdown(draft,labels).trimEnd() === source.trimEnd()) return draft;
+    }
+    return {title:'',decisions:'',tasks:'',hide:false,turns:parse(source)};
+  }
+
+  function batch(values, locales) {
+    if (!values.length || values.some(x => !x.trim())) throw Error('emptyInput');
+    if (values.some(x => /[\0-\x08\x0b\x0c\x0e-\x1f]/.test(x))) throw Error('encoding');
+    if (values.length > 32 || values.reduce((n,x) => n + new TextEncoder().encode(x).length,0) > limit)
+      throw Error('tooLarge');
+    const docs = values.map(v => readDraft(v, locales));
+    if (docs.some(d => !d.turns.length)) throw Error('emptyInput');
+    if (docs.reduce((n,d) => n + d.turns.length,0) > 1000) throw Error('tooLarge');
+    if (docs.length === 1) return docs[0];
+    return {title:'',decisions:'',tasks:'',hide:false,turns:docs.flatMap(d => {
+      const prefix = [d.title, d.decisions, d.tasks].filter(Boolean).join('\n\n');
+      return prefix ? [{role:'',text:prefix,keep:true},...d.turns] : d.turns;
+    })};
+  }
+
+  // Only authored structural tags reach the preview. Links, images and raw HTML stay literal.
+  function inline(text) {
+    return escape(text).replace(/`([^`\n]+)`|\*\*([^*\n]+)\*\*/g,
+      (_,code,strong) => code !== undefined ? '<code>'+code+'</code>' : '<strong>'+strong+'</strong>');
+  }
+  const item = line => line.match(/^([ \t]*)([-+*]|\d+[.)])[ \t]+(.*)$/);
+  const indent = match => match[1].replaceAll('\t','    ').length;
+  function list(lines, start, depth) {
+    const first = item(lines[start]), base = indent(first);
+    const type = m => /\d/.test(m[2]) ? 'ol' : 'ul';
+    const tag = type(first);
+    let html = '<' + tag + '>', i = start;
+    while (i < lines.length) {
+      const m = item(lines[i]);
+      if (!m || indent(m) !== base || type(m) !== tag) break;
+      html += '<li>' + inline(m[3]);
+      i++;
+      while (i < lines.length && depth < 20) {
+        const child = item(lines[i]);
+        if (!child || indent(child) <= base) break;
+        const nested = list(lines,i,depth+1);
+        html += nested.html;
+        i = nested.next;
+      }
+      html += '</li>';
+    }
+    return {html:html+'</'+tag+'>', next:i};
+  }
+
+  function rich(text) {
+    const lines = normalize(text).split('\n'), output = [];
+    let i = 0, paragraph = [];
+    function flush() {
+      if (paragraph.length) output.push('<p>' + paragraph.map(inline).join('<br>') + '</p>');
+      paragraph = [];
+    }
+    while (i < lines.length) {
+      const line = lines[i], marker = fenceStart(line);
+      if (!line.trim()) { flush(); i++; }
+      else if (marker) {
+        flush();
+        const start = ++i;
+        while (i < lines.length && !fenceEnd(lines[i],marker)) i++;
+        output.push('<pre><code>'+escape(lines.slice(start,i).join('\n'))+'</code></pre>');
+        i++;
+      } else if (startsTable(lines,i)) {
+        flush();
+        const row = (s,tag) => '<tr>' + cells(s).map(c => '<'+tag+'>'+inline(c)+'</'+tag+'>').join('') + '</tr>';
+        output.push('<table><thead>'+row(line,'th')+'</thead><tbody>');
+        i += 2;
+        while (i < lines.length && lines[i].includes('|') && !fenceStart(lines[i])) output.push(row(lines[i++],'td'));
+        output.push('</tbody></table>');
+      } else if (item(line)) {
+        flush();
+        const group = list(lines,i,0);
+        output.push(group.html);
+        i = group.next;
+      } else if (/^>/.test(line)) {
+        flush();
+        const quote = [];
+        while (i < lines.length && lines[i].startsWith('>')) quote.push(inline(lines[i++].replace(/^> ?/,'')));
+        output.push('<blockquote>'+quote.join('<br>')+'</blockquote>');
+      } else { paragraph.push(line); i++; }
+    }
+    flush();
+    return output.join('');
+  }
+
+  function documentHTML(draft, labels) {
+    let html = '<h1>' + escape(draft.title.trim() || labels.title) + '</h1>';
+    for (const name of ['decisions','tasks']) {
+      if (draft[name].trim()) html += '<h2>'+escape(labels[name])+'</h2>'+rich(draft[name]);
+    }
+    html += '<h2>' + escape(labels.conversation) + '</h2>';
+    selected(draft).forEach((turn,i) => {
+      html += '<h3>'+escape(heading(turn,i,draft.hide))+'</h3>'+rich(turn.text);
+    });
+    return html;
+  }
+  return {limit, parse, removeLines, selected, markdown, readDraft, batch, rich, documentHTML};
+})();
+if (typeof module !== 'undefined') module.exports = Parcel;
+</script>
+<script>'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const locales = JSON.parse($('messages').textContent);
+  const preference = 'LXTurnParcel.lang';
+  let lang = 'en';
+  try { if (localStorage.getItem(preference) === 'zh-CN') lang = 'zh-CN'; } catch {}
+  const t = (key, values={}) => locales[lang][key].replace(/\{(\w+)\}/g,(_,k)=>values[k]);
+  const art = {
+    shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5z M8 12l3 3 5-6',
+    help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2q-2 1-2 3 M12 17v.2',
+    example:'M5 3h10l4 4v14H5z M14 3v5h5 M9 12h6 M9 16h4',
+    clear:'M3 6h18 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7',
+    paste:'M8 5H5v16h14V5h-3 M9 3h6v4H9z M9 12h6 M9 16h4',
+    open:'M3 18V5h7l2 3h8v3 M3 19l3-8h16l-3 8z',
+    edit:'m16 4 4 4 M4 16 17 3a1.5 1.5 0 0 1 2 0l2 2a1.5 1.5 0 0 1 0 2L8 20l-5 1z',
+    eye:'M2 12Q12-3 22 12 12 27 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+    code:'m7 7-5 5 5 5 M17 7l5 5-5 5 M14 4l-4 16',
+    done:'M21 11v1a9 9 0 1 1-6-8.5 M8 11l4 4 9-10',
+    next:'M9 6h12 M9 12h12 M9 18h12 M3 5h2v2H3z M3 11h2v2H3z M3 17h2v2H3z',
+    save:'M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5',
+    copy:'M9 8h11v13H9z M5 16H3V3h12v2',
+    human:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21c0-9 16-9 16 0',
+    agent:'M10 3q0 9 8 10-8 1-8 9-1-8-8-9 7-1 8-10z M19 2v6 M16 5h6'
+  };
+  const icon = key => '<svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="'+art[key]+'"/></svg>';
+  let draft, demo, edited, pending, activeTurn, timer, raw = false;
+  const fields = ['docTitle','decisions','tasks'];
+  const infoKeys = ['tooLarge','emptyInput','unsupported','encoding'];
+
+  function notice(key,error=false) {
+    clearTimeout(timer);
+    $('notice').hidden = !key;
+    if (!key) return;
+    $('notice').className = error ? 'error' : '';
+    $('notice').textContent = t(key);
+    timer = setTimeout(()=>{ $('notice').hidden = true; },error?8000:4000);
+  }
+  function sample() {
+    return {title:t('demoTitle'), decisions:t('demoDecisions'), tasks:t('demoTasks'),
+      hide:false, turns:Parcel.parse(t('demoText'))};
+  }
+  function sizeNotes() {
+    if (raw) return;
+    for (const id of fields) {
+      const field = $(id);
+      field.style.height = 'auto';
+      field.style.height = field.scrollHeight+2+'px';
+    }
+  }
+  function showFields() {
+    $('docTitle').value = draft.title;
+    $('decisions').value = draft.decisions;
+    $('tasks').value = draft.tasks;
+    $('hide').checked = draft.hide;
+    $('sample').hidden = !demo;
+    $('example').hidden = demo;
+    sizeNotes();
+  }
+  const md = () => Parcel.markdown(draft,locales[lang]);
+  function preview() {
+    const turns = Parcel.selected(draft);
+    const n = turns.length, total = draft.turns.length;
+    $('count').textContent = t('count',{n,total});
+    $('summary').textContent = t(n===1?'one':'summary',{n});
+    $('copy').disabled = $('save').disabled = !n;
+    $('all').disabled = $('hide').disabled = !total;
+    $('all').checked = !!total && n === total;
+    $('all').indeterminate = n > 0 && n < total;
+    if (raw) $('raw').textContent = n ? md() : t('none');
+    else {
+      const html = Parcel.documentHTML(draft,locales[lang]);
+      $('excerpts').innerHTML = n ? html.slice(html.lastIndexOf('</h2>')+5) : '';
+      if (!n) $('excerpts').textContent = t('none');
+    }
+  }
+  function view(source) {
+    raw = source;
+    $('formatted').hidden = raw;
+    $('raw').hidden = !raw;
+    $('preview').setAttribute('aria-pressed',String(!raw));
+    $('markdown').setAttribute('aria-pressed',String(raw));
+    $('desk').scrollTop = 0;
+    sizeNotes();
+    preview();
+  }
+  function edit(i) {
+    activeTurn = draft.turns[i];
+    $('speaker').value = activeTurn.role;
+    $('bodyText').value = activeTurn.text;
+    $('editError').hidden = true;
+    $('editor').showModal();
+    $('bodyText').focus();
+    $('bodyText').setSelectionRange(0,0);
+  }
+  function renderTurns() {
+    const list = $('turns'), scroll = list.scrollTop;
+    const fragment = document.createDocumentFragment();
+    if (!draft.turns.length) {
+      const empty = document.createElement('p');
+      empty.textContent = t('empty');
+      fragment.append(empty);
+    }
+    draft.turns.forEach((turn,i)=>{
+      const row = document.createElement('div');
+      row.className = 'turn';
+      const kind = /^(assistant|ai|bot|chatgpt|claude|gemini|copilot|助手|助理|机器人|回答|回复)$/i.test(turn.role) ? 'agent':'human';
+      row.innerHTML = '<input type="checkbox"><div class="turnInner"><div class="bar"><span class="role '+kind+'">'+
+        icon(kind)+'<b dir="auto"></b></span><span class="number"></span><button class="quiet edit">'+icon('edit')+
+        '</button></div><div class="body rich" dir="auto"></div></div>';
+      const cb = row.querySelector('input'), btn = row.querySelector('button');
+      cb.setAttribute('aria-label',t('keepN',{n:i+1}));
+      cb.checked = turn.keep;
+      cb.onchange = ()=> { turn.keep = cb.checked; preview(); };
+      btn.title = t('editN',{n:i+1});
+      btn.setAttribute('aria-label',btn.title);
+      btn.onclick = ()=>edit(i);
+      row.querySelector('b').textContent = turn.role || t('solo');
+      row.querySelector('.number').textContent = String(i+1).padStart(2,'0');
+      row.querySelector('.body').innerHTML = Parcel.rich(turn.text);
+      fragment.append(row);
+    });
+    list.replaceChildren(fragment);
+    list.scrollTop = scroll;
+    preview();
+  }
+  function load(value,isDemo=false) {
+    draft = value;
+    demo = isDemo;
+    edited = false;
+    showFields();
+    renderTurns();
+    $('turns').scrollTop = 0;
+    view(false);
+  }
+  function language(code) {
+    notice();
+    lang = code;
+    document.documentElement.lang = lang;
+    document.title = 'LXTurnParcel · '+t('subtitle');
+    $('en').setAttribute('aria-pressed',String(lang==='en'));
+    $('zh').setAttribute('aria-pressed',String(lang==='zh-CN'));
+    document.querySelectorAll('[data-t]').forEach(node=>{
+      node.textContent = t(node.dataset.t);
+      if (node.dataset.i) node.insertAdjacentHTML('afterbegin',icon(node.dataset.i));
+    });
+    document.querySelectorAll('[data-label]').forEach(node=>node.setAttribute('aria-label',t(node.dataset.label)));
+    document.querySelectorAll('[data-hint]').forEach(node=>{node.placeholder = t(node.dataset.hint);});
+    $('source').placeholder = t('exampleHint');
+    if (demo && !edited) {
+      const localized = sample();
+      localized.hide = draft.hide;
+      localized.turns.forEach((turn,i)=>{turn.keep = draft.turns[i].keep;});
+      draft = localized;
+    }
+    if (draft) { showFields(); renderTurns(); }
+  }
+  function remember(code) {
+    language(code);
+    try { localStorage.setItem(preference,code); } catch { notice('noPref'); }
+  }
+  function replace(action,clear=false) {
+    if (!clear && ((demo && !edited) || (!draft.turns.length && !edited))) return action();
+    pending = action;
+    $('prompt').textContent = t(clear?'clearTitle':'replaceTitle');
+    $('confirm').textContent = t(clear?'clear':'replace');
+    $('question').showModal();
+  }
+  function accept(value) {
+    replace(()=>{ load(value); notice('loaded'); });
+  }
+  $('confirm').onclick = ()=>{ const action = pending; pending = null; $('question').close(); action(); };
+  $('question').onclose = ()=>{ pending = null; };
+  document.querySelectorAll('[data-close]').forEach(b=>{ b.onclick = ()=>b.closest('dialog').close(); });
+  $('en').onclick = ()=>remember('en');
+  $('zh').onclick = ()=>remember('zh-CN');
+  $('help').onclick = ()=>$('guide').showModal();
+  $('clear').onclick = ()=>replace(()=>load(Parcel.readDraft('',[])),true);
+  $('example').onclick = ()=>replace(()=>load(sample(),true));
+  $('paste').onclick = ()=>{
+    $('pasteError').hidden = true;
+    $('paster').showModal();
+    $('source').focus();
+  };
+  $('paster').onclose = ()=>{ $('source').value = ''; };
+  $('useText').onclick = ()=>{
+    try {
+      const value = Parcel.batch([$('source').value],Object.values(locales));
+      $('paster').close();
+      accept(value);
+    } catch(e) {
+      $('pasteError').hidden = false;
+      $('pasteError').textContent = t(infoKeys.includes(e.message)?e.message:'encoding');
+    }
+  };
+  $('open').onclick = ()=>$('files').click();
+  $('files').onchange = async ()=>{
+    const files = Array.from($('files').files);
+    $('files').value = '';
+    if (!files.length) return;
+    notice('reading');
+    $('open').disabled = true;
+    try {
+      if (files.length > 32 || files.reduce((n,f)=>n+f.size,0)>Parcel.limit) throw Error('tooLarge');
+      if (files.some(f=>!/\.(txt|md|markdown)$/i.test(f.name))) throw Error('unsupported');
+      const values = await Promise.all(files.map(async f=>new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())));
+      const result = Parcel.batch(values,Object.values(locales));
+      notice();
+      accept(result);
+    } catch(e) { notice(infoKeys.includes(e.message)?e.message:'encoding',true); }
+    finally { $('open').disabled = false; }
+  };
+  $('remove').onclick = ()=>{
+    const field = $('bodyText');
+    const pos = field.selectionStart;
+    field.value = Parcel.removeLines(field.value,pos,field.selectionEnd);
+    field.focus();
+    field.setSelectionRange(pos,pos);
+  };
+  $('apply').onclick = ()=>{
+    if (!$('bodyText').value.trim()) {
+      $('editError').textContent = t('badEdit');
+      $('editError').hidden = false;
+      return;
+    }
+    activeTurn.role = $('speaker').value.trim();
+    activeTurn.text = $('bodyText').value;
+    edited = true;
+    const index = draft.turns.indexOf(activeTurn);
+    $('editor').close();
+    renderTurns();
+    $('turns').querySelectorAll('button')[index].focus({preventScroll:true});
+  };
+  $('editor').onclose = ()=>{ activeTurn = null; $('bodyText').value = $('speaker').value = ''; };
+  $('all').onchange = ()=>{
+    draft.turns.forEach(turn=>{turn.keep = $('all').checked;});
+    renderTurns();
+  };
+  $('hide').onchange = ()=>{draft.hide = $('hide').checked; preview();};
+  for (const id of fields) {
+    $(id).oninput = ()=>{
+      if (id === 'docTitle') $(id).value = $(id).value.replace(/\n/g,' ');
+      draft[id==='docTitle'?'title':id] = $(id).value;
+      edited = true;
+      sizeNotes();
+    };
+  }
+  $('editNotes').onclick = ()=>{
+    view(false);
+    $('decisions').focus({preventScroll:true});
+    $('decisions').select();
+  };
+  $('preview').onclick = ()=>view(false);
+  $('markdown').onclick = ()=>view(true);
+  $('save').onclick = ()=>{
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([md()],{type:'text/markdown;charset=utf-8'}));
+    link.download = 'handoff.md';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    notice('saved');
+  };
+  function selectText() {
+    $('selection').focus();
+    const range = document.createRange();
+    range.selectNodeContents($('selection'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+  $('reselect').onclick = selectText;
+  $('manual').onclose = ()=>{ $('selection').replaceChildren(); };
+  $('copy').onclick = async ()=>{
+    const html = Parcel.documentHTML(draft,locales[lang]);
+    try {
+      const plain = md();
+      await navigator.clipboard.write([new ClipboardItem({
+        'text/html':new Blob([html],{type:'text/html'}),
+        'text/plain':new Blob([plain],{type:'text/plain'})
+      })]);
+      notice('copied');
+    } catch {
+      $('selection').innerHTML = html;
+      $('manual').showModal();
+      selectText();
+    }
+  };
+  window.addEventListener('resize',sizeNotes);
+  document.addEventListener('click',e=>{
+    if (e.target.closest('button,input') && !e.target.closest('dialog')) notice();
+  },true);
+  language(lang);
+  document.body.hidden = false;
+  load(sample(),true);
+})();
+</script>
+</body>
+</html>

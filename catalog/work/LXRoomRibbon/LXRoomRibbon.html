@@ -1,0 +1,1007 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXRoomRibbon</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwYjQwMzYiLz4KICA8cGF0aCBkPSJNMTMgMTRoMjZhNSA1IDAgMCAxIDUgNXY1SDEzem0wIDI2aDE1djEwSDEzeiIgZmlsbD0iI2I5ZjZkMiIvPgogIDxwYXRoIGQ9Ik0yNCAyN2gyN3YxMEgyNHptOCAxM2gxOXY1YTUgNSAwIDAgMS01IDVIMzJ6IiBmaWxsPSIjNjZkOWFlIi8+CiAgPHBhdGggZD0iTTMzIDExaDR2NDJoLTR6IiBmaWxsPSIjZmZjMjgzIi8+Cjwvc3ZnPg==">
+<style>*{box-sizing:border-box}
+:root{
+  --ink:#112f29;--slate:#526961;--rule:#c8d6cf;--paper:#f4f7f4;--green:#0c5946;
+  --deep:#103d34;--mint:#9ce4c3;--orange:#ffb072;--line:#396057;
+  --gutter:clamp(22px,4vw,74px);
+  font:15px/1.45 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums;
+  accent-color:var(--green);scroll-padding-top:84px;scrollbar-color:#7c9b90 #e9efeb
+}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+::selection{background:#ffda9c;color:#16352f}
+svg,i{display:block;flex:none}
+button,input,select{font:inherit;color:inherit;background:white;border:1px solid #b9cbc1;border-radius:8px;
+  padding:8px 13px;min-height:40px;font-size:14px;max-width:100%;caret-color:var(--green)}
+button,select,input[type=checkbox]{cursor:pointer}
+button{font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover:not(:disabled){background:#e0eee7;border-color:#92afa1}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #226acf;outline-offset:3px}
+.primary{background:var(--green);border-color:var(--green);color:white}
+.primary:hover:not(:disabled){background:#093d30;border-color:#093d30}
+.wrap{max-width:1620px;margin:auto;padding:0 var(--gutter)}
+header{background:#fff;position:sticky;top:0;z-index:4;border-bottom:1px solid #dae3dc}
+.top,.brand,.offline,.switch,.intro,.actions,.controls,.boardTop,.legend,.dayPicker,.pager,.lensTop,
+.boardFoot,.boardFoot span,.name,.meeting,.detailTop,#tabs,footer,.pages,#verify label,h2,h3{
+  display:flex;align-items:center
+}
+.top{height:70px;gap:22px}
+.brand{font-weight:720;font-size:20px;gap:11px;letter-spacing:-.65px}
+.offline{gap:7px;color:var(--slate);font-size:13px;border-left:1px solid var(--rule);padding-left:21px}
+.offline svg{width:16px}
+.plain{background:none;border:0;padding:6px;margin-left:auto}
+.switch{border-radius:9px;padding:3px;background:#eef3f0;border:1px solid #d9e4dd}
+.switch button{background:transparent;border:0;padding:5px 13px;font-size:13px;min-height:30px;border-radius:6px}
+.switch [aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 3px #0b30252e}
+.intro,.boardTop,.lensTop,.boardFoot,.detailTop,footer,.meeting{justify-content:space-between;gap:12px}
+.intro{margin:27px 0 21px;flex-wrap:wrap}
+h1{font-size:34px;font-weight:680;letter-spacing:-1.1px;line-height:1.25}
+h2{font-size:18px;letter-spacing:-.35px;line-height:1.32;gap:9px;font-weight:650}
+#summary{margin-top:7px;color:var(--slate);font-size:13px}
+#summary strong{color:var(--green);margin-right:6px}
+#summary span{display:inline-block;margin-left:10px;border-left:1px solid var(--rule);padding-left:12px}
+.actions,.pager,.pages{gap:9px}
+.actions button{padding:10px 17px}
+.controls{gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.controls label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--slate);flex:1 0 145px;min-width:0}
+.controls label:has(select#zone),.controls label:has(select#source){flex:1.4 1 210px;min-width:200px}
+select,input{font-weight:500;color:var(--ink);min-width:0;width:100%;height:41px}
+#verify{margin:0 0 16px;color:var(--slate);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 12px}
+#verify label{font-weight:600;gap:8px;cursor:pointer;color:var(--ink)}
+#coverage{width:18px;height:18px;min-height:18px;flex:none;margin:0}
+#message:not(:empty),#problems{padding:11px 14px;background:#fff0db;color:#793302;border-left:3px solid #ae4a0c;margin-bottom:16px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(318px,26vw,392px);gap:18px;align-items:stretch}
+.board{background:var(--deep);color:white;border-radius:16px;padding:21px 26px 0;min-width:0;--indent:clamp(114px,10vw,160px)}
+.boardTop{flex-wrap:wrap;margin-bottom:22px}
+.dayPicker{gap:12px}
+.dayPicker button,.pager button{padding:0;width:30px;min-height:30px;height:30px;border-radius:7px}
+.dayPicker button{color:#e1f4ea;background:#265247;border:1px solid #537269}
+.dayPicker button:hover:not(:disabled){background:#43695f}
+.board :focus-visible{outline-color:#ffd3a4}
+.legend{font-size:13px;gap:16px;color:#e1eee6}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend span:before{content:"";width:14px;height:10px;border-radius:3px;background:var(--mint)}
+.legend span:nth-child(2):before,.bar.clash,.mini i{
+  background:repeating-linear-gradient(120deg,#ffb67b 0 5px,#f39554 5px 8px)}
+.legend span:last-child:before{border:1px dashed #c0dcd0;background:none}
+.axis,.lane{display:grid;grid-template-columns:var(--indent) 1fr;align-items:stretch}
+.axis{font-size:12px;color:#c2dcd0;height:29px;font-weight:500}
+.ticks,.track{position:relative;min-width:0}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}
+.ticks .last{right:0;transform:none}
+.lane{min-height:70px;border-top:1px solid var(--line)}
+.lane.current{background:#194e42;margin:0 -12px;padding:0 12px;border-radius:7px}
+.name{gap:10px;padding:11px 9px 11px 0;overflow-wrap:anywhere;min-width:0}
+.name svg{color:#a6d5bf;width:17px}
+.name strong{font-size:15px;font-weight:600}
+.name small{display:block;font-size:12px;color:#c0d9cf;margin-top:2px}
+.track{border-right:1px solid var(--line)}
+.track>i{position:absolute;inset-block:0;width:1px;background:#295448}
+.track>i.major{background:var(--line)}
+.bar{position:absolute;inset-block:0;margin-block:auto;height:35px;min-height:0;padding:0;min-width:1px;
+  border:0;border-radius:6px;background:var(--mint);color:#133f32;display:flex;align-items:center;
+  justify-content:center;font-size:12px;font-weight:620;box-shadow:inset 0 0 0 1px #103d345e}
+.bar span{white-space:nowrap;flex:none}
+.bar.booked{cursor:help;overflow:hidden}
+.bar.clash{color:#472308;z-index:1;font-size:16px}
+.bar.clash:hover:not(:disabled){background:#ffd59a}
+.bar.clash[aria-pressed=true]{height:43px;outline:2px solid #ffdbac;outline-offset:2px}
+.bar.clash:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.boardFoot{border-top:1px solid var(--line);height:54px;font-size:13px;color:#d4e9de}
+.boardFoot span{gap:8px}
+.boardFoot svg{width:16px}
+aside{min-width:0;padding:21px 22px;background:white;border:1px solid var(--rule);border-radius:16px;overflow-wrap:anywhere}
+.lensTop{border-bottom:1px solid #dce6e0;padding-bottom:17px;flex-wrap:wrap}
+.lensTop h2 svg{width:22px;height:22px;color:var(--green)}
+.pager{gap:7px;font-size:13px}
+.pager button{border-color:#d0ded7}
+#lens h3{font-weight:620;font-size:17px;margin:21px 0 5px;gap:7px}
+#lens p,.empty{color:var(--slate);margin-top:10px}
+.bigTime{font-size:clamp(25px,2.2vw,35px);font-weight:620;letter-spacing:-.8px;line-height:1.28}
+.overlap{color:#974015;font-weight:650;font-size:14px;margin:5px 0 0}
+.zoom{margin:22px 0 18px;padding:14px 0;display:grid;gap:9px;background:repeating-linear-gradient(90deg,#e4ece6 0 1px,transparent 1px 10%);border-right:1px solid #e4ece6}
+.mini{height:19px;position:relative}
+.mini span,.mini i{position:absolute;inset-block:0;border-radius:5px}
+.mini span{background:#21725b}
+.mini i{inset-block:-4.5px;border-radius:0}
+.meeting{padding:11px 0;border-bottom:1px solid #dde6e0;flex-wrap:wrap;gap:4px}
+.meeting strong{font-weight:600;font-size:14px}
+.meeting span,.sourceLine{color:var(--slate);font-size:13px}
+.sourceLine{margin-top:19px;line-height:1.65}
+.details{margin:29px 0 10px}
+.detailTop{margin-bottom:14px;flex-wrap:wrap}
+.detailTop h2{font-size:21px}
+#tabs{gap:5px;flex-wrap:wrap}
+#tabs button{padding:6px 12px;border-color:transparent;background:transparent;color:#466358;min-height:36px;border-radius:7px}
+#tabs span{font-size:12px}
+#tabs [aria-pressed=true],#tabs button:hover{background:#deebe4;color:#0a503e}
+#rows{background:white;border:1px solid var(--rule);border-radius:12px}
+table{width:100%;border-spacing:0;text-align:left;table-layout:fixed;font-size:14px}
+th,td{padding:11px 17px;overflow-wrap:anywhere}
+th{font-size:13px;color:var(--slate);font-weight:600}
+td{border-top:1px solid #dee6e0}
+td:first-child{font-weight:600}
+td:last-child:has(button),th:last-child:has(button){text-align:right}
+table:has(button) th:last-child{text-align:right;width:128px}
+table:has(button) th:nth-last-child(2){width:25%}
+.focused{background:#f0f7f2}
+.link{padding:3px 6px;min-height:30px;gap:4px;border:0;background:none;color:var(--green);font-size:13px}
+.link svg{width:14px}
+.empty,.pages{padding:16px;justify-content:center}
+footer{font-size:13px;color:var(--slate);margin:23px 0 32px}
+dialog{border:1px solid var(--rule);border-radius:14px;color:var(--ink);max-width:min(560px,90vw);max-height:85vh;padding:28px}
+dialog::backdrop{background:#0a2d268c}
+dialog p,dialog form{margin-top:16px}
+@media(max-width:1180px){
+  :root{--gutter:24px}
+  .board{padding-inline:20px}
+  .legend{gap:10px}
+  .name{gap:6px}
+  .workspace{gap:12px}
+  aside{padding-inline:17px}
+  th,td{padding-inline:10px}
+  #summary span{display:block;border:0;padding:0;margin:4px 0 0}
+  .controls{gap:10px}
+  .actions button{padding-inline:12px}
+}
+@media(max-width:1030px){
+  .ticks span:nth-child(even):not(.last){display:none}
+  .boardTop{margin-bottom:14px}
+  .controls label:has(select#zone),.controls label:has(select#source){min-width:190px}
+  .top{gap:12px}
+}
+@media(max-width:929px){
+  :root{--gutter:18px}
+  .workspace{display:block}
+  aside{margin-top:14px;padding:16px 21px}
+  .lensTop{padding-bottom:10px}
+  .lane{min-height:60px}
+  .offline{display:none}
+  .top{height:60px}
+  .intro{margin:18px 0 14px;gap:14px}
+  h1{font-size:28px}
+  .details{margin-top:20px}
+  .actions button{font-size:13px;padding:8px 11px}
+  .controls label{flex:1 0 138px}
+  #tabs button{padding-inline:8px}
+  .ticks span:nth-child(even):not(.last){display:block}
+  th,td{padding:9px 6px;font-size:13px}
+  table:has(button) th:last-child{width:100px}
+  .axis,.lane{grid-template-columns:106px 1fr}
+  .name svg{display:none}
+  .legend{font-size:12px}
+  .board{padding-inline:16px}
+  .intro:has(#sample:not([hidden])) .actions{width:100%}
+  .top,.actions{flex-wrap:wrap}
+  .brand{font-size:18px}
+  .switch button{padding-inline:9px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwYjQwMzYiLz4KICA8cGF0aCBkPSJNMTMgMTRoMjZhNSA1IDAgMCAxIDUgNXY1SDEzem0wIDI2aDE1djEwSDEzeiIgZmlsbD0iI2I5ZjZkMiIvPgogIDxwYXRoIGQ9Ik0yNCAyN2gyN3YxMEgyNHptOCAxM2gxOXY1YTUgNSAwIDAgMS01IDVIMzJ6IiBmaWxsPSIjNjZkOWFlIi8+CiAgPHBhdGggZD0iTTMzIDExaDR2NDJoLTR6IiBmaWxsPSIjZmZjMjgzIi8+Cjwvc3ZnPg==" width="36" height="36" alt="">LXRoomRibbon</div>
+  <span class="offline"><i data-icon="lock"></i><span data-i="offline"></span></span>
+  <button id="help" class="plain"><i data-icon="help"></i><span data-i="help"></span></button>
+  <div class="switch"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap" aria-busy="false">
+  <div class="intro">
+    <div><h1 data-i="headline"></h1><div id="summary"></div></div>
+    <div class="actions">
+      <input id="files" hidden type="file" multiple accept=".ics,text/calendar">
+      <button id="sample" hidden><i data-icon="reset"></i><span data-i="sample"></span></button>
+      <button id="export"><i data-icon="save"></i><span data-i="export"></span></button>
+      <button id="load" class="primary"><i data-icon="add"></i><span data-i="load"></span></button>
+    </div>
+  </div>
+  <div class="controls">
+    <label><span data-i="from"></span><input type="date" id="from" min="1900-01-01" max="2100-12-31"></label>
+    <label><span data-i="to"></span><input type="date" id="to" min="1900-01-01" max="2100-12-31"></label>
+    <label><span data-i="zone"></span><select id="zone"></select></label>
+    <label><span data-i="hours"></span><select id="hours"><option value="8">08:00 – 18:00</option><option value="7">07:00 – 21:00</option><option value="0">00:00 – 24:00</option></select></label>
+    <label id="sourceWrap" hidden><span data-i="source"></span><select id="source"></select></label>
+  </div>
+  <div id="verify" hidden>
+    <label><input type="checkbox" id="coverage"><span data-i="confirm"></span></label>
+    <span data-i="condition"></span>
+  </div>
+  <div id="message" role="status"></div>
+  <div id="problems" role="alert" hidden></div>
+  <div id="work">
+    <div class="workspace">
+      <section class="board" aria-labelledby="viewDate">
+        <div class="boardTop">
+          <div class="dayPicker">
+            <button id="prevDay" data-label="prevDay"><i data-icon="back"></i></button>
+            <h2 id="viewDate"></h2>
+            <button id="nextDay" data-label="nextDay"><i data-icon="next"></i></button>
+          </div>
+          <div class="legend"><span data-i="busy"></span><span data-i="conflict"></span><span id="gapLegend"></span></div>
+        </div>
+        <div id="grid"></div>
+        <div class="boardFoot" id="boardFoot"></div>
+      </section>
+      <aside aria-labelledby="inspect">
+        <div class="lensTop"><h2 id="inspect"><i data-icon="lens"></i><span data-i="lens"></span></h2>
+          <div class="pager">
+            <button id="prevConflict" data-label="prevConflict"><i data-icon="back"></i></button>
+            <span id="counter"></span>
+            <button id="nextConflict" data-label="nextConflict"><i data-icon="next"></i></button>
+          </div>
+        </div>
+        <div id="lens" aria-live="polite"></div>
+      </aside>
+    </div>
+    <section class="details" aria-labelledby="detailsTitle">
+      <div class="detailTop">
+        <h2 id="detailsTitle" data-i="details"></h2>
+        <div id="tabs"></div>
+      </div>
+      <div id="rows"></div>
+    </section>
+  </div>
+  <footer><span data-i="notice"></span><span>LXRoomRibbon 0.1.0</span></footer>
+</main>
+<dialog aria-labelledby="guide">
+  <h2 id="guide" data-i="help"></h2>
+  <p data-i="guide1"></p><p data-i="guide2"></p><p data-i="guide3"></p><p data-i="guide4"></p>
+  <form method="dialog"><button class="primary" data-i="close"></button></form>
+</dialog>
+<script>'use strict'
+// A civil value stores local clock fields on a UTC scale, without applying an offset.
+const DAY = 86400000
+const HOUR = 3600000
+const formatters = new Map()
+function check(ok, code = 'invalid') {
+  if (!ok) throw new Error(code)
+}
+function asLocal(ms, zone) {
+  if (zone === 'UTC') return ms
+  if (!formatters.has(zone)) {
+    try {
+      if (formatters.size > 128) formatters.clear()
+      formatters.set(zone, new Intl.DateTimeFormat('en-GB', {
+        timeZone: zone, year:'numeric', month:'2-digit', day:'2-digit',
+        hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'
+      }))
+    } catch { throw new Error('zone') }
+  }
+  const parts = {}
+  for (const p of formatters.get(zone).formatToParts(ms)) parts[p.type] = Number(p.value)
+  return Date.UTC(parts.year,parts.month-1,parts.day,parts.hour,parts.minute,parts.second)
+}
+function wall(civil, zone) {
+  if (zone === 'UTC') return civil
+  // Test both sides of an offset change. Do not guess a missing or repeated hour.
+  const offsets = new Set([civil-DAY,civil+DAY].map(t => asLocal(t,zone)-t))
+  const possible = [...offsets].map(n => civil-n).filter(t => asLocal(t,zone) === civil)
+  check(possible.length === 1,'zone')
+  return possible[0]
+}
+function parseDate(prop, fallback) {
+  check(prop && !prop.range)
+  const m = /^(\d{4})(\d\d)(\d\d)(?:T(\d\d)(\d\d)(\d\d)(Z)?)?$/.exec(prop.v)
+  check(m && +m[1] >= 1000)
+  const dateOnly = !m[4]
+  check(!prop.value || prop.value === (dateOnly ? 'DATE' : 'DATE-TIME'))
+  check(!prop.tzid || !(m[7] || dateOnly),'zone')
+  const local = Date.UTC(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0))
+  const normalized = new Date(local).toISOString().replace(/[-:]/g,'').slice(0,dateOnly?8:15)
+  check(normalized === prop.v.replace(/Z$/,''))
+  const zone = m[7] ? 'UTC' : (prop.tzid || fallback)
+  return {local,zone,dateOnly,ms:wall(local,zone)}
+}
+function unescapeText(s) {
+  return s.replace(/\\([\\,;nN])/g,(_,ch)=> /[nN]/.test(ch)?'\n':ch)
+}
+function read(text, warn) {
+  const entries = []
+  const calendar = {entries}
+  const stack = []
+  let event, closed = false
+  const lines = text.replace(/^\uFEFF/,'').replace(/\r\n?|\n/g,'\n').replace(/\n[ \t]/g,'').split('\n')
+  for (const line of lines) {
+    if (!line.trim()) continue
+    const match = /^((?:[^":]|"[^"]*")+):(.*)$/.exec(line)
+    if (!match) { warn('invalid'); continue }
+    const [name,...params] = match[1].split(';')
+    const key = name.toUpperCase()
+    const v = match[2]
+    const type = v.toUpperCase()
+    const parent = stack.at(-1)
+    if (key === 'BEGIN') {
+      if (!parent && (type !== 'VCALENDAR' || closed)) warn('invalid')
+      if (parent === 'VCALENDAR' && !['VEVENT','VTIMEZONE'].includes(type)) warn('unsupported')
+      if (parent === 'VEVENT' && type !== 'VALARM') warn('unsupported')
+      if (type === 'VEVENT') {
+        if (parent !== 'VCALENDAR') warn('invalid')
+        event = Object.create(null)
+      }
+      if (type === 'VTIMEZONE') calendar.embedded = true
+      stack.push(type)
+      continue
+    }
+    if (key === 'END') {
+      if (stack.pop() !== type) warn('invalid')
+      if (type === 'VEVENT' && event) entries.push(event)
+      if (type === 'VCALENDAR') closed = true
+      continue
+    }
+    if (!parent) warn('invalid')
+    if (parent === 'VCALENDAR') {
+      if (key === 'METHOD') {
+        // A cancellation message alone cannot establish room coverage.
+        if (type !== 'PUBLISH') warn('unsupported')
+        if ('cancel' in calendar) warn('invalid')
+        calendar.cancel = type === 'CANCEL'
+      }
+      if (key === 'X-WR-CALNAME') calendar.name = unescapeText(v)
+      if (key === 'X-WR-TIMEZONE') calendar.zone = v
+    }
+    if (parent !== 'VEVENT' || !event) continue
+    if (['EXRULE','X-MICROSOFT-RRULE'].includes(key)) warn('unsupported')
+    if (!/^(UID|DTSTART|DTEND|DURATION|DTSTAMP|SUMMARY|STATUS|TRANSP|RECURRENCE-ID|RRULE|SEQUENCE|EXDATE|RDATE)$/.test(key)) continue
+    if (!v && key!=='SUMMARY') warn('invalid')
+    if (v.length>4096 && ['SUMMARY','UID'].includes(key)) { warn('limit'); continue }
+    const prop = {v}
+    for (const param of params) {
+      const [k,value] = param.split('=')
+      const p = k.toLowerCase()
+      if (['tzid','value','range'].includes(p)) {
+        if (!value || prop[p]) warn('invalid')
+        prop[p] = (value || '').replace(/^"|"$/g,'')
+      }
+    }
+    if (key === 'EXDATE' || key === 'RDATE') {
+      for (const val of v.split(',')) (event[key] ??= []).push({...prop,v:val})
+    } else {
+      if (event[key]) warn('invalid')
+      event[key] = prop
+    }
+  }
+  if (stack.length || !closed) warn('invalid')
+  if (!entries.length) warn('empty')
+  return calendar
+}
+
+function duration(event, start, zone) {
+  if (event.DTEND) {
+    check(!event.DURATION)
+    const end = parseDate(event.DTEND,zone)
+    check(end.dateOnly === start.dateOnly && end.ms > start.ms)
+    if (!start.dateOnly) return {days:0,exact:end.ms-start.ms}
+    return {days:(end.local-start.local)/DAY,exact:0}
+  }
+  if (start.dateOnly && !event.DURATION) return {days:1,exact:0}
+  const m = /^\+?P(?:(\d+)W|(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?)$/.exec(event.DURATION?.v || '')
+  check(m && !event.DURATION.v.endsWith('T'),'duration')
+  const days = +(m[1]||0)*7 + +(m[2]||0)
+  const exact = (+(m[3]||0)*3600 + +(m[4]||0)*60 + +(m[5]||0))*1000
+  check((days || exact) && !(exact && start.dateOnly) && Number.isSafeInteger(days*DAY+exact),'duration')
+  return {days,exact}
+}
+const weekdays = ['SU','MO','TU','WE','TH','FR','SA']
+function* repeat(value, first, limit, tick) {
+  const r = Object.create(null)
+  for (const pair of value.toUpperCase().split(';')) {
+    const [key,v,extra] = pair.split('=')
+    check(!r[key] && v && extra === undefined &&
+      ['FREQ','INTERVAL','COUNT','UNTIL','BYDAY','WKST','BYMONTHDAY'].includes(key),'unsupported')
+    r[key] = v
+  }
+  const freq = r.FREQ
+  check(['DAILY','WEEKLY','MONTHLY','YEARLY'].includes(freq),'unsupported')
+  check(!r.BYDAY || ['WEEKLY','DAILY'].includes(freq),'unsupported')
+  check(!r.BYMONTHDAY || (freq === 'MONTHLY' && /^(?:[1-9]|[12]\d|3[01])$/.test(r.BYMONTHDAY)),'unsupported')
+  check(!r.COUNT || !r.UNTIL)
+  for (const n of [r.INTERVAL,r.COUNT]) check(!n || (/^[1-9]\d*$/.test(n) && Number.isSafeInteger(+n)))
+  const interval = +(r.INTERVAL || 1)
+  const until = r.UNTIL ? parseDate({v:r.UNTIL},first.zone) : null
+  check(!until || (until.dateOnly === first.dateOnly && until.ms >= first.ms))
+  const origin = new Date(first.local)
+  const days = (r.BYDAY || weekdays[origin.getUTCDay()]).split(',').map(x=>weekdays.indexOf(x))
+  const wk = weekdays.indexOf(r.WKST || 'MO')
+  check(!days.includes(-1) && wk >= 0 && days.includes(origin.getUTCDay()),'unsupported')
+  check(!r.BYMONTHDAY || +r.BYMONTHDAY === origin.getUTCDate(),'unsupported')
+  const shift = (origin.getUTCDay()+7-wk)%7
+  let count = 0
+  for (let i=0;;i++) {
+    tick()
+    const date = new Date(first.local)
+    if (freq === 'MONTHLY' || freq === 'YEARLY') {
+      date.setUTCMonth(origin.getUTCMonth()+i*interval*(freq === 'YEARLY'?12:1))
+      if (date.getUTCDate() !== origin.getUTCDate() && Number.isFinite(+date)) continue
+    } else date.setUTCDate(origin.getUTCDate()+i*(freq==='DAILY'?interval:1))
+    if (!Number.isFinite(+date) || +date > limit+DAY || (until && +date > until.ms+DAY)) break
+    if (freq === 'WEEKLY' && (Math.floor((i+shift)/7)%interval || !days.includes(date.getUTCDay()))) continue
+    if (freq === 'DAILY' && r.BYDAY && !days.includes(date.getUTCDay())) continue
+    const ms = wall(+date,first.zone)
+    if ((until && ms > until.ms) || ms >= limit) break
+    yield {...first,ms,local:+date}
+    if (++count === +r.COUNT) break
+  }
+}
+
+function analyze(text, lo, hi, fallback) {
+  const issues = new Set()
+  const warn = code => issues.add(code)
+  const calendar = read(text,warn)
+  const zone = calendar.zone || fallback
+  if (calendar.embedded && calendar.entries.some(e=>
+    [e.DTSTART,e.DTEND,e['RECURRENCE-ID'],...(e.EXDATE||[]),...(e.RDATE||[])]
+      .some(p=>p && !p.v.endsWith('Z') && (p.tzid || zone)!=='UTC'))) warn('embedded')
+  const room = {name:calendar.name,zone,events:[],stamp:null,embedded:!!calendar.embedded}
+  const groups = new Map()
+  let budget = 45000
+  const tick = () => check(--budget >= 0,'limit')
+  function attempt(work) {
+    try { work() } catch (error) {
+      warn(['invalid','zone','unsupported','duration','limit'].includes(error.message)?error.message:'invalid')
+    }
+  }
+  for (const event of calendar.entries) {
+    if (budget < 0) break
+    attempt(()=>{
+      tick()
+      const uid = event.UID?.v
+      check(uid?.trim())
+      const seq = event.SEQUENCE?.v || '0'
+      check(/^\d+$/.test(seq) && Number.isSafeInteger(+seq))
+      if (event.DTSTAMP) check(event.DTSTAMP.v.endsWith('Z'))
+      const stamp = event.DTSTAMP ? parseDate(event.DTSTAMP,'UTC').ms : -Infinity
+      if (event.DTSTAMP) room.stamp = Math.max(room.stamp ?? -Infinity,stamp)
+      const status = event.STATUS?.v.toUpperCase() || 'CONFIRMED'
+      const transparency = event.TRANSP?.v.toUpperCase() || 'OPAQUE'
+      check(['CONFIRMED','TENTATIVE','CANCELLED'].includes(status))
+      check(['OPAQUE','TRANSPARENT'].includes(transparency))
+      const cancelled = calendar.cancel || status === 'CANCELLED'
+      const key = event['RECURRENCE-ID'] ? parseDate(event['RECURRENCE-ID'],zone).ms : 'series'
+      if (!groups.has(uid)) groups.set(uid,new Map())
+      const revisions = groups.get(uid)
+      const old = revisions.get(key)
+      if (old && (old.seq > +seq || (old.seq === +seq && old.stamp > stamp))) return
+      if (old && old.seq === +seq && old.stamp === stamp) {
+        if (old.cancelled) return
+        if (!cancelled && JSON.stringify(event)!==JSON.stringify(old.event)) warn('duplicate')
+      }
+      revisions.set(key,{seq:+seq,stamp,event,cancelled,skip:cancelled || transparency === 'TRANSPARENT'})
+    })
+  }
+
+  for (const versions of groups.values()) {
+    if (budget < 0) break
+    const master = versions.get('series')
+    if (!master) warn('detached')
+    if (master?.cancelled) continue
+    for (const [key,entry] of versions) {
+      if (entry.skip) continue
+      attempt(()=>{
+        tick()
+        const e = entry.event
+        const first = parseDate(e.DTSTART,zone)
+        const span = duration(e,first,zone)
+        const title = unescapeText(e.SUMMARY?.v || master?.event.SUMMARY?.v || '')
+        const recurring = !!(e.RRULE || e.RDATE || e.EXDATE)
+        if (e.EXDATE && !e.RRULE && !e.RDATE) warn('invalid')
+        check(key === 'series' || !recurring,'unsupported')
+        const blocked = new Set()
+        for (const p of e.EXDATE || []) {
+          if (!first.dateOnly && (e.DTSTART.tzid || e.DTSTART.v.endsWith('Z')) &&
+              !p.tzid && !p.v.endsWith('Z')) warn('zone')
+          const ex = parseDate(p,zone)
+          check(ex.dateOnly === first.dateOnly)
+          blocked.add(ex.ms)
+        }
+        function add(date) {
+          if (blocked.has(date.ms) || (key === 'series' && versions.has(date.ms))) return
+          blocked.add(date.ms)
+          const a = date.ms
+          const b = (span.days ? wall(date.local+span.days*DAY,date.zone) : a) + span.exact
+          check(b > a && Number.isFinite(new Date(b).getTime()))
+          if (a < hi && b > lo) {
+            check(room.events.length < 4000,'limit')
+            room.events.push({a,b,title})
+          }
+        }
+        add(first)
+        for (const p of e.RDATE || []) {
+          tick()
+          const extra = parseDate(p,zone)
+          check(extra.dateOnly === first.dateOnly)
+          add(extra)
+        }
+        if (e.RRULE) {
+          for (const date of repeat(e.RRULE.v,first,hi,tick)) add(date)
+        }
+      })
+    }
+  }
+  room.events.sort((x,y)=>x.a-y.a || x.b-y.b)
+  room.issues = [...issues]
+  return room
+}
+
+// Sweep endpoints grouped by instant. Each segment has one exact active set.
+function slice(room,lo,hi,confirmed) {
+  const points = new Map([[lo,[]],[hi,[]]])
+  const items = room.events.filter(x=>x.a<hi && x.b>lo)
+  for (const item of items) {
+    for (const t of [Math.max(item.a,lo),Math.min(item.b,hi)]) {
+      if (!points.has(t)) points.set(t,[])
+      points.get(t).push(item)
+    }
+  }
+  const active = new Set()
+  const gaps = [], conflicts = [], blocks = []
+  let a = lo
+  for (const b of [...points.keys()].sort((x,y)=>x-y)) {
+    if (a < b) {
+      if (active.size) {
+        const segment = {a,b,items:[...active].slice(0,50),count:active.size}
+        blocks.push(segment)
+        if (segment.count > 1) conflicts.push(segment)
+      } else if (confirmed && !room.issues.length) gaps.push({a,b})
+    }
+    for (const item of points.get(b)) {
+      if (item.b === b || b === hi) active.delete(item)
+      else active.add(item)
+    }
+    a = b
+  }
+  return {items,blocks,conflicts,gaps}
+}
+function csvCell(value) {
+  const s = String(value)
+  return '"' + (/^[\s\uFEFF]*[=+@\-＝＋－＠]|^[\t\r\n]/u.test(s) ? "'" : '') + s.replace(/"/g,'""') + '"'
+}
+if (typeof module !== 'undefined') module.exports = {analyze,slice,wall,asLocal,csvCell}
+
+const messages = {"en":{"offline":"Offline · No booking","headline":"Room timeline","sample":"Load sample","export":"Export CSV","load":"Import ICS","replace":"Replace files","help":"How to use","close":"Got it","guide1":"Export one UTF-8 .ics file per room. Select all files together. A new batch replaces this view. Choose up to 24 files, at most 2 MiB each and 8 MiB in total.","guide2":"Set up to 14 days and choose daily hours. Display zone changes the timeline. Unzoned times and all-day events use the calendar zone or your fallback zone. Embedded zone rules are ignored. Use UTC exports if unsure.","guide3":"Select a striped overlap or use the lens arrows. A meeting ending as another begins is fine. Cancelled and transparent events are ignored. Limited recurrence support means some bookings may be missing. Confirm coverage only for complete exports.","guide4":"CSV includes all rooms for the selected dates and hours, including titles and file names. Share it carefully. File modification and event timestamps do not prove freshness. Reload to clear your files. Only the language preference is saved.","from":"Start date","to":"End date","zone":"Display zone","source":"Fallback zone","hours":"Daily hours","confirm":"I verified that the exports cover these dates and hours.","condition":"Confirm to show possible gaps in readable calendars.","prevDay":"Previous day","nextDay":"Next day","prevConflict":"Previous conflict","nextConflict":"Next conflict","busy":"Booked","conflict":"Conflict","gap":"Gap","uncertain":"Unverified","lens":"Conflict lens","details":"Range details","conflicts":"Conflicts","bookings":"Bookings","gaps":"Possible gaps","sources":"Files","notice":"Snapshot only. Check the live calendar before booking.","demo":"Sample calendars","imported":"Imported","snapshot":"Sample snapshot","rooms":"{n} rooms","room":"Room","bookedCount":"{n} bookings","oneBooking":"1 booking","time":"Time","date":"Date","meetings":"Meetings","meeting":"Meeting","overlap":"{n} min overlap","length":"{n} min","durationTitle":"Duration","full":"Full time","noTitle":"Untitled","inspect":"Inspect","selected":"In lens","show":"Show day","today":"On this day","noConflict":"No overlaps found","noConflictHint":"Review possible gaps or inspect another day in the selected range.","missing":"Results are partial. Check Files for the affected rooms.","emptyList":"No matches in these dates and hours.","blocked":"Gaps are hidden until you confirm coverage above.","notAvailable":"Gaps withheld","file":"File","fileTime":"File modified","stamp":"Latest DTSTAMP","status":"Status","ok":"Read successfully","noStamp":"Unknown","zoneNote":"Browser zone rules used","embedded":"Embedded rules not verified. Export in UTC.","problem":"Incomplete data in {n} calendar(s). Gaps are hidden for affected rooms. Check Files and import fresh exports.","invalid":"Invalid or truncated event data","unsupported":"Unsupported rule, scheduling message or component","zoneError":"Unknown zone or ambiguous local time","duration":"Missing or invalid end time","duplicate":"Conflicting versions of an event","detached":"Missing parent series","empty":"No event records","limit":"Processing limit reached","readError":"Cannot read UTF-8 calendar","sameName":"Repeated room name. Use distinct calendar names.","rangeError":"Choose 1 to 14 days in order, between 1900 and 2100.","zoneRange":"Time change at a boundary. Change display zone or daily hours.","sizeError":"Choose up to 24 .ics files, 2 MiB each and 8 MiB total. The previous view is unchanged.","loading":"Reading calendars locally…","saved":"CSV prepared. Check your downloads. It includes meeting titles and file names.","report":"Snapshot","data":"Calendar data","kind":"Record","start":"Start","end":"End","checked":"Coverage confirmed","pending":"Coverage unverified","note":"Note","others":"{n} more. See Bookings for all titles.","nextPage":"Next page","prevPage":"Previous page"},"zh-CN":{"offline":"离线对照 · 无法预订","headline":"会议室时间轴","sample":"载入示例","export":"导出 CSV","load":"导入 ICS","replace":"替换文件","help":"使用说明","close":"知道了","guide1":"每个会议室导出一份 UTF-8 编码的 .ics 文件，选中全部文件一起导入。新一批会替换当前视图。最多 24 份，每份不超过 2 MiB，合计不超过 8 MiB。","guide2":"选择最多 14 天和每天的时段。显示时区决定时间轴。无时区和全天事件按日历时区或所选备用时区解释。程序不使用文件内嵌的自定义时区规则，不确定时请导出 UTC 时间。","guide3":"选择条纹冲突段或使用放大镜旁的箭头。首尾相接不冲突。已取消及透明事件不占用。部分重复规则无法解析，可能遗漏预约。仅在确认导出完整后勾选覆盖范围。","guide4":"CSV 包含所选日期和时段内全部会议室的信息，包括标题和文件名。请谨慎分享。文件修改时间和事件时间戳不能证明数据是最新的。刷新可清除文件，仅保存语言偏好。","from":"开始日期","to":"结束日期","zone":"显示时区","source":"备用时区","hours":"每日时段","confirm":"我已核实导出内容覆盖所选日期和时段。","condition":"确认后可查看解析完整的日历中的候选空档。","prevDay":"前一天","nextDay":"后一天","prevConflict":"上一处冲突","nextConflict":"下一处冲突","busy":"已占用","conflict":"冲突","gap":"空档","uncertain":"未核实","lens":"冲突放大镜","details":"范围明细","conflicts":"冲突","bookings":"预约","gaps":"候选空档","sources":"文件","notice":"仅供快照对照。预订前请核实实时日历。","demo":"示例日历","imported":"导入时间","snapshot":"示例快照","rooms":"{n} 间会议室","room":"会议室","bookedCount":"{n} 场预约","oneBooking":"1 场预约","time":"时段","date":"日期","meetings":"会议","meeting":"会议","overlap":"重叠 {n} 分钟","length":"{n} 分钟","durationTitle":"时长","full":"完整时间","noTitle":"无标题","inspect":"查看","selected":"查看中","show":"查看当日","today":"当日统计","noConflict":"未发现重叠","noConflictHint":"可查看候选空档，或切换到所选范围内的其他日期。","missing":"结果不完整。请在文件明细中核对受影响的会议室。","emptyList":"所选日期和时段内没有匹配记录。","blocked":"请先在上方核实覆盖范围，才能查看候选空档。","notAvailable":"已停用空档","file":"文件","fileTime":"文件修改时间","stamp":"最新 DTSTAMP","status":"状态","ok":"解析成功","noStamp":"未知","zoneNote":"使用浏览器时区规则","embedded":"未核实内嵌时区规则，请导出 UTC 日历。","problem":"有 {n} 份日历数据不完整，已停用相应会议室的空档。请查看文件明细，重新导出并导入。","invalid":"事件数据无效或文件不完整","unsupported":"不支持的规则、调度消息或日历组件","zoneError":"未知时区或本地时间有歧义","duration":"缺失或无效的结束时间","duplicate":"事件版本冲突","detached":"缺少重复事件主记录","empty":"没有事件记录","limit":"超出计算上限","readError":"无法读取 UTF-8 日历","sameName":"会议室名称重复，请使用不同的日历名。","rangeError":"请按时间顺序选择 1900 至 2100 年间的 1 至 14 天。","zoneRange":"时段边界遇到时区跳变，请更换显示时区或每日时段。","sizeError":"请选择最多 24 份 .ics 文件，每份不超过 2 MiB，合计不超过 8 MiB。原视图未变。","loading":"正在本机读取日历…","saved":"CSV 已生成，请查看下载记录。文件含会议标题和文件名。","report":"快照","data":"日历数据","kind":"记录","start":"开始","end":"结束","checked":"已核实覆盖范围","pending":"未核实覆盖范围","note":"说明","others":"另有 {n} 场，请查看预约明细。","nextPage":"下一页","prevPage":"上一页"}}
+'use strict'
+const el = id => document.getElementById(id)
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const storageKey = 'LXRoomRibbon.language'
+let lang = 'en'
+try { if (localStorage.getItem(storageKey)==='zh-CN') lang='zh-CN' } catch {}
+function t(key,args={}) {
+  return messages[lang][key].replace(/\{(\w+)\}/g,(_,k)=>args[k])
+}
+const paths = {
+  add:'M12 4v16M4 12h16', save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.3Q12 12.5 12 14M12 17h.01',
+  lens:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6M10 7v6',
+  back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',
+  reset:'M4 4v6h6M4 10a8 8 0 1 1 1 7',
+  room:'M3 21h18M5 21V4h14v17M14 12v2',
+  calendar:'M3 6h18v15H3zM3 11h18M8 3v5M16 3v5',
+  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2'
+}
+const icon = key => '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[key]+'"/></svg>'
+document.querySelectorAll('[data-icon]').forEach(n=>n.innerHTML=icon(n.dataset.icon))
+const zones = [...new Set(['UTC',Intl.DateTimeFormat().resolvedOptions().timeZone,
+  'Asia/Shanghai','America/New_York','America/Los_Angeles','Europe/London','Asia/Tokyo',
+  ...(Intl.supportedValuesOf ? Intl.supportedValuesOf('timeZone'):[])])]
+for (const id of ['zone','source']) for (const z of zones) el(id).add(new Option(z,z))
+const isoDay = ms => new Date(ms).toISOString().slice(0,10)
+const zone = () => el('zone').value
+function localTime(ms,date=false,tick=false) {
+  ms=Math.floor(ms/1000)*1000
+  const local=asLocal(ms,zone())
+  const iso = new Date(local).toISOString()
+  let label=(date ? iso.slice(0,10)+' ' : '')+iso.slice(11,iso.slice(17,19)==='00'?16:19)
+  // Two distinct instants can share the same wall clock during a fall-back.
+  if (!tick && zone()!=='UTC') {
+    const offset = local-ms
+    for (const other of [ms-DAY,ms+DAY]) {
+      const second=local-(asLocal(other,zone())-other)
+      if (second!==ms && asLocal(second,zone())===local) {
+        label+=' UTC'+(offset<0?'-':'+')+new Date(Math.abs(offset)).toISOString().slice(11,16)
+        break
+      }
+    }
+  }
+  return label
+}
+const stamp = ms => ms == null ? t('noStamp') : localTime(ms,true)
+const minutes = x => Math.round((x.b-x.a)/600)/100
+function timeRange(x,d) {
+  const end = x.b===d.hi && el('hours').value==='0' ? '24:00' : localTime(x.b)
+  return localTime(x.a)+' – '+end
+}
+const bookingCount = n => n===1?t('oneBooking'):t('bookedCount',{n})
+const title = item => item.title || t('noTitle')
+const describe = items => items.map(title).join(' / ')
+const issueText = room => room.issues.map(i=>t(i==='zone'?'zoneError':i)).join(' · ') || t('ok')
+const tabs = ['conflicts','gaps','bookings','sources']
+let files, sample, imported, days, rooms, active, selected, tab, rows, message, error
+let pageNumber = 0
+const pageSize = 50
+
+function sampleFiles() {
+  const schedules = [
+    ['Juniper',['0830','1000','Planning'],['1100','1300','Studio'],['1230','1400','Research'],['1530','1730','Design']],
+    ['Willow',['0900','1100','Briefing'],['1130','1230','Hiring'],['1400','1630','Workshop']],
+    ['Cedar',['0800','0930','Review'],['1030','1200','Sprint'],['1330','1530','Strategy'],['1630','1800','Review']],
+    ['Alder',['0930','1130','Training'],['1300','1500','Panel'],['1430','1630','Ops'],['1700','1800','Call']],
+    ['Birch',['0830','1030','Focus'],['1200','1400','Research'],['1500','1730','Kickoff']]
+  ]
+  return schedules.map(([name,...slots],i)=>{
+    const records = slots.map(([a,b,subject],k)=>[
+      'BEGIN:VEVENT','UID:'+i+'-'+k, 'DTSTAMP:20261014T070000Z',
+      'DTSTART:20261014T'+a+'00Z','DTEND:20261014T'+b+'00Z','SUMMARY:'+subject,
+      ...(k===0 || k===slots.length-1 ? ['RRULE:FREQ=DAILY;COUNT=3']:[]),'END:VEVENT'
+    ].join('\n'))
+    return {name:name+'.ics',modified:imported,
+      text:['BEGIN:VCALENDAR','VERSION:2.0',...records,'END:VCALENDAR'].join('\n')}
+  })
+}
+function startSample() {
+  sample = true
+  imported = Date.UTC(2026,9,14,7,45)
+  files = sampleFiles()
+  el('from').value = '2026-10-14'
+  el('to').value = '2026-10-16'
+  el('hours').value = '8'
+  el('zone').value = el('source').value = 'UTC'
+  tab = 'conflicts'
+  recalculate()
+}
+function suggestedDay() {
+  let first = Infinity
+  for (const file of files) {
+    const data = read(file.text,()=>{})
+    for (const event of data.entries) {
+      if (event.STATUS?.v==='CANCELLED' || !event.DTSTART) continue
+      try {
+        const date = parseDate(event.DTSTART,data.zone||'UTC')
+        first = Math.min(first,date.ms)
+      } catch {}
+    }
+  }
+  return isoDay(isFinite(first)?first:Date.now())
+}
+async function openFiles() {
+  const list = Array.from(el('files').files)
+  el('files').value = ''
+  if (!list.length) return
+  if (list.length>24 || list.some(f=>f.size>2097152 || !/\.ics$/i.test(f.name)) ||
+      list.reduce((n,f)=>n+f.size,0)>8388608) {
+    message='sizeError'
+    render()
+    return
+  }
+  el('load').disabled = el('sample').disabled = true
+  document.querySelector('main').setAttribute('aria-busy','true')
+  message = 'loading'
+  render()
+  try {
+    const decoder = new TextDecoder('utf-8',{fatal:true})
+    files = await Promise.all(list.map(async f=>{
+      const info = {name:f.name,modified:f.lastModified}
+      try { return {...info,text:decoder.decode(await f.arrayBuffer())} }
+      catch { return {...info,text:'',failed:true} }
+    }))
+    sample = false
+    imported = Date.now()
+    el('zone').value = el('source').value = 'UTC'
+    el('hours').value = '0'
+    el('from').value = el('to').value = suggestedDay()
+    tab = 'conflicts'
+    recalculate()
+    if (rooms.some(r=>r.issues.length)) { tab='sources'; render() }
+  } finally {
+    el('load').disabled = el('sample').disabled = false
+    document.querySelector('main').setAttribute('aria-busy','false')
+    render()
+  }
+}
+function recalculate() {
+  message = error = ''
+  el('coverage').checked = false
+  pageNumber = 0
+  active = 0
+  selected = null
+  const a = el('from').valueAsNumber
+  const b = el('to').valueAsNumber
+  if (!(b>=a && b-a<14*DAY) || !el('from').validity.valid || !el('to').validity.valid) {
+    error='rangeError'
+    render()
+    return
+  }
+  const h = +el('hours').value
+  days = []
+  try {
+    for (let day=a;day<=b;day+=DAY) {
+      const lo = wall(day+h*HOUR,zone())
+      const hi = wall(day+(h===8?18:h===7?21:24)*HOUR,zone())
+      days.push({day,date:isoDay(day),lo,hi})
+    }
+  } catch { error='zoneRange'; render(); return }
+  rooms = files.map((file,i)=>{
+    const r = analyze(file.text,days[0].lo,days.at(-1).hi,el('source').value)
+    if (file.failed) r.issues = ['readError']
+    return {...r,file,i,name:r.name || file.name.replace(/\.ics$/i,'') || file.name}
+  })
+  const repeated = rooms.map(r=>r.name.trim().toLowerCase())
+  for (const room of rooms) {
+    const k = repeated[room.i]
+    if (repeated.indexOf(k)!==repeated.lastIndexOf(k)) {
+      room.issues.push('sameName')
+      room.name += ' ('+(room.i+1)+')'
+    }
+  }
+  rows = {conflicts:[],bookings:[],gaps:[],sources:rooms}
+  for (const [index,d] of days.entries()) {
+    d.index = index
+    d.views = rooms.map(room=>{
+      const view = slice(room,d.lo,d.hi,sample||el('coverage').checked)
+      for (const key of ['conflicts','gaps','bookings']) {
+        for (const x of key==='bookings'?view.items:view[key]) {
+          rows[key].push({room,d,x,key})
+        }
+      }
+      return view
+    })
+  }
+  for (const k of tabs.slice(0,3)) rows[k].sort((x,y)=>x.d.day-y.d.day || x.x.a-y.x.a)
+  selected = rows.conflicts[0] || null
+  if (selected) active = selected.d.index
+  else if (rows.bookings.length) active = rows.bookings[0].d.index
+  render()
+}
+
+function bounds(x,a,b) {
+  return 'left:'+((x.a-a)/(b-a)*100)+'%;width:'+((x.b-x.a)/(b-a)*100)+'%'
+}
+function segment(x,d) {
+  const clash = x.count>1
+  const caption = (clash?t('conflict')+' · ':'')+timeRange(x,d)+' · '+describe(x.items)
+  const label = esc(caption)
+  const style = 'style="'+bounds(x,d.lo,d.hi)+'" title="'+label+'"'
+  if (clash) {
+    const id = rows.conflicts.findIndex(r=>r.x===x)
+    return '<button class="bar clash" data-focus="'+id+'" aria-pressed="'+(selected?.x===x)+
+      '" aria-label="'+label+'" '+style+'><span>!</span></button>'
+  }
+  return '<span class="bar booked" '+style+'><span>'+esc(title(x.items[0]))+'</span></span>'
+}
+function board() {
+  const d = days[active]
+  el('prevDay').disabled = active===0
+  el('nextDay').disabled = active===days.length-1
+  el('viewDate').textContent = new Intl.DateTimeFormat(lang,{timeZone:'UTC',weekday:'short',month:'short',
+    day:'numeric',year:'numeric'}).format(d.day)
+  const steps = d.hi-d.lo > HOUR*16 ? 3 : 2
+  let ticks = '',lines = ''
+  for (let ms=d.lo;ms<d.hi;ms+=HOUR) {
+    const x = (ms-d.lo)/(d.hi-d.lo)*100
+    const major = ((ms-d.lo)/HOUR)%steps===0
+    if (major && x<94) ticks+='<span style="left:'+x+'%">'+localTime(ms,false,true)+'</span>'
+    lines+='<i class="'+(major?'major':'')+'" style="left:'+x+'%"></i>'
+  }
+  ticks += '<span class="last">'+(el('hours').value==='0'?'24:00':localTime(d.hi))+'</span>'
+  el('gapLegend').textContent = sample || (el('coverage').checked && rooms.every(r=>!r.issues.length)) ? t('gap'):t('uncertain')
+  let html = '<div class="axis"><span>'+t('room')+'</span><div class="ticks">'+ticks+'</div></div>'
+  let count = 0
+  for (const [i,v] of d.views.entries()) {
+    const room = rooms[i]
+    count += v.items.length
+    const focus = selected?.room===room && selected.d===d
+    html+='<div class="lane'+(focus?' current':'')+'"><div class="name">'+icon('room')+
+      '<div><strong>'+esc(room.name)+'</strong><small>'+(room.issues.length?t('notAvailable'):bookingCount(v.items.length))+
+      '</small></div></div><div class="track">'+lines+v.blocks.map(x=>segment(x,d)).join('')+'</div></div>'
+  }
+  el('grid').innerHTML = html
+  el('boardFoot').innerHTML = '<span>'+icon('calendar')+t('rooms',{n:rooms.length})+' · '+bookingCount(count)+'</span><span>'+
+    icon('clock')+esc(zone())+'</span>'
+  fitLabels()
+}
+function fitLabels() {
+  document.querySelectorAll('.bar span').forEach(node=>{
+    node.style.visibility = node.offsetWidth+7>node.parentElement.clientWidth?'hidden':'visible'
+  })
+}
+function inspector() {
+  const index = rows.conflicts.indexOf(selected)
+  const n = rows.conflicts.length
+  el('counter').textContent = (index<0?'–':index+1)+' / '+n
+  el('prevConflict').disabled = el('nextConflict').disabled = n===0 || (n===1 && index===0)
+  if (!selected) {
+    el('lens').innerHTML='<h3>'+t('noConflict')+'</h3><p>'+t(rooms.some(r=>r.issues.length)?'missing':'noConflictHint')+'</p>'
+    return
+  }
+  const {x,d,room} = selected
+  const items = x.items.slice(0,4)
+  const lo = Math.min(...items.map(v=>v.a))
+  const hi = Math.max(...items.map(v=>v.b))
+  const tracks = items.map((v,i)=>'<div class="mini"><span style="'+bounds(v,lo,hi)+'"></span><i style="'+bounds(x,lo,hi)+'"></i></div>').join('')
+  const info = items.map(v=>'<div class="meeting"><strong>'+esc(title(v))+'</strong><span>'+
+    (v.a<d.lo || v.b>d.hi ? localTime(v.a,true)+' – '+localTime(v.b,true) : timeRange(v,d))+'</span></div>').join('')
+  el('lens').innerHTML = '<h3>'+icon('room')+esc(room.name)+'</h3><div class="bigTime">'+timeRange(x,d)+'</div>'+
+    '<div class="overlap">'+t('overlap',{n:minutes(x)})+'</div><div class="zoom" aria-hidden="true">'+tracks+'</div>'+
+    info+(x.count>items.length?'<p>'+t('others',{n:x.count-items.length})+'</p>':'')+
+    '<div class="sourceLine">'+esc(room.file.name)+'<br>'+t('fileTime')+' · '+stamp(room.file.modified)+'</div>'
+}
+
+function detailCells(r,i) {
+  if (tab==='sources') return [esc(r.name),esc(r.file.name),stamp(r.file.modified),stamp(r.stamp),
+    esc(issueText(r))+'<br>'+esc(r.zone)+(r.embedded?' · '+t('zoneNote'):'')]
+  const {room,d,x} = r
+  const cells = [esc(room.name),d.date]
+  if (tab==='bookings') {
+    cells.push(localTime(x.a,true)+' – '+localTime(x.b,true),esc(title(x)))
+  } else {
+    cells.push(timeRange(x,d),t('length',{n:minutes(x)}))
+    if (tab==='conflicts') cells.push(esc(describe(x.items))+(x.count>x.items.length?' …':''))
+  }
+  const inspect = tab==='conflicts'
+  cells.push('<button class="link" data-go="'+i+'">'+
+    t(inspect?(r===selected?'selected':'inspect'):'show')+icon('next')+'</button>')
+  return cells
+}
+function table() {
+  el('tabs').innerHTML=tabs.map(k=>'<button id="'+k+'" aria-pressed="'+(k===tab)+'">'+t(k)+' <span>'+
+    rows[k].length+'</span></button>').join('')
+  const fields = {
+    sources:['room','file','fileTime','stamp','status'],
+    gaps:['room','date','time','durationTitle','inspect'],
+    conflicts:['room','date','time','durationTitle','meetings','inspect'],
+    bookings:['room','date','full','meeting','inspect']
+  }
+  const list = rows[tab]
+  const numPages = Math.ceil(list.length/pageSize)
+  const offset = pageNumber*pageSize
+  let html = '<table><thead><tr>'+fields[tab].map(k=>'<th scope="col">'+t(k)+'</th>').join('')+'</tr></thead><tbody>'
+  for (const [j,r] of list.slice(offset,offset+pageSize).entries()) {
+    html+='<tr'+(r===selected?' class="focused"':'')+'>'+detailCells(r,offset+j).map(v=>'<td>'+v+'</td>').join('')+'</tr>'
+  }
+  html+='</tbody></table>'
+  if (!list.length) {
+    html+='<p class="empty">'+t(tab==='gaps' && !sample && !el('coverage').checked?'blocked':'emptyList')+'</p>'
+  }
+  if (numPages>1) {
+    html+='<div class="pages"><button data-page="-1" aria-label="'+t('prevPage')+'" '+(pageNumber===0?'disabled':'')+'>'+
+      icon('back')+'</button>'+(pageNumber+1)+' / '+numPages+'<button data-page="1" aria-label="'+t('nextPage')+'" '+
+      (pageNumber===numPages-1?'disabled':'')+'>'+icon('next')+'</button></div>'
+  }
+  el('rows').innerHTML=html
+}
+function render() {
+  document.documentElement.lang=lang
+  document.title='LXRoomRibbon · '+t('headline')
+  document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t(n.dataset.i))
+  document.querySelectorAll('[data-label]').forEach(n=>{
+    n.title=t(n.dataset.label)
+    n.setAttribute('aria-label',n.title)
+  })
+  el('en').setAttribute('aria-pressed',String(lang==='en'))
+  el('zh').setAttribute('aria-pressed',String(lang==='zh-CN'))
+  el('load').lastElementChild.textContent=t(sample?'load':'replace')
+  el('sample').hidden=el('verify').hidden=el('sourceWrap').hidden=sample
+  el('verify').lastElementChild.textContent=t(el('coverage').checked?'checked':'condition')
+  el('summary').innerHTML='<strong>'+t(sample?'demo':'imported')+'</strong> '+stamp(imported)+' · '+esc(zone())+
+    ' <span>'+t('notice')+'</span>'
+  el('export').disabled=!!error || message==='loading'
+  el('work').hidden=!!error
+  el('message').textContent=error || message?t(error || message):''
+  const n=rooms?.filter(r=>r.issues.length).length
+  el('problems').hidden=!!error || !n
+  el('problems').textContent=n?t('problem',{n}):''
+  if (error) return
+  board()
+  inspector()
+  table()
+}
+function report() {
+  const header=['kind','room','file','date','start','end','zone','meeting','fileTime','stamp','report','status','note']
+  const lines=[header.map(t)]
+  function add(room,kind,date,a,b,subject) {
+    const notes = [t(sample?'demo':el('coverage').checked?'checked':'pending'),t('notice')]
+    if (room.embedded) notes.push(t('zoneNote'))
+    lines.push([kind,room.name,room.file.name,date,
+      a==null?'':new Date(a).toISOString(),b==null?'':new Date(b).toISOString(),zone(),
+      subject,stamp(room.file.modified),stamp(room.stamp),stamp(imported),issueText(room),notes.join(' · ')])
+  }
+  for (const room of rooms) add(room,t('file'),el('from').value+' – '+el('to').value+' / '+el('hours').selectedOptions[0].text,null,null,'')
+  for (const k of ['conflicts','bookings','gaps']) {
+    for (const {room,x,d} of rows[k]) {
+      const subject = k==='gaps'?'':k==='bookings'?title(x):describe(x.items)+(x.count>x.items.length?' …':'')
+      add(room,t(k==='gaps'?'gap':k==='bookings'?'busy':'conflict'),d.date,x.a,x.b,subject)
+    }
+  }
+  const csv = '\uFEFF'+lines.map(line=>line.map(csvCell).join(',')).join('\r\n')+'\r\n'
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}))
+  link.download='LXRoomRibbon-'+el('from').value+'.csv'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+  message='saved'
+  el('message').textContent=t(message)
+}
+function pick(row) {
+  active=row.d.index
+  selected=row.key==='conflicts'?row:rows.conflicts.find(r=>r.d===row.d)||null
+  if (tab==='conflicts' && selected) pageNumber=Math.floor(rows.conflicts.indexOf(selected)/pageSize)
+  render()
+}
+for (const code of ['en','zh']) el(code).onclick=()=>{
+  lang=code==='zh'?'zh-CN':'en'
+  try { localStorage.setItem(storageKey,lang) } catch {}
+  render()
+}
+el('help').onclick=()=>document.querySelector('dialog').showModal()
+el('sample').onclick=startSample
+el('load').onclick=()=>el('files').click()
+el('files').onchange=openFiles
+el('export').onclick=report
+for (const id of ['from','to','zone','hours','source']) el(id).onchange=()=>recalculate()
+el('coverage').onchange=()=>{
+  if (error) return
+  rows.gaps=[]
+  if (tab==='gaps') pageNumber=0
+  if (el('coverage').checked) {
+    for (const d of days) for (const room of rooms) {
+      if (room.issues.length) continue
+      const gaps=slice(room,d.lo,d.hi,true).gaps
+      for (const x of gaps) rows.gaps.push({room,d,x,key:'gaps'})
+    }
+    rows.gaps.sort((a,b)=>a.x.a-b.x.a)
+  }
+  render()
+}
+for (const [key,dir] of [['prev',-1],['next',1]]) {
+  el(key+'Day').onclick=()=>pick({d:days[active+dir]})
+  el(key+'Conflict').onclick=()=>{
+    const list=rows.conflicts
+    const i=list.indexOf(selected)
+    pick(list[i<0?(dir===1?0:list.length-1):(i+dir+list.length)%list.length])
+  }
+}
+el('tabs').onclick=e=>{
+  const button=e.target.closest('button')
+  if (!button) return
+  tab=button.id
+  pageNumber=0
+  table()
+  el(tab).focus({preventScroll:true})
+}
+el('grid').onclick=e=>{
+  const button=e.target.closest('[data-focus]')
+  if (!button) return
+  const i=+button.dataset.focus
+  pick(rows.conflicts[i])
+  document.querySelector('[data-focus="'+i+'"]').focus({preventScroll:true})
+  if (innerWidth<930) el('lens').parentElement.scrollIntoView({block:'nearest'})
+}
+el('rows').onclick=e=>{
+  const button=e.target.closest('button')
+  if (!button) return
+  if (button.dataset.page) {
+    pageNumber+=Number(button.dataset.page)
+    table()
+    el(tab).focus()
+  } else {
+    pick(rows[tab][+button.dataset.go])
+    const node=tab==='conflicts'?el('lens').parentElement:el('grid').parentElement
+    node.tabIndex=-1
+    node.focus({preventScroll:true})
+    node.scrollIntoView({block:'start'})
+  }
+}
+window.addEventListener('resize',fitLabels)
+startSample()
+</script>
+</body>
+</html>

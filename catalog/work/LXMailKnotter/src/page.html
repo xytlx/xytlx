@@ -1,0 +1,118 @@
+<!doctype html>
+<!--
+LXMailKnotter 0.1.0
+{{license}}
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXMailKnotter</title>
+<link rel="icon" href="{{favicon}}">
+<style>
+{{css}}
+</style>
+</head>
+<body>
+<button id="skipInbox" class="skip" data-t="skipInbox"></button>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-pick" viewBox="0 0 24 24"><path d="M3 13v6q0 2 2 2h14q2 0 2-2v-6M12 15V3m-5 5 5-5 5 5"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M3 16v3q0 2 2 2h14q2 0 2-2v-3M12 15V3m-5 7 5 5 5-5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-date" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13m-9 4v7m4-7v7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3l-1 1v1m0 3h.01"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="m3 6 2 2 3-4m-5 9 2 2 3-4m3-5h10m-10 7h10M3 20h18"/></symbol>
+  <symbol id="i-thread" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6v-4q8 0 12 6 0-10-12-10Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5q0-2 2-2h10"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="i-write" viewBox="0 0 24 24"><path d="M4 16 17 3l4 4L8 20l-5 1Zm10-10 4 4"/></symbol>
+</svg>
+<aside aria-labelledby="inbox">
+  <div class="brand"><span aria-hidden="true">{{icon}}</span>LXMailKnotter</div>
+  <div class="import">
+    <input type="file" id="files" accept=".eml" multiple hidden>
+    <button id="pick"><svg class="ico" aria-hidden="true"><use href="#i-pick"/></svg><span data-t="import"></span></button>
+    <p data-t="drop"></p>
+  </div>
+  <div class="sidehead"><h2 id="inbox" data-t="inbox"></h2><b id="nmail"></b>
+    <button id="find" data-label="search" aria-expanded="false" aria-controls="search"><svg class="ico" aria-hidden="true"><use href="#i-search"/></svg></button>
+  </div>
+  <input type="search" id="search" data-label="search" hidden>
+  <div id="sources"></div>
+  <div class="privacy"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span data-t="local"></span></div>
+</aside>
+<main>
+  <header>
+    <div class="route"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg><span data-t="route"></span></div>
+    <button id="help"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg><span data-t="help"></span></button>
+    <div class="switch" role="group" data-label="language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </header>
+  <div class="board">
+    <div class="intro">
+      <div class="headline"><h1 data-t="review"></h1><span id="sample" data-t="sample"></span></div>
+      <p id="guide"></p>
+    </div>
+    <div id="report" role="status" hidden></div>
+    <div id="empty" hidden>
+      <svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>
+      <h2 data-t="empty"></h2><p data-t="start"></p><button id="example" class="plain" data-t="example"></button>
+    </div>
+    <div id="sheet">
+      <button id="skipTasks" class="skip" data-t="skipTasks"></button>
+      <div class="toolbar">
+        <strong id="count" aria-live="polite"></strong>
+        <button id="batch" class="plain"><svg class="ico" aria-hidden="true"><use href="#i-date"/></svg><span data-t="batch"></span></button>
+        <button id="undo" class="link" data-t="undo" hidden></button>
+        <button id="clear" class="link"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg><span data-t="clear"></span></button>
+      </div>
+      <div class="columns grid">
+        <input id="all" type="checkbox" data-label="selectAll">
+        <span class="taskLabel"><span data-t="name"></span><svg class="ico" aria-hidden="true"><use href="#i-write"/></svg></span>
+        <span data-t="due"></span><span class="last" data-t="source"></span>
+      </div>
+      <div id="rows"></div>
+    </div>
+  </div>
+  <footer>
+    <div id="notice" role="status"></div>
+    <div class="outbar">
+      <div class="switch" role="group" data-label="format"><button id="csv">CSV</button><button id="md">Markdown</button></div>
+      <button class="plain" id="preview"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg><span data-t="preview"></span></button>
+      <button class="primary" id="save"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg><span id="exportLabel"></span></button>
+    </div>
+  </footer>
+</main>
+<dialog id="detail" aria-labelledby="details">
+  <h2 id="details" data-t="details"></h2><dl id="meta"></dl>
+  <div class="actions"><button class="plain close" data-t="close"></button><button id="edit" class="primary" data-t="edit"></button></div>
+</dialog>
+<dialog id="schedule" aria-labelledby="batchHeading">
+  <h2 id="batchHeading" data-t="batch"></h2><p id="batchHint"></p>
+  <label for="bulkDate" data-t="due"></label><input id="bulkDate" type="date" max="9999-12-31" autofocus>
+  <div class="actions"><button id="removeDates" class="link" data-t="removeDates"></button><button class="plain close" data-t="cancel"></button><button id="apply" class="primary" data-t="apply"></button></div>
+</dialog>
+<dialog id="confirmBox" aria-labelledby="warning">
+  <h2 id="warning" data-t="warning"></h2><p data-t="loss"></p>
+  <div class="actions"><button class="plain close" data-t="cancel" autofocus></button><button id="confirm" class="danger" data-t="clear"></button></div>
+</dialog>
+<dialog id="about" aria-labelledby="how">
+  <h2 id="how" data-t="how"></h2><ol><li data-t="one"></li><li data-t="two"></li><li data-t="three"></li></ol>
+  <p data-t="limits"></p><p data-t="security"></p><p>LXMailKnotter 0.1.0 · MIT</p><div class="actions"><button class="primary close" data-t="close"></button></div>
+</dialog>
+<dialog id="view" aria-labelledby="caption">
+  <h2 id="caption"></h2><p data-t="privacy"></p><pre id="content" tabindex="0"></pre>
+  <div class="actions"><button class="plain close" data-t="close"></button><button id="download" class="primary"></button></div>
+</dialog>
+<script>
+{{core}}
+</script>
+<script>
+const messages = {{messages}}
+{{app}}
+</script>
+</body>
+</html>

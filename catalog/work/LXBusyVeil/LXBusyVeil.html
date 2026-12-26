@@ -1,0 +1,978 @@
+<!doctype html>
+<!--
+LXBusyVeil 0.1.0
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXBusyVeil</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgZmlsbD0ibm9uZSI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiM0OTM2YmQiLz4KICA8cGF0aCBkPSJNMTIgMjBhNiA2IDAgMCAxIDYtNmgyOGE2IDYgMCAwIDEgNiA2djI5YTQgNCAwIDAgMS00IDRIMTZhNCA0IDAgMCAxLTQtNHoiIGZpbGw9IiNlZWVjZmYiLz4KICA8cGF0aCBkPSJNMTIgMjN2LTNhNiA2IDAgMCAxIDYtNmgyOGE2IDYgMCAwIDEgNiA2djMiIGZpbGw9IiNiN2FmZmYiLz4KICA8cGF0aCBkPSJNMjIgMTB2OG0yMC04djgiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTE5IDI5aDEwdjdIMTl6bTggMTBoMTB2N0gyN3ptOC0xMGgxMHY3SDM1eiIgZmlsbD0iIzU1M2JkMCIvPgo8L3N2Zz4=">
+<style>:root {
+  --ink:#201e39; --muted:#585973; --line:#dfdfed; --accent:#4c37be; --soft:#f0eeff;
+  --pad:clamp(24px,3.25vw,56px);
+  color:var(--ink); background:#fff; color-scheme:light;
+  font:15px/1.45 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums; caret-color:var(--accent); scroll-padding-top:90px;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+::selection {background:#d8d4ff;color:#201852}
+body,h1,h2,p,ul,ol {margin:0}
+button,select,input,summary {font:inherit;color:inherit;border-radius:8px}
+button,select,summary {cursor:pointer}
+button {min-height:40px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px;border:0;background:transparent}
+button:hover,summary:hover {background:var(--soft);color:var(--accent)}
+button:active {background:#e2deff}
+button:disabled {cursor:default;opacity:.55}
+:focus-visible {outline:3px solid #0d698a;outline-offset:3px}
+svg:not(.brand svg) {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.skip {position:fixed;z-index:4;left:10px;top:-100px;color:var(--accent);background:white;padding:10px}
+.skip:focus {top:12px}
+header,.row,.brand,.local,.langs,.arrows,.privacy,.key {display:flex;align-items:center}
+header {position:sticky;top:0;z-index:2;padding:0 var(--pad);height:76px;gap:22px;background:white;border-bottom:1px solid var(--line)}
+.brand {font-size:22px;font-weight:700;letter-spacing:-.035em;gap:11px}
+.brand span,.brand svg {display:block;width:37px;height:37px}
+.local {color:var(--muted);gap:6px;padding-left:21px;border-left:1px solid var(--line);font-size:14px}
+.local svg {color:var(--accent)}
+#help {margin-left:auto;color:var(--muted)}
+.langs {padding:3px;border-radius:10px;background:#f3f3f9;gap:2px}
+.langs button {padding:0 16px;color:var(--muted)}
+.langs [aria-pressed=true] {background:white;color:var(--accent);box-shadow:0 1px 4px #201b5026}
+main {display:grid;grid-template-columns:clamp(354px,29vw,416px) minmax(0,1fr);max-width:1740px;margin:auto;min-height:calc(100vh - 76px)}
+aside {padding:30px clamp(24px,2.1vw,36px) 32px var(--pad);border-right:1px solid var(--line)}
+.row {justify-content:space-between;gap:8px}
+h2 {font-weight:650;font-size:18px;letter-spacing:-.022em;line-height:1.32}
+.link {color:var(--accent);padding:0 6px;margin-inline:-6px}
+#pick {margin:13px 0 8px;width:100%;flex-direction:column;gap:3px;border:1.5px dashed #9084d4;border-radius:13px;background:#f8f7ff;min-height:144px;padding:15px;color:var(--accent)}
+#pick:hover,#pick.over {background:#eeebff;border-color:var(--accent)}
+#pick svg {width:31px;height:31px;margin-bottom:6px}
+#pick strong {font-size:16px;font-weight:650}
+#pick span,p,small {font-size:14px;color:var(--muted);font-weight:400}
+#source {font-weight:550;gap:9px;font-size:14px;min-height:44px}
+#source svg,.privacy svg {color:var(--accent)}
+#clear {margin-left:auto;color:var(--muted);margin-right:-6px;padding:0 6px;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.dates {margin:17px 0 14px;border-top:1px solid var(--line);padding-top:19px}
+.arrows {gap:5px}
+.arrows button {width:40px;border:1px solid #c8c8da}
+.fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label {font-weight:550;font-size:14px;display:block}
+input,select {width:100%;min-width:0;margin-top:6px;padding:0 9px;height:44px;font-weight:450;border:1px solid #999bae;background:white}
+input:hover,select:hover {border-color:var(--accent)}
+input::-webkit-calendar-picker-indicator {cursor:pointer}
+.zone {margin-top:17px}
+select {font-size:15px;padding:0 12px}
+#zoneTip {margin-top:7px}
+.privacy {margin-top:28px;align-items:flex-start;gap:10px;border-top:1px solid var(--line);padding-top:24px}
+.privacy h2 {font-size:15px;letter-spacing:0;margin-bottom:6px}
+.privacy p {line-height:1.6}
+#preview {min-width:0;padding:37px var(--pad) 36px;background:#f7f8fc}
+.lead {margin-bottom:24px}
+h1 {font-size:clamp(23px,2.1vw,30px);font-weight:650;line-height:1.2;letter-spacing:-.035em}
+:lang(zh-CN):is(h1,h2) {letter-spacing:0}
+#subtitle {margin-top:8px;color:var(--muted);font-size:15px}
+#save,#close {background:var(--accent);color:white;border-radius:10px;min-height:48px;padding:0 20px;font-size:15px;white-space:nowrap;flex:none}
+#save:enabled:hover,#close:hover {background:#382497}
+#save:enabled:active,#close:active {background:#281776}
+.paper {overflow:hidden;border-radius:15px;border:1px solid #d7d9e9;background:white}
+canvas {display:block;width:100%;height:auto}
+.caption {min-height:58px;color:var(--muted);font-size:14px;flex-wrap:wrap;padding:8px 0}
+.key {gap:8px;font-weight:600;color:var(--ink)}
+.key:before {content:"";width:15px;height:15px;border-radius:4px;background:#5a47c9}
+#notice {padding:52px 24px;text-align:center;background:#fff;border:1px dashed #b2b4cd;border-radius:14px}
+#notice p {max-width:44ch;margin:auto;font-size:16px}
+#notice.error p {color:#973224}
+#notice button {margin-top:8px}
+details {border-top:1px solid var(--line);padding-top:6px}
+summary {padding:11px 5px;font-weight:600;color:var(--accent);width:fit-content}
+ul {padding:8px 0 16px;list-style:none}
+#list li {display:flex;gap:20px;padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#list b {flex:none}
+dialog {max-width:530px;width:90%;color:var(--ink);border:0;border-radius:18px;padding:30px}
+dialog::backdrop {background:#17153366}
+dialog h2 {font-size:22px}
+dialog ol {padding-left:22px}
+dialog li,dialog p {margin:16px 0;line-height:1.6}
+dialog li::marker {color:var(--accent);font-weight:bold}
+#close {display:flex;margin-left:auto;min-height:42px}
+@media(max-width:1120px) {
+  :root {--pad:24px}
+  #preview {padding-top:32px}
+  .lead {align-items:flex-start}
+  #save {padding:0 14px}
+  #subtitle {font-size:14px}
+}
+@media(max-width:1150px) {
+  header {gap:10px;height:66px}
+  .local {display:none}
+  main {display:block}
+  aside {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;border:0;padding-block:16px 20px}
+  aside>* {grid-column:1}
+  .dates,.fields,.fields+.row,.zone,#zoneTip {grid-column:2}
+  .dates {grid-row:1;margin:0;border:0;padding:0}
+  .fields {grid-row:2;align-self:end}
+  .fields+.row {grid-row:3}
+  .zone {grid-row:4;margin:3px 0}
+  #zoneTip {grid-row:5;margin:3px 0}
+  #pick {grid-row:2/5;margin:6px 0}
+  .privacy {grid-column:1/-1;padding-top:14px;margin-top:12px}
+  .privacy h2 {display:inline;margin-right:6px}
+  .privacy p {display:inline}
+  #preview {padding-block:20px}
+}
+@media(max-width:680px) {
+  aside {display:block}
+  header {position:static;height:auto;flex-wrap:wrap;padding-block:12px}
+  .lead {flex-wrap:wrap}
+  .dates {margin-block:12px}
+}</style>
+</head>
+<body>
+<a class="skip" href="#preview" data-t="skip"></a>
+<header>
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#4936bd"/>
+  <path d="M12 20a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v29a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4z" fill="#eeecff"/>
+  <path d="M12 23v-3a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v3" fill="#b7afff"/>
+  <path d="M22 10v8m20-8v8" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  <path d="M19 29h10v7H19zm8 10h10v7H27zm8-10h10v7H35z" fill="#553bd0"/>
+</svg></span>LXBusyVeil</div>
+  <div class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></svg><span data-t="offline"></span></div>
+  <button id="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 3.7 2.2q-1.3.6-1.3 2.3m0 3h.01"/></svg><span data-t="help"></span></button>
+  <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</header>
+<main aria-busy="false">
+  <aside aria-labelledby="inputs">
+    <div class="row">
+      <h2 id="inputs" data-t="calendars"></h2>
+      <button class="link" id="demo" data-t="demo"></button>
+    </div>
+    <input type="file" id="files" accept=".ics,text/calendar" multiple hidden>
+    <button id="pick">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 25H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3h7l4 4h9a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3h-2M16 28V14m-5 5 5-5 5 5"/></svg>
+      <strong data-t="choose"></strong><span data-t="drop"></span>
+    </button>
+    <div id="source" class="row">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg>
+      <span id="loaded"></span><button id="clear" data-t="clear"></button>
+    </div>
+    <div class="row dates">
+      <h2 data-t="rangeLabel"></h2>
+      <div class="arrows">
+        <button id="prev" data-name="prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <button id="next" data-name="next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <div class="fields">
+      <label><span data-t="from"></span><input id="from" type="date" min="1900-01-01" max="2199-12-31"></label>
+      <label><span data-t="to"></span><input id="to" type="date" min="1900-01-01" max="2199-12-31"></label>
+    </div>
+    <div class="row"><small id="duration"></small><button class="link" id="week" data-t="week"></button></div>
+    <label class="zone"><span data-t="zoneLabel"></span><select id="zone" aria-describedby="zoneTip"></select></label>
+    <p id="zoneTip" data-t="zoneTip"></p>
+    <section class="privacy">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5"/></svg>
+      <div><h2 data-t="privacy"></h2><p data-t="warning"></p></div>
+    </section>
+  </aside>
+  <section id="preview" tabindex="-1" aria-labelledby="title">
+    <div class="row lead">
+      <div><h1 data-t="title" id="title"></h1><div id="subtitle" aria-live="polite"></div></div>
+      <button id="save" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><span data-t="save"></span></button>
+    </div>
+    <div id="notice" role="status" hidden>
+      <p id="reason"></p>
+      <button id="jump" class="link" data-t="jump"></button>
+      <button id="utc" class="link" data-t="reset"></button>
+    </div>
+    <div id="result" hidden>
+      <div class="paper"><canvas id="sheet" role="img" data-name="alt"></canvas></div>
+      <div class="row caption">
+        <span class="key" data-t="legend"></span>
+        <span id="status" role="status"></span>
+      </div>
+      <details><summary data-t="details"></summary><ul id="list"></ul></details>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="guide">
+  <h2 id="guide" data-t="how"></h2>
+  <ol><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li></ol>
+  <p data-t="support"></p>
+  <button id="close" data-t="close"></button>
+</dialog>
+<script>'use strict';
+
+// A wall value uses UTC fields to hold civil components. Only instant() converts it
+// into an absolute timestamp. No dependency on the machine's default time zone.
+const Busy = (() => {
+  const DAY = 86400000, MIN = 60000;
+  const weekdays = ['SU','MO','TU','WE','TH','FR','SA'];
+  const dateText = t => new Date(t).toISOString().slice(0,10);
+  function check(ok, code='format') {
+    if (!ok) throw new Error(code);
+  }
+  function day(value) {
+    check(/^(19|20|21)\d\d-\d\d-\d\d$/.test(value), 'date');
+    const t=Date.parse(value+'T00:00:00Z');
+    check(Number.isFinite(t) && dateText(t)===value, 'date');
+    return t;
+  }
+  function clocks() {
+    const zones=new Map(), cache=new Map();
+    function validate(z) {
+      if (!zones.has(z)) {
+        check(typeof z==='string' && /^(?:UTC|GMT|[A-Za-z0-9_+-]+(?:\/[A-Za-z0-9_+-]+)+)$/.test(z), 'zone');
+        check(zones.size<64,'limit');
+        try {
+          zones.set(z,new Intl.DateTimeFormat('en-US',{timeZone:z,year:'numeric',month:'2-digit',
+            day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}));
+        } catch { throw new Error('zone'); }
+      }
+      return z;
+    }
+    function offset(t,z) {
+      if(z==='UTC') return 0;
+      const key=z+':'+t;
+      if (!cache.has(key)) {
+        check(cache.size<100000,'limit');
+        const v={};
+        for (const p of zones.get(z).formatToParts(t)) v[p.type]=Number(p.value);
+        cache.set(key,Date.UTC(v.year,v.month-1,v.day,v.hour,v.minute,v.second)-t);
+      }
+      return cache.get(key);
+    }
+    function instant(t,z,skipGap=false) {
+      if(z==='UTC') return t;
+      const offsets=new Set([offset(t-DAY,z),offset(t,z),offset(t+DAY,z)]);
+      const possible=[...offsets].map(o=>t-o).filter(i=>i+offset(i,z)===t);
+      if (!possible.length && skipGap) return null;
+      check(possible.length===1,'clock');
+      return possible[0];
+    }
+    return {validate,offset,instant};
+  }
+
+  // Split property parameters outside quoted strings. Discard payload fields
+  // (including markup, meeting URLs and attachments) at the parsing boundary.
+  function property(line) {
+    const head=[];
+    let q=false, i=0, start=0;
+    for (;i<line.length;i++) {
+      const ch=line[i];
+      if (ch==='"') q=!q;
+      if (!q && (ch===':'||ch===';')) {
+        head.push(line.slice(start,i));
+        start=i+1;
+        if (ch===':') break;
+      }
+    }
+    check(i<line.length && /^[A-Za-z0-9-]+$/.test(head[0]));
+    const name=head.shift().toUpperCase(), params=Object.create(null);
+    for (const item of head) {
+      const m=/^([\w-]+)=("[^"]*"|.+)$/.exec(item);
+      check(m);
+      const key=m[1].toUpperCase();
+      check(!(key in params));
+      params[key]=m[2].replace(/^"([^"]*)"$/,'$1');
+    }
+    return {name,params,value:line.slice(start)};
+  }
+  const kept=new Set(['UID','DTSTART','DTEND','DURATION','STATUS','TRANSP','RRULE','EXDATE','RDATE','RECURRENCE-ID']);
+  function readCalendar(source,clock) {
+    check(typeof source==='string' && !/[\0\uFFFD]/.test(source));
+    const rows=[], stack=[];
+    let done=false, row, zoneId, cancel=false;
+    const lines=source.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\n[ \t]/g,'').split('\n');
+    check(lines.length<=120000,'limit');
+    for(const line of lines) {
+      if (!line) continue;
+      check(!done);
+      const p=property(line), k=p.name, v=p.value.toUpperCase(), inside=stack.at(-1);
+      if ('TZID' in p.params) clock.validate(p.params.TZID);
+      if (k==='BEGIN') {
+        check(!Object.keys(p.params).length);
+        const allowed=(!inside && v==='VCALENDAR') ||
+          (inside==='VCALENDAR' && ['VEVENT','VTIMEZONE','VTODO','VJOURNAL'].includes(v)) ||
+          (['VEVENT','VTODO'].includes(inside) && v==='VALARM') ||
+          (inside==='VTIMEZONE' && ['DAYLIGHT','STANDARD'].includes(v));
+        check(allowed);
+        if(v==='VEVENT') row=Object.create(null);
+        if(v==='VTIMEZONE') zoneId=null;
+        stack.push(v);
+      } else if(k==='END') {
+        check(inside===v && !Object.keys(p.params).length);
+        stack.pop();
+        if(v==='VEVENT') rows.push(row);
+        if(v==='VTIMEZONE') check(zoneId,'zone');
+        if(v==='VCALENDAR') done=true;
+      } else {
+        check(inside);
+        if(k==='EXRULE'||k==='RSCALE') throw new Error('rule');
+        if(k==='X-WR-TIMEZONE') clock.validate(p.value);
+        if(k==='TZID' && inside==='VTIMEZONE') zoneId=clock.validate(p.value);
+        if(inside==='VCALENDAR' && k==='METHOD') {
+          check(['PUBLISH','REQUEST','CANCEL'].includes(v));
+          cancel=v==='CANCEL';
+        }
+        if (inside==='VCALENDAR' && k==='CALSCALE') check(v==='GREGORIAN');
+        if(k==='RRULE' && inside!=='VEVENT') {
+          check(['STANDARD','DAYLIGHT'].includes(inside) && !Object.keys(p.params).length,'rule');
+          const r=parseRule(v);
+          check(r.freq==='YEARLY','rule');
+          if(r.until) check(/^\d{8}T\d{6}Z$/.test(r.until) && Number.isFinite(parseWall(r.until)),'rule');
+        }
+        if(inside==='VEVENT' && kept.has(k)) {
+          check(p.value.length);
+          if (['RDATE','EXDATE'].includes(k)) (row[k]??=[]).push(p);
+          else {
+            check(!row[k], k==='RRULE'?'rule':'format');
+            row[k]=p;
+          }
+        }
+        if(inside==='VCALENDAR' && kept.has(k)) throw new Error('format');
+      }
+    }
+    check(done && !stack.length && rows.length);
+    return {rows,cancel};
+  }
+
+  function parseWall(raw) {
+    const m=/^(\d{4})(\d\d)(\d\d)(?:T([01]\d|2[0-3])([0-5]\d)([0-5]\d)Z?)?$/.exec(raw);
+    check(m);
+    return day(m[1]+'-'+m[2]+'-'+m[3])+((+m[4]*60+ +m[5])*MIN+ +m[6]*1000 || 0);
+  }
+  function stamp(p,zone,clock) {
+    const {params,value}=p;
+    check(Object.keys(params).every(k=>k==='TZID'||k==='VALUE'),'rule');
+    const type=params.VALUE?.toUpperCase(), all=value.length===8, utc=value.endsWith('Z');
+    check(type===undefined || type===(all?'DATE':'DATE-TIME'));
+    check(!(params.TZID && (utc||all)),'zone');
+    const z=utc?'UTC':params.TZID||zone;
+    const wall=parseWall(value);
+    return {wall,z,all,floating:!utc&&!params.TZID,at:clock.instant(wall,z)};
+  }
+  function parseRule(raw) {
+    const r=Object.create(null);
+    for(const field of raw.split(';')) {
+      const pair=/^([A-Z]+)=([^=;]+)$/.exec(field);
+      check(pair,'rule');
+      const [,key,val]=pair;
+      check(['FREQ','UNTIL','COUNT','INTERVAL','BYDAY','BYMONTHDAY','BYMONTH','WKST'].includes(key) && !(key in r),'rule');
+      r[key]=val;
+    }
+    const freq=r.FREQ, monthly=freq==='MONTHLY', weekly=freq==='WEEKLY', yearly=freq==='YEARLY';
+    check(weekly || monthly || yearly || freq==='DAILY','rule');
+    check(!(r.COUNT && r.UNTIL) && !(weekly && r.BYMONTHDAY),'rule');
+    const positive=s=>{
+      check(/^\d+$/.test(s) && +s>0 && +s<=2147483647,'rule');
+      return +s;
+    };
+    const numbers=(s,bound,negative)=>s?.split(',').map(x=>{
+      check((negative?/^[+-]?\d{1,2}$/:/^\d{1,2}$/).test(x) && +x!==0 && +x<=bound && +x>=(negative?-bound:1),'rule');
+      return +x;
+    });
+    const months=numbers(r.BYMONTH,12,false), dates=numbers(r.BYMONTHDAY,31,true);
+    const days=r.BYDAY?.split(',').map(x=>{
+      const m=/^([+-]?[1-5])?(MO|TU|WE|TH|FR|SA|SU)$/.exec(x);
+      check(m && (!m[1] || monthly || yearly && months),'rule');
+      return {n:Number(m[1]||0),dow:weekdays.indexOf(m[2])};
+    });
+    const wk=weekdays.indexOf(r.WKST??'MO');
+    check(wk>=0 && (days?.length||0)<=77 && (dates?.length||0)<=62 && (months?.length||0)<=12,'rule');
+    return {freq,until:r.UNTIL,count:r.COUNT?positive(r.COUNT):Infinity,interval:positive(r.INTERVAL??'1'),wk,days,dates,months};
+  }
+  function matches(r,a,b) {
+    const d=b.getUTCDate(), m=b.getUTCMonth(), wd=b.getUTCDay();
+    const years=b.getUTCFullYear()-a.getUTCFullYear(), delta=(b-a)/DAY;
+    const step={DAILY:delta,WEEKLY:Math.floor((delta+(a.getUTCDay()+7-r.wk)%7)/7),
+      MONTHLY:years*12+m-a.getUTCMonth(),YEARLY:years}[r.freq];
+    if(step%r.interval) return false;
+    if (r.months && !r.months.includes(m+1)) return false;
+    if (r.freq==='YEARLY' && !r.months && !r.dates && !r.days && m!==a.getUTCMonth()) return false;
+    if (r.freq==='WEEKLY' && !r.days && wd!==a.getUTCDay()) return false;
+    if (['MONTHLY','YEARLY'].includes(r.freq) && !r.days && !r.dates && d!==a.getUTCDate()) return false;
+    if (!r.days && !r.dates) return true;
+    const remaining=new Date(Date.UTC(b.getUTCFullYear(),m+1,0)).getUTCDate()-d;
+    if (r.dates && !r.dates.includes(d) && !r.dates.includes(-remaining-1)) return false;
+    return !r.days || r.days.some(x=>x.dow===wd && (!x.n || x.n===Math.ceil(d/7) || x.n===-1-Math.floor(remaining/7)));
+  }
+
+  function span(row,start,clock) {
+    check(!(row.DTEND && row.DURATION));
+    if(row.DTEND) {
+      const end=stamp(row.DTEND,start.z,clock);
+      check(end.all===start.all && end.at>start.at && (start.all || start.floating===end.floating));
+      return start.all ? {days:(end.wall-start.wall)/DAY,ms:0} : {days:0,ms:end.at-start.at};
+    }
+    if(!row.DURATION) return {days:Number(start.all),ms:0};
+    const value=row.DURATION.value.toUpperCase();
+    const m=/^\+?P(?:(\d+)W|(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?)$/.exec(value);
+    check(m && !value.endsWith('T') && !(start.all && value.includes('T')));
+    const [w,d,h,min,s]=m.slice(1).map(v=>Number(v||0));
+    const days=w*7+d, ms=(h*3600+min*60+s)*1000;
+    check(days*DAY+ms>0 && days*DAY+ms<=36525*DAY);
+    return {days,ms};
+  }
+
+  function expand(file,zone,clock,stop,add,budget) {
+    const {rows,cancel}=readCalendar(file,clock);
+    const groups=new Map();
+    function event(row,parent) {
+      check(!row.STATUS || ['CONFIRMED','TENTATIVE','CANCELLED'].includes(row.STATUS.value.toUpperCase()));
+      check(!row.TRANSP || ['OPAQUE','TRANSPARENT'].includes(row.TRANSP.value.toUpperCase()));
+      const cancelled=cancel || parent?.cancelled || row.STATUS?.value.toUpperCase()==='CANCELLED';
+      const transparent=row.TRANSP ? row.TRANSP.value.toUpperCase()==='TRANSPARENT' : !!parent?.transparent;
+      const start=row.DTSTART && stamp(row.DTSTART,zone,clock);
+      check(start || (cancelled||transparent) && !row.RRULE && !row.DTEND && !row.DURATION && !row.RDATE && !row.EXDATE);
+      const length=start && (parent && !row.DTEND && !row.DURATION ? parent.length : span(row,start,clock));
+      return {start,length,cancelled,transparent,skip:cancelled||transparent};
+    }
+    for(const row of rows) {
+      check(--budget.rows>=0,'limit');
+      const id=row.UID?.value??Symbol();
+      if(!groups.has(id)) groups.set(id,{changes:[]});
+      const g=groups.get(id);
+      if(row['RECURRENCE-ID']) {
+        check(row.UID && !row.RRULE && !row.RDATE && !row.EXDATE,'rule');
+        g.changes.push(row);
+      } else {
+        check(!g.main,'rule');
+        g.main=row;
+      }
+    }
+    for(const {main,changes} of groups.values()) {
+      check(main,'rule');
+      const base=event(main);
+      if(!base.start) { check(!changes.length,'rule'); continue; }
+      const a=base.start;
+      const overrides=new Map(), exclude=new Set(), starts=new Map([[a.at,a.wall]]);
+      const related=p=>{
+        const t=stamp(p,zone,clock);
+        check(a.all===t.all && a.floating===t.floating,'rule');
+        return t;
+      };
+      let horizon=stop;
+      for(const row of changes) {
+        const id=related(row['RECURRENCE-ID']).at;
+        check(!overrides.has(id) && (main.RRULE||main.RDATE),'rule');
+        const replacement=event(row,base);
+        check(!replacement.start || replacement.start.all===a.all,'rule');
+        overrides.set(id,replacement);
+        horizon=Math.max(horizon,id+DAY);
+      }
+      for(const key of ['RDATE','EXDATE']) {
+        for(const p of main[key]||[]) {
+          for(const value of p.value.split(',')) {
+            check(--budget.extra>=0,'limit');
+            const t=related({...p,value});
+            if(key==='EXDATE') exclude.add(t.at);
+            else starts.set(t.at,t.at+clock.offset(t.at,a.z));
+          }
+        }
+      }
+      if(main.RRULE) {
+        check(!Object.keys(main.RRULE.params).length,'rule');
+        const r=parseRule(main.RRULE.value.toUpperCase());
+        let until=Infinity;
+        if(r.until) {
+          const limit=stamp({value:r.until,params:{}},zone,clock);
+          check(limit.all===a.all && limit.floating===a.floating && limit.at>=a.at,'rule');
+          until=limit.at;
+        }
+        const anchor=new Date(a.wall);
+        check(matches(r,anchor,anchor),'rule');
+        let count=1;
+        // Dates that don't exist on the source clock do not consume COUNT.
+        for(let t=a.wall+DAY;t<=Math.min(horizon,until)+DAY && count<r.count;t+=DAY) {
+          check(--budget.steps>=0,'limit');
+          if(!matches(r,anchor,new Date(t))) continue;
+          const instant=clock.instant(t,a.z,true);
+          if(instant===null) continue;
+          if(instant>until) break;
+          starts.set(instant,t);
+          count++;
+        }
+      }
+      for(const id of overrides.keys()) check(starts.has(id),'rule');
+      for(const [id,wall] of starts) {
+        const change=overrides.get(id);
+        if(!change && exclude.has(id)) continue;
+        const e=change||base;
+        if(e.skip) continue;
+        const start=change?e.start.at:id;
+        const civil=change?e.start.wall:wall;
+        const {days,ms}=e.length;
+        const end=(days ? clock.instant(civil+days*DAY,e.start.z) : start)+ms;
+        if(end>start) add(start,end);
+      }
+    }
+  }
+  function project(files,from,to,zone) {
+    const begin=day(from), after=day(to)+DAY;
+    check(begin<after && after-begin<=31*DAY,'range');
+    const clock=clocks();
+    clock.validate(zone);
+    const days=[];
+    for(let t=begin;t<after;t+=DAY) {
+      const s=clock.instant(t,zone), e=clock.instant(t+DAY,zone);
+      // The exported grid has a single 24-hour axis. Never collapse a repeated
+      // hour, or depict a missing one as available.
+      check(e-s===DAY && (t-s)%MIN===0,'shift');
+      days.push({date:dateText(t),offset:(t-s)/MIN,blocks:[],s,e});
+    }
+    check(Array.isArray(files) && files.length && files.length<=20 && files.reduce((n,f)=>n+f.length,0)<=8388608,'limit');
+    const budget={rows:10000,steps:400000,extra:20000};
+    let earliest=Infinity;
+    const add=(start,end)=>{
+      earliest=Math.min(start,earliest);
+      if(start>=days.at(-1).e || end<=days[0].s) return;
+      for(const d of days) {
+        if(end<=d.s || start>=d.e) continue;
+        const l=Math.floor((Math.max(start,d.s)-d.s)/MIN);
+        const r=Math.ceil((Math.min(end,d.e)-d.s)/MIN);
+        d.blocks.push([l,r]);
+      }
+    };
+    for(const [i,file] of files.entries()) {
+      try { expand(file,zone,clock,days.at(-1).e,add,budget); }
+      catch(e) { e.fileIndex=i+1; throw e; }
+    }
+    for(const d of days) {
+      const merged=[];
+      for(const [l,r] of d.blocks.sort((a,b)=>a[0]-b[0])) {
+        const last=merged.at(-1);
+        if(last && l<=last[1]) last[1]=Math.max(last[1],r);
+        else merged.push([l,r]);
+      }
+      d.blocks=merged;
+      delete d.s;
+      delete d.e;
+    }
+    return {days,first:Number.isFinite(earliest)?dateText(earliest+clock.offset(earliest,zone)):null};
+  }
+  return {project,day,dateText};
+})();
+if(typeof module!=='undefined') module.exports=Busy;
+const strings={
+  "en": {
+    "offline": "Local only",
+    "badFile": "File {n} · ",
+    "help": "How it works",
+    "skip": "Skip to preview",
+    "calendars": "Calendars",
+    "demo": "Load example",
+    "choose": "Choose ICS files",
+    "drop": "or drop one or more files here",
+    "source": "Example week",
+    "file": "1 calendar file",
+    "many": "{n} calendar files",
+    "clear": "Clear",
+    "rangeLabel": "Date range",
+    "prev": "Previous range",
+    "next": "Next range",
+    "from": "Start",
+    "to": "End",
+    "week": "This week",
+    "duration": "{n} days · 31 max",
+    "single": "1 day · 31 max",
+    "zoneLabel": "Display time zone",
+    "zoneTip": "Times without a zone follow this setting.",
+    "privacy": "Before you share",
+    "warning": "Only dates, times and busy blocks appear in the PNG. It won’t update when plans change.",
+    "title": "Busy time preview",
+    "save": "Download PNG",
+    "total": "{n} busy blocks",
+    "unique": "1 busy block",
+    "legend": "Busy",
+    "details": "View time list",
+    "alt": "Calendar of busy times. Exact times are listed below.",
+    "reset": "Use UTC",
+    "jump": "Show first event",
+    "empty": "Choose an ICS calendar or load the example to begin.",
+    "none": "No busy times in this range. Try another date or time zone.",
+    "loading": "Reading calendars…",
+    "format": "Couldn’t read this batch. Choose complete UTF-8 .ics calendar exports with events.",
+    "rule": "A repeat rule or exception is unsupported. Export the series as separate events and try again.",
+    "zone": "Unknown time zone. Export the calendar in UTC or with standard region names.",
+    "clock": "A local time is missing or ambiguous. Try UTC or export the original events in UTC.",
+    "shift": "This range includes a clock change. Switch to UTC or choose dates without a clock change.",
+    "date": "Invalid date. Check the dates and the calendar export (1900–2199).",
+    "range": "Choose 1–31 days. The end must be on or after the start.",
+    "limit": "This batch is too large or complex. Try fewer files or export a shorter period.",
+    "failed": "The PNG could not be created. Shorten the date range and try again.",
+    "saved": "Download started · busy-times.png",
+    "how": "Share a snapshot",
+    "step1": "Export calendars you’re allowed to use as UTF-8 .ics files. Choose up to 20 together (8 MiB total). Each selection replaces the previous batch.",
+    "step2": "Check the dates and time zone. Times round out to whole minutes. Overlapping or touching times merge. Cancelled and transparent events are skipped. All-day events use calendar dates.",
+    "step3": "Review the entire preview, then download busy-times.png. Only send the PNG. Even a time pattern can reveal a routine. A blank space doesn’t guarantee availability.",
+    "support": "Use standard regional time zones. Complex repeat rules or clock changes can block export. Only your language choice is saved.",
+    "close": "Close",
+    "sample": "Example",
+    "busyOnly": "Times only · No event details",
+    "info": "Select dates to check your busy times."
+  },
+  "zh-CN": {
+    "offline": "仅在本机处理",
+    "badFile": "第 {n} 个文件 · ",
+    "help": "使用说明",
+    "skip": "跳至预览",
+    "calendars": "日历来源",
+    "demo": "载入示例",
+    "choose": "选择 ICS 文件",
+    "drop": "或将一个或多个文件拖到这里",
+    "source": "示例周",
+    "file": "1 个日历文件",
+    "many": "{n} 个日历文件",
+    "clear": "清空",
+    "rangeLabel": "日期范围",
+    "prev": "上一时段",
+    "next": "下一时段",
+    "from": "开始日期",
+    "to": "结束日期",
+    "week": "本周",
+    "duration": "共 {n} 天 · 最多 31 天",
+    "single": "共 1 天 · 最多 31 天",
+    "zoneLabel": "显示时区",
+    "zoneTip": "未注明时区的时间按此设置解释。",
+    "privacy": "分享前请核对",
+    "warning": "PNG 仅含日期、时间刻度和忙碌时段。日程变动后，图片不会自动更新。",
+    "title": "忙碌时段预览",
+    "save": "下载 PNG",
+    "total": "{n} 个忙碌时段",
+    "unique": "1 个忙碌时段",
+    "legend": "忙碌",
+    "details": "查看时段列表",
+    "alt": "忙碌时段日历。下方可查看具体时间。",
+    "reset": "改用 UTC",
+    "jump": "查看首个日程",
+    "empty": "请选择 ICS 日历文件，或载入示例。",
+    "none": "所选范围内没有忙碌时段。请试试其他日期或时区。",
+    "loading": "正在读取日历…",
+    "format": "无法读取这批文件。请重新选择包含日程的完整 UTF-8 编码 .ics 日历文件。",
+    "rule": "存在不支持的重复规则或例外。请将重复日程展开为单次事件后重新导入。",
+    "zone": "无法识别时区。请用 UTC 或标准地区时区名称重新导出日历。",
+    "clock": "本地时间不存在或有歧义。请改用 UTC，或将原日程按 UTC 重新导出。",
+    "shift": "所选日期含时钟调整。请改用 UTC，或选择不含时钟调整的日期。",
+    "date": "日期无效。请检查所选日期与日历内容（1900–2199 年）。",
+    "range": "请选择 1 至 31 天，结束日期不能早于开始日期。",
+    "limit": "文件过大或日程过于复杂。请减少文件，或从日历中导出更短的时段。",
+    "failed": "无法生成 PNG。请缩短日期范围后重试。",
+    "saved": "已开始下载 · busy-times.png",
+    "how": "分享静态忙闲图",
+    "step1": "将有权使用的日历导出为 UTF-8 编码的 .ics 文件。一次可选 20 个，共不超过 8 MiB。新选择会替换上一批。",
+    "step2": "核对日期和时区。忙段向外取整到分钟，重叠或首尾相接的时段会合并。忽略已取消或标为空闲的日程。全天事件按日历日期计算。",
+    "step3": "检查完整预览后下载 busy-times.png。只分享这张图片。忙闲规律也可能暴露作息，空白处不保证可约。",
+    "support": "请使用标准地区时区。复杂重复规则或时钟调整可能阻止导出。仅语言偏好会保存在本机。",
+    "close": "关闭",
+    "sample": "示例",
+    "busyOnly": "仅含时间 · 不含日程详情",
+    "info": "选择日期以核对忙碌时段。"
+  }
+};
+'use strict';
+(() => {
+  const $=id=>document.getElementById(id);
+  const key='LXBusyVeil.language', DAY=86400000;
+  let language='en', files=[], source='empty', failure='', revision=0, first=null;
+  let failureIndex=0, fileCount=0;
+  try { if(localStorage.getItem(key)==='zh-CN') language='zh-CN'; } catch {}
+  const msg=(k,n)=>strings[language][k].replace('{n}',String(n));
+  const pad=x=>String(x).padStart(2,'0');
+  const time=m=>pad(Math.floor(m/60))+':'+pad(m%60);
+  const span=([a,b])=>time(a)+'–'+time(b);
+  const format=(value,opts)=>new Intl.DateTimeFormat(language,{timeZone:'UTC',...opts}).format(Busy.day(value));
+  const zone=$('zone'), start=$('from'), end=$('to'), canvas=$('sheet');
+  const zones=new Set(['UTC','America/New_York','America/Los_Angeles','Europe/London','Europe/Paris',
+    'Asia/Shanghai','Asia/Tokyo','Asia/Kolkata','Australia/Sydney',...Intl.supportedValuesOf('timeZone')]);
+  for(const z of [...zones].sort()) zone.add(new Option(z,z));
+  zone.value='UTC';
+
+  // No source fields are accepted here. Every label comes from a validated
+  // date, a numeric offset or a merged pair of minute positions.
+  function paint(days) {
+    const cols=Math.min(7,days.length), rows=Math.ceil(days.length/7);
+    let min=8*60, max=18*60;
+    for(const d of days) for(const [a,b] of d.blocks) {
+      min=Math.min(min,Math.floor(a/60)*60);
+      max=Math.max(max,Math.ceil(b/60)*60);
+    }
+    const hours=(max-min)/60, step=Math.max(62,Math.round(890/hours));
+    const x0=174, top=160, width=212, grid=step*hours, rowHeight=top+grid+60;
+    const W=x0+width*7+36;
+    canvas.width=W;
+    canvas.height=rowHeight*rows;
+    const cx=canvas.getContext('2d',{alpha:false});
+    cx.fillStyle='#ffffff';
+    cx.fillRect(0,0,W,canvas.height);
+    cx.textAlign='center';
+    cx.textBaseline='middle';
+    const label=(s,x,y,size,weight=500,color='#292744')=>{
+      cx.fillStyle=color;
+      cx.font=weight+' '+size+'px "Segoe UI", system-ui, sans-serif';
+      cx.fillText(s,x,y);
+    };
+    const line=(x,y,w,h,c='#dedfec')=>{
+      cx.fillStyle=c; cx.fillRect(Math.round(x),Math.round(y),w,h);
+    };
+    const column=width*7/cols;
+    for(let r=0;r<rows;r++) {
+      const week=days.slice(7*r,r*7+7);
+      const y=r*rowHeight+top;
+      if (r) line(0,y-top,W,3,'#d3d3e2');
+      const {date,offset}=week[0];
+      const suffix=offset===0?'':(offset>0?'+':'−')+time(Math.abs(offset));
+      label(date.slice(0,4),x0/2,y-101,30,650);
+      label('UTC'+suffix,x0/2,y-54,24,550,'#53489a');
+      const gridWidth=column*week.length;
+      for(let h=0;h<=hours;h++) {
+        const Y=y+h*step;
+        label(time(min+h*60),x0/2,Y,27,500,'#53566f');
+        line(x0,Y,gridWidth,2);
+        if (h<hours && hours<=14) {
+          for(let x=0;x<gridWidth;x+=16) line(x0+x,Y+step/2,7,1,'#e7e8f0');
+        }
+      }
+      line(x0,y,2,grid);
+      week.forEach((d,i)=>{
+        const x=x0+column*i, mid=x+column/2;
+        const labelDay=format(d.date,{weekday:'short'});
+        label(labelDay,mid,y-104,28,600,'#575977');
+        const stamp=d.date.slice(0,4)===date.slice(0,4)?format(d.date,{month:'short',day:'numeric'}):d.date;
+        label(stamp,mid,y-54,stamp.length>8?27:34,650);
+        line(x+column,y,2,grid);
+        for(const [a,b] of d.blocks) {
+          const height=(b-a)*step/60, gap=Math.min(3,height/10);
+          const y1=y+(a-min)*step/60;
+          cx.fillStyle='#5a47c9';
+          cx.beginPath();
+          cx.roundRect(x+9,y1+gap,column-18,Math.max(1,height-2*gap),Math.min(13,height/4));
+          cx.fill();
+          if(height>=38) label(span([a,b]),mid,y1+height/2,26,600,'#fff');
+        }
+      });
+    }
+  }
+  function criticalPNG(canvas) {
+    const encoded=canvas.toDataURL('image/png');
+    if(!encoded.startsWith('data:image/png;base64,')) throw new Error('failed');
+    const bytes=Uint8Array.from(atob(encoded.split(',')[1]),c=>c.charCodeAt(0));
+    const view=new DataView(bytes.buffer);
+    const parts=[bytes.slice(0,8)], names=[];
+    let pos=8;
+    while(pos<bytes.length) {
+      const size=view.getUint32(pos)+12;
+      const name=String.fromCharCode(...bytes.slice(pos+4,pos+8));
+      if(['IHDR','IDAT','IEND'].includes(name)) {
+        parts.push(bytes.slice(pos,pos+size));
+        names.push(name);
+      }
+      pos+=size;
+    }
+    if(pos!==bytes.length || !/^IHDR(IDAT)+IEND$/.test(names.join(''))) throw new Error('failed');
+    return new Blob(parts,{type:'image/png'});
+  }
+
+  function clearResult() {
+    $('result').hidden=true;
+    $('save').disabled=true;
+    $('notice').hidden=true;
+    $('list').replaceChildren();
+    $('status').textContent='';
+    canvas.width=canvas.height=1;
+    first=null;
+  }
+  function notice(code,index=0) {
+    $('notice').hidden=false;
+    $('notice').classList.toggle('error',!['none','loading','empty'].includes(code));
+    $('reason').textContent=(index?msg('badFile',index):'')+msg(code);
+    $('jump').hidden=code!=='none' || !first;
+    $('utc').hidden=!['shift','clock'].includes(code) || zone.value==='UTC';
+  }
+  function render() {
+    document.querySelector('main').setAttribute('aria-busy',String(source==='loading'));
+    clearResult();
+    const n=(Date.parse(end.value)-Date.parse(start.value))/DAY+1;
+    const valid=n>0 && n<=31;
+    $('duration').textContent=valid?msg(n===1?'single':'duration',n):'';
+    $('prev').disabled=$('next').disabled=!valid;
+    $('source').hidden=source==='empty';
+    $('demo').hidden=source==='source';
+    $('loaded').textContent=source==='files'?msg(fileCount===1?'file':'many',fileCount):msg(source);
+    $('subtitle').textContent=msg('info');
+    if(source==='loading'||source==='empty'||failure) return notice(failure||source,failure?failureIndex:0);
+    if (!valid) return notice('range');
+    try {
+      const data=Busy.project(files,start.value,end.value,zone.value);
+      first=data.first;
+      const active=data.days.filter(d=>d.blocks.length);
+      if(!active.length) return notice('none');
+      const count=active.reduce((n,d)=>n+d.blocks.length,0);
+      const dateLabel=d=>format(d,{month:'short',day:'numeric',year:'numeric'});
+      $('subtitle').textContent=(source==='source'?msg('sample')+'  ·  ':'')+dateLabel(start.value)+
+        (n===1?'':' – '+dateLabel(end.value))+'  ·  '+msg(count===1?'unique':'total',count);
+      paint(data.days);
+      for (const d of active) {
+        const li=document.createElement('li'), b=document.createElement('b'), text=document.createElement('span');
+        b.textContent=d.date;
+        text.textContent=d.blocks.map(span).join('   /   ');
+        li.append(b,text);
+        $('list').append(li);
+      }
+      $('status').textContent=msg('busyOnly');
+      $('save').disabled=false;
+      $('result').hidden=false;
+    } catch(e) {
+      clearResult();
+      notice(Object.hasOwn(strings.en,e.message)?e.message:'format',e.fileIndex);
+    }
+  }
+  function setLanguage(lang,persist=false) {
+    language=lang==='zh-CN'?'zh-CN':'en';
+    document.documentElement.lang=language;
+    document.title='LXBusyVeil · '+msg('title');
+    if(persist) try {localStorage.setItem(key,language);} catch {}
+    $('en').setAttribute('aria-pressed',language==='en');
+    $('zh').setAttribute('aria-pressed',language==='zh-CN');
+    for(const el of document.querySelectorAll('[data-t]')) el.textContent=msg(el.dataset.t);
+    for(const el of document.querySelectorAll('[data-name]')) {
+      el.title=msg(el.dataset.name);
+      el.setAttribute('aria-label',el.title);
+    }
+    render();
+  }
+  $('en').onclick=()=>setLanguage('en',true);
+  $('zh').onclick=()=>setLanguage('zh-CN',true);
+  window.addEventListener('storage',e=>{if(e.key===key||e.key===null) setLanguage(e.newValue);});
+  $('help').onclick=()=>document.querySelector('dialog').showModal();
+  $('close').onclick=()=>document.querySelector('dialog').close();
+  function setRange(t,n=7) {
+    start.value=Busy.dateText(t);
+    end.value=Busy.dateText(t+(n-1)*DAY);
+  }
+  function monday() {
+    const parts=new Intl.DateTimeFormat('en-CA',{timeZone:zone.value,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    const obj=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+    const t=Date.UTC(+obj.year,+obj.month-1,+obj.day);
+    return t-(new Date(t).getUTCDay()+6)%7*DAY;
+  }
+  function demo() {
+    revision++;
+    failure='';
+    zone.value='UTC';
+    const t=monday();
+    setRange(t);
+    const stamp=(d,hm)=>Busy.dateText(t+d*DAY).replaceAll('-','')+'T'+hm+'00';
+    const slots=[[0,'0900','1030'],[0,'1000','1100'],[0,'1400','1530'],
+      [1,'1030','1230'],[1,'1530','1700'],[2,'0830','1000'],[2,'1130','1300'],[2,'1430','1600'],
+      [3,'0930','1130'],[3,'1300','1430'],[4,'1100','1230'],[4,'1500','1730'],[5,'0930','1100']];
+    files=[['BEGIN:VCALENDAR','VERSION:2.0',...slots.map(([d,a,b],i)=>
+      ['BEGIN:VEVENT','UID:demo-'+i,'DTSTART:'+stamp(d,a),'DTEND:'+stamp(d,b),'END:VEVENT'].join('\n')),'END:VCALENDAR'].join('\n')];
+    source='source';
+    render();
+  }
+  function move(delta) {
+    const n=(Date.parse(end.value)-Date.parse(start.value))/DAY+1;
+    setRange(Date.parse(start.value)+delta*n*DAY,n);
+    render();
+  }
+  $('prev').onclick=()=>move(-1);
+  $('next').onclick=()=>move(1);
+  $('jump').onclick=()=>{setRange(Busy.day(first));render();};
+  $('utc').onclick=()=>{zone.value='UTC';render();};
+  $('week').onclick=()=>{setRange(monday());render();};
+  $('demo').onclick=demo;
+  $('clear').onclick=()=>{
+    revision++;
+    files=[]; failure=''; source='empty';
+    render();
+    $('pick').focus();
+  };
+  for(const control of [start,end,zone]) control.oninput=render;
+  $('pick').onclick=()=>$('files').click();
+  $('files').onchange=e=>{
+    if(e.target.files.length) load([...e.target.files]);
+    e.target.value='';
+  };
+  async function load(batch) {
+    const token=++revision;
+    files=[]; source='loading'; failure='';
+    fileCount=batch.length;
+    failureIndex=0;
+    let current=0;
+    render();
+    try {
+      if(!batch.length) throw new Error('format');
+      if(batch.length>20 || batch.reduce((n,f)=>n+f.size,0)>8388608) throw new Error('limit');
+      const next=[];
+      for(const file of batch) {
+        current++;
+        if(!/\.ics$/i.test(file.name)) throw new Error('format');
+        const bytes=new Uint8Array(await file.arrayBuffer());
+        if(token!==revision) return;
+        // Unfold before decoding. A producer may split a UTF-8 sequence.
+        let count=0;
+        for(let i=0;i<bytes.length;i++) {
+          const fold=bytes[i]===13 && bytes[i+1]===10?2:bytes[i]===10?1:0;
+          if(fold && (bytes[i+fold]===32||bytes[i+fold]===9)) i+=fold;
+          else bytes[count++]=bytes[i];
+        }
+        next.push(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,count)));
+      }
+      files=next;
+      source='files';
+    } catch(e) {
+      if(token!==revision) return;
+      source='files';
+      failureIndex=current;
+      failure=e.message==='limit'?'limit':'format';
+    } finally {
+      if(token===revision) render();
+    }
+  }
+  document.addEventListener('dragover',e=>e.preventDefault());
+  document.addEventListener('drop',e=>e.preventDefault());
+  $('pick').ondragover=()=>$('pick').classList.add('over');
+  $('pick').ondragleave=()=>$('pick').classList.remove('over');
+  $('pick').ondrop=e=>{
+    $('pick').classList.remove('over');
+    load([...e.dataTransfer.files]);
+  };
+  $('save').onclick=()=>{
+    if($('save').disabled || $('result').hidden) return;
+    try {
+      const link=document.createElement('a');
+      link.download='busy-times.png';
+      link.href=URL.createObjectURL(criticalPNG(canvas));
+      document.body.append(link); link.click(); link.remove();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      $('status').textContent=msg('saved');
+    } catch { $('status').textContent=msg('failed'); }
+  };
+  setLanguage(language);
+  demo();
+})();</script>
+</body>
+</html>
