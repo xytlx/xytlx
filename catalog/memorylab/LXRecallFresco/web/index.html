@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- LXRecallFresco 0.1.0
+{{LICENSE}}-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LXRecallFresco</title>
+<style>{{web/style.css}}</style>
+</head>
+<body>
+<header><h1><span aria-hidden="true">{{icon.svg}}</span>LXRecallFresco</h1>
+<div class="tools">
+<button id="open" class="primary" data-i="folder" data-t="open"></button>
+<button id="sample" data-i="book" data-t="load"></button>
+<button id="export" data-i="down" data-t="export"></button>
+</div>
+<div class="prefs">
+<button id="help" class="icon" data-i="help" data-label="help"></button>
+<div class="switch"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div>
+</header>
+<main>
+<section id="drawer" aria-labelledby="indexHeading">
+<div id="scene" aria-hidden="true">{{web/shore.svg}}</div>
+<div class="indexHead"><h2 id="indexHeading" data-t="index"></h2><button id="new" data-i="plus" data-t="new"></button></div>
+<div id="shelf" tabindex="0" data-label="entries" role="region"></div>
+<div id="editor" hidden>
+<label for="summary" id="editTitle"></label>
+<textarea id="summary" maxlength="500" rows="3" data-hint="summaryHint"></textarea>
+<div class="row"><span id="refCount"></span><span id="counter"></span></div>
+<div id="draftRefs"></div>
+<div id="editError" class="error" role="alert"></div>
+<div class="row"><button id="remove" class="icon" data-i="bin" data-label="remove"></button>
+<button id="cancel" data-t="cancel"></button><button id="save" class="gold" data-t="save" data-i="check"></button></div>
+</div>
+<div class="sizes">
+<div class="row"><span data-t="sizeTitle"></span><strong id="percent"></strong></div>
+<div class="meter"><div id="fill"></div></div>
+<div class="row"><span id="compact"></span><span id="original"></span></div>
+</div>
+</section>
+<section id="paper" aria-labelledby="docTitle">
+<div id="paperHead">
+<div class="row title"><h2 id="docTitle"></h2><span id="tag" data-t="sample"></span></div>
+<div class="tabs"><button id="full" data-i="page"></button><button id="excerpts" data-i="quote"></button>
+<button id="range" data-i="select" data-t="range"></button></div>
+</div>
+<div id="reading" tabindex="0" role="region" data-label="full">
+<div id="source"></div>
+</div>
+<div id="results" hidden tabindex="0" role="region" data-label="excerpts">
+<div class="row context"><label for="context" data-t="context"></label><select id="context">
+<option value="0"></option><option value="40"></option><option value="80"></option><option value="160"></option><option value="500"></option>
+</select></div>
+<div id="clips"></div>
+</div>
+<div id="bottom"><span id="tip"></span><button id="append" data-t="append"></button>
+<button id="use" class="primary" data-i="plus"></button></div>
+</section>
+<svg id="wires" aria-hidden="true"></svg>
+</main>
+<footer><span id="privacy" data-i="lock" data-t="offline"></span><div role="status" id="status"></div></footer>
+<dialog id="input" aria-labelledby="inputTitle">
+<div class="row"><h2 id="inputTitle" data-t="open"></h2><button class="close icon" data-i="close" data-label="close"></button></div>
+<button class="fileButton" data-i="folder" data-t="choose"></button>
+<input type="file" id="file" hidden accept=".txt,.md,.json,.jsonl">
+<p data-t="formats"></p>
+<div class="row"><label for="raw" data-t="paste"></label>
+<select id="format" data-label="format"><option value="text" data-t="text"></option><option value="json" data-t="json"></option><option value="jsonl">JSONL</option></select></div>
+<textarea rows="6" id="raw" data-hint="pasteTip"></textarea>
+<div id="inputError" class="error" role="alert"></div>
+<div class="actions"><button class="close" data-t="cancel"></button><button id="apply" class="primary" data-t="apply"></button></div>
+</dialog>
+<dialog id="position" aria-labelledby="posTitle">
+<div class="row"><h2 data-t="range" id="posTitle"></h2><button class="icon close" data-label="close" data-i="close"></button></div>
+<p id="posHint"></p><textarea id="passageText" data-label="full" readonly rows="5"></textarea><div class="pair">
+<label><span data-t="start"></span><input id="start" type="number" step="1" min="0"></label>
+<label><span data-t="end"></span><input id="end" type="number" step="1" min="1"></label></div>
+<blockquote id="posPreview"></blockquote><div id="posError" class="error" role="alert"></div>
+<div class="actions"><button id="take" data-t="take" class="primary"></button></div>
+</dialog>
+<dialog id="output" aria-labelledby="outTitle">
+<div class="row"><h2 id="outTitle" data-t="export"></h2><button class="icon close" data-i="close" data-label="close"></button></div>
+<button id="private" class="primary" data-i="lock" data-t="private"></button>
+<p data-t="privateHint"></p>
+<button id="share" data-i="page" data-t="share"></button>
+<p data-t="shareHint"></p><div role="alert" id="outError" class="error"></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="row"><h2 id="guideTitle" data-t="help"></h2><button class="icon close" data-i="close" data-label="close"></button></div>
+<ol><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li><li data-t="step4"></li></ol>
+<p data-t="limits"></p><p data-t="mcp"></p>
+</dialog>
+<script>{{adapter/core.cjs}}</script>
+<script>const messages={{web/messages.json}};
+{{web/app.js}}</script>
+</body>
+</html>

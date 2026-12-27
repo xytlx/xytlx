@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Writing room • Local test page</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f8;color:#33293c;font:17px/1.5 "Segoe UI",system-ui,sans-serif}
+header{padding:22px 6%;background:#fff;border-bottom:1px solid #e5dfea;display:flex;gap:22px;align-items:center}
+header strong{font-size:21px}small,span,p{color:#696173}main{width:min(800px,calc(100% - 450px));margin:48px 0 48px 6%}
+h1{font-size:36px;letter-spacing:-1px;margin:0}p{margin:5px 0 27px}
+section{border-radius:17px;padding:26px 30px;background:#fff;box-shadow:0 3px 14px #4322580b;margin:18px 0}
+label{display:block;font-weight:650;margin-bottom:16px;font-size:19px}textarea{width:100%;display:block;font:19px/1.7 "Segoe UI",system-ui,sans-serif;color:#382b3d;height:150px;padding:16px;resize:vertical;border-radius:8px;border:1px solid #b3aabb}
+textarea:focus{outline:1px solid #367961}div{display:flex;gap:14px;align-items:center;margin-top:18px}button{margin-left:auto;border:0;border-radius:9px;color:white;font:600 16px "Segoe UI";padding:12px 22px;background:#5d456d}
+output{font-weight:650;color:#126749}#other{height:88px}details{margin-top:45px}summary{cursor:pointer}
+@media(max-width:1100px){main{width:86%;margin-top:365px}}input,iframe,[contenteditable]{display:block;margin:20px 0}
+</style></head>
+<body><header><strong>Writing room</strong><small>Local test page · Synthetic examples</small></header>
+<main><h1>Weekend ride</h1><p>Try Enter in either draft. This page counts shortcuts without sending anything.</p>
+<section><label for="main">Message draft</label><textarea id="main" spellcheck="false"></textarea>
+<div><span>Page received Enter</span><output id="count">0</output><button id="send">Test Send</button></div></section>
+<section><label for="other">Second draft</label><textarea id="other" spellcheck="false">Would the riverside path be quieter on Sunday?</textarea>
+<div><span>Page received Enter</span><output id="second">0</output></div></section>
+<details><summary>Additional field tests</summary><input aria-label="Single line"><input type="password" aria-label="Password">
+<textarea aria-label="Read only" readonly></textarea><textarea aria-label="Disabled" disabled></textarea>
+<div contenteditable="true" role="textbox" aria-label="Rich editor">Editor</div>
+<iframe title="Nested page" srcdoc="<textarea aria-label='Nested'></textarea>"></iframe></details></main>
+<script>
+window.attempts=0;window.clicks=0;window.early=0;window.events=[];
+window.addEventListener('keydown',e=>{if(e.key==='Enter') early++},true);
+document.addEventListener('keydown', e=>{
+  if(e.key!=='Enter' && e.code!=='Enter' && e.code!=='NumpadEnter') return;
+  if(e.target.id==='main') document.getElementById('count').textContent=++attempts;
+  if(e.target.id==='other') document.getElementById('second').textContent++;
+});
+for(const type of ['keydown','keypress','keyup']) document.addEventListener(type,e=>{
+  if(e.target.id==='main' && (e.key==='Enter'||e.code==='Enter'||e.code==='NumpadEnter')) events.push(type);
+});
+document.getElementById('send').onclick=()=>clicks++;
+</script></body></html>

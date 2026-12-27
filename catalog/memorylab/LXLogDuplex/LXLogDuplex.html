@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXLogDuplex</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23163e39%22%2F%3E%0A%3Cpath%20d%3D%22M11%2014h29l10%209-10%209H11z%22%20fill%3D%22%23f6a184%22%2F%3E%0A%3Cpath%20d%3D%22M53%2050H24l-10-9%2010-9h29z%22%20fill%3D%22%2385dbca%22%2F%3E%0A%3Cpath%20d%3D%22M12%2016l14%2010%2013-10M52%2048%2038%2038%2025%2048%22%20fill%3D%22none%22%20stroke%3D%22%23163e39%22%20stroke-width%3D%223.6%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E">
+<style>:root {
+  color-scheme:light;
+  --ink:#212e2c;--muted:#566663;--line:#dcded8;--teal:#116559;--green:#11574e;
+  --mint:#eaf6f1;--clay:#a1452e;--peach:#fff1ea;--gold:#875007;--mono:Consolas,"SFMono-Regular",monospace;
+  font:15px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:#f6f6f1;scrollbar-color:#97aaa3 transparent;caret-color:var(--teal)
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+::selection{background:#bde6d9;color:#122f2b}
+body,h1,h2,h3,p,pre{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button,.meta,.brand,.utilities,.language,nav,.mast,.heading,.actions,.tools,.tabs,.search,.paneHead,.paneHead>div,.field,.foot,footer,footer>span,.columns>span,.blockHead,.turn,.badge,.identity,.link,.detailMeta{display:flex;align-items:center}
+button{justify-content:center;gap:8px;cursor:pointer;min-height:40px;background:transparent;border:0;border-radius:8px;font-size:14px;font-weight:600;padding:0 13px;transition:background-color .15s,color .15s}
+button:hover{background:#edf2ee;color:var(--green)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default;transform:none}
+:focus-visible{outline:3px solid #006d86;outline-offset:2px}
+i{display:inline-flex;align-items:center;justify-content:center;flex:none}
+i svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(91%,1376px);margin:auto}
+header{background:#fffefa;border-bottom:1px solid var(--line)}
+.mast{min-height:76px;gap:clamp(20px,4.8vw,90px)}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.7px;gap:11px;color:#183731}
+.brand svg{display:block;width:37px;height:37px}
+nav{align-self:stretch;gap:9px}
+nav button,.tabs button{height:100%;position:relative;border-radius:0;color:var(--muted);font-weight:600}
+nav button[aria-pressed=true],.tabs button[aria-pressed=true]{color:var(--green)}
+nav button[aria-pressed=true]:after,.tabs button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 9px -1px;height:3px;background:var(--teal);border-radius:3px 3px 0 0}
+.utilities{margin-left:auto;gap:13px}
+.language{background:#f0f1eb;border-radius:9px;padding:3px;gap:2px}
+.language button{font-size:13px;min-height:32px;padding:0 12px;border-radius:6px;color:#485853;white-space:nowrap}
+.language button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #16292124;color:var(--green)}
+.heading,.tools,.paneHead,.field,footer{justify-content:space-between;gap:18px}
+.heading{margin:35px 0 26px}
+h1{font:normal 40px/1.18 Georgia,"Times New Roman",serif;color:#1c3933;letter-spacing:-1.3px}
+:lang(zh-CN) h1{font:600 33px/1.4 "Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:.02em}
+.meta{gap:11px;margin-top:12px;color:var(--muted);font-size:13px;flex-wrap:wrap}
+#origin{color:#6a512c;background:#efe9d8;border-radius:5px;padding:2px 9px;font-weight:600}
+#filename{max-width:23ch;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#offline{display:flex;align-items:center;gap:5px;color:var(--teal)}
+#offline svg{height:15px;width:15px}
+#turns,#offline{border-left:1px solid #c7ccc6;padding-left:11px}
+.actions,.foot{gap:12px}
+.actions button,.foot button{min-height:44px;padding:0 18px;white-space:nowrap}
+.plain{color:var(--green)}
+.outline{background:#fff;border:1px solid #c7cfc9}
+.primary{background:var(--green);color:white}
+.primary:hover{background:#0a433c;color:white}
+#workspace{display:grid;grid-template-columns:minmax(0,2.21fr) minmax(342px,1fr);gap:23px;align-items:start}
+.sheet{background:white;border:1px solid var(--line);border-radius:15px;min-width:0}
+.tools,.paneHead{height:67px;padding:0 22px;border-bottom:1px solid #e5e7e1}
+.tabs{height:100%;gap:16px}
+.tabs button{padding:0 4px;gap:7px;white-space:nowrap}
+.tabs button[aria-pressed=true]:after{left:0;right:0}
+.tabs b{font-size:12px;line-height:21px;min-width:22px;padding:0 6px;border-radius:6px;background:#eef0ec;color:#485451}
+#matched b{color:#0e5e51;background:#def2ea}
+#review b{color:#895014;background:#fff0d4}
+.search{border:1px solid #bdc8c4;border-radius:8px;padding:0 11px;color:var(--muted);gap:8px;width:clamp(150px,15vw,226px);min-width:120px}
+.search:focus-within{outline:2px solid #006d86}
+.search input{border:0;outline:0;width:100%;height:36px;font-size:14px;min-width:0}
+::placeholder{color:#61716d;opacity:1}
+.columns,.pair{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:0}
+.columns{padding:19px 32px 9px}
+.columns>span{gap:7px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.15px}
+.columns>span:last-child{grid-column:3}
+.clay{color:var(--clay)}
+.teal{color:var(--teal)}
+#records{padding:0 19px 22px}
+.turn{gap:13px;padding:14px 9px 12px;min-width:0;font-size:14px}
+.turn:not(:first-child){margin-top:12px;border-top:1px solid #e5e7e1;padding-top:20px}
+.turn strong{font:600 12px/1.5 var(--mono);letter-spacing:.55px;text-transform:uppercase;color:var(--muted);flex:none}
+.turn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.turn span:not(:empty){padding-left:13px;border-left:1px solid #cdd3ce}
+.pair{width:100%;text-align:left;padding:5px 6px;border:1.5px solid transparent;border-radius:12px;position:relative}
+.pair:hover{background:#f6f8f6}
+.pair[aria-pressed=true]{border-color:#24796b;box-shadow:0 0 0 1px #24796b;background:#fcfffd}
+.slot{display:flex;align-items:center;gap:13px;min-width:0;padding:12px 15px;border-radius:8px;min-height:72px;background:var(--peach);color:#633628}
+.slot.reply{background:var(--mint);color:#164e46}
+.slot>i{width:34px;height:34px;color:var(--clay);background:#fbdfd1;border-radius:9px}
+.reply>i{background:#d2ede4;color:#156658}
+.slot>span{min-width:0}
+.slot strong,.slot small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot strong{font-size:15px;font-weight:600}
+.slot small{margin-top:4px;font:13px/1.4 var(--mono);color:#795345}
+.reply small{color:#416b62}
+.slot.gap{background:#fffaf1;border:1px dashed #d9af73;color:#814a09}
+.slot.gap>i{color:#874c05;background:#faebce}
+.slot.gap small{color:#80591c}
+.link{position:relative;color:var(--teal);justify-content:center}
+.link:before{content:"";position:absolute;width:100%;border-top:1.5px solid #7bb9ab}
+.link i{background:white;z-index:1;border-radius:50%;border:1.5px solid #46988a;padding:3px}
+.link svg{width:15px;height:15px;stroke-width:2.5}
+.link.warn{color:var(--gold)}
+.link.warn:before{border-top:1.5px dashed #c99a50}
+.warn i{border-color:#c99a50}
+h2{font-size:18px;font-weight:650;letter-spacing:-.35px}
+.paneHead button{color:var(--green);padding:0 9px}
+.paneHead>div{gap:3px}
+aside{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}
+#details{padding:22px}
+.identity,.detailMeta,.blockHead{gap:10px;flex-wrap:wrap}
+.identity{justify-content:space-between;margin-bottom:9px}
+.identity h3{font-size:19px;line-height:1.3;letter-spacing:-.3px;overflow-wrap:anywhere}
+.badge{gap:5px;border-radius:20px;background:#dff4ea;color:#105e50;padding:4px 10px;font:600 12px "Segoe UI","Microsoft YaHei",sans-serif}
+.badge svg{height:15px;width:15px}
+.badge.warn{color:var(--gold);background:#fff1d7}
+.detailMeta{color:var(--muted);font:13px/1.5 var(--mono);overflow-wrap:anywhere}
+.blockHead{margin:22px 0 9px;font-size:14px;font-weight:650;gap:7px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 var(--mono);background:#f5f6f3;border-radius:8px;padding:14px;color:#263f3a;tab-size:2}
+#details pre{max-height:245px;overflow:auto}
+#details pre.clay{background:#fff5ef;color:#613f32}
+#details pre.teal{background:#edf8f4;color:#194e45}
+.ref{font:12px/1.5 var(--mono);color:var(--muted);margin-top:7px;overflow-wrap:anywhere}
+#details .outline{width:100%;margin-top:22px;color:var(--green)}
+.advice{margin-top:18px;background:#fff7e8;color:#73440d;padding:15px;border-radius:8px;font-size:14px}
+.advice strong{display:block;margin-bottom:5px}
+.empty{margin:25px 0;color:var(--muted);text-align:center;padding:16px}
+#rawNote{margin:20px 23px;color:var(--muted)}
+#raw{margin:20px;max-height:65vh;overflow:auto;font-size:14px}
+footer{margin:20px 0 32px;font-size:13px;color:var(--muted)}
+footer>span{gap:7px}
+footer>span:last-child{white-space:nowrap}
+dialog{padding:0;border:none;color:var(--ink);width:min(600px,94%);border-radius:15px;max-height:92vh}
+dialog::backdrop{background:#12282165}
+.body{padding:20px 24px 24px}
+.body p{font-size:14px;color:var(--muted);margin-bottom:13px}
+.body h3{margin:15px 0 4px;font-size:16px}
+.body h3:first-child{margin-top:0}
+.field button{color:var(--green);font-size:13px;padding:0 5px;flex:none}
+label{font-size:14px;font-weight:600}
+textarea{resize:vertical;border-radius:8px;border:1px solid #8e9f97;padding:10px;width:100%;font:14px/1.45 var(--mono)}
+.body small{color:var(--muted);overflow-wrap:anywhere}
+.foot{justify-content:flex-end;padding-top:13px;border-top:1px solid var(--line)}
+#error{color:#872c17;background:var(--peach);padding:10px;border-radius:6px}
+#notice:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#173d38;color:white;border-radius:8px;padding:12px 20px;pointer-events:none}
+@media(max-width:1200px){
+ .wrap{width:95%}.mast{gap:20px}nav{gap:0}nav button{padding:0 9px}.utilities{gap:5px}
+ #workspace{gap:14px;grid-template-columns:minmax(0,1fr) 315px}
+ .tabs{gap:7px}.tabs button{font-size:13px}.tools{gap:6px;padding:0 13px}
+ .columns,.pair{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr)}
+ #records{padding:0 10px 15px}.slot{gap:9px;padding:10px}.slot strong{font-size:14px}
+ #details{padding:17px}.heading{gap:10px;flex-wrap:wrap}.actions{gap:6px}.actions button{padding:0 12px}
+}
+@media(max-width:1010px){
+ .brand{font-size:18px}.mast{gap:12px}.mast button{font-size:13px}
+ .tools{height:auto;flex-wrap:wrap;padding:0 14px 12px}.tabs{height:50px}.search{width:100%}
+ .actions button{font-size:13px}h1{font-size:34px}
+}
+@media(max-width:910px){
+ .mast,.heading{flex-wrap:wrap}.mast{padding-top:14px}.heading{margin:21px 0}
+ nav{order:3;width:100%;height:46px}
+ #workspace{grid-template-columns:100%}aside{position:static;max-height:none}
+ .tools{padding-bottom:10px}.actions{flex-wrap:wrap}.actions button{min-height:40px}
+}
+@media(max-width:600px){
+ .utilities #help span,.slot>i{display:none}.utilities{margin-left:0}.mast{justify-content:space-between;gap:6px}
+ .language button{padding:0 7px}.brand{gap:6px}
+ nav button{padding:0 6px;gap:4px}.tabs{gap:3px}.tabs button{gap:3px}
+ .columns,.pair{grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr)}
+ .columns{padding:14px 20px 0}.columns>span{font-size:11px;letter-spacing:.5px}
+ .actions button{padding:0 8px}.actions .plain{padding-left:0}.actions{gap:4px}
+ .slot{padding:9px}.slot small{font-size:12px}#records{padding:0 6px 10px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none;transform:none!important}}</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="15" fill="#163e39"/>
+<path d="M11 14h29l10 9-10 9H11z" fill="#f6a184"/>
+<path d="M53 50H24l-10-9 10-9h29z" fill="#85dbca"/>
+<path d="M12 16l14 10 13-10M52 48 38 38 25 48" fill="none" stroke="#163e39" stroke-width="3.6" stroke-linejoin="round"/>
+</svg></span>LXLogDuplex</div>
+  <nav data-aria="navigation">
+    <button id="desk"><i data-i="pairs"></i><span data-t="desk"></span></button>
+    <button id="transcript"><i data-i="lines"></i><span data-t="transcript"></span></button>
+    <button id="source"><i data-i="code"></i><span data-t="source"></span></button>
+  </nav>
+  <div class="utilities">
+    <button id="help" data-aria="help"><i data-i="help"></i><span data-t="help"></span></button>
+    <div class="language" role="group" data-aria="language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div>
+      <h1 data-t="title"></h1>
+      <div class="meta"><span id="origin"></span><span id="filename"></span><span id="turns"></span><span id="offline"><i data-i="shield"></i><span data-t="offline"></span></span></div>
+    </div>
+    <div class="actions">
+      <button id="sample" class="plain"><i data-i="flask"></i><span data-t="sample"></span></button>
+      <button id="export" class="outline"><i data-i="download"></i><span data-t="export"></span></button>
+      <button id="import" class="primary"><i data-i="upload"></i><span data-t="import"></span></button>
+    </div>
+  </div>
+  <div id="workspace">
+    <section class="sheet" data-aria="desk">
+      <div class="tools">
+        <div role="group" data-aria="filters" class="tabs">
+          <button id="all"><span data-t="all"></span><b></b></button>
+          <button id="matched"><span data-t="matched"></span><b></b></button>
+          <button id="review"><span data-t="review"></span><b></b></button>
+        </div>
+        <label class="search"><i data-i="search"></i><input type="search" id="search" data-aria="find" autocomplete="off"></label>
+      </div>
+      <div class="columns" aria-hidden="true">
+        <span class="clay"><i data-i="out"></i><span data-t="call"></span></span>
+        <span class="teal"><i data-i="in"></i><span data-t="result"></span></span>
+      </div>
+      <div id="records"></div>
+    </section>
+    <aside class="sheet" data-aria="inspect">
+      <div class="paneHead"><h2 data-t="inspect"></h2><div><button id="prev" data-aria="prev"><i data-i="up"></i></button><button id="next" data-aria="next"><i data-i="down"></i></button></div></div>
+      <div id="details"></div>
+    </aside>
+  </div>
+  <section id="reader" class="sheet" hidden>
+    <div class="paneHead"><h2 id="rawTitle"></h2><div><button id="edit" data-t="edit"></button><button id="back"><i data-i="left"></i><span data-t="back"></span></button></div></div>
+    <p id="rawNote"></p>
+    <pre id="raw" tabindex="0"></pre>
+  </section>
+  <footer><span><i data-i="shield"></i><span data-t="privacy"></span></span><span>LXLogDuplex &nbsp; 0.1.0</span></footer>
+</main>
+<dialog id="ingest" aria-labelledby="importTitle">
+  <div class="paneHead"><h2 id="importTitle" data-t="import"></h2>
+    <div class="language" role="group" data-aria="language"><button id="dialogEn" lang="en">English</button><button id="dialogZh" lang="zh-CN">简体中文</button></div>
+  </div>
+  <div class="body">
+    <p data-t="inputHint"></p>
+    <div class="field"><label for="input" data-t="inputLabel"></label><button id="choose"><i data-i="folder"></i><span data-t="select"></span></button></div>
+    <input type="file" id="file" hidden accept=".json,application/json">
+    <textarea id="input" rows="7" placeholder='{"messages": […], "events": […]}' spellcheck="false"></textarea>
+    <div class="field"><label for="extra" data-t="extraLabel"></label><button id="chooseExtra"><i data-i="folder"></i><span data-t="select"></span></button></div>
+    <input type="file" id="eventFile" hidden accept=".json,application/json">
+    <textarea id="extra" rows="3" placeholder='[{"role":"tool","tool_call_id":"c1","content":"…"}]' spellcheck="false"></textarea>
+    <small data-t="extraHint"></small>
+    <div class="field"><button id="fill"><i data-i="flask"></i><span data-t="exampleFill"></span></button><small id="fileStatus" role="status"></small></div>
+    <p id="error" role="alert" hidden></p>
+    <div class="foot"><button id="cancel" class="outline" data-t="cancel"></button><button id="run" class="primary" data-t="match"></button></div>
+  </div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="paneHead"><h2 id="guideTitle" data-t="guide"></h2><button id="close" data-aria="close"><i data-i="x"></i></button></div>
+  <div class="body">
+    <h3 data-t="step1"></h3><p data-t="step1Text"></p>
+    <pre tabindex="0">{
+  "messages": [
+    {"role":"user","content":"Find a map"},
+    {"role":"assistant","tool_calls":[
+      {"id":"c1","type":"function",
+       "function":{"name":"find_map","arguments":"{}"}}
+    ]}
+  ],
+  "events": [
+    {"role":"tool","tool_call_id":"c1","content":"Map 3"}
+  ]
+}</pre>
+    <h3 data-t="step2"></h3><p data-t="step2Text"></p>
+    <h3 data-t="step3"></h3><p data-t="step3Text"></p><small data-t="limits"></small>
+  </div>
+</dialog>
+<div id="notice" role="status"></div>
+<script>'use strict';
+const Duplex = (() => {
+  const MAX = 1048576;
+  const size = s => new TextEncoder().encode(s).length;
+  const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const idOK = x => typeof x === 'string' && x.length > 0 && x.length <= 256 &&
+    x.trim() === x && !/[\x00-\x1f\x7f]/.test(x);
+  function reject(code) { throw new Error(code); }
+
+  // JSON.parse supplies the syntax check. Also reject repeated object keys before
+  // a last-key-wins interpretation can change the ID or the contents of a record.
+  function parse(text) {
+    if (typeof text !== 'string' || text.length > MAX || size(text) > MAX) reject('too_large');
+    let value;
+    try { value = JSON.parse(text); } catch { reject('bad_json'); }
+    const stack = [];
+    const tokens = /"(?:[^"\\]|\\.)*"\s*:?|[{}[\]]|-?\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?/g;
+    for (const [token] of text.matchAll(tokens)) {
+      if (token === '{' || token === '[') {
+        if (stack.push(new Set()) > 40) reject('too_deep');
+      } else if (token === '}' || token === ']') stack.pop();
+      else if (token.endsWith(':')) {
+        const key = JSON.parse(token.slice(0,-1));
+        const keys = stack.at(-1);
+        if (keys.has(key)) reject('duplicate_key');
+        keys.add(key);
+      } else if (token[0] !== '"') {
+        const n = Number(token);
+        if (!Number.isFinite(n) || (Number.isInteger(n) && !Number.isSafeInteger(n))) reject('unsafe_number');
+      }
+    }
+    return value;
+  }
+  function argumentsOK(args) {
+    if (object(args)) return true;
+    try { return typeof args === 'string' && object(parse(args)); }
+    catch { return false; }
+  }
+  const contentOK = c => typeof c === 'string' || (Array.isArray(c) && c.length > 0 &&
+    c.every(p => object(p) && p.type === 'text' && typeof p.text === 'string'));
+  const canonical = v => JSON.stringify(v, (_,o) => object(o)
+    ? Object.fromEntries(Object.keys(o).sort().map(k => [k,o[k]])) : o);
+  const disagree = xs => new Set(xs.map(x=>canonical(x.value))).size > 1;
+
+  function rebuild(input) {
+    if (!object(input) || !Array.isArray(input.messages) ||
+        ('events' in input && !Array.isArray(input.events)) ||
+        Object.keys(input).some(k => !['messages','events'].includes(k))) reject('bad_shape');
+    const { messages, events = [] } = input;
+    let count = messages.length + events.length;
+    if (count > 5000) reject('too_many');
+    if (size(JSON.stringify(input)) > MAX) reject('too_large');
+    const output = [], pairs = [], unresolved = [];
+    const anchors = new Map(), byId = new Map(), results = [], groups = new Map();
+    const unsafeIds = new Set();
+    let turn = 0;
+    function issue(reason, id, turn, ...refs) {
+      unresolved.push({id:idOK(id) ? id : null, turn, reason, refs});
+    }
+    function group(id, turn) {
+      const key = JSON.stringify([turn,id]);
+      if (!groups.has(key)) groups.set(key,{id,turn,calls:[],replies:[]});
+      return groups.get(key);
+    }
+    function addCall(value, ref, anchor) {
+      const id = value?.id;
+      if (!idOK(id)) return issue('invalid_call',null,anchor.turn,ref);
+      const valid = (value.type === undefined || value.type === 'function') &&
+        object(value.function) && idOK(value.function.name) && argumentsOK(value.function.arguments);
+      const g = group(id,anchor.turn);
+      if (!byId.has(id)) byId.set(id,new Set());
+      byId.get(id).add(anchor.turn);
+      g.calls.push({ref,value,valid,external:ref.startsWith('events')});
+      anchor.order.push(g);
+    }
+    function addResult(value, ref, scope) {
+      const id = value.tool_call_id;
+      if (!idOK(id)) return issue('invalid_result',null,scope,ref);
+      if ('turn' in value && (!Number.isSafeInteger(value.turn) || value.turn < 0 ||
+          (scope !== null && value.turn !== scope))) return issue('invalid_turn',id,scope,ref);
+      const t = value.turn ?? scope;
+      const valid = contentOK(value.content) && (!('name' in value) || idOK(value.name)) &&
+        (!('role' in value) || value.role === 'tool') &&
+        (!('type' in value) || value.type === 'tool_result');
+      const copy = {...value,role:'tool'};
+      delete copy.type;
+      delete copy.turn;
+      results.push({id,turn:t,ref,value:copy,valid});
+    }
+
+    messages.forEach((m,i) => {
+      const ref = 'messages['+i+']';
+      if (!object(m) || !['system','developer','assistant','user','tool'].includes(m.role))
+        return issue('invalid_message',null,turn,ref);
+      if (m.role === 'user') turn++;
+      if (m.role === 'tool') return addResult(m,ref,turn);
+      if (m.role !== 'assistant') {
+        if ((!Array.isArray(m.content) && typeof m.content !== 'string') || 'tool_calls' in m)
+          return issue('invalid_message',null,turn,ref);
+        return;
+      }
+      if (('tool_calls' in m && !Array.isArray(m.tool_calls)) ||
+          (m.content != null && typeof m.content !== 'string' && !Array.isArray(m.content)))
+        return issue('invalid_message',null,turn,ref);
+      const anchor = {turn,copy:{...m},order:[]};
+      anchors.set(i,anchor);
+      if (m.tool_calls) {
+        count += m.tool_calls.length;
+        if (count > 5000) reject('too_many');
+        anchor.copy.tool_calls = [...m.tool_calls];
+        m.tool_calls.forEach((v,j)=>addCall(v,ref+'.tool_calls['+j+']',anchor));
+      }
+    });
+    events.forEach((e,i) => {
+      const ref = 'events['+i+']';
+      if (!object(e)) return issue('invalid_event',null,null,ref);
+      if (e.type === 'tool_call') {
+        const a = anchors.get(e.message_index);
+        if (!a || ('turn' in e && e.turn !== a.turn) || 'role' in e) {
+          if (idOK(e.id)) unsafeIds.add(e.id);
+          return issue('invalid_anchor',e.id,null,ref);
+        }
+        addCall({id:e.id,type:'function',function:e.function},ref,a);
+      } else if (e.role === 'tool' || e.type === 'tool_result') addResult(e,ref,null);
+      else issue('invalid_event',null,null,ref);
+    });
+    for (const r of results) {
+      const scopes = byId.get(r.id);
+      if (r.ref.startsWith('events') && 'message_index' in r.value) {
+        const a = anchors.get(r.value.message_index);
+        if (!a || !a.order.some(g => g.id === r.id) || (r.turn !== null && a.turn !== r.turn)) {
+          issue('invalid_anchor',r.id,r.turn,r.ref);
+          continue;
+        }
+        r.turn = a.turn;
+        delete r.value.message_index;
+      }
+      if (r.turn === null && (scopes?.size > 1 || unsafeIds.has(r.id))) {
+        issue('ambiguous_turn',r.id,null,r.ref);
+        continue;
+      }
+      const t = r.turn ?? scopes?.values().next().value ?? null;
+      group(r.id,t).replies.push(r);
+    }
+    for (const g of groups.values()) {
+      const {calls,replies,id,turn:t} = g;
+      let reason;
+      if (calls.some(x=>!x.valid)) reason='invalid_call';
+      else if (replies.some(x=>!x.valid)) reason='invalid_result';
+      else if (calls.length>1) reason=disagree(calls)?'conflicting_calls':'duplicate_call';
+      else if (replies.length>1) reason=disagree(replies)?'conflicting_results':'duplicate_result';
+      else if (!calls.length) reason=byId.has(id)?'cross_turn':'orphan_result';
+      else if (!replies.length) reason='missing_result';
+      else if (replies[0].value.name && replies[0].value.name !== calls[0].value.function.name)
+        reason='name_conflict';
+      if (reason) issue(reason,id,t,...[...calls,...replies].map(x=>x.ref));
+      else g.pair = {id,turn:t,call:calls[0].ref,result:replies[0].ref};
+    }
+
+    // Keep ordinary messages in place. Only proven results enter the new transcript.
+    messages.forEach((m,i) => {
+      if (!object(m) || m.role === 'tool') return;
+      const a = anchors.get(i);
+      if (a) {
+        for (const g of a.order) {
+          if (g.calls.length === 1 && g.calls[0].valid && g.calls[0].external)
+            (a.copy.tool_calls ??= []).push(g.calls[0].value);
+        }
+        output.push(a.copy);
+        for (const g of a.order) if (g.pair) {
+          pairs.push(g.pair);
+          output.push(g.replies[0].value);
+        }
+      } else if (['user','developer','system'].includes(m.role) &&
+          (Array.isArray(m.content) || typeof m.content === 'string') && !('tool_calls' in m)) output.push(m);
+    });
+    return {source:input,messages:output,pairs,unresolved,
+      summary:{turns:turn,matched:pairs.length,unresolved:unresolved.length}};
+  }
+  return {parse,rebuild,MAX};
+})();
+if (typeof module !== 'undefined') module.exports = Duplex;</script>
+<script>const words = {"en":{"desk":"Pairing desk","transcript":"Transcript","source":"Original data","help":"Help","title":"Tool call matching","sample":"Load sample","example":"Sample","local":"Local input","import":"Import JSON","export":"Export report","offline":"Offline","all":"All records","matched":"Matched","review":"Needs review","find":"Search records","call":"Tool call","result":"Recorded result","turn":"Turn","prelude":"Before first user","unbound":"Unassigned","turns":"User turns","inspect":"Record details","parameters":"Arguments","output":"Result","view":"View original","reason":"Review notes","noID":"No valid ID","noCall":"No recorded call","noData":"No tool records in this conversation.","noHits":"No records match. Clear your search or change the filter.","pick":"Select a record to inspect its evidence.","exact":"Exact ID match","evidence":"Source records","missing_result":"Missing result","orphan_result":"Orphan result","ambiguous_turn":"Ambiguous turn","cross_turn":"Turn mismatch","name_conflict":"Tool name mismatch","duplicate_result":"Duplicate result","conflicting_results":"Conflicting results","duplicate_call":"Duplicate call","conflicting_calls":"Conflicting calls","invalid_result":"Invalid result","invalid_call":"Invalid call","invalid_turn":"Invalid turn","invalid_message":"Invalid message","invalid_anchor":"No valid assistant anchor","invalid_event":"Unknown event","fix_missing_result":"Look for a recorded result with this exact tool_call_id. Nothing was inserted.","fix_orphan_result":"Find the original call with this ID before adding a result.","fix_turn":"Check the user turn. Include the correct turn number on external results when IDs repeat.","fix_conflict":"Compare the records below. Keep only verified evidence in a new input, then import again.","fix_invalid":"Check the record against the format in Help. Correct your input and reimport.","fix_anchor":"Point message_index to the original assistant message, counting from zero.","rawText":"Read-only input in its original order.","newText":"Results follow their calls. Resolve flagged records before reusing this conversation.","back":"Back to pairs","inputLabel":"Conversation JSON","inputHint":"Paste a messages array or an object with messages and optional events.","extraLabel":"Separate events array (optional)","extraHint":"Use this field only if events are absent above.","select":"Choose file","match":"Match records","cancel":"Cancel","format":"See sample format","exampleFill":"Fill with sample","privacy":"Processed in this tab. Only your language choice is saved.","guard":"Replace the current report? Export it first if you need a copy.","replace":"Replace this draft with the selected data?","reading":"Reading file…","working":"Matching records…","bad_json":"Check the JSON syntax, including quotes, brackets and commas.","too_large":"Use at most 1 MiB of UTF-8 JSON.","too_many":"Use at most 5,000 messages, calls and events combined.","too_deep":"Reduce JSON nesting to 40 levels or fewer.","duplicate_key":"Repeated JSON key. Keep one value per key.","unsafe_number":"Use strings for large integers and precise numbers.","bad_shape":"Provide a messages array and optional events array. Remove other top-level keys.","twoEvents":"Events were provided twice. Use one source for events.","fileError":"Could not read this file. Choose a UTF-8 JSON file or paste its contents.","done":"Report ready","download":"Report download requested. The JSON includes original data.","guide":"How matching works","step1":"Supply one conversation","step1Text":"Import a UTF-8 JSON file or paste it. Add scattered results as events. Each user message starts a turn, beginning at 1. Earlier messages are in turn 0.","step2":"Check both sides","step2Text":"Only exact IDs are paired. If an ID appears in multiple turns, add turn to the external result. A separate tool_call event needs id, function and message_index pointing to an assistant message, starting at 0.","step3":"Export a copy","step3Text":"Export includes the source, rebuilt messages, pairs and unresolved records. Machine keys stay in English. Check for sensitive text before sharing. Recorded tools never run here.","limits":"Limit per input: 1 MiB, 5,000 records, 40 levels of nesting. Keep exact numbers in strings.","close":"Close","loaded":"File loaded","edit":"Edit input","prev":"Previous record","next":"Next record","more":"Show more records","untitled":"Pasted JSON","language":"Language","navigation":"Views","filters":"Filter by status","link":"Matched by call ID","original":"Original JSON"},"zh-CN":{"desk":"配对工作台","transcript":"重建记录","source":"原始数据","help":"帮助","title":"工具调用配对","sample":"载入示例","example":"示例","local":"本地输入","import":"导入 JSON","export":"导出报告","offline":"离线运行","all":"全部记录","matched":"已配对","review":"待核对","find":"搜索记录","call":"工具调用","result":"返回结果","turn":"回合","prelude":"首轮之前","unbound":"未指定回合","turns":"用户回合","inspect":"记录详情","parameters":"调用参数","output":"结果","view":"查看原文","reason":"核对说明","noID":"缺少有效 ID","noCall":"无对应调用","noData":"这段会话中没有工具记录。","noHits":"没有匹配项，请清空搜索或更改筛选。","pick":"选择记录以查看原始证据。","exact":"调用 ID 完全匹配","evidence":"原始记录","missing_result":"缺少返回结果","orphan_result":"孤立结果","ambiguous_turn":"回合不明确","cross_turn":"回合不一致","name_conflict":"工具名称不一致","duplicate_result":"结果重复","conflicting_results":"结果冲突","duplicate_call":"重复调用","conflicting_calls":"调用冲突","invalid_result":"结果无效","invalid_call":"调用无效","invalid_turn":"回合编号无效","invalid_message":"消息无效","invalid_anchor":"缺少有效助手消息位置","invalid_event":"未知事件","fix_missing_result":"请查找 tool_call_id 完全相同的返回记录。未填入任何结果。","fix_orphan_result":"请先找到具有此 ID 的原始调用，再补入结果。","fix_turn":"请检查用户回合。若 ID 复用，请在外部结果中提供正确的 turn。","fix_conflict":"请比较下方原始记录，在新输入中只保留能核实的证据，然后重新导入。","fix_invalid":"请按帮助中的格式检查记录，修正输入后重新导入。","fix_anchor":"请用从 0 起算的 message_index 指向原始助手消息。","rawText":"原始输入只读，顺序不变。","newText":"已配对结果紧随相应调用。复用会话前请先核对标记项。","back":"返回配对","inputLabel":"会话 JSON","inputHint":"粘贴消息数组，或含 messages 和可选 events 的对象。","extraLabel":"独立事件数组（可选）","extraHint":"仅在上方没有 events 时填写此处。","select":"选择文件","match":"开始配对","cancel":"取消","format":"查看示例格式","exampleFill":"填入示例","privacy":"数据只在本页处理，仅保存语言偏好。","guard":"要替换当前报告吗？如需保留，请先导出。","replace":"要用选中的数据替换当前草稿吗？","reading":"正在读取文件…","working":"正在配对记录…","bad_json":"请检查 JSON 语法，包括引号、括号和逗号。","too_large":"请使用不超过 1 MiB 的 UTF-8 JSON。","too_many":"消息、调用与事件合计不能超过 5000 条。","too_deep":"请将 JSON 嵌套深度减至 40 层以内。","duplicate_key":"JSON 中有重复的键，每个键只能保留一个值。","unsafe_number":"请用字符串表示大整数和高精度数字。","bad_shape":"请提供 messages 数组和可选的 events 数组，移除其他顶层字段。","twoEvents":"提供了两份事件，请只保留一处。","fileError":"文件读取失败，请选择 UTF-8 JSON 文件或粘贴内容。","done":"报告已生成","download":"已请求下载报告。JSON 含原始数据。","guide":"配对方法","step1":"提供一段会话","step1Text":"导入或粘贴 UTF-8 JSON。分散的结果可放入 events。每条用户消息开始一个回合，从 1 起算，之前的消息属于回合 0。","step2":"核对两侧记录","step2Text":"仅配对完全相同的 ID。跨回合重复的 ID 需要在外部结果中注明 turn。独立的 tool_call 事件需要 id、function 和从 0 起算的 message_index，指向助手消息。","step3":"导出副本","step3Text":"导出包含原始数据、重建消息、配对和未解决记录。机器字段保持英文。分享前请检查敏感信息。本工具不会执行记录中的调用。","limits":"每次输入上限为 1 MiB、5000 条记录、40 层嵌套。精确数字请使用字符串。","close":"关闭","loaded":"文件已载入","edit":"编辑输入","prev":"上一条","next":"下一条","more":"显示更多记录","untitled":"粘贴的 JSON","language":"语言","navigation":"视图","filters":"按状态筛选","link":"按调用 ID 配对","original":"原始 JSON"}};
+'use strict';
+const $=s=>document.getElementById(s);
+const icons={
+ pairs:'M3 5h6v5H3zM15 5h6v5h-6zM3 14h6v5H3zM15 14h6v5h-6zM9 7.5h6M9 16.5h6',
+ lines:'M5 4h14v16H5zM8.5 8h7M8.5 12h7M8.5 16h4',
+ code:'M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 4.7 2.5Q12 12.5 12 14M12 17h.01',
+ flask:'M9 3h6M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8',
+ download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ upload:'M12 15V3M7 8l5-5 5 5M4 15v5h16v-5',
+ search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0M16 16l5 5',
+ out:'M4 17v-5q0-5 5-5h11M15 2l5 5-5 5',
+ in:'M20 7v5q0 5-5 5H4M9 12l-5 5 5 5',
+ terminal:'M5 6l6 6-6 6m7 0h7',
+ receipt:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4',
+ check:'M5 12l4 4L19 6',warn:'M12 6v7m0 5h.01',
+ alert:'M12 3L2 21h20zM12 9v5m0 3h.01',
+ up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',left:'M20 12H4m6-6-6 6 6 6',
+ x:'M6 6l12 12M6 18L18 6',folder:'M3 6h7l2 2h9v12H3zM3 11h18',
+ shield:'M12 2l8 3v7q0 6-8 10-8-4-8-10V5zM8 12l3 3 5-6',
+ braces:'M9 3Q6 3 6 6v3q0 3-3 3 3 0 3 3v3q0 3 3 3M15 3q3 0 3 3v3q0 3 3 3-3 0-3 3v3q0 3-3 3',
+ link:'M10 14a4 4 0 0 1 0-6l4-4a4 4 0 0 1 6 6l-2 2M14 10a4 4 0 0 1 0 6l-4 4a4 4 0 0 1-6-6l2-2'
+};
+function node(tag,cls='',text) {
+  const el=document.createElement(tag);
+  if(cls) el.className=cls;
+  if(text!==undefined) el.textContent=text;
+  return el;
+}
+function icon(key) {
+  const el=node('i');
+  el.setAttribute('aria-hidden','true');
+  el.innerHTML='<svg viewBox="0 0 24 24"><path d="'+icons[key]+'"/></svg>';
+  return el;
+}
+document.querySelectorAll('[data-i]').forEach(el=>el.replaceWith(icon(el.dataset.i)));
+const key='LXLogDuplex.lang';
+let lang='en';
+try {if(localStorage.getItem(key)==='zh-CN') lang='zh-CN';} catch {}
+const t=k=>words[lang][k];
+const json=x=>JSON.stringify(x,null,2);
+const sample=(()=>{
+  const user=content=>({role:'user',content});
+  const ask=(...items)=>({role:'assistant',content:null,tool_calls:items.map(([id,name,args])=>({
+    id,type:'function',function:{name,arguments:JSON.stringify(args)}
+  }))});
+  const result=(tool_call_id,content)=>({role:'tool',tool_call_id,content});
+  return {messages:[
+    user('Plan a weekend in Lisbon.'),
+    ask(['call_01A','get_weather',{city:'Lisbon',date:'2026-05-16',units:'metric'}],
+        ['call_01B','search_flights',{from:'Paris',to:'Lisbon',date:'2026-05-16'}],
+        ['call_01C','find_hotels',{city:'Lisbon',guests:2,filters:{stars:4}}]),
+    {role:'assistant',content:'The forecast looks good. I found three flights.'},
+    user('Check local transport and nearby museums.'),
+    ask(['call_02A','get_directions',{from:'Airport',to:'Alfama'}],
+        ['call_02B','find_museums',{city:'Lisbon',type:'art'}],
+        ['call_02C','check_hours',{venue:'Tile Museum'}]),
+    user('Save the itinerary and estimate the cost.'),
+    ask(['call_03A','save_itinerary',{title:'Lisbon weekend'}],
+        ['call_03B','estimate_cost',{currency:'EUR',guests:2}])
+  ],events:[
+    result('call_01B','3 direct flights found'),result('call_02B','5 museums nearby'),
+    result('call_01A','Sunny, 23 °C'),result('call_02A','Metro · 35 min'),
+    result('call_02C','Open 10:00–18:00'),result('call_03B','€540 for two'),
+    result('call_03A','Saved as trip_128'),result('call_03A','Saved as trip_129'),
+    result('call_04Z','Airport pickup confirmed')
+  ]};
+})();
+let report, raw, label, isSample=true, dirty=false, rows=[], visible=[], selected;
+let view='desk', filter='all', limit=100, error='', busy='', draftFile='', noticeTimer;
+function resolve(ref) {
+  const [index,sub]=ref.match(/\d+/g).map(Number);
+  const v=(ref.startsWith('events')?report.source.events:report.source.messages)[index];
+  return sub===undefined?v:v.tool_calls[sub];
+}
+function organize() {
+  const order=new Map();
+  const prompts=new Map();
+  let turn=0, seq=0;
+  report.source.messages.forEach((m,i)=>{
+    if(m?.role==='user') prompts.set(++turn,typeof m.content==='string'?m.content:JSON.stringify(m.content));
+    if(Array.isArray(m?.tool_calls)) m.tool_calls.forEach((_,j)=>order.set('messages['+i+'].tool_calls['+j+']',seq++));
+  });
+  rows=[...report.pairs,...report.unresolved].map(record=>{
+    const refs=record.refs||[record.call,record.result];
+    const evidence=refs.map(resolve);
+    const call=evidence.find(v=>v?.function);
+    const result=evidence.find(v=>v?.role==='tool'||v?.type==='tool_result');
+    const prompt=prompts.get(record.turn)||'';
+    return {...record,refs,evidence,tool:call?.function,reply:result,prompt,
+      index:order.get(refs[0])??seq++,search:JSON.stringify(evidence).toLowerCase()};
+  }).sort((a,b)=>(a.turn??Infinity)-(b.turn??Infinity)||a.index-b.index);
+}
+function turnText(turn) {
+  if(turn===null) return t('unbound');
+  if(turn===0) return t('prelude');
+  return t('turn')+' '+String(turn).padStart(2,'0');
+}
+function displayName(r) {
+  return typeof r.tool?.name==='string' && r.tool.name || (r.reply?t('noCall'):t(r.reason));
+}
+function preview(value) {
+  if(typeof value==='string') return value;
+  if(Array.isArray(value)) return value.map(x=>x.text).join(' ');
+  return JSON.stringify(value);
+}
+function slot(cls,symbol,head,sub) {
+  const el=node('span','slot '+cls);
+  const box=node('span');
+  box.append(node('strong','',head),node('small','',sub));
+  el.append(icon(symbol),box);
+  return el;
+}
+function renderRows() {
+  const q=$('search').value.trim().toLowerCase();
+  visible=rows.filter(r=>(filter==='all'||(filter==='review')===!!r.reason) &&
+    (!q||r.search.includes(q)||r.prompt.toLowerCase().includes(q)||t(r.reason||'matched').toLowerCase().includes(q)));
+  if(!visible.includes(selected)) selected=visible[0];
+  const list=$('records');
+  list.replaceChildren();
+  let last;
+  if(!visible.length) list.append(node('p','empty',t(rows.length?'noHits':'noData')));
+  for(const [i,r] of visible.slice(0,limit).entries()){
+    if(last!==r.turn){
+      const section=node('div','turn');
+      const prompt=node('span','',r.prompt);
+      prompt.title=r.prompt;
+      section.append(node('strong','',turnText(r.turn)),prompt);
+      list.append(section);last=r.turn;
+    }
+    const row=node('button','pair');
+    row.dataset.index=i;
+    row.setAttribute('aria-pressed',r===selected);
+    const flag=node('span','link'+(r.reason?' warn':''));
+    flag.append(icon(r.reason?'warn':'check'));
+    const left=slot(r.tool?'':'gap',r.tool?'terminal':'alert',displayName(r),r.id||t('noID'));
+    const right=r.reason?slot('gap','alert',t(r.reason),r.refs.at(-1)):
+      slot('reply','receipt',preview(r.reply.content),r.result);
+    row.append(left,flag,right);
+    row.onclick=()=>choose(i,true);
+    list.append(row);
+  }
+  if(visible.length>limit){
+    const more=node('button','outline',t('more'));
+    more.onclick=()=>{const i=limit;limit+=100;renderRows();list.querySelector('[data-index="'+i+'"]').focus();};
+    list.append(more);
+  }
+  for(const [k,n] of Object.entries({all:rows.length,matched:report.pairs.length,review:report.unresolved.length})){
+    $(k).setAttribute('aria-pressed',filter===k);
+    $(k).querySelector('b').textContent=n;
+  }
+  detail();
+}
+function choose(i,fromRow=false) {
+  selected=visible[i];
+  if(i>=limit){limit+=100;renderRows();}
+  document.querySelectorAll('.pair').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.index)===i));
+  detail();
+  const pane=document.querySelector('aside');
+  pane.scrollTop=0;
+  if(innerWidth<=910 && fromRow) pane.scrollIntoView({block:'start'});
+  if(innerWidth>910 && !fromRow) document.querySelector('.pair[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
+}
+function block(cls,symbol,title,value,ref) {
+  const heading=node('div','blockHead '+cls);
+  heading.append(icon(symbol),node('span','',title));
+  const pre=node('pre',cls,value);
+  pre.tabIndex=0;
+  $('details').append(heading,pre,node('div','ref',ref));
+}
+function detail() {
+  const r=selected, el=$('details'), pos=visible.indexOf(r);
+  $('prev').disabled=pos<=0;
+  $('next').disabled=!r || pos>=visible.length-1;
+  el.replaceChildren();
+  if(!r) {el.append(node('p','empty',t('pick')));return;}
+  const name=node('div','identity');
+  const badge=node('span','badge'+(r.reason?' warn':''));
+  badge.append(icon(r.reason?'alert':'check'),node('span','',t(r.reason?'review':'matched')));
+  name.append(node('h3','',displayName(r)),badge);
+  const meta=node('div','detailMeta');
+  const id=node('span','',r.id||t('noID'));id.id='detailId';
+  meta.append(id,node('span','','·'),node('span','',turnText(r.turn)));
+  el.append(name,meta);
+  if(!r.reason){
+    let args=r.tool.arguments;
+    if(typeof args==='string') args=Duplex.parse(args);
+    block('clay','braces',t('parameters'),json(args),r.call);
+    const out=r.reply.content;
+    block('teal','in',t('output'),typeof out==='string'?out:json(out),r.result);
+  } else {
+    const a=node('div','advice');
+    const fix=({orphan_result:'orphan_result',missing_result:'missing_result',
+      ambiguous_turn:'turn',cross_turn:'turn',invalid_turn:'turn',invalid_anchor:'anchor'})[r.reason]||
+      (r.reason.startsWith('invalid')?'invalid':'conflict');
+    a.append(node('strong','',t(r.reason)),node('p','',t('fix_'+fix)));
+    el.append(a);
+    const order=r.refs.map((_,i)=>i);
+    const compareResults=['conflicting_results','duplicate_result'].includes(r.reason);
+    if(compareResults) order.sort((i,j)=>Number(!!r.evidence[i]?.function)-Number(!!r.evidence[j]?.function));
+    for(const i of order){
+      const v=r.evidence[i];
+      const type=v?.function?'call':(v?.role==='tool'||v?.type==='tool_result')?'result':'evidence';
+      const body=compareResults && type==='result' && typeof v.content==='string' ? v.content : json(v);
+      block(type==='call'?'clay':'teal',type==='call'?'out':'in',t(type),body,r.refs[i]);
+    }
+  }
+  const original=node('button','outline');
+  original.append(icon('code'),node('span','',t('view')));
+  original.onclick=()=>show('source');
+  el.append(original);
+}
+
+function show(next) {
+  view=next;
+  for(const v of ['source','desk','transcript']) $(v).setAttribute('aria-pressed',v===view);
+  $('workspace').hidden=view!=='desk';
+  $('reader').hidden=view==='desk';
+  if(view!=='desk'){
+    $('rawTitle').textContent=t(view);
+    $('rawNote').textContent=t(view==='source'?'rawText':'newText');
+    const text=view==='source'?raw:json(report.messages);
+    if($('raw').textContent!==text) $('raw').textContent=text;
+  }
+}
+function status() {
+  $('error').hidden=!error;
+  $('error').textContent=t(error)||'';
+  $('fileStatus').textContent=busy?t(busy):draftFile;
+  $('run').disabled=!!busy;
+  for(const id of ['choose','chooseExtra','fill','input','extra']) $(id).disabled=!!busy;
+}
+function notice(k) {
+  clearTimeout(noticeTimer);
+  $('notice').textContent=t(k);
+  noticeTimer=setTimeout(()=>$('notice').textContent='',3000);
+}
+function render() {
+  document.documentElement.lang=lang;
+  document.title='LXLogDuplex · '+t('title');
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll('[data-aria]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.aria));});
+  for(const id of ['en','dialogEn']) $(id).setAttribute('aria-pressed',lang==='en');
+  for(const id of ['zh','dialogZh']) $(id).setAttribute('aria-pressed',lang==='zh-CN');
+  $('search').placeholder=t('find');
+  $('origin').textContent=t(isSample?'example':'local');
+  $('filename').textContent=label||t('untitled');
+  $('filename').title=$('filename').textContent;
+  $('turns').textContent=t('turns')+' · '+report.summary.turns;
+  $('notice').textContent='';
+  status();renderRows();show(view);
+}
+function changeLanguage(value) {
+  if(value===lang) return;
+  lang=value;
+  try {localStorage.setItem(key,lang);} catch {}
+  const top=scrollY,side=document.querySelector('aside');
+  const sy=side.scrollTop;
+  render();side.scrollTop=sy;scrollTo(0,top);
+}
+function load(data,original,filename,sampleMode) {
+  const next=Duplex.rebuild(data);
+  report=next;raw=original;label=filename;isSample=sampleMode;dirty=!isSample;
+  filter='all';view='desk';limit=100;selected=null;
+  $('search').value='';
+  organize();render();
+  document.querySelector('aside').scrollTop=0;
+}
+function loadSample() {
+  if(!dirty || confirm(t('guard'))) load(sample,json(sample),'lisbon-weekend.json',true);
+}
+for(const id of ['desk','source','transcript']) $(id).onclick=()=>show(id);
+$('back').onclick=()=>show('desk');
+for(const k of ['all','matched','review']) $(k).onclick=()=>{filter=k;limit=100;selected=null;renderRows();};
+$('search').oninput=()=>{limit=100;selected=null;renderRows();};
+$('prev').onclick=()=>choose(visible.indexOf(selected)-1);
+$('next').onclick=()=>choose(visible.indexOf(selected)+1);
+for(const k of ['en','dialogEn']) $(k).onclick=()=>changeLanguage('en');
+for(const k of ['zh','dialogZh']) $(k).onclick=()=>changeLanguage('zh-CN');
+$('sample').onclick=loadSample;
+$('help').onclick=()=>$('guide').showModal();
+$('close').onclick=()=>$('guide').close();
+$('import').onclick=()=>{status();$('ingest').showModal();$('input').focus();};
+$('edit').onclick=()=>{
+  if(($('input').value.trim() || $('extra').value.trim()) && !confirm(t('replace'))) return;
+  $('input').value=JSON.stringify(report.source);
+  $('extra').value='';draftFile='';error='';
+  $('import').click();
+};
+$('cancel').onclick=()=>$('ingest').close();
+$('fill').onclick=()=>{
+  if(($('input').value||$('extra').value)&&!confirm(t('replace'))) return;
+  $('input').value=json(sample);$('extra').value='';draftFile='';error='';status();
+};
+for(const [button,id,target] of [['choose','file','input'],['chooseExtra','eventFile','extra']]){
+  $(button).onclick=()=>$(id).click();
+  $(id).onchange=async()=>{
+    const file=$(id).files[0];
+    if(!file) return;
+    $(id).value='';
+    if($(target).value.trim() && !confirm(t('replace'))) return;
+    busy='reading';error='';status();
+    try {
+      if(file.size>Duplex.MAX) throw new Error('too_large');
+      const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+      $(target).value=text;
+      if(target==='input') draftFile=file.name;
+    } catch(e) {error=e.message==='too_large'?'too_large':'fileError';}
+    finally {busy='';status();}
+  };
+  $(target).oninput=()=>{if(target==='input')draftFile='';error='';status();};
+}
+$('run').onclick=async()=>{
+  if(dirty && !confirm(t('guard'))) return;
+  busy='working';error='';status();
+  await new Promise(requestAnimationFrame);
+  try {
+    const text=$('input').value, extra=$('extra').value;
+    if(new TextEncoder().encode(text+extra).length>Duplex.MAX) throw new Error('too_large');
+    const input=Duplex.parse(text);
+    const data=Array.isArray(input)?{messages:input}:input;
+    if(extra.trim()){
+      if(!data || typeof data!=='object') throw new Error('bad_shape');
+      if('events' in data) throw new Error('twoEvents');
+      data.events=Duplex.parse(extra);
+    }
+    const example=JSON.stringify(data)===JSON.stringify(sample);
+    load(data,extra.trim()?text+'\n\n'+extra:text,example?'lisbon-weekend.json':draftFile,example);
+    $('ingest').close();
+    $('input').value='';$('extra').value='';draftFile='';
+    notice('done');
+  } catch(e) {error=Object.hasOwn(words.en,e.message)?e.message:'bad_json';}
+  finally {busy='';status();}
+};
+$('export').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([json(report)+'\n'],{type:'application/json'}));
+  const link=node('a');
+  link.href=url;link.download='LXLogDuplex-report.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  dirty=false;notice('download');
+};
+window.addEventListener('beforeunload',e=>{
+  if(dirty || $('input').value.trim() || $('extra').value.trim()){e.preventDefault();e.returnValue=true;}
+});
+loadSample();</script>
+</body>
+</html>

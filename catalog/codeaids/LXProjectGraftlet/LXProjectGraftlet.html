@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXProjectGraftlet</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzE4NDdkNCIvPgogIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNCAxMGgyM2wxMCAxMHYxMWgtNnYtN2gtOXYtOEgyMHYzMWg5djZIMTR6Ii8+CiAgPHBhdGggZD0iTTI1IDMwaDZtLTYgOGg0IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iNDUiIGN5PSI0NCIgcj0iMTMiIGZpbGw9IiM3YWYwYmIiLz4KICA8cGF0aCBkPSJtMzkgNDQgNCA0IDgtOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMTAzNDcwIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4=">
+<style>*{box-sizing:border-box}
+:root{
+  --ink:#142441;--muted:#52647e;--blue:#1849cf;--deep:#0f38ad;--green:#087654;
+  --edge:#cbd5e2;--mist:#f3f6fb;--mono:Consolas,"SFMono-Regular","Liberation Mono",monospace;
+  font:16px/1.5 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);
+  background:#eef3f8;scrollbar-color:#9cacc4 transparent;accent-color:var(--blue)
+}
+body{margin:0;min-height:100vh;font-size:.9375rem;background-image:linear-gradient(#d5dfed60 1px,transparent 1px),linear-gradient(90deg,#d5dfed60 1px,transparent 1px);background-size:24px 24px}
+[hidden]{display:none!important}
+::selection{background:#bedaff;color:#081940}
+h1,h2,h3,p,pre{margin:0}
+h1{font-size:2rem;letter-spacing:-.035em;line-height:1.2;font-weight:680}
+h2{display:flex;align-items:center;gap:10px;font-size:1.125rem;line-height:1.25;font-weight:650;letter-spacing:-.02em}
+p{color:var(--muted)}
+button,input,textarea{font:inherit;color:inherit;min-width:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:7px 14px;border-radius:8px;background:white;border:1px solid #bac8d9;font-size:.875rem;font-weight:600;cursor:pointer;transition:background .14s,border-color .14s}
+button:hover:not(:disabled){background:#f1f6ff;border-color:#7897c9}
+button:disabled{cursor:default;opacity:.55}
+.plain{border-color:transparent;background:transparent;padding:5px 8px}
+.primary{background:var(--blue);border-color:var(--blue);color:white}
+.primary:hover:not(:disabled){background:var(--deep);border-color:var(--deep)}
+:focus-visible{outline:3px solid #175de5;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+svg{display:block;flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+h2 svg{width:22px;height:22px;color:var(--blue)}
+.push{margin-left:auto}
+.wrap{width:min(1260px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+.bar,.intro,.actions,.brand,.head,.under,.folder,.tools,.path,.local,.tip,#bottom,footer{display:flex;align-items:center;gap:10px}
+.bar{min-height:68px;gap:20px}
+.brand{font-size:1.1875rem;font-weight:700;letter-spacing:-.035em}
+.brand svg{width:36px;height:36px;stroke:none}
+.local{font-size:.8125rem;color:var(--green);gap:6px;border-left:1px solid var(--edge);padding-left:20px;font-weight:600}
+.lang{display:flex;background:#edf1f7;border-radius:9px;padding:3px;gap:2px}
+.lang button{min-height:30px;padding:4px 12px;color:var(--muted);border:0;background:transparent;border-radius:6px;font-size:.8125rem}
+.lang [aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 2px 4px #2b49751f}
+#help{color:#374965}
+.intro{justify-content:space-between;margin:28px 0 22px;gap:24px}
+.intro p{margin-top:7px}
+.intro button{min-height:41px}
+.actions{flex:none}
+.workspace{display:grid;grid-template-columns:minmax(0, .96fr) minmax(0,1.04fr);gap:18px;align-items:stretch}
+.source,.settings,.preview{border-radius:15px;min-width:0}
+.settings,.preview{background:white;border:1px solid var(--edge)}
+.source,.settings{display:flex;flex-direction:column;min-height:334px;padding:16px 22px}
+.source{color:white;background:linear-gradient(115deg,#123cb6,#1a50db 78%,#255be0);scrollbar-color:#b4ceff #1239a9}
+.source h2 svg{color:white}
+.source button:hover:not(:disabled){background:#ffffff1f;border-color:#afcaff}
+.source :focus-visible{outline-color:#fff}
+.head{min-height:38px;margin-bottom:12px}
+#example,.default{font-size:.75rem;padding:2px 8px;font-weight:600;border-radius:5px}
+#example{background:#ffffff29}
+#format{font-size:.8125rem;gap:6px;padding-right:4px}
+#format svg{width:16px}
+.editor{display:flex;flex:1;min-height:208px;border:1px solid #97b8ff96;border-radius:9px;background:#072e9b85;overflow:hidden;position:relative}
+.editor:focus-within{border-color:#fff;outline:2px solid #b1dcff;outline-offset:2px}
+#numbers,#changes{font: .96875rem/1.8 var(--mono);white-space:pre;position:absolute;inset:0;padding:12px 0}
+#numbers{color:#bed3ff;text-align:right;width:46px;padding-right:12px;border-right:1px solid #ffffff30;overflow:hidden;user-select:none}
+#changes{width:calc(100% - 46px);left:46px;padding-inline:16px;background:transparent;border:0;resize:none;outline:0;caret-color:#91ffda}
+#changes::placeholder{color:#c6d8ff}
+.editor:has([aria-invalid=true]){border:2px solid #ffcca0}
+.under{font-size:.8125rem;color:#e6efff;justify-content:space-between;margin-top:12px}
+#lines{flex:none;font-variant-numeric:tabular-nums}
+#add{font-size:.8125rem;color:var(--blue);background:#f4f7ff;border-color:#c6d5fa;min-height:34px;padding:5px 11px}
+#add:hover{background:#e6efff}
+#rules{max-height:256px;overflow:auto;padding:3px 5px;margin:-3px -5px 8px;flex:1}
+.rule+.rule{margin-top:13px;border-top:1px solid #e1e7f0;padding-top:12px}
+.folder{min-height:24px;font-size:.875rem;gap:8px}
+.folder>svg{color:var(--blue)}
+.folder .field{flex:1}
+.folder input{font-weight:600;width:100%;border:1px solid #c5d1e2;border-radius:6px;padding:4px 9px;line-height:1.2;min-height:30px;font-family:var(--mono)}
+.remove{min-height:30px;padding:3px;color:var(--muted)}
+.remove:hover:not(:disabled){background:#fff0ee;color:#9b241c}
+.default{color:#385478;background:#ecf1f8}
+.pair{display:grid;align-items:end;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);gap:10px;margin-top:6px}
+.pair>svg{margin-bottom:10px;color:#617794}
+.field{min-width:0}
+.pair .field span{font-size:.8125rem;font-weight:550;color:var(--muted)}
+.pair input{display:block;width:100%;height:38px;border:1px solid #a9bbd2;border-radius:6px;margin-top:4px;padding:6px 10px;background:#fbfcfe;font: .875rem var(--mono)}
+input[aria-invalid=true]{border-color:#be3820;background:#fff7f4}
+input::placeholder{color:#5e6c7e}
+.tip{font-size:.8125rem;align-items:flex-start;margin-top:auto;padding-top:4px;gap:7px}
+.tip svg,footer svg{width:16px;height:16px;margin-top:2px}
+#issue{padding:12px 18px;margin-top:16px;background:#fff5f2;border:1px solid #da826e;border-radius:9px;color:#8b2916;font-weight:500}
+.preview{display:grid;grid-template-columns:26% minmax(0,1fr);margin-top:18px;overflow:hidden}
+.rail{padding:23px 20px;min-width:0;background:#f9fbfe;border-right:1px solid var(--edge)}
+.rail h2 svg{color:var(--green)}
+#status{color:var(--muted);font-size:.875rem;margin-top:6px}
+#groups{margin:16px -4px 10px;padding:4px;max-height:197px;overflow:auto}
+.group,#skipped{width:100%;justify-content:flex-start;gap:10px;text-align:left}
+.group{border-color:#d6dfeb;padding:11px 12px;gap:11px;min-height:61px;border-radius:9px}
+.group+.group{margin-top:8px}
+.groupName{display:flex;flex-direction:column;align-items:flex-start;min-width:0;overflow-wrap:anywhere}
+.groupName span{color:var(--muted);font-size:.8125rem;font-weight:450}
+.groupName strong{font-size:.9375rem;font-weight:600}
+.group svg:first-child{color:var(--green);width:20px;height:20px}
+.group svg:last-child,#skipped svg:last-child{margin-left:auto;width:16px}
+.group[aria-pressed=true],#skipped[aria-pressed=true]{border-color:#5183eb;background:#edf4ff;color:#0c3db5}
+#skipped{color:var(--muted);font-weight:500;padding:8px 12px}
+.sheet{min-width:0;display:flex;flex-direction:column}
+.tools{padding:12px 20px;min-height:63px;justify-content:space-between;border-bottom:1px solid #dce4ee}
+.path{min-width:0;overflow-wrap:anywhere;font:.9375rem var(--mono)}
+.path svg{color:var(--blue)}
+#output{flex:1;min-height:228px}
+#code,#omissions{max-height:282px;overflow:auto;padding:13px 20px}
+#code{font:.9375rem/1.48 var(--mono);counter-reset:row;color:#233e5a;white-space:pre-wrap;overflow-wrap:anywhere}
+.line{display:inline-block;width:100%;vertical-align:top;padding-left:43px;position:relative}
+.line:before{position:absolute;left:0;width:24px;text-align:right;counter-increment:row;content:counter(row);color:#62758d;user-select:none}
+.key{color:#1446c4}
+.string{color:#06724e}
+.bool{color:#8b3192}
+#code:focus-visible,#omissions:focus-visible{outline-offset:-4px}
+.omitted{display:grid;grid-template-columns:26px 1fr auto;gap:12px;padding:12px 0;border-bottom:1px solid #dce4ee;align-items:center;overflow-wrap:anywhere}
+.omitted strong{color:#815124;font-size:.875rem}
+.omitted span{color:var(--muted);text-align:center}
+#placeholder{padding:65px 24px;text-align:center;color:var(--muted)}
+#bottom{font-size:.8125rem;background:#f5faf8;color:#225b4d;border-top:1px solid #d8e8e3;min-height:41px;padding:10px 20px;overflow-wrap:anywhere;gap:8px}
+#bottom span:empty{display:none}
+footer{padding:15px 2px 22px;color:var(--muted);font-size:.8125rem;align-items:flex-start}
+footer .push{flex:none}
+dialog{max-width:min(92%,580px);color:var(--ink);padding:26px;border:0;border-radius:14px;box-shadow:0 18px 65px #041b4544}
+dialog::backdrop{background:#1024496b}
+dialog form{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}
+dialog h3{font-size:1rem;margin:16px 0 5px}
+dialog p{margin-top:6px}
+dialog pre{margin-top:10px;background:var(--mist);border-radius:6px;padding:10px 13px;font: .875rem/1.55 var(--mono);white-space:pre-wrap}
+@media(max-width:1140px){
+  .wrap{width:95%}.workspace{grid-template-columns:44% minmax(0,1fr);gap:14px}
+  .source,.settings,.rail{padding:16px}
+  .intro{gap:16px}.preview{grid-template-columns:28% minmax(0,1fr)}
+  .head{gap:6px}.pair{gap:6px}.tools{padding-inline:14px}
+  #numbers,#changes{font-size:.875rem}#changes{padding-inline:10px}
+  .actions{gap:6px}button{padding-inline:11px}
+}
+@media(max-width:900px){
+  .wrap{width:93%}.workspace,.preview{grid-template-columns:minmax(0,1fr)}
+  .intro,.tools,.bar{flex-wrap:wrap}.intro{margin:20px 0}.bar{padding:12px 0;gap:12px}.local{display:none}
+  .rail{border-right:0;border-bottom:1px solid var(--edge)}
+  #groups{display:flex;gap:10px;flex-wrap:wrap;max-height:238px;margin-top:8px}
+  .group{width:auto;flex:1;min-width:175px}.group+.group{margin:0}
+  #skipped{width:auto}
+}
+@media(max-width:620px){
+  .brand{width:100%}.lang{margin-left:0}.head,.actions,.under{flex-wrap:wrap}
+  h1{font-size:1.625rem}.pair{display:block}.pair svg{display:none}.pair input{margin-bottom:5px}
+  #rules{max-height:390px}.intro button{font-size:.8125rem}
+  .source,.settings{padding:14px}.tip{padding-top:6px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1847d4"/>
+  <path fill="#fff" d="M14 10h23l10 10v11h-6v-7h-9v-8H20v31h9v6H14z"/>
+  <path d="M25 30h6m-6 8h4" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="45" cy="44" r="13" fill="#7af0bb"/>
+  <path d="m39 44 4 4 8-9" fill="none" stroke="#103470" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg></span>LXProjectGraftlet</div>
+  <span class="local"><i data-icon="shield"></i><span data-t="local"></span></span>
+  <div class="push lang"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  <button id="help" class="plain"><i data-icon="help"></i><span data-t="help"></span></button>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1 data-t="title"></h1><p data-t="subtitle"></p></div>
+    <div class="actions">
+      <button id="sample"><i data-icon="sample"></i><span data-t="sample"></span></button>
+      <button id="new" class="primary"><i data-icon="plus"></i><span data-t="newList"></span></button>
+    </div>
+  </div>
+  <div class="workspace">
+    <section class="source">
+      <div class="head"><h2><i data-icon="files"></i><label for="changes" data-t="files"></label></h2>
+        <span id="example" data-t="example"></span>
+        <button class="push plain" id="format"><i data-icon="info"></i><span data-t="format"></span></button>
+      </div>
+      <div class="editor"><div id="numbers" aria-hidden="true"></div>
+        <textarea id="changes" spellcheck="false" autocomplete="off" wrap="off" aria-describedby="hint issue"></textarea>
+      </div>
+      <div class="under"><span id="hint" data-t="hint"></span><span id="lines"></span></div>
+    </section>
+    <section class="settings">
+      <div class="head">
+        <h2><i data-icon="branch"></i><span data-t="rules"></span></h2>
+        <button class="push" id="add"><i data-icon="plus"></i><span data-t="add"></span></button>
+      </div>
+      <div id="rules"></div>
+      <p class="tip"><i data-icon="info"></i><span data-t="tip"></span></p>
+    </section>
+  </div>
+  <p id="issue" role="alert" hidden></p>
+  <section class="preview">
+    <div class="rail">
+      <h2><i data-icon="target"></i><span data-t="preview"></span></h2>
+      <div id="status" role="status"></div>
+      <div id="groups"></div>
+      <button id="skipped" class="plain" hidden><i data-icon="skip"></i><span></span><i data-icon="arrow"></i></button>
+    </div>
+    <div class="sheet">
+      <div class="tools">
+        <div class="path"><i data-icon="braces"></i><strong id="destination"></strong></div>
+        <div class="actions">
+          <button id="copy" disabled><i data-icon="copy"></i><span data-t="copy"></span></button>
+          <button id="download" class="primary" disabled><i data-icon="download"></i><span data-t="download"></span></button>
+        </div>
+      </div>
+      <div id="output">
+        <pre id="code" tabindex="0"></pre>
+        <div id="omissions" tabindex="0" hidden></div>
+        <div id="placeholder" hidden></div>
+      </div>
+      <div id="bottom"><i data-icon="location"></i><span id="notice" role="status"></span><span id="placement"></span></div>
+    </div>
+  </section>
+  <footer><i data-icon="info"></i><span data-t="caveat"></span><span class="push">v0.1.0</span></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle" data-t="guide"></h2>
+  <h3 data-t="inputTitle"></h3><p data-t="inputHelp"></p>
+  <pre>M src/index.ts
+A "src/new view.tsx"
+D src/old.ts</pre>
+  <h3 data-t="placeTitle"></h3><p data-t="placeHelp"></p>
+  <pre>tsc -p ./tsconfig.check.json</pre>
+  <h3 data-t="limitTitle"></h3><p data-t="limits"></p>
+  <form method="dialog"><button class="primary" data-t="close"></button></form>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle" data-t="confirm"></h2><p id="warning"></p>
+  <form method="dialog"><button value="cancel" data-t="cancel" autofocus></button><button id="proceed" class="primary" value="ok"></button></form>
+</dialog>
+<script>'use strict';
+
+// Treat paths as data in a virtual project. Never consult the host file system.
+const Graftlet = (() => {
+  const defaults = {directory:'.', base:'tsconfig.json', output:'tsconfig.check.json'};
+  function fail(code, at = {}) {
+    throw Object.assign(new Error(code), {code, at});
+  }
+  function fields(value, keys) {
+    if (!value || typeof value !== 'object' || Array.isArray(value) ||
+        Object.keys(value).some(key => !keys.includes(key))) fail('input');
+  }
+  const fold = path => path.normalize('NFC').toLowerCase();
+  function clean(value, at) {
+    if (typeof value !== 'string') fail('input', at);
+    if (value.length > 512) fail('limit', at);
+    let path = value.trim();
+    if (/^['"]/.test(path)) {
+      if (path.length < 2 || path.at(-1) !== path[0] || /\\[0-7]{3}/.test(path)) fail('path', at);
+      path = path.slice(1,-1);
+    }
+    path = path.replaceAll('\\','/').replace(/^(\.\/)+/, '');
+    if (at.field === 'directory' && path === '.') return path;
+    if (at.field === 'directory') path = path.replace(/\/$/, '');
+    if (!path || /[\p{Cc}\p{Cs}\p{Cf}\u2028\u2029<>:"|?*;&$%!\x60]/u.test(path) ||
+        path.split('/').some(p => !p || p.length > 255 || p !== p.trim() || p.endsWith('.') ||
+          /^(con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(\.|$)/i.test(p)) ||
+        (['base','output'].includes(at.field) && !path.endsWith('.json'))) fail('path',at);
+    return path;
+  }
+  function relative(destination, target) {
+    const from = destination.split('/').slice(0,-1);
+    const to = target.split('/');
+    let i = 0;
+    while (i < from.length && i < to.length-1 && from[i] === to[i]) i++;
+    return ('../'.repeat(from.length-i) || './') + to.slice(i).join('/');
+  }
+  function rules(projects) {
+    if (!Array.isArray(projects) || projects.length < 1 || projects.length > 16) fail('input');
+    const directories = new Set(), bases = new Set(), outputs = new Set();
+    const items = projects.map((item, i) => {
+      fields(item, Object.keys(defaults));
+      const get = field => clean(item[field], {project:i+1, field});
+      const directory = get('directory'), base = get('base'), output = get('output');
+      if (directories.has(fold(directory)) || outputs.has(fold(output)) ||
+          outputs.has(fold(base)) || bases.has(fold(output)) || fold(output) === fold(base))
+        fail('conflict', {project:i+1});
+      directories.add(fold(directory));
+      outputs.add(fold(output));
+      bases.add(fold(base));
+      return {directory, base, output};
+    });
+    if (!directories.has('.')) fail('conflict');
+    for (const [i,item] of items.entries()) {
+      for (const file of [...bases,...outputs]) {
+        const below = path => fold(path).startsWith(file+'/');
+        if (below(item.base) || below(item.output) || below(item.directory) || fold(item.directory)===file)
+          fail('conflict',{project:i+1});
+      }
+    }
+    return items;
+  }
+  function parseLine(raw, i) {
+    const line = i+1;
+    let text = raw.trim();
+    if (!text) return null;
+    if (/^(?:UU|AA|UD|DU|AU|UA|DD)[ \t]+/.test(text)) fail('path',{line});
+    let status = '';
+    const prefix = /^(\?\?|[MADT]{1,2}|[RC]\d{0,3})[ \t]+/.exec(text);
+    if (prefix) {
+      status = prefix[1];
+      text = text.slice(prefix[0].length);
+    }
+    if (/^[RC]/.test(status)) {
+      const pair = text.split(/\t| -> /);
+      if (pair.length !== 2) fail('path',{line});
+      clean(pair[0],{line});
+      text = pair[1];
+    }
+    return {line, path:clean(text,{line}), deleted:status.includes('D')};
+  }
+  function plan(input) {
+    fields(input,['changes','projects']);
+    if (typeof input.changes !== 'string') fail('input');
+    if (input.changes.length > 65536) fail('limit');
+    const lines = input.changes.split(/\r\n?|\n/);
+    if (lines.at(-1) === '') lines.pop();
+    if (lines.length > 2000) fail('limit');
+    const projects = rules(input.projects === undefined ? [defaults] : input.projects);
+    const rows = lines.map(parseLine).filter(Boolean);
+    const removed = new Set(rows.filter(row=>row.deleted).map(row=>row.path));
+    const seen = new Map(), spelling = new Map(), skipped = [];
+    const buckets = new Map(projects.map(p=>[p,[]]));
+    const nested = projects.filter(p=>p.directory !== '.').sort((a,b)=>b.directory.length-a.directory.length);
+    const fallback = projects.find(p=>p.directory === '.');
+    for (const {line,path} of rows) {
+      const key = fold(path);
+      if (spelling.has(key) && spelling.get(key) !== path) fail('case',{line});
+      spelling.set(key,path);
+      const reason = removed.has(path) ? 'deleted' :
+        !/\.(?:tsx?|mts|cts)$/.test(path) ? 'unsupported' : seen.has(path) ? 'duplicate' : null;
+      if (reason) {
+        skipped.push({line,path,reason});
+        continue;
+      }
+      const project = nested.find(p=>key.startsWith(fold(p.directory)+'/')) || fallback;
+      if (project !== fallback && !path.startsWith(project.directory+'/')) fail('case',{line});
+      seen.set(path,line);
+      buckets.get(project).push(relative(project.output,path));
+    }
+    if (!seen.size) fail('empty');
+    const groups = projects.filter(p=>buckets.get(p).length).map(p=>({
+      ...p, config:{extends:relative(p.output,p.base),compilerOptions:{noEmit:true},files:buckets.get(p),include:[]}
+    }));
+    return {count:seen.size, groups, skipped};
+  }
+  return {plan, defaults, json: config => JSON.stringify(config,null,2)+'\n'};
+})();
+if (typeof module !== 'undefined') module.exports = Graftlet;
+'use strict';
+const Notices = {
+  en: {
+    input:'Supply text in changes and 1–16 complete project mappings. Remove any extra fields.',
+    limit:'Limit the list to 2,000 lines and 65,536 characters. Keep each path within 512 characters.',
+    path:'Use a project-relative path with plain separators and balanced quotes. Remove parent steps or special characters. Config names must end in .json.',
+    case:'Check the spelling and capitalization of the file or directory. Use one consistent form.',
+    conflict:'Use one root (.), unique directories and separate output names. Never overwrite a base config.',
+    empty:'Add at least one existing .ts, .tsx, .mts or .cts file. Check any deletion markers.',
+    caveat:'Imports may add files. References are not inherited. Composite projects may need a full check. noEmit can still leave build info.',
+    line:'Line', project:'Mapping', directory:'Directory', base:'Base config', output:'Save as'
+  },
+  'zh-CN': {
+    input:'请提供文本格式的 changes 和 1–16 条完整项目规则，移除多余字段。',
+    limit:'最多 2,000 行、65,536 个字符，每个路径不超过 512 个字符。',
+    path:'请使用相对项目根目录的路径，检查引号是否成对，移除上级目录和特殊字符。配置名须以 .json 结尾。',
+    case:'请检查文件或目录拼写，统一大小写。',
+    conflict:'请保留一条根目录规则（.），确保目录和输出位置各自唯一，不能覆盖任何基础配置。',
+    empty:'请加入至少一个现存的 .ts、.tsx、.mts 或 .cts 文件，并检查删除标记。',
+    caveat:'导入可能带入其他文件。项目引用不会继承，复合项目可能需要完整检查。noEmit 仍可能留下构建信息。',
+    line:'行号', project:'规则', directory:'目录', base:'基础配置', output:'另存为'
+  }
+};
+function explain(error, lang) {
+  const t = Notices[lang], at = error.at || {};
+  return [at.line && t.line+' '+at.line, at.project && t.project+' '+at.project,
+    t[at.field], t[error.code] || t.input].filter(Boolean).join(' · ');
+}
+if (typeof module !== 'undefined') module.exports={Notices,explain};
+const labels = {
+  "en": {
+    "local": "Offline",
+    "help": "Guide",
+    "title": "Type-check selected files",
+    "subtitle": "Paste changed paths to create temporary TypeScript configs that inherit your project settings.",
+    "sample": "Load example",
+    "newList": "New list",
+    "files": "Changed files",
+    "example": "Example",
+    "format": "Path format",
+    "hint": "One path per line, relative to the project root.",
+    "lines": "{n} lines",
+    "oneLine": "1 line",
+    "rules": "Project rules",
+    "add": "Add directory",
+    "tip": "The most specific directory wins. Other files use the root rule.",
+    "preview": "Output configs",
+    "copy": "Copy JSON",
+    "download": "Download JSON",
+    "guide": "How to use this workspace",
+    "inputTitle": "Start with a file list",
+    "inputHelp": "Choose New list. Paste one .ts, .tsx, .mts or .cts path per line. Use / or \\ and quote names with spaces. Simple M, A, ?? and D status lines work. D removes a path, even if repeated. For renames, paste the new path or use R100 with tab-separated paths.",
+    "placeTitle": "Review each file before saving",
+    "placeHelp": "Enter all paths from the project root. Select an output and download it. Move it to the exact path shown, without replacing an existing file. Repeat for each output. Run your own compiler at the project root using the saved path. For the default name, use the command below.",
+    "limitTitle": "What gets checked",
+    "limits": "Only paths you provide are processed. No files are inspected. TypeScript may follow imports and include ambient types. Add missing declarations explicitly. References do not carry over. For composite projects, verify with a full build. Even with noEmit, incremental builds can write .tsbuildinfo.",
+    "close": "Close",
+    "confirm": "Keep your current work?",
+    "cancel": "Keep editing",
+    "replace": "This will replace the file list and all project rules. Download any configs you want to keep first.",
+    "removeAsk": "Files in this directory will be reassigned to the next matching rule.",
+    "remove": "Remove rule",
+    "root": "Project root",
+    "fallback": "Default",
+    "placeholder": "Paste paths here, for example\nsrc/app.ts\nsrc/components/Button.tsx",
+    "summary": "{n} files in {g} configs",
+    "single": "{n} files in 1 config",
+    "one": "1 file in 1 config",
+    "fileCount": "{n} files",
+    "oneFile": "1 file",
+    "skipCount": "Skipped lines ({n})",
+    "skipOne": "Skipped line (1)",
+    "unsupported": "Other file type",
+    "deleted": "Deleted",
+    "duplicate": "Duplicate",
+    "placement": "Save at the path above, relative to your project root.",
+    "saved": "Download requested. Place the file at {path} in your project.",
+    "copied": "JSON copied. Save it at {path} in your project.",
+    "manual": "Text selected. Press Ctrl+C or ⌘C to copy.",
+    "waiting": "Waiting for files",
+    "emptyHint": "Paste TypeScript paths above or load the example.",
+    "fix": "Check your input",
+    "correct": "Correct the highlighted input to refresh this preview.",
+    "skippedHint": "These lines are excluded from the root file list.",
+    "busy": "Updating preview…",
+    "codeLabel": "Generated configuration",
+    "unsaved": "Language changed for this session. Storage is unavailable."
+  },
+  "zh-CN": {
+    "local": "离线运行",
+    "help": "使用指南",
+    "title": "按文件生成类型检查配置",
+    "subtitle": "粘贴已改文件的路径，生成继承原项目设置的临时 TypeScript 配置。",
+    "sample": "载入示例",
+    "newList": "新建清单",
+    "files": "变更文件",
+    "example": "示例",
+    "format": "路径格式",
+    "hint": "每行一个路径，相对项目根目录。",
+    "lines": "{n} 行",
+    "oneLine": "1 行",
+    "rules": "项目规则",
+    "add": "添加目录",
+    "tip": "优先使用匹配最深的目录规则，其余文件使用根目录规则。",
+    "preview": "生成的配置",
+    "copy": "复制 JSON",
+    "download": "下载 JSON",
+    "guide": "工作台使用说明",
+    "inputTitle": "准备文件清单",
+    "inputHelp": "点击“新建清单”，每行粘贴一个 .ts、.tsx、.mts 或 .cts 路径。支持 / 和 \\ 分隔符，带空格的路径可加引号。可带 M、A、?? 和 D 状态。标记 D 的路径会从整份清单中剔除。重命名时粘贴新路径，或用制表符分隔 R100 和新旧路径。",
+    "placeTitle": "核对配置并保存",
+    "placeHelp": "所有路径都从项目根目录算起。逐项选择并下载配置，移到所示位置，保留指定文件名，避免覆盖已有文件。再从项目根目录用自己的编译器检查。使用默认文件名时可参考下方命令。",
+    "limitTitle": "检查范围",
+    "limits": "工具只处理提供的路径，不读取项目。TypeScript 可能继续检查导入文件和环境类型。缺少的声明需手动加入。项目引用不会继承。复合项目应再做完整构建。即便设置 noEmit，增量编译也可能写入 .tsbuildinfo。",
+    "close": "关闭",
+    "confirm": "是否保留当前工作？",
+    "cancel": "继续编辑",
+    "replace": "此操作会替换清单和所有项目规则。请先下载需要保留的配置。",
+    "removeAsk": "该目录下的文件将交给下一条匹配的规则。",
+    "remove": "移除规则",
+    "root": "项目根目录",
+    "fallback": "默认",
+    "placeholder": "在此粘贴路径，例如\nsrc/app.ts\nsrc/components/Button.tsx",
+    "summary": "{n} 个文件，{g} 份配置",
+    "single": "{n} 个文件，1 份配置",
+    "one": "1 个文件，1 份配置",
+    "fileCount": "{n} 个文件",
+    "oneFile": "1 个文件",
+    "skipCount": "已跳过的行（{n}）",
+    "skipOne": "已跳过的行（1）",
+    "unsupported": "其他文件类型",
+    "deleted": "已删除",
+    "duplicate": "重复",
+    "placement": "请按上方所示路径存放配置，路径相对项目根目录。",
+    "saved": "已请求下载。请将文件放到项目中的 {path}。",
+    "copied": "已复制 JSON。请保存到项目中的 {path}。",
+    "manual": "文本已选中，请按 Ctrl+C 或 ⌘C 复制。",
+    "waiting": "等待文件清单",
+    "emptyHint": "请在上方粘贴 TypeScript 文件路径，或载入示例。",
+    "fix": "请检查输入",
+    "correct": "请修正标记处的输入，预览将自动刷新。",
+    "skippedHint": "这些行不会加入根文件清单。",
+    "busy": "正在更新预览…",
+    "codeLabel": "已生成的配置",
+    "unsaved": "语言仅在本次会话中生效，本机存储不可用。"
+  }
+};
+'use strict';
+const $ = id=>document.getElementById(id);
+const paths = {
+  shield:'M12 3 4 6v6q0 5 8 9 8-4 8-9V6Z M8 12l3 3 5-6',
+  help:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M9 9a3 3 0 1 1 5 2.2Q12 12 12 14 M12 17h.01',
+  info:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M12 11v5 M12 7.5h.01',
+  sample:'M8 3h8M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3 M7 14h10',
+  plus:'M12 5v14M5 12h14',
+  files:'M8 3h8l4 4v11H8z M15 3v5h5 M4 7v14h11 M11 12h5',
+  branch:'M5 8V16 M5 12h10q3 0 3-4 M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M8 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M21 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  target:'M21 12a9 9 0 1 1-9-9 M17 12a5 5 0 1 1-5-5 M12 12l8-8 M16 4v4h4',
+  skip:'M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0 M8 12h8',
+  arrow:'m9 6 6 6-6 6', braces:'M9 3H7q-2 0-2 3v3q0 3-3 3 3 0 3 3v3q0 3 2 3h2 M15 3h2q2 0 2 3v3q0 3 3 3-3 0-3 3v3q0 3-2 3h-2',
+  copy:'M9 9h12v12H9z M15 5V3H3v12h2',
+  download:'M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5',
+  location:'m3 7 9-4 9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4',
+  folder:'M3 6q0-2 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2z M3 10h18',
+  close:'m6 6 12 12M6 18 18 6', right:'M4 12h16m-6-6 6 6-6 6',
+  ready:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M8 12l3 3 5-6'
+};
+function el(tag,cls='',text='') {
+  const node=document.createElement(tag);
+  node.className=cls;
+  node.textContent=text;
+  return node;
+}
+function icon(key) {
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox','0 0 24 24');
+  svg.setAttribute('aria-hidden','true');
+  const line=document.createElementNS(ns,'path');
+  line.setAttribute('d',paths[key]);
+  svg.append(line);
+  return svg;
+}
+document.querySelectorAll('[data-icon]').forEach(i=>i.replaceWith(icon(i.dataset.icon)));
+const storageKey='LXProjectGraftlet.lang';
+let lang='en';
+try { if(localStorage.getItem(storageKey)==='zh-CN') lang='zh-CN'; } catch {}
+const tr=(key,params={})=>(labels[lang][key] || Notices[lang][key]).replace(/\{(\w+)\}/g,(_,name)=>params[name]);
+const sample=[
+  'M  src/routes/catalog.ts',
+  'A  src/lib/format-price.ts',
+  'M  packages/ui/Button.tsx',
+  'M  packages/ui/Badge.tsx',
+  'D  src/legacy/filters.ts',
+  'M  src/routes/catalog.ts',
+  'M  docs/changes.md'
+].join('\n');
+let projects, result, active=0, dirty=false, example=true, timer, revision=0;
+// Keep auto-fill provenance with a rule even when its controls are rebuilt.
+const automatic = new WeakMap();
+const input=$('changes');
+const skippedLabel=()=>result?.skipped.length===1 ? tr('skipOne') : tr('skipCount',{n:result?.skipped.length||0});
+function ask(message,action,apply) {
+  $('warning').textContent=tr(message);
+  $('proceed').textContent=tr(action);
+  const dialog=$('confirm');
+  dialog.returnValue='';
+  // The native close event runs later, when the workspace is already usable.
+  // Commit the new preview while the modal still blocks copy and download.
+  $('proceed').form.onsubmit=event=>{
+    if(event.submitter!==$('proceed')) return;
+    event.preventDefault();
+    if(!dialog.open) return;
+    const nextFocus=apply();
+    dialog.close('ok');
+    nextFocus?.focus();
+  };
+  dialog.showModal();
+}
+function reset(useSample) {
+  example=useSample;
+  dirty=false;
+  active=0;
+  input.value=useSample?sample:'';
+  projects=[{...Graftlet.defaults}];
+  if(useSample) projects.push({directory:'packages/ui',base:'packages/ui/tsconfig.json',output:'checks/ui.check.json'});
+  renderRules();
+  update();
+  return useSample ? null : input;
+}
+function renderRules() {
+  const rules=$('rules');
+  rules.replaceChildren();
+  $('add').disabled=projects.length>=16;
+  projects.forEach((p,i)=>{
+    const row=el('div','rule'), top=el('div','folder'), pair=el('div','pair');
+    function field(key) {
+      const label=el('label','field');
+      const box=el('input');
+      box.value=p[key];
+      box.dataset.field=key;
+      box.autocomplete='off';
+      box.spellcheck=false;
+      box.setAttribute('aria-label',tr(key)+' · '+tr('project')+' '+(i+1));
+      box.placeholder=key==='directory'?'packages/ui':key==='base'?'tsconfig.json':'checks/ui.json';
+      box.oninput=()=>{
+        p[key]=box.value;
+        if(key==='directory'){
+          const path=box.value.trim().replace(/[\\/]+$/,'');
+          for(const other of ['base','output']){
+            const dest=row.querySelector('[data-field="'+other+'"]');
+            if(automatic.get(p)?.has(other)){
+              p[other]=(path ? path+'/' : '') + Graftlet.defaults[other];
+              dest.value=p[other];
+            }
+          }
+        } else automatic.get(p)?.delete(key);
+        changed();
+      };
+      label.append(el('span',key==='directory'?'sr':'',tr(key)),box);
+      return label;
+    }
+    top.append(icon('folder'));
+    if(i===0) top.append(el('strong','',tr('root')),el('span','default',tr('fallback')));
+    else {
+      const remove=el('button','remove plain');
+      remove.setAttribute('aria-label',tr('remove')+' '+(i+1));
+      remove.title=tr('remove');
+      remove.append(icon('close'));
+      remove.onclick=()=>ask('removeAsk','remove',()=>{
+        projects.splice(i,1);
+        dirty=true;
+        example=false;
+        renderRules();
+        update();
+        return $('add');
+      });
+      top.append(field('directory'),remove);
+    }
+    pair.append(field('base'),icon('right'),field('output'));
+    row.append(top,pair);
+    rules.append(row);
+  });
+}
+function lineNumbers() {
+  const n=input.value ? input.value.split('\n').length : 0;
+  $('lines').textContent=tr(n===1?'oneLine':'lines',{n});
+  $('numbers').textContent=Array.from({length:Math.min(n||1,2001)},(_,i)=>i+1).join('\n');
+  $('numbers').scrollTop=input.scrollTop;
+}
+input.onscroll=()=>$('numbers').scrollTop=input.scrollTop;
+function changed() {
+  dirty=true;
+  example=false;
+  $('example').hidden=true;
+  lineNumbers();
+  result=null;
+  revision++;
+  $('download').disabled=$('copy').disabled=true;
+  $('issue').hidden=true;
+  $('notice').textContent='';
+  $('status').textContent=tr('busy');
+  $('output').setAttribute('aria-busy','true');
+  $('code').replaceChildren();
+  $('groups').replaceChildren();
+  $('skipped').hidden=$('omissions').hidden=true;
+  $('placement').textContent=$('destination').textContent='';
+  clearTimeout(timer);
+  timer=setTimeout(update,100);
+}
+function update() {
+  clearTimeout(timer);
+  revision++;
+  lineNumbers();
+  $('example').hidden=!example;
+  $('issue').hidden=true;
+  $('issue').textContent='';
+  $('output').setAttribute('aria-busy','false');
+  document.querySelectorAll('[aria-invalid]').forEach(node=>node.removeAttribute('aria-invalid'));
+  result=null;
+  try {
+    result=Graftlet.plan({changes:input.value,projects});
+    const n=result.count,g=result.groups.length;
+    $('status').textContent=tr(n===1?'one':g===1?'single':'summary',{n,g});
+    if(active>=g || (active<0 && !result.skipped.length)) active=0;
+  } catch(err) {
+    const blank=!input.value.trim() && err.code==='empty';
+    $('status').textContent=tr(blank?'waiting':'fix');
+    $('placeholder').textContent=tr(blank?'emptyHint':'correct');
+    if(!blank){
+      $('issue').textContent=explain(err,lang);
+      $('issue').hidden=false;
+      const at=err.at||{};
+      const field=at.project ? $('rules').children[at.project-1].querySelector('[data-field="'+(at.field||'output')+'"]') : input;
+      (field||input).setAttribute('aria-invalid','true');
+    }
+  }
+  $('groups').replaceChildren();
+  result?.groups.forEach((group,index)=>{
+    const button=el('button','group');
+    const desc=el('span','groupName');
+    const n=group.config.files.length;
+    desc.append(el('strong','',group.directory==='.'?tr('root'):group.directory),
+      el('span','',tr(n===1?'oneFile':'fileCount',{n})));
+    button.append(icon('ready'),desc,icon('arrow'));
+    button.onclick=()=>{ active=index; show(); };
+    $('groups').append(button);
+  });
+  $('skipped').hidden=!result?.skipped.length;
+  $('skipped').querySelector('span').textContent=skippedLabel();
+  $('omissions').setAttribute('aria-label',skippedLabel());
+  show();
+}
+function paint(config) {
+  const tokens=Graftlet.json(config).trimEnd().split('\n');
+  const frag=document.createDocumentFragment();
+  tokens.forEach((str,i)=>{
+    const row=el('span','line');
+    let pos=0;
+    for (const m of str.matchAll(/"(?:\\.|[^"\\])*"|true/g)) {
+      row.append(str.slice(pos,m.index));
+      pos=m.index+m[0].length;
+      row.append(el('span',str[pos]===':'?'key':m[0]==='true'?'bool':'string',m[0]));
+    }
+    row.append(str.slice(pos));
+    frag.append(row);
+    if(i<tokens.length-1) frag.append('\n');
+  });
+  $('code').replaceChildren(frag);
+}
+function show() {
+  revision++;
+  const group=result?.groups[active];
+  $('code').hidden=!group;
+  $('placeholder').hidden=!!result;
+  $('omissions').hidden=!result || !!group;
+  $('copy').disabled=$('download').disabled=!group;
+  $('notice').textContent='';
+  $('placement').textContent=group?tr('placement'):result?tr('skippedHint'):'';
+  $('bottom').hidden=!result;
+  $('destination').textContent=group?group.output:result?skippedLabel():tr('preview');
+  [...$('groups').children].forEach((b,i)=>b.setAttribute('aria-pressed',String(active===i)));
+  $('skipped').setAttribute('aria-pressed',String(active===-1));
+  $('omissions').replaceChildren();
+  $('code').replaceChildren();
+  if(group) paint(group.config);
+  else if(result){
+    for(const row of result.skipped){
+      const line=el('div','omitted');
+      line.append(el('span','',row.line),el('code','',row.path),el('strong','',tr(row.reason)));
+      $('omissions').append(line);
+    }
+  }
+  $('code').scrollTop=$('omissions').scrollTop=0;
+}
+function language(next,save) {
+  const scroll=[$('rules'),$('code'),$('omissions'),input].map(n=>[n,n.scrollTop,n.scrollLeft]);
+  lang=next;
+  document.documentElement.lang=lang;
+  document.title='LXProjectGraftlet · '+tr('title');
+  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=tr(n.dataset.t));
+  $('en').setAttribute('aria-pressed',String(lang==='en'));
+  $('zh').setAttribute('aria-pressed',String(lang==='zh-CN'));
+  input.placeholder=tr('placeholder');
+  $('code').setAttribute('aria-label',tr('codeLabel'));
+  if(projects){renderRules();update();}
+  scroll.forEach(([node,y,x])=>{node.scrollTop=y;node.scrollLeft=x;});
+  if(save) try {localStorage.setItem(storageKey,lang);} catch {
+    $('notice').textContent=tr('unsaved');
+    $('bottom').hidden=false;
+    $('placement').textContent='';
+  }
+}
+$('copy').onclick=async()=>{
+  const group=result.groups[active], ticket=revision;
+  try {
+    await navigator.clipboard.writeText(Graftlet.json(group.config));
+    if(ticket!==revision) return;
+    $('notice').textContent=tr('copied',{path:group.output});
+  } catch {
+    if(ticket!==revision) return;
+    const range=document.createRange();
+    range.selectNodeContents($('code'));
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    $('notice').textContent=tr('manual');
+  }
+  $('placement').textContent='';
+};
+$('download').onclick=()=>{
+  const group=result.groups[active];
+  const a=el('a');
+  a.href=URL.createObjectURL(new Blob([Graftlet.json(group.config)],{type:'application/json'}));
+  a.download=group.output.split('/').at(-1);
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  $('notice').textContent=tr('saved',{path:group.output});
+  $('placement').textContent='';
+};
+$('add').onclick=()=>{
+  const project={directory:'',base:'',output:''};
+  automatic.set(project,new Set(['base','output']));
+  projects.push(project);
+  renderRules();
+  changed();
+  $('rules').lastElementChild.querySelector('input').focus();
+};
+$('skipped').onclick=()=>{active=-1;show();};
+input.oninput=changed;
+$('en').onclick=()=>language('en',true);
+$('zh').onclick=()=>language('zh-CN',true);
+$('help').onclick=$('format').onclick=()=>$('guide').showModal();
+for(const id of ['new','sample']){
+  $(id).onclick=()=>{
+    const apply=()=>reset(id==='sample');
+    if(dirty) ask('replace',id==='new'?'newList':'sample',apply);
+    else apply()?.focus();
+  };
+}
+language(lang,false);
+reset(true);</script>
+</body>
+</html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->

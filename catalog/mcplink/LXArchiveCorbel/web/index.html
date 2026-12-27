@@ -1,0 +1,95 @@
+<!doctype html>
+<!--
+@@license@@
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>LXArchiveCorbel</title>
+<link rel="icon" href="data:image/svg+xml,@@icon@@">
+<style>@@css@@</style>
+</head>
+<body aria-busy="true">
+<header>
+  <div class="brand"><img width="40" height="40" alt="" src="data:image/svg+xml,@@icon@@"><h1>LXArchiveCorbel</h1></div>
+  <span class="secure"><i data-i="lock"></i><span data-t="readonly"></span></span>
+  <div class="spacer"></div>
+  <button id="help"><i data-i="help"></i><span data-t="help"></span></button>
+  <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  <button class="brass" id="open"><i data-i="open"></i><span data-t="open"></span></button>
+  <input type="file" accept=".zip,application/zip" id="file" hidden>
+</header>
+<div id="warning" role="alert" hidden><span></span><button id="dismiss" data-t="dismiss"></button></div>
+<main>
+  <aside>
+    <div class="archive">
+      <svg class="cabinet" viewBox="0 0 126 106" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="brass" x2=".25" y2="1"><stop stop-color="#ffda91"/><stop offset="1" stop-color="#d59846"/></linearGradient>
+          <linearGradient id="tab" x2=".8" y2=".9"><stop stop-color="#e5ab55"/><stop offset="1" stop-color="#8d5524"/></linearGradient>
+        </defs>
+        <path d="M11 29 70 12l42 16m-98 62 27 10 73-19" stroke="#6e583a" stroke-dasharray="2 4"/>
+        <path d="M12 25q0-4 4-5L43 13l10 5 31-7q4-1 5 4L96 69 21 89Z" fill="url(#tab)" stroke="#ffce7c" stroke-width="2"/>
+        <path d="m21 32 6-6 63-12 9 55-72 17Z" fill="#faf1da" stroke="#734e27"/>
+        <path d="m26 35 2-5 61-11 12 48-68 14Z" fill="#ebdeb9" stroke="#9e794d"/>
+        <path d="M22 40 51 34l7-8 34-6 8 3 2 46-68 17Z" fill="#c1873f" stroke="#f4c175" stroke-width="1.5"/>
+        <path d="m33 42 4-8 56-10 13 3-6 44-62 17Z" fill="#fff7dc" stroke="#855e2f"/>
+        <path d="M20 86 35 92l11-42-16-7Z" fill="#ab7036"/>
+        <path d="m24 80 4-31 9 4-4 34Z" fill="#f1b964"/>
+        <path d="M34 93 40 47q1-4 5-5l67-13q5 0 4 5l-7 42q0 4-5 5L38 96q-4 1-4-3Z" fill="url(#brass)" stroke="#ffdc9b" stroke-width="1.8"/>
+        <path d="m39 90 6-43 66-13-7 43Z" stroke="#a16a30" stroke-width="1" stroke-dasharray="2 2"/>
+        <path d="m62 55 28-6-2 13-28 6Z" fill="#76512f" stroke="#ffe3ac" stroke-width="2"/>
+        <path d="m66 58 19-4-1 4-19 4Z" fill="#ffebbb"/>
+      </svg>
+      <div class="ainfo"><h2 id="archiveName" dir="auto"></h2><div id="counts"></div>
+        <button id="sample"><i data-i="reload"></i><span></span></button>
+      </div>
+    </div>
+    <div class="search"><i data-i="search"></i><input id="query" maxlength="512" type="search" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></div>
+    <div class="treehead"><h2 data-t="contents"></h2><button id="fold"><i data-i="fold"></i><span></span></button></div>
+    <div id="tree"></div>
+  </aside>
+  <section class="workspace" aria-labelledby="filename">
+    <nav id="crumbs"></nav>
+    <article>
+      <div class="filehead">
+        <div class="filetitle"><i id="format"></i><h2 id="filename" dir="auto"></h2></div>
+        <span id="verified"><i data-i="shield"></i><span data-t="verified"></span></span>
+      </div>
+      <div class="subhead"><div id="metadata"></div><button id="wrap"><i data-i="wrap"></i><span data-t="wrap"></span></button></div>
+      <div id="reader" tabindex="0" role="region">
+        <div id="problem" hidden></div><div id="lines"></div>
+      </div>
+      <div class="range">
+        <form id="range" novalidate>
+          <label for="start" data-t="from"></label><input type="number" id="start" min="1" step="1">
+          <label for="end" data-t="to"></label><input type="number" id="end" min="1" step="1">
+          <button type="submit" id="apply" data-t="apply"></button>
+        </form>
+        <div id="step"><button id="prev"><i data-i="left"></i></button><button id="next"><i data-i="right"></i></button></div>
+        <button id="copy"><i data-i="copy"></i><span data-t="copy"></span></button>
+      </div>
+    </article>
+    <footer><div role="status" id="summary"></div><div class="tip" data-t="tip"></div></footer>
+  </section>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle" data-t="guide"></h2>
+  <p data-t="how"></p><p data-t="caps"></p><p data-t="privacy"></p>
+  <form method="dialog"><button class="brass" data-t="close"></button></form>
+</dialog>
+<dialog id="manual" aria-labelledby="manualTitle">
+  <h2 id="manualTitle" data-t="manual"></h2><p data-t="shortcut"></p>
+  <textarea readonly id="output" rows="9" aria-labelledby="manualTitle"></textarea>
+  <form method="dialog"><button class="brass" data-t="close"></button></form>
+</dialog>
+<script>
+@@core@@
+const sampleData="@@sample@@";
+const messages=@@messages@@;
+@@app@@
+</script>
+</body>
+</html>

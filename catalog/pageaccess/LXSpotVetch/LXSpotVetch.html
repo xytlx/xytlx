@@ -1,0 +1,776 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>LXSpotVetch · Reading desk</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#fffcf3;--bg:#f5f2e9;--ink:#182d40;--dim:#505e68;--blue:#194e9d;--pale:#e9f0f9;--red:#b63b1b;--line:#d3cfc2;--serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;--sans:"Segoe UI","Microsoft YaHei",sans-serif;accent-color:var(--blue)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans)}
+::selection{background:#c3dafa;color:#142b4c}
+.wrap{width:min(1250px,92%);margin:auto}
+header{border-bottom:1px solid var(--line);background:var(--paper)}
+.bar,.brand,.actions,.tools,.intro,.languages,.mast,.pair,.end,footer,aside h2,#privacy,.meta,.stamp{display:flex;align-items:center}
+.bar{min-height:78px;gap:22px;padding:12px 0;flex-wrap:wrap}
+.brand{gap:11px;font:bold 26px var(--serif);letter-spacing:-.03em}
+.brand svg{width:41px;height:41px}
+.subtitle{padding-left:22px;border-left:1px solid #b9b7ae;color:var(--dim);font-size:15px}
+.actions,.tools,.end{gap:12px;flex-wrap:wrap}
+.actions{margin-left:auto;gap:22px}
+button{min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:9px;font:600 15px/1.3 var(--sans);background:var(--paper);color:var(--ink);border:1px solid #a7acaa;border-radius:6px;padding:9px 16px;cursor:pointer;transition:background .15s}
+button:hover{background:#e7edf1;border-color:#657c8d}
+button:active{background:#d5e4f3}
+button:disabled{opacity:.6;cursor:default}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #a43514;outline-offset:3px}
+.ico{flex:none;width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.languages{padding:3px;gap:2px;background:#eeebe1;border-radius:7px}
+.languages button{min-height:35px;padding:7px 13px;font-size:14px;background:transparent;border:1px solid transparent;color:#4a5761}
+.languages button:hover{color:var(--blue);text-decoration:underline}
+.languages button[aria-pressed=true]{background:var(--paper);color:var(--blue);box-shadow:0 1px 4px #39261621}
+#install{background:none;border-color:var(--ink)}
+#install:hover{background:var(--pale)}
+.intro,.mast,footer{justify-content:space-between}
+.intro{margin:34px 0 29px;gap:14px;align-items:flex-end;flex-wrap:wrap}
+h1,h2,p{margin:0}
+h1{font:normal clamp(42px,4vw,56px)/1.12 var(--serif);letter-spacing:-.036em}
+h2{font:bold 24px/1.2 var(--serif);letter-spacing:-.02em}
+p{color:var(--dim);line-height:1.55}
+.intro p{margin-top:9px}
+.tools{padding-bottom:2px}
+#sample{background:transparent;border-color:transparent;color:var(--dim)}
+#sample:hover{text-decoration:underline;color:var(--blue)}
+#paste{color:var(--blue);border-color:#7c94b5}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(310px,30%);gap:32px;align-items:start}
+.paper{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--ink)}
+.mast{padding:15px 25px;border-bottom:1px solid var(--line)}
+.mast h2{font-size:22px}
+#total,footer{color:var(--dim);font-size:14px}
+#feed{overflow:auto;overflow-anchor:none;height:clamp(480px,calc(100vh - 372px),800px);scrollbar-width:thin;scrollbar-color:#97a8b5 transparent;overscroll-behavior:contain}
+/* A very short input still needs room to scroll by the inserted height. */
+#feed.local::after{content:"";display:block;height:calc(100% - 140px)}
+.entry{width:100%;text-align:left;align-items:center;position:relative;gap:24px;justify-content:flex-start;border:0;border-bottom:1px solid var(--line);border-radius:0;color:inherit;padding:22px 27px 22px 36px;min-height:140px;font-weight:400}
+.entry:focus-visible,#feed:focus-visible{outline-offset:-4px}
+.entry::after{content:"";position:absolute;left:17px;top:0;bottom:0;border-left:1px solid #95b3d5}
+.entry[aria-pressed=true]{background:var(--pale);box-shadow:inset 0 1px #9db5d5,inset 0 -1px #9db5d5}
+.entry[aria-pressed=true]::after{border-left:3px solid var(--blue);left:16px}
+.entry[aria-pressed=true]::before{content:"";position:absolute;left:9px;top:0;width:17px;height:29px;background:var(--blue);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);z-index:1}
+.print{width:clamp(125px,12.8vw,180px);height:114px;flex:none;border-radius:3px}
+.large .print{height:228px}
+.copy{min-width:0;flex:1}
+.meta{color:#4e6271;gap:12px;font-size:12px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;flex-wrap:wrap;line-height:1.45}
+.meta time{font-weight:400;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.stamp{margin-left:auto;gap:4px;color:var(--blue)}
+.stamp .ico{width:16px;height:16px}
+.new .stamp{color:var(--red)}
+.head{display:block;margin:8px 0 6px;font:bold clamp(22px,2vw,28px)/1.16 var(--serif);letter-spacing:-.02em}
+.summary,.user{font:16px/1.45 var(--sans);color:#465662;overflow-wrap:anywhere;white-space:pre-wrap}
+.user{display:block;font-size:18px;color:var(--ink);margin-top:9px}
+aside{border-top:3px solid var(--blue);padding:19px 4px 0}
+aside h2{gap:11px}
+aside h2 .ico{color:var(--blue);width:24px;height:24px}
+.status{margin:23px 0 16px}
+#mode{display:flex;align-items:center;gap:9px;color:var(--blue);font-size:15px}
+#mode::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+body:not([data-state=held]) #mode{color:#995012}
+#current{font:normal 23px/1.28 var(--serif);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:5px}
+.metrics{border-block:1px solid #c7c5ba;display:grid;grid-template-columns:1fr 1fr;padding:16px 0;margin-bottom:21px}
+.metrics>div{padding:0 5px}
+.metrics>div+div{border-left:1px solid #c7c5ba;padding-left:24px}
+.metrics span{font-size:14px;color:var(--dim)}
+.metrics strong{display:block;font:normal 30px/1.25 var(--serif);font-variant-numeric:tabular-nums}
+#count{color:var(--red)}
+aside button{width:100%;min-height:44px}
+.primary,#back{color:white;background:var(--blue);border-color:var(--blue)}
+.primary:hover,#back:hover{background:#123e7f}
+#insert{font-size:16px;min-height:49px}
+#jump{color:var(--red);border-color:var(--red);background:#fff8ee}
+#jump:hover{background:#ffe4d4}
+#grow,#jump,#back,.pair{margin-top:11px}
+.pair{gap:11px}
+#tip{font-size:15px;margin-top:17px}
+footer.wrap{gap:12px;padding:20px 0;align-items:baseline}
+#privacy{gap:9px}
+#privacy .ico{width:16px}
+dialog{width:min(525px,93vw);border:1px solid var(--line);color:var(--ink);background:var(--paper);padding:30px;border-radius:9px}
+dialog::backdrop{background:#14293f70}
+dialog h2{font-size:28px}
+dialog p{margin:14px 0}
+textarea{display:block;width:100%;height:210px;padding:12px;font:16px/1.5 var(--sans);border:1px solid #7b8990;border-radius:4px;resize:vertical;margin-top:6px;caret-color:var(--blue)}
+#error{color:#a02c13}
+ol{padding-left:21px}
+li{padding:7px 0 7px 42px;position:relative;overflow-wrap:anywhere}
+li .ico{position:absolute;left:6px;top:9px;width:23px;height:23px;color:var(--blue)}
+:lang(zh-CN) .meta{letter-spacing:.04em;font-size:14px}
+:lang(zh-CN) h1{font-weight:bold}
+@media(max-width:1150px){.desk{gap:22px}.intro{margin-top:24px}.entry{gap:15px;padding-right:16px}.print{height:101px}.intro p{max-width:510px}.tools{gap:3px}.bar{gap:14px}.subtitle{padding-left:14px}}
+@media(max-width:900px){.subtitle{display:none}.desk{grid-template-columns:1fr}.intro p{max-width:none}.bar,.actions{gap:10px}#feed{height:390px}aside{padding-bottom:12px}.actions{margin-left:0}.bar{justify-content:space-between}}
+@media(max-width:640px){.print{width:92px;height:86px}.entry{flex-wrap:wrap;padding-left:30px}.copy{min-width:min(220px,100%)}.meta{gap:6px}.intro{margin:20px 0}.bar{gap:12px}button{padding-inline:11px}.actions{gap:9px}.languages button{padding-inline:8px}h1{font-size:38px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect x="4" y="4" width="120" height="120" rx="26" fill="#174ba2"/>
+<path fill="#fff7e4" d="M29 25h70v81L64 87l-35 19z"/>
+<path fill="#174ba2" d="M42 41h44v8H42zm0 18h28v8H42z"/>
+<circle cx="91" cy="66" r="17" fill="#fff7e4"/><circle cx="91" cy="66" r="12" fill="#d04420"/>
+</svg>LXSpotVetch</div>
+  <span class="subtitle" data-t="offline"></span>
+  <div class="actions">
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+    <button id="install" data-icon="plugin" data-t="install"></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1 data-t="title"></h1><p data-t="intro"></p></div>
+    <div class="tools">
+      <button id="sample" data-icon="reset" data-t="sample"></button>
+      <button id="paste" data-icon="text" data-t="paste"></button>
+    </div>
+  </div>
+  <div class="desk">
+    <section class="paper">
+      <div class="mast"><h2 id="source"></h2><span id="total"></span></div>
+      <div id="feed" tabindex="0" role="region" aria-labelledby="source"></div>
+    </section>
+    <aside aria-labelledby="controls">
+      <h2 id="controls" data-icon="bookmark" data-t="anchor"></h2>
+      <div class="status" role="status" aria-atomic="true">
+        <strong id="mode"></strong>
+        <div id="current"></div>
+      </div>
+      <div class="metrics">
+        <div><span data-t="offset"></span><strong id="saved"></strong></div>
+        <div><span data-t="above"></span><strong id="count" aria-live="polite">0</strong></div>
+      </div>
+      <button id="insert" class="primary" data-icon="plus" data-t="insert"></button>
+      <button id="grow" data-icon="picture"></button>
+      <button id="jump" data-icon="up" data-t="jump" hidden></button>
+      <button id="back" data-icon="return" data-t="back" hidden></button>
+      <div class="pair">
+        <button id="pause" data-icon="pause" data-t="pause"></button>
+        <button id="resume" data-icon="play" data-t="resume" hidden></button>
+        <button id="stop" data-icon="stop" data-t="stop"></button>
+      </div>
+      <p id="tip"></p>
+    </aside>
+  </div>
+</main>
+<footer class="wrap"><span id="privacy" data-icon="lock"></span><span>v0.1.0</span></footer>
+<dialog id="writer" aria-labelledby="wt">
+  <h2 id="wt" data-t="pasteTitle"></h2><p data-t="pasteHint"></p>
+  <label for="input" data-t="input"></label><textarea id="input" spellcheck="false" autofocus></textarea>
+  <p role="alert" id="error"></p>
+  <div class="end"><button data-close data-t="cancel"></button><button id="apply" class="primary" data-t="apply"></button></div>
+</dialog>
+<dialog id="reset" aria-labelledby="rt">
+  <h2 id="rt" data-t="resetTitle"></h2><p data-t="resetHint"></p>
+  <div class="end"><button data-close data-t="cancel"></button><button id="confirm" class="primary" data-t="confirm"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="gt">
+  <h2 id="gt" data-t="guide"></h2>
+  <ol>
+    <li data-icon="folder" data-t="g1"></li>
+    <li data-icon="window" data-t="g2"></li>
+    <li data-icon="plugin" data-t="g3"></li>
+    <li data-icon="bookmark" data-t="g4"></li>
+  </ol>
+  <p data-t="blocked"></p>
+  <div class="end"><button data-close class="primary" data-t="close"></button></div>
+</dialog>
+<script>(() => {
+  'use strict';
+  function adjustment(mode, saved, actual, scroll) {
+    const delta = actual - saved;
+    return mode === 'held' && Math.abs(delta) >= 0.75 ? Math.max(0, scroll + delta) : null;
+  }
+  function language(value) {
+    return value === 'zh-CN' ? value : 'en';
+  }
+  function lines(value) {
+    if (value.length > 20000) throw new RangeError('large');
+    const rows = value.split(/\r\n?|\n/).filter(line => line.trim());
+    if (!rows.length) throw new Error('empty');
+    if (rows.length > 200) throw new RangeError('large');
+    return rows;
+  }
+  // Only adjust the residual displacement. Chromium may already have compensated.
+  function rootFor(node) {
+    for (let p=node.parentElement; p && p!==document.body; p=p.parentElement) {
+      if (/^(auto|scroll|overlay)$/.test(getComputedStyle(p).overflowY) &&
+          p.scrollHeight > p.clientHeight + 1) return p;
+    }
+    return document.scrollingElement;
+  }
+  function watch(node, notify, root = rootFor(node)) {
+    const main = root === document.scrollingElement;
+    const area = main ? window : root;
+    const top = el => el.getBoundingClientRect().top - (main ? 0 : root.getBoundingClientRect().top + root.clientTop);
+    const saved = top(node);
+    let expected = root.scrollTop;
+    let mode = 'held', count = 0, frame = 0, refresh = false, first = null;
+    const seen = new WeakSet();
+    const pending = new Set();
+    // Keep a bounded fallback list in case a site replaces the newest entry.
+    const available = new Set();
+    let atJump = 0;
+    function findFirst() {
+      first=null;
+      for (const item of available) {
+        if (!root.contains(item) || !(item.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING)) {
+          available.delete(item);
+          continue;
+        }
+        if (!first || (item.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_FOLLOWING)) first=item;
+      }
+    }
+    const abort = new AbortController();
+    const listen = (el, type, fn) => el.addEventListener(type, fn, {
+      passive:true, capture:true, signal:abort.signal
+    });
+    const emit = () => notify({mode, count, saved, node, root, first});
+    const live = () => root.isConnected && root.contains(node) && node.getClientRects().length > 0;
+    const move = y => {
+      root.scrollTo({top:y, behavior:'instant'});
+      expected = root.scrollTop;
+    };
+    function cleanup() {
+      cancelAnimationFrame(frame);
+      abort.abort();
+      resize.disconnect();
+      changes.disconnect();
+      available.clear();
+      pending.clear();
+    }
+    function valid() {
+      if (mode === 'off' || mode === 'lost') return false;
+      if (live()) return true;
+      cleanup();
+      mode='lost';
+      first=null;
+      emit();
+      return false;
+    }
+    // Track earlier siblings on the path to the scroll root, including a
+    // picture that changes height without adding a new element.
+    function observeSizes() {
+      resize.disconnect();
+      resize.observe(root);
+      let budget=256;
+      for (let p=node; p && p!==root; p=p.parentElement) {
+        resize.observe(p);
+        for (let s=p.previousElementSibling; s && budget>0; s=s.previousElementSibling, budget--)
+          resize.observe(s);
+      }
+    }
+    function correct() {
+      if (!valid() || mode!=='held') return;
+      const y=adjustment(mode,saved,top(node),root.scrollTop);
+      if (y!==null) move(y);
+      expected=root.scrollTop;
+    }
+    function flush() {
+      frame=0;
+      if (!valid()) return;
+      if (refresh) { observeSizes(); refresh=false; }
+      for (const el of pending) {
+        if (!root.contains(el) || seen.has(el) || el.contains(node) ||
+            !(el.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING)) continue;
+        const box=el.getBoundingClientRect();
+        if (!box.width || !box.height || box.top>=node.getBoundingClientRect().top ||
+            /^(fixed|absolute)$/.test(getComputedStyle(el).position)) continue;
+        seen.add(el);
+        count++;
+        available.add(el);
+        if (available.size>512) available.delete(available.values().next().value);
+      }
+      pending.clear();
+      if (mode!=='visiting') findFirst();
+      correct();
+      emit();
+    }
+    function queue() {
+      if (!frame) frame=requestAnimationFrame(flush);
+    }
+    const resize=new ResizeObserver(correct);
+    const changes=new MutationObserver(records=>{
+      if (!node.isConnected || !root.isConnected) return queue();
+      let relevant=false;
+      for (const rec of records) {
+        if (!root.contains(rec.target) || rec.target===node) continue;
+        if (!rec.target.contains(node)) {
+          if (rec.target.compareDocumentPosition(node) & Node.DOCUMENT_POSITION_FOLLOWING) relevant=true;
+          continue;
+        }
+        relevant=refresh=true;
+        for (const el of rec.addedNodes) {
+          if (el.nodeType===1 && !el.matches('img,source,picture,script,style,link,br,lx-spot-vetch'))
+            pending.add(el);
+        }
+      }
+      if (relevant) queue();
+    });
+    function pause() {
+      if (mode==='held') { mode='paused'; emit(); }
+    }
+    function resume() {
+      if (!valid()) return;
+      mode='held';
+      correct();
+      emit();
+    }
+    function jump() {
+      if (!valid() || !first || !root.contains(first)) return;
+      atJump=count;
+      available.clear();
+      mode='visiting';
+      move(root.scrollTop+top(first));
+      emit();
+    }
+    function back() {
+      if (mode==='visiting') { count-=atJump; findFirst(); }
+      resume();
+    }
+    function stop() {
+      cleanup();
+      mode='off';
+      first=null;
+    }
+    observeSizes();
+    changes.observe(document.documentElement,{subtree:true,childList:true});
+    listen(area,'load',e=>{if(e.target instanceof HTMLImageElement) queue()});
+    listen(area,'wheel',e=>{if (!e.ctrlKey && e.deltaY) pause()});
+    listen(area,'touchmove',pause);
+    listen(area,'keydown',e=>{
+      if (e.target.closest?.('input,textarea,select,button,[contenteditable],lx-spot-vetch')) return;
+      if (['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)) pause();
+    });
+    listen(area,'scroll',e=>{
+      if (mode!=='held' || (main ? e.target!==document : e.target!==root)) return;
+      if (Math.abs(root.scrollTop-expected)<0.75) return;
+      // Native anchoring changes scrollTop but leaves the selected item still.
+      if (Math.abs(top(node)-saved)<0.75) { expected=root.scrollTop; return; }
+      pause();
+    });
+    emit();
+    return {stop,pause,resume,jump,back,mode:()=>mode};
+  }
+  const api={adjustment,language,lines,rootFor,watch};
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else globalThis.SpotVetch = api;
+})();
+// Original three-ink landscape plates for the sample reader.
+function landscape(index) {
+  const palettes = [
+    ['#f2d8ae','#db532d','#ba8460','#37616c','#183c4d','#87b6ba'],
+    ['#c8d6cf','#fff3cc','#84a9a6','#336970','#0c4049','#9abeb2'],
+    ['#edd7bc','#fbf1ce','#d49158','#ac5034','#492e30','#e9b367'],
+    ['#b8d3d8','#f9e8b8','#75949e','#2a5872','#153452','#6d9eb6'],
+    ['#efbd87','#fff0b8','#c98157','#864231','#412f31','#d89463']
+  ];
+  const i=index%5;
+  const [sky,sun,far,mid,ink,water]=palettes[i];
+  const path=(d,c)=>'<path fill="'+c+'" d="'+d+'"/>';
+  let seed=i*81+17;
+  function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+  function ridge(x1,y1,x2,y2,noise) {
+    if(x2-x1<4) return 'L'+x2+' '+Math.round(y2);
+    const x=(x1+x2)/2, y=(y1+y2)/2+(rnd()-.5)*noise;
+    return ridge(x1,y1,x,y,noise*.57)+ridge(x,y,x2,y2,noise*.57);
+  }
+  function hill(ys,c) {
+    let d='M0 '+ys[0];
+    for(let j=1;j<ys.length;j++)d+=ridge((j-1)*60,ys[j-1],j*60,ys[j],25);
+    return path(d+'V200H0Z',c);
+  }
+  const sx=[211,98,195,83,210][i];
+  let art='<rect width="300" height="200" fill="'+sky+'"/><circle cx="'+sx+'" cy="55" r="30" fill="'+sun+'"/>';
+  for(let j=0;j<17;j++) art+=path('M'+Math.floor(rnd()*300)+' '+Math.floor(rnd()*70+13)+'h'+Math.floor(rnd()*70+6)+'l-20 1z','#fffbe87a');
+  art+=hill([[84,65,84,95,68,48],[60,70,90,72,64,42],[92,68,77,90,68,77],[83,90,94,62,83,52],[66,81,78,86,71,60]][i],far);
+  art+=hill(i%2?[88,95,112,98,106,76]:[73,57,96,118,90,83],mid);
+  art+=path('M0 116H300V200H0Z',water);
+  for(let j=0;j<120;j++){
+    const x=Math.floor(rnd()*300),y=Math.floor(rnd()*84+116);
+    art+=path('M'+x+' '+y+'h'+Math.floor(4+rnd()*33)+'l-8 1z',Math.abs(sx-x)<30?'#fff7ceaa':mid+'99');
+  }
+  if (i===3 || i===0) {
+    const x=i===0?93:223;
+    art+='<g transform="translate('+x+' 45)">'+path('M-11 62L-6 9H6L11 62Z','#ffedcd')+
+      path('M0 10H6L11 62H2Z',ink)+path('M-10 11H10V7H-10ZM-6 7V-4H6V7ZM-9 -4L0 -11L9 -4Z',ink)+
+      path('M-4 -2H3V5H-4Z',sun)+path('M-8 29H8L9 42H-9Z','#c84d29')+'</g>';
+    art+=hill(i===0?[78,90,100,135,169,176]:[170,141,129,113,100,80],ink);
+  } else {
+    art+=path('M112 147h42l-9 7h-25z',ink)+path('M134 144V101L115 144ZM137 144V113L152 144Z','#fff6d3');
+    art+=hill(i===2?[94,106,178,194,175,167]:[158,174,198,184,153,104],ink);
+    for(let j=0;j<24;j++) {
+      const x=i===2?Math.floor(rnd()*57):Math.floor(265+rnd()*39);
+      const y=i===2?124:142,h=Math.round(25+rnd()*79);
+      art+=path('M'+x+' '+y+'l-9 0 5 -16 -4 2 6 -18 -3 1 5 -'+h*.55+' 5 '+h*.55+' -3 -1 6 18 -4 -2 5 16Z',ink);
+    }
+  }
+  for(let j=0;j<4;j++){
+    const x=(sx<150?160:100)+Math.floor(rnd()*49),y=Math.floor(19+rnd()*32);
+    art+=path('M'+x+' '+y+'q5 -2 9 2q4 -5 10 -4q-7 1 -10 7q-4 -5 -9 -5',ink);
+  }
+  return '<svg aria-hidden="true" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">'+art+'</svg>';
+}
+if (typeof module==='object' && module.exports) module.exports=landscape;
+const translations={
+  "en": {
+    "title": "Reading desk",
+    "offline": "Offline reader",
+    "install": "Install extension",
+    "intro": "Choose an entry, then insert an update to see your reading spot stay in place.",
+    "paste": "Use my text",
+    "sample": "Reset sample",
+    "sampleFeed": "Sample feed",
+    "mine": "My text",
+    "entries": "{n} entries",
+    "entry": "1 entry",
+    "here": "Anchored",
+    "fresh": "New",
+    "myLine": "Line {n}",
+    "anchor": "Reading anchor",
+    "held": "Holding position",
+    "paused": "Paused",
+    "off": "Stopped",
+    "visiting": "Viewing updates",
+    "lost": "Anchor lost",
+    "above": "New above",
+    "offset": "Saved offset",
+    "insert": "Insert an update",
+    "grow": "Enlarge image above",
+    "shrink": "Restore image size",
+    "jump": "View new",
+    "back": "Return to spot",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop",
+    "heldHelp": "Scroll the feed to pause. Select any entry to move the anchor.",
+    "pausedHelp": "Scroll freely. Resume to return to the saved position.",
+    "visitingHelp": "Read the updates at your own pace, then return to the anchor.",
+    "offHelp": "Select an entry in the feed to start again.",
+    "lostHelp": "This entry was removed. Select another to start again.",
+    "local": "Text stays in this window. Only your language preference is saved.",
+    "volatile": "Storage unavailable. Your language choice lasts until you close or reload this page.",
+    "pasteTitle": "Try your own text",
+    "pasteHint": "Each nonblank line becomes an entry. Up to 200 entries and 20,000 characters. Text stays here until you close or reload.",
+    "input": "Plain text",
+    "apply": "Open in reader",
+    "cancel": "Cancel",
+    "empty": "Paste at least one nonblank line to continue.",
+    "large": "Use up to 200 entries and 20,000 characters.",
+    "resetTitle": "Return to the sample?",
+    "resetHint": "This clears your anchor and updates. Your draft stays in “Use my text” until you close or reload.",
+    "confirm": "Return to sample",
+    "close": "Close",
+    "guide": "Use on a website",
+    "g1": "Extract LXSpotVetch-Extension.zip. Keep the folder with manifest.json in a permanent location.",
+    "g2": "Open chrome://extensions or edge://extensions in the address bar. Turn on Developer mode.",
+    "g3": "Choose Load unpacked and select the folder. Pin LXSpotVetch in the extensions menu.",
+    "g4": "On a regular web page, click the extension and then a post or paragraph. Scroll to pause, or choose Stop to remove it.",
+    "blocked": "A ! on the icon means the page is restricted. Try a normal HTTP or HTTPS page. This offline reader works on its own.",
+    "incoming": "New entry {n}",
+    "u1": "The ferry returns to the west pier",
+    "u2": "An afternoon breeze fills the sails",
+    "u3": "A new footpath opens by the water",
+    "u4": "Sunlight reaches the breakwater",
+    "a1": "First light at the lighthouse",
+    "a2": "The quiet side of the bay",
+    "a3": "A passage through the cliffs",
+    "a4": "Charting the northern shore",
+    "a5": "Where the evening birds gather",
+    "a6": "Letters from the outer islands",
+    "a7": "An early start on the water",
+    "a8": "Following the last of the tide",
+    "a9": "After the fog lifts",
+    "b1": "The harbor slowly comes to life as the night watch hands over the keys.",
+    "b2": "Beyond the last row of pines, a single sail slips across the still water.",
+    "b3": "A narrow channel opens between two headlands at high tide.",
+    "b4": "We follow an old survey route from the village to the point.",
+    "b5": "At sunset the cove turns amber and the first flock comes in to land.",
+    "b6": "The mail boat brings a bundle of postcards from the far side of the sound.",
+    "b7": "Before the market opens, two crews are already out beyond the reef.",
+    "b8": "Ripples in the wet sand trace the path of the retreating waves.",
+    "b9": "The outline of a small island slowly appears on the horizon.",
+    "s1": "Harbor",
+    "s2": "Field notes",
+    "s3": "Passages",
+    "s4": "Survey",
+    "s5": "Wildlife",
+    "s6": "Islands",
+    "s7": "Boats",
+    "s8": "Tides",
+    "s9": "Weather"
+  },
+  "zh-CN": {
+    "title": "阅读工作台",
+    "offline": "离线阅读器",
+    "install": "安装扩展",
+    "intro": "选择一条内容，再在上方插入新动态，看看阅读位置如何保持不变。",
+    "paste": "使用我的文本",
+    "sample": "重置示例",
+    "sampleFeed": "示例信息流",
+    "mine": "我的文本",
+    "entries": "共 {n} 条",
+    "entry": "共 1 条",
+    "here": "已锚定",
+    "fresh": "新增",
+    "myLine": "第 {n} 行",
+    "anchor": "阅读锚点",
+    "held": "位置已固定",
+    "paused": "已暂停",
+    "off": "已停用",
+    "visiting": "浏览新增内容",
+    "lost": "锚点已失效",
+    "above": "上方新增",
+    "offset": "锚点距顶",
+    "insert": "在上方插入新动态",
+    "grow": "放大上方图片",
+    "shrink": "还原上方图片",
+    "jump": "查看新增",
+    "back": "返回锚点",
+    "pause": "暂停",
+    "resume": "恢复",
+    "stop": "停用",
+    "heldHelp": "滚动信息流即可暂停。点击其他条目可移动锚点。",
+    "pausedHelp": "可自由滚动，点击“恢复”回到原来位置。",
+    "visitingHelp": "可以慢慢浏览新内容，读完再返回锚点。",
+    "offHelp": "点击信息流中的条目即可重新锚定。",
+    "lostHelp": "这条内容已移除，请重新选择一条。",
+    "local": "文本只留在当前窗口，仅保存语言偏好。",
+    "volatile": "无法使用本地存储，本次语言选择在关闭或刷新后失效。",
+    "pasteTitle": "试用自己的文本",
+    "pasteHint": "每个非空行生成一条内容，最多 200 条、20,000 个字符。关闭或刷新后文本即清除。",
+    "input": "纯文本",
+    "apply": "在阅读区打开",
+    "cancel": "取消",
+    "empty": "请先粘贴至少一行非空内容。",
+    "large": "请将文本缩短至 200 条、20,000 个字符以内。",
+    "resetTitle": "返回示例信息流？",
+    "resetHint": "将清除锚点和新增动态。关闭或刷新前，仍可在“使用我的文本”中找回草稿。",
+    "confirm": "返回示例",
+    "close": "关闭",
+    "guide": "在实际网页中使用",
+    "g1": "解压 LXSpotVetch-Extension.zip，将含 manifest.json 的文件夹放到固定位置。",
+    "g2": "在地址栏打开 chrome://extensions 或 edge://extensions，开启开发者模式。",
+    "g3": "点击“加载已解压的扩展程序”，选择该文件夹。在扩展菜单中固定 LXSpotVetch。",
+    "g4": "在普通网页点扩展图标，再点一条动态或一段文字。滚动即可暂停，点击“停用”可移除面板。",
+    "blocked": "图标显示 ! 表示页面受限，请换到普通 HTTP 或 HTTPS 网页。此离线阅读器可独立使用。",
+    "incoming": "新动态 {n}",
+    "u1": "渡船重返西码头",
+    "u2": "午后微风吹满船帆",
+    "u3": "水边步道今日开放",
+    "u4": "阳光照上防波堤",
+    "a1": "灯塔的第一缕晨光",
+    "a2": "海湾的宁静一角",
+    "a3": "穿过海崖的航道",
+    "a4": "测绘北岸",
+    "a5": "暮鸟归来的地方",
+    "a6": "来自外岛的信",
+    "a7": "清晨启航",
+    "a8": "追随退去的潮水",
+    "a9": "雾散之后",
+    "b1": "守夜人交出钥匙，沉睡的港口渐渐苏醒。",
+    "b2": "越过最后一排松树，一叶白帆从平静的水面划过。",
+    "b3": "涨潮时，两座岬角之间显露出一条狭窄的水道。",
+    "b4": "我们从村庄出发，沿着一条旧测线走向海角。",
+    "b5": "日落时海湾染成琥珀色，第一群鸟落在岸边。",
+    "b6": "邮船从海峡对岸带来了一叠明信片。",
+    "b7": "集市开门之前，已有两支船队驶过礁石。",
+    "b8": "湿沙上的波纹勾勒出海水退去的轨迹。",
+    "b9": "地平线上逐渐浮现一座小岛的轮廓。",
+    "s1": "港口",
+    "s2": "野外笔记",
+    "s3": "航道",
+    "s4": "测绘",
+    "s5": "野生动物",
+    "s6": "岛屿",
+    "s7": "船只",
+    "s8": "潮汐",
+    "s9": "天气"
+  }
+};
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const icons={
+    plugin:'M4 4h6V3a2 2 0 0 1 4 0v1h6v6h1a2 2 0 0 1 0 4h-1v6h-6v-1a2 2 0 0 0-4 0v1H4v-6h1a2 2 0 0 0 0-4H4Z',
+    reset:'M3 4v6h6M3 10a9 9 0 1 1 .5 6',
+    text:'M6 4h12a2 2 0 0 1 2 2v14H4V6a2 2 0 0 1 2-2M8 9h8M8 13h8M8 17h4',
+    bookmark:'M6 3h12v18l-6-4-6 4Z',
+    plus:'M4 12h16M12 4v16',
+    picture:'M3 4h18v16H3ZM3 17l5-6 4 4 3-3 6 6M16 8h.1',
+    up:'M12 20V4m-7 7 7-7 7 7',
+    return:'M4 10h10a6 6 0 0 1 0 12h-4M4 10l6-6m-6 6 6 6',
+    play:'M6 4v16l13-8Z', pause:'M8 5v14m8-14v14',stop:'M5 5h14v14H5Z',
+    lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+    folder:'M2 5h8l2 3h10v12H2Z',window:'M2 4h20v16H2ZM2 9h20M6 6.5h.2',
+    check:'M4 13l5 5L20 6'
+  };
+  const icon=key=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+icons[key]+'"/></svg>';
+  const api=window.SpotVetch,feed=$('feed'),key='LXSpotVetch.language';
+  let language='en', volatile=false, sample=true, serial=0, control, state={mode:'off',count:0};
+  try { language=api.language(localStorage.getItem(key)); } catch { volatile=true; }
+  const t=(name,n)=>translations[language][name].replace('{n}',n);
+  function label(el,value) {
+    el.textContent=value;
+    if (el.dataset.icon) el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon));
+  }
+  function fillRow(button) {
+    const item=button.item;
+    const arrival=item.type==='update';
+    const pos=item.i;
+    const heading=item.type==='line'?t('myLine',pos+1):arrival?t('u'+(pos%4+1)):t('a'+(pos+1));
+    button.titleText=heading;
+    const meta=button.querySelector('.section');
+    meta.textContent=item.type==='line'?heading:arrival?t('incoming',pos+1):t('s'+(pos+1));
+    if(item.type!=='line') button.querySelector('.head').textContent=heading;
+    if(item.type==='example') button.querySelector('.summary').textContent=t('b'+(pos+1));
+  }
+  function row(type,i,text) {
+    const button=document.createElement('button');
+    button.className='entry';
+    button.item={type,i};
+    const isText=type==='line';
+    const art=isText?'':landscape(i+(type==='update'?3:0)).replace('<svg ','<svg class="print" ');
+    const time=type==='example'?'<time>'+String(9-Math.floor(i/4)).padStart(2,'0')+':'+[45,30,15,'00'][i%4]+'</time>':'';
+    button.innerHTML=art+'<span class="copy"><span class="meta"><span class="section"></span>'+time+
+      '<span class="stamp"></span></span>'+(isText?'<span class="user"></span>':'<span class="head"></span>')+
+      (type==='example'?'<span class="summary"></span>':'')+'</span>';
+    if(isText) button.querySelector('.user').textContent=text;
+    if(type==='update') button.classList.add('new');
+    fillRow(button);
+    button.addEventListener('click',()=>choose(button));
+    return button;
+  }
+  function picture(){
+    let el=state.node?.previousElementSibling;
+    while(el && !el.querySelector('.print')) el=el.previousElementSibling;
+    return el;
+  }
+  function report(s) {
+    state=s;
+    const mode=s.mode;
+    document.body.dataset.state=mode;
+    $('source').textContent=t(sample?'sampleFeed':'mine');
+    $('total').textContent=t(feed.childElementCount===1?'entry':'entries',feed.childElementCount);
+    $('mode').textContent=t(mode);
+    $('current').textContent=s.node?.titleText||'';
+    $('saved').textContent=s.node?Math.round(s.saved)+' px':'—';
+    $('count').textContent=String(s.count);
+    $('tip').textContent=t(mode+'Help');
+    $('pause').hidden=mode!=='held';
+    $('resume').hidden=mode!=='paused';
+    $('stop').hidden=mode==='off';
+    $('jump').hidden=!s.first || mode==='visiting';
+    $('back').hidden=mode!=='visiting';
+    $('insert').disabled=mode==='off'||mode==='lost';
+    const image=picture();
+    $('grow').hidden=!image || mode==='visiting';
+    label($('grow'),t(image?.classList.contains('large')?'shrink':'grow'));
+    for(const el of feed.children) {
+      const selected=el===s.node;
+      el.setAttribute('aria-pressed',String(selected));
+      const stamp=el.querySelector('.stamp');
+      const name=selected?'here':el.classList.contains('new')?'fresh':null;
+      const value=name?t(name):'';
+      if (stamp.textContent!==value)
+        stamp.innerHTML=name?icon(selected?'bookmark':'up')+value:'';
+    }
+  }
+  function choose(el) {
+    control?.stop();
+    feed.querySelectorAll('.new').forEach(b=>b.classList.remove('new'));
+    report({mode:'held',count:0,node:el,saved:0});
+    control=api.watch(el,report,feed);
+  }
+  function load(lines) {
+    control?.stop();
+    serial=0;
+    sample=!lines;
+    feed.classList.toggle('local',!sample);
+    feed.replaceChildren(...(sample?Array.from({length:9},(_,i)=>row('example',i)):lines.map((line,i)=>row('line',i,line))));
+    feed.scrollTop=0;
+    choose(feed.children[1] && feed.firstElementChild.offsetHeight<feed.clientHeight*.75?feed.children[1]:feed.firstElementChild);
+  }
+  function translate() {
+    document.documentElement.lang=language;
+    document.title='LXSpotVetch · '+t('title');
+    $('en').setAttribute('aria-pressed',String(language==='en'));
+    $('zh').setAttribute('aria-pressed',String(language==='zh-CN'));
+    document.querySelectorAll('[data-t]').forEach(el=>label(el,t(el.dataset.t)));
+    label($('privacy'),t(volatile?'volatile':'local'));
+    for(const el of feed.children) fillRow(el);
+    if(feed.children.length) report(state);
+  }
+  function switchTo(l) {
+    const spot=state.mode==='held'?state.node:Array.from(feed.children).find(el=>el.getBoundingClientRect().bottom>feed.getBoundingClientRect().top);
+    const old=spot?.getBoundingClientRect().top-feed.getBoundingClientRect().top;
+    language=l;
+    try { localStorage.setItem(key,l); } catch { volatile=true; }
+    translate();
+    if(spot) feed.scrollTop+=spot.getBoundingClientRect().top-feed.getBoundingClientRect().top-old;
+  }
+  $('en').onclick=()=>switchTo('en');
+  $('zh').onclick=()=>switchTo('zh-CN');
+  $('insert').onclick=()=>{feed.prepend(row('update',serial++)); report(state)};
+  $('grow').onclick=()=>{picture()?.classList.toggle('large'); report(state)};
+  let visited=[];
+  $('jump').onclick=()=>{visited=Array.from(feed.querySelectorAll('.new')); control.jump(); $('back').focus({preventScroll:true})};
+  $('back').onclick=()=>{
+    visited.forEach(el=>el.classList.remove('new'));
+    visited=[];
+    control.back();
+    $('insert').focus({preventScroll:true});
+  };
+  $('pause').onclick=()=>{control.pause();$('resume').focus({preventScroll:true})};
+  $('resume').onclick=()=>{control.resume();$('pause').focus({preventScroll:true})};
+  $('stop').onclick=()=>{
+    control.stop();
+    report({mode:'off',count:0});
+    feed.focus({preventScroll:true});
+  };
+  $('paste').onclick=()=>{ $('error').textContent=''; $('writer').showModal(); };
+  $('apply').onclick=()=>{
+    let rows;
+    try { rows=api.lines($('input').value); }
+    catch(err) { $('error').textContent=t(err.message); $('input').focus(); return; }
+    $('writer').close();
+    load(rows);
+  };
+  $('sample').onclick=()=>{ if(sample) load(); else $('reset').showModal() };
+  $('confirm').onclick=()=>{ $('reset').close(); load() };
+  $('install').onclick=()=>$('guide').showModal();
+  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+  translate();
+  load();
+})();</script>
+</body>
+</html>

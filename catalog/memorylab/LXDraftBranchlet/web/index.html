@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXDraftBranchlet</title>
+<link rel="icon" href="@@favicon@@">
+<style>@@style@@</style>
+</head>
+<body>
+<header>
+ <div class="bar wrap">
+  <div class="brand">@@logo@@LXDraftBranchlet</div>
+  <div class="offline"><i></i><span data-t="offline"></span></div>
+  <div class="tools push">
+   <button class="bare" id="help" data-i="help" data-t="help"></button>
+   <div class="langs"><button id="en" class="en" lang="en">English</button><button id="zh" class="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="titlebar">
+  <div class="title"><h1 id="title"></h1><span id="badge" data-t="example"></span></div>
+  <div class="tools">
+   <button id="new" class="bare" data-i="plus" data-t="new"></button>
+   <button id="sample" class="bare" data-i="reset" data-t="sample"></button>
+   <button id="import" data-i="folder" data-t="import"></button>
+   <button id="export" class="primary" data-i="save" data-t="export"></button>
+  </div>
+ </div>
+ <section class="atlas" aria-labelledby="mapTitle">
+  <div class="mapbar">
+   <h2 id="mapTitle" data-i="branch" data-t="map"></h2>
+   <span id="counts"></span>
+   <div class="legend"><span data-t="shared"></span><span data-t="a"></span><span data-t="b"></span></div>
+   <div class="zoom">
+    <button id="zoomOut" class="bare" data-i="minus" data-label="zoomOut"></button>
+    <span id="percent"></span>
+    <button id="zoomIn" class="bare" data-i="plus" data-label="zoomIn"></button>
+    <button id="fit" class="bare" data-i="fit" data-label="fit"></button>
+   </div>
+  </div>
+  <div id="viewport" tabindex="0" role="group" data-label="map">
+   <div id="plane"><div id="scene"></div></div>
+  </div>
+ </section>
+ <section aria-labelledby="compareTitle">
+  <div class="comparebar">
+   <h2 id="compareTitle" data-t="compare"></h2><span id="summary"></span>
+   <div class="tools push">
+    <label class="toggle"><input type="checkbox" id="shared"><span id="sharedLabel"></span></label>
+    <button id="swap" class="bare" data-i="swap" data-t="swap"></button>
+   </div>
+  </div>
+  <div class="sheet">
+   <div class="pair">
+    <div class="route a"><span class="letter">A</span><select id="left" data-label="a"></select><button class="bare" id="appendA" data-i="plus" data-t="append"></button></div>
+    <div class="route b"><span class="letter">B</span><select id="right" data-label="b"></select><button class="bare" id="appendB" data-i="plus" data-t="append"></button></div>
+   </div>
+   <div id="rows"></div>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><span data-i="lock" data-t="private"></span><span data-t="hint"></span></footer>
+<div role="status" id="status"></div>
+<dialog id="loader" aria-labelledby="loadTitle">
+ <h2 data-t="import" id="loadTitle"></h2>
+ <p data-t="formats"></p>
+ <input type="file" accept=".json,application/json" hidden id="file">
+ <button id="choose" data-i="folder" data-t="choose"></button>
+ <label for="json" data-t="paste"></label><textarea id="json" rows="6" spellcheck="false"></textarea>
+ <p id="importError" class="error" role="alert"></p>
+ <div class="actions"><button data-t="cancel" data-close></button><button class="primary" id="load" data-t="load"></button></div>
+</dialog>
+<dialog id="create" aria-labelledby="newTitle">
+ <h2 data-t="newTitle" id="newTitle"></h2>
+ <label for="name" data-t="name"></label><input id="name" type="text" maxlength="240">
+ <label for="first" data-t="first"></label><textarea rows="5" id="first"></textarea>
+ <p class="error" role="alert" id="newError"></p>
+ <div class="actions"><button data-close data-t="cancel"></button><button class="primary" id="start" data-t="start"></button></div>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+ <div class="dialogbar"><h2 id="editTitle"></h2><div class="langs push"><button class="en" lang="en">English</button><button class="zh" lang="zh-CN">简体中文</button></div></div>
+ <div class="source" id="source"></div>
+ <div class="tools" id="pick"><button id="setA" data-t="setA"></button><button id="setB" data-t="setB"></button></div>
+ <div class="tabs"><button data-t="rewrite" data-i="branch" id="rewrite"></button><button data-t="append" data-i="plus" id="extend"></button></div>
+ <label id="roleBox"><span data-t="role"></span><select id="role"><option value="user" data-t="user"></option><option value="assistant" data-t="assistant"></option></select></label>
+ <label for="draft" id="draftLabel"></label><textarea rows="5" id="draft"></textarea>
+ <p data-t="local"></p><p id="editError" class="error" role="alert"></p>
+ <div class="actions"><button data-close data-t="cancel"></button><button id="apply" class="primary"></button></div>
+</dialog>
+<dialog id="loss" aria-labelledby="lossTitle">
+ <h2 id="lossTitle" data-t="lossTitle"></h2><p data-t="loss"></p>
+ <div class="actions"><button id="cancelLoss" data-close data-t="keep" autofocus></button><button id="discard" data-t="discard" class="danger"></button></div>
+</dialog>
+<dialog id="save" aria-labelledby="saveTitle">
+ <h2 data-t="export" id="saveTitle"></h2><p data-t="exportHelp"></p>
+ <button class="choice" id="whole" data-i="branch" data-t="whole"></button>
+ <button class="choice" id="pathA" data-i="save" data-t="pathA"></button>
+ <button class="choice" id="pathB" data-i="save" data-t="pathB"></button>
+ <div class="actions"><button data-close data-t="cancel"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <h2 data-t="guideTitle" id="guideTitle"></h2>
+ <p data-t="intro"></p><p data-t="how"></p><p data-t="diff"></p><p data-t="formats"></p><p data-t="limits"></p><p data-t="exportHelp"></p>
+ <div class="actions"><button class="primary" data-close data-t="close"></button></div>
+</dialog>
+<script>
+@@core@@
+const messages=@@copy@@;
+@@app@@
+</script>
+</body>
+</html>

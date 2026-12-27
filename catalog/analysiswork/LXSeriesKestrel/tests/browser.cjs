@@ -1,0 +1,165 @@
+'use strict';
+// Run against the delivered file in a disposable context. No external pages.
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const {render}=require('../adapter/core.cjs');
+const [, ,file,channel='msedge']=process.argv;
+const url=pathToFileURL(path.resolve(file)).href;
+const capture=process.env.CHART_EVIDENCE;
+async function main(){
+  const browser=await chromium.launch({channel,headless:true});
+  console.log(process.platform,channel,browser.version(),process.version);
+  try{
+    const ctx=await browser.newContext({viewport:{width:1440,height:900},locale:'zh-CN',offline:true});
+    const errors=[];
+    await ctx.route(/^https?:/,route=>{errors.push('network');return route.abort();});
+    const page=await ctx.newPage();
+    page.setDefaultTimeout(4500);
+    page.on('pageerror',e=>errors.push(e.message));
+    const $=s=>page.locator(s), click=s=>$(s).click(), fill=(s,v)=>$(s).fill(v);
+    const snap=async name=>{
+      if(capture) await page.screenshot({path:path.join(capture,name+'.png'),animations:'disabled'});
+    };
+    const lang=()=>$('html').getAttribute('lang');
+    async function axe(label){
+      if(!process.env.AXE_PATH)return;
+      const result=await page.evaluate(fs.readFileSync(process.env.AXE_PATH,'utf8')+'\n;axe.run().then(r=>r.violations.map(v=>[v.id,v.nodes.slice(0,3).map(n=>[n.target,n.failureSummary])]))');
+      console.log(label,'axe',JSON.stringify(result));
+      assert.deepEqual(result,[]);
+    }
+    const download=async s=>{
+      const [dl]=await Promise.all([page.waitForEvent('download'),click(s)]);
+      return fs.readFileSync(await dl.path(),'utf8');
+    };
+    await page.goto(url);
+    assert.equal(await lang(),'en');
+    assert.ok((await page.title()).includes('LXSeriesKestrel'));
+    assert.equal(await $('#plot [data-bar]').count(),12);
+    assert.equal(await $('#plot [data-point]').count(),12);
+    assert.equal(await page.evaluate(()=>localStorage.length),0);
+    await snap('en');
+    await axe('English chart');
+    const first=JSON.parse(await download('#recipe'));
+    const svg=await download('#export');
+    assert.equal(svg,render(first).svg);
+    assert.equal(await page.evaluate(s=>new DOMParser().parseFromString(s,'image/svg+xml').querySelectorAll('parsererror,script').length,svg),0);
+    await $('#zh').focus(); await page.keyboard.press('Enter');
+    assert.equal(await lang(),'zh-CN');
+    await page.reload();
+    assert.equal(await lang(),'zh-CN');
+    await click('#samples'); await click('[data-sample="1"]');
+    await page.mouse.move(0,0);
+    await snap('zh');
+    await axe('Chinese chart');
+    await click('#en');
+    await click('#paste');
+    await fill('#raw','x,x\n1,2');
+    await click('#apply');
+    assert.ok(await $('#inputError').innerText());
+    await axe('Import error');
+    const csv='Week,Net orders,Returns\nW01,0,0\nW02,31,4\nW03,24,2\nW04,-12,\nW05,17,4\nW06,28,3\nW07,18,1\nW08,-9,2\nW09,0,0';
+    await fill('#raw',csv);
+    await click('#apply');
+    assert.match(await $('#noteText').innerText(),/dimensionless/);
+    await fill('#title','Weekly order balance');
+    await fill('#unit0','orders');
+    await fill('#unit1','%');
+    assert.equal(await $('#plot [data-line]').count(),2);
+    await $('#axis1').selectOption('left');
+    assert.ok(await $('#export').isDisabled());
+    await $('#axis1').selectOption('right');
+    await $('#type1').selectOption('bar');
+    assert.equal(await $('#plot [data-bar]').count(),17);
+    await $('#type1').selectOption('line');
+    await click('#legend button:nth-child(2)');
+    assert.equal(await $('#plot [data-point]').count(),0);
+    await click('#legend button:nth-child(2)');
+    await click('#toggleLegend');
+    assert.ok(await $('#legend').isHidden());
+    assert.equal(JSON.parse(await download('#recipe')).legend,false);
+    assert.equal(await $('#plot [data-point]').count(),8);
+    await click('#toggleLegend');
+    await click('#tableView');
+    await fill('[data-row="1"][data-col="1"]','oops');
+    assert.ok(await $('#export').isDisabled());
+    await fill('[data-row="1"][data-col="1"]','36');
+    await click('#zh');
+    assert.equal(await $('[data-row="1"][data-col="1"]').inputValue(),'36');
+    await axe('Table');
+    await click('#en');
+    await click('#chartView');
+    const out=await download('#recipe');
+    assert.equal(await download('#export'),render(JSON.parse(out)).svg);
+    await page.mouse.move(1,1);
+    const rect=await $('#plot svg').boundingBox();
+    await page.mouse.move(rect.x+rect.width*.544,rect.y+rect.height*.49);
+    await $('#tip').waitFor({state:'visible'});
+    await snap('action');
+    await click('#samples');await click('[data-sample="0"]');
+    await click('#keep');
+    assert.equal(await $('#title').inputValue(),'Weekly order balance');
+    await click('#paste');
+    await $('#file').setInputFiles({name:'chart.json',mimeType:'application/json',buffer:Buffer.from(out)});
+    await page.waitForFunction(()=>document.querySelector('#raw').value.startsWith('{'));
+    await click('#apply');
+    if(await $('#replace').isVisible()) await click('#replace');
+    assert.deepEqual(JSON.parse(await download('#recipe')),JSON.parse(out));
+    await click('#paste');
+    await fill('#raw',JSON.stringify([{X:'<script>alert(1)</script>',a:0,b:1,c:5},{X:'中'.repeat(130),a:2,b:null,c:0}]));
+    await click('#apply');
+    if(await $('#replace').isVisible())await click('#replace');
+    assert.equal(await $('#plot script').count(),0);
+    await click('#addSeries');
+    assert.equal(await $('#field2').count(),1);
+    await click('#remove2');
+    await $('#x').selectOption('a');
+    await $('#x').selectOption('X');
+    await click('#samples');await click('[data-sample="0"]');
+    if(await $('#replace').isVisible())await click('#replace');
+    await click('#samples'); await click('[data-sample="2"]');
+    assert.equal(await $('#plot [data-bar]').count(),16);
+    await click('#tableView');await click('#row');
+    await fill('[data-row="8"][data-col="0"]','W09');
+    await click('#del8');await click('#replace');
+    assert.equal(await $('tbody tr').count(),8);
+    await click('#chartView');
+    await click('#samples');await click('[data-sample="0"]');
+    if(await $('#replace').isVisible())await click('#replace');
+    const cdp=await ctx.newCDPSession(page);
+    for(const [width,zoom] of [[960,1],[1280,1],[1440,1],[1440,1.25],[1440,2]]){
+      await page.setViewportSize({width:Math.floor(width/zoom),height:Math.floor(900/zoom)});
+      await cdp.send('Emulation.setDeviceMetricsOverride',{width:Math.floor(width/zoom),height:Math.floor(900/zoom),deviceScaleFactor:zoom,mobile:false});
+      assert.equal(await page.evaluate(()=>window.devicePixelRatio),zoom);
+      for(const s of ['#zh','#en']){
+        await click(s);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+' / '+zoom);
+        await $('#export').scrollIntoViewIfNeeded();
+        if(zoom>1){
+          const value=await $('#unit1').inputValue();
+          await fill('#unit1','USD');
+          assert.ok((await $('#plot').innerText()).includes('USD') || (await $('#plot').textContent()).includes('USD'));
+          await fill('#unit1',value);
+        }
+        assert.ok(await $('#export').isVisible());
+        assert.ok((await $('#plot svg').boundingBox()).width>450);
+      }
+    }
+    await click('#help'); await page.keyboard.press('Escape');
+    await click('#tableView');await click('#clear');
+    if(await $('#replace').isVisible())await click('#replace');
+    assert.ok(await $('#empty').isVisible());
+    await click('#samples');await click('[data-sample="0"]');
+    assert.equal(await $('#plot [data-bar]').count(),12);
+    await page.evaluate(()=>localStorage.setItem('LXSeriesKestrel.lang','bad'));
+    await page.reload();assert.equal(await lang(),'en');
+    await ctx.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked');}}));
+    await page.reload();await click('#zh'); assert.equal(await lang(),'zh-CN');
+    await page.reload(); assert.equal(await lang(),'en');
+    assert.deepEqual(errors,[]);
+    console.log('PASS offline workflow, chart, table, downloads, recovery, language, keyboard and desktop viewport matrix');
+  }finally{await browser.close();}
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>LXSeriesKestrel</title>
+<style>*{box-sizing:border-box}
+:root{font:15px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;color:#1c233e;--accent:#4640ac;--dark:#34308f;--line:#dfe2ee;--muted:#59637c;--soft:#f1f1fd;--edge:clamp(20px,3.25vw,62px)}
+body{margin:0;min-height:100vh;background-color:#f4f5fa;background-image:radial-gradient(#d8dbea 0.85px,transparent 1px);background-size:16px 16px}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}
+button,input,select,textarea,.field{background:white;border:1px solid #cbd0e0;border-radius:8px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;padding:7px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+button:hover:not(:disabled){background:#f4f4fd;border-color:#9692cc;color:var(--dark)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.53;cursor:default}
+:focus-visible{outline:3px solid #6359df;outline-offset:2px}
+button.primary{color:#fff;background:var(--accent);border-color:var(--accent);box-shadow:0 2px 3px #37309820}
+button.primary:hover:not(:disabled){color:#fff;background:var(--dark)}
+button.quiet{background:transparent;border-color:transparent;color:#4c5671;padding-inline:9px}
+button.tint{background:#efeefe;border-color:#c8c6ed;color:var(--dark)}
+.ico{display:inline-block;width:18px;height:18px;vertical-align:middle;flex:none}
+.top,.brand,.actions,.languages,.tools,.views,.group,.paperHead,.editable,#legend,.note,footer,.privacy,.tableBar,.bottom,.modalTitle,aside h2,.field,.seriesHead,.seriesTitle,.pair,.settingTop,.rowActions{display:flex;align-items:center}
+.top,.tools,.paperHead,.modalTitle,.settingTop,.seriesHead,footer{justify-content:space-between}
+.top{background:white;border-bottom:1px solid var(--line);min-height:76px;padding:14px var(--edge);gap:15px;flex-wrap:wrap}
+.brand{gap:12px}
+.brand svg{display:block;width:38px;height:38px}
+h1{font-size:21px;letter-spacing:-.7px;font-weight:700}
+.actions,.group,.tableBar,.bottom{gap:10px}
+.actions,.tools,.tableBar{flex-wrap:wrap}
+.languages,.views{gap:2px;padding:3px;border:1px solid #d9ddeb;background:#eff1f7;border-radius:10px}
+.languages button,.views button{background:transparent;border:1px solid transparent;color:#535e77;min-height:31px;padding:5px 11px;font-size:13px}
+.languages [aria-pressed=true],.views [aria-pressed=true]{background:white;border-color:#e0e2ed;box-shadow:0 1px 3px #25275417;color:var(--dark)}
+.divider{height:27px;border-left:1px solid var(--line);margin:0 8px}
+main{max-width:1720px;margin:0 auto;padding:32px var(--edge) 24px;display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,24vw,376px);gap:26px;align-items:start}
+.stage,aside{min-width:0}
+.tools{gap:12px;margin-bottom:19px}
+.views button{font-size:14px;padding:6px 17px}
+.paper,aside{background:white;border:1px solid #d9ddec;border-radius:15px;box-shadow:0 4px 14px #22245c06,0 1px 2px #19205406}
+.paper{padding:29px 32px 24px;min-height:405px}
+.paperHead{gap:12px}
+.editable{min-width:0;flex:1;gap:8px}
+#title{font-size:clamp(23px,2vw,32px);font-weight:675;line-height:1.28;letter-spacing:-.65px;border:1px solid transparent;background:transparent;border-radius:4px;margin-left:-5px;padding:2px 4px;text-overflow:ellipsis;max-width:calc(100% - 32px)}
+#measure{visibility:hidden;position:fixed;left:0;top:0;white-space:pre;pointer-events:none}
+#title:hover,#title:focus{border-color:#bec3da}
+.editable span{color:#707997;cursor:text}
+.editable .ico{width:16px;height:16px}
+.badge{font-size:12px;font-weight:600;color:#504c94;background:#f2f1fd;padding:4px 10px;border-radius:6px}
+.legendBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:11px 0 21px -6px}
+#legend{gap:5px 20px;flex-wrap:wrap;min-width:0}
+#toggleLegend{font-size:13px;min-height:32px;font-weight:500;margin-left:auto}
+#plot.compact text{font-size:21px}
+#plot.compact text[font-weight="650"]{font-size:22px}
+#legend button{gap:9px;border:1px solid transparent;border-radius:6px;color:#343d58;min-height:32px;font-weight:500;padding:3px 5px;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:left}
+#legend button[aria-pressed=false]{color:#60687c;text-decoration:line-through}
+.symbol{width:25px;height:18px;flex:none}
+#legend small{color:var(--muted);font-size:13px}
+.visual{position:relative}
+#plot>svg{display:block;width:100%;overflow:visible}
+#tip,#guide{position:absolute;pointer-events:none}
+#guide{top:12%;bottom:18%;border-left:1px dashed #414473}
+#tip{width:max-content;max-width:min(330px,55%);background:#202442;color:#fff;padding:12px 15px;box-shadow:0 6px 20px #24265330;border-radius:9px;overflow-wrap:anywhere;font-size:14px}
+#tip div{margin-top:5px;display:flex;gap:10px;justify-content:space-between}
+#tip strong{color:#fff}
+.note{font-size:14px;color:#505978;line-height:1.5;gap:10px;margin-top:14px;border-top:1px solid #e4e6ef;padding-top:17px}
+.note .ico{color:var(--accent);vertical-align:-4px}
+.note.dual .ico{color:#bb4a10}
+footer{font-size:13px;color:#505c77;gap:12px;margin:15px 3px 0;font-weight:500;font-variant-numeric:tabular-nums}
+.privacy{gap:6px}
+.privacy .ico{width:16px}
+#status{color:#12634d;flex:1;text-align:center}
+aside{overflow:hidden}
+h2{font-size:18px;letter-spacing:-.25px;font-weight:650}
+aside h2{gap:10px;padding:19px 22px;border-bottom:1px solid var(--line)}
+aside h2 .ico{color:var(--accent);width:21px;height:21px}
+#settings{padding:19px 22px 21px}
+label,.label{display:block;font-size:13px;color:#49536e;font-weight:600}
+select,input{width:100%;height:38px;font-size:14px;padding:6px 10px;color:#202944;font-weight:500;text-overflow:ellipsis}
+select{padding-right:24px}
+select:hover,input:hover{border-color:#9eabcd}
+label select,label input,.field{margin-top:6px}
+.field{padding:0 10px;gap:8px;min-width:0}
+.field select{margin:0;padding-left:0;padding-right:5px;border:none;background:white;font-weight:600;flex:1;height:36px}
+.field .ico{color:var(--muted)}
+.settingTop{margin:20px 0 4px;border-top:1px solid var(--line);padding-top:17px;font-weight:650}
+.settingTop small{color:var(--muted);font-size:13px;font-weight:500}
+.series{padding:12px 0 17px}
+.series+.series{border-top:1px solid #e5e7ef;padding-top:17px}
+.seriesHead{gap:6px}
+.seriesHead .field{margin:0;flex:1}
+.rowActions{gap:1px}
+.rowActions button{padding:6px;min-width:30px;min-height:34px}
+.rowActions .ico{width:17px}
+.pair{gap:12px;margin-top:11px}
+.pair label{flex:1;min-width:0}
+#addSeries{width:100%;background:#fafaff;border:1px dashed #aaaad5;color:var(--dark);margin-top:1px}
+#addSeries:hover{background:#efefff}
+#warning,#inputError:not(:empty){color:#912f0f;font-size:14px;margin-top:15px;background:#fff2e9;padding:12px 14px;border-left:3px solid #bb430c;overflow-wrap:anywhere}
+#empty{text-align:center;padding:72px 10px;color:var(--muted)}
+#empty .ico{height:32px;width:32px;margin-bottom:10px}
+#empty button .ico{width:18px;height:18px;margin:0}
+.tableBar{margin:22px 0 13px;font-size:14px;color:#515b76}
+.tableBar span{margin-right:auto}
+.tableBar button{min-height:34px;padding:5px 10px}
+#tableBox{overflow:auto;max-height:58vh;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:9px 12px;color:#505a73}
+th{background:#f3f4fa;padding:10px;color:#38425b;text-align:left;overflow-wrap:anywhere}
+thead th{position:sticky;top:0;z-index:1}
+td,th{border-bottom:1px solid var(--line)}
+td{padding:1px;border-left:1px solid var(--line);min-width:120px}
+td:last-child{min-width:42px;width:42px}
+td input{border-color:transparent;border-radius:3px}
+td input:focus-visible{outline-offset:-2px}
+td button.quiet{min-height:30px}
+dialog{padding:25px 28px;border:none;border-radius:16px;width:min(540px,92vw);color:inherit;box-shadow:0 20px 90px #1b204530}
+dialog::backdrop{background:#15193366}
+dialog h2{font-size:22px}
+dialog p,dialog li,#empty p{color:#4d5870;margin:10px 0 18px;line-height:1.65}
+dialog ol{padding-left:1.3em}
+textarea{display:block;width:100%;height:208px;resize:vertical;padding:12px;font:14px/1.55 Consolas,monospace}
+.bottom{margin-top:23px;justify-content:flex-end}
+#browse{margin-right:auto}
+#choices{display:grid;gap:9px}
+#choices button{justify-content:flex-start;text-align:left;gap:14px;padding:13px}
+#choices small{display:block;margin-top:4px;color:var(--muted);font-weight:400;font-size:14px}
+#choices .ico{width:26px;height:26px;color:var(--accent)}
+@media(max-width:1180px){
+ :root{--edge:20px}
+ main{gap:16px;grid-template-columns:minmax(0,1fr) 302px;padding-top:20px}
+ .paper{padding:21px 19px}
+ #settings{padding:15px}
+ .views button,.group button{padding-inline:10px}
+ .actions,.group{gap:6px}
+ .top{gap:8px}
+ #legend{gap:4px 9px}
+}
+@media(max-width:949px){
+ main{grid-template-columns:minmax(0,1fr)}
+ .actions{flex:1 1 auto;justify-content:flex-end}
+ .top{padding-block:10px}
+ .divider{display:none}
+ #settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+ .settingTop,#settings>label,#addSeries{grid-column:1/-1}
+ .series+.series{border:0;padding-top:12px}
+}
+@media(max-width:630px){
+ #settings{display:block}
+ .paperHead{flex-wrap:wrap}
+ .badge{display:none}
+ .top .actions,.tools{justify-content:flex-start}
+ .group,.views,.bottom,footer{flex-wrap:wrap}
+}</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#423ca4"/>
+  <path d="M9 15l27 10 14-6-10 12-7 19-6-14z" fill="#fff"/>
+  <path d="M10 29l14 8 5 13-12-7z" fill="#bfb9ff"/>
+  <circle cx="50" cy="15" r="6" fill="#ff8748"/>
+</svg></span><h1>LXSeriesKestrel</h1></div>
+  <div class="actions">
+    <button id="help" class="quiet" data-icon="help" data-t="help"></button>
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+    <span class="divider"></span>
+    <button id="recipe" data-icon="save" data-t="recipe"></button>
+    <button id="export" class="primary" data-icon="download" data-t="export"></button>
+  </div>
+</header>
+<main>
+  <section class="stage" aria-labelledby="chartView">
+    <div class="tools">
+      <div class="views">
+        <button id="chartView" data-icon="chart" data-t="chartView"></button>
+        <button id="tableView" data-icon="table" data-t="tableView"></button>
+      </div>
+      <div class="group">
+        <button id="samples" data-icon="samples" data-t="samples"></button>
+        <button id="paste" class="tint" data-icon="paste" data-t="paste"></button>
+      </div>
+    </div>
+    <div class="paper">
+      <div class="paperHead">
+        <label for="title" class="editable"><input id="title" maxlength="72" autocomplete="off" data-label="title"><span data-icon="pen"></span></label>
+        <span class="badge" id="badge" data-t="sample"></span>
+      </div>
+      <div id="warning" role="alert" hidden></div>
+      <div id="chartPane">
+        <div class="legendBar"><div id="legend"></div><button id="toggleLegend" class="quiet"></button></div>
+        <div class="visual">
+          <div id="plot"></div>
+          <div id="guide" hidden></div>
+          <div id="tip" hidden></div>
+        </div>
+        <div class="note" id="note"><span data-icon="info"></span><span id="noteText"></span></div>
+      </div>
+      <div id="tablePane" hidden>
+        <div class="tableBar"><span data-t="editHint"></span><button id="row" data-icon="plus" data-t="row"></button><button id="clear" data-icon="trash" data-t="clear"></button></div>
+        <div id="tableBox"></div>
+      </div>
+      <div id="empty" hidden><span data-icon="table"></span><h2 data-t="emptyTitle"></h2><p data-t="emptyHint"></p><button class="primary" id="start" data-t="paste" data-icon="paste"></button></div>
+    </div>
+    <footer><span id="meta"></span><span id="status" role="status"></span><span class="privacy" data-icon="shield" data-t="privacy"></span></footer>
+  </section>
+  <aside aria-labelledby="configTitle">
+    <h2 id="configTitle" data-icon="adjust" data-t="config"></h2>
+    <div id="settings"></div>
+  </aside>
+</main>
+<dialog id="importDialog" aria-labelledby="importHeading">
+  <div class="modalTitle"><h2 id="importHeading" data-t="paste"></h2><button class="quiet" data-close data-icon="close" data-label="cancel"></button></div>
+  <p data-t="instructions"></p>
+  <textarea id="raw" spellcheck="false" data-label="source" placeholder="Month,Orders,Rate&#10;May,240,3.1&#10;Jun,310,4.5"></textarea>
+  <div id="inputError" role="alert"></div>
+  <div class="bottom">
+    <input type="file" hidden id="file" accept=".csv,.tsv,.json,.txt">
+    <button id="browse" data-icon="folder" data-t="file"></button>
+    <button id="cancel" data-close class="quiet" data-t="cancel"></button>
+    <button id="apply" class="primary" data-t="apply"></button>
+  </div>
+</dialog>
+<dialog id="sampleDialog" aria-labelledby="sampleHeading">
+  <div class="modalTitle"><h2 id="sampleHeading" data-t="samples"></h2><button class="quiet" data-close data-icon="close" data-label="cancel"></button></div>
+  <p data-t="generated"></p>
+  <div id="choices"></div>
+</dialog>
+<dialog id="confirmDialog" aria-labelledby="confirmHeading">
+  <h2 id="confirmHeading" data-t="replaceTitle"></h2>
+  <p data-t="replaceHint"></p>
+  <div class="bottom"><button id="keep" data-close data-t="keep"></button><button id="replace" class="primary" data-t="replace"></button></div>
+</dialog>
+<dialog id="helpDialog" aria-labelledby="helpHeading">
+  <div class="modalTitle"><h2 id="helpHeading" data-t="help"></h2><button class="quiet" data-close data-icon="close" data-label="cancel"></button></div>
+  <ol><li data-t="helpData"></li><li data-t="helpScale"></li><li data-t="helpSave"></li></ol>
+  <p data-t="helpAgent"></p>
+</dialog>
+<script>'use strict';
+// The browser build embeds this file unchanged. Only literal, escaped text enters SVG.
+const ChartCore = (() => {
+  const ink = ['#5049bd','#df521a','#007864','#9a3572'];
+  const words = {
+    shape:['Use a chart recipe with data, x and series. Remove unknown options.','请提供包含 data、x 和 series 的图表配方，并移除未知选项。'],
+    input:['Paste CSV or tab-separated columns with headers, a JSON array or a recipe.','请粘贴带表头的 CSV、制表符表格、JSON 数组或配方。'],
+    limit:['Use 1–120 rows and 2–16 fields with the same headers.','请使用 1–120 行、2–16 列且表头一致的数据。'],
+    size:['Input exceeds 512 KiB. Use a smaller table.','输入超过 512 KiB，请缩小表格。'],
+    headers:['Use distinct, nonblank headers up to 48 characters without outer spaces.','表头须唯一、非空，最多 48 个字符，去掉首尾空格。'],
+    text:['Use plain text up to 160 characters or a number. Remove control characters.','请用不超过 160 字符的纯文本或数字，并去除控制字符。'],
+    title:['Use a plain title up to 72 characters.','标题请用 72 字符以内的纯文本。'],
+    row:['Check the quotes and number of columns in row ','请检查引号和列数，行号 '],
+    x:['Select an X field with a label in every row.','请选择每行均有标签的横轴字段。'],
+    mapping:['Choose 1–4 distinct series fields, separate from X. Select style and axis.','请选择 1–4 个不同于横轴且不重复的系列字段，并指定样式和轴。'],
+    unit:['Enter a unit of 1–16 characters for each series.','每个系列须填写 1–16 字符的单位。'],
+    clash:['Units differ on one axis. Switch sides or match units.','同一轴的单位不同。请换到另一侧，或统一单位。'],
+    visible:['Show at least one series to export.','请至少显示一个系列再导出。'],
+    empty:['No numbers in this series. Choose another field or enter values.','该系列没有数值，请换字段或输入数据。'],
+    num:['Use a decimal number (0 or absolute value 1e-9 to 1e12), or leave blank.','请输入十进制数（0 或绝对值在 1e-9 至 1e12 之间），也可留空。'],
+    left:['Left','左轴'], right:['Right','右轴'], gap:['Missing','缺失'],
+    dual:['Dual axes use independent scales. Read each series against its own axis.','双轴刻度相互独立，请按各系列对应的坐标轴读数。'],
+    chart:['Combination chart','柱线混合图'],bar:['Columns','柱形'],line:['Line','折线']
+  };
+  const msg = (key,lang) => words[key][lang==='zh-CN'?1:0];
+  const obj = v => !!v && typeof v==='object' && !Array.isArray(v);
+  const only = (v,names) => obj(v) && Object.keys(v).every(k=>names.includes(k));
+  const safe = (v,max) => typeof v==='string' && v.length<=max &&
+    !/[\u0000-\u001f\u007f-\u009f\ud800-\udfff\ufffe\uffff\u202a-\u202e\u2066-\u2069]/u.test(v);
+  function fail(key,lang,detail='') { throw new Error(msg(key,lang)+detail); }
+  function checkData(rows,lang) {
+    if(!Array.isArray(rows)||!rows.length||rows.length>120||!obj(rows[0])) fail('limit',lang);
+    const keys=Object.keys(rows[0]);
+    if(keys.length<2 || keys.length>16) fail('limit',lang);
+    if(keys.some(k=>!safe(k,48)||!k.trim()||k!==k.trim()||['__proto__','prototype','constructor'].includes(k)))
+      fail('headers',lang);
+    rows.forEach((row,i)=>{
+      if(!obj(row)||Object.keys(row).length!==keys.length||keys.some(k=>!Object.hasOwn(row,k))) fail('limit',lang);
+      for(const k of keys) {
+        const v=row[k];
+        if(v!==null&&!safe(v,160)&&!Number.isFinite(v)) fail('text',lang,' ('+(i+1)+' · '+k+')');
+      }
+    });
+    return keys;
+  }
+  // JSON.parse rounds tiny numeric literals to zero. Check their tokens separately
+  // while skipping quoted text. Reject duplicate keys instead of losing a column.
+  function decode(raw) {
+    const value=JSON.parse(raw);
+    const stack=[];
+    const tokens=/"(?:[^"\\]|\\.)*"|[{}]|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g;
+    let token;
+    while((token=tokens.exec(raw))){
+      const v=token[0];
+      if(v==='{')stack.push(new Set());
+      else if(v==='}')stack.pop();
+      else if(v.startsWith('"')){
+        let at=tokens.lastIndex;
+        while(/\s/.test(raw[at]||''))at++;
+        if(raw[at]!==':')continue;
+        const key=JSON.parse(v), current=stack[stack.length-1];
+        if(current.has(key))throw new SyntaxError();
+        current.add(key);
+      }else if(!Number.isFinite(Number(v))||(Number(v)===0&&/[1-9]/.test(v.split(/e/i)[0])))throw new SyntaxError();
+    }
+    return value;
+  }
+  function parse(raw,lang) {
+    if(typeof raw!=='string'||!raw.trim()) fail('input',lang);
+    if(new TextEncoder().encode(raw).length>524288) fail('size',lang);
+    const text=raw.replace(/^\ufeff/,'').replace(/[\r\n]+$/,'');
+    if(/^\s*[\[{]/.test(text)){
+      let v;
+      try { v=decode(text); } catch { fail('input',lang); }
+      if(Array.isArray(v)) checkData(v,lang);
+      else render(v,lang);
+      return v;
+    }
+    const sep=text.split(/\r?\n/,1)[0].includes('\t')?'\t':',';
+    const lines=[]; let row=[],field='',quoted=false,end=false;
+    const invalid=()=>fail('row',lang,String(lines.length+1));
+    for(let i=0;i<=text.length;i++){
+      const c=i===text.length?'\n':text[i];
+      if(quoted){
+        if(c==='"'){
+          if(text[i+1]==='"'){field+='"'; i++;}
+          else {quoted=false; end=true;}
+        } else field+=c;
+      } else if(c===sep||c==='\r'||c==='\n'){
+        row.push(field); field=''; end=false;
+        if(row.length>16) fail('limit',lang);
+        if(c!==sep){
+          if(c==='\r'&&text[i+1]==='\n') i++;
+          if(lines.length && row.length!==lines[0].length) invalid();
+          lines.push(row); row=[];
+          if(lines.length>121) fail('limit',lang);
+        }
+      } else if(end) invalid();
+      else if(c==='"'&&!field) quoted=true;
+      else if(c==='"') invalid();
+      else field+=c;
+    }
+    if(quoted) invalid();
+    const head=lines.shift();
+    if(new Set(head).size!==head.length) fail('headers',lang);
+    const rows=lines.map(values=>Object.fromEntries(head.map((h,i)=>[h,values[i]])));
+    checkData(rows,lang);
+    return rows;
+  }
+  function numeric(v,lang,where=''){
+    if(v===null || (typeof v==='string'&&!v.trim())) return null;
+    const s=String(v).trim(), n=Number(s);
+    if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(s) ||
+       !Number.isFinite(n)||Math.abs(n)>1e12||(n!==0&&Math.abs(n)<1e-9)||
+       (n===0&&/[1-9]/.test(s.split(/e/i)[0]))) fail('num',lang,where);
+    return n;
+  }
+  function validate(recipe,lang){
+    if(!only(recipe,['title','x','data','series','legend'])||('legend' in recipe&&typeof recipe.legend!=='boolean')) fail('shape',lang);
+    const {data,x,series,title=''}=recipe, keys=checkData(data,lang);
+    if(!safe(title,72)) fail('title',lang);
+    if(!keys.includes(x)||data.some(r=>!String(r[x]??'').trim())) fail('x',lang);
+    if(new TextEncoder().encode(JSON.stringify(data)).length>520000) fail('size',lang);
+    if(!Array.isArray(series)||series.length<1||series.length>4) fail('mapping',lang);
+    const used=new Set([x]), units={};
+    const entries=series.map((s,i)=>{
+      if(!only(s,['field','axis','type','unit','hidden'])||!keys.includes(s.field)||used.has(s.field)||
+        !['bar','line'].includes(s.type)||!['left','right'].includes(s.axis)||
+        ('hidden' in s && typeof s.hidden!=='boolean')) fail('mapping',lang);
+      used.add(s.field);
+      if(!safe(s.unit,16)||!s.unit.trim()) fail('unit',lang);
+      const unit=s.unit.trim();
+      const values=data.map((r,j)=>numeric(r[s.field],lang,' ('+(j+1)+' · '+s.field+')'));
+      if(values.every(v=>v===null)) fail('empty',lang,' ('+s.field+')');
+      if(!s.hidden){
+        if(units[s.axis]&&units[s.axis]!==unit) fail('clash',lang);
+        units[s.axis]=unit;
+      }
+      return {...s,unit,values,i,color:ink[i]};
+    }).filter(s=>!s.hidden);
+    if(!entries.length) fail('visible',lang);
+    return {entries,units};
+  }
+  // Share a grid and a zero across scales. Reserve a tick interval for each sign present.
+  function scales(entries,units) {
+    const scale={};
+    let positive=false,negative=false,ratio=0;
+    for(const side of Object.keys(units)){
+      const values=entries.filter(s=>s.axis===side).flatMap(s=>s.values).filter(v=>v!==null);
+      const pos=Math.max(0,...values), neg=-Math.min(0,...values);
+      scale[side]={pos,neg};
+      if(pos>0) positive=true;
+      if(neg>0) negative=true;
+      if(pos+neg) ratio+=neg/(pos+neg);
+    }
+    const below=!negative?0:!positive?5:Math.min(4,Math.max(1,Math.round(5*ratio/Object.keys(scale).length)));
+    for(const a of Object.values(scale)){
+      const rough=Math.max(a.neg/(below||1),a.pos/(5-below||1))||1;
+      const power=10**Math.floor(Math.log10(rough));
+      const step=[1,1.2,1.5,2,2.5,3,4,5,6,8,10,12].map(v=>+(v*power).toPrecision(12)).find(v=>v>=rough);
+      Object.assign(a,{min:-below*step,max:(5-below)*step,step});
+    }
+    return {scale,below};
+  }
+  const esc = v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+  const round = v=>Math.round(v*100)/100;
+  const label = v=>Math.abs(v)>=1e6||(v&&Math.abs(v)<0.001)?Number(v.toPrecision(6)).toExponential():String(+v.toPrecision(9));
+  function clip(v,n){
+    const chars=Array.from(String(v)); let out='',width=0;
+    for(const ch of chars){
+      width+=/[^\x00-\x7f]|[MW]/.test(ch)?1.8:1;
+      if(width>n) return out+'…';
+      out+=ch;
+    }
+    return out;
+  }
+  function render(recipe,lang='en',compact=false){
+    const {entries,units}=validate(recipe,lang);
+    const {scale,below}=scales(entries,units);
+    const t=k=>msg(k,lang), {data,x}=recipe;
+    const title=recipe.title?.trim()||t('chart');
+    const width=1000,left=scale.left?100:44,right=scale.right?900:956;
+    const top=60, height=350, bottom=top+height, zero=bottom-70*below;
+    const pitch=(right-left)/data.length, cx=i=>round(left+pitch*(i+.5));
+    const y=(v,s)=>round(zero-v/scale[s.axis].step*70);
+    const text=(x,y,v,size=16,fill='#4d5870',anchor='start',weight=500)=>
+      `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="${anchor}" font-weight="${weight}">${esc(v)}</text>`;
+    const dual=!!(scale.left&&scale.right);
+    const lines=[],head=[];
+    const heading=clip(title,46);
+    const stacked=entries.some(s=>clip(s.field,22)!==s.field||s.unit.length>7);
+    head.push(text(42,51,heading,28,'#19213c','start',700));
+    entries.forEach((s,i)=>{
+      const xx=stacked?44:44+(i%2)*465, yy=87+(stacked?i:Math.floor(i/2))*32;
+      head.push(s.type==='bar'?`<rect x="${xx}" y="${yy-13}" width="14" height="14" fill="${s.color}"/>`:
+        `<path d="M${xx-4} ${yy-5}h24" stroke="${s.color}" stroke-width="3"/><circle cx="${xx+8}" cy="${yy-5}" r="4" fill="${s.color}"/>`);
+      head.push(text(xx+27,yy,clip(s.field,stacked?49:22)+' · '+t(s.axis)+' ('+s.unit+')',15,'#333950'));
+    });
+    for(let tick=0;tick<=5;tick++){
+      const yy=bottom-tick*70;
+      lines.push(`<path d="M${left} ${yy}H${right}" fill="none" stroke="${tick===below?'#758099':'#dfe3ef'}" stroke-width="${tick===below?1.6:1}" />`);
+      for(const [side,a] of Object.entries(scale)){
+        const l=side==='left';
+        lines.push(text(l?left-17:right+17,yy+5,label((tick-below)*a.step),16,'#505a73',l?'end':'start'));
+      }
+    }
+    for(const side of Object.keys(scale)){
+      const l=side==='left', s=entries.find(s=>s.axis===side);
+      lines.push(text(l?left:right,26,t(side)+' · '+units[side],17,s.i===1?'#ae390b':s.color,l?'start':'end',650));
+    }
+    const count=Math.min(data.length,Math.floor((right-left)/(compact?64:56)));
+    const stride=count>1?Math.floor((data.length-1)/(count-1)):1;
+    const budget=Math.max(3,Math.min(40,Math.floor(pitch*stride/(compact?13:10))-1));
+    const labels=data.map(row=>clip(row[x],budget));
+    for(let j=0;j<count;j++){
+      const i=count===1?0:Math.round(j*(data.length-1)/(count-1));
+      const raw=data[i][x];
+      const shown=labels.indexOf(labels[i])===labels.lastIndexOf(labels[i])?labels[i]:'#'+(i+1);
+      lines.push(`<g><title>${esc(raw)}</title>${text(cx(i),bottom+32,shown,16,'#454f69','middle')}</g>`);
+    }
+    lines.push(text(500,482,clip(x,48),16,'#3d4760','middle',650));
+    const bars=entries.filter(s=>s.type==='bar');
+    const bw=Math.min(72,pitch*.59/bars.length);
+    const tip=(i,s,v)=>`<title>${esc(data[i][x])} · ${esc(s.field)} · ${esc(v+' '+s.unit)}</title>`;
+    bars.forEach((s,j)=>s.values.forEach((v,i)=>{
+      if(v===null) return;
+      const xx=round(cx(i)+bw*(j-bars.length/2)+bw*.04), end=y(v,s);
+      const w=round(bw*.92), h=round(Math.abs(end-zero)), r=Math.min(5,w/5,h/2);
+      lines.push(`<rect data-bar="${s.i}" x="${xx}" y="${Math.min(end,zero)}" width="${w}" height="${h}" rx="${round(r)}" fill="${s.color}">${tip(i,s,v)}</rect>`);
+      if(v===0) lines.push(`<path d="M${xx} ${zero}h${w}" stroke="${s.color}" stroke-width="3">${tip(i,s,v)}</path>`);
+    }));
+    for(const s of entries.filter(s=>s.type==='line')){
+      let run=[];
+      const flush=()=>{
+        if(run.length>1){
+          const d='M'+run.join(' L');
+          lines.push(`<path d="${d}" fill="none" stroke="white" stroke-width="7" stroke-linejoin="round"/><path data-line="${s.i}" d="${d}" fill="none" stroke="${s.color}" stroke-width="4" stroke-linejoin="round"/>`);
+        }
+        run=[];
+      };
+      s.values.forEach((v,i)=>v===null?flush():run.push(cx(i)+' '+y(v,s)));
+      flush();
+      s.values.forEach((v,i)=>{
+        if(v===null)return;
+        lines.push(`<circle data-point="${s.i}" cx="${cx(i)}" cy="${y(v,s)}" r="${Math.min(6,pitch*.32)}" fill="white" stroke="${s.color}" stroke-width="3.5">${tip(i,s,v)}</circle>`);
+      });
+    }
+    if(recipe.legend===false) head.length=1;
+    const offset=recipe.legend===false?73:stacked?110+32*(entries.length-1):entries.length>2?143:110;
+    const attrs='xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Microsoft YaHei, sans-serif" role="img"';
+    const alt=`<title>${esc(title)}</title><desc>${esc(entries.map(s=>s.field+' · '+t(s.type)+' · '+t(s.axis)+' · '+s.unit).join(' / '))}</desc>`;
+    const body=lines.join(''), h=offset+(dual?565:516);
+    const plot=`<svg ${attrs} viewBox="0 0 1000 500">${alt}${body}</svg>`;
+    const svg=`<svg ${attrs} width="1000" height="${h}" viewBox="0 0 1000 ${h}">${alt}<rect width="1000" height="${h}" fill="#fff"/>${head.join('')}<g transform="translate(0 ${offset})">${body}</g>${dual?text(44,h-30,t('dual'),16,'#76400a'):''}</svg>`;
+    return {svg,plot,scale,zero,dual,left,right,pitch,entries,width};
+  }
+  return {ink,words,msg,esc,parse,checkData,numeric,render,decode};
+})();
+if(typeof module!=='undefined') module.exports=ChartCore;</script>
+<script>'use strict';
+const copy={
+  ...ChartCore.words,
+  help:['Help','帮助'],recipe:['Save recipe','保存配方'],export:['Export SVG','导出 SVG'],
+  chartView:['Chart','图表'],tableView:['Data table','数据表'],samples:['Load sample','载入示例'],
+  paste:['Import data','导入数据'],title:['Chart title','图表标题'],sample:['Sample data','示例数据'],
+  editHint:['Edit cells directly. Blank values leave gaps.','直接编辑单元格。空值表示缺失。'],
+  row:['Add row','添加行'],clear:['Clear table','清空表格'],
+  emptyTitle:['Start a new chart','新建图表'],emptyHint:['Import your table or load a sample.','导入表格或载入示例。'],
+  privacy:['Offline · No uploads','离线运行 · 不上传'],
+  config:['Chart settings','图表设置'],cancel:['Cancel','取消'],
+  instructions:['Paste a table with headers, CSV, a JSON array of rows or a saved recipe. Check the suggested fields and units after import.','粘贴带表头的表格、CSV、JSON 对象数组或已保存的配方。导入后请核对字段和单位。'],
+  source:['Table or recipe','表格或配方'],file:['Choose file','选择文件'],apply:['Use data','应用数据'],
+  generated:['Explore a chart with fictional data.','选择一组虚构数据，试用图表。'],
+  replaceTitle:['Replace your current work?','替换当前内容？'],
+  replaceHint:['This will discard the current chart and table. Choose Keep editing to return and save a recipe first.','当前图表和表格将被替换。可选择“继续编辑”，先保存配方。'],
+  keep:['Keep editing','继续编辑'],replace:['Replace','确认替换'],
+  helpData:['Use Import data to paste a table or open a UTF-8 file. Use 1–120 rows, 2–16 columns and a unique header for each column. Edit individual values in Data table.','从“导入数据”粘贴表格或打开 UTF-8 文件。支持 1–120 行、2–16 列，表头须唯一。可以在数据表中修改单个值。'],
+  helpScale:['Choose a category and up to four series. Enter actual units, using 1 for dimensionless values. Both axes include zero. Use the legend to hide a series. A # number points to a row in Data table, where you can read full labels and values.','选择横轴分类和最多四个系列。填写真实单位，无量纲数可填 1。两轴均包含零。点击图例隐藏系列，# 数字代表数据表行号，可在表内查看完整标签和数值。'],
+  helpSave:['Export SVG saves the visible chart. Save recipe includes all rows and hidden series. Reopen it via Import data. Only your language preference persists after closing.','导出 SVG 仅保存可见图形，保存配方会包含所有数据行和隐藏系列。可通过“导入数据”重新打开配方。关闭后仅保留语言偏好。'],
+  helpAgent:['For a local assistant, pass the recipe to render_chart in the separate MCP adapter. No assistant is needed here.','如需接入本机助手，请使用单独的 MCP 适配器，将配方交给 render_chart。此页面可独立使用。'],
+  fileError:['Cannot read this file. Choose a UTF-8 text file or paste its contents.','无法读取该文件。请选择 UTF-8 文本文件，或粘贴内容。'],
+  busy:['Reading file…','正在读取文件…'],loading:['Checking data…','正在校验数据…'],
+  xField:['Horizontal axis','横轴字段'],series:['Series','数据系列'],field:['Series field','系列字段'],
+  type:['Style','图形样式'],axis:['Axis','纵轴位置'],unitLabel:['Unit','单位'],
+  hide:['Hide','隐藏'],show:['Show','显示'],remove:['Remove series','移除系列'],
+  add:['Add series','添加系列'],del:['Remove row','删除行'],rows:['rows','行'],cols:['columns','列'],
+  raw:['Source data','原始数据'],single:['The scale includes zero. Blank values leave gaps.','坐标轴包含零点。空值会留出缺口。'],
+  loaded:['Imported. Check fields and units.','已导入，请核对字段和单位。'],saved:['Recipe download started','已开始下载配方'],
+  exported:['SVG download started','已开始下载 SVG'],untitled:['Untitled chart','未命名图表'],
+  hideLegend:['Hide legend','隐藏图例'],showLegend:['Show legend','显示图例'],
+  placeholder:['Month,Orders,Rate\nMay,240,3.1\nJun,310,4.5','月份,订单量,转化率\n五月,240,3.1\n六月,310,4.5'],
+  unitHint:['Unit 1 means dimensionless. Check the units before exporting.','单位 1 表示无量纲。导出前请核对单位。'],
+  fallback:['Language applies to this session only.','语言设置仅本次有效。'],
+  sample0:['Orders & conversion rate','订单量与转化率'],sample1:['Net additions & retention','净增人数与留存率'],sample2:['Planned & actual output','计划与实际产量'],
+  desc0:['12 months · Two scales','12 个月 · 双轴对照'],desc1:['Negative values, gaps and zero endpoints','负值、断线和首尾零值'],desc2:['Three series on one scale','三个系列共用一个坐标轴'],
+  month:['Month','月份'],orders:['Orders','订单量'],rate:['Conversion rate','转化率'],orderUnit:['orders','单'],
+  week:['Week','周次'],net:['Net additions','净增人数'],retention:['Retention','留存率'],people:['people','人'],
+  plan:['Plan','计划'],actual:['Actual','实际'],target:['Target','目标'],pieces:['units','件'],
+  invalid:['Correct the highlighted issue to update the chart.','请先解决上方问题，图表将自动更新。'],
+  reference:['Read full values in the data table.','完整数值见数据表。']
+};</script>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const {ink,esc,render,parse,numeric}=ChartCore;
+const paths={
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 2.85Q12 12 12 14M12 17h.01',
+  save:'M4 3h12l5 5v13H3V3zM8 3v6h8V3M8 21v-7h8v7',
+  download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+  chart:'M3 3v18h18M8 17v-5m5 5V8m5 9v-6M7 8l5-5 5 3 4-4',
+  table:'M3 4h18v16H3zM3 9h18M3 14h18M10 9v11',
+  samples:'M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5',
+  paste:'M8 5H4v16h16V5h-4M9 3h6v4H9zM8 12h8m-8 4h6',
+  pen:'M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4',
+  info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-10h.01',
+  plus:'M5 12h14M12 5v14',close:'M6 6l12 12M6 18 18 6',
+  trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  shield:'M12 2 4 5v7q0 6 8 10 8-4 8-10V5zM9 12l2 2 4-4',
+  adjust:'M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9M6 4h4v4H6zM14 10h4v4h-4zM8 16h4v4H8z',
+  folder:'M2 19V5h8l2 3h9v11H2zM2 11h19',
+  eye:'M2 12q10-15 20 0-10 15-20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  off:'M3 3l18 18M6 6q-3 2-4 6 6 9 14 6M10 5q7-1 12 7l-3 4',
+  x:'M3 5v15h18M8 14l4-4-4-4M13 14l4-4-4-4'
+};
+const icon=k=>`<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${paths[k]}"/></svg>`;
+const symbol=(s,i)=>`<svg class="symbol" aria-hidden="true" viewBox="0 0 26 18" fill="${ink[i]}">${s.type==='bar'?'<rect x="5" y="2" rx="2" width="16" height="14"/>':
+  `<path d="M1 9H25" stroke="${ink[i]}" stroke-width="3"/><circle cx="13" cy="9" r="4" fill="white" stroke="${ink[i]}" stroke-width="2.7"/>`}</svg>`;
+
+const pref='LXSeriesKestrel.lang';
+let lang='en';
+try{if(localStorage.getItem(pref)==='zh-CN')lang='zh-CN';}catch{}
+const t=k=>copy[k][lang==='zh-CN'?1:0];
+function sample(i){
+  const months=lang==='en'?'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '):Array.from({length:12},(_,j)=>(j+1)+'月');
+  const x=t(i?'week':'month');
+  const fields=[['orders','rate'],['net','retention'],['plan','actual','target']][i].map(t);
+  const values=[
+    [[350,480,410,590,520,680,570,640,775,690,820,940],[2.65,3.3,2.95,3.55,3.15,4.1,3.8,3.28,3.64,4.35,4.06,4.65]],
+    [[0,28,19,-12,32,44,24,-9,17,34,0],[0,65,48,54,null,71,60,46,57,72,0]],
+    [[55,62,67,60,82,88,73,95],[50,68,59,73,85,77,89,90],[65,65,70,70,85,85,95,95]]
+  ][i];
+  const data=values[0].map((_,j)=>Object.fromEntries([[x,i?'W'+String(j+1).padStart(2,'0'):months[j]],...fields.map((k,a)=>[k,values[a][j]])]));
+  const series=fields.map((field,j)=>({field,type:j===fields.length-1?'line':'bar',axis:i!==2&&j?'right':'left',unit:i===2?t('pieces'):j?'%':t(i?'people':'orderUnit')}));
+  return {title:t('sample'+i),x,data,series};
+}
+function suggest(data){
+  const keys=Object.keys(data[0]);
+  const numbers=keys.filter(k=>{
+    try{return data.map(r=>numeric(r[k])).some(v=>v!==null);}catch{return false;}
+  });
+  const x=keys.find(k=>!numbers.includes(k))||keys[0];
+  const series=[...new Set([...numbers,...keys])].filter(k=>k!==x).slice(0,Math.max(1,Math.min(2,numbers.filter(k=>k!==x).length)))
+    .map((field,i)=>({field,type:i?'line':'bar',axis:i?'right':'left',unit:'1'}));
+  return {data,x,series,title:''};
+}
+let model=sample(0), pristine=true, fromSample=true, tab='chart', result, pending;
+const keys=()=>Object.keys(model.data[0]);
+const status=k=>$('status').textContent=k?t(k):'';
+const pressed=(el,v)=>el.setAttribute('aria-pressed',String(v));
+const measure=document.createElement('span');
+measure.id='measure';measure.setAttribute('aria-hidden','true');document.body.append(measure);
+function fitTitle(){
+  const el=$('title');
+  const style=getComputedStyle(el);
+  measure.style.font=style.font;
+  measure.style.letterSpacing=style.letterSpacing;
+  measure.textContent=el.value||el.placeholder;
+  el.style.width=Math.ceil(measure.getBoundingClientRect().width+14)+'px';
+  el.title=el.value;
+}
+function localize(){
+  document.documentElement.lang=lang;
+  document.title='LXSeriesKestrel · '+t('chart');
+  document.querySelectorAll('[data-t],[data-icon],[data-label]').forEach(el=>{
+    const {t:key,icon:name,label}=el.dataset;
+    if(label) el.setAttribute('aria-label',t(label));
+    if(name||key) el.innerHTML=(name?icon(name):'')+(key?esc(t(key)):'');
+  });
+  $('title').placeholder=t('untitled');
+  pressed($('en'),lang==='en'); pressed($('zh'),lang==='zh-CN');
+  $('raw').placeholder=t('placeholder');
+  $('choices').innerHTML=[0,1,2].map(i=>`<button data-sample="${i}">${icon('chart')}<span>${t('sample'+i)}<small>${t('desc'+i)}</small></span></button>`).join('');
+  status(); refresh();
+}
+function switchLanguage(next,save=true){
+  lang=next;
+  localize();
+  if(save)try{localStorage.setItem(pref,next);}catch{status('fallback');}
+}
+$('en').onclick=()=>switchLanguage('en');
+$('zh').onclick=()=>switchLanguage('zh-CN');
+window.addEventListener('storage',e=>{if(e.key===pref)switchLanguage(e.newValue==='zh-CN'?'zh-CN':'en',false);});
+function changed(){
+  pristine=false;status();
+}
+function chooseView(v){
+  tab=v;
+  const chart=v==='chart';
+  pressed($('chartView'),chart);pressed($('tableView'),!chart);
+  $('chartPane').hidden=!chart||!model;
+  $('tablePane').hidden=chart||!model;
+  if(!chart&&model) table();
+}
+$('chartView').onclick=()=>chooseView('chart');
+$('tableView').onclick=()=>chooseView('table');
+$('title').oninput=e=>{model.title=e.target.value; changed();fitTitle();draw();};
+const compact=()=>$('chartPane').parentElement.clientWidth<790;
+window.addEventListener('resize',()=>{fitTitle();hideTip();if(compact()!==$('plot').classList.contains('compact'))draw();});
+$('toggleLegend').onclick=()=>{model.legend=model.legend===false;changed();draw();};
+function refresh(){
+  $('empty').hidden=!!model;
+  $('title').parentElement.parentElement.hidden=!model;
+  $('badge').hidden=!fromSample;
+  $('title').value=model?.title||'';
+  $('title').placeholder=t('untitled');
+  fitTitle(); settings();chooseView(tab);draw();
+}
+function dropdown(id,value,options,label,translate=false){
+  return `<select id="${id}" aria-label="${esc(label)}">${options.map(k=>`<option value="${esc(k)}"${value===k?' selected':''}>${esc(translate?t(k):k)}</option>`).join('')}</select>`;
+}
+function iconButton(id,name,label){
+  return `<button id="${id}" class="quiet" title="${esc(label)}" aria-label="${esc(label)}">${icon(name)}</button>`;
+}
+function toggle(i,focus){
+  const s=model.series[i];
+  s.hidden=!s.hidden; changed();settings();draw();
+  $(focus)?.focus({preventScroll:true});
+}
+function settings(){
+  const el=$('settings');
+  if(!model){el.textContent=t('emptyHint');return;}
+  const {series,x}=model;
+  const extra=keys().filter(k=>k!==x&&!series.some(s=>s.field===k));
+  el.innerHTML=`<label>${t('xField')}<span class="field">${icon('x')}${dropdown('x',x,keys(),t('xField'))}</span></label>
+    <div class="settingTop"><span>${t('series')}</span><small>${series.length} / 4</small></div>`+
+    series.map((s,i)=>{
+      const name=' '+(i+1);
+      return `<div class="series">
+        <div class="seriesHead">
+          <div class="field">${symbol(s,i)}${dropdown('field'+i,s.field,keys().filter(k=>k!==x),t('field')+name)}</div>
+          <div class="rowActions">${iconButton('visible'+i,s.hidden?'off':'eye',t(s.hidden?'show':'hide')+' '+s.field)}
+          ${series.length>1?iconButton('remove'+i,'close',t('remove')+' '+s.field):''}</div>
+        </div>
+        <div class="pair"><label>${t('type')}${dropdown('type'+i,s.type,['bar','line'],t('type')+name,true)}</label>
+          <label>${t('axis')}${dropdown('axis'+i,s.axis,['left','right'],t('axis')+name,true)}</label></div>
+        <div class="pair"><label>${t('unitLabel')}<input maxlength="16" id="unit${i}" aria-label="${t('unitLabel')+name}" value="${esc(s.unit)}"></label></div>
+      </div>`;
+    }).join('')+(series.length<4&&extra.length?`<button id="addSeries">${icon('plus')}${t('add')}</button>`:'');
+  const update=id=>{changed();settings();draw();if(tab==='table')table();$(id)?.focus({preventScroll:true});};
+  $('x').onchange=e=>{
+    const other=series.find(s=>s.field===e.target.value);
+    if(other)other.field=x;
+    model.x=e.target.value;update('x');
+  };
+  series.forEach((s,i)=>{
+    for(const k of ['field','type','axis']) $(k+i).onchange=e=>{
+      if(k==='field'){
+        const other=series.find(other=>other.field===e.target.value);
+        if(other)other.field=s.field;
+      }
+      s[k]=e.target.value; update(k+i);
+    };
+    $('unit'+i).oninput=e=>{s.unit=e.target.value;changed();draw();if(tab==='table')table();};
+    $('visible'+i).onclick=()=>toggle(i,'visible'+i);
+    if($('remove'+i))$('remove'+i).onclick=()=>{series.splice(i,1);update('field'+Math.max(0,i-1));};
+  });
+  if($('addSeries'))$('addSeries').onclick=()=>{
+    series.push({field:extra[0],type:'line',axis:series[0].axis,unit:series[0].unit});
+    update('field'+(series.length-1));
+  };
+}
+function draw(){
+  result=null;hideTip();
+  $('meta').textContent=model?model.data.length+' '+t('rows')+'  ·  '+keys().length+' '+t('cols'):'';
+  $('legend').hidden=model?.legend===false;
+  $('toggleLegend').textContent=t($('legend').hidden?'showLegend':'hideLegend');
+  $('toggleLegend').setAttribute('aria-expanded',String(!$('legend').hidden));
+  $('legend').innerHTML=model?model.series.map((s,i)=>
+    `<button id="legend${i}" aria-pressed="${!s.hidden}" title="${t(s.hidden?'show':'hide')}">${symbol(s,i)}<span>${esc(s.field)}</span><small>${t(s.axis)}</small></button>`).join(''):'';
+  model?.series.forEach((_,i)=>$('legend'+i).onclick=()=>toggle(i,'legend'+i));
+  $('warning').hidden=true;
+  $('plot').classList.toggle('compact',compact());
+  if(model)try{result=render(model,lang,compact());}catch(e){
+    $('warning').textContent=e.message;
+    $('warning').hidden=false;
+  }
+  $('plot').innerHTML=result?.plot||'';
+  $('note').classList.toggle('dual',!!result?.dual);
+  const hint=!fromSample&&result?.entries.some(s=>s.unit==='1');
+  $('noteText').textContent=(hint?t('unitHint')+' ':'')+t(result?result.dual?'dual':'single':'invalid');
+  $('export').disabled=$('recipe').disabled=!result;
+}
+function hideTip(){$('tip').hidden=$('guide').hidden=true;}
+$('plot').onmouseleave=hideTip;
+$('plot').onmousemove=e=>{
+  if(!result)return;
+  const {left,pitch,entries}=result;
+  const rect=$('plot').getBoundingClientRect();
+  const x=e.clientX-rect.left,y=e.clientY-rect.top;
+  const i=Math.floor((x*1000/rect.width-left)/pitch);
+  if(i<0||i>=model.data.length||y<rect.height*.12||y>rect.height*.82)return hideTip();
+  const row=model.data[i],tip=$('tip');
+  tip.innerHTML=`<strong>${esc(row[model.x])}</strong>`+entries.map(s=>
+    `<div><span>${esc(s.field)}</span><b>${s.values[i]===null?t('gap'):esc(row[s.field]+' '+s.unit)}</b></div>`).join('');
+  $('guide').style.left=(left+(i+.5)*pitch)/10+'%';
+  $('guide').hidden=tip.hidden=false;
+  tip.style.left=Math.max(0,x+tip.offsetWidth+24<rect.width?x+18:x-tip.offsetWidth-18)+'px';
+  tip.style.top=Math.max(0,Math.min(rect.height-tip.offsetHeight,y-tip.offsetHeight/2))+'px';
+};
+function table(){
+  const cols=keys(), box=$('tableBox');
+  const {scrollLeft,scrollTop}=box;
+  $('row').disabled=model.data.length>=120;
+  box.innerHTML=`<table><caption>${t('raw')}</caption><thead><tr><th scope="col">#</th>${cols.map(k=>{
+      const s=model.series.find(v=>v.field===k);
+      return '<th scope="col">'+esc(k)+(s?' · '+esc(s.unit)+' ('+t(s.axis)+')':'')+'</th>';
+    }).join('')}<th scope="col" aria-label="${t('del')}">−</th></tr></thead><tbody>`+
+    model.data.map((row,i)=>`<tr><th scope="row">${i+1}</th>${cols.map((k,j)=>`<td><input data-row="${i}" data-col="${j}" aria-label="${esc(k)+' '+(i+1)}" maxlength="160" value="${esc(row[k]??'')}"></td>`).join('')}<td>${iconButton('del'+i,'close',t('del')+' '+(i+1))}</td></tr>`).join('')+'</tbody></table>';
+  box.scrollLeft=scrollLeft;box.scrollTop=scrollTop;
+  box.oninput=e=>{
+    const {row,col}=e.target.dataset;
+    model.data[row][cols[col]]=e.target.value;changed();draw();
+  };
+  model.data.forEach((_,i)=>$('del'+i).onclick=()=>confirmChange(()=>{
+    model.data.splice(i,1);changed();if(!model.data.length)model=null;refresh();
+  },true));
+}
+$('row').onclick=()=>{
+  model.data.push(Object.fromEntries(keys().map(k=>[k,'']))); changed();table();draw();
+  document.querySelector('tbody tr:last-child input').focus();
+};
+function confirmChange(fn,force=false){
+  if(model&&(!pristine||force)){pending=fn;$('confirmDialog').showModal();}
+  else fn();
+}
+$('replace').onclick=()=>{$('confirmDialog').close();pending();pending=null;};
+function load(next,sampleData){
+  model=next;pristine=fromSample=sampleData;tab='chart';status();refresh();
+}
+$('clear').onclick=()=>confirmChange(()=>load(null,false),true);
+$('help').onclick=()=>$('helpDialog').showModal();
+$('samples').onclick=()=>$('sampleDialog').showModal();
+$('choices').onclick=e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  $('sampleDialog').close();
+  confirmChange(()=>load(sample(Number(button.dataset.sample)),true));
+};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('paste').onclick=$('start').onclick=()=>{
+  $('inputError').textContent='';$('importDialog').showModal();$('raw').focus();
+};
+$('browse').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  e.target.value='';
+  $('apply').disabled=$('browse').disabled=$('raw').disabled=true;
+  $('inputError').textContent=t('busy');
+  try{
+    if(file.size>524288){$('inputError').textContent=t('size');return;}
+    $('raw').value=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    $('inputError').textContent='';
+  }catch{$('inputError').textContent=t('fileError');}
+  finally{$('apply').disabled=$('browse').disabled=$('raw').disabled=false;}
+};
+$('apply').onclick=()=>{
+  try{
+    const parsed=parse($('raw').value,lang);
+    const next=Array.isArray(parsed)?suggest(parsed):parsed;
+    confirmChange(()=>{
+      $('importDialog').close();$('raw').value='';
+      load(next,false);status('loaded');
+    });
+  }catch(e){$('inputError').textContent=e.message;}
+};
+function download(ext,mime,content){
+  const url=URL.createObjectURL(new Blob([content],{type:mime+';charset=utf-8'}));
+  const link=document.createElement('a');
+  link.download='LXSeriesKestrel.'+ext;link.href=url;link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$('recipe').onclick=()=>{download('json','application/json',JSON.stringify(model));status('saved');};
+$('export').onclick=()=>{download('svg','image/svg+xml',render(model,lang).svg);status('exported');};
+localize();</script>
+</body>
+</html>

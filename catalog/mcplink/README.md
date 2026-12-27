@@ -1,0 +1,16 @@
+# Local MCP tools
+
+Plan tool access, read local resources and coordinate handoffs.
+
+[All categories](https://github.com/xytlx/xytlx) · [Full collection](https://github.com/xytlx/xytlx/releases/tag/v1.3.0) · [Setup guide](https://github.com/xytlx/xytlx/tree/main/toolkit)
+
+| Project and guide | What it does | Downloads |
+| --- | --- | --- |
+| [LXToolParasol](https://github.com/xytlx/xytlx/tree/main/catalog/mcplink/LXToolParasol) | Preview which MCP tools are available under each policy and prepare a reviewed configuration change. | [HTML](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXToolParasol.html) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXToolParasol-Source.zip) · [Adapter ZIP](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXToolParasol-Adapter.zip) |
+| [LXArchiveCorbel](https://github.com/xytlx/xytlx/tree/main/catalog/mcplink/LXArchiveCorbel) | List a ZIP and read bounded text excerpts from individual entries without unpacking it to disk. | [HTML](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXArchiveCorbel.html) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXArchiveCorbel-Source.zip) · [Adapter ZIP](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXArchiveCorbel-Adapter.zip) |
+| [LXResourceCairnlet](https://github.com/xytlx/xytlx/tree/main/catalog/mcplink/LXResourceCairnlet) | Serve a selected text collection through both MCP resources and ordinary tool calls. | [HTML](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXResourceCairnlet.html) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXResourceCairnlet-Source.zip) · [Adapter ZIP](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXResourceCairnlet-Adapter.zip) |
+| [LXHuddleMantle](https://github.com/xytlx/xytlx/tree/main/catalog/mcplink/LXHuddleMantle) | Pass structured questions, replies and acknowledgements between cooperating assistants. | [HTML](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXHuddleMantle.html) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXHuddleMantle-Source.zip) · [Adapter ZIP](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXHuddleMantle-Adapter.zip) |
+| [LXYamlGlint](https://github.com/xytlx/xytlx/tree/main/catalog/mcplink/LXYamlGlint) | Convert a documented subset of YAML and JSON with type checks and explicit loss warnings. | [HTML](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXYamlGlint.html) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXYamlGlint-Source.zip) · [Adapter ZIP](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXYamlGlint-Adapter.zip) |
+| [LXSchemaBelfry](https://github.com/xytlx/xytlx/tree/main/catalog/mcplink/LXSchemaBelfry) | Follow local JSON Schema references and inspect missing targets, cycles and dialect boundaries. | [HTML](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXSchemaBelfry.html) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXSchemaBelfry-Source.zip) · [Adapter ZIP](https://github.com/xytlx/xytlx/releases/download/v1.3.0/LXSchemaBelfry-Adapter.zip) |
+
+Save the HTML file and open it in a desktop browser for an offline trial. Each optional component has separate setup instructions in the project guide.

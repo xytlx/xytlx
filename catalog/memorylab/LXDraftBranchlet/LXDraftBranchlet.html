@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXDraftBranchlet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%231e4038%22%2F%3E%0A%3Cpath%20d%3D%22M16%2032h7c13%200%207-16%2021-16h3M23%2032c13%200%207%2016%2021%2016h3%22%20fill%3D%22none%22%20stroke%3D%22%23fffcef%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3Ccircle%20cx%3D%2215%22%20cy%3D%2232%22%20r%3D%226.5%22%20fill%3D%22%23fffcef%22%2F%3E%0A%3Ccircle%20cx%3D%2247%22%20cy%3D%2216%22%20r%3D%227%22%20fill%3D%22%2381e5bd%22%2F%3E%0A%3Ccircle%20cx%3D%2247%22%20cy%3D%2248%22%20r%3D%227%22%20fill%3D%22%23cdb3ff%22%2F%3E%0A%3C%2Fsvg%3E%0A">
+<style>:root {
+ --paper:#f8f8f2;--ink:#203731;--muted:#586860;--edge:#d8ddd4;--deep:#204c40;
+ --mint:#17634e;--violet:#604592;--pad:clamp(16px,4.6vw,82px);
+ font:15px/1.45 "Segoe UI Variable Text","Segoe UI","Microsoft YaHei",sans-serif;
+ color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;
+ caret-color:var(--mint);scrollbar-color:#a8b8ae transparent
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;container-type:inline-size}
+::selection{background:#bcebd6;color:#153c32}
+button,input,textarea,select{font:inherit;color:inherit;max-width:100%}
+button,select,label.toggle{cursor:pointer}
+button,.title,.tools,.bar,.brand,.langs,.offline,.titlebar,.mapbar,.legend,.zoom,.mapbar h2,.comparebar,.toggle,.route,.person,.nodehead,.meta,.dialogbar,.actions,footer,footer span,#pick,.tabs{display:flex;align-items:center;gap:8px}
+button{
+ min-height:38px;padding:7px 15px;background:#fffefa;border:1px solid #cdd4cc;
+ border-radius:9px;font-weight:600;font-size:14px;justify-content:center;line-height:1.35;
+ transition:background-color .15s,box-shadow .15s
+}
+button:hover{background:#edf2eb}
+button:active{background:#e0eee6}
+button:disabled{opacity:.45;cursor:default}
+button.bare{background:transparent;border-color:transparent;padding-inline:10px}
+button.bare:hover{background:#243d3210}
+button.primary{background:var(--deep);color:white;border-color:transparent;padding-inline:19px}
+button.primary:hover{background:#0d382f}
+button.danger{background:#863c2d;color:white}
+:focus-visible{outline:3px solid #207297;outline-offset:2px}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+.wrap{width:calc(100% - 2 * var(--pad));max-width:1496px;margin-inline:auto}
+.push{margin-left:auto}
+header{background:#fffefa;border-bottom:1px solid var(--edge)}
+.bar{min-height:68px;padding-block:10px;gap:22px;flex-wrap:wrap}
+.brand{gap:11px;font-size:20px;font-weight:680;letter-spacing:-.6px}
+.brand svg{width:36px;height:36px}
+.offline{font-size:13px;color:#426456;border-left:1px solid var(--edge);padding-left:20px}
+.offline i{width:8px;height:8px;background:#388866;border-radius:50%}
+.langs{background:#f0f1eb;border-radius:10px;gap:2px;padding:3px}
+.langs button,.tabs button{min-height:31px;border:0;font-size:13px;background:none;padding:5px 12px;color:#57645e;border-radius:7px}
+.langs button:hover,.tabs button:hover{background:#ffffff91}
+.langs [aria-pressed=true],.tabs [aria-pressed=true]{background:#fff;color:#183b32;box-shadow:0 1px 4px #273c3226}
+.tools{gap:10px;flex-wrap:wrap}
+.bar .tools{gap:16px}
+.titlebar,.comparebar,footer{justify-content:space-between;flex-wrap:wrap}
+.titlebar{padding:26px 0 22px;gap:16px}
+.title{gap:15px;flex-wrap:wrap;min-width:0;max-width:100%}
+h1,h2{margin:0;line-height:1.2;overflow-wrap:anywhere}
+h1,.comparebar h2,dialog h2{font-family:Georgia,"Songti SC",SimSun,serif;font-weight:500;letter-spacing:-.035em}
+h1{font-size:36px}
+:lang(zh-CN) h2{font-family:"Microsoft YaHei",sans-serif;font-weight:600;letter-spacing:0}
+#badge{font-size:12px;color:#735328;font-weight:600;background:#f5ebd4;padding:4px 10px;border-radius:6px}
+.atlas,.sheet{border:1px solid #d4dad0;border-radius:16px;background:#fffefa;overflow:hidden}
+.mapbar{padding:10px 20px 10px 23px;flex-wrap:wrap;gap:16px;border-bottom:1px solid #e3e6dd}
+.mapbar h2{font-size:16px;letter-spacing:-.02em;gap:10px}
+.mapbar h2 svg{width:21px;height:21px;color:var(--mint)}
+#counts,#summary,.toggle,footer{color:var(--muted);font-size:13px}
+#counts{border-left:1px solid var(--edge);padding-left:15px}
+.legend{margin-left:auto;gap:20px;color:#43564f;font-size:13px}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend span:before{content:"";width:17px;height:3px;background:#7c9087;border-radius:8px}
+.legend span:nth-child(2):before{background:#299674}
+.legend span:nth-child(3):before{background:#8e70c8}
+.zoom{gap:1px;border-left:1px solid var(--edge);padding-left:12px}
+.zoom button{padding:6px;min-height:32px}
+.zoom .ico{width:16px;height:16px}
+#percent{font-size:12px;font-weight:600;min-width:42px;text-align:center}
+#viewport{
+ overflow:auto;display:grid;min-height:226px;max-height:340px;
+ background:radial-gradient(circle,#dce1d7 .85px,transparent 1px) 0 0/17px 17px,#fbfbf6;
+ scrollbar-width:thin;outline-offset:-4px
+}
+#plane{position:relative;overflow:hidden;margin:auto}
+#scene{transform-origin:0 0;position:relative}
+.a{--line:#3a9f80;--accent:var(--mint);--tone:#e5f6ed;--mark:#c9f0dc;--key:#92cdb8;--node:#f4fcf7}
+.b{--line:#9273cc;--accent:var(--violet);--tone:#f0ebfb;--mark:#e5dbfc;--key:#b8a5dc;--node:#faf7ff}
+.both,.other{--line:#879b90;--accent:#3e564a;--key:#b6c2b8;--node:#fffefa}
+.other{--line:#b8c0b9;--accent:var(--muted);--key:#d6dcd5;--node:#f7f8f5}
+.wire{position:absolute;overflow:visible;color:var(--line);fill:currentColor;pointer-events:none;z-index:1}
+.wire path{stroke:currentColor;stroke-width:2.5;fill:none}
+.node{
+ position:absolute;display:flex;align-items:stretch;flex-direction:column;gap:6px;
+ background:var(--node);border:1px solid var(--key);border-radius:11px;height:66px;
+ padding:9px 14px;box-shadow:0 2px 3px #25372a0a;min-width:0
+}
+.node:hover{background:white;box-shadow:0 4px 12px #243d3521;border-color:var(--accent)}
+.node.end{border:1.75px solid var(--line);background:var(--tone,#eef2eb)}
+.nodehead,.meta,.person{color:var(--accent);font-size:12px;font-weight:650;gap:6px}
+.node .ico,.person .ico{width:15px;height:15px}
+.index{margin-left:auto;font-size:11px;font-weight:500}
+.snippet{text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px;font-weight:560}
+.pin,.letter{display:grid;place-items:center;color:white;background:var(--accent);border-radius:7px;font-weight:650}
+.pin{position:absolute;left:calc(100% - 10px);top:calc(50% - 12px);height:24px;min-width:24px;font-size:12px;padding:0 5px;border:2px solid white;border-radius:20px}
+.comparebar{margin:23px 0 14px;gap:16px}
+.comparebar h2,dialog h2{font-size:26px}
+#summary{margin-right:auto}
+.toggle{gap:9px;min-height:36px}
+.toggle input{appearance:none;position:relative;width:32px;height:18px;background:#7e8e86;border-radius:20px;margin:0;cursor:pointer}
+.toggle input:after{content:"";position:absolute;width:12px;height:12px;top:3px;left:3px;background:white;border-radius:50%}
+.toggle input:checked{background:var(--mint)}
+.toggle input:checked:after{left:17px}
+.comparebar .bare{font-size:13px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pair>:last-child{border-left:1px solid var(--edge)}
+.route{background:var(--tone);min-height:62px;gap:12px;padding:10px 18px 10px 23px;color:var(--accent);flex-wrap:wrap}
+.letter{width:27px;height:27px;font-size:15px}
+.route select{font-size:15px;font-weight:640;padding:6px 4px;background:transparent;border:0;border-radius:6px;flex:1;min-width:90px;text-overflow:ellipsis}
+.route select:hover{background:#ffffff91}
+.route option{background:white;color:var(--ink)}
+.route .bare{font-size:13px;gap:4px;min-height:34px}
+.route .ico,.rewrite .ico{width:16px;height:16px}
+.turns{border-top:1px solid #e1e5dd}
+.turn{padding:13px 26px 21px;min-width:0}
+.meta{gap:12px;min-height:30px}
+.person{font-size:13px}
+.number{font-weight:500;color:var(--muted);font-size:12px}
+.rewrite.bare{margin-left:auto;font-size:12px;gap:6px;color:#506158;min-height:30px;padding:5px 8px}
+.content,.source{white-space:pre-wrap;overflow-wrap:anywhere;color:#22362e;font-size:16px;line-height:1.62}
+.content{margin-top:6px}
+mark{background:var(--mark);color:#182c24;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.empty{display:block;font-style:italic;color:var(--muted);margin-top:15px}
+footer{padding-block:18px 28px}
+footer .ico{width:15px;height:15px}
+#status:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:12px 22px;max-width:94%;background:var(--ink);color:white;border-radius:10px;font-size:14px;z-index:3}
+dialog{background:#fffefa;border:none;border-radius:18px;width:min(94%,560px);padding:28px;color:var(--ink);box-shadow:0 15px 60px #112b2440}
+dialog::backdrop{background:#152e2747}
+dialog p{line-height:1.6;color:#4b6258;margin:15px 0}
+dialog .error{color:#963723;font-weight:600}
+dialog .error:empty{display:none}
+dialog label{display:block;font-size:14px;font-weight:600;margin:18px 0 6px}
+textarea,dialog input,dialog select{display:block;width:100%;border:1px solid #80998b;border-radius:9px;background:#fbfcf8;padding:10px 12px;resize:vertical}
+dialog select{margin-top:5px}
+.actions{margin-top:22px;justify-content:flex-end;flex-wrap:wrap}
+.choice{justify-content:flex-start;width:100%;margin-top:10px;padding:13px 15px;gap:12px}
+.dialogbar,#pick{flex-wrap:wrap}
+#editor{width:min(94%,660px)}
+#editor h2{font-size:22px}
+.source{font-size:15px;background:var(--paper);padding:14px 16px;max-height:140px;overflow:auto;border-radius:9px;margin:18px 0 12px}
+.tabs{padding:4px;background:#eeefe8;border-radius:10px;margin-top:20px}
+.tabs button{flex:1;min-height:35px;font-size:14px}
+#editor p{font-size:14px}
+#editor #setA{color:var(--mint)}
+#editor #setB{color:var(--violet)}
+@container (max-width:1100px){
+ .wrap{width:95%}.turn{padding-inline:18px}.route{padding-inline:14px;gap:7px}.mapbar{gap:10px;padding-inline:14px}
+ .tools{gap:5px}.titlebar{padding-block:20px}.titlebar button{padding-inline:10px}h1{font-size:30px}
+}
+@container (max-width:850px){
+ .legend,.offline{display:none}.zoom{margin-left:auto}.mapbar{flex-wrap:wrap}
+ .route{padding:11px}.route .bare{padding:4px 6px}
+ .titlebar{gap:12px}.turn{padding:10px 14px 16px}.meta{gap:7px;flex-wrap:wrap}
+ .comparebar{gap:10px}.bar{gap:10px}
+}
+@container (max-width:650px){
+ .route select{flex-basis:60%}.route .bare{margin-left:auto}.content{font-size:15px}
+ #counts,.number{display:none}.titlebar .tools{gap:3px}.titlebar button{font-size:13px;padding-inline:7px}
+ .push{margin-left:0}.bar{justify-content:space-between}.comparebar{gap:8px}
+ .mapbar{padding:8px}.turn{padding-inline:10px}.mapbar h2{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (forced-colors:active){.toggle input{appearance:auto}.wire path{stroke:CanvasText}mark{border:1px solid CanvasText}}
+</style>
+</head>
+<body>
+<header>
+ <div class="bar wrap">
+  <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="16" fill="#1e4038"/>
+<path d="M16 32h7c13 0 7-16 21-16h3M23 32c13 0 7 16 21 16h3" fill="none" stroke="#fffcef" stroke-width="5" stroke-linecap="round"/>
+<circle cx="15" cy="32" r="6.5" fill="#fffcef"/>
+<circle cx="47" cy="16" r="7" fill="#81e5bd"/>
+<circle cx="47" cy="48" r="7" fill="#cdb3ff"/>
+</svg>
+LXDraftBranchlet</div>
+  <div class="offline"><i></i><span data-t="offline"></span></div>
+  <div class="tools push">
+   <button class="bare" id="help" data-i="help" data-t="help"></button>
+   <div class="langs"><button id="en" class="en" lang="en">English</button><button id="zh" class="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="titlebar">
+  <div class="title"><h1 id="title"></h1><span id="badge" data-t="example"></span></div>
+  <div class="tools">
+   <button id="new" class="bare" data-i="plus" data-t="new"></button>
+   <button id="sample" class="bare" data-i="reset" data-t="sample"></button>
+   <button id="import" data-i="folder" data-t="import"></button>
+   <button id="export" class="primary" data-i="save" data-t="export"></button>
+  </div>
+ </div>
+ <section class="atlas" aria-labelledby="mapTitle">
+  <div class="mapbar">
+   <h2 id="mapTitle" data-i="branch" data-t="map"></h2>
+   <span id="counts"></span>
+   <div class="legend"><span data-t="shared"></span><span data-t="a"></span><span data-t="b"></span></div>
+   <div class="zoom">
+    <button id="zoomOut" class="bare" data-i="minus" data-label="zoomOut"></button>
+    <span id="percent"></span>
+    <button id="zoomIn" class="bare" data-i="plus" data-label="zoomIn"></button>
+    <button id="fit" class="bare" data-i="fit" data-label="fit"></button>
+   </div>
+  </div>
+  <div id="viewport" tabindex="0" role="group" data-label="map">
+   <div id="plane"><div id="scene"></div></div>
+  </div>
+ </section>
+ <section aria-labelledby="compareTitle">
+  <div class="comparebar">
+   <h2 id="compareTitle" data-t="compare"></h2><span id="summary"></span>
+   <div class="tools push">
+    <label class="toggle"><input type="checkbox" id="shared"><span id="sharedLabel"></span></label>
+    <button id="swap" class="bare" data-i="swap" data-t="swap"></button>
+   </div>
+  </div>
+  <div class="sheet">
+   <div class="pair">
+    <div class="route a"><span class="letter">A</span><select id="left" data-label="a"></select><button class="bare" id="appendA" data-i="plus" data-t="append"></button></div>
+    <div class="route b"><span class="letter">B</span><select id="right" data-label="b"></select><button class="bare" id="appendB" data-i="plus" data-t="append"></button></div>
+   </div>
+   <div id="rows"></div>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><span data-i="lock" data-t="private"></span><span data-t="hint"></span></footer>
+<div role="status" id="status"></div>
+<dialog id="loader" aria-labelledby="loadTitle">
+ <h2 data-t="import" id="loadTitle"></h2>
+ <p data-t="formats"></p>
+ <input type="file" accept=".json,application/json" hidden id="file">
+ <button id="choose" data-i="folder" data-t="choose"></button>
+ <label for="json" data-t="paste"></label><textarea id="json" rows="6" spellcheck="false"></textarea>
+ <p id="importError" class="error" role="alert"></p>
+ <div class="actions"><button data-t="cancel" data-close></button><button class="primary" id="load" data-t="load"></button></div>
+</dialog>
+<dialog id="create" aria-labelledby="newTitle">
+ <h2 data-t="newTitle" id="newTitle"></h2>
+ <label for="name" data-t="name"></label><input id="name" type="text" maxlength="240">
+ <label for="first" data-t="first"></label><textarea rows="5" id="first"></textarea>
+ <p class="error" role="alert" id="newError"></p>
+ <div class="actions"><button data-close data-t="cancel"></button><button class="primary" id="start" data-t="start"></button></div>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+ <div class="dialogbar"><h2 id="editTitle"></h2><div class="langs push"><button class="en" lang="en">English</button><button class="zh" lang="zh-CN">简体中文</button></div></div>
+ <div class="source" id="source"></div>
+ <div class="tools" id="pick"><button id="setA" data-t="setA"></button><button id="setB" data-t="setB"></button></div>
+ <div class="tabs"><button data-t="rewrite" data-i="branch" id="rewrite"></button><button data-t="append" data-i="plus" id="extend"></button></div>
+ <label id="roleBox"><span data-t="role"></span><select id="role"><option value="user" data-t="user"></option><option value="assistant" data-t="assistant"></option></select></label>
+ <label for="draft" id="draftLabel"></label><textarea rows="5" id="draft"></textarea>
+ <p data-t="local"></p><p id="editError" class="error" role="alert"></p>
+ <div class="actions"><button data-close data-t="cancel"></button><button id="apply" class="primary"></button></div>
+</dialog>
+<dialog id="loss" aria-labelledby="lossTitle">
+ <h2 id="lossTitle" data-t="lossTitle"></h2><p data-t="loss"></p>
+ <div class="actions"><button id="cancelLoss" data-close data-t="keep" autofocus></button><button id="discard" data-t="discard" class="danger"></button></div>
+</dialog>
+<dialog id="save" aria-labelledby="saveTitle">
+ <h2 data-t="export" id="saveTitle"></h2><p data-t="exportHelp"></p>
+ <button class="choice" id="whole" data-i="branch" data-t="whole"></button>
+ <button class="choice" id="pathA" data-i="save" data-t="pathA"></button>
+ <button class="choice" id="pathB" data-i="save" data-t="pathB"></button>
+ <div class="actions"><button data-close data-t="cancel"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <h2 data-t="guideTitle" id="guideTitle"></h2>
+ <p data-t="intro"></p><p data-t="how"></p><p data-t="diff"></p><p data-t="formats"></p><p data-t="limits"></p><p data-t="exportHelp"></p>
+ <div class="actions"><button class="primary" data-close data-t="close"></button></div>
+</dialog>
+<script>
+'use strict';
+const DraftTree=(()=>{
+  const object=x=>x!==null && typeof x==='object' && !Array.isArray(x);
+  const valid=(condition,key='shape')=>{if(!condition) throw new Error(key)};
+  const id=x=>{
+    valid(typeof x==='string' && /^[a-zA-Z0-9_~:-][a-zA-Z0-9_~:.-]{0,127}$/.test(x),'id');
+    return x;
+  };
+  const size=x=>new TextEncoder().encode(x).length;
+  // JSON.parse would silently keep only the last occurrence of a mapping key.
+  function parse(raw){
+    valid(typeof raw==='string' && size(raw)<=4194304,'limit');
+    let data;
+    try{data=JSON.parse(raw)}catch{throw new Error('json')}
+    const stack=[];
+    for(const [token] of raw.matchAll(/"(?:[^"\\]|\\.)*"[\t\n\r ]*:?|[{}[\]]/g)){
+      if(token==='{' || token==='['){
+        valid(stack.length<64,'limit');
+        stack.push(new Set());
+      }else if(token==='}' || token===']') stack.pop();
+      else if(token.endsWith(':')){
+        const key=JSON.parse(token.slice(0,-1)), keys=stack.at(-1);
+        valid(!keys.has(key),'duplicate');
+        keys.add(key);
+      }
+    }
+    return data;
+  }
+  function content(value){
+    if(object(value)){
+      valid(Array.isArray(value.parts) && (value.content_type===undefined || value.content_type==='text'));
+      value=value.parts;
+    }
+    if(Array.isArray(value)) value=value.map(p=>{
+      if(typeof p==='string') return p;
+      valid(object(p) && ['text','input_text','output_text'].includes(p.type) && typeof p.text==='string');
+      return p.text;
+    }).join('\n');
+    valid(typeof value==='string' && value.trim().length>0,'empty');
+    valid(value.length<=32000,'limit');
+    return value;
+  }
+  function node(key,parent,m){
+    valid(object(m));
+    const role=m.role===undefined?m.author?.role:m.role;
+    valid(['user','assistant','system','developer','tool','function'].includes(role));
+    valid(m.draft===undefined || typeof m.draft==='boolean');
+    return {id:id(key),parent:parent===null?null:id(parent),role,content:content(m.content),draft:m.draft===true};
+  }
+  function index(nodes){
+    const by=new Map(), parents=new Set(), seen=new Set();
+    for(const n of nodes){
+      valid(!by.has(n.id),'duplicate');
+      by.set(n.id,n);
+      parents.add(n.parent);
+    }
+    for(const n of nodes){
+      const active=new Set();
+      let key=n.id;
+      while(key!==null && !seen.has(key)){
+        valid(by.has(key),'orphan');
+        valid(!active.has(key),'cycle');
+        active.add(key);
+        key=by.get(key).parent;
+      }
+      for(const k of active) seen.add(k);
+    }
+    return {by,leaves:nodes.filter(n=>!parents.has(n.id))};
+  }
+  function mapped(map){
+    valid(object(map));
+    const keys=Object.keys(map), children=new Map(), messageIds=new Set();
+    valid(keys.length<=1001,'limit');
+    const links=keys.map(k=>{
+      const entry=map[k];
+      valid(object(entry) && (entry.id===undefined || entry.id===k));
+      const p=entry.parent;
+      if(!children.has(p)) children.set(p,[]);
+      children.get(p).push(k);
+      return {id:id(k),parent:p===null?null:id(p)};
+    });
+    index(links);
+    valid(children.get(null)?.length===1);
+    const out=[],skip=new Set();
+    for(const {id:k,parent} of links){
+      const {message,children:list}=map[k];
+      if(list!==undefined){
+        const actual=children.get(k)||[];
+        valid(Array.isArray(list) && list.length===actual.length &&
+          new Set(list).size===list.length && list.every(c=>actual.includes(c)),'links');
+      }
+      if(message===null && parent===null){skip.add(k);continue}
+      valid(object(message));
+      if(message.id!==undefined){
+        valid(!messageIds.has(id(message.id)),'duplicate');
+        messageIds.add(message.id);
+      }
+      const c=message.content;
+      const placeholder=(message.role??message.author?.role)==='system' &&
+        message.metadata?.is_visually_hidden_from_conversation===true &&
+        (c==='' || (object(c) && c.content_type==='text' && Array.isArray(c.parts) && c.parts.every(p=>p==='')));
+      if(placeholder) skip.add(k);
+      else out.push(node(k,parent,message));
+    }
+    // All edges were checked before bypassing empty structural entries.
+    for(const n of out) while(skip.has(n.parent)) n.parent=map[n.parent].parent;
+    return out;
+  }
+  function linear(messages){
+    valid(Array.isArray(messages));
+    valid(messages.length<=1000,'limit');
+    const taken=new Set(messages.map(m=>m?.id));
+    let parent=null, next=1;
+    return messages.map(m=>{
+      valid(object(m) && (m.parent===undefined || m.parent===parent) &&
+        m.parent_id===undefined && m.parentId===undefined && m.children===undefined);
+      while(taken.has('m'+next)) next++;
+      const item=node(m.id===undefined?'m'+next++:m.id,parent,m);
+      parent=item.id;
+      return item;
+    });
+  }
+  function normalize(source){
+    const g=Array.isArray(source)?{messages:source}:source;
+    valid(object(g) && ['nodes','mapping','messages'].filter(k=>Object.hasOwn(g,k)).length===1);
+    valid(g.title===undefined || (typeof g.title==='string' && g.title.length<=240));
+    let nodes;
+    if('mapping' in g) nodes=mapped(g.mapping);
+    else if('messages' in g) nodes=linear(g.messages);
+    else {
+      valid(Array.isArray(g.nodes));
+      valid(g.nodes.length<=1000,'limit');
+      nodes=g.nodes.map(m=>{
+        valid(object(m) && m.children===undefined && m.parent_id===undefined && m.parentId===undefined);
+        return node(m.id,m.parent,m);
+      });
+    }
+    valid(nodes.length>0);
+    valid(nodes.length<=1000,'limit');
+    const {by,leaves}=index(nodes);
+    const left=g.left===undefined?leaves[0].id:g.left;
+    const right=g.right===undefined?(g.current_node ?? leaves.at(-1).id):g.right;
+    const first=g.left===undefined && left===right && leaves.length>1?leaves.at(-1).id:left;
+    valid(by.has(first) && by.has(right),'endpoint');
+    const out={title:g.title||'',nodes,left:first,right};
+    if(g.sample!==undefined){valid(typeof g.sample==='boolean');out.sample=g.sample}
+    valid(size(JSON.stringify(out))<=1048576,'limit');
+    return out;
+  }
+  function ancestors(g,end){
+    const by=new Map(g.nodes.map(n=>[n.id,n])), list=[];
+    valid(by.has(end),'endpoint');
+    for(let k=end;k!==null;k=by.get(k).parent) list.push(by.get(k));
+    return list.reverse();
+  }
+  function pathTo(graph,end){
+    const g=normalize(graph);
+    const out={title:g.title,messages:ancestors(g,end).map(({id,role,content,draft})=>({id,role,content,draft}))};
+    if(g.sample) out.sample=true;
+    return out;
+  }
+  function branch(graph,end,text,mode,role='user'){
+    const g=normalize(graph), old=g.nodes.find(n=>n.id===end);
+    valid(old,'endpoint');
+    valid(typeof text==='string' && ['rewrite','continue'].includes(mode));
+    valid(['user','assistant'].includes(role));
+    const used=new Set(g.nodes.map(n=>n.id));
+    let next=g.nodes.length+1;
+    while(used.has('m'+next)) next++;
+    const item=node('m'+next,mode==='rewrite'?old.parent:end,
+      {role:mode==='rewrite'?old.role:role,content:text,draft:true});
+    return normalize({...g,nodes:[...g.nodes,item],right:item.id});
+  }
+  // Keep punctuation and whitespace verbatim. Bound the alignment grid for long turns.
+  function diff(x,y){
+    const tokens=s=>s.match(/\p{Script=Han}|[\p{Script=Latin}\p{N}_]+|\s+|./gu)||[];
+    const a=tokens(x), b=tokens(y), n=a.length, m=b.length;
+    if(n*m>160000 || !n || !m) return [[{text:x,changed:x!==y}],[{text:y,changed:x!==y}]];
+    const grid=Array.from({length:n+1},()=>new Uint16Array(m+1));
+    for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--)
+      grid[i][j]=a[i]===b[j]?1+grid[i+1][j+1]:Math.max(grid[i+1][j],grid[i][j+1]);
+    const left=[], right=[];
+    function add(list,text,changed){
+      if(list.at(-1)?.changed===changed) list.at(-1).text+=text;
+      else list.push({text,changed});
+    }
+    let i=0,j=0;
+    while(i<n || j<m){
+      if(i<n && j<m && a[i]===b[j]){
+        add(left,a[i++],false);add(right,b[j++],false);
+      }else if(j===m || (i<n && grid[i+1][j]>=grid[i][j+1])) add(left,a[i++],true);
+      else add(right,b[j++],true);
+    }
+    return [left,right];
+  }
+  return {parse,normalize,pathTo,ancestors,branch,diff};
+})();
+if(typeof module!=='undefined') module.exports=DraftTree;
+
+const messages={
+  "en": {
+    "offline": "Offline",
+    "help": "Help",
+    "example": "Example",
+    "new": "New",
+    "sample": "Load example",
+    "import": "Import JSON",
+    "export": "Export",
+    "map": "Branch map",
+    "shared": "Shared",
+    "a": "Path A",
+    "b": "Path B",
+    "zoomOut": "Zoom out",
+    "zoomIn": "Zoom in",
+    "fit": "Center map",
+    "compare": "Compare paths",
+    "swap": "Swap sides",
+    "append": "Continue",
+    "private": "Only the language setting is saved here. Export before closing.",
+    "hint": "Click a message to rewrite it or choose a path.",
+    "formats": "Open one JSON conversation with a messages array, a parent-linked mapping, or a tree saved here. Text only. Extra metadata is omitted.",
+    "choose": "Choose a JSON file",
+    "paste": "Or paste JSON",
+    "cancel": "Cancel",
+    "load": "Open conversation",
+    "newTitle": "New conversation",
+    "name": "Title (optional)",
+    "first": "First question",
+    "start": "Start drafting",
+    "setA": "End path A here",
+    "setB": "End path B here",
+    "rewrite": "Rewrite",
+    "role": "Draft as",
+    "user": "You",
+    "assistant": "Assistant",
+    "developer": "Developer",
+    "system": "System",
+    "function": "Function",
+    "tool": "Tool",
+    "local": "Saved as a draft on path B. No message is sent or generated.",
+    "lossTitle": "Replace this conversation?",
+    "loss": "Your changes are in this tab only. Go back and export the whole tree if you want to keep them.",
+    "keep": "Go back",
+    "loseDraft": "Discard your draft?",
+    "loseHint": "Your changes in this editor have not been added to the tree.",
+    "discardDraft": "Discard draft",
+    "discard": "Replace conversation",
+    "exportHelp": "Save the whole tree to reopen every branch. A path file contains just the chosen messages and their ancestors, including draft labels. Files are plain JSON.",
+    "whole": "Whole tree · All branches",
+    "pathA": "Path A only",
+    "pathB": "Path B only",
+    "guideTitle": "Working with branches",
+    "intro": "Open a conversation or start with a question. The built-in example is fictional. All work stays in this tab until you download it.",
+    "how": "Click a message in the map. Rewrite creates a sibling in place of that turn. Continue adds a child after it. Both keep the old path. Assistant drafts are your writing.",
+    "diff": "Choose endpoints with the two menus or on the map. The columns line up by turn. Highlights show different words or characters. Very long changes may highlight the full turn.",
+    "limits": "Up to 4 MiB per input, 1 MiB per normalized tree, 1,000 messages and 32,000 UTF-16 units per message. No online model or account access.",
+    "close": "Got it",
+    "untitled": "Untitled conversation",
+    "count": "{n} messages · {m} paths",
+    "countOne": "{n} messages · 1 path",
+    "one": "1 message · 1 path",
+    "changes": "{n} different turns",
+    "single": "1 different turn",
+    "same": "Same path selected",
+    "identical": "Matching text",
+    "show": "Show shared ({n})",
+    "draft": "Draft",
+    "turn": "Turn {n}",
+    "ending": "Ends here",
+    "missing": "No message on this path",
+    "fork": "Create branch",
+    "add": "Add draft",
+    "revision": "Rewritten message",
+    "next": "Next message",
+    "created": "Branch created. Both paths are available.",
+    "added": "Draft added to path B.",
+    "download": "Download requested. Check your browser’s downloads.",
+    "storage": "Language changed for this tab only. Storage is unavailable.",
+    "busy": "Checking conversation…",
+    "read": "Could not read this file. Choose a UTF-8 JSON file.",
+    "shape": "Check the conversation format, roles and text. Import one text conversation at a time.",
+    "empty": "Enter non-empty text for each message.",
+    "id": "Use 1–128 letters (A–Z), digits or _ ~ : . - for IDs. Do not start with a dot.",
+    "cycle": "Circular parent links. Correct the loop and try again.",
+    "duplicate": "Duplicate ID or JSON key. Make every identifier unique.",
+    "links": "The child list disagrees with parent links. Check both directions.",
+    "orphan": "Missing parent. Include every ancestor and try again.",
+    "endpoint": "Unknown endpoint. Choose a message that exists.",
+    "limit": "Reduce the input to 4 MiB, the tree to 1 MiB, and each of up to 1,000 messages to 32,000 units. Check nesting depth.",
+    "json": "Invalid JSON. Check the quotes, brackets and commas.",
+    "unchanged": "Change the text to create a new branch.",
+    "loaded": "Conversation opened.",
+    "paths": "Select a path"
+  },
+  "zh-CN": {
+    "offline": "离线",
+    "help": "帮助",
+    "example": "示例",
+    "new": "新建",
+    "sample": "载入示例",
+    "import": "导入 JSON",
+    "export": "导出",
+    "map": "分支图",
+    "shared": "共同路径",
+    "a": "路线 A",
+    "b": "路线 B",
+    "zoomOut": "缩小分支图",
+    "zoomIn": "放大分支图",
+    "fit": "居中显示分支图",
+    "compare": "路线对照",
+    "swap": "交换左右",
+    "append": "接续",
+    "private": "本机只记住语言偏好。关闭前请导出。",
+    "hint": "点选消息即可改写或指定路线。",
+    "formats": "可打开一段 JSON 对话，支持 messages 数组、含父子关系的 mapping 和本工具保存的整树。仅处理文本，忽略额外元数据。",
+    "choose": "选择 JSON 文件",
+    "paste": "或粘贴 JSON",
+    "cancel": "取消",
+    "load": "打开对话",
+    "newTitle": "新建对话",
+    "name": "标题（选填）",
+    "first": "第一个问题",
+    "start": "开始试写",
+    "setA": "将这里设为路线 A 终点",
+    "setB": "将这里设为路线 B 终点",
+    "rewrite": "改写",
+    "role": "草稿角色",
+    "user": "你",
+    "assistant": "助手",
+    "developer": "开发者",
+    "system": "系统",
+    "function": "函数",
+    "tool": "工具",
+    "local": "新内容将作为草稿放在路线 B。不会发送消息或生成回复。",
+    "lossTitle": "替换当前对话？",
+    "loss": "当前更改只在此标签页中。若要保留，请先返回并导出整棵树。",
+    "keep": "返回",
+    "loseDraft": "放弃当前草稿？",
+    "loseHint": "编辑框里的修改尚未添加到分支树。返回可继续编辑。",
+    "discardDraft": "放弃草稿",
+    "discard": "替换对话",
+    "exportHelp": "导出整棵树可重开所有分支。单条路线只含所选终点及祖先消息，保留草稿标记。文件为明文 JSON。",
+    "whole": "整棵树 · 全部分支",
+    "pathA": "仅路线 A",
+    "pathB": "仅路线 B",
+    "guideTitle": "分支使用指南",
+    "intro": "打开对话或从一个问题开始。内置示例为虚构内容。导出前，工作内容只保留在当前标签页。",
+    "how": "点选图中的消息。“改写”从这一轮另开分支，“接续”在其后新增一轮。原路线始终保留。助手草稿也由你自己撰写。",
+    "diff": "在两列下拉菜单或图中选择终点。左右按轮次对齐，高亮显示不同的词或字。内容很长时会高亮整轮。",
+    "limits": "输入最多 4 MiB，整理后的树最多 1 MiB，最多 1,000 条消息，每条限 32,000 个 UTF-16 单元。不会连接在线模型或访问账号。",
+    "close": "知道了",
+    "untitled": "未命名对话",
+    "count": "{n} 条消息 · {m} 条路线",
+    "countOne": "{n} 条消息 · 1 条路线",
+    "one": "1 条消息 · 1 条路线",
+    "changes": "{n} 轮不同",
+    "single": "1 轮不同",
+    "same": "两侧终点相同",
+    "identical": "文字相同",
+    "show": "显示共同轮次（{n}）",
+    "draft": "草稿",
+    "turn": "第 {n} 轮",
+    "ending": "路线到此结束",
+    "missing": "这条路线在本轮没有消息",
+    "fork": "创建分支",
+    "add": "添加草稿",
+    "revision": "改写内容",
+    "next": "下一条消息",
+    "created": "已创建分支，原路线仍可查看。",
+    "added": "草稿已添加到路线 B。",
+    "download": "已请求下载，请在浏览器下载记录中确认。",
+    "storage": "存储不可用，仅在此标签页切换语言。",
+    "busy": "正在检查对话…",
+    "read": "无法读取文件，请选择 UTF-8 编码的 JSON 文件。",
+    "shape": "请检查对话结构、角色和文本，每次导入一段纯文本对话。",
+    "empty": "请为每条消息输入非空文本。",
+    "id": "ID 请用 1 至 128 个英文字母、数字或 _ ~ : . -，不能以点开头。",
+    "cycle": "父级关系成环，请修正后重试。",
+    "duplicate": "ID 或 JSON 键重复，请改为唯一值。",
+    "links": "子节点清单与父级引用不符，请检查双向关系。",
+    "orphan": "缺少父节点，请补齐祖先后重试。",
+    "endpoint": "终点不存在，请选择已有消息。",
+    "limit": "请将输入缩至 4 MiB、整树缩至 1 MiB，消息不超过 1,000 条，每条不超过 32,000 个单元。请检查嵌套深度。",
+    "json": "JSON 格式有误，请检查引号、括号和逗号。",
+    "unchanged": "请修改文本后再创建分支。",
+    "loaded": "已打开对话。",
+    "paths": "选择路线"
+  }
+}
+;
+'use strict';
+const $=s=>document.querySelector(s);
+const all=s=>[...document.querySelectorAll(s)];
+const {normalize,parse,branch,pathTo,ancestors,diff}=DraftTree;
+const icons={
+ help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M9.5 9a2.6 2.6 0 1 1 4 2.2C12.2 12 12 12.6 12 14M12 17h.01',
+ plus:'M5 12h14M12 5v14',minus:'M5 12h14',fit:'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5',
+ reset:'M4 10a8.3 8.3 0 1 1 .5 6M4 4v6h6',
+ folder:'M3 18V6q0-1 1-1h6l2 2h7q1 0 1 1v2M3 18l2-8h17l-2 8q0 1-2 1H5q-2 0-2-1',
+ save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ branch:'M5 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5M19 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5M19 16a2.5 2.5 0 1 0 0 5 2.5 2.5 0 1 0 0-5M7.5 12c6 0 3-6.5 9-6.5M7.5 12c6 0 3 6.5 9 6.5',
+ swap:'M3 8h17l-4-4m5 12H4l4 4',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+ user:'M12 3a4 4 0 1 0 0 8 4 4 0 1 0 0-8M4 21a8 7 0 0 1 16 0',
+ assistant:'M10 3c0 6-3 9-8 9 5 0 8 3 8 9 0-6 3-9 8-9-5 0-8-3-8-9M19 2v6m-3-3h6',
+ pen:'M4 16 16 4q1-1 2 0l2 2q1 1 0 2L8 20l-5 1zM14 6l4 4'
+};
+const svg=(tag,attrs)=>{
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [name,value] of Object.entries(attrs)) el.setAttribute(name,value);
+  return el;
+};
+function icon(name){
+  const i=svg('svg',{viewBox:'0 0 24 24',class:'ico','aria-hidden':'true'});
+  i.append(svg('path',{d:icons[name]||icons.branch}));return i;
+}
+function element(tag,cls='',text=''){
+  const e=document.createElement(tag);e.className=cls;e.textContent=text;return e;
+}
+const storageKey='LXDraftBranchlet.lang';
+let lang='en';
+try{if(localStorage.getItem(storageKey)==='zh-CN') lang='zh-CN'}catch{}
+const t=(key,n,m)=>messages[lang][key].replace('{n}',n).replace('{m}',m);
+const show=s=>$(s).showModal();
+const hide=s=>$(s).close();
+let timer;
+function toast(key){
+  clearTimeout(timer);
+  $('#status').textContent=t(key);
+  timer=setTimeout(()=>$('#status').textContent='',3000);
+}
+function report(s,error){
+  const key=Object.hasOwn(messages.en,error.message)?error.message:'shape';
+  $(s).dataset.t=key;$(s).textContent=t(key);
+}
+function clear(s){delete $(s).dataset.t;$(s).textContent=''}
+function localize(){
+  document.documentElement.lang=lang;
+  document.title='LXDraftBranchlet · '+t('map');
+  for(const b of all('[data-t], [data-i]')){
+    b.replaceChildren();
+    if(b.dataset.i) b.append(icon(b.dataset.i));
+    if(b.dataset.t) b.append(t(b.dataset.t));
+  }
+  for(const e of all('[data-label]')) e.title=e.ariaLabel=t(e.dataset.label);
+  for(const e of all('.en,.zh')) e.setAttribute('aria-pressed',String(e.lang===lang));
+  $('#status').textContent='';
+  if($('#editor').open) editorCopy();
+  render();
+}
+for(const b of all('.en,.zh')) b.onclick=()=>{
+  lang=b.lang;localize();
+  try{localStorage.setItem(storageKey,lang)}catch{toast('storage')}
+};
+window.addEventListener('storage',e=>{
+  if(e.key===storageKey || e.key===null){lang=e.newValue==='zh-CN'?'zh-CN':'en';localize()}
+});
+function example(){
+  const chinese=lang==='zh-CN';
+  const rows=chinese?[
+    ['user','我想在京都过个周末。只有两天，希望一路步行。'],
+    ['assistant','这次最想看什么？可以围绕庭院、美食或手工艺来安排行程。'],
+    ['user','以清静的寺院和苔藓庭园为主，沿途尽量步行。'],
+    ['assistant','从南禅寺出发，沿着水渠向北走。第二天上午留给岚山的庭院。'],
+    ['user','周日在庭院附近加一站，找个地方喝茶。'],
+    ['user','以本地集市和小咖啡馆为主，沿途尽量步行。'],
+    ['assistant','从锦市场出发，向东走到鸭川。第二天上午留给出町柳的咖啡馆。'],
+    ['user','周日在河边加一站，找个地方体验陶艺。']
+  ]:[
+    ['user','Plan a weekend in Kyoto. I have two days and want to explore on foot.'],
+    ['assistant','What interests you most? We could build the weekend around the city’s gardens, food or crafts.'],
+    ['user','Focus on quiet temples and moss gardens. Keep the route walkable.'],
+    ['assistant','Start at Nanzen-ji, then walk north along the canal. Save the second morning for the gardens of Arashiyama.'],
+    ['user','Add a tea break near the gardens on Sunday.'],
+    ['user','Focus on local markets and small cafés. Keep the route walkable.'],
+    ['assistant','Start at Nishiki Market, then walk east to the river. Save the second morning for the coffee shops of Demachiyanagi.'],
+    ['user','Add a pottery stop near the river on Sunday.']
+  ];
+  return normalize({title:chinese?'京都的周末':'A weekend in Kyoto',sample:true,nodes:rows.map(([role,content],i)=>({
+    id:'m'+(i+1),parent:i===0?null:'m'+(i===5?2:i),role,content
+  }))});
+}
+let graph=example(),dirty=false,zoom=1,edit,mode,buffers;
+const short=n=>n.content.replace(/\s+/g,' ').trim();
+const who=n=>t(n.role)+(n.draft?' · '+t('draft'):'');
+const label=(n,i)=>t('turn',i)+' · '+who(n);
+function setEndpoint(side,id){
+  graph[side]=id;
+  $('#shared').checked=false;
+  render();
+  center(id);
+}
+function render(){
+  const left=ancestors(graph,graph.left),right=ancestors(graph,graph.right);
+  const n=graph.nodes.length, same=graph.left===graph.right;
+  let common=0, changes=0;
+  while(left[common] && left[common].id===right[common]?.id) common++;
+  const total=Math.max(left.length,right.length);
+  $('#title').textContent=graph.title||t('untitled');
+  $('#badge').hidden=!graph.sample;
+  $('#sharedLabel').textContent=t('show',common);
+  $('.toggle').hidden=!common || same;
+  const rows=$('#rows');rows.replaceChildren();
+  for(let i=0;i<total;i++){
+    if(!same && i<common && !$('#shared').checked) continue;
+    const a=left[i],b=right[i],pair=element('div','pair turns');
+    const different=a?.content!==b?.content || a?.role!==b?.role || a?.draft!==b?.draft;
+    if(different) changes++;
+    const parts=different && a && b?diff(a.content,b.content):null;
+    for(const [k,node] of [a,b].entries()){
+      const card=element('div','turn '+(k?'b':'a'));
+      if(!node){card.append(element('span','empty',t('missing')))}
+      else{
+        const bar=element('div','meta');
+        const role=element('span','person',who(node));
+        role.prepend(icon(node.draft?'pen':node.role));
+        const rewrite=element('button','bare rewrite',t('rewrite'));
+        rewrite.prepend(icon('pen'));
+        rewrite.setAttribute('aria-label',t('rewrite')+' '+(k?'B':'A')+' · '+label(node,i+1));
+        rewrite.onclick=()=>openEditor(node.id,'rewrite',false,k?'right':'left');
+        bar.append(element('span','number',String(i+1).padStart(2,'0')),role,rewrite);
+        const content=element('div','content');
+        if(parts) for(const token of parts[k]){
+          content.append(token.changed?element('mark','',token.text):document.createTextNode(token.text));
+        }
+        else content.textContent=node.content;
+        card.append(bar,content);
+      }
+      pair.append(card);
+    }
+    rows.append(pair);
+  }
+  $('#summary').textContent=same?t('same'):!changes?t('identical'):changes===1?t('single'):t('changes',changes);
+  drawMap(new Set(left.map(v=>v.id)),new Set(right.map(v=>v.id)),n);
+}
+function drawMap(a,b,n){
+  const children=new Map(), levels=new Map(), points=new Map();
+  for(const v of graph.nodes){
+    if(!children.has(v.parent)) children.set(v.parent,[]);
+    children.get(v.parent).push(v);
+  }
+  // Iterative preorder then bottom-up placement, including alternative roots.
+  const order=[],stack=[...children.get(null)].reverse();
+  while(stack.length){
+    const v=stack.pop();
+    levels.set(v.id,(levels.get(v.parent)||0)+1);
+    order.push(v);
+    stack.push(...[...(children.get(v.id)||[])].reverse());
+  }
+  let leaves=0;
+  for(const v of order) if(!children.has(v.id)) points.set(v.id,{row:leaves++});
+  for(let i=order.length-1;i>=0;i--){
+    const v=order[i],kids=children.get(v.id);
+    if(kids) points.set(v.id,{row:(points.get(kids[0].id).row+points.get(kids.at(-1).id).row)/2});
+  }
+  for(const side of ['left','right']){
+    const s=$('#'+side);
+    s.replaceChildren();
+    for(const v of order){
+      const option=element('option','',String(levels.get(v.id)).padStart(2,'0')+'   '+short(v).slice(0,64)+'   ·  '+v.id);
+      option.value=v.id;s.append(option);
+    }
+    s.value=graph[side];
+    s.onchange=()=>setEndpoint(side,s.value);
+  }
+  $('#counts').textContent=t(n===1?'one':leaves===1?'countOne':'count',n,leaves);
+  const view=$('#viewport'), scene=$('#scene'), plane=$('#plane');
+  const columns=Math.max(...levels.values());
+  const pitch=Math.max(185,Math.min(267,Math.floor((view.clientWidth-44)/columns)));
+  const width=pitch*columns+32,height=leaves*98+24;
+  const box=pitch-56;
+  Object.assign(scene.style,{width:width+'px',height:height+'px',transform:'scale('+zoom+')'});
+  Object.assign(plane.style,{width:Math.ceil(width*zoom)+'px',height:Math.ceil(height*zoom)+'px'});
+  $('#percent').textContent=Math.round(zoom*100)+'%';
+  $('#zoomIn').disabled=zoom>=1.6;$('#zoomOut').disabled=zoom<=0.6;
+  scene.replaceChildren();
+  for(const v of order){
+    const pt=points.get(v.id);
+    pt.x=44+(levels.get(v.id)-1)*pitch;
+    pt.y=61+pt.row*98;
+    const color=a.has(v.id)?(b.has(v.id)?'both':'a'):b.has(v.id)?'b':'other';
+    if(v.parent!==null){
+      const p=points.get(v.parent),x=p.x+box,y=Math.min(pt.y,p.y)-6,h=Math.abs(pt.y-p.y)+12;
+      const wire=svg('svg',{class:'wire '+color,width:56,height:h,'aria-hidden':'true'});
+      wire.style.left=x+'px';wire.style.top=y+'px';
+      wire.append(svg('path',{d:'M0 '+(p.y-y)+' C32 '+(p.y-y)+' 24 '+(pt.y-y)+' 56 '+(pt.y-y)}));
+      wire.append(svg('circle',{cx:0,cy:p.y-y,r:3}),svg('circle',{cx:56,cy:pt.y-y,r:3}));
+      scene.append(wire);
+    }
+    const end=(v.id===graph.left?'A':'')+(v.id===graph.right?'B':'');
+    const btn=element('button','node '+color+(end?' end':''));
+    Object.assign(btn.style,{left:pt.x+'px',top:(pt.y-33)+'px',width:box+'px'});
+    btn.dataset.node=v.id;
+    const head=element('span','nodehead',who(v));
+    head.prepend(icon(v.draft?'pen':v.role));
+    head.append(element('span','index',String(levels.get(v.id)).padStart(2,'0')));
+    btn.append(head,element('span','snippet',short(v)));
+    if(end) btn.append(element('span','pin',end));
+    btn.title=label(v,levels.get(v.id))+'\n'+v.content;
+    btn.onclick=()=>openEditor(v.id,'rewrite',true,b.has(v.id)?'right':'left');
+    scene.append(btn);
+  }
+}
+function center(id){
+  const target=all('.node').find(x=>x.dataset.node===id);
+  if(!target) return;
+  const view=$('#viewport');
+  view.scrollLeft=(target.offsetLeft+target.offsetWidth/2)*zoom-view.clientWidth/2;
+  view.scrollTop=(target.offsetTop+33)*zoom-view.clientHeight/2;
+}
+for(const [sel,d] of [['#zoomIn',1],['#zoomOut',-1],['#fit',0]]) $(sel).onclick=()=>{
+  zoom=d?Math.min(1.6,Math.max(.6,Math.round((zoom+d*.2)*10)/10)):1;
+  render();center(graph.right);
+};
+$('#shared').onchange=render;
+$('#swap').onclick=()=>{[graph.left,graph.right]=[graph.right,graph.left];render()};
+let width=0;
+new ResizeObserver(()=>{
+  if(width!==$('#viewport').clientWidth){width=$('#viewport').clientWidth;render()}
+}).observe($('#viewport'));
+function editorCopy(){
+  const re=mode==='rewrite';
+  $('#editTitle').textContent=label(edit.node,ancestors(graph,edit.node.id).length);
+  $('#roleBox').hidden=re;
+  $('#rewrite').setAttribute('aria-pressed',String(re));
+  $('#extend').setAttribute('aria-pressed',String(!re));
+  $('#draftLabel').textContent=t(re?'revision':'next');
+  $('#apply').textContent=t(re?'fork':'add');
+}
+function openEditor(id,action,pick,side){
+  const node=graph.nodes.find(v=>v.id===id);
+  edit={node,side};mode=action;buffers={rewrite:node.content,continue:''};
+  $('#pick').hidden=!pick;
+  $('#role').value='user';
+  $('#source').textContent=node.content;
+  $('#draft').value=buffers[mode];
+  clear('#editError');editorCopy();show('#editor');$('#draft').focus();
+}
+for(const [sel,to] of [['#rewrite','rewrite'],['#extend','continue']]) $(sel).onclick=()=>{
+  buffers[mode]=$('#draft').value;mode=to;
+  $('#draft').value=buffers[mode];clear('#editError');editorCopy();$('#draft').focus();
+};
+for(const [letter,side] of [['A','left'],['B','right']]){
+  $('#append'+letter).onclick=()=>openEditor(graph[side],'continue',false,side);
+  $('#set'+letter).onclick=()=>leave($('#editor'),()=>setEndpoint(side,edit.node.id));
+}
+$('#apply').onclick=()=>{
+  try{
+    const value=$('#draft').value;
+    if(mode==='rewrite' && value===edit.node.content) throw Error('unchanged');
+    const next=branch(graph,edit.node.id,value,mode,$('#role').value);
+    // Retain the source route when rewriting. Continuing B keeps A in view.
+    if(mode==='rewrite'){
+      const prior=graph[edit.side];
+      next.left=ancestors(graph,prior).some(v=>v.id===edit.node.id)?prior:edit.node.id;
+     }else if(!ancestors(graph,graph.right).some(v=>v.id===edit.node.id) &&
+        !ancestors(graph,graph.left).some(v=>v.id===edit.node.id)) next.left=edit.node.id;
+    graph=next;dirty=true;hide('#editor');
+    $('#shared').checked=mode==='continue' && ancestors(graph,graph.right).some(v=>v.id===graph.left);
+    render();center(graph.right);toast(mode==='rewrite'?'created':'added');
+    const depth=String(ancestors(graph,graph.right).length).padStart(2,'0');
+    const pair=all('.turns').find(row=>row.querySelector('.b .number')?.textContent===depth);
+    if(pair && pair.getBoundingClientRect().top>innerHeight-90) pair.scrollIntoView({block:'center'});
+  }catch(err){report('#editError',err)}
+};
+function confirmLoss(action,draft){
+  for(const [selector,key] of [['#lossTitle',draft?'loseDraft':'lossTitle'],
+    ['#loss p',draft?'loseHint':'loss'],['#discard',draft?'discardDraft':'discard']]){
+    $(selector).dataset.t=key;$(selector).textContent=t(key);
+  }
+  show('#loss');
+  $('#discard').onclick=()=>{hide('#loss');action()};
+}
+function pending(dialog){
+  if(dialog.id==='create') return Boolean($('#first').value || $('#name').value);
+  if(dialog.id!=='editor') return false;
+  buffers[mode]=$('#draft').value;
+  return buffers.rewrite!==edit.node.content.replace(/\r\n?/g,'\n') || Boolean(buffers.continue);
+}
+function leave(dialog,after){
+  function done(){dialog.close();if(after) after()}
+  if(pending(dialog)) confirmLoss(done,true);
+  else done();
+}
+for(const dialog of all('#create,#editor')) dialog.oncancel=e=>{e.preventDefault();leave(dialog)};
+function replace(next,modified=false){
+  function perform(){
+    if($('dialog[open]')) $('dialog[open]').close();
+    graph=next;dirty=modified;zoom=1;$('#shared').checked=false;
+    render();center(graph.right);toast('loaded');
+  }
+  if(!dirty) return perform();
+  confirmLoss(perform,false);
+}
+$('#sample').onclick=()=>replace(example());
+$('#new').onclick=()=>{clear('#newError');$('#first').value=$('#name').value='';show('#create')};
+$('#start').onclick=()=>{
+  try{
+    replace(normalize({title:$('#name').value,messages:[{role:'user',content:$('#first').value,draft:true}]}),true);
+  }catch(e){report('#newError',e)}
+};
+$('#import').onclick=()=>{clear('#importError');$('#json').value='';show('#loader')};
+$('#choose').onclick=()=>$('#file').click();
+let attempt=0;
+$('#loader').onclose=()=>{attempt++};
+async function load(file){
+  const token=++attempt;
+  const controls=[$('#choose'),$('#load'),$('#json')];
+  controls.forEach(e=>e.disabled=true);
+  $('#importError').textContent=t('busy');
+  try{
+    if(file?.size>4194304) throw Error('limit');
+    const raw=file?new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()):$('#json').value;
+    if(attempt!==token) return;
+    const next=normalize(parse(raw));
+    clear('#importError');replace(next);
+  }catch(e){
+    if(attempt===token) report('#importError',e instanceof TypeError || e instanceof DOMException?Error('read'):e);
+  }finally{controls.forEach(e=>e.disabled=false)}
+}
+$('#file').onchange=e=>{if(e.target.files[0]) load(e.target.files[0]);e.target.value=''};
+$('#load').onclick=()=>load();
+$('#export').onclick=()=>show('#save');
+for(const [sel,side] of [['#whole',''],['#pathA','left'],['#pathB','right']]){
+  $(sel).onclick=()=>{
+    const data=side?pathTo(graph,graph[side]):graph;
+    const link=element('a');
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
+    link.download='LXDraftBranchlet-'+(side?sel.slice(1):'tree')+'.json';
+    link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    if(!side) dirty=false;
+    hide('#save');toast('download');
+  };
+}
+$('#help').onclick=()=>show('#guide');
+for(const e of all('[data-close]')) e.onclick=()=>leave(e.closest('dialog'));
+window.addEventListener('beforeunload',e=>{if(dirty || all('dialog[open]').some(pending)){e.preventDefault();e.returnValue=true}});
+localize();
+
+</script>
+</body>
+</html>

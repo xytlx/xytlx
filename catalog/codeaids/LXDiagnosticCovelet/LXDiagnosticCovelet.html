@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXDiagnosticCovelet</title>
+<style>:root{color-scheme:dark;--bg:#0c1524;--panel:#121f32;--raised:#192a40;--edge:#2b3c52;--muted:#a0b2ca;--text:#edf3fb;--hot:#ffa366;--blue:#9acaff;--mono:Consolas,"SFMono-Regular",monospace;--font:"Segoe UI Variable","Segoe UI",system-ui,"Microsoft YaHei",sans-serif;scrollbar-color:#47617e var(--bg);caret-color:var(--hot)}
+*{box-sizing:border-box}
+::selection{color:white;background:#426798}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);font:15px/1.5 var(--font);color:var(--text);display:flex;flex-direction:column;min-height:100vh}
+body,dialog{overflow-wrap:anywhere}
+button,input,textarea{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button,.search,input:not([type=checkbox]),textarea{border:1px solid #3d5069;border-radius:8px;background:var(--raised)}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;font-size:14px;font-weight:550;line-height:1.35;padding:7px 13px;transition:background .13s,color .13s}
+button:hover{background:#2a405c;color:white}
+button:disabled{cursor:progress;opacity:.7}
+.plain{color:#bed0e6;border-color:transparent;background:transparent;padding:5px 8px}
+.primary{background:var(--hot);border-color:var(--hot);color:#1d1713;font-weight:650}
+.primary:hover{background:#ffbb8c;color:#251909}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.skip{position:absolute;top:-100px;color:white;background:var(--bg);padding:10px;z-index:4}
+.skip:focus{top:6px}
+.glyph{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bar,.brand,.langs,nav,.offline,.topline,.where,.search,.folder,.rowTop,.tabs,.filename,.actions,.group,footer,header{display:flex;align-items:center;gap:10px}
+header{border-bottom:1px solid var(--edge);background:#101c2d;padding:16px 2.1vw;gap:16px}
+.brand{font-weight:650;font-size:20px;letter-spacing:-.45px;line-height:1.2;white-space:nowrap}
+.brand span{display:flex}.brand svg{width:36px;height:36px}
+.offline{color:#9cdcc9;font-size:13px;padding-left:18px;border-left:1px solid #3d5069;gap:6px}
+.offline .glyph{width:15px}
+nav{margin-left:auto}
+header button{min-height:38px}
+.help{width:21px;height:21px}
+.langs{background:#0a1321;border:1px solid #33445a;border-radius:9px;padding:3px;gap:1px}
+.langs button,.group button{border:none;color:var(--muted);background:transparent;padding:4px 11px;min-height:30px;font-size:13px;border-radius:6px}
+.langs button[aria-pressed=true],.group button[aria-pressed=true]{color:#fff;background:#2a405b}
+.langs button:hover,.group button:hover{color:white}
+main{display:grid;grid-template-columns:clamp(278px,22.3vw,360px) minmax(0,1fr);flex:1}
+h1,h2,p{margin:0}h2{font-weight:610;font-size:17px;line-height:1.4;letter-spacing:-.16px}
+aside{background:#101c2d;border-right:1px solid var(--edge);padding:25px 18px 14px;min-width:0}
+aside h2{font-size:19px}
+.count,.badge,.repeat,.tag{display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;background:#22354d;padding:2px 7px;border-radius:5px;color:#c9d8eb}
+.badge{margin-left:auto;color:#a4cdfd;background:#1e3651}
+.search{margin:19px 0 11px;padding:0 11px;background:#0c1626;gap:9px;color:var(--muted)}
+.search:focus-within{outline:2px solid var(--blue)}
+.search input[type=search]{border:none;background:none;padding:10px 0;outline:none;font-size:14px;min-width:0;color:var(--text);width:100%}
+::placeholder{color:#94a9c2;opacity:1}
+.group{gap:3px;padding-bottom:13px;border-bottom:1px solid var(--edge);margin-bottom:10px}
+.group span{margin-right:auto;color:var(--muted);font-size:13px}
+#list{max-height:calc(100vh - 300px);min-height:330px;overflow:auto;scrollbar-width:thin;padding:3px}
+.folder,.entry{background:none;width:100%;text-align:left;justify-content:flex-start;border:1px solid transparent}
+.folder{gap:7px;font-size:14px;padding:5px 2px;font-weight:600;color:#dce7f5}
+.folder span{min-width:0;overflow-wrap:anywhere}
+.folder .right{width:14px}.folder .file,.folder .braces{color:var(--blue);width:16px}
+.folder small{margin-left:auto;color:var(--muted);padding:0 7px}
+[aria-expanded=true]>.right{transform:rotate(90deg)}
+.entries{margin:3px 0 12px}
+.entry{display:block;padding:10px 11px;margin:2px 0;font-weight:400}
+.entry[aria-pressed=true]{background:#24364b;border:1px solid #4a5f78;box-shadow:inset 3px 0 var(--hot)}
+.rowTop{gap:7px;font:14px/1.4 var(--mono);color:#e4edf9}
+.rowTop b{font-weight:600;overflow-wrap:anywhere;min-width:0}
+.rowTop .error{color:#ff9382;width:16px}
+.entry[aria-pressed=true] .rowTop{color:var(--hot)}
+.summary{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#b8c9df;padding-left:23px;margin-top:3px;font-size:13px}
+.loc{margin-left:auto;color:#acbdd4;font-size:13px;flex:none}
+.repeat{font:12px var(--mono);color:#c1daff}
+#work{padding:23px clamp(20px,2.25vw,48px) 28px;min-width:0}
+.topline{justify-content:space-between;flex-wrap:wrap}
+.where{font:15px var(--mono);color:#b8cae1;gap:14px;min-width:0}
+.tag{font:600 14px var(--mono);color:var(--hot);background:#3b2b26;padding:5px 9px;flex:none}
+h1{font-size:clamp(24px,2.05vw,34px);font-weight:615;line-height:1.26;letter-spacing:-.6px;margin:13px 0 26px;white-space:pre-wrap}
+h1:focus{outline:none}
+.panes{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(335px,1fr);gap:clamp(20px,2.2vw,42px);border-top:1px solid var(--edge)}
+.panes>section{min-width:0}
+.causes>.bar{padding:15px 0 16px;min-height:70px}
+.causes>.bar>.glyph,.focused>.bar>.glyph{color:var(--hot);width:20px;height:20px}
+.causes>.bar button{margin-left:auto;font-size:13px}
+.origin{font:600 14px var(--mono);color:var(--hot);background:#241f22;border-color:#814c35;min-height:32px;padding:5px 11px}
+.origin[aria-pressed=true]{border-color:var(--hot)}
+.branches{padding:0;margin:0;list-style:none;--rail:#3b506b}
+.branches li{position:relative;padding:13px 0 0 29px}
+.branches li.active{--rail:#e9985e}
+.branches li:not(.active){--rail:#425875}
+.branches li:before,.branches li:after{content:"";position:absolute;left:14px;top:0;border-left:2px solid var(--rail);pointer-events:none}
+.branches li:before{width:15px;height:37px;border-bottom:2px solid var(--rail);border-radius:0 0 0 9px}
+.branches li:not(:last-child):after{height:100%;border-color:#425875;z-index:-1}
+.cause{display:flex;align-items:flex-start;gap:2px;border:1px solid #2d4058;border-radius:9px;background:#142237;position:relative}
+.active>.cause{border-color:#4d4a4c;background:#192639}
+.cause:has(.node[aria-pressed=true]){background:#36281f;border-color:#ef995e;box-shadow:inset 3px 0 var(--hot)}
+.twist,.node{border:none;background:none}
+.twist{flex:none;padding:0;margin:7px 0 0 5px;width:30px;min-height:32px;color:#c3d3e7}
+.active>.cause .twist{color:var(--hot)}
+.dot{margin:19px 10px 0 16px;width:9px;height:9px;border:2px solid #a5bad0;border-radius:50%;flex:none}
+.active>.cause .dot{border-color:var(--hot);background:var(--hot)}
+.node{flex:1;padding:12px 14px 12px 0;text-align:left;justify-content:space-between;font-weight:400;font-size:15px;line-height:1.62;min-height:48px;white-space:pre-wrap;min-width:0}
+.node .tag{margin-left:7px;font-size:12px}
+.node[aria-pressed=true]{color:#ffdfc5}.tick{color:var(--hot)}
+.inline{font: .94em/1.4 var(--mono);color:#a9d4ff}
+[aria-pressed=true] .inline{color:#ffb97e}
+.hint{margin:18px 0;color:var(--muted);font-size:14px}
+.branches .branches .branches .branches .branches li{padding-left:8px}
+.branches .branches .branches .branches .branches li:before,.branches .branches .branches .branches .branches li:after{left:2px;width:6px}
+.branches .branches .branches .branches .branches .branches .branches .branches li{padding-left:0}
+.branches .branches .branches .branches .branches .branches .branches .branches li:before,.branches .branches .branches .branches .branches .branches .branches .branches li:after{display:none}
+.tabs{gap:22px;min-height:70px}
+.tabs button{background:none;border:none;color:#afc2da;padding:8px 1px;border-radius:0;border-bottom:2px solid transparent;font-size:16px}
+.tabs button[aria-pressed=true]{color:#f2f6ff;border-color:var(--hot)}
+.tabs button:hover{color:white}
+#viewer,.focused{border:1px solid #31455d;border-radius:12px;background:#101e30;overflow:hidden}
+.filename,.position{font:14px var(--mono);color:#c5d6e8;padding:7px 15px;border-bottom:1px solid var(--edge)}
+.filename .glyph{color:var(--blue);width:16px}
+.filename button{margin-left:auto;min-height:30px}
+.sourceLines{background:#091320;overflow:auto;position:relative;padding:12px 0;font:14px/1.78 var(--mono);tab-size:2;outline-offset:-3px}
+.codeRow{display:flex;width:max-content;min-width:100%;padding-right:16px}
+.codeRow>span{text-align:right;width:44px;flex:none;margin-right:16px;color:#8198b2;user-select:none}
+code{font:inherit;white-space:pre;color:#dbe7fa}
+.codeRow.at{background:#392b25;box-shadow:inset 3px 0 var(--hot)}
+.codeRow.at>span{color:var(--hot)}
+mark{background:#6b4028;color:#ffd9ae;border-bottom:2px solid var(--hot)}
+.keyword{color:#c7aaff}.func{color:#8fcdfc}.literal{color:#8de4c2}
+.position{border:0;border-top:1px solid var(--edge);font-size:12px;color:#afc4da;padding:9px 15px}
+.focused{margin-top:18px;padding:18px 20px}
+#steps{margin-left:auto;color:#adc2db;font-size:13px}
+#trail{display:flex;gap:18px;flex-wrap:wrap;margin:17px 0 13px}
+.step{min-height:26px;height:26px;width:26px;padding:0;font:14px var(--mono);border-radius:50%;background:#3b2b26;color:var(--hot);border-color:#a86942;position:relative}
+.step+.step:before{content:"";position:absolute;width:18px;right:100%;border-top:1px solid #c7814f}
+.step[aria-pressed=true],.step:hover{background:var(--hot);color:#141c2a}
+#selected{font-size:15px;line-height:1.5}
+.wide{width:100%;margin-top:18px;color:#ffbd89;border-color:#a36541;background:#302822;min-height:41px}
+.wide:hover{background:#563926}.wide .right{margin-left:auto;width:16px}
+.ref{padding:20px;border-bottom:1px solid var(--edge)}.ref b{color:#b3d8ff;font:15px var(--mono)}.ref p{margin-top:6px}
+.empty{padding:24px 16px;color:#bfd0e4}.empty button{display:flex;margin-top:13px}
+footer{border-top:1px solid var(--edge);padding:10px 2vw;font-size:13px;color:#9eb3cc;justify-content:space-between}
+.status:before{display:inline-block;content:"";width:7px;height:7px;background:#7bdac3;border-radius:50%;margin-right:9px}
+dialog{width:min(700px,94vw);padding:26px 28px;background:#132239;color:var(--text);border:1px solid #435a77;border-radius:15px;max-height:91vh;box-shadow:0 25px 80px #0009}
+dialog::backdrop{background:#040911ac;backdrop-filter:blur(3px)}
+dialog .bar{justify-content:space-between;flex-wrap:wrap}
+dialog h2{font-size:21px}
+dialog .langs{margin-left:auto}
+dialog p,dialog li{color:#bfd1e6;margin:11px 0 18px}
+dialog textarea,dialog input:not([type=checkbox]){font:14px/1.6 var(--mono);width:100%;padding:12px 14px;margin:8px 0;resize:vertical;background:#091421}
+dialog summary{font-weight:600;color:var(--blue);margin:6px 0 10px}
+dialog .actions{justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.include{display:flex;gap:8px;align-items:center;width:fit-content;margin-bottom:8px;cursor:pointer}
+input[type=checkbox]{accent-color:var(--hot);width:17px;height:17px}
+#error{color:#ffb29a}
+#copyStatus{color:#8be1c8;margin:0}
+#export textarea{min-height:236px}
+#rawText{white-space:pre}
+@media(min-width:1660px){.panes{grid-template-columns:minmax(0,1.5fr) minmax(410px,1fr)}.node{font-size:16px}#work{max-width:1620px}}
+@media(max-width:1190px){.panes{grid-template-columns:1fr}.inspect{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:0 16px}.tabs{grid-column:1/-1}.focused{margin:0;align-self:start}.offline{display:none}header{gap:9px}#work{padding:20px}aside{padding-inline:13px}}
+@media(max-width:1000px){header{padding:12px 16px}.brand{font-size:18px}.brand svg{width:30px;height:30px}header button{font-size:13px;padding:6px 9px}.inspect{display:block}.focused{margin-top:16px}}
+@media(max-width:880px){header{flex-wrap:wrap}header .langs{margin-left:auto}nav{order:4;flex-basis:100%;margin:0}.group,.bar{flex-wrap:wrap}main{display:block}aside{border-right:none;border-bottom:1px solid var(--edge);padding:14px 20px}#list{min-height:0;max-height:205px}.search{margin:9px 0}.group{padding-bottom:6px;margin-bottom:4px}.branches li{padding-left:19px}.branches li:before,.branches li:after{left:8px}.branches li:before{width:11px}.topline{gap:4px}h1{font-size:23px}footer{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#headline" data-t="skip"></a>
+<header>
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect x="1" y="1" width="62" height="62" rx="15" fill="#ff9b56"/>
+<path d="M17 14v26a9 9 0 0 0 9 9h16M17 19a9 9 0 0 0 9 9h16" stroke="#102035" fill="none" stroke-width="6" stroke-linecap="round"/>
+<path d="m42 18 10 10-10 10-10-10z" fill="#102035"/>
+<circle cx="44" cy="49" r="6" fill="#102035"/>
+</svg>
+</span>LXDiagnosticCovelet</div>
+  <div class="offline"><i data-i="lock"></i><span data-t="offline"></span></div>
+  <nav>
+    <button id="example"><i data-i="sample"></i><span data-t="example"></span></button>
+    <button id="paste" class="primary"><i data-i="paste"></i><span data-t="paste"></span></button>
+  </nav>
+  <button id="help" class="plain" data-label="help"><i data-i="help"></i></button>
+  <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</header>
+<main>
+ <aside>
+  <div class="bar"><h2 data-t="diagnostics"></h2><span class="count" id="count"></span><span class="badge" id="sample" data-t="sample"></span></div>
+  <div class="search"><i data-i="search"></i><input id="search" type="search" data-label="search" data-hint="search"></div>
+  <div class="group"><span data-t="group"></span><button id="byFile" data-t="file"></button><button id="byCode" data-t="code"></button></div>
+  <div id="list"></div>
+ </aside>
+ <section id="work" aria-labelledby="headline">
+  <div class="topline">
+   <div class="where" id="where"></div>
+   <button class="plain" id="rawButton"><i data-i="braces"></i><span data-t="raw"></span></button>
+  </div>
+  <h1 id="headline" tabindex="-1"></h1>
+  <div class="panes">
+   <section class="causes">
+    <div class="bar"><i data-i="branch"></i><h2 data-t="causes"></h2><button class="plain" id="foldAll"></button></div>
+    <div id="tree"></div>
+    <p id="treeHint" class="hint"></p>
+   </section>
+   <section class="inspect">
+    <div class="tabs">
+     <button id="sourceTab"><i data-i="code"></i><span data-t="source"></span></button>
+     <button id="relatedTab"><span data-t="related"></span><span class="count" id="refs"></span></button>
+    </div>
+    <div id="viewer"></div>
+    <div class="focused">
+     <div class="bar"><i data-i="target"></i><h2 data-t="focus"></h2><span id="steps"></span></div>
+     <div id="trail"></div>
+     <p id="selected"></p>
+     <button id="preview" class="wide"><i data-i="eye"></i><span data-t="preview"></span><i data-i="right"></i></button>
+    </div>
+   </section>
+  </div>
+ </section>
+</main>
+<footer><span class="status" role="status" id="status"></span><span data-t="privacy"></span></footer>
+
+<dialog id="editor" aria-labelledby="inputTitle">
+ <div class="bar"><h2 id="inputTitle" data-t="paste"></h2><div class="langs"><button id="dialogEn" lang="en">English</button><button id="dialogZh" lang="zh-CN">简体中文</button></div><button data-close data-label="close" class="plain"><i data-i="close"></i></button></div>
+ <p data-t="intro"></p>
+ <div class="bar"><label for="input" data-t="report"></label><button id="choose" class="plain"><i data-i="file"></i><span data-t="open"></span></button></div>
+ <input type="file" hidden id="logFile">
+ <textarea id="input" rows="7" spellcheck="false" autofocus placeholder="src/main.ts(8,4): error TS2322: …"></textarea>
+ <details id="sourceBox"><summary id="sourceToggle" data-t="optional"></summary>
+ <p data-t="exact"></p>
+ <label for="fileName" data-t="label"></label><input id="fileName" spellcheck="false" placeholder="src/main.ts">
+ <div class="bar"><label for="sourceText" data-t="full"></label><button id="chooseSource" class="plain"><i data-i="file"></i><span data-t="open"></span></button></div>
+ <input type="file" hidden id="sourceFile"><textarea id="sourceText" rows="5" spellcheck="false"></textarea>
+ </details>
+ <p id="error" role="alert"></p>
+ <div class="actions"><button data-close data-t="cancel"></button><button id="read" class="primary" data-t="read"></button></div>
+</dialog>
+<dialog id="export" aria-labelledby="previewTitle">
+ <div class="bar"><h2 id="previewTitle" data-t="preview"></h2><button data-close class="plain" data-label="close"><i data-i="close"></i></button></div>
+ <p data-t="exportInfo"></p>
+ <label class="include"><input id="include" type="checkbox" checked><span data-t="include"></span></label>
+ <textarea id="output" readonly spellcheck="false" data-label="preview" rows="13"></textarea>
+ <p id="copyStatus" role="status"></p>
+ <div class="actions"><button id="save"><i data-i="down"></i><span data-t="save"></span></button><button id="copy" class="primary"><i data-i="copy"></i><span data-t="copy"></span></button></div>
+</dialog>
+<dialog id="raw" aria-labelledby="rawTitle">
+ <div class="bar"><h2 id="rawTitle" data-t="raw"></h2><button data-close class="plain" data-label="close"><i data-i="close"></i></button></div>
+ <p data-t="rawInfo"></p><textarea id="rawText" rows="16" readonly spellcheck="false" data-label="raw"></textarea>
+ <div class="actions"><button id="saveRaw" data-t="saveRaw"></button><button id="edit" data-t="edit"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="helpTitle">
+ <div class="bar"><h2 id="helpTitle" data-t="help"></h2><button data-close class="plain" data-label="close"><i data-i="close"></i></button></div>
+ <ol><li data-t="one"></li><li data-t="two"></li><li data-t="three"></li></ol>
+ <p data-t="limits"></p><p data-t="mcp"></p>
+</dialog>
+<script>
+'use strict';
+// All paths are opaque labels. This module does no I/O.
+const Cove = (() => {
+  const fail = (reason='invalid') => { throw new Error(reason); };
+  const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const bounded = (v,min=0) => Number.isSafeInteger(v) && v >= min && v <= 2147483647;
+  const isFile = v => typeof v === 'string' && v.trim() && v.length <= 2048 && !/[\x00-\x1f\x7f]/.test(v);
+  const clean = s => s.replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g,'');
+  const breaks = /\r\n?|\n/;
+  function indexSource(source) {
+    if (source === undefined) return;
+    if (!record(source) || !isFile(source.file) || typeof source.text !== 'string' ||
+        Object.keys(source).some(k=>!['file','text'].includes(k))) fail('source');
+    if (source.text.length > 524288) fail('limit');
+    const starts=[0];
+    for (const m of source.text.matchAll(/\r\n?|\n/g)) starts.push(m.index+m[0].length);
+    return {file:source.file, lines:source.text.split(breaks), point(offset) {
+      if (offset > source.text.length) return;
+      let i=0, top=starts.length;
+      while (i+1<top) {
+        const mid=(i+top)>>1;
+        if (starts[mid]<=offset) i=mid; else top=mid;
+      }
+      return [i+1,offset-starts[i]+1];
+    }};
+  }
+
+  function location(d,src) {
+    const loc={};
+    const file=d.fileName ?? (record(d.file)?d.file.fileName:d.file);
+    if (file !== undefined) {
+      if (!isFile(file)) fail('source');
+      loc.file=file;
+    }
+    for (const k of ['start','length','line','column','endLine','endColumn']) {
+      if (d[k] === undefined) continue;
+      if (!bounded(d[k],k==='start'||k==='length'?0:1)) fail();
+      loc[k]=d[k];
+    }
+    if (src && file===src.file && loc.start!==undefined) {
+      const p=src.point(loc.start);
+      if (p) {
+        loc.line ??= p[0]; loc.column ??= p[1];
+        const end=loc.length===undefined?undefined:src.point(loc.start+loc.length);
+        if (loc.length!==undefined && end) {
+          loc.endLine ??= end[0]; loc.endColumn ??= end[1];
+        }
+      }
+    }
+    return loc;
+  }
+
+  function parse(input,source) {
+    const src=indexSource(source);
+    let data, raw;
+    if (typeof input === 'string') {
+      raw=input;
+      if (!raw.trim()) fail('empty');
+      if (raw.length>262144) fail('limit');
+      if (/^\s*(?:\{|\[\s*[\]{"[])/.test(raw)) {
+        try { data=JSON.parse(raw); } catch { fail('json'); }
+      }
+    } else {
+      if (!record(input) && !Array.isArray(input)) fail();
+      data=input;
+      raw=JSON.stringify(input);
+      if (raw.length>262144) fail('limit');
+    }
+    const roots=[];
+    let count=0;
+    function add(parent,fields,related=false) {
+      const list=parent ? (related?parent.related:parent.children) : roots;
+      const id=(parent?parent.id+(related?'.r':'.'):'')+(list.length+1);
+      if (++count>2000 || id.split('.').length>48) fail('limit');
+      const node={id,...fields,children:[],related:[]};
+      list.push(node);
+      return node;
+    }
+    function read(d,parent,related=false) {
+      if (!record(d)) fail('json');
+      const chain=record(d.messageText)?d.messageText:d;
+      if (typeof chain.messageText!=='string') fail('json');
+      const code=d.code ?? chain.code, category=d.category ?? chain.category;
+      if (code!==undefined && !bounded(code)) fail('json');
+      if (category!==undefined && !bounded(category) &&
+          !(typeof category==='string' && category.length<=60)) fail('json');
+      const fields={...location(d,src),message:chain.messageText};
+      if (code!==undefined) fields.code=code;
+      if (category!==undefined) fields.category=category;
+      if (chain!==d && chain.code!==undefined && chain.code!==code) {
+        if (!bounded(chain.code)) fail('json');
+        fields.messageCode=chain.code;
+      }
+      const item=add(parent,fields,related);
+      for (const [list,rel] of [[chain.next,false],[d.relatedInformation,true]]) {
+        if (list===undefined) continue;
+        if (!Array.isArray(list)) fail('json');
+        for(const next of list) read(next,item,rel);
+      }
+    }
+    if (data !== undefined) {
+      const list=Array.isArray(data)?data:(data.diagnostics ?? [data]);
+      if (!Array.isArray(list)||!list.length) fail('json');
+      for (const d of list) read(d);
+    } else {
+      parseLines(raw,add);
+    }
+    // The source index is private to this call and never serialized with the report.
+    return Object.defineProperty({raw,roots},'src',{value:src});
+  }
+
+  function position(label) {
+    const m=/^(.+)\((\d{1,10}),\s*(\d{1,10})\)$/.exec(label) ||
+            /^(.+):(\d{1,10}):(\d{1,10})$/.exec(label);
+    if (m && isFile(m[1]) && bounded(+m[2],1) && bounded(+m[3],1))
+      return {file:m[1],line:+m[2],column:+m[3]};
+  }
+  function header(line) {
+    const m=/(?:^|: | - )(error|warning|message|suggestion|错误|警告|消息|建议)\s+TS(\d{1,9})\s*[:：]\s*(.*)$/i.exec(line);
+    if (!m) return;
+    const prefix=line.slice(0,m.index).trim();
+    const loc=prefix?position(prefix):{};
+    if (loc) return {...loc,category:m[1],code:+m[2],message:m[3]};
+  }
+  function parseLines(raw,add) {
+    let root, related, frame=false, stack=[], loose=[], frameLine;
+    function flush() {
+      const message=loose.join('\n');
+      if (message.trim()) add(null,{message,unknown:true});
+      loose=[];
+    }
+    for (const line of clean(raw).split(breaks)) {
+      const text=line.trim();
+      const h=header(text);
+      if (h) {
+        flush();
+        root=add(null,h);
+        stack=[{indent:0,node:root}]; related=null; frame=false;
+        continue;
+      }
+      if (root && /^Found \d+ errors?\b/.test(line)) { root=null; continue; }
+      if (!root) { loose.push(line); continue; }
+      if (!text) continue;
+      const indent=line.slice(0,line.length-line.trimStart().length).replaceAll('\t','    ').length;
+      const row=/^\s*(\d{1,9})\s/.exec(line);
+      const link=indent && position(text.replace(/:$/,''));
+      if (link) {
+        related=add(root,{...link,message:''},true);
+        frame=false;
+      } else if (row && (related||root).file && (+row[1]===(related||root).line||frame)) {
+        frame=true; frameLine=+row[1];
+      } else if (frame && /^[~^]+$/.test(text)) {
+        const note=related||root;
+        if (frameLine===note.line) {
+          note.length=text.length;
+          note.endColumn=note.column+text.length;
+        } else {
+          delete note.length;
+          note.endColumn=text.length+1;
+        }
+        note.endLine=frameLine;
+      } else if (!indent) {
+        // Keep detached compiler summaries and unstructured fragments out of the path.
+        root=null; loose.push(line);
+      } else if (related) {
+        related.message+=(related.message?'\n':'')+text;
+      } else if (!frame) {
+        while (stack.at(-1).indent>=indent) stack.pop();
+        stack.push({indent,node:add(stack.at(-1).node,{message:text})});
+      }
+    }
+    flush();
+  }
+
+  const detail = ({children,related,...fields})=>fields;
+  function focus(report,id,radius=2) {
+    if (typeof id!=='string'||id.length>240||!/^[1-9]\d*(?:\.[1-9]\d*)*$/.test(id)) fail('selection');
+    if (!bounded(radius)||radius>8) fail('radius');
+    const path=[];
+    let nodes=report.roots, anchor;
+    for(const part of id.split('.')) {
+      const item=nodes[Number(part)-1];
+      if (!item || !item.id) fail('selection');
+      path.push(detail(item));
+      if (item.file) anchor=item;
+      nodes=item.children;
+    }
+    const excerpt=[], src=report.src;
+    if (src && anchor?.file===src.file && anchor.line<=src.lines.length &&
+        (!anchor.column || anchor.column<=src.lines[anchor.line-1].length+1)) {
+      for (let i=Math.max(1,anchor.line-radius);i<=Math.min(src.lines.length,anchor.line+radius);i++)
+        excerpt.push({line:i,text:src.lines[i-1]});
+    }
+    return {path,excerpt};
+  }
+  function matches(n,q) {
+    return [n.file,n.message,n.code===undefined?'':'TS'+n.code].some(s=>s&&s.toLowerCase().includes(q)) ||
+      n.children.some(v=>matches(v,q)) || n.related.some(v=>matches(v,q));
+  }
+  function group(roots,by='file',query='') {
+    const groups=new Map(), needle=query.trim().toLowerCase();
+    for(const root of roots) {
+      const key=(by==='code'? (root.code===undefined?'':'TS'+root.code):root.file)||'';
+      const signature=JSON.stringify(root,(k,v)=>k==='id'?undefined:v);
+      if (needle && !matches(root,needle)) continue;
+      if (!groups.has(key)) groups.set(key,new Map());
+      const map=groups.get(key);
+      if (map.has(signature)) map.get(signature).count++;
+      else map.set(signature,{root,count:1});
+    }
+    return Array.from(groups,([key,map])=>({key,items:[...map.values()]}));
+  }
+  return {parse,focus,group,clean};
+})();
+if (typeof module!=='undefined') module.exports=Cove;
+
+const messages={
+  "en": {
+    "skip": "Skip to diagnostic",
+    "offline": "Offline",
+    "example": "Load example",
+    "paste": "Paste diagnostics",
+    "help": "Quick guide",
+    "diagnostics": "Diagnostics",
+    "sample": "Example",
+    "search": "Search messages, files or codes",
+    "group": "Group by",
+    "file": "File",
+    "code": "Code",
+    "raw": "Original input",
+    "causes": "Cause tree",
+    "source": "Source",
+    "related": "Related",
+    "focus": "Selected path",
+    "preview": "Preview excerpt",
+    "privacy": "Nothing is sent or saved automatically.",
+    "close": "Close",
+    "intro": "Paste compiler output or a TypeScript message chain in JSON. Your input stays in this tab.",
+    "report": "Diagnostic text or JSON",
+    "open": "Open UTF-8 file",
+    "optional": "Attach source code (optional)",
+    "exact": "Use the exact file path printed in the diagnostic. Paste the entire file so line numbers match.",
+    "label": "File as reported",
+    "full": "Source text",
+    "cancel": "Cancel",
+    "read": "Read diagnostics",
+    "exportInfo": "Only this path and the lines shown below will be copied. Check for sensitive details before sharing.",
+    "include": "Include nearby source lines",
+    "save": "Save .txt",
+    "copy": "Copy excerpt",
+    "rawInfo": "This includes all branches. Save the original to preserve pasted formatting and escape sequences.",
+    "saveRaw": "Save original",
+    "edit": "Edit input",
+    "one": "Paste TypeScript output or open a UTF-8 text file. Add matching source if you want a code excerpt.",
+    "two": "Search by message, file or TS code. Select a result, expand its branches and choose a cause. Identical diagnostics share a row.",
+    "three": "Preview, then copy or save the selected path. Close this page to discard the input. Only the language choice is remembered.",
+    "limits": "Text uses indentation. Missing type details cannot be restored. This reader does not scan or repair projects. Limit 262,144 characters, 2,000 nodes and 48 levels.",
+    "mcp": "To use MCP separately, unpack the adapter and start node main.cjs from a local stdio client. See the included README.",
+    "busy": "Reading…",
+    "invalid": "Check field types, file label and location values.",
+    "empty": "Paste a diagnostic or choose a file first.",
+    "json": "Invalid diagnostic JSON. Check messageText, next and brackets.",
+    "limit": "Report too large. Split the input or shorten the source file.",
+    "sourceError": "Provide the file name and source text together.",
+    "badFile": "Could not read the file. Choose a UTF-8 text file.",
+    "replace": "Replace the current report and its source? Save anything needed first.",
+    "draft": "Replace the current draft?",
+    "noResults": "No matches. Try a shorter search.",
+    "clear": "Clear search",
+    "unknown": "Unstructured text",
+    "noFile": "No file given",
+    "noCode": "No TS code",
+    "shrink": "Collapse all",
+    "expand": "Expand all",
+    "toggle": "Toggle branch",
+    "hint": "Select a cause to isolate its path.",
+    "single": "This message has no nested causes.",
+    "plain": "No recognizable structure. The original text is preserved.",
+    "attach": "Add source",
+    "update": "Edit source",
+    "noSource": "Attach the matching source to see nearby lines.",
+    "mismatch": "The file or position does not match the attached source. No lines will be included.",
+    "noRefs": "No related locations in this diagnostic.",
+    "steps": "{n} levels",
+    "singleStep": "1 level",
+    "copied": "Copied to the clipboard.",
+    "manual": "Press Ctrl+C or ⌘C to copy the selected text.",
+    "ready": "{n} diagnostics · {f} files",
+    "oneReport": "1 diagnostic",
+    "loaded": "Report loaded",
+    "session": "Language changed for this tab only.",
+    "line": "Line {l}, column {c}",
+    "path": "Cause path",
+    "around": "Source excerpt",
+    "note": "Related information",
+    "root": "Main diagnostic",
+    "missing": "Location unavailable",
+    "offset": "Offset",
+    "done": "Saved as text.",
+    "match": "Showing {n} results",
+    "reset": "Restore example"
+  },
+  "zh-CN": {
+    "skip": "跳到当前诊断",
+    "offline": "离线",
+    "example": "载入示例",
+    "paste": "粘贴诊断",
+    "help": "使用帮助",
+    "diagnostics": "诊断列表",
+    "sample": "示例",
+    "search": "搜索消息、文件或编号",
+    "group": "分组方式",
+    "file": "文件",
+    "code": "编号",
+    "raw": "查看原文",
+    "causes": "原因层级",
+    "source": "源码",
+    "related": "相关位置",
+    "focus": "选中路径",
+    "preview": "预览摘录",
+    "privacy": "不会自动发送或保存诊断。",
+    "close": "关闭",
+    "intro": "粘贴编译器输出或 TypeScript 消息链 JSON。输入仅保留在此标签页。",
+    "report": "诊断文本或 JSON",
+    "open": "选择 UTF-8 文件",
+    "optional": "附上源码（可选）",
+    "exact": "文件名须与诊断中的完整路径一致。请粘贴完整源码，以便准确定位行号。",
+    "label": "诊断中的文件名",
+    "full": "源码内容",
+    "cancel": "取消",
+    "read": "分层阅读",
+    "exportInfo": "只复制下方展示的原因路径和代码行。分享前请检查敏感信息。",
+    "include": "附上附近的源码",
+    "save": "保存为 .txt",
+    "copy": "复制摘录",
+    "rawInfo": "这里包含所有分支。保存原文可保留输入格式和转义序列。",
+    "saveRaw": "保存原文",
+    "edit": "编辑输入",
+    "one": "粘贴 TypeScript 输出或选择 UTF-8 文本文件。需要代码摘录时，可附上匹配的源码。",
+    "two": "按消息、文件或 TS 编号检索。选择结果，展开分支并选中原因。完全重复的诊断合并显示。",
+    "three": "预览后复制或保存选中路径。关闭页面会丢弃输入，只记住手动选择的语言。",
+    "limits": "文本按缩进分层，已省略的类型无法还原。本工具不扫描或修复项目。最多 262,144 个字符、2,000 个节点和 48 层。",
+    "mcp": "如需另接 MCP，请解压适配器，由本地 stdio 客户端启动 node main.cjs，具体见包内说明。",
+    "busy": "读取中…",
+    "invalid": "请检查字段类型、文件名和位置数值。",
+    "empty": "请先粘贴诊断或选择文件。",
+    "json": "诊断 JSON 无效，请检查 messageText、next 和括号。",
+    "limit": "输入过大，请拆分诊断或缩短源码。",
+    "sourceError": "请同时填写文件名和源码。",
+    "badFile": "无法读取，请选择 UTF-8 文本文件。",
+    "replace": "确定替换当前诊断及源码？请先保存需要保留的内容。",
+    "draft": "确定替换当前草稿？",
+    "noResults": "没有匹配项，请缩短关键词。",
+    "clear": "清除搜索",
+    "unknown": "未分层文本",
+    "noFile": "未给出文件",
+    "noCode": "无 TS 编号",
+    "shrink": "全部折叠",
+    "expand": "全部展开",
+    "toggle": "展开或折叠分支",
+    "hint": "选择一项原因，即可单独摘录这条路径。",
+    "single": "此消息没有下层原因。",
+    "plain": "未识别到诊断结构，已保留原文。",
+    "attach": "添加源码",
+    "update": "编辑源码",
+    "noSource": "附上匹配的源码即可查看附近代码。",
+    "mismatch": "文件或位置与所附源码不匹配，不会附加代码。",
+    "noRefs": "这条诊断未提供相关位置。",
+    "steps": "{n} 层",
+    "singleStep": "1 层",
+    "copied": "已复制到剪贴板。",
+    "manual": "请按 Ctrl+C 或 ⌘C 复制选中文本。",
+    "ready": "{n} 条诊断 · {f} 个文件",
+    "oneReport": "1 条诊断",
+    "loaded": "诊断已载入",
+    "session": "语言仅在当前标签页生效。",
+    "line": "第 {l} 行，第 {c} 列",
+    "path": "原因路径",
+    "around": "源码摘录",
+    "note": "相关信息",
+    "root": "主诊断",
+    "missing": "位置未知",
+    "offset": "偏移量",
+    "done": "已生成文本文件。",
+    "match": "匹配 {n} 条",
+    "reset": "恢复示例"
+  }
+}
+;
+'use strict';
+const $=id=>document.getElementById(id);
+const icons={
+ lock:'M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3',
+ sample:'M9 3h6 M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3 M8 14h8',
+ paste:'M9 5H5v16h14V5h-4 M9 3h6v4H9z M9 12h6 M9 16h4',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2.2Q12 12 12 14 M12 17v.2',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',
+ braces:'M9 3H7Q5 3 5 6v3q0 3-3 3 3 0 3 3v3q0 3 4 3 M15 3h2q2 0 2 3v3q0 3 3 3-3 0-3 3v3q0 3-4 3',
+ branch:'M5 3v12q0 4 4 4h6 M5 4q0 4 5 4h5 M15 5h6v6h-6z M15 16h6v6h-6z',
+ code:'m7 6-6 6 6 6 M17 6l6 6-6 6 M14 3l-4 18',
+ target:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M2 12h3 M19 12h3 M12 2v3 M12 19v3',
+ eye:'M2 12q10-16 20 0-10 16-20 0 M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ right:'m9 6 6 6-6 6',close:'M6 6l12 12M18 6 6 18',
+ file:'M5 3h9l5 5v13H5z M13 3v6h6',
+ down:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+ copy:'M8 8h12v13H8z M15 5V3H4v13h1',
+ error:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9l6 6 M15 9l-6 6',
+ fold:'M6 3l6 6 6-6M6 21l6-6 6 6', plus:'M5 12h14M12 5v14', tick:'m4 13 5 5L20 6',
+ tip:'M3 5h18v12H9l-5 4v-4H3z M7 9h10M7 13h6'
+};
+function icon(key) {
+ const s=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ const p=document.createElementNS(s.namespaceURI,'path');
+ s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('aria-hidden','true');s.setAttribute('class','glyph '+(key==='search'?'magnifier':key));
+ p.setAttribute('d',icons[key]);s.append(p);return s;
+}
+function el(tag,cls='',...parts) {
+ const e=document.createElement(tag);e.className=cls;e.append(...parts);return e;
+}
+function button(cls,fn,...parts) {
+ const b=el('button',cls,...parts);b.onclick=fn;return b;
+}
+const press=(b,x)=>b.setAttribute('aria-pressed',String(x));
+const label=(b,t)=>{b.title=t;b.setAttribute('aria-label',t)};
+const pref='LXDiagnosticCovelet.lang';
+let language='en';
+try {if(localStorage.getItem(pref)==='zh-CN')language='zh-CN';} catch {}
+function t(k,values={}) {
+ return messages[language][k].replace(/\{(\w+)\}/g,(_,key)=>String(values[key]));
+}
+document.querySelectorAll('[data-i]').forEach(e=>e.replaceWith(icon(e.dataset.i)));
+const demoSource={file:'src/routes.ts',text:[
+ 'type Route = { id: string; miles: number };',
+ 'declare function register(route: Route): void;',
+ 'declare function register(id: string): void;',
+ '',
+ 'const coast = {',
+ '  id: "coast-07",',
+ '  miles: "18.4"',
+ '};',
+ '',
+ 'register(coast);',
+ '',
+ 'const total: number = coast.miles;',
+ 'register(summit);'
+].join('\n')};
+const example=[
+ 'src/routes.ts:10:10 - error TS2769: No overload matches this call.',
+ "  Overload 1 of 2, '(route: Route): void', failed.",
+ "    Argument of type '{ id: string; miles: string; }' cannot be used as a 'Route'.",
+ "      Property 'miles' has an incompatible type.",
+ "        Expected 'number', received 'string'.",
+ "  Overload 2 of 2, '(id: string): void', failed.",
+ "    The supplied object is not a 'string' identifier.",
+ '',
+ '10 register(coast);',
+ '            ~~~~~',
+ '',
+ '  src/routes.ts:2:27',
+ '    The Route overload is declared here.',
+ '  src/routes.ts:1:28',
+ "    This field requires a distance in miles.",
+ "src/routes.ts(12,7): error TS2322: Cannot assign a string to a number.",
+ "src/routes.ts(13,10): error TS2304: Cannot find name 'summit'.",
+ "src/map.ts(25,3): error TS2345: The argument is incompatible with 'Pin'.",
+ "  Property 'latitude' is missing.",
+ "src/map.ts(37,9): error TS2339: Property 'zoom' is missing on 'Layer'.",
+ "src/labels.ts(8,12): error TS2304: Cannot find name 'altitude'.",
+ "src/labels.ts(8,12): error TS2304: Cannot find name 'altitude'."
+].join('\n');
+let report,source,isExample,root,current,by='file',tab='source',folded=new Set(),closed=new Set();
+let lastError='',draftRaw,draftSource,editing=false;
+const code=n=>n.code===undefined?'':'TS'+n.code;
+function place(n) {
+ if (n.line) return n.line+(n.column?':'+n.column:'');
+ if (n.start!==undefined) return t('offset')+' '+n.start;
+ return '';
+}
+function site(n){return [n.file,place(n)].filter(Boolean).join(':');}
+const nodes=n=>[n,...n.children.flatMap(nodes)];
+const selected=()=>Cove.focus(report,current.id,4);
+function showText(e,s,mode=false) {
+ if(s.length>4096){e.append(Cove.clean(s));return}
+ const re=mode?/("[^"\n]*"|'[^'\n]*'|\b(?:const|let|type|declare|function|return|void|number|string)\b|\b[a-zA-Z_$]\w*(?=\())/g:/('[^'\n]+'|"[^"\n]+")/g;
+ Cove.clean(s).split(re).forEach((part,i)=>{
+  if(i%2===0)e.append(part);
+  else e.append(el('span',mode?(/['"]/.test(part[0])?'literal':/^(const|let|type|declare|function|return|void|number|string)$/.test(part)?'keyword':'func'):'inline',part));
+ });
+}
+function setLanguage(lang,save=false) {
+ language=lang;document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-hint]').forEach(e=>e.placeholder=t(e.dataset.hint));
+ document.querySelectorAll('[data-label]').forEach(e=>label(e,t(e.dataset.label)));
+ for(const id of ['en','zh','dialogEn','dialogZh'])press($(id),id.toLowerCase().endsWith('en')===(lang==='en'));
+ $('error').textContent=lastError?t(lastError):'';
+ if (report) render();
+ if(save) try {localStorage.setItem(pref,lang)}catch{$('status').textContent=t('session')}
+}
+for(const id of ['en','zh','dialogEn','dialogZh'])$(id).onclick=()=>setLanguage(id.toLowerCase().endsWith('en')?'en':'zh-CN',true);
+window.addEventListener('storage',e=>{
+ if(e.key===pref) {
+  setLanguage(e.newValue==='zh-CN'?'zh-CN':'en');
+  if($('export').open)output();
+ }
+});
+function choose(n,target=n) {
+ root=n;current=target;folded.clear();tab='source';render();
+}
+function loadReport(r,src,demo) {
+ report=r;source=src;isExample=demo;closed.clear();$('search').value='';by='file';
+ $('include').checked=true;const n=r.roots.find(x=>!x.unknown)||r.roots[0];
+ let next=n;
+ while(next.children.length)next=next.children[0];
+ choose(n,next);$('list').scrollTop=0;
+}
+function showList() {
+ const query=$('search').value.trim().toLowerCase();
+ const groups=Cove.group(report.roots,by,query);
+ const list=$('list'),scroll=list.scrollTop;list.replaceChildren();
+ const count=groups.reduce((n,g)=>n+g.items.length,0);
+ $('count').textContent=count;
+ $('sample').hidden=!isExample;
+ press($('byFile'),by==='file');press($('byCode'),by==='code');
+ $('status').textContent=query?t('match',{n:count}):report.roots.length===1?t('oneReport'):
+ t('ready',{n:report.roots.length,f:new Set(report.roots.map(n=>n.file).filter(Boolean)).size});
+ if(!count) {
+  const empty=el('div','empty',t('noResults'),button('',()=>{$('search').value='';showList();$('search').focus()},t('clear')));
+  empty.id='noResults';list.append(empty);
+ }
+ for (const {key,items} of groups) {
+  const heading=button('folder',()=>{
+   if (closed.has(key))closed.delete(key);else closed.add(key);
+   heading.setAttribute('aria-expanded',String(!closed.has(key)));box.hidden=closed.has(key);
+  },icon('right'),icon(by==='file'?'file':'braces'),el('span','',key||t(by==='file'?'noFile':'noCode')),el('small','',String(items.length)));
+  heading.setAttribute('aria-expanded',String(!closed.has(key)));
+  const box=el('div','entries');box.hidden=closed.has(key);
+  for(const {root:n,count:times} of items) {
+   const head=el('span','rowTop',icon(n.unknown?'tip':'error'),el('b','',by==='file'?(code(n)||t('noCode')):(n.file||t('noFile'))));
+   if(times>1)head.append(el('small','repeat','×'+times));
+   head.append(el('small','loc',place(n)));
+   const b=button('entry',()=>{
+    let match=nodes(n).find(e=>[e.message,code(e)].join(' ').toLowerCase().includes(query))||n;
+    while(match.children.length && (!query||match===n)) match=match.children[0];
+    choose(n,match);$('headline').focus();
+   },head,el('span','summary',n.message));
+   b.title=n.message;press(b,n===root);box.append(b);
+  }
+  list.append(heading,box);
+ }
+ list.scrollTop=scroll;
+}
+function showTree(refocus) {
+ const branch=nodes(root).slice(1).filter(n=>n.children.length);
+ const shrink=branch.some(n=>!folded.has(n.id));
+ $('foldAll').hidden=!branch.length;
+ $('foldAll').replaceChildren(icon('fold'),t(shrink?'shrink':'expand'));
+ $('foldAll').onclick=()=>{folded=shrink?new Set(branch.map(x=>x.id)):new Set();showTree()};
+ function branchList(parent) {
+  const ul=el('ul','branches');
+  for(const n of parent.children) {
+   const on=n===current||current.id.startsWith(n.id+'.');
+   const li=el('li',on?'active':'');
+   const line=el('div','cause');
+   if(n.children.length) {
+    const b=button('twist',()=>{
+     if(folded.has(n.id))folded.delete(n.id);else folded.add(n.id);showTree(b.dataset.fold);
+    },icon('right'));
+    b.dataset.fold=n.id;
+    b.setAttribute('aria-expanded',String(!folded.has(n.id)));label(b,t('toggle')+' '+n.id);line.append(b);
+   }else line.append(el('span','dot'));
+   const content=el('span','');showText(content,n.message);
+   if (code(n)) content.append(el('small','tag',code(n)));
+   const item=button('node',()=>{current=n;showTree();showSide();document.querySelector('[data-node="'+n.id+'"]').focus({preventScroll:true})},content);
+   item.dataset.node=n.id;press(item,n===current);
+   if(n===current)item.append(icon('tick'));
+   line.append(item);li.append(line);
+   if(n.children.length&&!folded.has(n.id))li.append(branchList(n));
+   ul.append(li);
+  }
+  return ul;
+ }
+ const b=button('origin',()=>{current=root;showTree();showSide();$('tree').firstElementChild.focus({preventScroll:true})},icon('error'),code(root)||t('root'));
+ press(b,current===root);
+ $('tree').replaceChildren(b,branchList(root));
+ if(refocus)document.querySelector('[data-fold="'+refocus+'"]').focus({preventScroll:true});
+ $('treeHint').textContent=t(root.unknown?'plain':root.children.length?'hint':'single');
+}
+function showSide() {
+ const {path}=selected();
+ const anchor=path.filter(e=>e.file).at(-1)||root;
+ const refs=nodes(root).flatMap(n=>n.related);
+ $('refs').textContent=refs.length;
+ press($('relatedTab'),tab==='refs');press($('sourceTab'),tab==='source');
+ const viewer=$('viewer');viewer.replaceChildren();
+ if(tab==='source') {
+  const edit=button('plain',()=>editInput(true),icon('paste'));
+  label(edit,t(source?'update':'attach'));
+  viewer.append(el('div','filename',icon('file'),el('span','',anchor.file||t('noFile')),edit));
+  const rows=Cove.focus(report,current.id,5).excerpt;
+  if(rows.length) {
+   const block=el('div','sourceLines');block.id='code';block.tabIndex=0;
+   for(const line of rows) {
+    const active=line.line>=anchor.line && line.line<=(anchor.endLine??anchor.line);
+    const cell=el('code','');
+    if(active&&anchor.column) {
+     const start=line.line===anchor.line?anchor.column-1:0;
+     const len=anchor.endLine>line.line?line.text.length:
+       Math.max(1,anchor.endColumn?anchor.endColumn-1-start:anchor.length||1);
+     showText(cell,line.text.slice(0,start),true);
+     cell.append(el('mark','',line.text.slice(start,start+len)||' '));
+     showText(cell,line.text.slice(start+len),true);
+    } else showText(cell,line.text,true);
+    block.append(el('div','codeRow'+(active?' at':''),el('span','',String(line.line)),cell));
+   }
+   viewer.append(block);
+   if(anchor.column) viewer.append(el('div','position',t('line',{l:anchor.line,c:anchor.column})));
+   const m=block.querySelector('mark');
+   if(m && m.offsetLeft>block.clientWidth-60)block.scrollLeft=m.offsetLeft-90;
+  } else viewer.append(el('div','empty',t(source?'mismatch':'noSource'),button('',()=>editInput(true),t(source?'update':'attach'))));
+ } else {
+  if(!refs.length)viewer.append(el('p','empty',t('noRefs')));
+  refs.forEach(n=>viewer.append(el('div','ref',el('b','',site(n)||t('missing')),el('p','',code(n)+' '+n.message))));
+ }
+ $('steps').textContent=path.length===1?t('singleStep'):t('steps',{n:path.length});
+ const trail=$('trail');trail.replaceChildren();
+ path.forEach((n,i)=>{
+  const b=button('step',()=>{
+   current=nodes(root).find(x=>x.id===n.id);folded.clear();showTree();showSide();$('trail').children[i].focus();
+  },String(i+1));
+  label(b,n.message);press(b,i===path.length-1);trail.append(b);
+ });
+ $('selected').replaceChildren();showText($('selected'),current.message);
+}
+function render(){
+ showList();
+ $('where').replaceChildren(el('span','tag',code(root)||t('unknown')),el('span','',site(root)||t('missing')));
+ $('headline').textContent=root.message||code(root)||t('unknown');
+ showTree();showSide();
+}
+$('search').oninput=()=>{closed.clear();showList()};
+$('byFile').onclick=()=>{by='file';closed.clear();showList()};
+$('byCode').onclick=()=>{by='code';closed.clear();showList()};
+$('sourceTab').onclick=()=>{tab='source';showSide()};
+$('relatedTab').onclick=()=>{tab='refs';showSide()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('help').onclick=()=>$('guide').showModal();
+$('rawButton').onclick=()=>{$('rawText').value=report.raw;$('raw').showModal()};
+$('example').onclick=()=>{
+ if((!isExample || source?.text!==demoSource.text || source?.file!==demoSource.file)&&!confirm(t('replace')))return;
+ loadReport(Cove.parse(example,demoSource),demoSource,true);
+};
+function editInput(reuse=false) {
+ editing=reuse;lastError='';$('error').textContent='';
+ if(reuse) {
+  if(dirty && !confirm(t('draft')))return;
+  dirty=false;
+  draftRaw=report.raw;$('input').value=draftRaw;
+  draftSource=source?.text;$('sourceText').value=draftSource||'';$('fileName').value=source?.file||root.file||'';
+  $('sourceBox').open=true;
+ }else if(!dirty){
+  draftRaw=undefined;draftSource=undefined;
+  for(const id of ['input','sourceText','fileName'])$(id).value='';
+  $('sourceBox').open=false;
+ }
+ $('editor').showModal();
+ if(reuse)$('sourceText').focus();
+}
+let dirty=false;
+$('paste').onclick=()=>editInput();
+$('edit').onclick=()=>{$('raw').close();editInput(true)};
+$('input').oninput=()=>{draftRaw=undefined;dirty=true};
+$('sourceText').oninput=()=>{draftSource=undefined;dirty=true};
+$('fileName').oninput=()=>{dirty=true};
+$('chooseSource').onclick=()=>{
+ if(!$('sourceText').value||confirm(t('draft')))$('sourceFile').click();
+};
+$('choose').onclick=()=>{
+ if(!$('input').value||confirm(t('draft')))$('logFile').click();
+};
+function problem(k) {
+ lastError=Object.hasOwn(messages.en,k)?k:'invalid';
+ $('error').textContent=t(lastError);
+}
+function busy(flag) {
+ $('read').disabled=$('choose').disabled=$('chooseSource').disabled=flag;
+ $('read').textContent=t(flag?'busy':'read');
+ $('editor').setAttribute('aria-busy',String(flag));
+}
+for (const pick of [$('logFile'),$('sourceFile')]) pick.onchange=async()=>{
+ const f=pick.files[0];if(!f)return;
+ const codeFile=pick===$('sourceFile');
+ const target=codeFile?$('sourceText'):$('input');
+ pick.value='';busy(true);
+ try {
+  if(f.size>2097152)return problem('limit');
+  const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+  if(raw.length>(codeFile?524288:262144))return problem('limit');
+  if(!$('editor').open)return;
+  target.value=raw;target.dispatchEvent(new Event('input'));
+  if(codeFile){
+   draftSource=raw;
+   if(!$('fileName').value)$('fileName').value=f.name;
+  }else draftRaw=raw;
+  lastError='';$('error').textContent='';
+ } catch{problem('badFile')}finally{busy(false)}
+};
+$('read').onclick=async()=>{
+ const text=draftSource??$('sourceText').value,file=$('fileName').value;
+ if(text&&!file.trim())return problem('sourceError');
+ if(!text&&file&&!editing)return problem('sourceError');
+ const input=draftRaw??$('input').value;
+ const src=text?{file,text}:undefined;
+ lastError='';$('error').textContent='';busy(true);
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ try {
+  if(!$('editor').open)return;
+  const r=Cove.parse(input,src);
+  if((!isExample||source?.text!==demoSource.text||source?.file!==demoSource.file) && (report.raw!==r.raw||source?.text!==src?.text||source?.file!==src?.file)&&!confirm(t('replace')))return;
+  const keep=editing&&report.raw===r.raw?current.id:null;
+  loadReport(r,src,input===example);
+  if(keep) {
+   const n=r.roots[Number(keep.split('.')[0])-1];
+   choose(n,nodes(n).find(x=>x.id===keep)||n);
+  }
+  dirty=false;$('editor').close();$('headline').focus();
+ }catch(e){problem(e.message==='source'?'sourceError':e.message)}finally{busy(false)}
+};
+function output(){
+ const {path,excerpt}=selected();
+ const lines=[t('path')+' · '+(site(root)||t('missing')),''];
+ path.forEach((n,i)=>lines.push((i+1)+'. '+[code(n),i?site(n):'',n.message].filter(Boolean).join(' ')));
+ $('include').parentElement.hidden=!excerpt.length;
+ if(excerpt.length && $('include').checked){
+  lines.push('',t('around')+' · '+site(path.filter(n=>n.file).at(-1)));
+  const pad=String(excerpt.at(-1).line).length;
+  excerpt.forEach(n=>lines.push(String(n.line).padStart(pad)+' | '+n.text));
+ }
+ $('output').rows=Math.min(18,Math.max(8,lines.length+1));$('output').value=lines.join('\n');$('copyStatus').textContent='';
+}
+$('preview').onclick=()=>{output();$('export').showModal()};
+$('include').onchange=output;
+$('copy').onclick=async()=>{
+ const area=$('output');
+ try {await navigator.clipboard.writeText(area.value);$('copyStatus').textContent=t('copied')}
+ catch{area.focus();area.select();$('copyStatus').textContent=t('manual')}
+};
+function save(text,name){
+ const a=el('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+ a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+}
+$('save').onclick=()=>save($('output').value,'diagnostic-'+current.id+'.txt');
+$('saveRaw').onclick=()=>save(report.raw,'original.txt');
+setLanguage(language);
+loadReport(Cove.parse(example,demoSource),demoSource,true);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+const { chromium }=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs');
+const os=require('node:os');
+const {pathToFileURL}=require('node:url');
+const file=path.resolve(process.argv[2]||'LXSpotVetch.html');
+const channel=process.argv[3]||'msedge';
+const qa=process.env.LX_QA||os.tmpdir();
+async function run(){
+  assert.ok(fs.existsSync(file),'Build the offline reader first');
+  const url=pathToFileURL(file).href;
+  const profile=fs.mkdtempSync(path.join(qa,'spot-reader-'));
+  const ctx=await chromium.launchPersistentContext(profile,{headless:true,channel,
+    viewport:{width:1440,height:900},locale:'zh-CN',ignoreDefaultArgs:['--disable-extensions'],
+    args:['--enable-unsafe-extension-debugging','--disable-background-networking']});
+  try {
+    ctx.setDefaultTimeout(8000);
+    const page=ctx.pages()[0];
+    const requests=[], errors=[];
+    await ctx.route(/^https?:/,route=>{requests.push(route.request().url());return route.abort()});
+    page.on('pageerror',e=>errors.push(e.message));
+    const el=id=>page.locator('#'+id);
+    const click=id=>el(id).click();
+    const mode=state=>page.locator('body[data-state="'+state+'"]').waitFor();
+    const frames=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))));
+    const top=()=>page.locator('#feed [aria-pressed=true]').evaluate(n=>n.getBoundingClientRect().top);
+    const lang=()=>page.locator('html').getAttribute('lang');
+    const capture=async name=>{
+      if(process.env.LX_CAPTURE) await page.screenshot({path:path.join(qa,name+'.png')});
+    };
+    const audit=async()=>{
+      if(!process.env.AXE) return;
+      if(!await page.evaluate(()=>!!window.axe)) await page.addScriptTag({path:process.env.AXE});
+      const violations=await page.evaluate(async()=>(await axe.run(document)).violations.map(v=>[v.id,v.nodes.slice(0,3).map(n=>n.target)]));
+      assert.deepEqual(violations,[]);
+    };
+    await page.goto(url);
+    console.log(channel,ctx.browser().version());
+    assert.match(await page.title(),/LXSpotVetch/);
+    assert.equal(await lang(),'en');
+    await mode('held');
+    await frames();
+    assert.equal(await page.evaluate(()=>localStorage.length),0);
+    await capture('en');
+    await audit();
+    const y=await top();
+    await el('insert').focus();
+    await page.keyboard.press('Enter');
+    await click('insert');
+    await frames();
+    assert.equal(await el('count').innerText(),'2');
+    assert.ok(Math.abs(y-await top())<=2);
+    await click('grow');
+    await frames();
+    assert.ok(Math.abs(y-await top())<=2);
+    await click('zh');
+    await frames();
+    assert.equal(await lang(),'zh-CN');
+    assert.equal(await el('count').innerText(),'2');
+    await capture('zh');
+    await audit();
+    await click('jump');
+    await mode('visiting');
+    await click('insert');
+    await frames();
+    await click('back');
+    await frames();
+    assert.equal(await el('count').innerText(),'1','New arrivals during a visit stay pending');
+    await click('jump');
+    await click('back');
+    await mode('held');
+    await click('pause');
+    await mode('paused');
+    await click('resume');
+    await click('stop');
+    await mode('off');
+    await page.locator('#feed button').nth(2).focus();
+    await page.keyboard.press('Enter');
+    await mode('held');
+    await page.reload();
+    assert.equal(await lang(),'zh-CN');
+    await click('en');
+    await click('install');
+    assert.ok(await page.locator('dialog[open]').isVisible());
+    await audit();
+    await page.keyboard.press('Escape');
+    await click('paste');
+    await click('apply');
+    assert.ok((await el('error').innerText()).length);
+    await el('input').fill('a'.repeat(20001));
+    await click('apply');
+    assert.match(await el('error').innerText(),/20,000/);
+    await el('input').fill('A single line');
+    await click('apply');
+    await frames();
+    const shortTop=await top();
+    await click('insert');
+    await frames();
+    assert.ok(Math.abs(await top()-shortTop)<=2,'A single line must stay still');
+    await click('paste');
+    const raw='Test <script>throw 1</script>\n中文  data & text\nThird line\nLast';
+    await el('input').fill(raw);
+    await click('apply');
+    await frames();
+    assert.ok((await el('feed').innerText()).includes('Test <script>'));
+    assert.equal(await page.locator('#feed script').count(),0);
+    await click('insert');
+    await frames();
+    assert.equal(await el('count').innerText(),'1');
+    await click('zh');
+    assert.ok((await el('feed').textContent()).includes('中文  data & text'));
+    await click('sample');
+    await page.keyboard.press('Escape');
+    assert.ok((await el('feed').textContent()).includes('Third line'));
+    await click('sample');
+    await click('confirm');
+    await click('paste');
+    assert.equal(await el('input').inputValue(),raw);
+    await page.keyboard.press('Escape');
+    await click('en');
+    // Temporary no-permission test extension controls actual browser zoom in this profile only.
+    const dir=fs.mkdtempSync(path.join(qa,'spot-zoom-'));
+    fs.writeFileSync(path.join(dir,'manifest.json'),JSON.stringify({manifest_version:3,name:'Local zoom test',version:'1',background:{service_worker:'zoom.js'}}));
+    fs.writeFileSync(path.join(dir,'zoom.js'),'chrome.runtime.onInstalled.addListener(()=>{});');
+    const cdp=await ctx.browser().newBrowserCDPSession();
+    const {id}=await cdp.send('Extensions.loadUnpacked',{path:dir});
+    const isZoom=w=>w.url().includes(id);
+    const worker=ctx.serviceWorkers().find(isZoom)||await ctx.waitForEvent('serviceworker',isZoom);
+    await page.bringToFront();
+    for(const width of [1440,1280,960]){
+      await page.setViewportSize({width,height:900});
+      for(const zoom of [1,1.25,2]){
+        const actual=await worker.evaluate(async z=>{
+          const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
+          await chrome.tabs.setZoom(tab.id,z);
+          return chrome.tabs.getZoom(tab.id);
+        },zoom);
+        assert.ok(Math.abs(actual-zoom)<.01);
+        await frames();
+        for(const l of ['en','zh']){
+          await click(l);
+          await frames();
+          const layout=await page.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.querySelector('#feed').scrollWidth,document.querySelector('#feed').clientWidth]);
+          assert.ok(layout[0]>=layout[1]-1 && layout[2]<=layout[3]+1, JSON.stringify({width,zoom,l,layout}));
+          await click('insert');
+          await frames();
+          assert.ok(Number(await el('count').innerText())>0);
+        }
+        console.log('layout',width,zoom,await page.evaluate(()=>innerWidth));
+      }
+    }
+    await page.evaluate(()=>localStorage.setItem('LXSpotVetch.language','invalid'));
+    await page.reload();
+    assert.equal(await lang(),'en');
+    await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}}));
+    await page.reload();
+    await click('zh');
+    assert.equal(await lang(),'zh-CN');
+    await click('insert');
+    await frames();
+    assert.equal(await el('count').innerText(),'1');
+    await page.reload();
+    assert.equal(await lang(),'en');
+    assert.deepEqual(errors,[]);
+    assert.deepEqual(requests,[]);
+    console.log('PASS sample, keyboard, text, safe reset, recovery, languages, storage, zoom, offline',process.env.AXE?'with axe':'');
+  } finally { await ctx.close(); }
+}
+run().catch(e=>{console.error(e);process.exitCode=1});

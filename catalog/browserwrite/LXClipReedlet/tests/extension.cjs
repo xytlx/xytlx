@@ -1,0 +1,70 @@
+'use strict';
+const {open,shot,audit,save,base,assert,path,fs}=require('./harness.cjs');
+const {forbidden}=require('./fixture.cjs');
+(async()=>{
+  const folder=path.resolve(process.argv[2]);
+  assert.ok(fs.existsSync(path.join(folder,'manifest.json')),'Unpacked extension required');
+  const {ctx,finish}=await open(true);
+  try{
+    const target=ctx.pages()[0];
+    const client=await ctx.browser().newBrowserCDPSession();
+    const {id}=await client.send('Extensions.loadUnpacked',{path:folder});
+    const worker=ctx.serviceWorkers().find(w=>w.url().includes(id))||await ctx.waitForEvent('serviceworker',{predicate:w=>w.url().includes(id),timeout:20000});
+    assert.equal(await worker.evaluate(()=>chrome.action.onClicked.hasListeners()),true);
+    const prefix='chrome-extension://'+id+'/editor.html';
+    async function trigger(p) {
+      await p.bringToFront();
+      const dev=await ctx.newCDPSession(p);
+      const {targetInfo}=await dev.send('Target.getTargetInfo');
+      const tabs=await client.send('Target.getTargets',{filter:[{type:'tab'}]});
+      const tab=tabs.targetInfos.find(t=>t.url===targetInfo.url);
+      assert.ok(tab,'Synthetic tab must exist');
+      const next=ctx.waitForEvent('page',{timeout:20000});next.catch(()=>{});
+      await client.send('Extensions.triggerAction',{id,targetId:tab.targetId});
+      const edit=await next;
+      await edit.waitForURL(prefix+'**');
+      await edit.waitForSelector('body[data-ready]');
+      assert.match(await edit.title(),/LXClipReedlet/);
+      await dev.detach();
+      return edit;
+    }
+    await target.goto(base+'?session=fake');
+    const other=await ctx.newPage();await other.goto(base+'/other');
+    assert.ok(!ctx.pages().some(p=>p.url().startsWith(prefix)));
+    const page=await trigger(target);
+    const content=await page.inputValue('#md');
+    assert.match(content,/Reading a tidal clock/);
+    assert.match(content,/https:\/\/harbor.test\/gauge/);
+    assert.doesNotMatch(content,forbidden);
+    assert.doesNotMatch(await page.innerText('#article'),forbidden);
+    assert.equal(await page.getAttribute('html','lang'),'en');
+    await shot(page,'action');await audit(page);await save(page);
+    assert.deepEqual(await page.evaluate(async()=>Object.keys(await chrome.storage.session.get(null))),[]);
+    await page.click('#zh');
+    await target.evaluate(()=>{
+      const p=document.querySelector('article p');
+      const range=new Range();range.setStart(p.firstChild,6);range.setEnd(p.querySelector('strong').firstChild,5);
+      const s=getSelection();s.removeAllRanges();s.addRange(range);
+    });
+    const selected=await trigger(target);
+    const partial=await selected.inputValue('#md');
+    assert.match(partial,/a day, the harbor/);assert.match(partial,/brass/);
+    assert.doesNotMatch(partial,/Twice|marker|Along the quay|OTHERTAB/);
+    assert.equal(await selected.getAttribute('html','lang'),'zh-CN');
+    await selected.click('#en');
+    await page.waitForSelector('html[lang=en]');
+    const locked=await ctx.newPage();
+    await locked.goto('chrome://version/');
+    const error=await trigger(locked);
+    assert.equal(await error.inputValue('#md'),'');
+    assert.match(await error.innerText('#status'),/restricted|ordinary web page/i);
+    await other.goto(base+'/none');
+    const empty=await trigger(other);
+    assert.match(await empty.innerText('#status'),/select/i);
+    await other.goto(base+'/other');
+    const again=await trigger(other);
+    assert.match(await again.inputValue('#md'),/OTHERTAB/);
+    assert.doesNotMatch(await again.inputValue('#md'),/tidal/);
+    finish();
+  }finally{await ctx.close();}
+})().catch(e=>{console.error(e);process.exitCode=1});

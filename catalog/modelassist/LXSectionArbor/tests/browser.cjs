@@ -1,0 +1,184 @@
+'use strict';
+const {chromium}=require('playwright');
+const {pathToFileURL}=require('node:url');
+const path=require('node:path');
+const fs=require('node:fs');
+const assert=require('node:assert/strict');
+const {split}=require('../adapter/core.cjs');
+const file=path.resolve(process.argv[2] || 'LXSectionArbor.html');
+const channel=process.argv[3]||'msedge';
+const qa=process.env.ARBOR_SHOTS;
+const key='LXSectionArbor.lang';
+async function run(){
+  const browser=await chromium.launch({channel,headless:true});
+  console.log(channel,browser.version());
+  try{
+    const ctx=await browser.newContext({offline:true,locale:'zh-CN',viewport:{width:1440,height:900}});
+    const page=await ctx.newPage();
+    const errors=[],requests=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('request',r=>{if(/^https?:/.test(r.url())) requests.push(r.url())});
+    page.setDefaultTimeout(25000);
+    const el=s=>page.locator(s);
+    const click=s=>el(s).click();
+    const lang=async v=>assert.equal(await el('html').getAttribute('lang'),v);
+    const loaded=()=>el('article').first().waitFor();
+    const shot=async n=>{if(qa) await page.screenshot({path:path.join(qa,n+'.png'),animations:'disabled'})};
+    const audit=async label=>{
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),label+' overflow');
+      if(!process.env.ARBOR_AXE) return;
+      if(!await page.evaluate(()=>!!window.axe)) await page.evaluate(fs.readFileSync(process.env.ARBOR_AXE,'utf8'));
+      const bad=await page.evaluate(async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}})).violations.map(v=>[v.id,v.nodes.slice(0,4).map(n=>[n.target,n.failureSummary])]));
+      assert.deepEqual(bad,[],label+' '+JSON.stringify(bad));
+    };
+    await page.goto(pathToFileURL(file).href);
+    await lang('en');
+    await loaded();
+    assert.ok(await el('article').count()>=4);
+    assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),null);
+    await shot('en');
+    await audit('initial');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'feed');
+    await click('#outline button[data-index="2"]');
+    await el('article[data-index="2"] .locate').click();
+    await el('#origin mark').waitFor();
+    assert.ok((await el('#origin mark').textContent()).length>12);
+    await shot('action');
+    await audit('source');
+    await el('#zh').focus();
+    await page.keyboard.press('Enter');
+    await lang('zh-CN');
+    assert.equal(await el('#origin mark').isVisible(),true);
+    await click('#closeOrigin');
+    await click('#all');
+    await page.mouse.move(2,2);
+    await audit('zh');
+    await click('#paste');
+    const survey='# 林下样方记录\n\n沿溪流两岸布设三个样方。每次回访都使用同一组编号，保留原始记录和测量单位。\n\n## 北坡\n\n林冠较密，林下有零星光斑。清晨采样时叶面仍有露水，靠近步道的一侧土壤较干。\n\n### 复测\n\n- 核对样方边界和编号\n- 记录地表覆盖和冠层变化\n- 对照上次读数，标记需要回访的位置\n\n## 南坡\n\n林缘光照较强。保留空地处的参照点，下次调查时沿原路线返回。\n\n### 复测\n\n检查标记是否完整，分开记录自然倒木和近期落枝。';
+    await el('#draft').fill(survey);
+    await click('#apply');
+    await el('#unit').selectOption('bytes');
+    await el('#limit').fill('180');
+    await el('#limit').press('Enter');
+    await el('#export:enabled').waitFor();
+    await click('h1');
+    await page.mouse.move(2,2);
+    await shot('zh');
+    assert.equal(await el('#outline button').filter({hasText:'复测'}).count(),2);
+    await audit('Chinese input');
+    await page.reload();
+    await lang('zh-CN');
+    await click('#en');
+    await click('#paste');
+    await el('#draft').fill('');
+    await click('#apply');
+    assert.ok(await el('#error').isVisible());
+    const source='# Coast\n\n## Bay\nA <img src=x onerror=alert(1)> & 🌱\n## Bay\nCold';
+    await el('#draft').fill(source);
+    await click('#zh');
+    assert.equal(await el('#draft').inputValue(),source);
+    await click('#apply');
+    await el('article').first().getByText('Coast',{exact:false}).first().waitFor();
+    assert.equal(await el('article img').count(),0);
+    await el('#limit').fill('1');
+    await el('#limit').press('Enter');
+    await el('#status[role="alert"]').waitFor();
+    assert.ok(await el('#export').isDisabled());
+    await el('#overlap').fill('4');
+    await el('#limit').fill('24');
+    await el('#unit').selectOption('bytes');
+    await el('#limit').press('Enter');
+    await el('#export:enabled').waitFor();
+    await click('#en');
+    const download=async()=>{
+      const got=page.waitForEvent('download');
+      await click('#export');
+      const d=await got;
+      assert.match(d.suggestedFilename(),/\.jsonl$/);
+      return fs.readFileSync(await d.path(),'utf8').trimEnd().split('\n').map(s=>JSON.parse(s));
+    };
+    const compare=async data=>assert.deepEqual(await download(),split({...data,limit:24,unit:'bytes',overlap:4}).passages);
+    await compare({markdown:source});
+    await click('#sample');
+    await click('#cancelReplace');
+    await compare({markdown:source});
+    await click('#edit');
+    await el('#format').selectOption('sections');
+    await audit('editor');
+    await el('#draft').fill('{');
+    await click('#apply');
+    await el('#error').waitFor();
+    const sections=[{level:1,title:'Forest',text:'## literal\n🌲'},{level:2,title:'Soil',text:'Clay'}];
+    await el('#draft').fill(JSON.stringify(sections));
+    await click('#apply');
+    await compare({sections});
+    const upload=async(name,buffer)=>{
+      const event=page.waitForEvent('filechooser');
+      await click('#open');
+      await (await event).setFiles({name,mimeType:'text/plain',buffer});
+    };
+    await upload('broken.md',Buffer.from([255,255]));
+    await el('#status[role="alert"]').waitFor();
+    await compare({sections});
+    const markdown='\uFEFF# 题目\r\n~~~\r\n# hi\r\n~~~\r\n## 树\r\nabc';
+    await upload('tree'.repeat(40)+'.md',Buffer.from(markdown));
+    await click('#confirmReplace');
+    await compare({markdown});
+    await click('#edit');
+    await click('#apply');
+    await compare({markdown});
+    await click('#sample');
+    await click('#confirmReplace');
+    await loaded();
+    await click('#help');
+    await el('dialog[open]').waitFor();
+    await audit('guide');
+    await page.keyboard.press('Escape');
+    for(const w of [960,1280,1440]){
+      for(const z of [1,1.25,2]){
+        await page.setViewportSize({width:w,height:900});
+        await page.evaluate(z=>document.body.style.zoom=z,z);
+        for(const language of ['zh','en']){
+          await click('#'+language);
+          if(w===960 && z===2 && language==='en'){
+            await click('#toggle');
+            await el('#outline button').first().click();
+            await el('article').first().locator('.locate').click();
+            await el('#origin mark').waitFor();
+            await click('#closeOrigin');
+          }
+          await audit([w,z,language].join('/'));
+          for(const s of ['#en','#zh','#open','#paste','#export','#limit','#overlap']){
+            const r=await el(s).boundingBox();
+            assert.ok(r && r.x>=-1 && r.x+r.width<=w+1,s+' '+[w,z,language]);
+          }
+        }
+      }
+    }
+    await page.evaluate(k=>localStorage.setItem(k,'xx'),key);
+    await page.reload();
+    await lang('en');
+    await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));
+    await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('Storage unavailable')}}));
+    await page.reload();
+    await lang('en');
+    await click('#zh');
+    await lang('zh-CN');
+    await loaded();
+    await el('article .copy').first().click();
+    assert.ok((await el('#copyText').inputValue()).startsWith('# Redwood'));
+    await click('#done');
+    await click('#edit');
+    await el('#draft').fill('retain after cancellation');
+    await click('#cancel');
+    await click('#cancelReplace');
+    assert.equal(await el('#draft').inputValue(),'retain after cancellation');
+    assert.ok((await el('body').ariaSnapshot()).includes('LXSectionArbor'));
+    assert.deepEqual(errors,[]);
+    assert.deepEqual(requests,[]);
+    console.log('PASS offline, source, export, settings, replacement, errors, file, keyboard, language, layout',process.env.ARBOR_AXE?'and axe':'');
+  }finally{await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1});

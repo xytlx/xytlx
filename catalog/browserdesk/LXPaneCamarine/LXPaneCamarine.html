@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>LXPaneCamarine</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#172f41;--quiet:#486272;--rule:#d7e2e6;--sea:#086675;--ratio:50%;--type:19px;--gutter:clamp(18px,3.3vw,68px);font:15px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#edf3f5;caret-color:var(--sea)}
+body{margin:0;min-height:470px;height:100dvh;display:flex;flex-direction:column}
+button,textarea{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:8px;padding:10px 14px;font-size:14px;font-weight:600;line-height:20px;cursor:pointer;background:transparent}
+button:hover{background:#e6f0f3;color:#12485c}
+button:disabled{opacity:.48;cursor:default}
+button svg,li svg,#divider svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
+:focus-visible{outline:3px solid #0769ac;outline-offset:2px}
+::selection{background:#b6e6eb;color:#092b3d}
+header,.brand,.links,.languages,.bar,.stats,footer,.controls,.actions,.scale{display:flex;align-items:center}
+header{padding:16px var(--gutter);background:#fff;border-bottom:1px solid var(--rule);gap:10px;justify-content:space-between;flex-wrap:wrap}
+.brand{gap:12px}
+.brand svg{width:38px;height:38px}
+h1{font-size:21px;letter-spacing:-.65px;margin:0}
+.brand span{margin-left:6px;border-left:1px solid #c3d2d8;padding-left:17px;color:var(--quiet);font-size:14px}
+.links,.actions{gap:8px;flex-wrap:wrap}
+.languages{gap:3px;background:#edf3f5;border-radius:9px;padding:3px;margin-left:13px}
+.languages button{padding:7px 12px;font-size:13px}
+.languages [aria-pressed=true]{background:white;box-shadow:0 2px 5px #19344921;color:#075b69}
+#guide{border:1px solid #b6cbd1}
+main{margin:clamp(16px,3.7vh,48px) var(--gutter) 0;flex:1;min-height:210px;display:grid;grid-template-columns:minmax(0,calc(var(--ratio) - 17px)) 34px minmax(0,1fr)}
+article{--accent:#086675;--wash:#dbf2f4;--fill:#118092;min-width:0;background:white;box-shadow:0 4px 18px #14384b10,0 1px 3px #14384b1f;border-radius:15px;display:flex;flex-direction:column;min-height:0;overflow:hidden;container-type:inline-size}
+#page1{--accent:#944414;--wash:#ffeadb;--fill:#ce6424}
+.bar{padding:14px 20px;gap:12px;min-height:66px;border-bottom:1px solid var(--rule)}
+.mark{font-size:16px;font-weight:700;border-radius:8px;color:var(--accent);background:var(--wash);width:32px;line-height:32px;text-align:center;flex:none}
+.bar h2{font-size:16px;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600}
+.sample{color:var(--quiet);font-size:12px;border:1px solid #d1dfe3;border-radius:5px;padding:2px 7px;flex:none}
+.edit{margin-left:auto;white-space:nowrap;background:var(--wash);color:var(--accent);padding:8px 13px}
+.edit:hover{color:white;background:var(--accent)}
+.edit svg{width:16px}
+.save{padding:8px;color:var(--quiet)}
+.read{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#b1c6ce transparent;overscroll-behavior:contain;overflow-wrap:anywhere}
+.read:focus-visible{outline-offset:-4px}
+.art{display:block;width:100%;height:clamp(105px,26cqw,215px);object-fit:cover}
+.prose,.plain{max-width:74ch;margin:auto;padding:clamp(18px,6cqw,62px) clamp(16px,7.1cqw,82px) 56px;font:var(--type)/1.7 Georgia,"Songti SC",SimSun,serif;color:#263b49}
+.plain{white-space:pre-wrap;tab-size:4}
+.prose h3{font-size:clamp(1.38em,5.7cqw,2.3em);line-height:1.16;color:var(--ink);letter-spacing:-.035em;margin:0 0 .52em;text-wrap:balance}
+.prose h4{font:650 1.03em/1.4 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--accent);margin:1.55em 0 .42em}
+.prose p{margin:0 0 1em}
+:lang(zh-CN) .prose,:lang(zh-CN) .plain{line-height:1.9}
+:lang(zh-CN) .prose h3{letter-spacing:.01em}
+.stats{border-top:1px solid var(--rule);padding:12px 23px;gap:18px;font-size:13px;color:var(--quiet);font-variant-numeric:tabular-nums}
+.meter{flex:1;height:4px;border-radius:3px;background:var(--wash);overflow:hidden}
+.meter div{height:100%;background:var(--fill)}
+.stats span:last-child{width:4ch;text-align:right;color:var(--accent);font-weight:600}
+#divider{display:grid;place-items:center;cursor:col-resize;touch-action:none;position:relative;user-select:none}
+#divider:before{content:"";position:absolute;height:91%;width:1px;background:#b9cbd2}
+#divider span{position:relative;display:grid;place-items:center;background:#234459;color:white;border-radius:20px;width:25px;height:54px}
+#divider:hover span,#divider:focus-visible span{background:#047884}
+#divider svg{width:22px;height:25px}
+footer{padding:clamp(14px,2.7vh,30px) 8px;justify-content:center}
+.controls{background:#163549;padding:7px;gap:4px;border-radius:15px;box-shadow:0 7px 18px #12324921;color:#f4f9fc;justify-content:center;flex-wrap:wrap}
+.controls button:hover{background:#355567;color:white}
+#sync[aria-pressed=true]{background:#b4edf0;color:#123d48}
+#sync[aria-pressed=true]:hover{background:#d3faf9}
+.scale{border-inline:1px solid #496374;margin-inline:3px;padding-inline:4px}
+.scale button{padding-inline:10px}
+.scale span{font-size:14px;min-width:45px;text-align:center;font-variant-numeric:tabular-nums}
+dialog{border:0;border-radius:16px;padding:28px;width:min(570px,94vw);color:inherit;box-shadow:0 16px 66px #153b5144}
+dialog::backdrop{background:#102e4399}
+dialog h2{font-size:23px;margin:0}
+dialog p{color:var(--quiet);margin:12px 0}
+textarea{display:block;width:100%;resize:vertical;min-height:90px;height:min(32dvh,310px);padding:13px;border:1px solid #89a5b3;border-radius:9px}
+.actions{justify-content:flex-end;margin-top:15px}
+#load{margin-right:auto;background:#edf3f5}
+.primary{background:var(--sea);color:#fff;padding-inline:20px}
+.primary:hover{color:white;background:#084950}
+#issue{color:#9b3316}
+ol{padding:0;list-style:none}
+li{display:flex;gap:16px;border-top:1px solid #e0eaed;padding:13px 0;overflow-wrap:anywhere}
+li svg{color:var(--sea);width:28px;height:28px}
+li div div{font-size:14px;color:var(--quiet);margin-top:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+@container (max-width:500px){.bar{gap:7px;padding:10px;min-height:56px}.sample{display:none}.bar h2{font-size:14px}.edit{padding:8px}.stats{padding:9px 12px;gap:8px}}
+@container (max-width:360px){.edit span,.meter{display:none}.stats{justify-content:space-between;flex-wrap:wrap}.bar{gap:3px}.mark{font-size:13px;width:24px;line-height:26px}.bar button{padding:6px}}
+@container (max-width:205px){.mark{display:none}.bar{flex-wrap:wrap}.bar h2{flex-basis:100%}.edit{margin-left:0}.prose,.plain{padding-inline:10px}}
+@media(max-width:1000px){.brand span{display:none}header{padding:11px var(--gutter)}.links button{padding:7px}.languages{margin-left:0}}
+@media(max-width:780px){.links{gap:4px}.links button{font-size:12px}.controls button{padding:7px}footer{padding:9px 8px}header{justify-content:center}}
+@media(max-height:590px){header{padding-block:7px}main{margin-top:10px}footer{padding:8px}.bar{padding-block:7px;min-height:46px}.stats{padding-block:6px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s,color .15s}dialog[open]{animation:enter .18s ease-out}@keyframes enter{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="28" fill="#102f43"/>
+<path fill="#63d5dd" d="M16 25Q38 21 58 33V108Q37 96 16 100Z"/>
+<path fill="#ffa969" d="M112 25Q90 21 70 33V108Q91 96 112 100Z"/>
+<path fill="#f6fbfd" d="M16 65L39 50 58 68V84L39 66 16 81ZM70 68L89 50 112 65V81L89 66 70 84Z"/>
+</svg>
+<h1>LXPaneCamarine</h1><span data-t="offline"></span></div>
+<div class="links">
+<button id="sample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 0-4-2-9 0ZM12 6v14"/></svg><span data-t="sample"></span></button>
+<button id="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3ZM3 9h18M7 6.5h.4M10 6.5h.4M12 9v11"/></svg><span data-t="guide"></span></button>
+<div class="languages"><button lang="en" id="en">English</button><button lang="zh-CN" id="zh">简体中文</button></div>
+</div>
+</header>
+<main>
+<article id="page0">
+<div class="bar"><span class="mark">A</span>
+<h2 id="title0"></h2><span id="sample0" class="sample" data-t="demo"></span>
+<button class="edit" id="edit0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4a3 3 0 0 1 4 4L8 20l-5 1ZM14 6l4 4M13 20h8"/></svg><span data-t="edit"></span></button>
+<button class="save" id="save0" data-label="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button></div>
+<div id="read0" class="read" role="region" tabindex="0" aria-labelledby="title0"></div>
+<div class="stats"><span id="count0"></span><div class="meter"><div id="progress0"></div></div><span id="percent0"></span></div>
+</article>
+
+<div id="divider" role="separator" aria-orientation="vertical" tabindex="0" aria-valuemin="32" aria-valuemax="68" aria-valuenow="50" data-label="divider"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></span></div>
+<article id="page1">
+<div class="bar"><span class="mark">B</span>
+<h2 id="title1"></h2><span id="sample1" class="sample" data-t="demo"></span>
+<button class="edit" id="edit1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 16 4a3 3 0 0 1 4 4L8 20l-5 1ZM14 6l4 4M13 20h8"/></svg><span data-t="edit"></span></button>
+<button class="save" id="save1" data-label="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></button></div>
+<div id="read1" class="read" role="region" tabindex="0" aria-labelledby="title1"></div>
+<div class="stats"><span id="count1"></span><div class="meter"><div id="progress1"></div></div><span id="percent1"></span></div>
+</article>
+
+</main>
+<footer>
+<div class="controls">
+<button id="sync" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg><span data-t="sync"></span></button>
+<button id="swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg><span data-t="swap"></span></button>
+<div class="scale"><button id="smaller" data-label="smaller"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span id="size"></span><button id="larger" data-label="larger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button></div>
+<button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg><span data-t="reset"></span></button>
+</div>
+</footer>
+<dialog id="editor" aria-labelledby="editTitle">
+<h2 id="editTitle"></h2>
+<p data-t="advice"></p>
+<textarea id="draft" spellcheck="false" data-label="draft" dir="auto"></textarea>
+<input type="file" accept=".txt,.md,text/plain,text/markdown" id="file" hidden>
+<p id="issue" role="alert"></p>
+<div class="actions"><button id="load"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5ZM14 3v6h5M8 13h8M8 17h5"/></svg><span data-t="file"></span></button>
+<button id="cancel" data-t="cancel"></button><button class="primary" id="apply" data-t="apply"></button></div>
+</dialog>
+<dialog id="install" aria-labelledby="helpTitle">
+<h2 id="helpTitle" data-t="guide"></h2>
+<p data-t="intro"></p>
+<ol>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5ZM14 3v6h5M8 13h8M8 17h5"/></svg><div><b data-t="unpack"></b><div>LXPaneCamarine-Extension.zip</div></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3ZM3 9h18M7 6.5h.4M10 6.5h.4M12 9v11"/></svg><div><b data-t="extensions"></b><div>chrome://extensions &nbsp; · &nbsp; edge://extensions</div></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h6l3 3h7a2 2 0 0 1 2 2v10H2ZM2 11h20"/></svg><div><b data-t="developer"></b><div data-t="manifest"></div></div></li>
+<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h8v14H2ZM14 5h8v14h-8Z"/></svg><div><b data-t="activate"></b><div data-t="pair"></div></div></li>
+</ol>
+<p data-t="session"></p>
+<div class="actions"><button id="done" class="primary" data-t="done"></button></div>
+</dialog>
+<div role="status" id="notice" class="sr"></div>
+<script>'use strict';
+const Pane = (() => {
+  function link(value) {
+    if (typeof value !== 'string' || value.length > 8192) return null;
+    const raw = value.trim();
+    if (!/^https?:\/\/[^/?#]/i.test(raw) || /[\\\s\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/u.test(raw)
+        || raw.split('/')[2].includes('@')) return null;
+    try {
+      const u = new URL(raw);
+      return u.host && !u.username && !u.password ? u : null;
+    } catch { return null; }
+  }
+  function eligible(w, t) {
+    return !!(w && t && !w.incognito && !t.incognito && w.type === 'normal'
+      && ['normal','maximized'].includes(w.state) && w.id === t.windowId
+      && t.active && !t.pendingUrl && link(t.url));
+  }
+  function bounds({left, top, width, height}) { return {left, top, width, height}; }
+  function layout(area, percent) {
+    if (!area || !Number.isInteger(percent) || percent < 40 || percent > 60) return null;
+    const r = bounds(area);
+    if (!Object.values(r).every(Number.isSafeInteger) || r.width < 840 || r.height < 420) return null;
+    const split = Math.max(420, Math.min(r.width - 420, Math.round(r.width * percent / 100)));
+    return {left:{...r,width:split},right:{...r,left:r.left+split,width:r.width-split}};
+  }
+  function same(a, b) {
+    return !!a && !!b && Object.keys(bounds(a)).every(k => a[k] === b[k]);
+  }
+  function guard(pair,w,t) {
+    if (!w || !t || w.id !== pair.leftId || t.id !== pair.tabId || t.windowId !== w.id
+      || w.incognito || t.incognito || w.type !== 'normal') return 'gone';
+    return w.state === 'normal' && same(pair.expected,w) ? 'ready' : 'changed';
+  }
+  function progress(offset,total,visible) {
+    return total <= visible ? 0 : Math.max(0, Math.min(1, offset / (total-visible)));
+  }
+  const language = value => value === 'zh-CN' ? value : 'en';
+  return {link, eligible, bounds, layout, same, guard, progress, language};
+})();
+if (typeof module !== 'undefined') module.exports = Pane;
+
+'use strict';
+// The two sample readings and the landscape prints are fictional.
+const stories=[
+[
+  ['Field journal','A morning at North Point',
+   'At first light the water was the color of slate. We walked out along the old harbor wall, counting the iron rings until we reached the one with a loop of blue rope.',
+   'The first crossing',
+   'At six the ferry slipped away from the stone steps. For a moment its wake drew two fine lines across the bay. Then the lines met the incoming swell, and the surface broke into little squares of light.',
+   'We put a sheet of tracing paper over the map and marked the end of the wall. The lighthouse seemed much closer from here than it had from the station. Its red roof showed just above a fold in the hills.',
+   'A moving shoreline',
+   'By the time we returned, the beach below the wall was almost gone. The flat rock where we had left our lunch bag was now a small island. A gull stood on its highest point, looking down at the water.',
+   'Mara made a second pencil line on the tracing paper. Between the two lines she wrote the times of our visits. The distance was only a few steps at the wall and nearly the length of the pier at the creek.',
+   'In the keeper’s room',
+   'The keeper had drawn the bay on the back of an envelope. He left out the roads, the warehouses and even the light. Instead he marked a pale seam in the water and three places where the current turned.',
+   'We folded the envelope into the journal. Walking home, we could see the blue rope from the road. The iron ring itself had disappeared.'],
+  ['海岸手记','北岬的清晨',
+   '天刚亮，海水还是青灰色的。我们沿着旧港的石堤往外走，一路数着嵌在石头里的铁环，直到看见系着蓝绳的那一枚。',
+   '第一班渡船',
+   '六点，渡船从石阶旁悄悄驶离。船尾的浪在海湾里划出两道细线。细线遇上涌来的波浪，水面碎成了一格一格的亮光。',
+   '我们把描图纸铺在地图上，标出石堤尽头的位置。从这里望去，灯塔比从车站看近得多，红色塔顶刚好从山脊的凹处露出来。',
+   '移动的岸线',
+   '等我们回来，堤下的沙滩几乎消失了。先前放午餐袋的那块平石变成了一座小岛。一只海鸥站在最高处，低头看水。',
+   '玛拉在描图纸上又画了一条铅笔线，在两条线之间写下两次到访的时间。石堤边两条线只隔几步，到了小溪入海的地方，却几乎隔着一整座码头的距离。',
+   '守塔人的小屋',
+   '守塔人在信封背面画下海湾。他略去公路、仓库，连灯塔也没画，只标出水面上一道浅色的接缝，以及水流拐弯的三个位置。',
+   '我们把信封折起来夹进日记。回家的路上，仍能从公路看见那段蓝绳，铁环却已经没入水中。']
+],
+[
+  ['Coastal atlas','The shape of the inlet',
+   'North Point shelters a narrow harbor between two ridges. From the eastern shore, the long stone wall and the ferry landing appear to form a single straight line.',
+   'Two ways to read the map',
+   'Start with the blue line that runs from the light to the old station. It follows the edge of the water at the time of the morning survey. The broken orange line records a second walk later that day.',
+   'The two paths converge at the harbor wall. Farther south, where a shallow shelf extends from the mouth of the creek, the same paths enclose a broad crescent of sand.',
+   'Fixed points',
+   'Look for a small circle on the outer face of the wall. It marks the last iron ring above the steps. The crew used that ring to align their sketches before transferring either shoreline to the chart.',
+   'The ferry landing is a less reliable guide. The wooden platform floats, turning slightly about its inner hinge as the water rises. Its position on this page belongs to the earlier survey.',
+   'A note in the margin',
+   'A pencil sketch on the reverse of the original sheet shows three short arrows and a dotted line. The keeper drew them from memory after watching the ferry cross the inlet.',
+   'The arrows were left off the printed chart. In this edition the sketch sits beside the two walks, a reminder that a map can hold several different moments in the same small space.'],
+  ['海岸图集','海湾的轮廓',
+   '北岬在两道山脊之间围出一处狭长的港湾。从东岸望去，长长的石堤和渡船码头仿佛连成了一条直线。',
+   '地图的两种读法',
+   '先看从灯塔延伸到老车站的蓝线。这条线沿着清晨测绘时的水边绘制。橙色虚线则记录了当天稍晚沿岸行走的另一条路线。',
+   '两条路线在港口的石堤处靠拢。再往南，小溪入海口伸出一片平缓的浅滩，两条线在这里围出一弯宽阔的月牙形沙地。',
+   '固定的参照物',
+   '留意石堤外侧的一个小圆圈。它标记的是石阶上方最后一枚铁环。测绘队先借这枚铁环对齐两张草图，再把两道岸线转绘到海图上。',
+   '渡船码头就没有那么可靠了。木平台浮在水面上，水位升高时会绕着内侧的铰链轻轻转动。本页绘出的是清晨测绘时的位置。',
+   '页边的铅笔画',
+   '原图背面有一幅铅笔速写，画着三支短箭头和一道虚线。守塔人看完渡船穿过海湾，凭记忆画下了这些记号。',
+   '印制海图时没有收录这些箭头。这一版把速写放在两次步行记录旁边，让读者在同一小块地方看见几个不同的时刻。']
+]];
+function seascape(warm){
+  const [sky,mist,far,mid,water,near,ink,light]=warm
+    ? ['#ffbf8a','#ffedcc','#ed9768','#cd6042','#ffab65','#9d483b','#4d3540','#fff6dc']
+    : ['#8fd4de','#def2e9','#76b7c3','#3b8797','#4ca7b1','#165976','#123b52','#fff7db'];
+  const sun=warm?284:465;
+  let waves='',trees='';
+  for(let i=0;i<104;i++){
+    const x=(i*157)%900,y=151+(i*29)%85;
+    waves+='<path d="M'+x+' '+y+'h'+(7+(i*17)%57)+'" opacity="'+(0.2+(i%4)*0.12)+'" stroke="'+(i%3?mist:near)+'" stroke-width="'+(1+i%2)+'"/>';
+  }
+  for(let i=0;i<30;i++){
+    const x=(i*53)%202, y=150+Math.round(x*.08),h=(i*41)%55+37;
+    trees+='<path d="M'+x+' '+y+'l13 -'+h+' 13 '+h+'Z"/>';
+  }
+  return '<svg class="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+    '<rect width="900" height="240" fill="'+sky+'"/><circle cx="'+sun+'" cy="95" r="54" fill="'+light+'"/>'+
+    '<path fill="'+mist+'" opacity=".8" d="M0 61h210l-48-5H0M638 37h262V24l-162 4-24 5ZM501 77h220l-52-4-15-5h-74l-16 4ZM240 104h221l-62-5h-80l-13 2Z"/>'+
+    '<g transform="'+(warm?'translate(900 0) scale(-1 1)':'translate(0 0)')+'">'+
+    '<path fill="'+far+'" d="M0 110 120 62 216 95 259 89 320 108 381 100 451 122 536 108 610 65 645 75 700 50 798 83 900 41V170H0Z"/>'+
+    '<path fill="'+mid+'" d="M0 64 87 70 197 126 243 124 285 117 391 138 426 151 620 148 674 117 720 111 828 77 900 78V170H0Z"/>'+
+    '<path fill="'+water+'" d="M0 146H900V240H0Z"/>'+waves+
+    '<path fill="'+near+'" d="M900 98 852 106 824 127 757 135 711 148 615 152 624 157 900 165ZM0 84 113 132 207 134 258 149 341 154 367 168 0 182Z"/>'+
+    '<path fill="'+light+'" opacity=".8" d="M417 153h102l-41 4h-35ZM465 162h29l-17 4h-44ZM410 176h101l-58 3ZM446 182h64l-41 3h-37ZM356 206h143l-95 4ZM460 218h74l-56 3Z"/>'+
+    (warm?'<g transform="translate(385 94)"><path d="M-42 82H51L40 91H-26Z" fill="'+ink+'"/><path d="M0 0v83" stroke="'+ink+'" stroke-width="3"/><path fill="'+light+'" d="M-4 6V75H-41ZM4 23V75H40Z"/></g>':
+    '<g transform="translate(235 25)"><path fill="'+ink+'" d="M-22 32H22V37H-22ZM-16 13H16V32H-16Z"/><path fill="#df6032" d="M-21 13 0 0 21 13ZM-16 37H16L23 136H-23Z"/><path fill="'+light+'" d="M-11 18H11V29H-11ZM-17 38H17L19 66H-19ZM-20 89H20L24 136H-24Z"/><path fill="'+ink+'" d="M-4 102h8v12h-8ZM-3 48h6v8h-6ZM-73 116l20-17 24 17v24h-44Z"/><path fill="'+mist+'" d="M-68 117h37v16h-37Z"/></g>')+
+    '<g fill="'+ink+'">'+trees+'<path d="M0 124 112 138 171 153 220 149 251 152 274 163 301 165 333 191 229 194 189 207 217 211 265 240H0ZM900 174 854 168 826 184 801 186 771 201 704 213 664 240H900Z"/></g>'+
+    '<path fill="'+near+'" d="M0 160 76 156 132 175 56 170ZM174 168l69-10 41 17-43-5-22 11ZM815 196l35-17 50 4v19l-39-13ZM301 207l19-10 38 11Z"/>'+
+    '<path d="M370 48q10-2 16 7 3-10 14-12m-51 26q7-2 12 5 4-9 11-8m36-36q6-2 12 5 3-8 10-9" fill="none" stroke="'+ink+'" stroke-width="3" stroke-linecap="round"/></g></svg>';
+}
+if(typeof module!=='undefined')module.exports={stories,seascape};
+
+'use strict';
+const messages={
+  offline:['Offline reader','离线对读'],sample:['Load sample','载入示例'],guide:['Browser extension','浏览器扩展'],
+  demo:['Sample','示例'],edit:['Add text','放入文本'],modify:['Edit text','编辑文本'],save:['Save as a text file','保存为文本文件'],
+  sync:['Sync scroll','同步滚动'],swap:['Swap sides','左右互换'],reset:['Reset layout','复原布局'],
+  smaller:['Decrease text size','缩小文字'],larger:['Increase text size','放大文字'],
+  divider:['Left page width. Drag or use arrow keys.','左页宽度。可拖动或使用方向键。'],
+  advice:['Paste text or open a UTF-8 .txt or .md file up to 1 MiB. Text stays in this tab. Save a copy before closing.','粘贴文本，或打开不超过 1 MiB 的 UTF-8 编码 .txt 或 .md 文件。内容仅保留在此标签页，关闭前请保存。'],
+  draft:['Text to read','要阅读的文本'],file:['Open file','打开文件'],apply:['Use text','放入此页'],cancel:['Cancel','取消'],
+  empty:['Add some text first.','请先输入文本。'],big:['Choose a file up to 1 MiB or paste up to 500,000 characters.','请选择不超过 1 MiB 的文件，或粘贴不超过 50 万个字符。'],
+  invalid:['Choose a UTF-8 text file (.txt or .md).','请选择 UTF-8 编码的文本文件（.txt 或 .md）。'],
+  reading:['Reading file…','正在读取文件…'],discard:['Discard your unsaved edits?','放弃尚未保存的修改？'],
+  replace:['Replace your text with the sample pair? Save a copy first if you need it.','确定用两篇示例替换当前文本？如需保留，请先保存。'],
+  replaceDraft:['Replace the draft with this file?','用文件内容替换当前草稿？'],
+  label:['Pasted text','粘贴的文本'],count:['{n} characters','{n} 个字符'],
+  intro:['Use the extension for live sites. This offline reader only compares text.','阅读真实网页请使用扩展。离线对读页只处理文本。'],
+  unpack:['Extract the extension ZIP and keep the folder.','解压扩展压缩包，并保留解压后的文件夹。'],
+  extensions:['Open the extensions page in Chrome or Edge.','在 Chrome 或 Edge 中打开扩展管理页。'],
+  developer:['Turn on Developer mode and choose Load unpacked.','打开开发者模式，选择“加载已解压的扩展程序”。'],
+  manifest:['Select the folder containing manifest.json.','选择包含 manifest.json 的文件夹。'],
+  activate:['Open a regular web page and click LXPaneCamarine.','在普通网页上点击 LXPaneCamarine 图标。'],
+  pair:['Paste an HTTP(S) link, check its domain and choose a split. Open both windows.','粘贴 HTTP(S) 链接，核对域名，选择比例后并排打开。'],
+  session:['These are independent windows. Use the extension again before restarting the browser to restore the first window. The second stays open.','两窗相互独立。请在重启浏览器前再次打开扩展，复原第一个窗口。第二个窗口会保留。'],
+  done:['Got it','知道了'],loaded:['Text ready','文本已载入'],layout:['Layout reset','布局已复原'],swapped:['Pages swapped','左右页已互换']
+};
+const $=id=>document.getElementById(id);
+const key='LXPaneCamarine.language';
+let lang='en', documents=[{sample:0},{sample:1}], font=19, width=50, linked=true, last=0;
+let editing, original, pendingName, ticket=0;
+try{lang=Pane.language(localStorage.getItem(key));}catch{}
+const t=k=>messages[k][lang==='en'?0:1];
+const reader=i=>$('read'+i);
+const side=i=>i?'B':'A';
+const content=d=>stories[d.sample][lang==='en'?0:1];
+const title=d=>d.sample!=null?content(d)[0]:d.name||t('label');
+const textOf=d=>d.sample!=null?content(d).slice(1).join('\n\n'):d.text;
+const pc=i=>{const e=reader(i);return Pane.progress(e.scrollTop,e.scrollHeight,e.clientHeight);};
+const skip=[null,null];
+function stats(i){
+  const n=Math.round(pc(i)*100)+'%';
+  $('percent'+i).textContent=n;
+  $('progress'+i).style.width=n;
+}
+function position(i,fraction){
+  const e=reader(i);
+  e.scrollTop=fraction*Math.max(0,e.scrollHeight-e.clientHeight);
+  skip[i]=e.scrollTop;
+  stats(i);
+}
+function preserve(action){
+  const progress=[pc(0),pc(1)];
+  action();
+  progress.forEach((v,i)=>position(i,v));
+}
+function paint(i){
+  const d=documents[i],sample=d.sample!=null,e=reader(i);
+  $('title'+i).textContent=title(d);
+  $('title'+i).title=title(d);
+  $('sample'+i).hidden=!sample;
+  $('edit'+i).querySelector('span').textContent=t(sample?'edit':'modify');
+  for(const id of ['edit','save']){
+    const label=(id==='save'?t('save'):t(sample?'edit':'modify'))+' · '+side(i);
+    $(id+i).setAttribute('aria-label',label);
+    $(id+i).title=label;
+  }
+  e.replaceChildren();
+  if(sample){
+    // Only internally generated scenery is parsed as markup.
+    e.insertAdjacentHTML('beforeend',seascape(d.sample===1));
+    const article=document.createElement('div');
+    article.className='prose';
+    content(d).slice(1).forEach((line,index)=>{
+      const tag=document.createElement(index===0?'h3':index%3===2?'h4':'p');
+      tag.textContent=line;
+      article.append(tag);
+    });
+    e.append(article);
+  }else{
+    const body=document.createElement('div');
+    body.className='plain';
+    body.dir='auto';
+    body.textContent=d.text;
+    e.append(body);
+  }
+  $('count'+i).textContent=t('count').replace('{n}',Array.from(textOf(d)).length.toLocaleString(lang));
+  stats(i);
+}
+function locale(value,persist){
+  preserve(()=>{
+    lang=Pane.language(value);
+    document.documentElement.lang=lang;
+    document.title='LXPaneCamarine · '+t('offline');
+    $('en').setAttribute('aria-pressed',lang==='en');
+    $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+    document.querySelectorAll('[data-t]').forEach(b=>b.textContent=t(b.dataset.t));
+    document.querySelectorAll('[data-label]').forEach(b=>{
+      b.title=t(b.dataset.label);
+      b.setAttribute('aria-label',b.title);
+    });
+    paint(0);paint(1);
+  });
+  if(persist)try{localStorage.setItem(key,lang);}catch{}
+}
+function setWidth(n){
+  width=Math.max(32,Math.min(68,Math.round(n)));
+  document.documentElement.style.setProperty('--ratio',width+'%');
+  $('divider').setAttribute('aria-valuenow',width);
+  $('divider').setAttribute('aria-valuetext',width+'% / '+(100-width)+'%');
+}
+function setFont(n){
+  font=Math.max(15,Math.min(n,29));
+  document.documentElement.style.setProperty('--type',font+'px');
+  $('size').textContent=font+' px';
+  $('smaller').disabled=font===15;
+  $('larger').disabled=font===29;
+}
+const divider=$('divider');
+divider.onpointerdown=e=>{if(e.button===0)divider.setPointerCapture(e.pointerId);};
+divider.onpointermove=e=>{
+  if(!divider.hasPointerCapture(e.pointerId))return;
+  const box=divider.parentElement.getBoundingClientRect();
+  preserve(()=>setWidth(100*(e.clientX-box.x)/box.width));
+};
+divider.onkeydown=e=>{
+  const n={ArrowLeft:width-2,ArrowRight:width+2,Home:32,End:68,Enter:50}[e.key];
+  if(n!==undefined){e.preventDefault();preserve(()=>setWidth(n));}
+};
+divider.ondblclick=()=>preserve(()=>setWidth(50));
+$('en').onclick=()=>locale('en',true);
+$('zh').onclick=()=>locale('zh-CN',true);
+window.addEventListener('storage',e=>{if(e.key===key)locale(e.newValue,false);});
+$('smaller').onclick=()=>preserve(()=>setFont(font-2));
+$('larger').onclick=()=>preserve(()=>setFont(font+2));
+$('reset').onclick=()=>{
+  preserve(()=>{setWidth(50);setFont(19);});
+  $('notice').textContent=t('layout');
+};
+$('sync').onclick=()=>{
+  linked=!linked;
+  $('sync').setAttribute('aria-pressed',linked);
+  if(linked)position(1-last,pc(last));
+};
+$('swap').onclick=()=>{
+  const positions=[pc(1),pc(0)];
+  documents.reverse();last=1-last;
+  paint(0);paint(1);
+  positions.forEach((v,i)=>position(i,v));
+  $('notice').textContent=t('swapped');
+};
+$('sample').onclick=()=>{
+  if(documents.some(d=>d.sample==null) && !confirm(t('replace')))return;
+  documents=[{sample:0},{sample:1}];
+  for(const i of [0,1]){paint(i);position(i,0);}
+};
+$('guide').onclick=()=>$('install').showModal();
+$('done').onclick=()=>$('install').close();
+const draft=$('draft'),editor=$('editor');
+function finished(){
+  ticket++;
+  editor.close();
+  draft.value='';
+  $('file').value='';
+}
+function cancel(){
+  if(draft.value===original || confirm(t('discard')))finished();
+}
+editor.oncancel=e=>{e.preventDefault();cancel();};
+$('cancel').onclick=cancel;
+$('apply').onclick=()=>{
+  if(!draft.value.trim()){$('issue').textContent=t('empty');return;}
+  if(draft.value.length>500000){$('issue').textContent=t('big');return;}
+  documents[editing]={text:draft.value,name:pendingName};
+  finished();
+  paint(editing);position(editing,0);
+  last=editing;
+  if(linked)position(1-editing,0);
+  $('notice').textContent=t('loaded');
+};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const file=$('file').files[0];
+  $('file').value='';
+  if(!file)return;
+  if(file.size>1048576){$('issue').textContent=t('big');return;}
+  if(!/\.(md|txt)$/i.test(file.name)){$('issue').textContent=t('invalid');return;}
+  if(draft.value.trim() && !confirm(t('replaceDraft')))return;
+  const current=++ticket;
+  $('issue').textContent=t('reading');
+  $('load').disabled=$('apply').disabled=draft.disabled=true;
+  try{
+    const value=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    if(current!==ticket)return;
+    if(value.includes('\0'))throw Error();
+    if(value.length>500000){$('issue').textContent=t('big');return;}
+    draft.value=value;
+    pendingName=file.name;
+    $('issue').textContent=t('loaded');
+  }catch{if(current===ticket)$('issue').textContent=t('invalid');}
+  finally{if(current===ticket)$('load').disabled=$('apply').disabled=draft.disabled=false;}
+};
+draft.oninput=()=>{$('issue').textContent='';};
+for(const i of [0,1]){
+  const e=reader(i);
+  e.onscroll=()=>{
+    stats(i);
+    if(skip[i]===e.scrollTop){skip[i]=null;return;}
+    skip[i]=null;
+    last=i;
+    if(linked)position(1-i,pc(i));
+  };
+  $('edit'+i).onclick=()=>{
+    editing=i;
+    const d=documents[i];
+    pendingName=d.name;
+    original=draft.value=d.text||'';
+    $('editTitle').textContent=side(i)+' · '+t(d.sample!=null?'edit':'modify');
+    $('issue').textContent='';
+    $('load').disabled=$('apply').disabled=draft.disabled=false;
+    editor.showModal();draft.focus();
+  };
+  $('save'+i).onclick=()=>{
+    const url=URL.createObjectURL(new Blob([textOf(documents[i])],{type:'text/plain;charset=utf-8'}));
+    const a=document.createElement('a');
+    a.href=url;a.download='LXPaneCamarine-'+side(i)+'.txt';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  };
+}
+window.onbeforeunload=e=>{
+  if(documents.some(d=>d.sample==null) || (editor.open && draft.value!==original)){
+    e.preventDefault();e.returnValue=true;
+  }
+};
+window.addEventListener('resize',()=>{
+  stats(0);stats(1);
+  if(linked)position(1-last,pc(last));
+});
+setFont(font);setWidth(width);locale(lang,false);
+</script></body></html>

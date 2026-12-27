@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXEscapeKyanite</title>
+<link rel="icon" href="@@FAVICON@@">
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="wrap header">
+  <div class="brand">@@ICON@@LXEscapeKyanite</div>
+  <div class="tools">
+    <span class="local"><i data-i="lock"></i><span data-t="local"></span></span>
+    <button id="guide" class="bare"><i data-i="help"></i><span data-t="guide"></span></button>
+    <div class="langs"><button lang="en" id="en">English</button><button lang="zh-CN" id="zh">简体中文</button></div>
+  </div>
+</div></header>
+<main class="wrap" aria-busy="false">
+  <div class="title">
+    <svg class="facet" aria-hidden="true" viewBox="0 0 580 120" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="mist" x2="0.9" y2=".5"><stop stop-color="#0875c0" stop-opacity="0"/><stop offset=".55" stop-color="#248bd6" stop-opacity=".3"/><stop offset="1" stop-color="#30d5ed" stop-opacity="0"/></linearGradient>
+        <linearGradient id="beam" x2=".25" y2="1"><stop stop-color="#78efff" stop-opacity=".54"/><stop offset=".8" stop-color="#1166c7" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g fill="url(#mist)">
+        <path d="M4 120 214 0H320L82 120ZM242 120 385 0H565L367 120Z"/>
+        <path d="M110 120 302 0H344L208 120ZM340 120 403 0H502L380 120Z"/>
+        <path d="M0 120 288 0 201 82ZM290 120 383 47 419 31 430 42 383 120Z"/>
+        <path d="M122 120 287 62 381 0H248Z"/>
+      </g>
+      <g fill="url(#beam)" opacity=".5">
+        <path d="M97 120 303 0H330ZM204 120 370 0H381Z"/>
+        <path d="M235 120 391 0H405L358 48ZM321 120 482 0H510Z"/>
+        <path d="M55 120 238 0H245ZM395 120 521 0H530Z"/>
+      </g>
+      <path d="M36 120 254 0M214 120 370 0M258 120 400 0M378 120 513 0M242 92 421 0" stroke="url(#beam)" stroke-width=".9"/>
+    </svg>
+    <div><h1 data-t="title"></h1><p data-t="intro"></p></div>
+    <div class="tools">
+      <div class="picker"><i data-i="box"></i><span data-t="examples"></span><i data-i="down"></i>
+        <select id="examples" data-label="examples">
+          <option value="" disabled data-t="examples"></option>
+          <option value="line" data-t="line"></option><option value="unicode" data-t="unicode"></option>
+          <option value="hangul" data-t="hangul"></option><option value="path" data-t="folder"></option>
+          <option value="invalid" data-t="invalid"></option>
+        </select>
+      </div>
+      <button id="undo" disabled><i data-i="undo"></i><span data-t="undo"></span></button>
+      <button id="save" class="primary"><i data-i="save"></i><span data-t="save"></span></button>
+    </div>
+  </div>
+  <div class="layout">
+    <section class="panel source">
+      <div class="bar"><h2><i data-i="braces"></i><label for="source" data-t="input"></label></h2>
+        <span id="sample" data-t="sample"></span>
+        <button id="clear" class="bare small"><i data-i="clear"></i><span data-t="clear"></span></button>
+      </div>
+      <div class="editor">
+        <pre id="gutter" aria-hidden="true"></pre>
+        <pre id="paint" aria-hidden="true"></pre>
+        <textarea id="source" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" data-placeholder="paste"></textarea>
+      </div>
+      <div class="sourceStatus"><span id="valid" role="status"></span><span id="length"></span></div>
+      <div id="error" role="alert" hidden></div>
+      <div class="treeTitle"><h2><i data-i="tree"></i><span data-t="strings"></span></h2><span id="total"></span></div>
+      <div id="tree"></div>
+    </section>
+    <section class="panel inspection">
+      <div class="bar"><h2><i data-i="layers"></i><span data-t="comparison"></span></h2>
+        <code id="path" tabindex="0"></code>
+      </div>
+      <div id="empty" hidden></div>
+      <div id="results">
+        <div class="readings">
+          <div class="reading"><span data-t="raw"></span><code id="raw" tabindex="0"></code></div>
+          <div class="reading"><span data-t="decoded"></span><code id="decoded" tabindex="0"></code></div>
+          <div class="reading">
+            <label for="expected" data-t="expected"></label>
+            <textarea id="expected" rows="1" spellcheck="false" autocomplete="off" data-placeholder="target"></textarea>
+          </div>
+          <div id="expectError" role="alert" hidden></div>
+        </div>
+        <div class="map">
+          <div class="legend"><h2><i data-i="ruler"></i><span data-t="map"></span></h2>
+            <span id="counter" role="status"></span>
+            <div class="switches">
+              <button class="small" id="prev" data-label="prev"><i data-i="left"></i></button>
+              <button class="small" id="next" data-label="next"><i data-i="right"></i></button>
+            </div>
+          </div>
+          <div class="rail">
+            <div class="rowNames"><span data-t="decoded"></span><span data-t="expected"></span></div>
+            <div id="track" role="group" data-label="map"></div>
+          </div>
+          <div id="meta"><div id="details"></div>
+            <button id="locate" class="small"><i data-i="locate"></i><span id="position"></span></button>
+          </div>
+          <div id="mode" hidden data-t="fallback"></div>
+        </div>
+        <div class="repair" id="repair">
+          <div class="fixRow">
+            <div class="hintIcon"><i data-i="wand"></i></div>
+            <div class="hintText"><strong id="hint"></strong><p id="hintBody"></p></div>
+            <select id="options" data-label="choose"></select>
+            <button id="review"><span data-t="review"></span><i data-i="right"></i></button>
+          </div>
+          <div id="proposal" hidden>
+            <div class="proposalText"><code id="before"></code><i data-i="arrow"></i><code id="after"></code></div>
+            <div class="confirmRow"><p data-t="caution"></p><button id="cancel" data-t="cancel"></button><button class="primary" id="confirm" data-t="confirm"></button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer><span id="status" role="status"></span><span class="tips"><kbd>Alt</kbd> + <kbd>←</kbd> <kbd>→</kbd> <span data-t="jump"></span></span></footer>
+</main>
+<dialog id="protect" aria-labelledby="protectTitle">
+  <h2 id="protectTitle" data-t="protect"></h2>
+  <p data-t="protectBody"></p>
+  <div class="tools"><button id="keep" autofocus data-t="keep"></button><button id="discard" data-t="discard"></button></div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+  <h2 id="helpTitle" data-t="guide"></h2>
+  <p data-t="step1"></p><p data-t="step2"></p><p data-t="step3"></p><p data-t="limits"></p><p data-t="keys"></p>
+  <button class="primary" id="close" data-t="close"></button>
+</dialog>
+<script>@@SCRIPT@@</script>
+</body></html>

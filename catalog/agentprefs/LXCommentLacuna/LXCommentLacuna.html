@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXCommentLacuna</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iIzc5MjgzYyIvPgogIDxwYXRoIGQ9Ik0xMyAxMmgyOGwxMCAxMHYyNEgyOUwxNyA1NXYtOWgtNHoiIGZpbGw9IiNmZmY2ZGYiLz4KICA8cGF0aCBkPSJNNDEgMTJ2MTFoMTAiIGZpbGw9IiNkY2E5YTMiLz4KICA8cGF0aCBkPSJNMjggMjNsLTYgMTRtMTctMTQtNiAxNCIgc3Ryb2tlPSIjNzkyODNjIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K">
+<style>*{box-sizing:border-box}
+:root{
+  --wine:#802d42;--deep:#612033;--rose:#f7e5e6;--text:#292729;--muted:#67625f;
+  --line:#dcd5c9;--sheet:#fffdf8;--ink:#23262c;--hair:#ffffff27;
+  --mono:Consolas,"SFMono-Regular",Menlo,"Microsoft YaHei",monospace;
+  --serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;
+  --code:15px;--leading:22px;--pad:clamp(20px,3.2vw,64px);
+}
+body{margin:0;color:var(--text);font:15px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+  background-color:#f4f1e9;
+  background-image:linear-gradient(#77542c08 1px,transparent 1px),linear-gradient(90deg,#77542c08 1px,transparent 1px);
+  background-size:18px 18px}
+h1,h2,pre{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{background:transparent;min-height:38px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;justify-content:center;
+  padding:0 13px;font-size:14px;font-weight:600;border:1px solid transparent;border-radius:7px;line-height:1.25}
+button:hover:enabled{background:#e8e2d9}
+button:disabled{opacity:.53;cursor:default}
+button:active:enabled{transform:translateY(1px)}
+button.primary{color:white;background:var(--wine);padding:0 18px;min-height:42px}
+button.primary:hover:enabled,#saveJson:hover:enabled{background:var(--deep);color:white}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #166f86;outline-offset:2px}
+.ink :focus-visible,aside :focus-visible{outline-color:#ffd28e}
+::selection{background:#ecc9ad;color:#3b2024}
+[data-i]{display:inline-flex;align-items:center;gap:8px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+header,.filebar,.tools,.title,.langs,h1,.bar,.actions,.editHead,footer,.meta,aside h2{display:flex;align-items:center}
+header{background:var(--sheet);border-bottom:1px solid var(--line);padding:0 var(--pad);min-height:76px;gap:20px}
+h1{font:600 26px/1 var(--serif);letter-spacing:-.035em;gap:12px}
+h1 i{color:var(--wine);margin-right:2px}
+h1 svg{width:41px;height:41px}
+.descriptor{border-left:1px solid var(--line);padding-left:20px;color:var(--muted);font-size:14px}
+.tools{gap:6px;margin-left:auto;flex-wrap:wrap}
+header .tools{gap:18px}
+.private{color:#3a6656;font-size:14px;font-weight:600}
+.langs{background:#f2efe8;border:1px solid var(--line);border-radius:8px;padding:3px}
+.langs button{font-size:13px;padding:0 12px;min-height:31px;color:#615b58;border-radius:5px}
+.langs [aria-pressed=true]{background:var(--sheet);color:var(--wine);box-shadow:0 1px 3px #40292426}
+main{max-width:1840px;margin:auto;padding:0 var(--pad)}
+.filebar{min-height:89px;gap:14px;justify-content:space-between}
+.title{min-width:0;gap:12px}
+.title svg.i{color:var(--wine);width:23px;height:23px}
+.title h2{font:600 27px/1.2 var(--serif);letter-spacing:-.025em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tag{color:var(--wine);background:#f5e3df;border:1px solid #dfbbb7;font-weight:600;border-radius:5px;padding:2px 8px;font-size:12px;white-space:nowrap}
+#tag:empty{display:none}
+.filebar .tools{flex:none}
+#open{margin-left:9px}
+#work{--side:clamp(234px,19.6vw,305px);display:grid;grid-template-columns:var(--side) minmax(0,1fr);
+ grid-template-rows:minmax(450px,1fr) auto;min-height:600px;height:calc(100vh - 231px);
+ box-shadow:0 9px 30px #36211713,0 2px 5px #3621170e;border-radius:13px;overflow:hidden;background:var(--sheet)}
+aside{background:linear-gradient(155deg,#7d2b40,#601f33 96%);color:#fff9f0;grid-row:1/3;display:flex;flex-direction:column;min-height:0}
+aside h2{padding:23px 21px 18px;justify-content:space-between;font-size:18px;font-weight:600}
+aside h2 svg.i{width:21px;height:21px}
+#count{font:14px var(--mono);color:#fce7d7;border:1px solid #ffffff4d;padding:2px 7px;border-radius:5px}
+.search{margin:0 16px 13px;position:relative}
+.search svg{position:absolute;left:12px;pointer-events:none;color:#e6c5cb}
+.search input{width:100%;min-width:0;padding:0 8px 0 38px;background:#41121f52;border:1px solid #ffffff55;border-radius:7px;height:40px;color:white;font-size:14px;color-scheme:dark}
+.search input::placeholder{color:#f0d5d9}
+#paths{padding:0 12px 14px;overflow:auto;scrollbar-width:thin;scrollbar-color:#bf828e transparent;flex:1}
+#paths p{padding:0 10px;font-size:14px}
+.group{color:#ffdbc0;display:flex;align-items:center;gap:8px;padding:12px 9px 5px;font:600 15px var(--mono)}
+.group svg.i{width:15px}
+#paths button{justify-content:flex-start;text-align:left;width:100%;height:40px;gap:11px;padding:0 12px;font:15px var(--mono);color:#fff5f3}
+#paths button.child{padding-left:31px}
+#paths button:hover{background:#ffffff1c}
+#paths button[aria-pressed=true]{color:#642036;background:#fff0dd;font-weight:700}
+#paths button b{font:14px var(--mono);color:#f6c4ca;min-width:18px;text-align:center}
+#paths button[aria-pressed=true] b{color:var(--wine)}
+#paths button svg.i{width:15px;margin-left:auto}
+.crop{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hint{font-size:13px;line-height:1.5;color:#fbe3df;margin:0 20px;padding:17px 0 20px;border-top:1px solid #ffffff35;gap:10px}
+#proof{--division:52%;min-height:0;min-width:0;display:grid;grid-template-columns:minmax(0,calc(var(--division) - 6px)) 12px minmax(0,1fr)}
+.sheet{display:grid;min-width:0;min-height:0;grid-template-rows:auto minmax(0,1fr) auto}
+.ink{background:var(--ink);color:#f8f4ef;color-scheme:dark;--line:var(--hair)}
+.bar{justify-content:space-between;gap:6px;padding:0 18px;min-height:63px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar h2,.editHead h2{font-size:17px;letter-spacing:-.012em;font-weight:650}
+.bar h2 svg.i,.editHead h2 svg.i{color:var(--wine);width:21px;height:21px}
+.ink h2 svg.i{color:#efb49a}
+.actions{gap:7px}
+.actions button{font-size:13px;min-height:35px;padding:0 11px;gap:6px}
+.actions button:first-child{padding:0;width:35px}
+.actions button:last-child{border-color:#b9a9a5}
+.ink .actions button:last-child{border-color:#ffffff5e}
+.ink .actions button:hover:enabled{background:#ffffff15}
+#saveJson{background:#f6e6e6;border-color:#e3bfbe;color:#70243a}
+#divider{background:#e5ded4;cursor:col-resize;display:grid;place-items:center;touch-action:none;z-index:1}
+#divider b{height:42px;width:4px;border-inline:1px solid #8b7366}
+#divider:is(:hover,:focus-visible){background:#d3b7ab;outline-offset:-3px}
+.editor{display:flex;min-height:0;position:relative}
+.gutter,.area pre,.area textarea{font:var(--code)/var(--leading) var(--mono);tab-size:2;padding:18px 0;border:0;white-space:pre;letter-spacing:0;font-variant-ligatures:none;overflow:hidden}
+.gutter{width:3.2em;text-align:right;user-select:none;flex:none;color:#776f69;padding-right:12px;border-right:1px solid #66543c18;font-size:13px}
+.ink .gutter{color:#afb0b4;border-color:#ffffff14}
+.area{position:relative;flex:1;min-width:0}
+.area pre,.area textarea{position:absolute;inset:0;padding-inline:15px;width:100%;height:100%;margin:0}
+.area pre{pointer-events:none;scrollbar-width:thin}
+.area textarea{background:transparent;resize:none;overflow:auto;color:transparent;caret-color:#1a1a1a;scrollbar-width:thin}
+.ink textarea{caret-color:white}
+.area textarea:focus-visible{outline-offset:-3px;outline-width:2px}
+.area textarea::placeholder{color:#ded8d1;white-space:normal}
+.paper textarea::placeholder{color:#6c625b}
+.ink textarea::selection{background:#f1d2a6;color:#202125}
+.area textarea.plain{color:inherit}
+.area .key{color:#81324b}
+.area .str{color:#166253}
+.area .num{color:#83501c}
+.area .bool{color:#624696}
+.ink .key{color:#ffcfac}
+.ink .str{color:#a5dbc4}
+.ink .num{color:#ffe09a}
+.ink .bool{color:#d1bcff}
+.ink .comment{color:#aab1bc;font-style:italic}
+.area mark{color:inherit;background:#f4d7b1;outline:2px solid #d8af80;border-radius:2px}
+.ink mark{background:#634733;outline-color:#b9855a}
+.meta{justify-content:space-between;padding:0 18px;min-height:43px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);gap:5px}
+.ink .meta{color:#d4d5db}
+.meta svg.i{width:16px;height:16px}
+#valid{color:#266752;display:inline-flex;align-items:center;gap:7px;font-weight:600}
+#valid.bad{color:var(--wine)}
+.edit{padding:13px 24px 24px;border-top:1px solid var(--line);min-width:0;background:#fcfaf4}
+.editHead{gap:15px;margin-bottom:9px}
+#location{font:13px var(--mono);color:var(--muted)}
+#undo{margin-left:auto;color:var(--wine);font-size:13px}
+.fields{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:18px;align-items:end}
+.fields label{font-size:13px;color:#514b47;font-weight:600;min-width:0}
+.fields input{width:100%;margin-top:7px;padding:0 13px;height:42px;border:1px solid #b6aca1;border-radius:6px;background:white;color:var(--text);font:15px var(--mono)}
+.fields input[aria-invalid=true]{border-color:var(--wine);background:#fff3f0}
+footer{padding:15px 0 22px;color:var(--muted);font-size:14px;gap:12px}
+#notice{display:flex;align-items:center;gap:9px;overflow-wrap:anywhere;white-space:pre-wrap}
+#notice.success{color:#195c46;font-weight:600}
+#notice.error{color:#8b2035;font-weight:600}
+.version{font:12px var(--mono);margin-left:auto;white-space:nowrap}
+#locate{color:var(--wine);text-decoration:underline;white-space:nowrap}
+dialog{width:min(525px,90vw);border:0;background:var(--sheet);color:var(--text);border-radius:12px;padding:30px;line-height:1.6}
+dialog::backdrop{background:#17131780}
+dialog h2{font:600 25px var(--serif)}
+@media(max-width:1180px){
+ :root{--pad:18px;--code:14px;--leading:22px}
+ #work{--side:217px}
+ .bar{padding:0 11px}
+ .bar h2{font-size:15px}
+ .area pre,.area textarea{padding-inline:10px}
+ .gutter{width:2.4em;padding-right:8px}
+ .actions{gap:3px}
+ .actions button{padding:0 7px}
+ .edit{padding-inline:16px}
+}
+@media(max-width:1030px){
+ .descriptor,.private,.version{display:none}
+ .bar{padding-block:8px}
+ .fields{gap:10px}
+ .meta{padding:0 9px}
+}
+@media(max-width:920px){
+ #work{display:flex;flex-direction:column;height:auto}
+ aside{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+ .search{margin:10px}
+ #paths{grid-column:1/-1;display:flex;flex-wrap:wrap;max-height:125px}
+ #paths button,#paths button.child{width:auto;max-width:100%;padding:0 12px}
+ .hint,.group{display:none}
+ #proof{min-height:440px}
+ .sheet{height:480px}
+ .filebar,header{flex-wrap:wrap;padding-block:12px}
+ .fields{grid-template-columns:1fr 1fr}
+ #apply{grid-column:1/-1}
+}
+@media(max-width:720px){
+ #proof{display:block}
+ #divider{display:none}
+ .sheet{height:380px}
+ .fields{display:flex;flex-direction:column;align-items:stretch}
+ .filebar .tools,header .tools{flex:1 1 100%;gap:3px}
+ aside{display:flex}
+ .search{margin-top:0}
+ .editHead,footer{flex-wrap:wrap}
+}
+@media(forced-colors:active){
+ .area pre{display:none}
+ .area textarea{color:CanvasText;caret-color:CanvasText}
+ [aria-pressed=true]{outline:2px solid Highlight}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#79283c"/>
+  <path d="M13 12h28l10 10v24H29L17 55v-9h-4z" fill="#fff6df"/>
+  <path d="M41 12v11h10" fill="#dca9a3"/>
+  <path d="M28 23l-6 14m17-14-6 14" stroke="#79283c" stroke-width="5" stroke-linecap="round"/>
+</svg>
+<span><i>LX</i>CommentLacuna</span></h1>
+  <span class="descriptor" data-t="descriptor"></span>
+  <div class="tools">
+    <span class="private" data-i="shield" data-t="local"></span>
+    <button id="help" data-i="help" data-t="help"></button>
+    <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</header>
+<main>
+  <div class="filebar">
+    <div class="title"><span data-i="doc"></span><h2 id="filename"></h2><span id="tag"></span></div>
+    <div class="tools">
+      <input hidden type="file" id="file" accept=".json,.jsonc,.txt,application/json,text/plain">
+      <button id="sample" data-i="sample" data-t="sample"></button>
+      <button id="clear" data-i="clear" data-t="clear"></button>
+      <button id="open" class="primary" data-i="folder" data-t="open"></button>
+    </div>
+  </div>
+  <div id="work">
+    <aside aria-labelledby="navTitle">
+      <h2><span id="navTitle" data-i="tree" data-t="paths"></span><span id="count"></span></h2>
+      <div class="search" data-i="search"><input type="search" id="filter" data-label="filter" autocomplete="off" spellcheck="false"></div>
+      <div id="paths"></div>
+      <div class="hint" data-i="target" data-t="pick"></div>
+    </aside>
+    <div id="proof">
+      <section class="sheet ink" aria-labelledby="from">
+        <div class="bar">
+          <h2 id="from" data-i="pen" data-t="source"></h2>
+          <div class="actions">
+            <button id="copySource" data-i="copy" data-label="copySource"></button>
+            <button id="saveSource" data-i="down" data-t="saveSource"></button>
+          </div>
+        </div>
+        <div class="editor">
+          <pre class="gutter" id="nums" aria-hidden="true"></pre>
+          <div class="area">
+            <pre id="tint" aria-hidden="true"></pre>
+            <textarea id="source" wrap="off" autocomplete="off" autocapitalize="off" spellcheck="false" data-label="raw" aria-describedby="notice"></textarea>
+          </div>
+        </div>
+        <div class="meta"><span id="comments" data-i="note"></span><span id="eol"></span></div>
+      </section>
+      <div id="divider" role="separator" tabindex="0" aria-orientation="vertical" aria-valuemin="32" aria-valuemax="68" aria-valuenow="52" data-label="resize"><b></b></div>
+      <section class="sheet paper" aria-labelledby="to">
+        <div class="bar">
+          <h2 id="to" data-i="code" data-t="result"></h2>
+          <div class="actions">
+            <button id="copyJson" data-i="copy" data-label="copyJson"></button>
+            <button id="saveJson" data-i="down" data-t="saveJson"></button>
+          </div>
+        </div>
+        <div class="editor">
+          <pre class="gutter" id="numsOut" aria-hidden="true"></pre>
+          <div class="area">
+            <pre id="tintOut" aria-hidden="true"></pre>
+            <textarea id="result" wrap="off" readonly spellcheck="false" data-label="strict"></textarea>
+          </div>
+        </div>
+        <div class="meta"><span id="valid"></span><span id="size"></span></div>
+      </section>
+    </div>
+    <section class="edit" aria-labelledby="editTitle">
+      <div class="editHead"><h2 id="editTitle" data-i="sliders" data-t="edit"></h2>
+        <span id="location"></span>
+        <button id="undo" data-i="undo" data-t="undo"></button>
+      </div>
+      <div class="fields">
+        <label><span data-t="path"></span><input id="path" dir="ltr" autocomplete="off" spellcheck="false" placeholder="$.agent.timeout"></label>
+        <label><span data-t="replacement"></span><input id="replacement" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="notice"></label>
+        <button class="primary" id="apply" data-i="check" data-t="apply"></button>
+      </div>
+    </section>
+  </div>
+  <footer><div id="notice" role="status"></div><button id="locate" data-t="locate" hidden></button><span class="version">LXCommentLacuna &nbsp; 0.1.0</span></footer>
+</main>
+<dialog aria-labelledby="guide"><h2 id="guide" data-t="guide"></h2><p data-t="how"></p><p data-t="syntax"></p><p data-t="privacy"></p><p data-t="limits"></p><button id="close" class="primary" data-t="close"></button></dialog>
+<script>'use strict';
+// Shared verbatim by the browser and stdio service. All offsets count UTF-16 units.
+const Lacuna = (() => {
+  const MAX = 262144;
+  const identifier = /^[A-Za-z_$][A-Za-z0-9_$-]*$/;
+  const suffix = key => identifier.test(key) ? '.' + key : '[' + JSON.stringify(key) + ']';
+  const problem = (code, fields) => Object.assign(new Error(code), {code}, fields);
+  const broken = /[\uD800-\uDFFF]/u;
+
+  function parse(text) {
+    let pos = 0, count = 0, comments = 0, json = '';
+    const leaves = [];
+    function fail(code, offset = pos) {
+      const lines = text.slice(0,offset).split(/\r\n?|\n/);
+      throw problem(code,{offset,line:lines.length,column:lines.at(-1).length+1});
+    }
+    if (typeof text !== 'string' || text.length > MAX) throw problem('limit',{offset:0,line:1,column:1});
+    const bad = text.search(broken);
+    if (bad !== -1) fail('unicode',bad);
+    if (text[0] === '\uFEFF') pos++;
+    const space = /[ \r\n\t]+/y;
+    function skip() {
+      while (true) {
+        space.lastIndex = pos;
+        if (space.test(text)) pos = space.lastIndex;
+        if (text[pos] !== '/') return;
+        const next = text[pos+1];
+        if (next === '/') {
+          pos += 2;
+          while (pos < text.length && text[pos] !== '\r' && text[pos] !== '\n') pos++;
+        } else if (next === '*') {
+          const end = text.indexOf('*/',pos+2);
+          if (end < 0) fail('comment');
+          pos = end+2;
+        } else fail('comment');
+        comments++;
+      }
+    }
+    function quoted() {
+      const start = pos++;
+      while (pos < text.length) {
+        const ch = text[pos++];
+        if (ch === '\\') pos++;
+        if (ch !== '"') continue;
+        let decoded;
+        try { decoded = JSON.parse(text.slice(start,pos)); }
+        catch { fail('string',start); }
+        if (broken.test(decoded)) fail('unicode',start);
+        return decoded;
+      }
+      fail('string',start);
+    }
+    const atom = /true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?/y;
+    function value(path, depth) {
+      if (++count > 10000 || depth > 64 || path.length > 4096) fail('limit');
+      const start = pos, out = json.length, first = text[pos];
+      const object = first === '{';
+      if (!object && first !== '[') {
+        if (first === '"') quoted();
+        else {
+          atom.lastIndex = pos;
+          const match = atom.exec(text);
+          if (!match) fail('value');
+          if (/^[-0-9]/.test(first) && !Number.isFinite(Number(match[0]))) fail('number');
+          pos = atom.lastIndex;
+        }
+        const raw = text.slice(start,pos);
+        leaves.push({path,raw,start,end:pos,out});
+        json += raw;
+        return;
+      }
+      const close = object ? '}' : ']';
+      const seen = new Set();
+      json += text[pos++];
+      skip();
+      let index = 0;
+      while (text[pos] !== close) {
+        if (index) json += ',';
+        json += '\n'+'  '.repeat(depth+1);
+        let child;
+        if (object) {
+          if (text[pos] !== '"') fail('key');
+          const at = pos;
+          const name = quoted();
+          if (seen.has(name)) fail('duplicate',at);
+          seen.add(name);
+          child = path + suffix(name);
+          json += text.slice(at,pos)+': ';
+          skip();
+          if (text[pos] !== ':') fail('colon');
+          pos++;
+          skip();
+        } else child = path+'['+index+']';
+        value(child,depth+1);
+        index++;
+        skip();
+        if (text[pos] === close) break;
+        if (text[pos] !== ',') fail('comma');
+        pos++;
+        skip();
+      }
+      if (index) json += '\n'+'  '.repeat(depth);
+      json += text[pos++];
+    }
+    skip();
+    value('$',0);
+    skip();
+    if (pos !== text.length) fail('extra');
+    return {json,leaves,comments};
+  }
+
+  // Normalize a restricted path grammar without evaluating property expressions.
+  function normalize(path) {
+    if (typeof path !== 'string' || !path || path.length > 4096) throw problem('path');
+    if (!path.startsWith('$')) path = path.startsWith('[') ? '$'+path : '$.'+path;
+    const part = /\.[A-Za-z_$][A-Za-z0-9_$-]*|\[(?:0|[1-9]\d*)\]|\[("(?:[^"\\]|\\.)*")\]/y;
+    let i=1, result='$';
+    while (i < path.length) {
+      part.lastIndex=i;
+      const match=part.exec(path);
+      if (!match) throw problem('path');
+      try { result += match[1] ? suffix(JSON.parse(match[1])) : match[0]; }
+      catch { throw problem('path'); }
+      i=part.lastIndex;
+    }
+    return result;
+  }
+  function find(doc,path) {
+    const key=normalize(path);
+    const leaf=doc.leaves.find(item=>item.path===key);
+    if (!leaf) throw problem('path');
+    return leaf;
+  }
+  function edit(text,path,replacement) {
+    const leaf=find(parse(text),path);
+    try {
+      const v=parse(replacement);
+      if (v.leaves.length !== 1 || v.leaves[0].raw !== replacement) throw problem('scalar');
+    } catch { throw problem('scalar'); }
+    const {start,end,raw:before}=leaf;
+    const jsonc=text.slice(0,start)+replacement+text.slice(end);
+    const {json,comments}=parse(jsonc);
+    return {jsonc,json,comments,change:{path:leaf.path,start,end,before,after:replacement}};
+  }
+  return {MAX,parse,find,edit};
+})();
+if (typeof module !== 'undefined') module.exports = Lacuna;
+
+'use strict';
+const issues={
+  limit:['Check size, depth, key length and value count.','请检查长度、嵌套深度、键名长度和数值项总数。'],
+  unicode:['Remove the unpaired surrogate.','请移除未配对的代理字符。'],
+  string:['Check quotes and escape sequences.','请检查双引号及转义。'],
+  duplicate:['Duplicate key. Rename or remove one entry.','键名重复，请改名或移除重复项。'],
+  number:['Number out of range. Use a finite number.','数值超出范围，请使用有限数。'],
+  comment:['Use // or close the block with */.','请使用 // 或以 */ 结束块注释。'],
+  key:['Use a double-quoted key or close the object.','请用双引号包住键名或闭合对象。'],
+  colon:['Add a colon after the key.','请在键名后添加冒号。'],
+  comma:['Check the comma or closing bracket.','请检查逗号或闭合括号。'],
+  extra:['Remove extra text after the value.','请移除值后多余的内容。'],
+  value:['Enter a valid JSON value.','请输入有效的 JSON 值。'],
+  scalar:['Use one JSON value, e.g. "fast", 42, true or null.','请填写单个 JSON 值，如 "fast"、42、true 或 null。'],
+  path:['Select an existing value or check your path.','请选择已有的值或检查路径。']
+};
+function explain(e,zh) {
+  const place=e.line ? (zh?'第 '+e.line+' 行，第 '+e.column+' 列':'Line '+e.line+', column '+e.column)+' · ' : '';
+  return place+(issues[e.code] || issues.value)[zh?1:0];
+}
+if (typeof module !== 'undefined') module.exports=explain;
+
+const strings={
+  "en": {
+    "pending": "Apply or discard the new value before copying or saving.",
+    "discard": "Discard value",
+    "descriptor": "JSONC editor",
+    "local": "Offline",
+    "help": "Help",
+    "sample": "Load sample",
+    "clear": "Clear",
+    "open": "Open file",
+    "demo": "Sample",
+    "draft": "Modified",
+    "paths": "Key paths",
+    "filter": "Find a key or value",
+    "pick": "Select a value to edit it below.",
+    "source": "Source",
+    "result": "Strict JSON",
+    "raw": "Editable JSONC source",
+    "strict": "Read-only JSON output",
+    "copySource": "Copy JSONC",
+    "copyJson": "Copy JSON",
+    "saveSource": "Save JSONC",
+    "saveJson": "Save JSON",
+    "resize": "Resize panes with arrow keys. Double-click to reset.",
+    "edit": "Edit value",
+    "undo": "Undo edit",
+    "path": "Key path",
+    "replacement": "New value (JSON)",
+    "apply": "Apply change",
+    "locate": "Go to error",
+    "guide": "Editing a configuration",
+    "how": "Open a UTF-8 file or replace the sample text. Pick a key on the left, enter a value and press Enter. Undo edit reverses the last path edit until you type in the source.",
+    "syntax": "Use $.agent.timeout, $.rules[0] or $[\"a.b\"] for a key containing a dot. Use $ for a scalar at the root. Strings need double quotes. Numbers, true, false and null do not.",
+    "privacy": "Save JSONC keeps comments and layout. Save JSON downloads a separate copy without comments or trailing commas. Keep both files. Only your language choice is saved here.",
+    "limits": "Up to 262,144 UTF-16 units, 64 levels, 10,000 values and 4,096 units per path. Syntax checks only. Clipboard operations can normalize line endings. Use a file for exact line endings.",
+    "close": "Got it",
+    "comments": "{n} comments",
+    "single": "1 comment",
+    "mixed": "Mixed",
+    "valid": "Valid JSON",
+    "wait": "No output",
+    "reading": "Opening file…",
+    "empty": "Paste JSONC here or open a file.",
+    "emptyList": "No scalar values",
+    "none": "No matching keys or values",
+    "invalid": "Fix the source to see paths.",
+    "line": "Line {n}",
+    "neutral": "Pick a key or edit the source directly. Use double quotes for strings.",
+    "ready": "This value is ready to edit. Use double quotes for strings.",
+    "same": "The value is unchanged. Enter a different value.",
+    "changed": "Updated {path}   ·   {before} → {after}",
+    "undone": "Last edit undone.",
+    "confirm": "Replace your unsaved changes? Save a JSONC copy first if you want to keep them.",
+    "badFile": "Cannot open this file. Choose a UTF-8 text file within the size limit.",
+    "saved": "Download requested for {name}. Check your browser downloads.",
+    "copied": "Copied to clipboard.",
+    "manual": "Text selected. Press Ctrl+C or ⌘C to copy.",
+    "blank": "Open a file, paste JSONC or load the sample.",
+    "repair": "Correct the source to generate JSON.",
+    "large": "Preview highlighting is off for this large document.",
+    "usePath": "Press Enter to find the value at this path.",
+    "repeat": "Replace the pending value?",
+    "more": "First 200 matches. Narrow the search."
+  },
+  "zh-CN": {
+    "pending": "请先应用或放弃新值，再复制或另存。",
+    "discard": "放弃新值",
+    "descriptor": "JSONC 编辑器",
+    "local": "离线运行",
+    "help": "帮助",
+    "sample": "载入示例",
+    "clear": "清空",
+    "open": "打开文件",
+    "demo": "示例",
+    "draft": "已修改",
+    "paths": "键路径",
+    "filter": "搜索键名或值",
+    "pick": "选中一个值，在下方修改。",
+    "source": "原文",
+    "result": "标准 JSON",
+    "raw": "可编辑的 JSONC 原文",
+    "strict": "只读 JSON 结果",
+    "copySource": "复制 JSONC",
+    "copyJson": "复制 JSON",
+    "saveSource": "另存 JSONC",
+    "saveJson": "另存 JSON",
+    "resize": "使用方向键调整分栏，双击复位。",
+    "edit": "修改值",
+    "undo": "撤销修改",
+    "path": "键路径",
+    "replacement": "新值（JSON 格式）",
+    "apply": "应用修改",
+    "locate": "定位错误",
+    "guide": "编辑配置",
+    "how": "打开 UTF-8 文件或替换示例原文。选择左侧键名，输入新值后按回车。直接编辑原文前，可以撤销最近的路径修改。",
+    "syntax": "例如 $.agent.timeout、$.rules[0]，带点键名用 $[\"a.b\"]，根标量用 $。字符串需加双引号，数字、true、false 和 null 无需引号。",
+    "privacy": "另存 JSONC 可保留注释和排版。另存 JSON 会下载去掉注释和尾逗号的副本。请保管好两份文件，本页只记住语言选择。",
+    "limits": "上限为 262,144 个 UTF-16 单元、64 层、10,000 个值，每条路径最多 4,096 个单元。只检查语法。剪贴板可能转换换行符，精确保留行尾请用文件。",
+    "close": "知道了",
+    "comments": "{n} 条注释",
+    "single": "1 条注释",
+    "mixed": "混合行尾",
+    "valid": "JSON 有效",
+    "wait": "暂无输出",
+    "reading": "正在打开文件…",
+    "empty": "在此粘贴 JSONC 或打开文件。",
+    "emptyList": "没有可选标量",
+    "none": "没有匹配的键名或值",
+    "invalid": "请修正原文以查看路径。",
+    "line": "第 {n} 行",
+    "neutral": "选择键名，或直接编辑原文。字符串请使用双引号。",
+    "ready": "可在下方修改所选值。字符串请使用双引号。",
+    "same": "值未改变，请输入其他值。",
+    "changed": "已修改 {path}   ·   {before} → {after}",
+    "undone": "已撤销上次修改。",
+    "confirm": "要替换未保存的修改吗？如需保留，请先另存 JSONC。",
+    "badFile": "无法打开此文件，请选择大小在限制内的 UTF-8 文本文件。",
+    "saved": "已请求下载 {name}，请查看浏览器下载列表。",
+    "copied": "已复制到剪贴板。",
+    "manual": "已选中文本，请按 Ctrl+C 或 ⌘C 复制。",
+    "blank": "打开文件、粘贴 JSONC 或载入示例。",
+    "repair": "修正原文后即可生成 JSON。",
+    "large": "长文档已关闭语法高亮。",
+    "usePath": "按回车定位此路径的值。",
+    "repeat": "放弃尚未应用的新值吗？",
+    "more": "仅显示前 200 项，请缩小搜索范围。"
+  }
+}
+;
+'use strict';
+const $=id=>document.getElementById(id);
+const input=$('source'), output=$('result'), key=$('path'), field=$('replacement');
+const storageKey='LXCommentLacuna.language';
+const sample=[
+  '{',
+  '  // Defaults for the review assistant',
+  '  "agent": {',
+  '    "name": "Atlas",',
+  '    "timeout": 30,  // seconds',
+  '    "stream": true,',
+  '  },',
+  '  /* Ask before changing files */',
+  '  "permissions": {',
+  '    "read": "allow",',
+  '    "write": "ask",',
+  '  },',
+  '  "tools": ["search", "notes"],',
+  '  "model.id": "atlas-2",',
+  '  "history": false,',
+  '}'
+].join('\n');
+const paths={
+  shield:'M12 3 4 6v6q0 5 8 9 8-4 8-9V6z M8.5 12l2.5 2.5 5-5',
+  help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2 M12 17v.1',
+  doc:'M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h4',
+  sample:'M4 10a8 8 0 1 1 1 7 M4 4v6h6',
+  clear:'M4 6h16 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7',
+  folder:'M3 18V5h7l2 3h8v3 M3 19h16l3-8H6z',
+  tree:'M3 3h6v5H3z M14 10h7v4h-7z M14 18h7v4h-7z M6 8v12h8 M6 12h8',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',
+  target:'M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M12 2v5 M12 17v5 M2 12h5 M17 12h5',
+  pen:'M4 20l1-5L17 3l4 4-12 12z M14 6l4 4 M4 21h16',
+  down:'M12 3v12 M7 10l5 5 5-5 M4 15v5h16v-5',
+  copy:'M8 8h12v13H8z M4 16V3h12',
+  note:'M3 4h18v13H9l-5 4v-4H3z M7 9h10 M7 12h6',
+  code:'M7 6l-5 6 5 6 M17 6l5 6-5 6 M14 4l-4 16',
+  sliders:'M3 7h5 M12 7h9 M3 17h10 M17 17h4 M12 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  check:'M4 12l5 5L20 6',
+  undo:'M4 11l5-5 M4 11l5 5 M4 11h10q6 0 6 7',
+  ok:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M8 12l3 3 5-6',
+  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 11v5 M12 8v.1',
+  arrow:'M5 12h14 M14 7l5 5-5 5',
+  group:'M3 6h6l2 2h10v11H3z'
+};
+function icon(name){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 24 24');
+  svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('class','i');
+  const p=document.createElementNS(svg.namespaceURI,'path');
+  p.setAttribute('d',paths[name]);
+  svg.append(p);
+  return svg;
+}
+
+let zh=false;
+try { zh=localStorage.getItem(storageKey)==='zh-CN'; } catch {}
+const t=(k,vars={})=>strings[zh?'zh-CN':'en'][k].replace(/\{(\w+)\}/g,(_,v)=>vars[v]);
+const lf=s=>s.replace(/\r\n?/g,'\n');
+let original='', fileName='', demo=false, dirty=false, busy=false, doc=null, error=null;
+let leaf=null, back=null, pending=false, feedback=null, noticeVars={}, tone='';
+const small=s=>s.length>55?s.slice(0,52)+'…':s;
+function translate(){
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.title='LXCommentLacuna · '+t('descriptor');
+  $('en').setAttribute('aria-pressed',!zh);
+  $('zh').setAttribute('aria-pressed',zh);
+  for(const el of document.querySelectorAll('[data-t]')) el.textContent=t(el.dataset.t);
+  for(const el of document.querySelectorAll('[data-i]')) {
+    if(!el.querySelector('svg')) el.prepend(icon(el.dataset.i));
+  }
+  for(const el of document.querySelectorAll('[data-label]')){
+    el.title=t(el.dataset.label);
+    el.setAttribute('aria-label',el.title);
+  }
+  $('filter').placeholder=t('filter');
+  input.placeholder=t('empty');
+  field.placeholder=zh?'"文本" / 42 / true':'"text" / 42 / true';
+  render();
+}
+for(const id of ['en','zh']) $(id).onclick=()=>{
+  zh=id==='zh';
+  try { localStorage.setItem(storageKey,zh?'zh-CN':'en'); } catch {}
+  translate();
+};
+function tell(message=null,kind='',vars={}) {
+  feedback=message;
+  tone=kind;
+  noticeVars=vars;
+  status();
+}
+function status(){
+  const node=$('notice');
+  const reason=feedback || (error && original ? error : null);
+  const kind=typeof reason==='object' && reason ? 'error':tone;
+  const msg=typeof reason==='object' && reason ? explain(reason,zh) :
+    t(reason || (pending?'pending':!original?'blank':large()?'large':'neutral'),noticeVars);
+  node.className=kind;
+  node.replaceChildren(icon(kind==='success'?'ok':'info'),msg);
+  $('locate').hidden=!(error && original && !feedback);
+}
+function large(){return original.length>60000 || (doc && doc.json.length>90000);}
+function tag(){
+  $('filename').textContent=fileName;
+  $('filename').title=fileName;
+  $('tag').textContent=[demo?t('demo'):'',dirty?t('draft'):''].filter(Boolean).join(' · ');
+}
+function buttons(){
+  for(const id of ['saveJson','copyJson']) $(id).disabled=!doc || busy || pending;
+  for(const id of ['saveSource','copySource']) $(id).disabled=!original || busy || pending;
+  $('apply').disabled=!doc?.leaves.length || busy;
+  $('undo').disabled=(!back && !pending) || busy;
+  $('undo').replaceChildren(icon('undo'),t(pending?'discard':'undo'));
+}
+function render(){
+  tag();
+  buttons();
+  for(const el of [field,key]) el.disabled=!doc || !doc.leaves.length || busy;
+  $('filter').disabled=!doc || busy;
+  const n=doc?.comments || 0;
+  $('comments').replaceChildren(icon('note'),doc?t(n===1?'single':'comments',{n}):'—');
+  const endings=new Set(original.match(/\r\n?|\n/g));
+  $('eol').textContent='UTF-8'+(endings.size?' · '+(endings.size>1?t('mixed'):endings.has('\r\n')?'CRLF':endings.has('\r')?'CR':'LF'):'');
+  $('valid').className=doc?'':'bad';
+  $('valid').replaceChildren(icon(doc?'ok':'info'),t(doc?'valid':'wait'));
+  $('size').textContent=doc?new Blob([doc.json]).size+' B':'';
+  output.placeholder=original?t('repair'):t('blank');
+  $('location').textContent=leaf?t('line',{n:lf(original.slice(0,leaf.start)).split('\n').length}):'';
+  $('count').textContent=doc?.leaves.length ?? 0;
+  list();
+  highlight();
+  status();
+}
+
+// Textareas normalize CR / CRLF. Keep the authoritative file separate from the view.
+function rawIndex(at) {
+  let raw=0;
+  for(let i=0;i<at;i++){
+    if(original[raw]==='\r' && original[raw+1]==='\n') raw++;
+    raw++;
+  }
+  return raw;
+}
+function revise(view) {
+  const old=lf(original);
+  let a=0, b=0;
+  while(a<old.length && old[a]===view[a]) a++;
+  while(b<old.length-a && b<view.length-a && old[old.length-1-b]===view[view.length-1-b]) b++;
+  const sep=original.match(/\r\n?|\n/)?.[0] || '\n';
+  return original.slice(0,rawIndex(a))+view.slice(a,view.length-b).replace(/\n/g,sep)+original.slice(rawIndex(old.length-b));
+}
+function parseCurrent(prefer,manual=false){
+  error=null;
+  doc=null;
+  feedback=null;
+  tone='';
+  try { doc=Lacuna.parse(original); } catch(e) { error=e; }
+  if(!manual) input.value=lf(original);
+  output.value=doc?.json || '';
+  input.setAttribute('aria-invalid',Boolean(error && original));
+  const chosen=doc?.leaves.find(l=>l.path===prefer) || doc?.leaves[0] || null;
+  choose(chosen,false);
+  render();
+}
+function choose(item,scroll=true){
+  leaf=item;
+  key.value=leaf?.path || '';
+  field.value=leaf?.raw || '';
+  pending=false;
+  key.removeAttribute('aria-invalid');
+  field.removeAttribute('aria-invalid');
+  if(scroll) {
+    tell('ready');
+    render();
+    reveal();
+  }
+}
+function reveal(){
+  if(!leaf) return;
+  for (const [area,offset] of [[input,lf(original.slice(0,leaf.start)).length],[output,leaf.out]]) {
+    const prefix=area.value.slice(0,offset);
+    const row=prefix.split('\n').length-1;
+    const y=row*parseFloat(getComputedStyle(area).lineHeight)+18;
+    if(y<area.scrollTop || y+26>area.scrollTop+area.clientHeight) area.scrollTop=y-area.clientHeight/2;
+    const x=(offset-prefix.lastIndexOf('\n'))*parseFloat(getComputedStyle(area).fontSize)*.55;
+    area.scrollLeft=x>area.clientWidth-65?x-area.clientWidth/2:0;
+  }
+  $('paths').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest'});
+}
+function span(value){
+  const s=document.createElement('span');
+  s.className='crop';
+  s.textContent=value;
+  return s;
+}
+function list(){
+  const box=$('paths'), filter=$('filter').value.toLowerCase();
+  const top=box.scrollTop;
+  const frag=document.createDocumentFragment();
+  let last='', total=0;
+  for (const item of doc?.leaves || []) {
+    const {raw,path}=item;
+    if (filter && !path.toLowerCase().includes(filter) && !raw.toLowerCase().includes(filter)) continue;
+    if (++total>200) break;
+    const section=path.match(/^\$\.([\w$-]+)\./)?.[1] || '';
+    if(section && section!==last){
+      const h=document.createElement('div');
+      h.className='group';
+      h.append(icon('group'),span(section));
+      frag.append(h);
+    }
+    last=section;
+    const b=document.createElement('button'), type=document.createElement('b');
+    b.title=path+'  =  '+small(raw);
+    b.setAttribute('aria-label',b.title);
+    b.setAttribute('aria-pressed',item===leaf);
+    const label=path.replace(/^\$\.?/,'') || '$';
+    type.textContent=raw[0]==='"'?'Aa':raw==='null'?'∅':/^[tf]/.test(raw)?'◐':'#';
+    type.setAttribute('aria-hidden','true');
+    b.append(type,span(section && !compact.matches?label.slice(section.length+1):label));
+    if(section) b.className='child';
+    if(item===leaf) b.append(icon('arrow'));
+    b.onclick=()=>{
+      if(!pending || item===leaf || confirm(t('repeat'))){
+        if(!pending || item!==leaf) choose(item);
+        field.focus();
+        field.select();
+      }
+    };
+    frag.append(b);
+  }
+  if (!total || total>200){
+    const msg=document.createElement('p');
+    msg.textContent=total>200?t('more'):!doc?t(original?'invalid':'blank'):t(filter?'none':'emptyList');
+    frag.append(msg);
+  }
+  box.replaceChildren(frag);
+  box.scrollTop=top;
+}
+const compact=matchMedia('(max-width:920px)');
+compact.onchange=list;
+$('filter').oninput=list;
+function sync(area,tint,nums){
+  tint.style.width=area.clientWidth+'px';
+  tint.style.height=area.clientHeight+'px';
+  tint.scrollTop=nums.scrollTop=area.scrollTop;
+  tint.scrollLeft=area.scrollLeft;
+}
+const panes=[[input,$('tint'),$('nums')],[output,$('tintOut'),$('numsOut')]];
+for(const pane of panes) {
+  pane[0].onscroll=()=>sync(...pane);
+  new ResizeObserver(()=>sync(...pane)).observe(pane[0]);
+}
+function highlight(){
+  for(const pane of panes) {
+    const [area,tint,nums]=pane, value=area.value;
+    const focus=leaf?(area===input ? lf(original.slice(0,leaf.start)).length : leaf.out):-1;
+    nums.textContent=Array.from({length:value.split('\n').length},(_,i)=>i+1).join('\n');
+    tint.replaceChildren();
+    const plain=Boolean(large() || error);
+    area.classList.toggle('plain',plain);
+    if(!plain) {
+      // Tokenize only validated documents. Never interpolate user content into HTML.
+      const pattern=/"(?:[^"\\]|\\.)*"|\/\/[^\n]*|\/\*[\s\S]*?\*\/|-?\d+(?:\.\d+)?(?:[Ee][+-]?\d+)?|true|false|null/g;
+      const frag=document.createDocumentFragment();
+      let cursor=0;
+      for(const m of value.matchAll(pattern)){
+        const raw=m[0], end=m.index+raw.length;
+        frag.append(value.slice(cursor,m.index));
+        const token=document.createElement('span');
+        token.className=raw.startsWith('/')?'comment':raw.startsWith('"')?
+          (/^\s*:/.test(value.slice(end))?'key':'str'):/^[-\d]/.test(raw)?'num':'bool';
+        token.textContent=raw;
+        if(m.index===focus) {
+          const mark=document.createElement('mark');
+          mark.append(token);
+          frag.append(mark);
+        } else frag.append(token);
+        cursor=end;
+      }
+      frag.append(value.slice(cursor)+'\n');
+      tint.append(frag);
+    }
+    sync(...pane);
+  }
+}
+
+function canReplace(){return (!dirty && !pending) || confirm(t('confirm'));}
+function load(text,name,isDemo=false){
+  original=text; fileName=name; demo=isDemo; dirty=false; back=null;
+  $('filter').value='';
+  parseCurrent(isDemo?'$.agent.timeout':null);
+  for(const area of [input,output,$('paths')]) area.scrollTop=area.scrollLeft=0;
+}
+input.onbeforeinput=e=>{
+  if(pending && !confirm(t('repeat'))) e.preventDefault();
+};
+input.oninput=()=>{
+  original=revise(input.value);
+  dirty=true;
+  back=null;
+  parseCurrent(leaf?.path,true);
+};
+$('locate').onclick=()=>{
+  input.focus();
+  const i=lf(original.slice(0,error.offset)).length;
+  input.setSelectionRange(i,i+1);
+  input.scrollTop=(error.line-1)*parseFloat(getComputedStyle(input).lineHeight);
+};
+key.oninput=()=>{key.removeAttribute('aria-invalid');tell('usePath');};
+function locate(){
+  try {
+    const next=Lacuna.find(doc,key.value);
+    if(pending && (next===leaf || !confirm(t('repeat')))) {
+      key.value=leaf.path;
+      tell();
+    } else choose(next);
+    field.focus();
+    field.select();
+  } catch(e) { key.setAttribute('aria-invalid','true');tell(e); }
+}
+key.onkeydown=e=>{if(e.key==='Enter' && !e.isComposing) locate();};
+key.onchange=()=>{if(key.value!==leaf?.path) locate();};
+field.oninput=()=>{pending=field.value!==leaf?.raw;field.removeAttribute('aria-invalid');buttons();tell();};
+field.onkeydown=e=>{if(e.key==='Enter' && !e.isComposing) $('apply').click();};
+$('apply').onclick=()=>{
+  if(key.value!==leaf?.path){locate();return;}
+  if(!pending){tell('same');field.focus();field.select();return;}
+  try {
+    const {jsonc,change}=Lacuna.edit(original,key.value,field.value);
+    back={original,dirty,path:leaf.path};
+    original=jsonc;
+    dirty=true;
+    parseCurrent(change.path);
+    reveal();
+    tell('changed','success',{path:small(change.path),before:small(change.before),after:small(change.after)});
+  } catch(e){field.setAttribute('aria-invalid','true');tell(e);}
+};
+$('undo').onclick=()=>{
+  if(pending) {choose(leaf);return;}
+  const prev=back; back=null;
+  original=prev.original; dirty=prev.dirty;
+  parseCurrent(prev.path);
+  reveal();
+  tell('undone','success');
+};
+$('sample').onclick=()=>{if(canReplace()) load(sample,'assistant.jsonc',true);};
+$('clear').onclick=()=>{if(canReplace()){load('','untitled.jsonc');input.focus();}};
+$('open').onclick=()=>$('file').click();
+function reading(state){
+  busy=state;
+  input.readOnly=state;
+  for(const id of ['open','clear','sample']) $(id).disabled=state;
+  $('work').inert=state;
+  $('work').setAttribute('aria-busy',state);
+}
+$('file').onchange=async()=>{
+  const file=$('file').files[0];
+  $('file').value='';
+  if(!file || !canReplace()) return;
+  reading(true);tell('reading');
+  try {
+    if(file.size>Lacuna.MAX*3) throw Error();
+    const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
+    if(text.length>Lacuna.MAX) throw Error();
+    load(text,file.name);
+  } catch {tell('badFile','error');}
+  finally {reading(false);render();}
+};
+function save(strict){
+  const text=strict?doc.json:original;
+  const name=fileName.replace(/\.(?:jsonc?|txt)$/i,'')+(strict?'.json':'.edited.jsonc');
+  const link=document.createElement('a');
+  link.download=name;
+  link.href=URL.createObjectURL(new Blob([text],{type:strict?'application/json':'text/plain'}));
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  if(!strict) {dirty=false;tag();}
+  tell('saved','success',{name});
+}
+$('saveJson').onclick=()=>save(true);
+$('saveSource').onclick=()=>save(false);
+async function copy(area){
+  try {
+    await navigator.clipboard.writeText(area===input?original:doc.json);
+    tell('copied','success');
+  } catch {area.focus();area.select();tell('manual');}
+}
+$('copySource').onclick=()=>copy(input);
+$('copyJson').onclick=()=>copy(output);
+$('help').onclick=()=>document.querySelector('dialog').showModal();
+$('close').onclick=()=>document.querySelector('dialog').close();
+const split=$('divider');
+function divide(n) {
+  const pct=Math.max(32,Math.min(68,Math.round(n)));
+  split.setAttribute('aria-valuenow',pct);
+  $('proof').style.setProperty('--division',pct+'%');
+}
+split.onpointerdown=e=>{split.setPointerCapture(e.pointerId);};
+split.onpointermove=e=>{
+  if(!split.hasPointerCapture(e.pointerId))return;
+  const {left,width}=$('proof').getBoundingClientRect();
+  divide((e.clientX-left)*100/width);
+};
+split.ondblclick=()=>divide(52);
+split.onkeydown=e=>{
+  const n=Number(split.getAttribute('aria-valuenow'));
+  const sizes={ArrowLeft:n-3,ArrowRight:n+3,Home:32,End:68};
+  if(Object.hasOwn(sizes,e.key)){e.preventDefault();divide(sizes[e.key]);}
+};
+window.onbeforeunload=e=>{
+  if(dirty || pending){e.preventDefault();e.returnValue=true;}
+};
+load(sample,'assistant.jsonc',true);
+translate();
+</script>
+</body>
+</html>

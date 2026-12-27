@@ -1,0 +1,7 @@
+'use strict';
+const fs=require('node:fs');
+const path=require('node:path');
+const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8').replace(/\r\n/g,'\n').trimEnd();
+const html=read('web/index.html').replace(/@@([a-z./]+)@@/g,(_,name)=>read(name));
+if(html.includes('@@')) throw Error('Unresolved template');
+fs.writeFileSync(path.join(__dirname,'LXSeriesKestrel.html'),html+'\n','utf8');

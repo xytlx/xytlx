@@ -1,0 +1,909 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXRankGinkgo</title>
+<style>:root{--ink:#142f30;--muted:#526d6a;--edge:#d7e6e1;--teal:#066b60;--bright:#7ddbc0;--mist:#e3f6ef;--red:#b94633;--row:60px;--grid:34% 20% 46%;font:15px/1.45 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#eff8f4;caret-color:var(--teal);scrollbar-color:#94b9b0 transparent;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+::selection{color:#07312e;background:#91edbf}
+button,input,textarea{color:inherit;font:inherit;min-width:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:1.2;font-weight:600;min-height:40px;padding:0 16px;background:#fff;border:1px solid #c5d9d2;border-radius:9px;cursor:pointer}
+button:hover{background:#f2faf7;border-color:#88ada2}
+button:active{background:var(--mist)}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #17659e;outline-offset:2px}
+button.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover{background:#04554e}
+button.quiet,.step button{background:transparent;border-color:transparent}
+button.quiet:hover,.step button:hover{background:var(--mist);color:#035949}
+i,.key span,.legend label,.legend>span,.offline,.foot,.brand,.tag,.total,.change,.title,.actions,.sourceTitle,.rec,.numLabel{display:inline-flex;align-items:center;gap:6px}
+i,svg{flex:none;display:block}
+i{line-height:0}
+.shell{margin:auto;width:min(92%,1380px)}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+.top,.intro,.cap,.legend,.heading>div,.part,.modalHead,.editorTools,.modalFoot,.summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top{min-height:72px;gap:20px}
+.brand{font-size:21px;font-weight:720;letter-spacing:-.65px;gap:0;margin-right:auto}
+.brand span:last-child{color:var(--teal)}
+.brand svg{height:38px;width:38px;margin-right:11px}
+.offline{font-size:13px;color:#38655a;font-weight:500}
+.offline i{color:var(--teal)}
+#guide{padding:0 8px}
+.switch{background:#edf3f1;border-radius:10px;padding:4px;display:inline-flex}
+.switch button{border:0;min-height:32px;font-size:13px;padding:0 14px;background:none;color:var(--muted);border-radius:7px}
+.switch button:hover{color:var(--ink)}
+.switch button[aria-pressed=true]{background:#fff;color:#075b53;box-shadow:0 1px 4px #193f3526}
+.intro{padding:21px 0 16px}
+.title{gap:14px;flex-wrap:wrap}
+h1{font-size:31px;line-height:1.24;font-weight:680;letter-spacing:-.85px}
+.tag{background:#d6efe6;border-radius:6px;padding:4px 9px;color:#135e50;font-weight:600;font-size:12px}
+#counts{font-size:14px;color:var(--muted);margin-top:5px;word-spacing:2px}
+.actions{gap:10px;flex-wrap:wrap}
+.panel{background:white;border:1px solid var(--edge);border-radius:16px;min-width:0}
+.controls{display:grid;grid-template-columns:1.4fr 1fr 150px;align-items:center;gap:4%;padding:15px 24px 16px}
+.controls label,.legend{font-size:14px;font-weight:600}
+.field{display:flex;align-items:center;gap:10px;margin-top:8px;height:42px;border:1px solid #b6cfc7;border-radius:9px;background:#fbfdfc;color:var(--muted)}
+.field:focus-within{box-shadow:0 0 0 2px #17659e;border-color:transparent}
+.field input{background:none;border:0;flex:1;outline:0;font-weight:500;color:var(--ink);height:100%;width:100%;padding:0 8px 0 0}
+::placeholder{color:var(--muted)}
+.search i{margin-left:14px}
+.blend{min-width:0}
+.legend{margin-bottom:8px}
+.legend span span,.legend label span{color:var(--teal)}
+.dot{display:inline-block;flex:none;width:10px;height:10px;border-radius:3px;background:var(--teal)}
+.light{background:var(--bright)}
+#weight{display:block;width:100%;margin:0;appearance:none;background:transparent;cursor:pointer;height:42px}
+#weight::-webkit-slider-runnable-track{background:linear-gradient(to right,var(--teal) var(--w),var(--bright) var(--w));height:7px;border-radius:5px}
+#weight::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border:3px solid white;box-shadow:0 0 0 1.5px var(--teal),0 2px 5px #144c4752;background:var(--teal);margin-top:-6.5px;border-radius:50%}
+#weight::-moz-range-track{background:linear-gradient(to right,var(--teal) var(--w),var(--bright) var(--w));height:7px;border-radius:5px}
+#weight::-moz-range-thumb{background:var(--teal);border:3px solid white;box-shadow:0 0 0 1px var(--teal);width:14px;height:14px;border-radius:50%}
+.step{gap:0}
+.step input{appearance:textfield;text-align:center;font-weight:650;padding:0}
+.step input::-webkit-inner-spin-button{appearance:none}
+.step button{width:40px;min-height:38px;padding:0;flex:none;color:var(--ink)}
+.notice{padding:10px 16px;margin:12px 0;background:#fff3d9;color:#79450b;border-radius:9px;font-size:14px;overflow-wrap:anywhere}
+.desk{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(335px,1fr);gap:20px;align-items:start;padding:20px 0 32px}
+.board{padding:0 22px}
+.cap{padding:16px 2px 14px}
+h2{font-size:19px;letter-spacing:-.35px;line-height:1.35;font-weight:650}
+h3{font-size:16px;line-height:1.4;letter-spacing:-.15px;font-weight:640}
+.key{display:flex;gap:16px;font-size:13px;color:var(--muted)}
+.key span{gap:4px}
+.rise,.up{color:var(--teal)}
+.fall,.down{color:var(--red)}
+.heading,#plot{display:grid;grid-template-columns:var(--grid)}
+.heading{font-size:12px;font-weight:600;color:var(--muted);padding:12px 0;border-block:1px solid var(--edge)}
+.heading>div{padding:0 12px}
+#plot{padding:8px 0;position:relative}
+#plot>div{min-width:0}
+#links{position:relative;background-image:radial-gradient(#d0e4dd .8px,transparent .9px);background-size:12px 12px;background-position:center}
+#links svg{position:absolute;width:100%;height:100%;overflow:visible;top:0;left:0}
+#links path{fill:none;stroke-width:1.65;vector-effect:non-scaling-stroke}
+#links g{opacity:.78}
+#links g.on{opacity:1}
+#links g.on path{stroke-width:3}
+.before,.after{width:100%;display:grid;text-align:left;height:calc(var(--row) - 6px);margin:3px 0 6px;gap:10px;padding:0 12px;border:1px solid transparent;font-weight:500;border-radius:9px}
+.before:last-child,.after:last-child{margin-bottom:3px}
+.before{grid-template-columns:22px 1fr}
+.after{grid-template-columns:24px 1fr 40px 49px}
+.before:hover,.after:hover,.hover{background:#f1f8f5;border-color:transparent}
+.before[aria-pressed=true],.after[aria-pressed=true]{background:#e1f5ed;border-color:#9ed8c5;color:#004f47}
+.idx{font-size:14px;font-weight:600;color:var(--muted);text-align:center}
+.after .idx{font-weight:680;color:var(--ink);font-size:16px}
+.before[aria-pressed=true] .idx,.after[aria-pressed=true] .idx{color:var(--teal)}
+.doc{min-width:0;display:block}
+.ellipsis{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.doc strong{font-size:14px;font-weight:600;line-height:20px}
+.doc small,#docLabel,.mono{font:12px/1.45 Consolas,"SFMono-Regular",monospace;color:var(--muted)}
+.doc small{display:block;margin-top:3px}
+.change{gap:1px;justify-content:center;font-size:13px;font-weight:650}
+.value{font-weight:650;text-align:right}
+.bar{display:flex;overflow:hidden;height:9px;border-radius:4px;background:#e4eeea;gap:0}
+.bar b{display:block;background:var(--teal)}
+.bar b+b{background:var(--bright)}
+.after .bar{height:5px;margin:8px 0 2px}
+.foot{display:flex;border-top:1px solid var(--edge);min-height:47px;padding:10px 4px;color:var(--muted);font-size:13px;gap:8px}
+#empty{text-align:center;padding:96px 12px;color:var(--muted)}
+#empty i{display:inline-block;color:var(--teal)}
+.inspector{overflow:hidden}
+@media(min-width:936px) and (min-height:650px){.inspector{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scroll-padding:20px}}
+dialog{scroll-padding:88px 0}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#074e49;color:white;border-radius:9px;padding:11px 20px;z-index:3;pointer-events:none}
+.ink{overflow:hidden;background:#084e49;color:#fff;padding:20px 24px 16px;isolation:isolate;position:relative}
+#leaf{position:absolute;right:-20px;bottom:-10px;height:124%;z-index:-1}
+.ink h2{font-size:16px;font-weight:550;color:#d5f5ea;letter-spacing:0}
+.total{display:flex;gap:16px;margin-top:6px}
+.total strong{font-size:38px;font-weight:600;line-height:1.2;letter-spacing:-1px}
+#badge{font-size:13px;border-radius:6px;background:#c7f8d9;color:#084e49;padding:4px 9px;font-weight:650}
+.inside{padding:18px 23px 22px}
+.inside h3{font-size:18px;margin:4px 0 6px}
+#docLabel,#docTitle,#excerpt,.rec,.pad{overflow-wrap:anywhere}
+#excerpt,#docTitle{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#excerpt{font-size:14px;line-height:1.5;color:#455f5e;white-space:pre-line}
+#docLabel{display:flex;justify-content:space-between;gap:8px;align-items:start}
+#docLabel span:last-child{font:13px/1.4 "Segoe UI",system-ui,sans-serif;color:var(--teal);flex:none}
+#docLabel span:first-child{max-height:36px;overflow:hidden}
+#bar{margin:20px 0 12px}
+.part{font-size:14px;min-height:30px}
+.part>span{display:inline-flex;gap:8px;align-items:center}
+.part small,.rec small{font-size:13px;color:var(--muted)}
+.part b,.rec b{font-weight:620}
+.sourceTitle{display:flex;justify-content:space-between;border-top:1px solid var(--edge);padding:16px 0 7px;margin-top:14px}
+.sourceTitle h3{font-size:15px;margin:0}
+.sourceTitle i{color:var(--muted)}
+.rec{display:flex;min-height:31px;font-size:14px;gap:10px}
+.rec>span{flex:1;min-width:0}
+.rec b{color:var(--teal);font-size:13px}
+#details{width:100%;color:var(--teal);margin-top:18px;background:#f2faf7}
+#details:hover{background:var(--mist)}
+#details i:last-child{margin-left:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+dialog{border:0;color:var(--ink);width:min(700px,92vw);border-radius:18px;padding:0;max-height:90vh;box-shadow:0 20px 70px #0c34314a}
+dialog::backdrop{background:#082e2b66}
+#editor{width:min(960px,95vw)}
+.modalHead,.modalFoot{padding:16px 24px;border-bottom:1px solid var(--edge);background:white;position:sticky;top:0;z-index:1}
+.modalFoot{bottom:0;top:auto;border:0;border-top:1px solid var(--edge);justify-content:flex-end;flex-wrap:wrap}
+.modalHead .close{padding:8px;min-width:40px}
+.pad{padding:20px 24px 24px}
+.pad p{margin:10px 0 16px;font-size:14px;line-height:1.55}
+.pad p:last-child{margin-bottom:0}
+.editorTools{flex-wrap:wrap}
+.editorTools .switch,#save{margin-right:auto}
+textarea,.row input:not([type=checkbox]){padding:9px;border:1px solid #a6c3ba;background:#fbfdfc;border-radius:7px;width:100%}
+textarea{resize:vertical;display:block}
+#json{height:40vh;font:14px/1.5 Consolas,monospace}
+.row{display:grid;grid-template-columns:1fr 1fr 2.1fr 36px;gap:12px;border-top:1px solid var(--edge);padding:12px 0;font-size:13px}
+.row label{min-width:0}
+.row input,.row textarea{display:block;margin-top:4px;font-size:14px}
+.row button{padding:0;align-self:center}
+.row textarea{height:74px}
+.numLabel{font-size:12px;cursor:pointer}
+.numLabel input{accent-color:var(--teal)}
+.summary{background:var(--mist);padding:14px 16px;border-radius:10px;margin-bottom:16px;flex-wrap:wrap}
+.summary strong{font-size:22px;color:var(--teal)}
+#report p{color:var(--muted)}
+#report table{font-size:14px;text-align:left;border-collapse:collapse;width:100%;margin:8px 0 16px}
+#report td,#report th{padding:6px 8px;border-bottom:1px solid var(--edge);max-width:190px}
+#report th{background:#f1f7f4;font-weight:600}
+#report td:last-child,#report th:last-child{text-align:right}
+#report .formula{font:14px/1.7 Consolas,monospace;color:var(--ink)}
+.full{white-space:pre-wrap;max-height:12em;overflow:auto}
+@media(max-width:1240px){
+  .shell{width:95%}
+  :root{--grid:33% 16% 51%}
+  .board{padding:0 12px}
+  .before,.after{gap:6px;padding:0 7px}
+  .desk{gap:14px}
+  .inside,.ink{padding-inline:17px}
+}
+@media(max-width:1100px){
+  .desk{grid-template-columns:minmax(0,1fr) 300px}
+  .top{gap:8px}
+  .actions{gap:5px}
+  button{padding:0 11px}
+  .doc strong{font-size:13px}
+  .after{grid-template-columns:18px 1fr 30px 40px}
+  .controls{grid-template-columns:1.3fr 1fr 128px}
+}
+@media(max-width:935px){
+  .desk{grid-template-columns:1fr}
+  .intro,.top{flex-wrap:wrap;gap:12px}
+  .top{padding:12px 0}
+  .offline{display:none}
+  .controls{padding:16px;gap:14px}
+  .doc strong{font-size:14px}
+  .inside{padding:20px}
+}
+@media(max-width:720px){
+  .controls{grid-template-columns:1fr 120px}
+  .search{grid-column:1/-1}
+  .top .brand{width:100%}
+  .top{justify-content:space-between}
+  h1{font-size:26px}
+  .heading>div{padding:0}
+  .heading>div:last-child span+span,.key{display:none}
+  :root{--grid:33% 17% 50%;--row:76px}
+  .after{grid-template-columns:18px 1fr 38px;grid-template-rows:1fr 26px;gap:0 4px}
+  .after .doc{grid-column:2/4}
+  .change{grid-column:2;justify-self:start}
+  .before,.after{padding:4px}
+  .before{grid-template-columns:18px 1fr}
+  .row{grid-template-columns:1fr 1fr}
+  .row>label:nth-child(3){grid-column:1/-1}
+  .modalFoot,.modalHead,.pad{padding:12px}
+  .modalFoot{gap:4px}
+  .legend{flex-wrap:wrap;gap:4px}
+}
+@media(prefers-reduced-motion:no-preference){
+  button,#links g{transition:background-color .16s ease-out,opacity .16s ease-out}
+  dialog[open]{animation:open .16s ease-out}
+  @keyframes open{from{transform:translateY(6px)}}
+}</style>
+</head>
+<body>
+<header><div class="shell top">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="16" fill="#065c55"/>
+<path d="M30 43C23 34 11 34 7 23Q10 14 20 12Q25 8 30 11L32 23L36 10Q42 9 46 13Q54 14 57 23C53 33 40 34 34 43L35 54H30Z" fill="#91edbf"/>
+<path d="M17 21Q27 28 32 42Q36 28 48 21" stroke="#065c55" fill="none" stroke-width="3.2" stroke-linecap="round"/>
+</svg></span>LXRank<span>Ginkgo</span></div>
+  <span class="offline"><i data-i="shield"></i><span data-t="offline"></span></span>
+  <button id="guide" class="quiet"><i data-i="help"></i><span data-t="help"></span></button>
+  <div class="switch"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="shell">
+  <div class="intro">
+    <div><div class="title"><h1 data-t="title"></h1><span class="tag" id="example" data-t="example"></span></div><div id="counts"></div></div>
+    <div class="actions">
+      <button id="sample" class="quiet"><i data-i="refresh"></i><span data-t="sample"></span></button>
+      <button id="edit"><i data-i="stack"></i><span data-t="edit"></span></button>
+      <button class="primary" id="export"><i data-i="download"></i><span data-t="export"></span></button>
+    </div>
+  </div>
+  <section class="controls panel">
+    <div class="search"><label for="query" data-t="query"></label>
+      <div class="field"><i data-i="search"></i><input id="query" type="text" autocomplete="off" spellcheck="false" maxlength="256"></div>
+    </div>
+    <div class="blend">
+      <div class="legend"><label for="weight"><b class="dot"></b>BM25 <span id="bm"></span></label><span><b class="dot light"></b>RRF <span id="rr"></span></span></div>
+      <input type="range" id="weight" min="0" max="100" step="any" value="60">
+    </div>
+    <div class="limit"><label for="k" data-t="k"></label>
+      <div class="field step"><button id="minus"><i data-i="minus"></i></button><input type="number" id="k" value="7" min="1" max="100"><button id="plus"><i data-i="plus"></i></button></div>
+    </div>
+  </section>
+  <div id="warnings" class="notice" hidden></div>
+  <div id="status" role="status" class="sr"></div>
+  <div class="desk">
+    <section class="panel board">
+      <div class="cap"><h2 data-t="changes"></h2>
+        <div class="key"><span><i class="rise" data-i="up"></i><span data-t="rose"></span></span><span><i class="fall" data-i="down"></i><span data-t="fell"></span></span></div>
+      </div>
+      <div id="empty" hidden><i data-i="stack"></i><h3 data-t="empty"></h3><p data-t="emptyHelp"></p></div>
+      <div id="chart">
+        <div class="heading"><div data-t="before"></div><div></div><div><span data-t="after"></span><span data-t="score"></span></div></div>
+        <div id="plot"><div id="initial"></div><div id="links" aria-hidden="true"></div><div id="final"></div></div>
+        <div class="foot"><i data-i="info"></i><span id="hint"></span></div>
+      </div>
+    </section>
+    <section class="panel inspector" id="inspector">
+      <div class="ink">
+        <svg id="leaf" viewBox="0 0 210 130" aria-hidden="true"></svg>
+        <h2 data-t="selected"></h2>
+        <div class="total"><strong id="total"></strong><span id="badge"></span></div>
+      </div>
+      <div class="inside">
+        <div id="docLabel"></div><h3 id="docTitle"></h3><p id="excerpt"></p>
+        <div class="bar" id="bar"></div>
+        <div id="parts"></div>
+        <div class="sourceTitle"><h3 data-t="origin"></h3><i data-i="stack"></i></div>
+        <div id="positions"></div>
+        <button id="details"><i data-i="calc"></i><span data-t="detail"></span><i data-i="right"></i></button>
+      </div>
+    </section>
+  </div>
+  <div id="toast" hidden></div>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <div class="modalHead"><h2 id="editorTitle" data-t="edit"></h2><button class="close quiet" data-i="x"></button></div>
+  <div class="pad">
+    <div class="editorTools">
+      <div class="switch"><button id="manualMode" data-t="manual"></button><button id="jsonMode" data-t="json"></button></div>
+      <button id="open"><i data-i="upload"></i><span data-t="load"></span></button><input type="file" id="file" hidden accept=".json,application/json">
+      <button id="clear" class="quiet" data-t="clear"></button>
+    </div>
+    <div id="manualPane">
+      <p data-t="manHelp"></p>
+      <div id="rows"></div>
+      <button id="add"><i data-i="plus"></i><span data-t="add"></span></button>
+    </div>
+    <div id="jsonPane" hidden>
+      <p id="syntax" data-t="jsonHelp"></p>
+      <textarea id="json" aria-labelledby="syntax" spellcheck="false"></textarea>
+    </div>
+    <p id="problem" class="notice" role="alert" hidden></p>
+  </div>
+  <div class="modalFoot">
+    <button id="save" class="quiet"><i data-i="download"></i><span data-t="input"></span></button>
+    <button class="quiet close" data-t="cancel"></button><button id="apply" class="primary" data-t="apply"></button>
+  </div>
+</dialog>
+<dialog id="read" aria-labelledby="rTitle">
+  <div class="modalHead"><h2 id="rTitle"></h2><button class="close quiet" data-i="x"></button></div>
+  <div class="pad" id="report"></div>
+</dialog>
+<script>
+'use strict';
+// Shared verbatim by the standalone page and the stdio process.
+const Ginkgo = (() => {
+  const limits = {sources:24, hits:500, name:80, id:160, text:12000, total:500000, query:256, k:100};
+  const messages = {
+    request:['Use an object with query, sources and optional topK and textWeight only.','请使用对象，仅填写 query、sources 和可选的 topK、textWeight。'],
+    query:['Enter a single line of up to 256 characters.','请输入不超过 256 个字符的单行检索词。'],
+    options:['Use an integer topK from 1 to 100 and a textWeight from 0 to 1.','topK 须为 1 至 100 的整数，textWeight 须在 0 至 1 之间。'],
+    sources:['Provide an array of up to 24 sources.','请提供最多 24 个来源的数组。'],
+    source:['Give each source a unique name (1–80 characters) and a results array.','每组需有唯一的来源名（1 至 80 个字符）和 results 数组。'],
+    hit:['Each hit needs only id (a string of 1–160 characters or a safe integer) and nonblank text (up to 12,000 characters).','每条仅填写 id（1 至 160 个字符或安全整数）与非空 text（最多 12000 个字符）。'],
+    size:['Limit the input to 500 hits and 500,000 text characters in total.','请将输入限制为 500 条，正文合计不超过 50 万字符。']
+  };
+  const record = (x,fields) => x !== null && typeof x === 'object' && !Array.isArray(x)
+    && Object.keys(x).every(k => fields.includes(k));
+  const label = (s,n) => typeof s === 'string' && s.length<=n && s.trim() && !/[\u0000-\u001f\u007f]/u.test(s);
+  function validate(input, lang='en') {
+    function fail(code,field='') {
+      throw new RangeError((field ? field+' · ' : '') + messages[code][Number(lang==='zh-CN')]);
+    }
+    if(!record(input,['query','sources','topK','textWeight'])) fail('request');
+    const {query,sources,topK=8,textWeight=0.6} = input;
+    if(typeof query!=='string' || query.length>limits.query || /[\r\n]/u.test(query)) fail('query','query');
+    if(!Number.isInteger(topK) || topK<1 || topK>limits.k || !Number.isFinite(textWeight) ||
+        textWeight<0 || textWeight>1) fail('options');
+    if(!Array.isArray(sources) || sources.length>limits.sources) fail('sources');
+    const names=new Set();
+    let total=0, count=0;
+    sources.forEach((s,i)=>{
+      const path='sources['+i+']';
+      if(!record(s,['name','results']) || !label(s.name,limits.name) || names.has(s.name) ||
+          !Array.isArray(s.results)) fail('source',path);
+      names.add(s.name);
+      count+=s.results.length;
+      if(count>limits.hits) fail('size');
+      s.results.forEach((hit,j)=>{
+        if(!record(hit,['id','text']) || !(Number.isSafeInteger(hit.id) || label(hit.id,limits.id)) ||
+            typeof hit.text!=='string' || hit.text.length>limits.text || !hit.text.trim())
+          fail('hit',path+'.results['+j+']');
+        total+=hit.text.length;
+        if(total>limits.total) fail('size');
+      });
+    });
+    return {query,sources,topK,textWeight};
+  }
+  // Split the Han runs first. A contiguous Latin/number run is one token.
+  function tokenize(s) {
+    return s.normalize('NFKC').toLowerCase().match(/\p{Script=Han}|(?:(?!\p{Script=Han})[\p{L}\p{N}\p{M}])+/gu) || [];
+  }
+  function rank(input, lang='en') {
+    const {query,sources,topK,textWeight:requestedWeight}=validate(input,lang);
+    const terms=[...new Set(tokenize(query))];
+    const textWeight=terms.length ? requestedWeight : 0;
+    const docs=[], variants=new Map();
+    let duplicates=0, conflicts=0;
+    for(const {name,results} of sources) {
+      const seen=new Set();
+      results.forEach(({id,text},index)=>{
+        if(!variants.has(id)) variants.set(id,new Map());
+        const group=variants.get(id);
+        if(!group.has(text)) {
+          if(group.size===1) conflicts++;
+          const doc={id,text,initial:docs.length+1,positions:[],matches:[],rrf:0,bm25:0};
+          group.set(text,doc);
+          docs.push(doc);
+        }
+        const doc=group.get(text), counted=!seen.has(doc), rank=index+1;
+        const contribution=counted ? 1/(60+rank) : 0;
+        if(!counted) duplicates++;
+        doc.positions.push({source:name,rank,counted,contribution});
+        doc.rrf+=contribution;
+        seen.add(doc);
+      });
+    }
+    let totalLength=0;
+    const df=new Map(terms.map(t=>[t,0]));
+    for(const d of docs) {
+      d.conflict=variants.get(d.id).size>1;
+      const tokens=tokenize(d.text), frequencies=new Map();
+      d.length=tokens.length;
+      totalLength+=d.length;
+      for(const t of tokens) if(df.has(t)) frequencies.set(t,(frequencies.get(t)||0)+1);
+      for(const term of terms) if(frequencies.has(term)) {
+        df.set(term,df.get(term)+1);
+        d.matches.push({term,tf:frequencies.get(term)});
+      }
+    }
+    const count=docs.length, averageLength=count ? totalLength/count : 0;
+    const k1=1.2, b=0.75;
+    let maxBM25=0, maxRRF=0;
+    for(const d of docs) {
+      for(const m of d.matches) {
+        m.df=df.get(m.term);
+        m.idf=Math.log(1+(count-m.df+0.5)/(m.df+0.5));
+        m.contribution=m.idf*m.tf*(k1+1)/(m.tf+k1*(1-b+b*d.length/averageLength));
+        d.bm25+=m.contribution;
+      }
+      maxBM25=Math.max(maxBM25,d.bm25);
+      maxRRF=Math.max(maxRRF,d.rrf);
+    }
+    for(const d of docs) {
+      d.textPart=maxBM25 ? textWeight*(d.bm25/maxBM25) : 0;
+      d.rankPart=(1-textWeight)*(d.rrf/maxRRF);
+      d.score=d.textPart+d.rankPart;
+    }
+    docs.sort((a,b)=>b.score-a.score || a.initial-b.initial);
+    docs.forEach((d,i)=>{ d.rank=i+1; });
+    return {query,terms,topK,requestedWeight,textWeight,count,duplicates,conflicts,
+      averageLength,k1,b,rrfConstant:60,maxBM25,maxRRF,results:docs.slice(0,topK)};
+  }
+  return {rank,validate,limits};
+})();
+if(typeof module !== 'undefined') module.exports = Ginkgo;
+const exampleData={"query":"coral reef recovery","textWeight":0.6,"topK":7,"sources":[{"name":"Keyword","results":[{"id":"OC-01","text":"Marine habitat atlas\nA coastal survey of seagrass beds and reef habitats across the eastern lagoon."},{"id":"OC-02","text":"Coral bleaching signals\nHeat stress and changes in coral color can flag the onset of bleaching."},{"id":"OC-03","text":"Reef fish diversity\nFish counts return to baseline as reef shelter improves after storms."},{"id":"OC-04","text":"Coral reef recovery\nCoral recruitment and reef recovery rose together on protected sites."},{"id":"OC-05","text":"Ocean temperature trends\nDaily sea temperatures from shallow coastal monitoring stations."},{"id":"OC-06","text":"Restoring damaged reefs\nField trials tracked coral growth and recovery after transplanting fragments."},{"id":"OC-07","text":"Recovery after storms\nRecovery of reef cover varied with depth and distance from shore."}]},{"name":"Vector","results":[{"id":"OC-06","text":"Restoring damaged reefs\nField trials tracked coral growth and recovery after transplanting fragments."},{"id":"OC-04","text":"Coral reef recovery\nCoral recruitment and reef recovery rose together on protected sites."},{"id":"OC-07","text":"Recovery after storms\nRecovery of reef cover varied with depth and distance from shore."},{"id":"OC-02","text":"Coral bleaching signals\nHeat stress and changes in coral color can flag the onset of bleaching."}]},{"name":"Archive","results":[{"id":"OC-04","text":"Coral reef recovery\nCoral recruitment and reef recovery rose together on protected sites."},{"id":"OC-07","text":"Recovery after storms\nRecovery of reef cover varied with depth and distance from shore."},{"id":"OC-03","text":"Reef fish diversity\nFish counts return to baseline as reef shelter improves after storms."}]}]};
+const strings={"en":{"title":"Search reranking","offline":"Offline","help":"Scoring guide","sample":"Load sample","example":"Sample data","edit":"Edit sources","export":"Export JSON","query":"Search query","qhint":"Leave blank for rank fusion only","weight":"Text weight","terms":"Text match","fusion":"Rank fusion","k":"Top K","upK":"Increase Top K","downK":"Decrease Top K","counts":"{hits} hits · {sources} sources · {docs} unique results","changes":"Rank changes","rose":"Moved up","fell":"Moved down","same":"Unchanged","before":"First seen","after":"Reranked","score":"Score","selected":"Score breakdown","origin":"Source ranks","detail":"View calculation","details":"Calculation details","sort":"First seen follows input order. Select a result to inspect its score.","only":"Showing the top {k} of {n}. Initial positions refer to the full input.","empty":"No results yet","emptyHelp":"Add a source and its results, or load the sample.","issue":"Skipped repeats: {d} · IDs with conflicting text kept separate: {c}","conflict":"Different texts share this ID.","dupe":"Repeated","noQuery":"No query terms. Only source ranks count.","none":"No text matches. Text contributes zero.","busy":"Reranking…","done":"{n} results ready","saved":"JSON download requested. Check your downloads.","close":"Close","cancel":"Cancel","apply":"Apply and rerank","load":"Open JSON file","manual":"Manual entry","json":"Paste JSON","add":"Add row","clear":"New list","source":"Source","id":"Document ID","body":"Document text","remove":"Remove row {n}","num":"Numeric ID","manHelp":"Repeat a source name to add hits in rank order. Use the same ID and exact text to fuse hits.","jsonHelp":"Paste a request or an ordered array of {source, id, text} rows. UTF-8 JSON, up to 2 MiB.","badJson":"Check the JSON syntax, including quotes and commas. Your draft is still here.","badRow":"Row {n} needs source, id and text. Use only these three keys.","badFile":"Choose a readable UTF-8 JSON file up to 2 MiB.","dirty":"Replace your current work? Download the input first if you need a copy.","discard":"Discard changes in this editor?","input":"Save input","one":"Select a result to see its score.","match":"Matched terms","notfound":"No matching terms","freq":"Frequency","df":"Docs","contrib":"Contribution","total":"Combined score","step":"Rank {a} to {b}","top":"Rank #{r}","guide1":"Prepare the lists","guide2":"Read the chart","guide3":"Check the result","guideA":"Edit sources to type or paste ranked hits, best first. Identical ID type, value and text form one result. Each source votes once per result. Conflicting texts stay separate.","guideB":"The left column orders the finalists by first appearance across the input lists. The right shows the top K by score. Ties keep the original order. Adjust the slider to trade text relevance against agreement across sources.","guideC":"BM25 uses distinct query terms, counting individual Han characters and sequences of letters or numbers. RRF sums 1 / (60 + original rank). Each score is divided by its maximum across all candidates before weighting. A zero maximum contributes zero. No model or semantic similarity is used.","guideD":"Export JSON saves the top results and their evidence. Save input in the editor to reopen your full lists later. Only the language preference is stored locally.","calc":"Each component = raw score ÷ maximum × weight. Values below are rounded for display.","len":"{n} documents · length {l} · mean {avg} tokens","zero":"Zero maximum, no contribution","rank":"Rank","raw":"Full text","keep":"The draft will replace the current lists when applied.","kerror":"Choose a whole number from 1 to 100.","iderror":"Use a safe integer for a numeric ID, or switch to text.","loadSample":"Use sample","hits":"{m} of {n} terms matched","noMatch":"No matching terms","busyFile":"Reading JSON…","full":"Inspect document","locked":"Sample loaded","reset":"Replace the draft with an empty list?","sameSource":"Keep source rows together. Add at least one hit per source for manual editing.","draft":"Close without applying this draft?"},"zh-CN":{"title":"检索结果重排","offline":"离线运行","help":"计分说明","sample":"载入示例","example":"示例数据","edit":"编辑来源","export":"导出 JSON","query":"检索词","qhint":"留空仅按名次融合","weight":"文本权重","terms":"文本匹配","fusion":"排名融合","k":"返回条数","upK":"增加返回条数","downK":"减少返回条数","counts":"{hits} 条命中 · {sources} 个来源 · {docs} 条独立结果","changes":"排名变化","rose":"上升","fell":"下降","same":"持平","before":"首次出现","after":"重排后","score":"得分","selected":"得分分解","origin":"各来源原排名","detail":"查看计算过程","details":"计算明细","sort":"左侧按首次出现的顺序排列。选择一条结果查看得分依据。","only":"显示前 {k} 条，共 {n} 条。初始位置按全部输入计算。","empty":"暂无结果","emptyHelp":"请编辑来源并添加候选，或载入示例。","issue":"跳过重复计分 {d} 次 · 正文冲突且分开保留的 ID 共 {c} 个","conflict":"同一 ID 对应不同正文。","dupe":"重复","noQuery":"没有可用检索词，仅按来源排名计算。","none":"没有匹配的词项，文本贡献为零。","busy":"正在重排…","done":"已生成 {n} 条结果","saved":"已请求下载 JSON，请查看下载记录。","close":"关闭","cancel":"取消","apply":"应用并重排","load":"打开 JSON 文件","manual":"手动录入","json":"粘贴 JSON","add":"添加一行","clear":"新建列表","source":"来源","id":"文档 ID","body":"文档正文","remove":"移除第 {n} 行","num":"数字 ID","manHelp":"同一来源按排名逐行填写。只有 ID 和正文完全相同的记录才会融合。","jsonHelp":"粘贴请求对象或由 {source, id, text} 构成的有序数组。支持 UTF-8 JSON，最大 2 MiB。","badJson":"请检查 JSON 语法、双引号与逗号。已保留草稿。","badRow":"第 {n} 行需填写 source、id、text，请仅使用这三个字段。","badFile":"请选择可读取的 UTF-8 JSON 文件，大小不超过 2 MiB。","dirty":"要替换当前内容吗？如需保留，请先下载输入。","discard":"放弃编辑器中的修改吗？","input":"保存输入","one":"选择一条结果查看得分。","match":"命中词项","notfound":"未命中词项","freq":"词频","df":"文档数","contrib":"贡献","total":"综合得分","step":"第 {a} 位至第 {b} 位","top":"第 {r} 位","guide1":"准备来源列表","guide2":"读懂排位图","guide3":"复核结果","guideA":"在编辑来源中按排名从前到后录入或粘贴候选。仅 ID 类型、值与正文全部一致才合并。每个来源对同一结果仅计一次，冲突正文分开保留。","guideB":"左列按入选结果在各组输入中首次出现的顺序排列，右列按得分取前 K 条。同分保留原顺序。可拖动滑块调整文本相关性与多来源排名的权重。","guideC":"BM25 使用去重后的检索词项，汉字逐字，连续字母或数字作为一个词项。RRF 累加 1 / (60 + 来源原排名)。两项分别除以所有候选中的最大值，再加权求和。最大值为零时贡献为零。未使用模型或语义相似度。","guideD":"导出 JSON 保存入选结果与计分依据。如需继续编辑，请在编辑器中保存完整输入。网页仅在本机记住语言。","calc":"各分项按原始分除以最高分再乘权重计算。以下数值为近似显示。","len":"{n} 篇文档 · 当前长度 {l} · 平均长度 {avg} 个词项","zero":"最高分为零，无贡献","rank":"排名","raw":"完整正文","keep":"应用后，草稿将替换当前列表。","kerror":"请填写 1 至 100 的整数。","iderror":"数字 ID 须为安全整数，或切换到文本类型。","loadSample":"使用示例","hits":"命中 {m} / {n} 个词项","noMatch":"未命中检索词","busyFile":"正在读取 JSON…","full":"查看文档","locked":"已载入示例","reset":"要用空列表替换草稿吗？","sameSource":"手动编辑时请将同一来源连续填写，每组至少保留一条。","draft":"关闭且不应用草稿吗？"}};
+const $=id=>document.getElementById(id);
+const item=(tag,text='',cls='')=>{
+  const el=document.createElement(tag);
+  el.textContent=text;
+  if(cls) el.className=cls;
+  return el;
+};
+const svg=(tag,attrs)=>{
+  const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs)) el.setAttribute(k,v);
+  return el;
+};
+const shapes={
+  shield:'M12 2 3.5 5v6c0 5 4 8 8.5 11 4.5-3 8.5-6 8.5-11V5L12 2ZM8 12l3 3 5-6',
+  help:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M9 9a3 3 0 1 1 4 2.8c-1 .4-1 1-1 2M12 17v.1',
+  refresh:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+  stack:'M12 3 2 8l10 5 10-5-10-5ZM2 12l10 5 10-5M2 16l10 5 10-5',
+  download:'M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6',
+  upload:'M12 15V3M7 8l5-5 5 5M4 14v6h16v-6',
+  search:'M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 1 0 0-15M16 16l5 5',
+  minus:'M5 12h14',plus:'M5 12h14M12 5v14',
+  up:'M12 20V4M5 11l7-7 7 7',down:'M12 4v16m-7-7 7 7 7-7',
+  info:'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 11v6M12 7v.2',
+  calc:'M5 2h14v20H5zM8.5 6h7M9 11h.5M14 11h.5M9 15h.5M14 15h.5M9 18h.5M14 18h.5',
+  right:'M9 5l7 7-7 7', x:'M6 6l12 12M6 18 18 6'
+};
+function icon(name,size=18) {
+  const graphic=svg('svg',{viewBox:'0 0 24 24',width:size,height:size,'aria-hidden':'true',fill:'none',
+    stroke:'currentColor','stroke-width':1.8,'stroke-linecap':'round','stroke-linejoin':'round'});
+  graphic.append(svg('path',{d:shapes[name]}));
+  return graphic;
+}
+document.querySelectorAll('[data-i]').forEach(el=>el.append(icon(el.dataset.i)));
+// Fan of ginkgo veins, clipped by the score panel.
+for(let i=0;i<46;i++) {
+  const a=-1.14+i*.051, r=119+7*Math.cos(6*a)-32*Math.exp(-140*a*a);
+  const x=124+Math.sin(a)*r, y=134-Math.cos(a)*r;
+  $('leaf').append(svg('path',{d:'M125 146 Q '+(120+Math.sin(a)*29)+' 77 '+x+' '+y,
+    stroke:'#74dbb3',opacity:.3,fill:'none','stroke-width':1.1}));
+}
+let lang='en';
+const key='LXRankGinkgo.lang';
+try { if(localStorage.getItem(key)==='zh-CN') lang='zh-CN'; } catch {}
+const t=(id,vars={})=>strings[lang][id].replace(/\{(\w+)\}/g,(_,k)=>vars[k]);
+const fmt=(x,n=3)=>x.toFixed(n);
+const pct=x=>+(100*x).toFixed(2)+'%';
+const label=(id,k)=>$(id).setAttribute('aria-label',t(k));
+const pressed=(el,active)=>el.setAttribute('aria-pressed',String(active));
+let data=exampleData, sample=true, current, selected, dirty=false, pending;
+function language(next,remember=false) {
+  lang=next;
+  $('toast').hidden=true;
+  if(remember) try { localStorage.setItem(key,lang); } catch {}
+  document.documentElement.lang=lang;
+  document.title='LXRankGinkgo · '+t('title');
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll('.modalHead .close').forEach(el=>el.setAttribute('aria-label',t('close')));
+  for(const [id,k] of Object.entries({weight:'weight',minus:'downK',plus:'upK',file:'load'})) label(id,k);
+  pressed($('en'),lang==='en');
+  pressed($('zh'),lang==='zh-CN');
+  $('query').placeholder=t('qhint');
+  refresh();
+}
+function fields() {
+  $('query').value=data.query;
+  $('k').value=data.topK;
+  $('weight').value=data.textWeight*100;
+}
+function refresh() {
+  clearTimeout(pending);
+  current=Ginkgo.rank(data,lang);
+  const {results,count,conflicts,duplicates,textWeight,terms,maxBM25}=current;
+  const hits=data.sources.reduce((n,s)=>n+s.results.length,0);
+  $('counts').textContent=t('counts',{hits,sources:data.sources.length,docs:count});
+  $('bm').textContent=pct(textWeight);
+  $('rr').textContent=pct(1-textWeight);
+  $('weight').style.setProperty('--w',pct(textWeight));
+  $('weight').disabled=!terms.length;
+  $('weight').value=textWeight*100;
+  $('minus').disabled=data.topK<=1;
+  $('plus').disabled=data.topK>=100;
+  $('example').hidden=!sample;
+  const warnings=[];
+  if(conflicts || duplicates) warnings.push(t('issue',{d:duplicates,c:conflicts}));
+  if(count && !maxBM25) warnings.push(t(terms.length?'none':'noQuery'));
+  if(!$('k').validity.valid || !$('k').value) warnings.push(t('kerror'));
+  $('warnings').hidden=!warnings.length;
+  $('warnings').textContent=warnings.join(' · ');
+  $('empty').hidden=!!count;
+  $('chart').hidden=$('inspector').hidden=!count;
+  $('hint').textContent=count>results.length?t('only',{k:results.length,n:count}):t('sort');
+  $('status').textContent=t('done',{n:results.length});
+  selected=results.find(r=>r.initial===selected?.initial) || results[0];
+  draw();
+}
+function split(d) {
+  const [title,...rest]=d.text.trim().split(/\r?\n/);
+  return [title,rest.join('\n')];
+}
+function bar(el,d) {
+  const a=item('b'),b=item('b');
+  a.style.width=d.textPart*100+'%';
+  b.style.width=d.rankPart*100+'%';
+  el.setAttribute('aria-hidden','true');
+  el.replaceChildren(a,b);
+}
+function delta(d) {
+  const diff=d.initial-d.rank;
+  const el=item('span','', 'change '+(diff>0?'up':diff<0?'down':''));
+  el.append(icon(diff>0?'up':diff<0?'down':'minus',15));
+  if(diff) el.append(String(Math.abs(diff)));
+  el.setAttribute('aria-hidden','true');
+  return el;
+}
+function draw() {
+  const rows=current.results, first=rows.slice().sort((a,b)=>a.initial-b.initial);
+  const order=new Map(first.map((d,i)=>[d.initial,i]));
+  $('initial').replaceChildren();
+  $('final').replaceChildren();
+  $('links').replaceChildren();
+  if(!rows.length) return;
+  const graphic=svg('svg',{viewBox:'0 0 160 '+(66*rows.length),preserveAspectRatio:'none'});
+  $('links').append(graphic);
+  function link(d){
+    const a=order.get(d.initial)*66+33, b=(d.rank-1)*66+33;
+    const color=d.initial===d.rank?'#819d98':d.initial>d.rank?'#119c84':'#dc816c';
+    const g=svg('g',{stroke:color,fill:color,'data-id':d.initial});
+    g.append(svg('path',{d:'M5 '+a+' C80 '+a+' 80 '+b+' 155 '+b}));
+    for(const [cx,cy] of [[5,a],[155,b]]) g.append(svg('circle',{cx,cy,r:3.4,stroke:'white'}));
+    graphic.append(g);
+  }
+  function row(d,after) {
+    const button=item('button','',after?'after':'before'), name=item('span','','doc');
+    const [title]=split(d);
+    button.dataset.id=d.initial;
+    button.title=title+' · '+t('step',{a:d.initial,b:d.rank});
+    button.setAttribute('aria-label',[t(after?'after':'before'),title,JSON.stringify(d.id),
+      t('step',{a:d.initial,b:d.rank}),t('score'),fmt(d.score)].join(' · '));
+    button.append(item('span',String(after?d.rank:d.initial),'idx'),name);
+    name.append(item('strong',title,'ellipsis'));
+    if(after) {
+      const track=item('span','','bar');
+      bar(track,d);
+      name.append(track);
+      button.append(delta(d),item('span',fmt(d.score),'value'));
+    } else name.append(item('small',String(d.id),'ellipsis'));
+    button.onclick=()=>{
+      selected=d;
+      inspect();
+      if(matchMedia('(max-width: 935px)').matches) $('inspector').scrollIntoView({block:'nearest'});
+    };
+    button.onmouseenter=()=>highlight(d.initial);
+    button.onmouseleave=()=>highlight(selected.initial);
+    return button;
+  }
+  $('initial').append(...first.map(d=>row(d,false)));
+  $('final').append(...rows.map(d=>row(d,true)));
+  rows.forEach(link);
+  inspect();
+}
+function highlight(n) {
+  for(const el of $('plot').querySelectorAll('[data-id]')) {
+    const on=+el.dataset.id===n;
+    if(el.tagName==='g') el.classList.toggle('on',on);
+    else el.classList.toggle('hover',on);
+  }
+}
+function inspect() {
+  $('inspector').scrollTop=0;
+  const d=selected;
+  highlight(d.initial);
+  for(const el of $('plot').querySelectorAll('button')) pressed(el,+el.dataset.id===d.initial);
+  const line=$('links').querySelector('g[data-id="'+d.initial+'"]');
+  line.parentElement.append(line);
+  const [title,excerpt]=split(d);
+  $('total').textContent=fmt(d.score);
+  $('badge').textContent=t('top',{r:d.rank});
+  $('docLabel').replaceChildren(item('span',JSON.stringify(d.id)),item('span',t('hits',{m:d.matches.length,n:current.terms.length})));
+  $('docTitle').textContent=title;
+  $('excerpt').textContent=[d.conflict?t('conflict'):'',excerpt].filter(Boolean).join(' ');
+  bar($('bar'),d);
+  $('parts').replaceChildren();
+  for(const [k,v,w,cls] of [['BM25',d.textPart,current.textWeight,''],['RRF',d.rankPart,1-current.textWeight,'light']]) {
+    const part=item('div','','part'), name=item('span');
+    name.append(item('b','','dot '+cls),k,item('small',t(k==='BM25'?'terms':'fusion')+' · '+pct(w)));
+    part.append(name,item('b',fmt(v)));
+    $('parts').append(part);
+  }
+  $('positions').replaceChildren(...d.positions.map(p=>{
+    const el=item('div','','rec');
+    el.append(item('span',p.source),item('small','#'+p.rank),item('b',p.counted?'+'+fmt(p.contribution,5):t('dupe')));
+    return el;
+  }));
+}
+function update() {
+  const k=$('k').valueAsNumber;
+  data={...data,query:$('query').value,topK:$('k').validity.valid&&k?k:data.topK};
+  dirty=true;
+  refresh();
+}
+$('query').oninput=()=>{
+  clearTimeout(pending);
+  $('status').textContent=t('busy');
+  pending=setTimeout(update,120);
+};
+$('query').onkeydown=e=>{if(e.key==='Enter') update();};
+$('query').onchange=update;
+$('k').oninput=update;
+$('k').onblur=()=>{ $('k').value=data.topK; refresh(); };
+$('plus').onclick=()=>{ $('k').value=data.topK+1;update(); };
+$('minus').onclick=()=>{ $('k').value=data.topK-1;update(); };
+$('weight').oninput=()=>{data={...data,textWeight:+$('weight').value/100};update();};
+$('en').onclick=()=>language('en',true);
+$('zh').onclick=()=>language('zh-CN',true);
+let toastTimer;
+function download(value,suffix) {
+  const a=item('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/json'}));
+  a.download='LXRankGinkgo-'+suffix+'.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  $('status').textContent=t('saved');
+  if(!$('editor').open) {
+    $('toast').textContent=t('saved');
+    $('toast').hidden=false;
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>$('toast').hidden=true,3000);
+  }
+}
+$('export').onclick=()=>download(current,'results');
+$('sample').onclick=()=>{
+  if(dirty && !confirm(t('dirty'))) return;
+  data=exampleData; sample=true; selected=null; dirty=false;
+  fields();refresh();
+  $('status').textContent=t('locked');
+};
+
+function report(title) {
+  $('rTitle').textContent=t(title);
+  $('report').replaceChildren();
+  $('read').showModal();
+  $('read').scrollTop=0;
+  return $('report');
+}
+$('guide').onclick=()=>{
+  const r=report('help');
+  for(const [h,p] of [['guide1','guideA'],['guide2','guideB'],['guide3','guideC']]) r.append(item('h3',t(h)),item('p',t(p)));
+  r.append(item('p',t('guideD')));
+};
+function table(head,rows) {
+  const el=item('table');
+  for(const [idx,values] of [head,...rows].entries()){
+    const tr=item('tr');
+    for(const v of values) tr.append(item(idx?'td':'th',v));
+    el.append(tr);
+  }
+  return el;
+}
+$('details').onclick=()=>{
+  const r=report('details'), d=selected, w=current.textWeight;
+  const banner=item('div','','summary');
+  banner.append(item('b',JSON.stringify(d.id)+' · '+t('step',{a:d.initial,b:d.rank})),item('strong',fmt(d.score,5)));
+  r.append(banner,item('h3',t('total')),item('p',t('calc')));
+  for(const [name,x,max,weight,value] of [['BM25',d.bm25,current.maxBM25,w,d.textPart],['RRF',d.rrf,current.maxRRF,1-w,d.rankPart]]) {
+    const calc=max ? fmt(x,6)+' ÷ '+fmt(max,6)+' × '+pct(weight)+' = '+fmt(value,6) : t('zero');
+    r.append(item('div',name+'   '+calc,'formula'));
+  }
+  r.append(item('p',fmt(d.textPart,6)+' + '+fmt(d.rankPart,6)+' ≈ '+fmt(d.score,6),'formula'),item('h3','BM25 · '+t('match')));
+  r.append(d.matches.length ? table([t('match'),t('freq'),t('df'),'IDF',t('contrib')],
+    d.matches.map(m=>[m.term,m.tf,m.df,fmt(m.idf,5),fmt(m.contribution,6)])) : item('p',t('notfound')));
+  r.append(item('p',t('len',{n:current.count,l:d.length,avg:fmt(current.averageLength,2)})+' · k₁ = 1.2 · b = 0.75'));
+  r.append(item('h3','RRF · '+t('origin')),table([t('source'),t('rank'),t('contrib')],d.positions.map(p=>
+    [p.source,p.rank,p.counted?'1 / (60 + '+p.rank+') ≈ '+fmt(p.contribution,6):t('dupe')+' · 0'])));
+  r.append(item('h3',t('raw')),item('p',d.text,'full'));
+};
+
+let mode, draftDirty=false, inputBase, readID=0;
+const originals=new WeakMap();
+const problem=error=>{
+  $('problem').hidden=!error;
+  $('problem').textContent=error?.message || '';
+  if(error) $('problem').scrollIntoView({block:'nearest'});
+};
+function manualRow(source='',hit={id:'',text:''}) {
+  const row=item('div','','row');
+  function field(name,value,cls,multiline=false){
+    const label=item('label',t(name));
+    const el=item(multiline?'textarea':'input','',cls);
+    el.value=value;
+    label.append(el);
+    row.append(label);
+    return el;
+  }
+  field('source',source,'source');
+  const wrap=item('div');
+  const id=field('id',hit.id,'docId');
+  wrap.append(id.parentNode);
+  row.append(wrap);
+  const numeric=item('input');
+  numeric.type='checkbox';
+  numeric.checked=typeof hit.id==='number';
+  const check=item('label','','numLabel');
+  check.append(numeric,t('num'));
+  wrap.append(check);
+  const body=field('body',hit.text,'body',true);
+  // A textarea normalizes CRLF and CR on read. Keep untouched source text byte-for-byte.
+  originals.set(row,{raw:hit.text,visible:body.value});
+  const remove=item('button','','quiet');
+  remove.append(icon('x'));
+  remove.onclick=()=>{row.remove();draftDirty=true;numberRows();$('add').focus();};
+  row.append(remove);
+  $('rows').append(row);
+  return row;
+}
+function numberRows(){
+  $('rows').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-label',t('remove',{n:i+1})));
+}
+function displayMode(next) {
+  mode=next;
+  const json=next==='json';
+  pressed($('jsonMode'),json);
+  pressed($('manualMode'),!json);
+  $('manualPane').hidden=json;
+  $('jsonPane').hidden=!json;
+  problem();
+}
+function manual(request) {
+  $('rows').replaceChildren();
+  for(const s of request.sources) for(const hit of s.results) manualRow(s.name,hit);
+  inputBase=request;
+  numberRows();
+  displayMode('manual');
+}
+function showJSON(text) {
+  $('json').value=text;
+  displayMode('json');
+}
+function grouped(rows) {
+  const groups=new Map();
+  rows.forEach(({source,id,text})=>{
+    if(!groups.has(source)) groups.set(source,{name:source,results:[]});
+    groups.get(source).results.push({id,text});
+  });
+  return Array.from(groups.values());
+}
+function readDraft() {
+  let request;
+  if(mode==='json'){
+    const value=$('json').value;
+    if(new Blob([value]).size>2097152) throw Error(t('badFile'));
+    try {request=JSON.parse(value);} catch {throw Error(t('badJson'));}
+    if(Array.isArray(request)) {
+      request.forEach((r,i)=>{
+        if(!r || typeof r!=='object' || !['source','id','text'].every(k=>Object.hasOwn(r,k)) ||
+            Object.keys(r).length!==3) throw Error(t('badRow',{n:i+1}));
+      });
+      request={...data,sources:grouped(request)};
+    }
+  } else {
+    const rows=[];
+    for(const row of $('rows').children){
+      const id=row.querySelector('.docId').value;
+      const num=row.querySelector('[type=checkbox]').checked;
+      if(num && (!/^(0|-?[1-9]\d*)$/.test(id) || !Number.isSafeInteger(+id))) throw Error(t('iderror'));
+      const original=originals.get(row);
+      const value=row.querySelector('.body').value;
+      const source=row.querySelector('.source').value;
+      if(!source && !id && !value) continue;
+      rows.push({source,id:num?Number(id):id,text:value===original.visible?original.raw:value});
+    }
+    request={...inputBase,sources:grouped(rows)};
+  }
+  return Ginkgo.validate(request,lang);
+}
+function withDraft(fn){
+  try {fn(readDraft());} catch(e){ problem(e); }
+}
+$('edit').onclick=()=>{
+  draftDirty=false;
+  inputBase=data;
+  if(data.sources.some(s=>!s.results.length) || data.sources.flatMap(s=>s.results).length>50)
+    showJSON(JSON.stringify(data,null,2));
+  else manual(data);
+  $('editor').showModal();
+  $('editor').scrollTop=0;
+};
+$('editor').oninput=event=>{if(event.target!==$('file')) draftDirty=true;};
+$('add').onclick=()=>{
+  const row=manualRow();
+  numberRows();
+  draftDirty=true;
+  row.querySelector('input').focus();
+  row.scrollIntoView({block:'center'});
+};
+$('clear').onclick=()=>{
+  if((draftDirty || dirty) && !confirm(t('reset'))) return;
+  draftDirty=true;
+  manual({...data,sources:[]});
+  $('add').click();
+};
+$('jsonMode').onclick=()=>{
+  if(mode!=='json') withDraft(value=>showJSON(JSON.stringify(value,null,2)));
+};
+$('manualMode').onclick=()=>{
+  if(mode!=='manual') withDraft(value=>{
+    if(value.sources.some(s=>!s.results.length)) throw Error(t('sameSource'));
+    manual(value);
+  });
+};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async()=>{
+  const file=$('file').files[0];
+  $('file').value='';
+  if(!file || ((draftDirty || dirty) && !confirm(t('dirty')))) return;
+  const ticket=++readID;
+  $('apply').disabled=true;
+  $('editor').querySelector('.pad').inert=true;
+  $('save').disabled=true;
+  $('problem').hidden=false; $('problem').textContent=t('busyFile');
+  $('status').textContent=t('busyFile');
+  try {
+    if(file.size>2097152) throw Error();
+    const value=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    if(!$('editor').open || ticket!==readID) return;
+    showJSON(value);
+    draftDirty=true;
+  } catch {if(ticket===readID) problem(Error(t('badFile')));}
+  finally {
+    $('editor').querySelector('.pad').inert=false;
+    $('apply').disabled=$('save').disabled=false;
+    $('status').textContent='';
+  }
+};
+$('save').onclick=()=>withDraft(request=>download(request,'input'));
+$('apply').onclick=()=>withDraft(request=>{
+  data=request;
+  sample=false; dirty=true; draftDirty=false; selected=null;
+  fields();refresh();
+  $('editor').close();
+});
+function canClose() {return !draftDirty || confirm(t('draft'));}
+$('editor').onclose=()=>{readID++;};
+$('editor').oncancel=e=>{if(!canClose()) e.preventDefault();};
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>{
+  const dialog=b.closest('dialog');
+  if(dialog.id!=='editor' || canClose()) dialog.close();
+});
+fields();
+language(lang);
+</script>
+</body>
+</html>

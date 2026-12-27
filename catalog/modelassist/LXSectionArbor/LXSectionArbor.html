@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LXSectionArbor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%20%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23283624%22%2F%3E%0A%20%3Cpath%20d%3D%22M29%2054V28H35V54Z%22%20fill%3D%22%23f9f7e9%22%2F%3E%0A%20%3Cpath%20d%3D%22M31%2044Q10%2044%209%2025Q30%2025%2031%2044ZM34%2036Q54%2036%2055%2017Q35%2017%2034%2036Z%22%20fill%3D%22%23c8e88c%22%2F%3E%0A%20%3Cpath%20d%3D%22M32%2028Q19%2017%2032%206Q45%2017%2032%2028Z%22%20fill%3D%22%23f9f7e9%22%2F%3E%0A%3C%2Fsvg%3E">
+<style>*{box-sizing:border-box}
+:root{--ink:#242e21;--fine:#606954;--olive:#283624;--green:#426338;--line:#d8dccd;--lime:#d4ec9b;--paper:#fffef8;--mono:Consolas,Menlo,monospace;--serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;color:var(--ink);font:15px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f5f5ea;caret-color:var(--green);scrollbar-color:#aab39e transparent;scrollbar-width:thin}
+html{height:100%}
+body{margin:0;height:100%;container:desk / inline-size}
+.desk{display:grid;grid-template-columns:clamp(252px,20.5vw,310px) minmax(0,1fr);height:100%;min-height:540px}
+#toggle{display:none}
+#skip{position:fixed;top:-100px;left:10px;z-index:5;background:var(--paper)}
+#skip:focus{top:10px}
+[hidden]{display:none!important}
+::selection{background:#def3ad;color:#162714}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,input{min-height:38px;border-radius:7px;border:1px solid transparent;background:none;font-size:14px;font-weight:600;padding:0 12px}
+button,select{cursor:pointer}
+button,[data-icon],.panelHead,.actions,.languages,.file,.brand,.headline,.field,.pair,.settings,.editorbar,header,.tabs,.meta,.measure,.trail,.tools,.ranges{display:flex;align-items:center;gap:9px}
+button{justify-content:center;white-space:nowrap;transition:background .14s ease-out}
+button:hover{background:#e9eddc}
+button:disabled{opacity:.62;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid #9a5b17;outline-offset:2px}
+aside button:focus-visible,#export:focus-visible,#apply:focus-visible{outline-color:#d6954c}
+svg{display:block;flex:none}
+.ico{width:18px;height:18px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none}
+h1,h2,h3,p,pre{margin:0}
+aside{background:var(--olive);color:#fafbed;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.brand{height:84px;flex:none;font-size:21px;font-weight:600;letter-spacing:-.65px;padding:0 22px;gap:7px}
+.brand svg{width:42px;height:42px}
+.imports{display:grid;gap:10px;margin:14px 23px 28px}
+.imports button{min-height:43px;font-size:15px;border:1px solid #65715b}
+aside button:hover{background:#3b4936}
+#open{color:#22301c;background:var(--lime);border-color:var(--lime)}
+#open:hover{background:#e3f8b4}
+nav{padding:0 14px;overflow:auto;min-height:110px;scrollbar-color:#68785d transparent;position:relative;z-index:1}
+nav h2{color:#beccae;text-transform:uppercase;letter-spacing:1.7px;font-size:12px;line-height:30px;margin:0 12px 8px}
+nav button{justify-content:flex-start;width:100%;border-radius:6px;min-height:39px;position:relative;color:#e0e7d6;font-weight:400;text-align:left;margin:2px 0}
+nav button:focus-visible{outline-offset:-3px}
+nav button[aria-current=true]{color:#f7ffe8;background:#43573a;font-weight:600}
+nav button[aria-current=true] .ico{color:var(--lime)}
+nav button b{font-weight:inherit;overflow:hidden;text-overflow:ellipsis}
+nav button small{font:13px var(--mono);margin-left:auto;color:#cdddb9}
+#outline button{padding-left:calc(14px + var(--depth)*15px);gap:11px}
+#outline button:before{content:"";flex:none;width:7px;height:7px;box-sizing:border-box;border:1px solid #adbfa1;transform:rotate(45deg)}
+#outline button.child:after{content:"";position:absolute;top:-4px;height:23px;width:10px;border:solid #607354;border-width:0 0 1px 1px;left:calc(2px + var(--depth)*15px)}
+#outline button[aria-current=true]:before{background:var(--lime);border-color:var(--lime)}
+.foot{margin-top:auto;position:relative;flex:0 1 157px;min-height:53px;display:flex;align-items:flex-end;overflow:hidden}
+.foot span{font-size:13px;color:#d9e7c7;position:relative;padding:15px 24px;background:var(--olive);width:100%}
+.foot svg.ico{width:16px}
+#contours{position:absolute;bottom:46px;width:100%;stroke:#a4c579;stroke-width:1;fill:none;opacity:.34}
+main{--inset:clamp(28px,3.45vw,66px);min-width:0;display:flex;flex-direction:column;min-height:0}
+header{justify-content:space-between;min-height:74px;background:#fcfcf5;padding:10px var(--inset);border-bottom:1px solid var(--line);gap:20px}
+.file{min-width:0;gap:10px}
+.file b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.file i{color:#557743}
+.file .ico{width:21px;height:21px}
+#badge{color:#586448;font-weight:600;font-size:12px;border:1px solid #d7ddc8;border-radius:5px;background:#eff1e4;padding:1px 8px;white-space:nowrap}
+.actions{gap:4px}
+.actions button{font-weight:500;padding:0 10px;color:#444f3e}
+.languages{margin-left:10px;padding:3px;background:#ecefe2;border-radius:8px;gap:1px}
+.languages button{border-radius:6px;font-size:13px;min-height:31px}
+.languages [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #28362424;font-weight:600}
+#control{padding:0 var(--inset)}
+.headline,.panelHead{justify-content:space-between}
+.headline{padding:28px 0 22px}
+h1{font:normal clamp(34px,3vw,46px)/1.17 var(--serif);letter-spacing:-1.2px}
+:lang(zh-CN) h1{font-weight:600;letter-spacing:0;font-size:34px}
+#export,#apply,#confirmReplace{background:#365932;color:#fff;padding:0 18px;min-height:43px;font-size:15px}
+#export:hover,#apply:hover,#confirmReplace:hover{background:#284825}
+.settings{gap:28px;flex-wrap:wrap}
+.field,.editorbar{font-size:14px;font-weight:600;color:#46533f;gap:12px}
+input,select{border-color:#c6cbb9;color:var(--ink);background:var(--paper);font-weight:500;font-variant-numeric:tabular-nums}
+input{width:91px}
+select{padding:0 9px}
+.pair{gap:0}
+.pair input{border-radius:7px 0 0 7px}
+.pair select{border-left:0;border-radius:0 7px 7px 0}
+#verified{margin-left:auto;color:#426333;font-size:14px;font-weight:500;gap:6px}
+.tabs{gap:4px;margin-top:27px}
+.tabs button{border-radius:9px 9px 0 0;min-height:44px;padding:0 18px;color:#555f49}
+.tabs button[aria-pressed=true]{background:var(--paper);border-color:var(--line);border-bottom-color:var(--paper);margin-bottom:-1px;z-index:1;color:#33502b}
+.tabs b{background:#e8efd7;font-size:13px;padding:0 7px;border-radius:4px;font-weight:600}
+#summary{margin-left:auto;font-size:13px;color:var(--fine);font-variant-numeric:tabular-nums}
+#workspace{margin:0 var(--inset) 24px;display:flex;min-height:0;flex:1;background:var(--paper);border:1px solid var(--line);border-radius:0 10px 10px 10px;overflow:hidden}
+#feed{flex:1;min-width:0;overflow:auto;scrollbar-gutter:stable}
+#feed:focus-visible{outline-offset:-4px}
+article{padding:22px 30px 24px;position:relative;overflow-wrap:anywhere}
+article+article{border-top:1px solid var(--line)}
+article.selected{background:#f5f8e9}
+.meta{justify-content:space-between;gap:12px;min-height:31px}
+.trail{font-size:14px;color:#506349;font-weight:500;flex-wrap:wrap;gap:6px}
+.trail .ico{width:14px;height:14px;color:#829475}
+#workspace:has(#origin:not([hidden])) .trail{font-size:13px;gap:3px}
+.index{font:600 13px var(--mono);color:#3f602f;background:#e8f0d7;border-radius:5px;padding:5px 9px;margin-right:7px}
+.tools{gap:2px}
+.tools button,.panelHead button{padding:0;width:34px;min-height:32px;color:#47593d}
+.tools .locate{font-size:13px;font-weight:500;gap:5px;width:auto;padding:0 7px}
+.tools button[aria-pressed=true]{background:#daebbc}
+article h2{font:normal 26px/1.3 var(--serif);margin:10px 0 5px;letter-spacing:-.4px}
+.body{font-size:16px;line-height:1.64;color:#364131;max-width:83ch;white-space:pre-wrap;tab-size:4;margin:9px 0 0}
+.body.code{font:14px/1.6 var(--mono)}
+mark{background:#e0f0b8;color:#2e4622;border-radius:2px}
+.measure{margin-top:18px;color:var(--fine);gap:12px;font-size:13px;flex-wrap:wrap}
+.ranges{gap:16px;margin-left:auto;font:13px var(--mono);color:#59664d}
+.ruler{position:relative;background:#e5e9d8;height:9px;width:clamp(105px,13vw,210px);overflow:hidden;border-radius:2px}
+.ruler span{display:block;height:100%;background:#80ab51}
+.ruler:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(5% - 2px),#fffef8 calc(5% - 2px),#fffef8 5%)}
+.size{font:13px var(--mono);color:#47613b}
+.split{font-size:12px;color:#894310;display:inline-flex;align-items:center;gap:4px}
+#origin,#editor{display:flex;flex-direction:column;min-width:0}
+#origin{width:44%;padding:24px;border-left:1px solid var(--line);background:#f6f6ed}
+.panelHead h2,dialog h2{font:normal 24px var(--serif)}
+#ref{margin:14px 0 10px;color:var(--fine);font-size:14px;overflow-wrap:anywhere}
+#raw{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font:14px/1.75 var(--mono);overflow:auto;flex:1}
+#raw mark{background:#dceca8}
+#coords{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font:13px/1.8 var(--mono);white-space:pre-line}
+#editor{flex:1;padding:24px;gap:14px}
+.editorbar{flex-wrap:wrap}
+.editorbar.end{justify-content:flex-end}
+#fill{margin-left:auto}
+#hint{color:var(--fine);overflow-wrap:anywhere;font-size:14px}
+textarea{padding:14px;border:1px solid #b4bea3;border-radius:6px;resize:none;background:#fff;font:15px/1.65 var(--mono);tab-size:4}
+#draft{flex:1;min-height:90px}
+#status,#error{font-size:14px;color:#3f602f;margin-top:10px}
+#status[role=alert],#error{color:#953b1d}
+dialog{background:var(--paper);max-width:min(520px,92vw);max-height:86vh;border:0;padding:28px;border-radius:14px;color:var(--ink)}
+dialog::backdrop{background:#14221366}
+dialog h3{font-size:15px;margin:18px 0 3px}
+dialog p{margin:10px 0 20px;color:#475440;line-height:1.6}
+#copyText{width:100%;height:200px;margin:16px 0}
+@media(min-width:1700px){main{max-width:1480px}}
+@container desk (max-width:1140px){
+  .desk{grid-template-columns:238px minmax(0,1fr)}
+  main{--inset:24px}.brand{padding:0 12px;font-size:19px}
+  .actions button{padding:0 7px}.actions{gap:1px}.settings{gap:16px}
+  .field{gap:7px}article{padding:18px 21px}
+  #verified{font-size:13px}.measure{gap:9px}.ranges{gap:10px}
+}
+@container desk (max-width:940px){
+  main{--inset:17px}
+  .desk{grid-template-columns:210px minmax(0,1fr)}
+  .brand{font-size:17px}.brand svg{width:32px}.imports{margin:6px 14px 20px}
+  header{flex-wrap:wrap;gap:5px}.settings{gap:10px}
+  #summary{display:none}#verified{margin-left:0}
+  #workspace:has(#origin:not([hidden])) #feed{display:none}#origin{width:100%}
+}
+@container desk (max-width:840px){
+  .desk{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);min-height:760px}
+  .brand,.foot,nav{display:none}
+  aside{overflow:visible}
+  .imports{display:flex;flex-wrap:wrap;gap:7px;margin:9px 15px}
+  .imports button{padding:0 9px;min-height:36px;font-size:14px}
+  #toggle{display:flex;margin-left:auto}
+  aside:has(#toggle[aria-expanded=true]) nav{display:block;max-height:215px;padding-bottom:12px}
+  .desk:has(#toggle[aria-expanded=true]){min-height:975px}
+  header{padding-block:8px;min-height:58px}
+  .actions{flex-wrap:wrap}
+  .actions button{font-size:13px}
+  .headline{padding:13px 0;flex-wrap:wrap}
+  h1,:lang(zh-CN) h1{font-size:29px}
+  #export{padding:0 10px;font-size:14px;min-height:38px}
+  .tabs{margin-top:10px}
+  .field input{width:81px}
+  .editorbar{gap:8px}
+  #origin,#editor{padding:14px}
+  #editor{overflow:auto}
+  .ranges{margin-left:0}
+  .settings{gap:8px 12px}
+  article{padding:16px}
+  .trail{min-width:0}
+  .trail span{max-width:100%}
+}
+@media(max-height:690px){
+  .headline{padding:12px 0}.tabs{margin-top:12px}header{min-height:58px;padding-block:7px}
+  .brand{height:62px}.foot{flex-basis:52px}#workspace{margin-bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="desk">
+<button id="skip" data-t="skip"></button>
+<aside>
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <rect width="64" height="64" rx="14" fill="#283624"/>
+ <path d="M29 54V28H35V54Z" fill="#f9f7e9"/>
+ <path d="M31 44Q10 44 9 25Q30 25 31 44ZM34 36Q54 36 55 17Q35 17 34 36Z" fill="#c8e88c"/>
+ <path d="M32 28Q19 17 32 6Q45 17 32 28Z" fill="#f9f7e9"/>
+</svg></span>LXSectionArbor</div>
+  <div class="imports">
+    <button id="open" data-icon="folder" data-t="open"></button>
+    <input type="file" hidden id="file" accept=".md,.markdown,.txt,.json">
+    <button id="paste" data-icon="paste" data-t="paste"></button>
+    <button id="toggle" aria-controls="tree" aria-expanded="false" data-t="outline" data-icon="grid"></button>
+  </div>
+  <nav id="tree" aria-labelledby="treeName">
+    <h2 id="treeName" data-t="outline"></h2>
+    <button id="all"></button>
+    <div id="outline"></div>
+  </nav>
+  <div class="foot"><svg aria-hidden="true" id="contours" viewBox="0 0 280 124" preserveAspectRatio="none"></svg><span data-t="local" data-icon="lock"></span></div>
+</aside>
+<main>
+  <header>
+    <div class="file"><i data-icon="doc"></i><b id="name"></b><span id="badge" data-t="example"></span></div>
+    <div class="actions">
+      <button id="sample" data-t="sample" data-icon="book"></button>
+      <button id="help" data-icon="help" data-t="help"></button>
+      <div class="languages" role="group" aria-label="English / 简体中文">
+        <button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button>
+      </div>
+    </div>
+  </header>
+  <section id="control">
+    <div class="headline">
+      <h1 data-t="title"></h1>
+      <button id="export" data-icon="download" data-t="export"></button>
+    </div>
+    <div class="settings">
+      <div class="field"><label for="limit" data-t="limit"></label>
+        <div class="pair"><input id="limit" value="320" type="number" min="4" max="65536">
+          <select id="unit" data-label="unit"><option value="chars" data-t="chars"></option><option value="bytes" data-t="bytes"></option></select>
+        </div>
+      </div>
+      <div class="field"><label for="overlap" data-t="overlap"></label><input id="overlap" type="number" value="32" min="0" max="65535"></div>
+      <span id="verified" data-icon="verified" data-t="verified"></span>
+    </div>
+    <div id="status" role="status" hidden></div>
+    <div class="tabs">
+      <button id="preview" data-icon="stack"></button>
+      <button id="edit" data-t="edit" data-icon="edit"></button>
+      <span id="summary"></span>
+    </div>
+  </section>
+  <div id="workspace">
+    <section id="feed" tabindex="0" data-label="preview"></section>
+    <section id="origin" hidden>
+      <div class="panelHead"><h2 data-t="source"></h2><button id="closeOrigin" data-icon="close" data-label="close"></button></div>
+      <div id="ref"></div>
+      <pre tabindex="0" id="raw"></pre>
+      <div id="coords"></div>
+    </section>
+    <section id="editor" hidden>
+      <div class="editorbar">
+        <label for="format" data-t="format"></label>
+        <select id="format"><option value="markdown">Markdown</option><option value="sections" data-t="structured"></option></select>
+        <button id="fill" data-t="insert"></button>
+      </div>
+      <label for="draft" id="hint"></label>
+      <textarea id="draft" spellcheck="false" wrap="soft"></textarea>
+      <span role="alert" id="error" hidden></span>
+      <div class="editorbar end"><button id="cancel" data-t="cancel"></button><button id="apply" data-icon="stack" data-t="apply"></button></div>
+    </section>
+  </div>
+</main>
+</div>
+<dialog id="replace" aria-labelledby="replaceTitle">
+  <h2 id="replaceTitle" data-t="replace"></h2><p data-t="warning"></p>
+  <div class="editorbar end"><button id="cancelReplace" autofocus data-t="keep"></button><button id="confirmReplace" data-t="confirm"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="panelHead"><h2 id="guideTitle" data-t="guide"></h2><button id="dismiss" data-icon="close" data-label="close"></button></div>
+  <h3 data-t="step"></h3><p data-t="how"></p><h3 data-t="bounds"></h3><p data-t="explain"></p>
+  <h3 data-t="export"></h3><p data-t="jsonl"></p><h3>MCP</h3><p data-t="mcp"></p>
+</dialog>
+<dialog id="copyBox" aria-labelledby="copyTip"><h2 id="copyTip" data-t="copyTip"></h2><textarea readonly id="copyText" data-label="copy"></textarea><button id="done" data-t="close"></button></dialog>
+<script>
+'use strict';
+
+// The browser build embeds this exact module. All slicing is on the original string.
+const Arbor = (() => {
+  const messages = {
+    shape: ['Provide only Markdown or a sections array, plus optional settings.', '请仅提供 Markdown 或章节数组和可选切分参数。'],
+    input: ['Enter nonblank text without NULs or broken Unicode.', '请提供非空白文本，去除空字符或损坏的 Unicode。'],
+    section: ['Each section needs level (1–6), title and nonempty text only.', '每节只能包含 level（1–6）、title 和非空 text。'],
+    heading: ['Shorten each heading to 256 characters or fewer.', '请将每个标题缩短至 256 个字符以内。'],
+    size: ['Use at most 1 MiB of UTF-8 text and 100,000 lines.', '请将 UTF-8 正文控制在 1 MiB 和 100,000 行以内。'],
+    count: ['Use at most 1,024 sections. Try a smaller document.', '最多支持 1,024 节，请分批处理。'],
+    many: ['More than 4,096 passages. Increase the limit or reduce overlap.', '超过 4,096 片，请提高上限或减少重叠。'],
+    settings: ['Choose chars or bytes, a limit of 4–65,536 and overlap from 0 to limit minus one. Use integers.', '请选择字符或字节。上限为 4–65,536，重叠从 0 到上限减一，两者均须为整数。'],
+    verify: ['Source check failed. Check the passage order and ranges.', '原文校验失败，请检查片段顺序和范围。']
+  };
+  function fail(code) { throw Object.assign(new Error(messages[code][0]),{code}); }
+  const valid = s => typeof s==='string' && !/[\0\uD800-\uDFFF]/u.test(s);
+  const ownKeys = (o,keys) => o && typeof o==='object' && !Array.isArray(o)
+    && Object.keys(o).every(k=>keys.includes(k));
+  const indent = /^(?: {4}| {0,3}\t)/;
+  const bullet = /^ {0,3}(?:[-+*]|\d{1,9}[.)])(?:[ \t]|$)/;
+  const fence = /^ {0,3}(\x60{3,}|~{3,})(.*)$/;
+  const heading = /^ {0,3}(#{1,6})(?:[ \t]|$)/;
+  function tableHead(a,b) {
+    if (!a.includes('|') || !b?.includes('|')) return false;
+    const cells = s => s.trim().replace(/^\||\|$/g,'').split('|');
+    const bars=cells(b);
+    return bars.length===cells(a).length && bars.every(s=>/^:?-+:?$/.test(s.trim()));
+  }
+
+  function parse(text, records, starts) {
+    const sections=[], stack=[];
+    function startSection(at,level,title,record=null) {
+      if (sections.length>=1024) fail('count');
+      if (Array.from(title).length>256) fail('heading');
+      while(stack.length && stack.at(-1).level>=level) stack.pop();
+      const id='s'+(sections.length+1);
+      const s={at,level,title,record,id,blocks:[],parent:stack.at(-1)?.id??null,
+        path:level?[...stack.map(x=>x.title),title]:[]};
+      if (level) stack.push(s);
+      sections.push(s);
+    }
+    if (records) {
+      let at=0;
+      records.forEach(({level,title,text},record)=>{
+        startSection(at,level,title,record);
+        sections.at(-1).blocks.push({kind:'text',a:at,b:at+=text.length});
+      });
+      return sections;
+    }
+    const lines=starts.map((a,i)=>text.slice(a,starts[i+1]).replace(/[\r\n]+$/,''));
+    lines[0]=lines[0].replace(/^\uFEFF/,'');
+    for(let i=0;i<lines.length;) {
+      const row=lines[i], a=starts[i], f=fence.exec(row), h=heading.exec(row);
+      let kind='text', j=i+1;
+      if(f && !(f[1][0]==='\x60' && f[2].includes('\x60'))){
+        kind='code';
+        while(j<lines.length){
+          const end=fence.exec(lines[j++]);
+          if(end && end[1][0]===f[1][0] && end[1].length>=f[1].length && !end[2].trim()) break;
+        }
+      } else if(!row.trim()) {
+        kind='space';
+        while(j<lines.length && !lines[j].trim()) j++;
+      } else if(indent.test(row)){
+        kind='code';
+        while(indent.test(lines[j])) j++;
+      } else if(h){
+        kind='heading';
+        const label=row.slice(row.indexOf('#')+h[1].length).trimEnd();
+        let cut=label.length;
+        while(cut && label[cut-1]==='#') cut--;
+        const title=cut && /[ \t]/.test(label[cut-1]) ? label.slice(0,cut) : label;
+        startSection(a,h[1].length,title.trim());
+      } else if(bullet.test(row)){
+        kind='list';
+        while(j<lines.length && (bullet.test(lines[j]) || (/^\s/.test(lines[j]) && lines[j].trim()))) j++;
+      } else if(tableHead(row,lines[j])){
+        kind='table';
+        for(j++;j<lines.length && lines[j].includes('|') && !heading.test(lines[j]) && !fence.test(lines[j]);j++) {}
+      } else if(!/^ {0,3}>/.test(row) && /^ {0,3}(?:=+|-+)[ \t]*$/.test(lines[j])){
+        kind='heading';
+        startSection(a,lines[j++].trim()[0]==='='?1:2,row.trim());
+      }
+      if(!sections.length) startSection(0,0,'');
+      const blocks=sections.at(-1).blocks, b=starts[j]??text.length;
+      if(kind==='text' && blocks.at(-1)?.kind===kind) blocks.at(-1).b=b;
+      else blocks.push({a,b,kind});
+      i=j;
+    }
+    return sections;
+  }
+
+  function reconstruct(passages) {
+    let end=0;
+    return passages.map((p,i)=>{
+      const [a,b]=p.range.utf16;
+      if(p.index!==i || a+p.overlap.utf16!==end || b-a!==p.text.length || b<=end) fail('verify');
+      end=b;
+      return p.text.slice(p.overlap.utf16);
+    }).join('');
+  }
+  function split(args) {
+    if(!ownKeys(args,['markdown','sections','limit','unit','overlap']) ||
+        ('markdown' in args)===('sections' in args)) fail('shape');
+    const {limit=320,unit='chars',overlap=0,sections:records}=args;
+    if(!['chars','bytes'].includes(unit) || !Number.isInteger(limit) || limit<4 || limit>65536 ||
+        !Number.isInteger(overlap) || overlap<0 || overlap>=limit) fail('settings');
+    let text=args.markdown;
+    if('sections' in args) {
+      if(!Array.isArray(records)|| !records.length) fail('section');
+      if(records.length>1024) fail('count');
+      let total=0;
+      for(const r of records){
+        if(!ownKeys(r,['level','title','text']) || !Number.isInteger(r.level) || r.level<1 || r.level>6 ||
+           !valid(r.title) || !r.title.trim() || /[\r\n]/.test(r.title) || !valid(r.text) || !r.text.length) fail('section');
+        if((total+=r.text.length)>1048576) fail('size');
+      }
+      text=records.map(r=>r.text).join('');
+    }
+    if(!valid(text)||!text.trim()) fail('input');
+    if(text.length>1048576) fail('size');
+
+    // Prefix counts at scalar boundaries. Surrogate interiors are never selected.
+    const bytes=new Uint32Array(text.length+1), chars=new Uint32Array(text.length+1);
+    const starts=[0];
+    for(let i=0;i<text.length;){
+      const cp=text.codePointAt(i), end=i+(cp>65535?2:1);
+      bytes[end]=bytes[i]+(cp<128?1:cp<2048?2:cp<65536?3:4);
+      chars[end]=chars[i]+1;
+      if(end<text.length && (cp===10 || (cp===13 && text[end]!=='\n'))) starts.push(end);
+      i=end;
+    }
+    if(bytes.at(-1)>1048576 || starts.length>100000) fail('size');
+    const measure=unit==='chars'?chars:bytes;
+    const size=(a,b)=>measure[b]-measure[a];
+    const next=i=>i+(text.codePointAt(i)>65535?2:1);
+    const prev=i=>i-(/[\uDC00-\uDFFF]/.test(text[i-1])?2:1);
+    function line(at) {
+      let lo=0,hi=starts.length;
+      while(lo<hi){
+        const mid=(lo+hi)>>>1;
+        if(starts[mid]<=at) lo=mid+1; else hi=mid;
+      }
+      return lo;
+    }
+    // Honour a hard bound even for a single oversized row. Prefer its last full
+    // line, then a nearby word break, before falling back to a scalar boundary.
+    function cut(a,pos,end){
+      let i=pos, row=0, word=0;
+      while(i<end && size(a,next(i))<=limit){
+        i=next(i);
+        if(text[i-1]==='\n'||(text[i-1]==='\r' && text[i]!=='\n')) row=i;
+        if(/\s/.test(text[i-1])) word=i;
+      }
+      if(i===end) return i;
+      return row || (word>pos && size(pos,word)>=size(pos,i)*0.65 ? word : i);
+    }
+    const passages=[], sections=parse(text,records,starts);
+    for(const {at,level,id,parent,path,blocks,record} of sections){
+      let pos=at, prior=at, k=0;
+      while(k<blocks.length){
+        if(passages.length>=4096) fail('many');
+        const first=blocks[k], left=size(pos,first.b);
+        const required=pos===first.a && left<=limit ? left : size(pos,next(pos));
+        const allowance=Math.min(overlap,limit-required);
+        let a=pos;
+        while(a>prior && size(prev(a),pos)<=allowance) a=prev(a);
+        let b=pos;
+        const kinds=new Set(), broken=new Set();
+        while(k<blocks.length){
+          const block=blocks[k];
+          const fits=size(a,block.b)<=limit;
+          // A separator must not become its own passage just because the
+          // paragraph after it already exceeds a full passage.
+          const useTail=block.kind==='text' && size(block.a,block.b)>limit &&
+            size(a,next(b))<=limit && (first.kind==='space' || size(a,b)<limit/2);
+          if(!fits && b!==pos && !useTail) break;
+          kinds.add(block.kind);
+          if(size(block.a,block.b)>limit) broken.add(block.kind);
+          b=fits?block.b:cut(a,b,block.b);
+          if(b<block.b) break;
+          k++;
+        }
+        const range={utf16:[a,b],chars:[chars[a],chars[b]],bytes:[bytes[a],bytes[b]],lines:[line(a),line(b-1)]};
+        const prefix={utf16:pos-a,chars:chars[pos]-chars[a],bytes:bytes[pos]-bytes[a]};
+        passages.push({index:passages.length,section:id,parent,level,path,record,range,overlap:prefix,
+          blocks:[...kinds],splitBlocks:[...broken],text:text.slice(a,b)});
+        prior=pos;
+        pos=b;
+      }
+    }
+    if(reconstruct(passages)!==text) fail('verify');
+    return {unit,limit,overlap,chars:chars.at(-1),bytes:bytes.at(-1),sections:sections.length,
+      count:passages.length,verified:true,passages};
+  }
+  return {split,reconstruct,messages};
+})();
+if(typeof module!=='undefined') module.exports=Arbor;
+
+const example="# Redwood field guide\n\nAt first light, a narrow band of fog hangs between the crowns. The trail follows a creek through the oldest part of the grove, where fallen trunks form bridges above the water.\n\n## Canopy layers\n\nFrom the ridge, the canopy looks like a single surface. Below it, three distinct layers catch the light at different hours of the day. We marked a clearing on the eastern slope to compare them.\n\n### Upper canopy\n\nThe tallest trees stand just above the morning fog. Thin branches carry clusters of short needles. A few broad limbs support tiny gardens of moss and fern.\n\nAt noon the light changes quickly. Take the second reading at the same point on the ridge. Record the time, wind direction and the extent of cloud cover in the margin of the field sheet.\n\n### Understory\n\nSword ferns cover the shaded terraces. Near the bend, young redwoods grow in a ring around an old stump.\n\n- Count the stems in each ring.\n- Record the diameter of the stump.\n- Leave the moss intact.\n\n## Water cycle\n\nA little rain reached the creek overnight. Droplets continued to fall from the canopy long after the sky cleared.\n\n### Fog capture\n\n| Station | Morning | Noon |\n| --- | --- | --- |\n| Ridge | 12 mL | 4 mL |\n| Creek | 8 mL | 2 mL |\n\nThe ridge collector faces the prevailing wind. Empty both trays after each reading.\n\n### Soil moisture\n\nThe soft ground under the ferns holds water for several days. Test the same patch at the start and end of each walk.\n\nField protocol\n--------------\n\nUse a new sheet for every station. Assign a short code before taking a measurement.\n\n### Station notes\n\n~~~text\n# Field entry\nstation = ridge\ncover = partial\n~~~\n\nThis example preserves a heading marker inside the record.\n\n### Station notes\n\nOn the return walk, check the reference marks and sketch any changes along the trail. Keep the two visits separate even when their headings match.\n";
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const key='LXSectionArbor.lang';
+let lang='en';
+try{ if(localStorage.getItem(key)==='zh-CN') lang='zh-CN'; }catch{}
+const words={
+  skip:['Skip to workspace','跳至工作区'],
+  open:['Open file','打开文件'],paste:['Paste text','粘贴文本'],outline:['Document outline','文档目录'],
+  local:['Offline · On this device','离线运行 · 仅限本机'],example:['Sample','示例'],sample:['Load sample','载入示例'],
+  help:['Help','帮助'],title:['Passage preview','片段预览'],export:['Export JSONL','导出 JSONL'],
+  limit:['Limit','上限'],unit:['Counting unit','计量单位'],chars:['Characters','字符'],bytes:['UTF-8 bytes','UTF-8 字节'],
+  overlap:['Overlap','重叠'],verified:['Reconstruction verified','原文还原校验通过'],preview:['Passages','片段'],
+  edit:['Edit source','编辑原文'],source:['Source location','原文位置'],close:['Close','关闭'],format:['Format','输入格式'],
+  structured:['Sections · JSON','章节 · JSON'],insert:['Insert example','插入示例'],apply:['Split text','切分文本'],
+  cancel:['Cancel','取消'],replace:['Replace your current text?','替换当前文本？'],
+  warning:['This will discard your current text. Choose Keep text to go back and save a copy first.','继续将丢弃当前文本。可选择保留文本，返回后先保存副本。'],
+  keep:['Keep text','保留文本'],confirm:['Replace','替换'],guide:['Using LXSectionArbor','使用 LXSectionArbor'],
+  step:['Open or paste','打开或粘贴'],
+  how:['Use UTF-8 Markdown or a JSON array of sections. For Markdown, use # headings or single-line headings underlined with = or -. Headings inside fenced code are ignored. In JSON, each record supplies its own level, title and literal text.','使用 UTF-8 Markdown 或 JSON 章节数组。支持 # 标题和用 = 或 - 加下划线的单行标题。忽略代码围栏内的标题。JSON 每条记录直接提供层级、标题和正文。'],
+  bounds:['Limits and overlap','上限与重叠'],
+  explain:['Lengths count Unicode code points or UTF-8 bytes. The cap includes overlap from the previous passage in the same section. Overlap shrinks to fit whole blocks. Oversize blocks split first at lines, then words or code points. Input up to 1 MiB, 1,024 sections and 4,096 passages.','长度按 Unicode 码点或 UTF-8 字节计算。上限含同一节上一片的重叠前缀。为保留整块，实际重叠可缩短。超长块优先按行拆分，再尝试词间空白或码点。输入最多 1 MiB、1,024 节和 4,096 片。'],
+  jsonl:['One JSON object per passage. Text ranges start at zero and exclude the end. Line numbers start at one and include the end. To rebuild, join text.slice(overlap.utf16) in index order. For sections this recovers the concatenated text fields.','每行一个片段对象。原文偏移从零起，终点不包含在内。行号从一起，包含末行。按索引顺序拼接 text.slice(overlap.utf16) 还原原文。章节数组还原的是各 text 字段拼接的正文。'],
+  mcp:['For assistant access, extract the separate adapter and connect your client to node main.cjs using stdio. The viewer works on its own. Only your language is saved here.','接入助手时请解压独立适配器，在客户端用标准输入输出连接 node main.cjs。网页可以单独使用，本机只记住语言。'],
+  copyTip:['Select the text and press Ctrl+C or ⌘C','选择文本后按 Ctrl+C 或 ⌘C'],copy:['Copy passage','复制片段'],
+  locate:['Show in source','在原文中定位'],find:['Locate','定位'],all:['All passages','全部片段'],untitled:['Untitled','无标题'],intro:['Opening text','开头正文'],
+  lines:['Lines','行号'],char:['chars','字符'],byte:['bytes','字节'],copied:['Passage copied.','已复制片段。'],
+  busy:['Checking source ranges…','正在核对原文范围…'],fileError:['Choose a UTF-8 text file up to 1 MiB.','请选择不超过 1 MiB 的 UTF-8 文本文件。'],
+  badJSON:['Enter a valid JSON array of sections.','请输入有效的 JSON 章节数组。'],plain:['Paste or type Markdown here. Use # for a heading and ## for a subsection.','请在下方粘贴或输入 Markdown。可用 # 标记标题，## 标记小节。'],
+  shapeHint:['One record per section. Example: ','每节一条记录，例如 '],pasted:['Pasted text','粘贴的文本'],split:['Split','已拆分'],
+  heading:['heading','标题'],list:['list','列表'],code:['code','代码'],table:['table','表格'],space:['spacing','空白'],text:['text','正文'],
+  sections:['sections','节'],saved:['JSONL prepared. Check your browser downloads.','JSONL 已生成，请查看浏览器下载。'],
+  record:['Record index','记录索引'],fileRead:['Reading file…','正在读取文件…'],repeated:['Repeated prefix','重叠前缀'],
+  edited:['Edited text','编辑的文本'],oneSection:['section','节'],once:['Storage unavailable. Language applies to this tab.','存储不可用，语言仅在当前标签页生效。']
+};
+const paths={
+  folder:'M3 18V5h7l2 3h9v3M3 19l3-8h16l-3 8H3Z',
+  paste:'M8 5H5v16h14V5h-3M9 3h6v4H9zM9 12h6m-6 4h4',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 018 0v3M12 14v3',
+  doc:'M5 2.5h9L19 8v13.5H5ZM14 3v5h5M9 12h6m-6 4h5',
+  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  help:'M21 12a9 9 0 11-18 0 9 9 0 0118 0ZM9 9a3 3 0 116 0c0 2-3 2-3 5m0 3h.01',
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  verified:'M21 12a9 9 0 11-18 0 9 9 0 0118 0ZM8 12l3 3 5-6',
+  stack:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  edit:'M12 5H4v15h15v-8m-10 3 1-4 9-9 3 3-9 9zM17 4l3 3',
+  close:'M5 5l14 14M5 19 19 5',next:'M9 5l7 7-7 7',
+  copy:'M9 9h11v12H9ZM5 15H3V3h11v2',
+  locate:'M20 12a8 8 0 11-16 0 8 8 0 0116 0ZM12 1v5m0 12v5M1 12h5m12 0h5M14 12a2 2 0 11-4 0 2 2 0 014 0Z',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  split:'M4 7h5l6 10h5m-3-3 3 3-3 3M4 17h5l2-3m3-5 1-2h5m-3-3 3 3-3 3'
+};
+function node(tag,cls='',s=''){
+  const e=document.createElement(tag);e.className=cls;e.textContent=s;return e;
+}
+function icon(name){
+  const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+  s.setAttribute('class','ico');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');
+  p.setAttribute('d',paths[name]);s.append(p);return s;
+}
+for(let i=0;i<21;i++){
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d','M-30 '+(30+i*6)+' C53 '+(-20+i*7)+' 88 '+(130+i*3)+' 173 '+(64+i*4)+' S257 '+(2+i*6)+' 324 '+(25+i*4));
+  $('contours').append(p);
+}
+const tr=k=>(words[k]||Arbor.messages[k])[lang==='en'?0:1];
+const fmt=n=>n.toLocaleString(lang);
+const nameOf=p=>p.level?(p.path.at(-1)||tr('untitled')):tr('intro');
+const sample={raw:example,format:'markdown',name:'Redwood field guide.md',demo:true};
+const jsonExample=JSON.stringify([{level:1,title:'Forest',text:'A quiet grove.\n'},{level:2,title:'Creek',text:'Water flows east.'}],null,2);
+let doc=sample, result, selected=-1, active=-1, editing=false, pending, notice='', fault=false, draftError='', timer, draftBase='', editingDoc=false, pageSize=50, nextIndex=0;
+const settings=()=>({limit:$('limit').valueAsNumber,overlap:$('overlap').valueAsNumber,unit:$('unit').value});
+function parseSource(d){
+  if(d.format==='markdown') return {markdown:d.raw};
+  try{return {sections:JSON.parse(d.raw.replace(/^\uFEFF/,''))}}
+  catch{throw {code:'badJSON'}}
+}
+function progress(msg='',bad=false){
+  notice=msg;fault=bad;
+  const e=$('status');e.setAttribute('role',bad?'alert':'status');e.hidden=!msg;e.textContent=msg?tr(msg):'';
+}
+function showError(key=''){
+  draftError=key;
+  $('error').hidden=!key;$('error').textContent=key?tr(key):'';
+}
+function nameFile(){
+  const label=doc.name||tr(doc.edited?'edited':'pasted');
+  $('name').textContent=label;$('name').title=label;$('badge').hidden=!doc.demo;
+}
+function translate(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-t],[data-icon]').forEach(e=>{
+    e.replaceChildren();
+    if(e.dataset.icon) e.append(icon(e.dataset.icon));
+    if(e.dataset.t) e.append(tr(e.dataset.t));
+  });
+  document.querySelectorAll('[data-label]').forEach(e=>{
+    e.title=tr(e.dataset.label);e.setAttribute('aria-label',e.title);
+  });
+  $('en').setAttribute('aria-pressed',lang==='en');
+  $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+  nameFile();hint();showError(draftError);progress(notice,fault);
+  if(result) render(true);
+}
+function language(value,save=true){
+  lang=value;translate();
+  if(save) try{localStorage.setItem(key,lang)}catch{if(!fault)progress('once')}
+}
+$('en').onclick=()=>language('en');
+$('zh').onclick=()=>language('zh-CN');
+window.addEventListener('storage',e=>{if(e.key===key) language(e.newValue==='zh-CN'?'zh-CN':'en',false)});
+
+function tool(key,fn,index){
+  const b=node('button',key);
+  b.title=tr(key);b.setAttribute('aria-label',b.title+' '+(index+1));
+  b.append(icon(key));b.onclick=fn;return b;
+}
+function article(p){
+  const a=node('article'),meta=node('div','meta'),trail=node('div','trail'),tools=node('div','tools');
+  a.dataset.index=p.index;
+  trail.append(node('span','index',String(p.index+1).padStart(3,'0')));
+  (p.level?p.path:[tr('intro')]).forEach((label,i)=>{
+    if(i) trail.append(icon('next'));
+    trail.append(node('span','',label||tr('untitled')));
+  });
+  const locate=tool('locate',()=>locatePassage(p.index),p.index);
+  locate.append(tr('find'));
+  locate.setAttribute('aria-label',tr('find')+' '+(p.index+1)+' · '+tr('locate'));
+  locate.setAttribute('aria-pressed',p.index===selected);
+  tools.append(locate,tool('copy',()=>copy(p.text),p.index));
+  meta.append(trail,tools);a.append(meta);
+  const body=node('div','body');
+  let text=p.text;
+  if(p.blocks[0]==='heading' && !p.splitBlocks.includes('heading') && p.record===null){
+    a.append(node('h2','',nameOf(p)));
+    const rows=text.split(/\r\n|\r|\n/);
+    text=rows.slice(/^ {0,3}#/.test(rows[0].replace(/^\uFEFF/,''))?1:2).join('\n').trimStart();
+  }
+  if(p.blocks.some(k=>['code','table'].includes(k))) body.classList.add('code');
+  if(p.overlap.utf16){
+    const m=node('mark','',text.slice(0,p.overlap.utf16));m.title=tr('repeated');
+    body.append(m);text=text.slice(p.overlap.utf16);
+  }
+  body.append(text.trimEnd());
+  if(body.textContent.trim()) a.append(body);
+  else if(!a.querySelector('h2')) a.append(node('div','body',tr('space')));
+  const measure=node('div','measure'),ruler=node('div','ruler'),fill=node('span');
+  const {unit,limit}=result, range=p.range[unit], size=range[1]-range[0];
+  fill.style.width=(100*size/limit)+'%';ruler.append(fill);
+  const u=tr(unit==='bytes'?'byte':'char');
+  measure.append(ruler,node('span','size',size+' / '+limit+' '+u));
+  if(p.overlap.utf16) measure.append(node('span','',tr('overlap')+' '+p.overlap[unit]));
+  if(p.splitBlocks.length){
+    const flag=node('span','split',tr('split')+' · '+p.splitBlocks.map(tr).join(' / '));
+    flag.prepend(icon('split'));measure.append(flag);
+  }
+  const ranges=node('div','ranges');
+  ranges.append(node('span','',tr('lines')+' '+p.range.lines.join('–')),node('span','',u+' ['+range.join(', ')+')'));
+  measure.append(ranges);a.append(measure);
+  if(selected===p.index) a.classList.add('selected');
+  return a;
+}
+function appendUntil(end){
+  const frag=document.createDocumentFragment();
+  while(nextIndex<Math.min(end,result.count)) frag.append(article(result.passages[nextIndex++]));
+  $('feed').append(frag);
+}
+function selectOutline(){
+  $('all').setAttribute('aria-current',active===-1);
+  for(const b of $('outline').children) b.setAttribute('aria-current',Number(b.dataset.index)===active);
+}
+function go(index){
+  $('toggle').setAttribute('aria-expanded','false');
+  active=index;hideSource();
+  if(editing) cancelEditor();
+  selectOutline();
+  const feed=$('feed');
+  nextIndex=Math.max(index,0);feed.replaceChildren();appendUntil(nextIndex+pageSize);
+  feed.scrollTop=0;feed.focus({preventScroll:true});
+}
+function render(keep=false){
+  const feed=$('feed'), oldTop=feed.scrollTop, oldNav=$('outline').parentNode.scrollTop;
+  $('all').replaceChildren(icon('grid'),node('b','',tr('all')),node('small','',result.count));
+  $('all').onclick=()=>go(-1);
+  $('preview').replaceChildren(icon('stack'),tr('preview'),node('b','',result.count));
+  $('summary').textContent=fmt(result.sections)+' '+tr(result.sections===1?'oneSection':'sections')+'  ·  '+fmt(result.chars)+' '+tr('chars').toLowerCase();
+  $('outline').replaceChildren();
+  const counts=new Map();
+  for(const p of result.passages) counts.set(p.section,(counts.get(p.section)||0)+1);
+  let last;
+  for(const p of result.passages){
+    if(p.section===last)continue;
+    last=p.section;
+    const b=node('button',p.parent?'child':'');
+    b.dataset.index=p.index;b.style.setProperty('--depth',Math.max(0,p.path.length-1));
+    b.title=p.path.join(' / ')+' · '+p.section;
+    b.append(node('b','',nameOf(p)),node('small','',counts.get(p.section)));
+    b.onclick=()=>go(p.index);
+    $('outline').append(b);
+  }
+  selectOutline();
+  const oldEnd=nextIndex;nextIndex=Math.max(active,0);
+  feed.replaceChildren();appendUntil(keep?Math.max(oldEnd,nextIndex+pageSize):nextIndex+pageSize);
+  feed.scrollTop=keep?oldTop:0;
+  $('outline').parentNode.scrollTop=keep?oldNav:0;
+  if(selected>=0) locatePassage(selected,keep);
+}
+$('feed').onscroll=()=>{
+  const f=$('feed');
+  if(f.scrollTop+f.clientHeight>=f.scrollHeight-400 && nextIndex<result.count) appendUntil(nextIndex+pageSize);
+};
+function hideSource(){
+  selected=-1;$('origin').hidden=true;
+  $('feed').querySelectorAll('.selected').forEach(e=>e.classList.remove('selected'));
+  $('feed').querySelectorAll('.locate[aria-pressed=true]').forEach(e=>e.setAttribute('aria-pressed','false'));
+}
+function locatePassage(i,keep=false){
+  const old=$('raw').scrollTop;
+  hideSource();selected=i;
+  const p=result.passages[i], [a,b]=p.range.utf16;
+  const card=$('feed').querySelector('[data-index="'+i+'"]');
+  card.classList.add('selected');card.querySelector('.locate').setAttribute('aria-pressed','true');
+  $('origin').hidden=false;
+  const src=Arbor.reconstruct(result.passages);
+  const mark=node('mark','',p.text);
+  $('raw').replaceChildren(src.slice(0,a),mark,src.slice(b));
+  $('ref').textContent=p.section+'  /  '+tr('lines')+' '+p.range.lines.join('–')+(p.record===null?'':'  ·  '+tr('record')+' '+p.record);
+  $('coords').textContent=['chars','bytes','utf16'].map(k=>(k==='utf16'?'UTF-16':tr(k))+'  ['+p.range[k].join(', ')+')').join('\n');
+  const box=$('raw');
+  box.scrollTop=keep?old:mark.getBoundingClientRect().top-box.getBoundingClientRect().top+box.scrollTop-52;
+  if(!keep){
+    card.scrollIntoView({block:'start'});
+    $('closeOrigin').focus({preventScroll:true});
+  }
+}
+$('closeOrigin').onclick=()=>{
+  const button=$('feed').querySelector('.selected .locate');hideSource();button?.focus();
+};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && !document.querySelector('dialog[open]') && selected!==-1) $('closeOrigin').click();
+});
+async function copy(text){
+  try{await navigator.clipboard.writeText(text);progress('copied')}
+  catch{$('copyText').value=text;$('copyBox').showModal();$('copyText').select()}
+}
+$('done').onclick=()=>$('copyBox').close();
+$('help').onclick=()=>$('guide').showModal();
+$('dismiss').onclick=()=>$('guide').close();
+function hint(){
+  $('hint').textContent=$('format').value==='markdown'?tr('plain'):tr('shapeHint')+'[{"level":1,"title":"A","text":"Oak"}]';
+}
+function mode(edit){
+  editing=edit;
+  $('feed').hidden=edit;$('editor').hidden=!edit;
+  $('preview').setAttribute('aria-pressed',!edit);$('edit').setAttribute('aria-pressed',edit);
+  $('export').disabled=edit||!result||$('verified').hidden;
+  $('all').disabled=edit;
+  for(const btn of $('outline').children) btn.disabled=edit;
+  if(edit) hideSource();
+}
+function startEditor(current){
+  if(editing){$('draft').focus();return}
+  editingDoc=current;
+  draftBase=current?doc.raw:'';
+  $('draft').value=draftBase;
+  $('format').value=current?doc.format:'markdown';
+  mode(true);showError();hint();$('draft').focus();
+}
+function dirty(){return editing && $('draft').value!==draftBase.replace(/\r\n?/g,'\n')}
+function protect(needed,action){
+  if(!needed){action();return}
+  pending=action;$('replace').showModal();
+}
+$('cancelReplace').onclick=()=>$('replace').close();
+$('confirmReplace').onclick=()=>{ $('replace').close();pending() };
+function cancelEditor(){
+  protect(dirty(),()=>{mode(false);$('preview').focus()});
+}
+$('preview').onclick=()=>{if(editing)cancelEditor();else go(-1)};
+$('cancel').onclick=cancelEditor;
+$('paste').onclick=()=>startEditor(false);
+$('edit').onclick=()=>startEditor(true);
+$('format').onchange=()=>{hint();showError()};
+$('fill').onclick=()=>protect(!!$('draft').value,()=>{
+  $('draft').value=$('format').value==='markdown'?example:jsonExample;
+  showError();$('draft').focus();
+});
+function commit(d,res){
+  clearTimeout(timer);
+  doc=d;result=res;active=-1;hideSource();nameFile();progress();showError();
+  $('verified').hidden=false;render();mode(false);
+}
+function calculate(d){return Arbor.split({...parseSource(d),...settings()})}
+$('apply').onclick=()=>{
+  const changed=dirty(),format=$('format').value;
+  const d=editingDoc&&!changed&&format===doc.format?doc:{
+    raw:!changed?draftBase:$('draft').value,format,edited:editingDoc};
+  try{
+    const res=calculate(d);
+    protect(!editingDoc&&!doc.demo,()=>{commit(d,res);$('preview').focus()});
+  }catch(e){showError(e.code)}
+};
+function replace(d){
+  try{
+    const res=calculate(d);
+    progress();
+    protect(!doc.demo||dirty(),()=>commit(d,res));
+  }catch(e){progress(e.code,true)}
+}
+$('sample').onclick=()=>replace(sample);
+$('open').onclick=()=>$('file').click();
+$('skip').onclick=()=>$(editing?'draft':selected>=0?'raw':'feed').focus();
+$('toggle').onclick=()=>$('toggle').setAttribute('aria-expanded',$('toggle').getAttribute('aria-expanded')!=='true');
+$('file').onchange=async()=>{
+  const file=$('file').files[0];$('file').value='';
+  if(!file)return;
+  if(file.size>1048576) return progress('fileError',true);
+  progress('fileRead');
+  try{
+    const raw=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
+    replace({raw,name:file.name,format:/\.json$/i.test(file.name)?'sections':'markdown'});
+  }catch{progress('fileError',true)}
+};
+function recalc(){
+  clearTimeout(timer);
+  $('verified').hidden=true;$('export').disabled=true;progress('busy');
+  timer=setTimeout(()=>{
+    try{
+      const res=calculate(doc);
+      if(editing){result=res;active=-1;render();mode(true);$('verified').hidden=false;progress()}
+      else commit(doc,res);
+    }catch(e){progress(e.code,true)}
+  },150);
+}
+for(const id of ['limit','unit','overlap']){
+  $(id).oninput=recalc;
+  $(id).onkeydown=e=>{if(e.key==='Enter') recalc()};
+}
+$('export').onclick=()=>{
+  const data=result.passages.map(p=>JSON.stringify(p)+'\n');
+  const href=URL.createObjectURL(new Blob(data,{type:'application/x-ndjson;charset=utf-8'}));
+  const link=node('a');link.href=href;link.download='passages.jsonl';link.click();
+  setTimeout(()=>URL.revokeObjectURL(href),30000);progress('saved');
+};
+translate();commit(sample,calculate(sample));
+})();
+
+</script>
+</body>
+</html>

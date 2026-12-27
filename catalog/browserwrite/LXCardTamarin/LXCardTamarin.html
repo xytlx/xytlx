@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob: data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LXCardTamarin</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAACOklEQVRYhcWXzUsbQRjG958p1hitiiXY3Zn1A4UiWloKLWgxhbqCBiTkYGZdagpWiy3tvWDBi6C3IARqDgqlpTaK4MdFEPwDRN2JHvx8ZcbEZpNd1GR2M/Ac9oN5fvPuO7v7SJLNSBOlhupYozoeFiQtbeBq6bZBCUZUxytUx+CKCEpRosi25qaOgiZBZ66ZZ2Tq+NSMot6ClZsemOdCWCpB3Sy7o9C/3IaDcihtyFVSptvLAkCJ2idRgoz8C91yFVRWPBAqNmchADIkk6BYuQCYtxCAQJ0f5j8HgS6MwM5cBEKvm70FmP8SBPj14Uani6PQ0dTgHQD9OWIBYBof7HQPYMwYAlUJ3ByzsucDhHva3AGYiEUA6BZsryUg0FDHz7FnzsqeNV/9EYJqX4V4gDFjiJtnlVqag9qa63vZM/840MlXnm8uBOB9dAAuzU0LANNCfAr8vof/jV51Qf0jv1iA4bAGF4cbBeZZzU5/4/fpkX4421+Hjb9xkBsF7YJw6C2cH6w7mme1vDhrOd7dSkJ7i1IawKDWw1d0m7mT9nZ/w8tnT4sDaFWfwFJiGv4kZ0pSMj7Ft6yrL6JK0d+Cme7H8PV5vVCxOe8MQD2SI8DR5As4/q4VrXsBUJsfkpPEZNGdz3TnKhBk2P6SeQago3cSSyzl6gFKFF8mF6CU9+Z4OSeYKDIPC151P09HuNEazaKo1wuIa3P1jUM4VWSWWNwse8HK7UaaqH7WoWyfmgR9KlExNhdPQTbjCpYNXtpkwG1DAAAAAElFTkSuQmCC">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#1c1c1b;--ink:#282623;--dim:#c0bdb4;--paper:#f7f3e9;--sun:#ff8649;--stroke:#53514b;--muted:#665f55;--edge:#c4bbac;--deep:#9c380d;font:16px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;scrollbar-color:#91877a transparent}
+body{margin:0;color:#faf7ee;background:var(--bg)}
+[hidden]{display:none!important}
+::selection{background:#ffcd93;color:#231c13}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,2.65vw,40px);line-height:1.2;letter-spacing:-.035em;font-weight:600}
+h2{font-size:23px;line-height:1.25;letter-spacing:-.02em;font-weight:650}
+h3,label{font-size:15px;font-weight:600}
+.wrap{width:min(1240px,92%);margin:auto}
+.bar,.row,.intro,.brand,.switch,.check,button,#privacy{display:flex;align-items:center;gap:12px}
+.bar,.intro{justify-content:space-between}
+.row{flex-wrap:wrap}
+header{border-bottom:1px solid #393834}
+header .bar{min-height:75px;padding:12px 0;flex-wrap:wrap}
+.brand{margin-right:auto;font-size:21px;letter-spacing:-.6px;font-weight:650}
+svg{width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+button,select,textarea{font:inherit;color:inherit;border:1px solid var(--stroke);border-radius:8px;background:transparent;max-width:100%}
+button,select{font-size:14px;min-height:41px;cursor:pointer;font-weight:600;padding:8px 15px}
+button{justify-content:center;gap:8px}
+button:disabled,select:disabled{opacity:.52;cursor:default}
+button:not(:disabled):hover{background:#ffffff16;border-color:#959284}
+button:active:not(:disabled){transform:translateY(1px)}
+button.flat{border-color:transparent;color:var(--dim)}
+.small{padding:5px 7px;min-height:34px;font-size:13px}
+.small svg{width:16px;height:16px}
+:focus-visible{outline:3px solid #ffaf6e;outline-offset:3px}
+.switch{background:#101010;border:1px solid #41403d;border-radius:9px;gap:2px;padding:3px}
+.switch button{font-size:13px;padding:6px 13px;border:0;min-height:31px;color:#ddd8ce;border-radius:6px}
+.switch [aria-pressed=true]{background:#45433e;color:white}
+button.hot,button.hot:disabled{background:var(--sun);color:#291a0d;border-color:transparent}
+button.hot:hover:not(:disabled){background:#ff9c5b;border-color:transparent}
+.intro{margin:30px 0 25px;gap:15px;flex-wrap:wrap}
+.intro p{font-size:15px;color:var(--dim);margin-top:7px}
+.intro button{min-height:46px;padding-inline:20px;font-size:15px}
+.desk{display:grid;grid-template-columns:minmax(0,1.26fr) minmax(398px,1fr);gap:23px}
+.tray,#paper{border-radius:16px;min-width:0}
+.tray{padding:0 22px 23px;background:#111211;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px #393935}
+.meta{min-height:62px;gap:13px}
+.meta h2{margin-right:auto;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+.type{font-size:12px;color:#ffaf79;border:1px solid #824c2e;border-radius:5px;padding:2px 8px;white-space:nowrap;font-weight:600}
+#window{display:grid;position:relative;place-items:center;flex:1;min-height:290px;background:#0a0b0b;border-radius:5px;overflow:hidden}
+#photo{width:100%;height:100%;position:absolute;object-fit:contain}
+#empty{text-align:center;color:var(--dim);padding:25px}
+#empty button{margin:20px auto 0}
+.roll{margin:15px 0 9px;gap:12px}
+.roll h2{font-size:14px;font-weight:600;letter-spacing:0}
+#frame{margin-right:auto;font-size:13px;color:var(--dim);font-variant-numeric:tabular-nums}
+#strip{display:flex;gap:12px;overflow-x:auto;padding:4px;min-height:88px;scrollbar-width:thin}
+#strip button{position:relative;padding:0;overflow:hidden;flex:0 0 calc((100% - 36px)/4);aspect-ratio:1.7;min-height:68px;background:#242424;border:1px solid #565650;border-radius:6px}
+#strip button[aria-pressed=true]{outline:2px solid var(--sun);outline-offset:2px}
+#strip img{width:100%;height:100%;object-fit:cover}
+#strip span{position:absolute;bottom:0;left:0;font-size:12px;font-variant-numeric:tabular-nums;background:#161514e8;color:white;padding:2px 7px;border-top-right-radius:5px}
+#strip button[aria-pressed=true] span{background:var(--sun);color:#211912}
+#strip button:focus-visible{outline:3px dashed #fff;outline-offset:0}
+#paper,dialog{color-scheme:light;color:var(--ink);background:var(--paper);--stroke:var(--edge);--dim:var(--muted)}
+#paper{padding:27px 30px;display:flex;flex-direction:column}
+#paper :focus-visible,dialog :focus-visible{outline-color:#a34619}
+#paper button:hover:not(.hot,:disabled),dialog button:hover:not(.hot,:disabled){background:#ede6d7;border-color:#968977}
+#status,#count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+#status[data-ok=true]{color:#285e41;font-weight:600}
+.source{margin:17px 0 7px}
+select{color:var(--ink);background:#fffcf5;min-width:0;text-overflow:ellipsis;padding-inline:10px;font-weight:500}
+#source{font-size:13px;border:0;background:#eae4d5;min-height:32px;max-width:65%;border-radius:6px;padding:4px 6px}
+#original,#after{font-size:16px;line-height:1.52;white-space:pre-wrap;overflow-wrap:anywhere;max-height:110px;overflow:auto;color:#504b44}
+.writing{margin:21px 0 7px}
+textarea{width:100%;background:#fffdf8;resize:vertical;padding:12px 15px;display:block;font-size:17px;min-height:92px;line-height:1.48;caret-color:var(--deep)}
+#draft{font:19px/1.46 Georgia,"Times New Roman","Microsoft YaHei",serif;flex:1 0 auto;min-height:132px;height:136px}
+textarea::placeholder{color:#71695e}
+.check{margin:16px 0 18px;font-weight:500;font-size:14px;cursor:pointer;gap:10px}
+input[type=checkbox]{width:19px;height:19px;accent-color:#a5390d;flex:none;margin:0}
+.line{border-top:1px solid #dbd2c4;padding:12px 0 7px;min-height:48px;flex-wrap:wrap}
+#dest{max-width:100%;overflow-wrap:anywhere}
+#target,.actions .hot{flex:1}
+.actions{margin-top:16px}
+.actions button{min-height:45px;font-size:15px}
+.actions button:disabled{opacity:1;color:#6c6053;background:#ebe5d9}
+.actions .hot:disabled{background:#f5c6a4;color:#70412a}
+footer{padding:20px 0 26px;font-size:14px;color:var(--dim);flex-wrap:wrap}
+footer button{color:#fff7ef}
+#total{white-space:nowrap}
+#privacy svg{color:#ffa46e;width:17px}
+#notice{background:#49311e;color:#ffdbb1;margin-bottom:15px;border-radius:8px;padding:10px 15px}
+dialog{width:min(520px,94%);border:none;border-radius:16px;padding:25px 28px;max-height:90vh;overflow:auto}
+dialog::backdrop{background:#09080791}
+dialog{font:16px/1.52 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+#transfer{padding:30px;box-shadow:0 18px 48px #14110e3d}
+#transfer::backdrop{background:#08070570}
+#location{font-size:15px;color:#645346;padding-bottom:18px;border-bottom:1px solid #ddd1be}
+#transfer:has([data-code="filled"]) #heading{color:#27533f}
+#outcome{font-size:15px}
+@media(min-width:1081px){#transfer{margin:auto max(5%,calc((100vw - 1200px)/2)) auto auto;width:min(500px,42%)}}
+dialog p{margin:16px 0;overflow-wrap:anywhere}
+dialog .row{justify-content:flex-end;margin-top:18px}
+dialog .bar button{padding:7px;min-height:36px}
+#after{background:#fffdf8;padding:15px;border-radius:7px;max-height:30vh;font:20px/1.5 Georgia,"Microsoft YaHei",serif}
+#outcome{color:#864222;font-weight:600}
+#outcome[data-code="filled"],#outcome[data-code="undone"]{color:#21583d}
+#field{margin:6px 0 19px}
+#large{width:min(1060px,94%);background:#20201f;color:white}
+#full{margin-top:18px;max-height:65vh;width:100%;object-fit:contain}
+#caption{overflow-wrap:anywhere}
+#help{width:min(650px,94%)}
+#steps{display:grid;gap:12px;margin:24px 0}
+#steps div{display:flex;align-items:center;gap:15px}
+#steps svg{height:48px;width:48px;background:#eae2d4;color:#9c4118;padding:11px;border-radius:8px}
+@media(max-width:1080px){.wrap{width:95%}.desk{gap:14px}#paper{padding:22px}.tray{padding-inline:15px}.intro{margin-block:20px}.intro button{padding-inline:12px}}
+@media(max-width:880px){.desk{grid-template-columns:1fr}.wrap{max-width:690px;width:91%}#window{aspect-ratio:1.6;min-height:0;flex:auto}.intro{align-items:start}.bar{flex-wrap:wrap}.meta{flex-wrap:nowrap}.tray{padding-bottom:15px}#strip{min-height:0}.intro .row{gap:8px}.brand{font-size:18px}header .bar{gap:8px}#guide{padding-inline:4px}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:develop .18s ease-out}@keyframes develop{from{opacity:.55;transform:translateY(5px)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAADlUlEQVRogeWaW0gUURjHF+y5oHxKeyxdd1dBo4vuzGyuUGGBJYuZ2l2ttNpcb3N2cxUrL5FSSAhdIAyiKJIwUx+SMoiKLLxkPiZk1Io6M60maV+c1VV33VnHtdmZxYH/y5wzM//fOd/3Dcw3CoWAg7VSwRxNqTlaq+fMVIKoorV6/Cz8TMVyDnshFcrQRCVLk19YRIIUYhDRxyCywo7iQwQbByu1ikFkOYPIMamMs+6iSTuDiDIwGIK8mh8uSljDIqJNcsOIF6RlyLplteeVNxiCWEQ8k9wkWlStOEoWAOCwkYE5ECKGJkpdExbFh+A4CxgARI6NmYkNc6uPq40MjLFL2gXy8iyAlKWS9T2MPk+bt1LBUpthfdSoddtaBUdrI/kmDOZroWZftKQazNfyAnAWUqNgaS3FN6HfGAfKsI2Sqt8Yx78LtJZScGZKF6gAnJnS+RUgShUO51L1cNWYBObjuyE2Rh04AIm6GPj6OB+go2xWXJsFcg/skD8AXnl3805NtJc44GQNgMPGk3mYUUNpqrwBas8neQXoqM+WD4Dp7DHQqMJdzuGE9QbwpOqwPAAqy0wAbC80PaoHlTJs9jyuNjhhPZmfelkKaXtipQe4eMHoMO/UvdtXXMZxtcEJ627+mmm/1/v6BcBccAr+Mj0uAFjV5QUu83C1wQn7uv6kI2zSvKy83wCK87JgarR7gXksDIVM/AmqFCBRAfLOHIXJkS6P5p36M9wFmUdSFlx70LAXrMU50gHkZqc7zHkz79S4rdNh2HltTlY6jP/sdIw13KyCiPBN/gU4ccgAE0OfBJl3anjgDSTu1IGl8DRMjriGXOP9ugWlVzSAoxnJ8Nv2cUnmnWK/veMde9XSANFRanEBcBjYf3zwybwQdb99CnHbN4sDkJKcCNz396KZhxkN9L2AXQnU/wWI0kTArbpyeHC31i+6UWOFSLXSv29isdS/ogFsRQS0Z26VVLYiwncAuYtbEQBjd3Jg/CESRfbrGcsH8PZhC2uyp1G0mj/RXL28XXB82LKQmkAF4CxxKgVTrF8XqACj+OPudHeG6JM6IdkliqHJnvntpYqAA0DEpbkWU0Hs+kBrMdkLqVC3Jh9RJrUxVqhossRzm5UmmyQ3hxZVK2/DGzeRWUQ8l+/KE828je75O4H7sPLKCeIXDptFfzVw7x3jVibuBkplnEFkL642uMgINu7pwC87f/9ug58pxNs/SHIN75bE5OUAAAAASUVORK5CYII=" alt="" width="35" height="35">LXCardTamarin</div>
+<button id="guide" class="flat" data-icon="help" data-t="guide"></button>
+<div class="switch"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div><h1 data-t="title"></h1><p data-t="subtitle"></p></div>
+<div class="row"><button id="samples" data-t="samples" data-icon="stack"></button>
+<button id="open" class="hot" data-t="open" data-icon="plus"></button>
+<input type="file" accept=".jpg,.jpeg,image/jpeg" multiple hidden id="files"></div>
+</div>
+<p id="notice" role="status" hidden></p>
+<div class="desk">
+<section class="tray" aria-labelledby="file">
+<div class="bar meta"><span class="type" id="type"></span><h2 id="file" dir="auto"></h2><button class="flat small" data-icon="zoom" id="zoom" data-label="zoom"></button></div>
+<div id="window"><img id="photo" alt="" hidden><div id="empty"><p data-t="empty"></p><button id="try" data-t="samples"></button></div></div>
+<div class="bar roll"><h2 data-t="roll"></h2><span id="frame"></span><button id="reset" class="flat small" data-t="reset" data-icon="trash"></button></div>
+<div id="strip"></div>
+</section>
+<section id="paper" aria-labelledby="edit">
+<div class="bar"><h2 id="edit" data-t="edit"></h2><span id="status"></span></div>
+<div class="bar source"><label for="source" data-t="source"></label><select id="source"></select></div>
+<p id="original" dir="auto"></p>
+<div class="bar writing"><label for="draft" data-t="draft"></label><span id="count"></span></div>
+<textarea id="draft" maxlength="4096" dir="auto" rows="4" spellcheck="true"></textarea>
+<label class="check"><input id="review" type="checkbox"><span data-t="review"></span></label>
+<div class="bar line"><label for="target" id="dest"></label><button id="refresh" class="flat small" data-icon="refresh" data-t="refresh"></button></div>
+<div class="row"><select id="target"></select></div>
+<div class="row actions"><button id="copy" data-t="copy" data-icon="copy"></button><button id="preview" data-icon="arrow" class="hot" data-t="preview"></button></div>
+</section>
+</div>
+<footer class="bar"><p id="privacy" data-icon="lock"></p><div class="row"><span id="total"></span><button id="export" data-icon="save" data-t="export"></button></div></footer>
+</main>
+<dialog id="confirm" aria-labelledby="confirmTitle"><h2 id="confirmTitle"></h2><p data-t="warning"></p><div class="row"><button id="keep" data-t="keep" autofocus></button><button class="hot" id="discard" data-t="discard"></button></div></dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+<div class="bar"><h2 data-t="guide" id="helpTitle"></h2><button id="closeHelp" data-label="close" data-icon="close"></button></div>
+<p id="introHelp"></p><div id="steps"></div>
+<h3 data-t="bounds"></h3><p data-t="limits"></p><p data-t="safe"></p>
+</dialog>
+<dialog id="large" aria-labelledby="caption"><div class="bar"><h2 id="caption"></h2><button id="closeLarge" data-icon="close" data-label="close"></button></div><img id="full" alt=""></dialog>
+<dialog id="transfer" aria-labelledby="heading">
+<div class="bar"><h2 id="heading"></h2><button id="closePreview" data-icon="close" data-label="close"></button></div>
+<p id="location"></p>
+<div id="practice"><label id="fieldLabel" for="field"></label><textarea rows="3" id="field" dir="auto"></textarea></div>
+<h3 id="newLabel" data-t="after"></h3>
+<p id="after" dir="auto"></p>
+<p id="outcome" role="status"></p>
+<div class="row"><button id="back" data-t="back"></button><button id="apply" class="hot" data-icon="arrow" data-t="apply"></button><button id="undo" data-icon="undo" data-t="undo" hidden></button></div>
+</dialog>
+<script>
+'use strict';
+const Card = (() => {
+  const maxHeader=2*1024*1024;
+  function descriptions(data) {
+    const v=new DataView(data.buffer,data.byteOffset,data.byteLength);
+    const mark=v.getUint16(0);
+    if(mark!==0x4949 && mark!==0x4d4d) return [];
+    const le=mark===0x4949, short=p=>v.getUint16(p,le), long=p=>v.getUint32(p,le);
+    if(short(2)!==42) return [];
+    const ifd=long(4);
+    if(ifd<8 || ifd+2>data.length) return [];
+    const count=short(ifd), floor=ifd+2+count*12+4;
+    if(count>512 || floor>data.length) return [];
+    const results=new Map();
+    for(let i=0;i<count;i++) {
+      const p=ifd+2+i*12, id=short(p);
+      if(id!==270 && id!==0x9c9c) continue; // Never dereference another tag.
+      const xp=id===0x9c9c;
+      if(results.has(id) || short(p+2)!==(xp?1:2)) continue;
+      const size=long(p+4);
+      if(size<2 || size>8192 || (xp && size%2)) continue;
+      const begin=size<=4?p+8:long(p+8);
+      if((size>4 && begin<floor) || begin+size>data.length) continue;
+      const bytes=data.subarray(begin,begin+size);
+      if(bytes[size-1] || (xp && bytes[size-2])) continue;
+      let text;
+      try {
+        text=new TextDecoder(xp?'utf-16le':'utf-8',{fatal:true}).decode(bytes).replace(/\0+$/,'');
+      } catch {continue}
+      if(!text.trim() || text.length>4096 || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/u.test(text)) continue;
+      results.set(id,{tag:xp?'XPComment':'ImageDescription',text});
+    }
+    return [...results.values()];
+  }
+  function inspect(bytes) {
+    const bad=()=>{throw Error('jpeg')};
+    if(bytes[0]!==255 || bytes[1]!==216) bad();
+    let p=2, found=false, sources=[], width=0,height=0;
+    const spans=[[0,2]];
+    for(let n=0;n<512 && p<Math.min(bytes.length,maxHeader);n++){
+      const start=p;
+      if(bytes[p++]!==255) bad();
+      while(p<maxHeader && bytes[p]===255) p++;
+      const m=bytes[p++];
+      if(m===217 || m===218) {
+        spans.push([start]);
+        return {sources,spans,width,height};
+      }
+      if(!m || m===216 || p+2>bytes.length) bad();
+      const length=bytes[p]*256+bytes[p+1], end=p+length;
+      if(length<2 || end>Math.min(bytes.length,maxHeader)) bad();
+      const body=p+2;
+      if(m===225 && !found && length>=16 &&
+        [69,120,105,102,0,0].every((b,i)=>bytes[body+i]===b)) {
+        found=true;
+        sources=descriptions(bytes.subarray(body+6,end));
+      }
+      if([192,193,194].includes(m) && length>=8) {
+        height=bytes[body+1]*256+bytes[body+2];
+        width=bytes[body+3]*256+bytes[body+4];
+        if(!width || !height || width*height>64000000) bad();
+      }
+      // Discard APP and COM segments before decoding the preview.
+      if(!(m>=224 && m<=239) && m!==254) spans.push([start,end]);
+      p=end;
+    }
+    bad();
+  }
+  function pairs(items){
+    return items.filter(i=>i.approved && i.draft.trim()).map(i=>({file:i.name,alt:i.draft}));
+  }
+  return {inspect,pairs,maxHeader};
+})();
+if(typeof module!=='undefined') module.exports=Card;
+</script>
+<script>
+'use strict';
+// Original coastal studies, drawn offline. Each study becomes a real JPEG
+// with an IFD0, then takes the same import path as a user's photo.
+function printStudy(scene) {
+  const canvas=document.createElement('canvas');
+  const W=1280,H=800;
+  canvas.width=W; canvas.height=H;
+  const g=canvas.getContext('2d');
+  let seed=6237+scene*410;
+  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+  function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+  function disk(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()}
+  function poly(c,...pts){
+    g.beginPath();g.moveTo(pts[0],pts[1]);
+    for(let i=2;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1]);
+    g.closePath();g.fillStyle=c;g.fill();
+  }
+  function line(c,w,...pts){
+    g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(pts[0],pts[1]);
+    for(let i=2;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1]);g.stroke();
+  }
+  function grad(top,bottom,y=0,end=H){
+    const fill=g.createLinearGradient(0,y,0,end);fill.addColorStop(0,top);fill.addColorStop(1,bottom);return fill;
+  }
+  const [sky,haze,sea,deep,sun]=[
+    ['#5c949f','#ffd4a0','#589392','#15485b','#fff1bd'],
+    ['#b46254','#ffc781','#be6252','#392d43','#ffecb7'],
+    ['#6699a7','#f8e5c1','#70a6a1','#1a4049','#fff7de'],
+    ['#112638','#597f96','#30536b','#102538','#ffe5a3']
+  ][scene];
+  const Y=475,sx=[894,416,704,810][scene],sy=[234,319,181,171][scene];
+  rect(0,0,W,Y,grad(sky,haze,0,Y));disk(sx,sy,scene===1?123:86,sun);
+  if(scene===3) for(let i=0;i<160;i++)disk(rand()*W,rand()*350,rand()*1.8,'#f9eee9b0');
+  for(let i=0;i<19;i++){
+    const x=rand()*1550-160,y=40+rand()*405,w=80+rand()*320;
+    for(let j=0;j<48;j++) {
+      const z=rand();rect(x+w*z-w*.3,y-rand()*z*29,rand()*w*.48,rand()*6,sun+'18');
+    }
+  }
+  function ridge(y,scale,col,drift=0){
+    const a=rand()*8;
+    g.beginPath();g.moveTo(0,H);let s=0;
+    for(let x=0;x<=W+2;x+=2){
+      s=s*.96+(rand()-.5)*scale*.10;
+      g.lineTo(x,y+s+scale*(Math.sin(a+x*.006)*.46+Math.sin(x*.018+a*3)*.18+Math.sin(x*.034)*.08)+drift*x/W);
+    }
+    g.lineTo(W,H);g.fillStyle=col;g.fill();
+  }
+  const high=scene===2;
+  ridge(high?273:426,high?175:72,deep+'44',40);
+  ridge(high?354:459,high?90:62,deep+'66',-32);
+  rect(0,Y,W,H-Y,grad(sea,deep,Y,H));
+  for(let i=0;i<4100;i++){
+    const t=rand(),x=rand()*W,y=Y+t*(H-Y),w=(.1+rand())*(12+t*80);
+    rect(x,y,w,rand()*2.7,Math.abs(x-sx)<rand()*(65+160*t)?sun+'b9':(i%3?sun+'39':deep+'52'));
+  }
+  function fir(x,y,h,c){
+    rect(x-h*.018,y-h,h*.035,h,c);
+    for(let t=0;t<16;t++){
+      const j=t/16,w=h*(.025+j*.17)*(.7+rand()*.5);
+      poly(c,x,y-h+j*h*.78,x-w,y-h+(j+.21)*h*.8,x+w,y-h+(j+.25)*h*.8);
+    }
+  }
+  if(scene===0 || scene===3) {
+    // Rock strata, a narrow path and the keeper's house.
+    const edge=(x)=>391+Math.cos(x*.012)*14+Math.max(0,x-463)*.73+Math.sin(x*.065)*5;
+    for(let x=0;x<1040;x+=2) {
+      const y=edge(x)+rand()*10;
+      rect(x,y,3,H-y,'#233944');
+      if(x%16===0){
+        const d=25+rand()*94;
+        poly('#445153',x,y,x+24,y+7,x-d+16,y+230,x-d-20,y+285);
+        poly('#172d36',x,y+9,x+14,y+13,x-d+10,y+222);
+      }
+    }
+    for(let i=0;i<1700;i++){
+      const x=rand()*832,y=edge(x)+rand()**2*190;
+      rect(x,y,rand()*22,rand()*7,['#182e38','#726456','#c18758','#455455'][i%4]);
+    }
+    for(let x=0;x<670;x+=2) rect(x,edge(x)-rand()*6,3,10+rand()*24,scene===3?'#1c373f':'#9b6738');
+    const white=scene===3?'#b7c9c9':'#fff1cc',red=scene===3?'#a74a37':'#c34324';
+    rect(205,337,169,44,white);poly(red,184,340,217,307,363,307,389,340);
+    poly('#764534',205,337,243,311,257,337,257,381,205,381);
+    for(let i=0;i<3;i++)rect(274+32*i,350,13,20,'#203845');
+    poly(white,356,194,414,194,437,386,337,386);
+    poly('#bf9775',356,194,377,194,372,386,337,386);
+    poly(red,350,255,422,255,427,298,346,298);
+    poly('#923b2c',350,255,375,255,374,298,346,298);
+    rect(393,215,9,19,'#203944');rect(392,318,10,20,'#193541');rect(387,353,20,33,'#193541');
+    rect(343,182,84,13,'#213842');rect(359,137,52,45,'#263943');
+    rect(365,142,40,34,'#ffc065');rect(375,142,4,34,'#353536');rect(395,142,4,34,'#353536');
+    poly(red,349,137,385,110,422,137);rect(383,96,4,20,'#223a43');
+    for(let x=343;x<=427;x+=12)rect(x,163,3,22,'#223a43');
+    rect(343,162,85,3,'#223a43');
+    if(scene===3)poly('#ffeab651',391,161,1280,108,1280,288);
+    for(let i=0;i<74;i++){const x=rand()*175;fir(x,edge(x)+10,35+rand()*120,'#273c3e')}
+  }
+  if(scene===1) {
+    poly('#342c38',742,609,950,609,915,635,778,635);
+    poly('#ffe4b6',848,340,848,595,721,595);poly('#ffd499',860,385,860,595,948,595);
+    line('#43303a',5,854,325,854,610);
+  }
+  if(high) for(let i=0;i<520;i++) {
+    const x=rand()*W;fir(x,502+Math.sin(x*.009)*13,20+rand()*(48+Math.abs(640-x)*.26),'#1d4149');
+  }
+  for(let i=0;i<8;i++){
+    const x=556+rand()*480,y=150+rand()*202,s=rand()*16+8;
+    line('#283944',3,x-s,y-4,x-s*.5,y-4,x,y,x+s*.5,y-s*.43,x+s,y-s*.48);
+  }
+  ridge(641,67,'#172e33',169);
+  if(high) for(let i=0;i<25;i++) {let x=rand()*350;fir(x,H,100+rand()*463,'#132e34')}
+  for(let i=0;i<1850;i++){
+    const x=rand()*W,y=625+177*x/W+rand()*230,h=rand()*87;
+    line(i%3?'#3f5240':'#a77b43',2,x,y,x+16,y-h);
+    if(i%4===0)disk(x+16,y-h,rand()*6+2,scene===3?'#718b9e':(i%3?'#ed692c':'#ffc477'));
+  }
+  const pixels=g.getImageData(0,0,W,H);
+  for(let i=0;i<pixels.data.length;i+=4) {
+    const d=(rand()+rand()-1)*28;
+    for(let j=0;j<3;j++)pixels.data[i+j]+=d;
+  }
+  g.putImageData(pixels,0,0);
+  const img=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',.88).split(',')[1]),c=>c.charCodeAt(0));
+  const names=['headland','last-sail','pine-lake','night-watch'];
+  const captions=[
+    'A red and white lighthouse stands on a rocky headland above the sea. Birds circle in the evening light.',
+    'A single sailboat crosses the water as the sun sets behind distant hills.',
+    'A line of pines borders a mountain lake.', ''
+  ];
+  const texts=scene===0?[captions[scene],'红白相间的灯塔立在海岬上，几只鸟飞过橙色的天空。']:captions[scene]?[captions[scene]]:[];
+  const values=texts.map((s,i)=>i?new Uint8Array(new Uint16Array((s+'\0').split('').map(c=>c.charCodeAt(0))).buffer):new TextEncoder().encode(s+'\0'));
+  const start=14+12*values.length, total=start+values.reduce((a,b)=>a+b.length,0);
+  const data=new Uint8Array(12+total);
+  data.set([255,216,255,225,(total+8)>>8,(total+8)&255,69,120,105,102,0,0,73,73,42,0,8,0,0,0,values.length]);
+  const v=new DataView(data.buffer,12);
+  let pos=start;
+  values.forEach((b,i)=>{
+    const n=10+12*i;
+    v.setUint16(n,i?0x9c9c:270,true);v.setUint16(n+2,i?1:2,true);
+    v.setUint32(n+4,b.length,true);v.setUint32(n+8,pos,true);
+    data.set(b,12+pos);pos+=b.length;
+  });
+  return new File([data,img.subarray(2)],names[scene]+'.jpg',{type:'image/jpeg'});
+}
+</script>
+
+<script>
+'use strict';
+const words={
+  title:['Photo to alt text','用照片说明起草替代文字'],
+  subtitle:['Review a JPEG caption, then adapt it for someone who can’t see the photo.','核对 JPEG 里的原文，再为看不到照片的人补充必要细节。'],
+  guide:['How to use','使用指南'], open:['Open JPEGs','打开 JPEG'],samples:['Try samples','试用样片'],
+  type:['Sample','样片'],local:['Local JPEG','本地照片'],empty:['Choose one or more JPEGs to start.','选择一张或多张 JPEG 照片开始。'],
+  zoom:['Enlarge photo','放大照片'],roll:['Contact sheet','接触印样'],reset:['Clear','清空'],
+  edit:['Alt text editor','替代文字编辑'],source:['Original caption','照片原文'],draft:['Alt text','替代文字'],
+  unchecked:['Needs review','待核对'],checked:['Reviewed','已核对'],none:['No caption','无说明'],
+  missing:['No supported caption found. Describe the photo in your own words below.','未找到支持的说明。请在下方手动描述这张照片。'],
+  placeholder:['What matters in this photo?','照片里有哪些重要信息？'],
+  review:['I’ve checked the caption and my draft.','我已核对照片说明和草稿。'],
+  practice:['Practice form','练习表单'],practiceTarget:['Practice field · offline only','练习目标 · 仅限本页'],
+  choose:['Choose a field…','选择输入框…'],photoField:['Image description','图片描述'],postField:['Post text','正文'],
+  live:['Target field','网页目标'],refresh:['Refresh fields','刷新输入框'],plain:['Text area','多行文本框'],
+  copy:['Copy','复制'],preview:['Preview fill','预览填入'],export:['Export JSON','导出 JSON'],
+  privacy:['Photos stay here. Only reviewed text and filenames go into the export.','照片留在本机。仅导出已核对的文字和文件名。'],
+  livePrivacy:['Only the text you confirm is sent to the selected field. The site may save it.','仅将确认过的文字写入所选输入框，网站可能自行保存。'],
+  total:['{n} of {all} reviewed','已核对 {n} / {all}'],busy:['Reading photos…','正在读取照片…'],
+  invalid:['Couldn’t read one or more files. Choose a valid JPEG up to 32 MiB and 64 megapixels.','部分文件无法读取。请选择有效 JPEG，单张不超过 32 MiB 且不超过 6400 万像素。'],
+  many:['Keep up to 24 photos in one set. Export and clear to start a new set.','每组最多 24 张。请先导出并清空，再开始下一组。'],
+  copied:['Reviewed text copied.','已复制核对过的文字。'],copyFail:['Copy was blocked. Select the draft and copy it with your keyboard.','复制受阻，请选中草稿后用键盘复制。'],
+  exported:['Download requested. Check your downloads for the JSON file.','已请求下载，请在下载列表中查找 JSON 文件。'],
+  warning:['This removes the current set, including any drafts you haven’t exported.','此操作将移除当前整组照片，包括尚未导出的草稿。'],
+  clearTitle:['Clear these photos?','清空这组照片？'],keep:['Keep editing','继续编辑'],discard:['Discard set','放弃当前组'],
+  close:['Close','关闭'],back:['Back to editor','返回编辑'],apply:['Fill field','填入文字'],undo:['Undo fill','撤销填入'],
+  dry:['Practice fill','练习填入'],real:['Review before filling','填入前核对'],after:['Text to insert','即将填入的文字'],
+  inserted:['Text inserted','已填入的文字'],success:['Field filled','填入成功'],done:['Fill undone','已撤销填入'],
+  replace:['Existing text will be replaced. Check the selected field first.','将替换已有文字，请再次确认所选输入框。'],
+  blank:['This field is empty. Check the destination before filling.','输入框目前为空，请核对目标后再填入。'],
+  filled:['Filled without submitting. Undo here before closing this preview.','已填入，未提交。关闭预览前可在此撤销。'],
+  undone:['The previous text was restored.','已恢复原有文字。'],
+  changed:['The field changed. No further edits were made. Go back and select it again.','输入框已变化，操作已停止。请返回并重新选择。'],
+  limit:['The draft exceeds the field limit or contains line breaks for a single line. Edit it first.','草稿超过目标字数限制，或单行框不支持换行，请先修改。'],
+  rejected:['The page changed or rejected the text. Check the field on the page.','网页改变或拒绝了文字，请检查页面中的输入框。'],
+  inactive:['The original tab is no longer active. Return to it and refresh the fields.','原标签页不再处于选中状态。请切回原页并刷新输入框。'],
+  restricted:['Cannot access this page. Open a normal web page and click the extension again.','无法访问此页。请在普通网页上重新点击扩展图标。'],
+  noFields:['No eligible fields. Open the image description form, then refresh the fields.','没有可用输入框。请打开图片描述表单，再刷新输入框。'],
+  intro:['Try a sample or open your own JPEGs. Review each draft to copy it or export a JSON list of file and alt pairs. The practice form only changes this window.','试用样片或选择自己的 JPEG。逐张核对后可复制或导出 JSON 配对清单，file 为文件名，alt 为替代文字。练习表单仅改变本窗口。'],
+  start:['This window is linked to the tab where you clicked the extension. Keep that tab selected in its window.','本窗口关联点击扩展时的标签页。请在原窗口中保持该标签页处于选中状态。'],
+  install1:['For a real website, extract LXCardTamarin-Extension.zip to a folder you will keep.','如需填写真实网页，将 LXCardTamarin-Extension.zip 解压至固定文件夹。'],
+  install2:['Open chrome://extensions or edge://extensions. Turn on developer mode and choose Load unpacked.','打开 chrome://extensions 或 edge://extensions，启用开发人员模式，选择“加载解压缩的扩展”。'],
+  install3:['Select the folder containing manifest.json. On your web form, click LXCardTamarin in Extensions.','选择包含 manifest.json 的文件夹。打开目标网页表单，从扩展菜单点击 LXCardTamarin。'],
+  use1:['Open your JPEG. Check the caption source and edit the draft. If there is no caption, write your own.','打开 JPEG，选择说明来源并编辑草稿。照片没有说明时可手写。'],
+  use2:['Check the review box, select the destination by name and preview the text.','勾选核对框，按名称选择目标输入框并预览。'],
+  use3:['Fill once. You can undo before closing the preview if the field is unchanged.','确认后填入。关闭预览前，若目标内容未变，可撤销。'],
+  bounds:['What stays local','本地处理范围'],
+  limits:['Only ImageDescription and XPComment are supported. No OCR or generated text. Previews ignore rotation metadata. Up to 24 JPEGs, each up to 32 MiB and 64 MP. Drafts disappear when you close this window.','仅读取 ImageDescription 和 XPComment，不识别图中文字，也不生成描述。预览忽略旋转信息。最多 24 张 JPEG，单张不超过 32 MiB 和 6400 万像素。窗口关闭后草稿消失。'],
+  safe:['Use photos you have permission to use. Check private details in captions and filenames. The extension supports ordinary top-level text areas and labelled image description fields. Websites can react to typing or save changes.','请使用有权处理的照片，并核对说明与文件名中的隐私。扩展支持顶层网页的普通多行文本框和标明用途的图片描述框。网站可能响应输入或自行保存。']
+};
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const live=location.protocol==='chrome-extension:';
+const bridge=live?liveBridge():null;
+const pref='LXCardTamarin.lang';
+let lang='en',items=[],index=0,sample=true,loading=false,code='',occupied=false,serial=0;
+let labels=[],origin='',targetIndex=-1,fields=['',''],pending='',sent='',phase='';
+try {if(localStorage.getItem(pref)==='zh-CN')lang='zh-CN'} catch {}
+const t=k=>words[k][lang==='en'?0:1];
+const current=()=>items[index];
+const icons={
+ help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01',
+ stack:'M3 5h15v12H3zM6 20h15V8M5 14l4-4 3 3 2-2 2 2',
+ plus:'M12 4v16M4 12h16', zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6m-3-3v6',
+ trash:'M4 6h16M6 6l1 15h10l1-15M10 3h4m-4 7v7m4-7v7',refresh:'M20 10a8 8 0 1 0-1 7M20 4v6h-6',
+ copy:'M9 9h11v12H9zM5 15H3V3h11v2',arrow:'M3 12h17m-6-6 6 6-6 6',
+ save:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
+ close:'M5 5l14 14M19 5 5 19',undo:'M4 10h10a6 6 0 0 1 0 12M10 4l-6 6 6 6'
+};
+function icon(name){
+  const ns='http://www.w3.org/2000/svg',s=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+  s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');p.setAttribute('d',icons[name]);s.append(p);return s;
+}
+function notice(k=''){
+  code=k;$('notice').hidden=!k;$('notice').textContent=k?t(k):'';$('notice').dataset.code=k;
+}
+function translate(){
+  document.documentElement.lang=lang;
+  document.title='LXCardTamarin · '+t('title');
+  $('en').setAttribute('aria-pressed',lang==='en');$('zh').setAttribute('aria-pressed',lang==='zh-CN');
+  for(const e of document.querySelectorAll('[data-t]')) e.textContent=t(e.dataset.t);
+  for(const e of document.querySelectorAll('[data-label]')){
+    e.title=t(e.dataset.label);e.setAttribute('aria-label',e.title);
+  }
+  $('privacy').textContent=t(live?'livePrivacy':'privacy');
+  for(const e of document.querySelectorAll('[data-icon]')) {
+    e.querySelector('svg')?.remove();e.prepend(icon(e.dataset.icon));
+  }
+  $('introHelp').textContent=t(live?'start':'intro');
+  $('steps').replaceChildren(...['stack','copy','arrow'].map((name,i)=>{
+    const row=document.createElement('div');row.append(icon(name),t((live?'use':'install')+(i+1)));return row;
+  }));
+  $('draft').placeholder=t('placeholder');$('confirmTitle').textContent=t('clearTitle');
+  $('refresh').hidden=!live;$('practice').hidden=live;
+  notice(code);options();show();
+}
+for(const id of ['en','zh']) $(id).onclick=()=>{
+  lang=id==='en'?'en':'zh-CN';try{localStorage.setItem(pref,lang)}catch{}
+  translate();
+};
+function update(){
+  const i=current(), ready=i?.approved&&!loading;
+  $('review').checked=Boolean(i?.approved);$('review').disabled=loading||!i?.draft.trim();
+  $('draft').disabled=!i||loading;
+  $('count').textContent=(i?.draft.length||0)+' / 4096';
+  $('status').textContent=i?t(i.approved?'checked':'unchecked'):'';
+  $('status').dataset.ok=!!i?.approved;
+  $('copy').disabled=!ready;
+  $('preview').disabled=!ready||targetIndex<0||$('target').dataset.ready!=='yes';
+  const n=Card.pairs(items).length;
+  $('total').textContent=t('total').replace('{n}',n).replace('{all}',items.length);
+  $('export').disabled=!n||loading;
+  $('reset').disabled=!i||loading;
+  $('open').disabled=$('samples').disabled=$('try').disabled=loading;
+  $('zoom').disabled=!i||loading;
+  $('source').disabled=loading||!i?.sources.length;
+  for(const [k,b] of [...$('strip').children].entries()){
+    b.disabled=loading;b.setAttribute('aria-pressed',index===k);
+    b.lastChild.textContent=String(k+1).padStart(2,'0')+(items[k].approved?' ✓':'');
+    b.title=items[k].name+' · '+t(items[k].approved?'checked':'unchecked');b.setAttribute('aria-label',b.title);
+  }
+}
+function show(){
+  const i=current();
+  $('empty').hidden=!!i;$('photo').hidden=!i;
+  if(i)$('photo').src=i.image;else $('photo').removeAttribute('src');
+  $('photo').alt=i?.name||'';$('file').textContent=i?.name||'—';$('file').title=i?.name||'';
+  $('type').textContent=t(sample?'type':'local');$('type').hidden=!i;
+  $('frame').textContent=(i?index+1:0)+' / '+items.length;
+  const opts=i?.sources.map((s,j)=>new Option(s.tag,String(j)))||[];
+  $('source').replaceChildren(...(opts.length?opts:[new Option(t('none'))]));
+  $('source').selectedIndex=i?.choice||0;
+  $('original').textContent=i?(i.sources[i.choice]?.text||t('missing')):'—';
+  if($('draft').value!==(i?.draft||''))$('draft').value=i?.draft||'';
+  update();
+}
+function clearFeedback(){
+  if(['copied','copyFail','exported'].includes(code))notice();
+}
+function strip(){
+  $('strip').replaceChildren(...items.map((item,j)=>{
+    const b=document.createElement('button'),image=new Image();
+    image.src=item.image; image.alt='';b.append(image,document.createElement('span'));
+    b.onclick=()=>{index=j;clearFeedback();show();b.scrollIntoView({block:'nearest',inline:'nearest'})};return b;
+  }));
+}
+function options(){
+  const e=$('target');
+  $('dest').textContent=live?t('live')+(origin?' · '+origin:''):t('practiceTarget');
+  if(!live)labels=[t('photoField'),t('postField')];
+  e.replaceChildren(new Option(t('choose'),''),...labels.map((s,j)=>new Option((j+1)+' · '+(s||t('plain')),String(j))));
+  e.selectedIndex=targetIndex+1;e.disabled=!labels.length;
+}
+function unselect(){
+  serial++;targetIndex=-1;$('target').selectedIndex=0;$('target').dataset.ready='no';update();
+}
+async function scan(){
+  if(!live)return;
+  unselect();labels=[];origin='';options();$('refresh').disabled=true;
+  const result=await bridge('scan');$('refresh').disabled=false;
+  if(result.error){notice(result.error);return}
+  labels=result.labels;origin=result.origin;options();
+  notice(labels.length?'':'noFields');
+}
+$('refresh').onclick=scan;
+$('target').onchange=async()=>{
+  const j=$('target').selectedIndex-1,seq=++serial;
+  targetIndex=j;$('target').dataset.ready='no';update();if(j<0)return;
+  const res=live?await bridge('select',j):{occupied:!!fields[j]};
+  if(seq!==serial)return;
+  if(res.error){unselect();return notice(res.error)}
+  occupied=res.occupied;$('target').dataset.ready='yes';notice();update();
+};
+async function acceptReset(){
+  if(!items.length || (sample&&!items.some(i=>i.edited)))return true;
+  return new Promise(resolve=>{
+    $('confirm').returnValue='';
+    $('confirm').onclose=()=>resolve($('confirm').returnValue==='discard');
+    $('confirm').showModal();
+  });
+}
+$('keep').onclick=()=>$('confirm').close();
+$('discard').onclick=()=>$('confirm').close('discard');
+$('reset').onclick=async()=>{
+  if(!await acceptReset())return;
+  items=[];sample=false;index=0;strip();unselect();show();notice();$('open').focus();
+};
+async function readPhoto(file){
+  if(file.size>32*1024*1024)throw Error('invalid');
+  const raw=new Uint8Array(await file.slice(0,Card.maxHeader).arrayBuffer());
+  const {sources,spans,width,height}=Card.inspect(raw);
+  if(!width||!height)throw Error('invalid');
+  const pixels=new Blob(spans.map(([a,b])=>file.slice(a,b)),{type:'image/jpeg'});
+  const scale=Math.min(1,1500/Math.max(width,height));
+  const bmp=await createImageBitmap(pixels,{resizeWidth:Math.max(1,Math.round(width*scale)),resizeHeight:Math.max(1,Math.round(height*scale))});
+  const canvas=document.createElement('canvas');
+  canvas.width=bmp.width;canvas.height=bmp.height;canvas.getContext('2d').drawImage(bmp,0,0);bmp.close();
+  return {name:file.name,image:canvas.toDataURL('image/jpeg',.91),sources,choice:0,draft:sources[0]?.text.replace(/\r\n?/g,'\n')||'',approved:false};
+}
+async function load(files,isSample=false){
+  if(loading)return;
+  const replace=sample||isSample;
+  if((replace?0:items.length)+(isSample?4:files.length)>24)return notice('many');
+  loading=true;notice('busy');update();
+  const next=[];let failed=false;
+  try{
+    await new Promise(resolve=>setTimeout(resolve,0));
+    for(let j=0;j<(isSample?4:files.length);j++){
+      try{next.push(await readPhoto(isSample?printStudy(j):files[j]))}
+      catch{failed=true}
+    }
+    if(next.length && (!replace||await acceptReset())){
+      index=replace?0:items.length;items=replace?next:items.concat(next);
+      sample=isSample;strip();unselect();
+    }
+  } finally {
+    loading=false;show();notice(failed?'invalid':'');
+    const thumb=$('strip').children[index];
+    if(thumb) $('strip').scrollLeft+=thumb.getBoundingClientRect().left-$('strip').getBoundingClientRect().left-4;
+  }
+}
+$('open').onclick=()=>$('files').click();
+$('files').onchange=()=>{const list=Array.from($('files').files);$('files').value='';if(list.length)load(list)};
+$('samples').onclick=$('try').onclick=()=>load([],true);
+$('source').onchange=()=>{
+  const i=current(),j=$('source').selectedIndex;
+  if(i.edited&&i.draft!==i.sources[j].text&&!confirm(lang==='en'?'Replace your edited draft with this caption?':'用这条原文替换编辑过的草稿？')){
+    $('source').selectedIndex=i.choice;return;
+  }
+  i.choice=j;i.draft=i.sources[j].text.replace(/\r\n?/g,'\n');i.edited=false;i.approved=false;clearFeedback();show();
+};
+$('draft').oninput=()=>{
+  const i=current();i.draft=$('draft').value;i.edited=true;i.approved=false;clearFeedback();update();
+};
+$('review').onchange=()=>{current().approved=$('review').checked;update()};
+$('copy').onclick=async()=>{
+  if(!current()?.approved)return;
+  try{await navigator.clipboard.writeText(current().draft);notice('copied')}catch{notice('copyFail');$('draft').select()}
+};
+$('export').onclick=()=>{
+  const rows=Card.pairs(items);if(!rows.length)return;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)+'\n'],{type:'application/json'}));
+  a.download='LXCardTamarin'+(sample?'-sample':'')+'-alt.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  notice('exported');
+};
+$('zoom').onclick=()=>{
+  $('caption').textContent=current().name;$('full').src=current().image;$('full').alt=current().name;$('large').showModal();
+};
+$('guide').onclick=()=>$('help').showModal();
+$('closeHelp').onclick=()=>$('help').close();
+$('closeLarge').onclick=()=>$('large').close();
+// Dismiss synchronously. A delayed close event could clear the next selection.
+function leavePreview(event){
+  event.preventDefault();
+  if($('apply').disabled||$('undo').disabled)return;
+  if(live)unselect();else fields[targetIndex]=$('field').value;
+  $('transfer').close();
+  if(live)$('target').focus();
+}
+$('closePreview').onclick=$('back').onclick=$('transfer').oncancel=leavePreview;
+function result(k){
+  phase=k;
+  $('outcome').textContent=t(k);$('outcome').dataset.code=k;
+  $('heading').textContent=t(k==='filled'?'success':k==='undone'?'done':live?'real':'dry');
+  $('newLabel').textContent=t(k==='filled'?'inserted':'after');
+  $('undo').hidden=k!=='filled';$('apply').hidden=!['replace','blank'].includes(k);
+}
+$('preview').onclick=()=>{
+  if(!current().approved||targetIndex<0||$('target').dataset.ready!=='yes')return;
+  sent=current().draft;
+  $('location').textContent=(live?origin:t('practice'))+'  /  '+$('target').selectedOptions[0].text;
+  if(!live){
+    $('fieldLabel').textContent=labels[targetIndex];pending=fields[targetIndex];
+    $('field').value=pending;occupied=!!pending;
+  }
+  $('after').textContent=sent;result(occupied?'replace':'blank');$('transfer').showModal();
+};
+async function transfer(undo){
+  if(undo?phase!=='filled':!['replace','blank'].includes(phase)||!current()?.approved||sent!==current().draft)return;
+  const btn=$(undo?'undo':'apply');btn.disabled=true;
+  let err;
+  if(live)err=(await bridge(undo?'undo':'fill',undo?null:sent)).error;
+  else if($('field').value!==(undo?sent:pending))err='changed';
+  else $('field').value=undo?pending:sent;
+  btn.disabled=false;result(err||(undo?'undone':'filled'));
+  $(err||undo?'back':'undo').focus();
+}
+$('apply').onclick=()=>transfer(false);$('undo').onclick=()=>transfer(true);
+async function init(){
+  translate();await load([],true);await scan();
+}
+init();
+</script>
+</body>
+</html>
+
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->

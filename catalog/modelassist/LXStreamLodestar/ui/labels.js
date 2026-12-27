@@ -1,0 +1,43 @@
+'use strict'
+const labels={
+  offline:['Offline','离线运行'],help:['Guide','使用指南'],title:['Stream recovery','模型分段回复复原'],
+  samples:['Load a sample','载入示例'],cut:['Sample · Interrupted','示例 · 回复中断'],blocks:['Sample · Missing block','示例 · 缺失内容块'],choices:['Sample · Two choices','示例 · 两个候选'],
+  paste:['Paste stream','粘贴数据'],open:['Open file','打开文件'],clear:['Clear workspace','清空工作区'],working:['Reading stream…','正在读取数据…'],
+  empty:['Ready for a stream','等待导入数据'],hint:['Open a UTF-8 file or paste saved SSE or JSONL events.','打开 UTF-8 文件或粘贴已保存的 SSE 或 JSONL 事件。'],try:['Try a sample','体验示例'],
+  signal:['Event signal','事件波形'],body:['Recovered text','复原正文'],source:['Source','源数据'],copy:['Copy','复制'],save:['Save TXT','保存 TXT'],
+  choice:['Choice','候选'],message:['Message','消息'],noText:['No text was received in this selection.','当前选项未收到可复原正文。'],
+  timeline:['Timeline','时间序列'],export:['Save diagnostics as JSON, including recovered text','保存 JSON 诊断，内含复原正文'],diagnostics:['Diagnostics','诊断'],
+  prev:['Previous page','上一页'],next:['Next page','下一页'],toEnd:['Latest','末尾'],first:['Earliest','开头'],input:['Paste one UTF-8 SSE or JSONL response, up to 1 MiB.','粘贴单次回复的 UTF-8 SSE 或 JSONL 数据，最多 1 MiB。'],
+  cancel:['Cancel','取消'],recover:['Recover text','复原正文'],replace:['Discard the current stream?','放弃当前数据？'],warning:['Any unsaved work in this view will be lost. Cancel to save it first.','尚未导出的结果会丢失。可取消并先保存。'],confirm:['Discard and continue','放弃并继续'],close:['Close','关闭'],
+  how:['Open or paste one Chat Completions or Claude Messages stream. The signal shows received Unicode characters in event order, across all choices. Select an event or a diagnostic to locate its source.','打开或粘贴一份 Chat Completions 或 Claude Messages 流。波形按接收顺序显示每个事件中所有候选的 Unicode 码点数。选择事件或诊断可定位源数据。'],
+  explain:['An end marker cannot prove that every piece arrived. Missing indices and explicit sequence jumps are clues. Identical adjacent fragments stay in the text. A damaged record contributes no guessed words.','结束标记无法证明所有片段都已收到。索引或显式序号跳变提示可能有缺口。相邻重复片段照原样保留，损坏记录不补写。'],
+  privacy:['Only your language choice is remembered. TXT and Copy use the selected text without warning labels. Diagnostic JSON includes all recovered text and event positions. Treat both as private.','仅在本机记住语言。TXT 与复制只含所选正文，不含警告标注。诊断 JSON 含全部复原文字及事件位置，请妥善保管。'],
+  event:['Event','事件'],line:['Line','行'],kind:['Type','类型'],piece:['Fragment','片段'],location:['Location','位置'],finding:['Finding','检查结果'],
+  chars:['characters','个字符'],events:['events','个事件'],pieces:['text fragments','个正文片段'],axis:['Characters per event','每个事件的字符数'],binned:['Peak per group','每组峰值'],
+  marker:['End marker','结束标记'],absent:['Absent','未见'],reasons:['Finish reasons','结束原因'],last:['Last text','末段正文'],finish:['Finish','结束原因'],none:['None','无'],
+  choice_gap:['Missing choice indices','缺失的候选索引'],unconfirmed:['End unconfirmed','未确认结束'],observedTo:['Seen through','收到至'],
+  interrupted:['Interrupted','已中断'],truncated:['Truncated','已截断'],review:['Review needed','需核对'],ended:['Ended','已结束'],
+  stopAt:['Cut at','中断于'],gapAt:['Check','核对'],endAt:['End at','结束于'],lastAt:['Last received character','已收到的末字符'],gap:['Check gap','核对缺口'],jump:['Inspect source','查看源数据'],
+  sampleFile:['Sample','示例数据'],pasted:['Pasted stream','粘贴的数据'],notice:['No issues detected in the observed events.','在已收到的事件中未发现异常。'],copied:['Text copied','已复制正文'],copyFail:['Selection ready. Press Ctrl+C or ⌘C.','已选中正文，按 Ctrl+C 或 ⌘C 复制。'],
+  inputError:['Paste the saved stream to continue.','请先粘贴流数据。'],size:['File too large. Use a stream up to 1 MiB.','数据过大，请使用不超过 1 MiB 的流。'],capacity:['Too many events or choices. Try a smaller excerpt.','事件或候选过多，请截取较短的片段。'],
+  mixed:['Multiple responses detected. Open one response at a time.','检测到多份回复，请逐份导入。'],unsupported:['No supported events. Try raw Chat Completions or Claude Messages SSE or JSONL.','未识别到支持的事件。请使用 Chat Completions 或 Claude Messages 的 SSE 或 JSONL 原文。'],encoding:['Cannot read this file. Try a UTF-8 text file.','文件读取失败，请尝试 UTF-8 文本文件。'],
+  text:['Text','正文'],start:['Start','开始'],nontext:['Non-text','非正文'],block_end:['Block end','块结束'],end:['End','结束'],heartbeat:['Heartbeat','心跳'],invalid:['Invalid','损坏'],meta:['Metadata','元数据'],error:['Error','错误'],unknown:['Unknown event','未知事件'],
+  utf8_tail:['Incomplete UTF-8 at EOF. Omitted byte count','文件末尾的 UTF-8 字符残缺，未计入的字节数'],
+  invalid_json:['Invalid or cut JSON. Excluded from text.','JSON 损坏或被截断，未计入正文。'],open_frame:['No blank line closed this SSE event.','SSE 事件缺少结尾空行。'],
+  missing_done:['No [DONE] at the end of the stream.','流末尾未见 [DONE]。'],missing_finish:['No finish reason for index','未见结束原因，索引'],missing_stop:['Missing message_stop at stream end.','流末尾缺少 message_stop。'],
+  missing_start:['No message_start in capture.','输入中未见 message_start。'],missing_block_start:['Missing start for block','缺少开始标记，块'],open_block:['No end for block','缺少结束标记，块'],
+  stream_error:['A stream error was received.','收到流错误事件。'],invalid_field:['Missing or invalid event field.','事件字段缺失或无效。'],block_gap:['Missing block indices','缺失的块索引'],sequence_gap:['Sequence jump over','序号跳过'],order:['Out of order or repeated boundary','顺序异常或边界重复'],duplicate_sequence:['Repeated sequence number','重复的序号'],repeat:['Repeated text kept at index','已保留重复正文，索引'],limit:['Output limited by','输出受限于'],other_stop:['Check finish reason','请核对结束原因'],
+  tooMany:['More than 128 choices. Use a smaller capture.','候选超过 128 个，请缩小范围。']
+}
+const icons={
+  shield:'M12 3 4 6v6q0 6 8 9 8-3 8-9V6z M9 12l2 2 4-5',
+  book:'M12 6Q7 3 3 5v14q5-2 9 1 4-3 9-1V5q-4-2-9 1v14',
+  down:'m7 10 5 5 5-5',left:'m14 6-6 6 6 6',right:'m10 6 6 6-6 6',tail:'M5 6l6 6-6 6M12 6l6 6-6 6',
+  trash:'M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7',
+  paste:'M8 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3M8 3h8v5H8zM8 12h8m-8 4h5',
+  open:'M3 18V5h7l2 3h8v3M3 19l3-8h16l-3 8z',
+  wave:'M1 12h3m2-5v10m4-14v18m4-13v8m4-11v14m3-7h2',
+  text:'M5 4h14m-14 5h14m-14 5h9M5 19h12',code:'m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16',
+  copy:'M9 9h12v12H9zM15 6V3H3v12h3',download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  check:'M4 13l5 5L20 6',warn:'M12 3 2 21h20zM12 9v5m0 3v.1',cut:'M9 4 4 12h7l-1 8 10-11h-7l2-5z'
+}

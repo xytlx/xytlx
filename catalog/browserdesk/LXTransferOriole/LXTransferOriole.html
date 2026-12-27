@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXTransferOriole</title>
+<style>
+:root{color-scheme:dark;--bg:#111419;--panel:#1a1e25;--raised:#222831;--line:#363d48;--text:#f3f5f9;--dim:#aab4c4;--yellow:#ffca50;--blue:#73baff;--green:#76d7b5;--red:#ffa28e;font:15px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);font-variant-numeric:tabular-nums}
+:root:lang(zh-CN),button[lang="zh-CN"]{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button,.brand,.lang,header,footer,.heading,.actions{display:flex;align-items:center;gap:9px}
+header,footer,.heading{justify-content:space-between}
+button{justify-content:center;cursor:pointer;background:var(--raised);border:1px solid #47515e;border-radius:8px;padding:0 15px;min-height:38px;font-weight:600;font-size:14px}
+button:hover:not(:disabled){background:#343d48;border-color:#778697}
+button:disabled{opacity:.52;cursor:default}
+button.primary{background:var(--yellow);border-color:var(--yellow);color:#1c1b19}
+button.primary:hover:not(:disabled){background:#ffda7b;border-color:#ffda7b}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.brand{font-size:18px;letter-spacing:-.4px;font-weight:650}
+.lang{border:1px solid var(--line);padding:3px;border-radius:9px;background:var(--bg);gap:2px}
+.lang button{border:none;min-height:30px;background:none;color:var(--dim);font-size:13px;padding:0 12px;border-radius:6px}
+.lang [aria-pressed=true]{color:var(--text);background:#333a45}
+i{display:inline-flex}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+h1,h2,h3{line-height:1.28;font-weight:620;letter-spacing:-.025em}
+h1{font-size:28px}
+h2{font-size:21px}
+p,footer,.dim{color:var(--dim)}
+progress{display:block;width:100%;height:6px;appearance:none;border:none;background:#39434f;border-radius:5px;overflow:hidden}
+progress::-webkit-progress-bar{background:#39434f}
+progress::-webkit-progress-value{border-radius:5px;background:var(--tone,var(--blue))}
+progress:indeterminate::-webkit-progress-bar{background:repeating-linear-gradient(-52deg,#495460 0 7px,#80b2de 7px 10px)}
+progress::-moz-progress-bar{background:var(--tone,var(--blue))}
+.active{--tone:var(--blue)}
+.paused{--tone:var(--yellow)}
+.complete{--tone:var(--green)}
+.interrupted,.review{--tone:var(--red)}
+dialog{background:var(--panel);padding:24px;border:1px solid #515b69;color:var(--text);border-radius:14px;max-width:min(94vw,580px);width:100%}
+dialog::backdrop{background:#07090ddd}
+dialog p{margin:12px 0;font-size:14px}
+textarea{resize:vertical;padding:12px;background:var(--bg);border:1px solid #56616e;border-radius:7px;width:100%;min-height:105px;font:14px/1.6 Consolas,monospace}
+.actions{justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.notice{padding:8px 16px;color:var(--yellow);font-size:14px;text-align:center}
+@media(forced-colors:active){button{border:1px solid ButtonText}.lang [aria-pressed=true]{outline:2px solid Highlight}}
+body{min-height:100vh;background:radial-gradient(ellipse at 20% -50%,#28303d 0,transparent 63%),var(--bg)}
+header{padding:15px max(4vw,calc((100vw - 1220px)/2));border-bottom:1px solid #323843;background:#16191f}
+.brand{font-size:20px;gap:12px}
+.tools,.title,.identity,footer>span,.sectionTitle,.queueFoot,.chartHead,h3,.transport,.detailHead,.totals,.jobTitle,.jobMeta,#insight,li{display:flex;align-items:center;gap:12px}
+.plain{background:transparent;border-color:transparent;color:#c1cad7;font-weight:500}
+main{width:min(1220px,92%);margin:0 auto}
+.heading{margin:32px 0 24px;gap:14px;flex-wrap:wrap}
+h1{font-size:32px}
+.heading p{font-size:15px;margin-top:6px}
+.heading button{min-height:43px;padding:0 18px}
+#source{display:inline-block;font-size:12px;font-weight:600;color:#ffda7b;background:#372f20;border:1px solid #635237;padding:3px 9px;border-radius:6px}
+#source.loaded{color:var(--blue);border-color:#455d79;background:#213248}
+.workspace{display:grid;grid-template-columns:minmax(310px,32%) minmax(0,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:0 12px 40px #0002}
+.queue{background:#161a20;border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.sectionTitle,.queueFoot{padding:0 24px;height:62px;flex:none}
+.sectionTitle h2{font-size:18px}
+.sectionTitle i,.queueFoot{color:var(--dim)}
+#count{margin-left:auto;color:#cad3de;background:#2d333e;border-radius:7px;min-width:28px;text-align:center;font-size:14px;padding:2px 7px}
+#jobs{max-height:494px;overflow:auto;scrollbar-width:thin;scrollbar-color:#47515e transparent}
+.job{position:relative;width:100%;display:block;padding:18px 24px 19px;text-align:left;border:0;border-radius:0;border-top:1px solid #30363e;background:transparent;font-weight:400}
+.job:hover:not(:disabled){background:#202630;border-color:#444d59}
+.job[aria-pressed=true]{background:linear-gradient(95deg,#283442,#232c38);box-shadow:inset 3px 0 var(--yellow)}
+.job:focus-visible{outline-offset:-4px}
+.jobTitle{font-weight:600;font-size:15px}
+.jobTitle bdi{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jobTitle i{color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,transparent);padding:6px;border-radius:7px}
+.jobTitle b{margin-left:auto;font-weight:600;color:var(--tone)}
+.job progress{height:5px;margin:13px 0 9px}
+.jobMeta,.totals,.chartHead,.detailHead{justify-content:space-between}
+.jobMeta,.totals,#peak,.queueFoot,.transport,#insight{font-size:13px;color:var(--dim)}
+.jobMeta{flex-wrap:wrap;gap:4px}
+.jobMeta span:first-child,#status{color:var(--tone)}
+.queueFoot{margin-top:auto;border-top:1px solid #30363e;gap:9px;height:55px}
+.queueFoot svg{width:16px}
+.details{min-width:0;padding:24px 32px 21px;background:linear-gradient(130deg,#1f242c,#1b1f26 53%)}
+.identity{min-width:0;flex-wrap:wrap;gap:6px 14px}
+#filename{font-size:23px;overflow-wrap:anywhere}
+#status{font-size:13px;display:flex;gap:6px;align-items:center}
+#status:before{content:"";background:currentColor;width:7px;height:7px;border-radius:50%}
+#percent{font-size:31px;color:var(--tone);font-weight:600;letter-spacing:-1px}
+#progress progress{margin:10px 0 8px;height:8px}
+.stats{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;border-block:1px solid var(--line);padding:18px 0;margin:21px 0 20px}
+.stats>div{padding-left:clamp(12px,2vw,34px);border-left:1px solid #3b424c}
+.stats>div:first-child{border:none;padding-left:0}
+.stats span{font-size:14px;color:#b6bfcc}
+.stats strong{display:block;margin-top:3px;font-size:clamp(21px,1.85vw,27px);letter-spacing:-.6px;font-weight:600;overflow-wrap:anywhere}
+#breaks.flag{color:var(--yellow)}
+h3{font-size:17px;gap:9px}
+h3 svg{color:var(--yellow)}
+#plot{height:clamp(160px,21vh,226px);margin:8px 0 5px}
+#chart{width:100%;height:100%;display:block;stroke:none;overflow:visible}
+#chart text{fill:var(--dim);font-size:12px}
+#chart .point{fill:var(--yellow);stroke:var(--panel);stroke-width:3}
+#chart .focus{fill:#ffdc87;font-weight:600}
+.transport{gap:14px}
+#play{width:36px;height:36px;padding:0;min-height:36px;border-radius:50%;color:var(--text);background:#343c47;flex:none}
+#play svg{width:16px;fill:currentColor}
+#play:hover{background:#4b5666}
+#time{color:var(--text)}
+#cursor{width:100%;accent-color:var(--yellow);min-width:0;cursor:pointer;margin:0;height:32px}
+#cursor:disabled{cursor:default}
+#insight{gap:9px;margin-top:15px;min-height:34px;border-top:1px solid var(--line);padding-top:13px}
+#insight button{font-size:13px;min-height:32px;padding:0 11px;flex:none;color:var(--yellow);border-color:#635237;background:#312b21}
+footer{font-size:13px;margin:13px 0 22px;flex-wrap:wrap}
+footer>span{gap:8px}
+footer svg{width:16px}
+footer button.plain{font-size:13px;padding:0 3px}
+label{display:block;margin:18px 0 7px;font-weight:600}
+textarea{min-height:145px}
+#error{margin:6px 0;color:var(--red)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:14px;background:var(--bg);font-size:14px}
+ol{list-style:none;padding:0}
+li{margin:20px 0;gap:14px}
+li p{margin:4px 0;overflow-wrap:anywhere}
+li i{padding:11px;background:#343843;border-radius:8px;color:var(--yellow)}
+.sr{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;margin:0}
+@media(max-width:1100px){.details{padding:21px}.job{padding-inline:18px}main{width:95%}header{padding-inline:2.5%}.stats>div{padding-left:14px}.jobMeta{font-size:12px}}
+@media(max-width:900px){
+.workspace{grid-template-columns:minmax(0,1fr)}.queue{border:0;border-bottom:1px solid var(--line)}#jobs{display:grid;grid-template-columns:1fr 1fr;max-height:265px}.job{min-width:0}.queueFoot{display:none}
+header{flex-wrap:wrap;gap:12px}.tools{flex-wrap:wrap}.heading{margin:20px 0}.sectionTitle{height:48px}
+}
+@media(max-width:620px){
+main{width:94%}.heading h1{font-size:25px}.title,.chartHead,.stats,.detailHead,.totals,#insight{flex-wrap:wrap}
+.heading button{padding:0 10px}.details{padding:18px 14px}.stats{display:flex;gap:12px 22px}.stats strong{font-size:20px}.stats>div{border:0;padding:0}
+#jobs{grid-template-columns:minmax(0,1fr);max-height:242px}.job{padding:14px}
+header .tools{gap:7px}.plain{padding:0 3px}.lang button{padding:0 8px}.transport{gap:8px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><img width="42" height="42" alt="" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22128%22%20height%3D%22128%22%20viewBox%3D%220%200%20128%20128%22%3E%0A%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2231%22%20fill%3D%22%23202833%22%2F%3E%0A%3Cpath%20fill%3D%22%23ffc84b%22%20d%3D%22M14%2025l49%2023%2010-13c9-11%2023-8%2028%202l17%205-17%207c-6%2028-22%2042-42%2042L31%2060l27%208z%22%2F%3E%0A%3Cpath%20fill%3D%22%23202833%22%20d%3D%22M33%2039l43%2019-13%2010z%22%2F%3E%0A%3Ccircle%20fill%3D%22%23202833%22%20cx%3D%2289%22%20cy%3D%2239%22%20r%3D%224%22%2F%3E%0A%3Cpath%20d%3D%22M26%20103h76%22%20stroke%3D%22%236bbaff%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E">LXTransferOriole</div>
+<div class="tools">
+<button id="setup" class="plain"><i data-icon="puzzle"></i><span data-i="setup"></span></button>
+<div class="lang"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div>
+</header>
+<main>
+<div class="heading">
+<div><div class="title"><h1 data-i="title"></h1><span id="source"></span></div><p data-i="intro"></p></div>
+<div class="tools"><button id="demo"><i data-icon="sample"></i><span data-i="demo"></span></button>
+<button id="import" class="primary"><i data-icon="upload"></i><span data-i="import"></span></button></div>
+</div>
+<div class="workspace">
+<section class="queue" aria-labelledby="queueTitle">
+<div class="sectionTitle"><i data-icon="grid"></i><h2 id="queueTitle" data-i="queue"></h2><span id="count"></span></div>
+<div id="jobs"></div>
+<div class="queueFoot"><i data-icon="clock"></i><span id="summary"></span></div>
+</section>
+<section class="details" aria-labelledby="filename">
+<div class="detailHead"><div class="identity"><h2 id="filename" dir="auto"></h2><span id="status"></span></div><strong id="percent"></strong></div>
+<div id="progress"></div>
+<div class="totals"><span id="vol"></span><span id="rem"></span></div>
+<div class="stats">
+<div><span data-i="speed"></span><strong id="speed"></strong></div>
+<div><span data-i="eta"></span><strong id="eta"></strong></div>
+<div><span data-i="breaks"></span><strong id="breaks"></strong></div>
+</div>
+<div class="chartHead"><h3><i data-icon="wave"></i><span data-i="timeline"></span></h3>
+<span id="peak"></span></div>
+<div id="plot"><svg id="chart" role="img"></svg></div>
+<div class="transport">
+<button id="play"></button><span id="time"></span>
+<label class="sr" for="cursor" data-i="cursor"></label><input type="range" min="0" id="cursor">
+<span id="end"></span>
+</div>
+<div id="insight" role="status"></div>
+</section>
+</div>
+<footer><span><i data-icon="lock"></i><span data-i="privacy"></span></span>
+<button id="explain" class="plain"><i data-icon="info"></i><span data-i="method"></span></button></footer>
+</main>
+<dialog id="reader" aria-labelledby="readerTitle">
+<h2 id="readerTitle" data-i="import"></h2>
+<p data-i="importHelp"></p>
+<button id="choose"><i data-icon="folder"></i><span data-i="choose"></span></button>
+<input id="file" type="file" accept=".json,application/json" hidden>
+<label for="input" data-i="paste"></label>
+<textarea id="input" spellcheck="false" autocomplete="off" maxlength="2097152" placeholder='[{"ms":0,"bytes":0},{"ms":2000,"bytes":3200}]'></textarea>
+<div role="alert" id="error" hidden></div>
+<p data-i="constraints"></p>
+<div class="actions"><button data-close data-i="cancel"></button><button class="primary" id="apply" data-i="analyze"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<h2 id="guideTitle" data-i="setup"></h2><p data-i="independent"></p>
+<ol>
+<li><i data-icon="zip"></i><div><b data-i="unzip"></b><p>LXTransferOriole-Extension.zip</p></div></li>
+<li><i data-icon="puzzle"></i><div><b data-i="developer"></b><p>chrome://extensions &nbsp; / &nbsp; edge://extensions</p></div></li>
+<li><i data-icon="folder"></i><div><b data-i="load"></b><p data-i="folder"></p></div></li>
+<li><i data-icon="inbox"></i><div><b data-i="toolbar"></b><p data-i="privacyExt"></p></div></li>
+</ol><div class="actions"><button class="primary" data-close data-i="done"></button></div>
+</dialog>
+<dialog id="method" aria-labelledby="methodTitle">
+<h2 id="methodTitle" data-i="method"></h2><p data-i="formula"></p><p data-i="interval"></p><p data-i="events"></p><p data-i="schema"></p>
+<pre>[{"ms":0,"bytes":0,"total":4096},
+ {"ms":1000,"bytes":2048,"total":4096}]</pre>
+<p data-i="limits"></p>
+<div class="actions"><button class="primary" data-close data-i="done"></button></div>
+</dialog>
+<script>
+'use strict';
+const Oriole = (() => {
+  const sizeLimit = 2 * 1024 * 1024;
+  const states = ['active','paused','complete','interrupted','review'];
+  function basename(value) {
+    if (typeof value !== 'string' || /:\/\/|[?#]/.test(value)) return '';
+    return value.split(/[\\/]/).pop().replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,'');
+  }
+
+  function action(item) {
+    if (!item || item.incognito || item.state !== 'in_progress' || item.danger !== 'safe') return null;
+    if (item.paused) return item.canResume ? 'resume' : null;
+    return 'pause';
+  }
+
+  function sample(item,ms) {
+    let state = item.state === 'in_progress' ? (item.paused ? 'paused' : 'active') : item.state;
+    if (item.danger !== 'safe') state = 'review';
+    const bytes = Math.max(0,item.bytesReceived);
+    const total = state === 'complete' ? (bytes || null) :
+      (item.totalBytes > 0 && item.totalBytes >= bytes ? item.totalBytes : null);
+    return {ms,bytes,total,state};
+  }
+
+  function snapshot(rows) {
+    return JSON.stringify({tasks: rows.map(row => ({
+      samples: row.samples.map(({ms,bytes,total,state}) => ({ms,bytes,total,state}))
+    }))});
+  }
+
+  function check(ok,key='format') {
+    if (!ok) throw new Error(key);
+  }
+
+  function parse(text) {
+    check(typeof text === 'string' && text.length <= sizeLimit && new TextEncoder().encode(text).length <= sizeLimit,'large');
+    let data;
+    try { data = JSON.parse(text.replace(/^\uFEFF/,'')); } catch { throw new Error('syntax'); }
+    if (Array.isArray(data)) {
+      const grouped = new Map();
+      for (const row of data) {
+        check(row && typeof row === 'object');
+        const name = row.name ?? '';
+        if (!grouped.has(name)) grouped.set(name,{name,samples:[]});
+        check(grouped.size <= 100,'large');
+        grouped.get(name).samples.push(row);
+      }
+      data = {tasks:[...grouped.values()]};
+    }
+    check(Array.isArray(data?.tasks) && data.tasks.length);
+    check(data.tasks.length <= 100,'large');
+    let count = 0;
+    return data.tasks.map(task => {
+      check(Array.isArray(task?.samples) && task.samples.length);
+      const name = task.name ?? '';
+      check(typeof name === 'string' && name.length <= 256);
+      count += task.samples.length;
+      check(count <= 10000,'large');
+      let previous = -1;
+      const samples = task.samples.map(row => {
+        check(row && typeof row === 'object');
+        const {ms,bytes,total=null,state='active'} = row;
+        check(Number.isSafeInteger(ms) && ms >= 0 && ms > previous,'order');
+        previous = ms;
+        check(Number.isSafeInteger(bytes) && bytes >= 0 && (total === null ||
+          (Number.isSafeInteger(total) && total > 0 && total >= bytes)), 'counts');
+        check(states.includes(state) && !(state === 'complete' && total !== null && total !== bytes));
+        return {ms,bytes,total,state};
+      });
+      return {name,samples};
+    });
+  }
+
+  // Adjacent observations only. A pause, restart or gap in state invalidates the rate.
+  function rate(a,b) {
+    if (!a || !b || a.state !== 'active' || !['active','complete'].includes(b.state) ||
+        b.bytes < a.bytes || b.ms <= a.ms) return null;
+    return (b.bytes-a.bytes)*1000/(b.ms-a.ms);
+  }
+
+  function incidents(samples) {
+    const points = [];
+    let flat = null, reported = false;
+    for (let i=0;i<samples.length;i++) {
+      const a = samples[i-1], b = samples[i];
+      if (rate(a,b) === 0 && b.state === 'active') {
+        flat ??= a.ms;
+        if (!reported && b.ms-flat >= 5000) {
+          points.push({i,type:'stall'});
+          reported = true;
+        }
+        continue;
+      }
+      if (b.state === 'interrupted' && a?.state !== 'interrupted') {
+        if (!reported) points.push({i,type:'interrupted'});
+      } else if (a && b.bytes < a.bytes) points.push({i,type:'reset'});
+      flat = null;
+      reported = false;
+    }
+    return points;
+  }
+
+  function measure(samples) {
+    const last = samples.at(-1);
+    const speed = rate(samples.at(-2),last);
+    const eta = last.state === 'complete' ? 0 :
+      (last.total && speed > 0 && last.bytes < last.total ? Math.ceil((last.total-last.bytes)/speed) : null);
+    return {speed,eta,breaks:incidents(samples).length};
+  }
+  return {action,basename,sample,snapshot,parse,measure,rate,incidents,sizeLimit};
+})();
+if (typeof module !== 'undefined') module.exports = Oriole;
+</script>
+<script>
+'use strict';
+const UI = (() => {
+  const $ = id => document.getElementById(id);
+  const key = 'oriole.language';
+  let lang = 'en';
+  try { if (localStorage.getItem(key)==='zh-CN') lang='zh-CN'; } catch {}
+  const words = {
+    active:['Downloading','下载中'], paused:['Paused','已暂停'], complete:['Complete','已完成'],
+    interrupted:['Interrupted','已中断'], review:['Check in browser','请在浏览器中检查'],
+    pause:['Pause','暂停'], resume:['Resume','继续'], busy:['Working…','处理中…'],
+    unknown:['Unknown size','总量未知'], task:['Transfer','任务'], done:['Close','关闭'],
+    stall:['No progress','无进展'], reset:['Byte count fell','字节数回退'],
+    seconds:['s','秒'],minutes:['min','分'],hours:['h','小时'], left:['left','剩余'],
+    unsaved:['Language changed for this window only.','语言仅在当前窗口生效。']
+  };
+  const paths = {
+    inbox:'M12 3v11m-5-5 5 5 5-5M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5',
+    copy:'M9 8h10a1 1 0 0 1 1 1v11H9zM5 16H4V4h11v1',
+    pause:'M8 6v12m8-12v12', resume:'M7 4v16l12-8z',
+    file:'M5 3h9l5 5v13H5zM13 3v6h6M9 14h6m-6 3h4',
+    zip:'M5 3h14v18H5zM10 3v3h3v3h-3v3h3m-3 3h3v3h-3z',
+    image:'M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5M15 9h1',
+    wave:'M3 12h3l3-8 5 16 3-8h4',
+    complete:'M4 12l5 5L20 6', active:'M12 3v15m-6-6 6 6 6-6',
+    interrupted:'M12 7v6m0 4v.1M12 2 1 21h22z', review:'M12 7v6m0 4v.1M12 2 1 21h22z',
+    upload:'M12 16V3M6 9l6-6 6 6M4 15v5h16v-5',
+    info:'M12 11v6m0-10v.2M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0',
+    puzzle:'M4 4h5a3 3 0 1 1 6 0h5v6a3 3 0 1 0 0 6v4h-6a3 3 0 1 0-6 0H4z',
+    lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+    sample:'M4 5h16v14H4zM8 12h2l2-4 2 8 2-4h1',
+    next:'M9 5l7 7-7 7', grid:'M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10',
+    clock:'M12 6v6l4 2M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0',
+    folder:'M3 6h7l2 2h9v11H3z',close:'M6 6l12 12M6 18 18 6'
+  };
+  function icon(id) {
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('aria-hidden','true');
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    path.setAttribute('d',paths[id] || paths.file);
+    svg.append(path);
+    return svg;
+  }
+  function t(id){ return words[id][lang==='en'?0:1]; }
+  function bytes(n) {
+    if (n==null) return '—';
+    let i=0;
+    while(n>=1024 && i<5){n/=1024;i++;}
+    return Number(n.toFixed(n<10?2:1))+' '+['B','KiB','MiB','GiB','TiB','PiB'][i];
+  }
+  function duration(sec) {
+    if(sec==null)return '—';
+    const unit=sec>=3600?'hours':sec>=60?'minutes':'seconds';
+    const n=sec>=3600?sec/3600:sec>=60?sec/60:sec;
+    return Number(n.toFixed(1))+' '+t(unit);
+  }
+  function pct(s) {
+    return s.state==='complete'?100:s.total?Math.min(99,Math.floor(s.bytes*100/s.total)):null;
+  }
+  function bar(s,name) {
+    const el=document.createElement('progress');
+    el.max=100;
+    if(pct(s)!=null) el.value=pct(s);
+    else el.setAttribute('aria-valuetext',t('unknown'));
+    el.setAttribute('aria-label',name);
+    return el;
+  }
+  function node(tag,cls,value) {
+    const el=document.createElement(tag);
+    if(cls)el.className=cls;
+    if(value!=null)el.textContent=value;
+    return el;
+  }
+  function bind(locale,redraw) {
+    Object.assign(words,locale);
+    document.querySelectorAll('[data-icon]').forEach(el=>el.replaceChildren(icon(el.dataset.icon)));
+    const notice=node('div','notice');
+    notice.hidden=true;
+    notice.setAttribute('role','status');
+    document.body.append(notice);
+    function change(next,save=false) {
+      lang=next==='zh-CN'?next:'en';
+      document.documentElement.lang=lang;
+      $('en').setAttribute('aria-pressed',lang==='en');
+      $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+      document.querySelectorAll('[data-i]').forEach(el=>el.textContent=t(el.dataset.i));
+      notice.hidden=true;
+      if(save)try{localStorage.setItem(key,lang);}catch{
+        notice.textContent=t('unsaved');
+        notice.hidden=false;
+      }
+      redraw();
+    }
+    $('zh').onclick=()=>change('zh-CN',true);
+    $('en').onclick=()=>change('en',true);
+    addEventListener('storage',e=>{if(e.key===key || e.key===null)change(e.newValue);});
+    change(lang);
+  }
+  return {$,t,words,bind,icon,bytes,duration,pct,bar,node};
+})();
+</script>
+<script>
+'use strict';
+(() => {
+  const {$,t,bind,icon,bytes,duration,bar,pct,node} = UI;
+  const locales = {
+    title:['Download review','下载分析'], setup:['Set up extension','安装扩展'],
+    intro:['Review a snapshot offline. Use the extension to control live downloads.','离线查看进度快照。要暂停或继续实际下载，请使用扩展。'],
+    queue:['Latest progress','最新进度'], example:['Sample data','示例数据'],loaded:['Imported JSON','已导入 JSON'],
+    replay:['Replay','回放'],
+    demo:['Load sample','载入示例'],import:['Import JSON','导入 JSON'],
+    speed:['Download speed','下载速度'],eta:['Time left','预计剩余时间'],breaks:['Interruptions','中断次数'],
+    timeline:['Speed over time','下载速度变化'],peak:['Peak','峰值'], cursor:['Select sample','选择采样点'],
+    method:['How it works','计算与格式说明'], privacy:['On this device only. No download history saved.','仅在本机处理，不保存下载记录。'],
+    importHelp:['Choose a local file or paste a snapshot from the extension.','选择本地文件，或粘贴从扩展导出的快照。'],
+    choose:['Choose JSON file','选择 JSON 文件'], paste:['Paste JSON','粘贴 JSON'],cancel:['Cancel','取消'],
+    constraints:['Up to 2 MiB. Use increasing ms and cumulative bytes for each transfer.','上限 2 MiB。每项任务的 ms 须递增，bytes 表示累计字节。'],
+    analyze:['Analyze','开始分析'],independent:['The offline viewer cannot see your browser downloads. For live controls, use Chrome or Edge on desktop.','离线页无法读取浏览器下载。请在桌面版 Chrome 或 Edge 中使用扩展控制下载。'],
+    unzip:['Extract the extension ZIP into a folder you can keep.','将扩展压缩包解压到准备长期保留的文件夹。'],
+    developer:['Open your extensions page and turn on Developer mode.','打开扩展管理页，开启开发者模式。'],
+    load:['Choose Load unpacked.','选择“加载已解压的扩展程序”。'],
+    folder:['Select the folder that contains manifest.json.','选中包含 manifest.json 的文件夹。'],
+    toolbar:['Pin LXTransferOriole and click its bird icon.','固定 LXTransferOriole，点击小鸟图标。'],
+    privacyExt:['The downloads permission covers this browser profile across tabs. The shelf clears when closed.','下载权限覆盖当前浏览器配置下的各个标签页。收起后清空面板。'],
+    formula:['Speed is the byte change between adjacent readings divided by elapsed time. Time left uses that speed and rounds up to seconds. Actual speeds vary.','速度为相邻两次采样的字节增量除以时间差。剩余时间按该速度估算，向上取整到秒。实际网速会波动。'],
+    interval:['A dash means insufficient data. The chart marks each interval at its end. Gaps indicate unavailable rates. Replay steps through readings, not real time.','横线表示数据不足。各时段速度标在区间末端，空缺代表无法测速。回放按采样点推进，不按真实时间播放。'],
+    events:['Interruptions include reported interruptions, byte count drops and at least 5 seconds of unchanged active readings. A flat period is a possible stall, not proof of failure. Manual pauses do not count.','中断统计包括明确中断、累计字节回退和下载中至少 5 秒无增长。无增长只提示可能停滞，不能证明下载失败。手动暂停不计入。'],
+    schema:['JSON accepts a snapshot or an array. Group by optional name. Use ms (milliseconds), bytes, optional total and state (active, paused, complete, interrupted, review).','可导入快照或 JSON 数组。按可选的 name 分组，必填 ms（毫秒）及 bytes，可选 total 和 state（active、paused、complete、interrupted、review）。'],
+    limits:['Limit: 100 tasks and 10,000 readings total. Only the chosen language is remembered.','最多 100 项任务，合计 10,000 个采样点。仅记住手动选择的语言。'],
+    syntax:['Invalid JSON. Check quotes, brackets and commas.','无法解析 JSON，请检查引号、括号和逗号。'],
+    format:['Use a nonempty array of valid readings. See How it works for an example.','请使用非空的有效采样数组，可在“计算与格式说明”中查看示例。'],
+    order:['Use increasing nonnegative integer ms within each transfer.','每个任务的 ms 必须是严格递增的非负整数。'],
+    counts:['Use nonnegative integer bytes. Set total to a positive integer at least as large, or omit it.','bytes 须为非负整数，total 须为不小于 bytes 的正整数。总量未知时请省略 total。'],
+    large:['Use at most 2 MiB, 100 transfers and 10,000 readings.','请限制在 2 MiB、100 项任务和 10,000 个采样点以内。'],
+    readError:['Cannot read this file. Choose another file or paste the text.','文件无法读取。请改选其他文件或粘贴文本。'],
+    play:['Replay samples','回放采样'],stop:['Pause replay','暂停回放'],reading:['Reading…','正在读取…'],
+    points:['readings','个采样点'], remaining:['remaining','待下载'],
+    jump:['Inspect','定位'], calm:['No interruption detected in these readings.','当前采样未检测到中断。'],
+    partial:['Two consecutive active readings are needed to estimate speed.','需要两个连续的下载中采样点才能估算速度。'],
+    single:['One reading. Import more samples to see speed changes.','仅有一个采样点，请导入更多数据查看速度变化。'],
+    pausedNote:['Manual pauses are excluded from interruptions.','手动暂停不计入中断。'],
+    noRate:['No measurable intervals','暂无可测速区间']
+  };
+  const MiB=1048576;
+  function demo(){
+    const sets=[
+      ['Coastline-atlas.zip',1024,[8,11,10,13,12,16,13,15,9,11,10,7,0,0,0,6,10,9,13,11,14,17,12,14,12,15,11,10,14,12],'active'],
+      ['Studio-session.wav',512,[4,6,5,8,4,9,6,10,8,6,3,0,0,0,0,0,0],'paused'],
+      ['Terrain-preview.png',null,[2,1,3,3,5,4,6,4,3,6,2,1,3,4,2,4,6,5,4,2,2,1,0],'interrupted'],
+      ['Survey-notes.pdf',64,[1,3,5,4,6,5,4,4],'complete']
+    ];
+    return sets.map(([name,mb,rates,final],idx)=>{
+      const total=mb?mb*MiB:null;
+      let amount=0;
+      const samples=[{ms:0,bytes:0,total,state:'active'}];
+      rates.forEach((v,i)=>{
+        amount+=2*v*MiB;
+        const state=idx===1 && !v?'paused':i===rates.length-1?final:'active';
+        samples.push({ms:(i+1)*2000,bytes:amount,total,state});
+      });
+      return {name,samples};
+    });
+  }
+  let tasks=demo(), selected=0, index=tasks[0].samples.length-1, example=true;
+  let timer, loading=false, attempt=0, error='', lastText='', draft=false;
+  const task=()=>tasks[selected];
+  const title=i=>tasks[i].name || t('task')+' '+String(i+1).padStart(2,'0');
+  function stamp(ms) {
+    const s=Math.floor(ms/1000), pad=x=>String(x).padStart(2,'0');
+    return (s>=3600?pad(Math.floor(s/3600))+':':'')+pad(Math.floor(s/60)%60)+':'+pad(s%60)+
+      (ms%1000?'.'+String(ms%1000).padStart(3,'0'):'');
+  }
+  function elapsed(i){return task().samples[i].ms-task().samples[0].ms;}
+  const speedText=v=>v===null?'—':bytes(v)+'/s';
+  function list(){
+    const jobs=$('jobs'), scroll=jobs.scrollTop;
+    const focused=[...jobs.children].indexOf(document.activeElement);
+    jobs.replaceChildren();
+    $('source').textContent=t(example?'example':'loaded');
+    $('source').classList.toggle('loaded',!example);
+    $('count').textContent=tasks.length;
+    tasks.forEach((job,i)=>{
+      const s=job.samples.at(-1), value=pct(s), name=title(i);
+      const btn=node('button','job '+s.state);
+      btn.setAttribute('aria-pressed',selected===i);
+      const top=node('span','jobTitle'), type=node('i');
+      type.append(icon(/\.zip$/i.test(name)?'zip':/\.wav$/i.test(name)?'wave':/\.png$/i.test(name)?'image':'file'));
+      const label=node('bdi','',name);
+      label.title=name;
+      top.append(type,label,node('b','',value===null?'—':value+'%'));
+      const meta=node('span','jobMeta');
+      meta.append(node('span','',t(s.state)),node('span','',bytes(s.bytes)+(s.total?' / '+bytes(s.total):' · '+t('unknown'))));
+      btn.append(top,bar(s,name),meta);
+      btn.onclick=()=>{
+        stop();
+        selected=i;
+        index=task().samples.length-1;
+        for(const [j,item] of [...jobs.children].entries())item.setAttribute('aria-pressed',j===i);
+        detail();
+      };
+      jobs.append(btn);
+    });
+    if(focused>=0)jobs.children[focused]?.focus({preventScroll:true});
+    jobs.scrollTop=scroll;
+    $('summary').textContent=tasks.reduce((n,r)=>n+r.samples.length,0)+' '+t('points');
+  }
+  function chart(){
+    const svg=$('chart'), w=svg.clientWidth, h=svg.clientHeight;
+    if(!w || !h)return;
+    const samples=task().samples;
+    svg.replaceChildren();
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    const rates=samples.map((s,i)=>Oriole.rate(samples[i-1],s));
+    const peak=Math.max(0,...rates);
+    const show=rates.some(x=>x!==null);
+    $('peak').textContent=show?t('peak')+'  '+speedText(peak):'—';
+    svg.setAttribute('aria-label',t('timeline')+' · '+$('peak').textContent+' · '+stamp(elapsed(index))+' · '+speedText(rates[index]));
+    function draw(tag,attrs,parent=svg,value) {
+      const el=document.createElementNS(svg.namespaceURI,tag);
+      for(const [key,v] of Object.entries(attrs))el.setAttribute(key,v);
+      if(value!=null)el.textContent=value;
+      parent.append(el);
+      return el;
+    }
+    if(!show){
+      draw('text',{x:w/2,y:h/2,'text-anchor':'middle'},svg,t('noRate'));
+      return;
+    }
+    const unit=[1,1024,MiB,MiB*1024,MiB*MiB,MiB*MiB*1024].filter(n=>peak>=n).at(-1)||1;
+    const max=Math.ceil(peak/unit/4 || 1)*4, bottom=h-26, start=w<480?35:45, right=w-14;
+    const end=elapsed(samples.length-1);
+    const x=ms=>start+(right-start)*ms/end, y=rate=>bottom-rate/unit/max*(bottom-24);
+    const grad=draw('linearGradient',{id:'amber',x1:0,x2:0,y1:0,y2:1},draw('defs',{}));
+    draw('stop',{offset:'0%','stop-color':'#ffc543','stop-opacity':'.28'},grad);
+    draw('stop',{offset:'100%','stop-color':'#ffc543','stop-opacity':'.015'},grad);
+    const unitName=bytes(unit).split(' ')[1]+'/s';
+    draw('text',{x:0,y:11},svg,unitName);
+    for(let i=0;i<=4;i++){
+      const v=max*i/4, level=y(v*unit);
+      draw('line',{x1:start,x2:right,y1:level,y2:level,stroke:'#414956','stroke-width':1,'stroke-dasharray':i?'3 4':'none'});
+      draw('text',{x:start-13,y:level+4,'text-anchor':'end'},svg,v);
+    }
+    const ticks=Math.max(1,Math.min(6,Math.floor((right-start)/(end%1000?98:70)),end));
+    for(let i=0;i<=ticks;i++){
+      const ms=Math.round(end*i/ticks);
+      draw('text',{x:x(ms),y:h-4,'text-anchor':!i?'start':i===ticks?'end':'middle'},svg,stamp(ms));
+    }
+    let points=[];
+    function flush(){
+      if(points.length===1)draw('circle',{cx:points[0][0],cy:points[0][1],r:3,fill:'#ffca50'});
+      if(points.length>1){
+        const path='M'+points.join(' L');
+        draw('path',{d:path+' V'+bottom+' H'+points[0][0]+' Z',fill:'url(#amber)'});
+        draw('path',{d:path,stroke:'#ffca50','stroke-width':2.6,fill:'none'});
+      }
+      points=[];
+    }
+    rates.forEach((rate,i)=>{
+      if(rate===null){flush();return;}
+      points.push([x(elapsed(i)),y(rate)]);
+    });
+    flush();
+    const current=x(elapsed(index));
+    draw('line',{x1:current,x2:current,y1:18,y2:bottom,stroke:'#ffda85','stroke-width':1,'stroke-dasharray':'3 4'});
+    if(rates[index]!==null)draw('circle',{cx:current,cy:y(rates[index]),r:6,class:'point'});
+  }
+  function controls(){
+    $('play').replaceChildren(icon(timer?'pause':'resume'));
+    $('play').title=t(timer?'stop':'play');
+    $('play').setAttribute('aria-label',$('play').title);
+    $('play').disabled=$('cursor').disabled=task().samples.length===1;
+  }
+  function stop(){clearInterval(timer);timer=null;controls();}
+  function detail(){
+    const rows=task().samples, s=rows[index], m=Oriole.measure(rows.slice(0,index+1));
+    const ratio=pct(s);
+    document.querySelector('.details').className='details '+s.state;
+    $('filename').textContent=title(selected);
+    const when=index<rows.length-1 ? t('replay')+' '+stamp(elapsed(index))+' · ':'';
+    $('status').textContent=when+t(s.state);
+    $('percent').textContent=ratio==null?'—':ratio+'%';
+    $('progress').replaceChildren(bar(s,title(selected)));
+    $('vol').textContent=bytes(s.bytes)+(s.total?' / '+bytes(s.total):'');
+    $('rem').textContent=s.total?bytes(s.total-s.bytes)+' '+t('remaining'):t('unknown');
+    $('speed').textContent=speedText(m.speed);
+    $('eta').textContent=duration(m.eta);
+    $('breaks').textContent=m.breaks;
+    $('breaks').classList.toggle('flag',!!m.breaks);
+    $('time').textContent=stamp(elapsed(index));
+    $('end').textContent=stamp(elapsed(rows.length-1));
+    $('cursor').max=rows.length-1;
+    $('cursor').value=index;
+    $('cursor').setAttribute('aria-valuetext',$('time').textContent+' · '+t(s.state)+' · '+speedText(m.speed));
+    const insight=$('insight'), all=Oriole.incidents(rows);
+    const focus=insight.contains(document.activeElement);
+    insight.replaceChildren();
+    if(all.length){
+      const {i,type}=all.find(pt=>pt.i>index) || all[0];
+      const btn=node('button','',t('jump')+' '+stamp(elapsed(i)));
+      btn.onclick=()=>{stop();index=i;detail();$('cursor').focus();};
+      insight.append(icon('info'),t(type),btn);
+      if(focus)btn.focus({preventScroll:true});
+    }else{
+      const message=rows.length===1?'single':s.state==='paused'?'pausedNote':m.speed===null?'partial':'calm';
+      insight.append(icon('info'),t(message));
+    }
+    controls();
+    chart();
+  }
+  function load(data,isDemo){
+    stop();tasks=data;selected=0;example=isDemo;
+    index=task().samples.length-1;
+    list();$('jobs').scrollTop=0;detail();
+  }
+  function reading(){
+    $('error').hidden=!error;
+    $('error').textContent=error?t(error):'';
+    $('apply').textContent=t(loading?'reading':'analyze');
+    $('choose').disabled=$('apply').disabled=$('input').disabled=loading;
+  }
+  function analyze(text){
+    try {
+      const data=Oriole.parse(text);
+      load(data,false);
+      error='';
+      $('reader').close();
+      lastText=text;
+    } catch(e) { error=Object.hasOwn(locales,e.message)?e.message:'format'; }
+    reading();
+  }
+  function show(id){stop();$(id).showModal();}
+  $('setup').onclick=()=>show('guide');
+  $('explain').onclick=()=>show('method');
+  $('demo').onclick=()=>load(demo(),true);
+  $('import').onclick=()=>{
+    error='';reading();
+    if(!draft)$('input').value=lastText;
+    show('reader');
+  };
+  $('input').oninput=()=>{draft=true;};
+  $('apply').onclick=()=>analyze($('input').value);
+  $('choose').onclick=()=>$('file').click();
+  $('file').onchange=async()=>{
+    const file=$('file').files[0];
+    $('file').value='';
+    if(!file)return;
+    const turn=++attempt;
+    loading=true;error='';reading();
+    try {
+      if(file.size>Oriole.sizeLimit){error='large';return;}
+      const text=await file.text();
+      if(turn===attempt)analyze(text);
+    } catch {error='readError';}
+    finally{if(turn===attempt){loading=false;reading();}}
+  };
+  $('reader').onclose=()=>{attempt++;loading=false;reading();};
+  document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+  $('cursor').oninput=()=>{stop();index=Number($('cursor').value);detail();};
+  $('play').onclick=()=>{
+    if(timer){stop();return;}
+    if(index===task().samples.length-1)index=0;
+    timer=setInterval(()=>{
+      if(++index===task().samples.length-1)stop();
+      detail();
+    },500);
+    detail();
+  };
+  new ResizeObserver(chart).observe($('plot'));
+  bind(locales,()=>{document.title='LXTransferOriole · '+t('title');list();detail();reading();});
+})();
+</script>
+</body>
+</html>

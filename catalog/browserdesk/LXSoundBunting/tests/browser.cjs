@@ -1,0 +1,68 @@
+'use strict';
+const {session,clean,shot,axe,layout}=require('./support.cjs');
+const assert=require('node:assert/strict'),path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const target=pathToFileURL(path.resolve(process.argv[2]||'LXSoundBunting.html')).href;
+function wave(){
+ const n=16000,b=Buffer.alloc(n*2+44);
+ b.write('RIFF');b.writeUInt32LE(b.length-8,4);b.write('WAVEfmt ',8);b.writeUInt32LE(16,16);
+ b.writeUInt16LE(1,20);b.writeUInt16LE(1,22);b.writeUInt32LE(8000,24);b.writeUInt32LE(16000,28);
+ b.writeUInt16LE(2,32);b.writeUInt16LE(16,34);b.write('data',36);b.writeUInt32LE(n*2,40);
+ for(let i=44;i<b.length;i+=2)b.writeInt16LE(Math.floor(Math.random()*1200)-600,i);
+ return b;
+}
+(async()=>{
+ const {c}=await session();
+ try{
+ const p=c.pages()[0];const click=q=>p.locator(q).first().click();
+ const lang=()=>p.locator('html').getAttribute('lang');
+ const state=()=>p.evaluate(()=>rows.map(t=>t.audio.muted));
+ const loaded=()=>p.waitForFunction(()=>document.querySelectorAll('.source small').length>=4&&document.querySelector('.source small').textContent.length);
+ await p.goto(target);await loaded();
+ assert.equal(await lang(),'en');assert.equal(await p.evaluate(()=>localStorage.length),0);
+ assert.match(await p.title(),/LXSoundBunting/);
+ assert.equal(await p.locator('.source').count(),4);
+ await shot(p,'en');await axe(p);await layout(p);
+ await click('#help');await p.waitForSelector('dialog[open]');await p.keyboard.press('Escape');
+ await click('#play');await p.waitForFunction(()=>rows.every(t=>!t.audio.paused&&t.audio.currentTime>.08));
+ await p.locator('.gain').first().press('ArrowRight');
+ await p.locator('.seek').first().press('ArrowRight');
+ await p.locator('.source input[type=checkbox]').first().press('Space');
+ await click('#zh');await loaded();assert.equal(await lang(),'zh-CN');
+ assert.equal(await p.locator('.source input:checked').count(),1);
+ assert.ok(await p.evaluate(()=>rows[0].audio.volume===.63&&rows[0].audio.currentTime>=1));
+ await click('#mute');assert.deepEqual(await state(),[true,false,false,false]);
+ await loaded();await shot(p,'zh');await axe(p);await layout(p);
+ await p.locator('.solo').nth(1).click();assert.deepEqual(await state(),[true,false,true,true]);
+ await p.locator('.solo').nth(1).click();assert.deepEqual(await state(),[true,false,false,false]);
+ await click('#restore');assert.deepEqual(await state(),[false,false,false,false]);
+ await click('#play');await p.waitForFunction(()=>rows.every(t=>t.audio.paused));
+ await click('.square');await click('.loop');assert.ok(await p.evaluate(()=>rows.every(t=>!t.audio.loop&&t.audio.currentTime===0)));
+ await p.reload();await loaded();assert.equal(await lang(),'zh-CN');
+ await click('#en');await p.reload();assert.equal(await lang(),'en');
+ const file={name:'Sample_中文_'+'x'.repeat(110)+'.wav',mimeType:'audio/wav',buffer:wave()};
+ const chooser=p.waitForEvent('filechooser');await click('#addAudio');await (await chooser).setFiles([file,file]);
+ await p.waitForFunction(()=>rows.length===6);
+ assert.equal(await p.locator('.source strong').last().textContent(),file.name);
+ await p.locator('.toggle').last().click();await p.waitForFunction(()=>rows.at(-1).audio.currentTime>0);
+ await click('#zh');assert.equal(await p.locator('.source strong').last().textContent(),file.name);
+ await p.locator('input[type=file]').setInputFiles({name:'bad.wav',mimeType:'audio/wav',buffer:Buffer.from('bad')});
+ await p.waitForSelector('#status.error');assert.equal(await p.locator('.source').count(),6);
+ await click('#en');await layout(p);
+ assert.equal(await p.locator('#clearSamples').count(),1,'one click to remove only sample tracks');
+ const original=await p.evaluateHandle(()=>rows.at(-1).audio);
+ await click('#clearSamples');assert.equal(await p.locator('.source').count(),2);
+ assert.ok(await p.evaluate(a=>a===rows.at(-1).audio&&!a.paused&&a.volume===.5,original));
+ await click('#demo');assert.equal(await p.locator('.source').count(),6);
+ p.once('dialog',d=>d.dismiss());await p.locator('.remove').first().click();assert.equal(await p.locator('.source').count(),6);
+ p.on('dialog',d=>d.accept());for(let i=0;i<6;i++)await click('.remove');
+ await p.waitForSelector('.empty');await click('#demo');await loaded();
+ await p.evaluate(()=>localStorage.setItem('LXSoundBunting.language','zh-HK'));
+ await p.reload();assert.equal(await lang(),'en');
+ await p.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}}));
+ await p.reload();await loaded();await click('#zh');assert.equal(await lang(),'zh-CN');
+ await click('#en');await click('#labels input');await click('#mute');assert.deepEqual(await state(),[true,true,true,true]);
+ await click('#restore');await click('#play');await p.waitForFunction(()=>rows.every(t=>t.audio.currentTime>0));
+ clean();console.log('PASS samples, WAV, keyboard, languages, errors, layout, offline');
+ }finally{await c.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

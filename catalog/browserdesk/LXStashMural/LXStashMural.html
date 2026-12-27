@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXStashMural</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAAC+UlEQVRYhcWX30tTURzA739ggrt3K7E3Ce0h9CHsHpumYlhBZpGWZFHs3KnTbIJaoKMpuixTp05SLEloEEigFmUZPkQ/MHvoIQopo4eoCAShH4L7xvcsr5s7S6/erS984Nyds+/3s3POxr6CwIkEYo01EnpYJJZzErHWbASR0CrMFWOu3CSsFlKaIkqyck0iyoJEFNAZzNlrJDYDv7hcmiwS5WMECgchEjqLtUI+uRiF4oESQTsh+bcdooxHvXAROvNVdkH5HZttiRHwhvIW7CtWYLSPwuRNBfov+8GxVjBH3nG+hEG2HBIMMq3mTc7epQDP/aQeUBhLz1p5P0b5uyArdkGSqYM36XumnwDm4h6FTB1hBQITBAp8n6BQcKYSskvqodu1dindBHpbKQyPvwCfzwdOzzDU1lBYfBoBgUeDFLxdfrblKgwcN1ygUO68DouLPsDouz0BucesMNS5vH4lmEuzQGJOmDf95WSdB37+WmASY5OvIGGPLezasLnkfwjscg/AzhYPY3OOjbH0jGyvaIb8ijaYm//BJJ5Mv4WkI7WQ6nAHrUMwl2aBopkpla0HqxmBryF7R0Ygy9IMn7/NMYnX7z7BDtoYsg6JiEDRzBSkNHRC68AoE8CLmXG6KXoCae39YHcNscJI3VUvkJ4b0RGQ3QMhxdPa+rnF1yUQn1cFpswyhkSsjKVnk7k0pLhxd+ny/Aowl2aB5HwHJGSdZRiJlYHj+EwbVDQNqsVrrtyCLRnl6loemEuzQNcDUEncf56B42LnQ/WXEIsX1t8LWhsO3QQu3ZmH9FPtYD7RxGTWUlxXga51olnAfd+nmwDmCisgyoqdN+n0ftVN4KL3C1cAewbBkK4U8CZTCl1Q1jEN9t43UNL4mIFjrZR1vISUoy6+gEzzBexY/uufUgzsWKIuICvdrDgGNgmsY4le8Q8msyVOFVhuzSIvgcWNhCYJvDCZLXHYseD5ROLMJZn2hHxyXuDlwKYBvyYioS0bpApzqRduRfwBTh0Bz/BQOjcAAAAASUVORK5CYII=">
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.5 "Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI",sans-serif;color:#172e4a;background:#eaf0f6;--muted:#52667d;--border:#c9d5e2;--blue:#1856cb;--navy:#142e4d;--tint:#eaf2ff}
+body,h1,h2,h3,p{margin:0}
+body{min-width:0;font-size:1rem}
+[hidden]{display:none!important}
+button,select,input{font:inherit;color:inherit}
+button{background:white;border:1px solid var(--border);padding:0 15px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;border-radius:9px;transition:transform .14s}
+button:hover:enabled{background:#e1ecfc;color:#123f92}
+button:active:enabled{transform:scale(.98)}
+button:disabled{opacity:.49;cursor:default}
+:focus-visible{outline:3px solid #1862de;outline-offset:2px}
+header :focus-visible,.primary:focus-visible{outline-color:#fbaf38}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue);cursor:pointer;flex-shrink:0}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.primary{background:var(--blue);color:white;border-color:transparent}
+.primary:hover:enabled{background:#1047b3;color:white}
+.wrap{width:min(1344px,93%);margin:auto}
+header{background:var(--navy);color:#fff}
+.bar,.brand,.languages,.cap,.tools,.actions,.headline,.editTools,.bottom,footer,footer span,h2,.sectionHead,.rowTools,.dialogActions{display:flex;align-items:center}
+.bar{gap:18px;min-height:70px;padding:12px 0;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.03em;gap:10px}
+.brand img{border-radius:9px}
+#mode{font-size:14px;border-left:1px solid #64809e;padding-left:17px;color:#d4e3f6}
+.spacer{flex:1}
+header button{background:none;color:#e2edfb;border:none;min-height:34px;padding:0 11px;border-radius:6px}
+.languages{border:1px solid #536b87;padding:3px;border-radius:9px}
+.languages button{transition:none}
+.languages button[aria-pressed=true]{color:#183c65;background:white}
+.headline{justify-content:space-between;gap:16px;padding:30px 0 24px;flex-wrap:wrap}
+h1{font-size:clamp(28px,2.35vw,36px);line-height:1.2;letter-spacing:-.032em;font-weight:700}
+#intro{color:var(--muted);margin-top:7px}
+.tools,.actions,.editTools,.dialogActions{gap:10px;flex-wrap:wrap}
+.tools button{min-height:43px}
+#sample,.editTools button,#all,#unique,.small,.jump{background:transparent;border-color:transparent}
+#sample,#all,#unique{color:#124fba}
+.desk{display:grid;grid-template-columns:minmax(335px,34%) minmax(0,1fr);gap:22px;min-height:555px;height:calc(100vh - 254px)}
+body:has(#notice:not([hidden])) .desk{height:calc(100vh - 312px)}
+.wall,.paper{min-width:0;display:flex;flex-direction:column;border-radius:18px}
+.wall{background:#dce7f2;border:1px solid #cbd9e8;padding:0 16px}
+.paper{background:white;box-shadow:0 5px 22px #203c6210;overflow:hidden}
+.cap{gap:12px;padding:15px 2px;min-height:72px;flex-wrap:wrap}
+.paper>.cap{padding:15px 24px}
+h2{font-size:19px;letter-spacing:-.02em;gap:9px;line-height:1.3}
+h2 svg{color:#3e5a7d;width:21px;height:21px}
+#source{background:#f4f8fd;color:#3a5675;padding:3px 9px;border-radius:6px;font-size:13px;font-weight:600}
+#source[data-source=sample]{background:#fff4d8;color:#805208}
+#all,#unique{margin-left:auto;padding:0 6px}
+#groups,#preview{overflow:auto;min-height:0;flex:1;scrollbar-color:#95a9c1 transparent;scrollbar-width:thin;overscroll-behavior:contain}
+#groups{padding:4px 4px 12px;margin:-4px}
+#summary,.meta{color:var(--muted);font-size:14px;font-weight:400}
+.grey{--c:#718096;--soft:#edf0f3;--ink:#465366}
+.blue{--c:#3a7aee;--soft:#e5efff;--ink:#1b509f}
+.red{--c:#db494d;--soft:#ffebeb;--ink:#a42730}
+.yellow{--c:#ebad23;--soft:#fff4d2;--ink:#755000}
+.green{--c:#19a57a;--soft:#dbf6ed;--ink:#0e694e}
+.pink{--c:#e369a0;--soft:#fce4f3;--ink:#a22168}
+.purple{--c:#8960de;--soft:#efe9ff;--ink:#6838ad}
+.cyan{--c:#159dbc;--soft:#d7f4fb;--ink:#0c6475}
+.orange{--c:#ee8945;--soft:#ffeddc;--ink:#9a4708}
+.note{background:#f1f5fa;display:flex;align-items:stretch;border-radius:12px;min-height:92px;position:relative;padding:8px 8px 8px 10px;margin-bottom:12px}
+.note.chosen{background:white;box-shadow:0 3px 6px #30455d0c}
+.note:before{content:"";background:var(--c);width:5px;position:absolute;left:0;top:14px;bottom:14px;border-radius:0 4px 4px 0}
+.check{display:grid;place-items:center;width:39px;flex:none;cursor:pointer}
+.jump{flex:1;min-width:0;justify-content:flex-start;padding:6px;gap:14px;text-align:left}
+.noteText{min-width:0}
+.noteText b{font-size:16px;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+small{display:block;color:var(--muted);font-size:13px;font-weight:400;line-height:1.5}
+.noteText small{margin-top:4px}
+.move{display:flex;flex-direction:column;justify-content:center;gap:1px}
+.small{min-width:32px;min-height:32px;padding:0;color:#4d6680;border-radius:6px}
+.small:disabled{opacity:.28}
+.small[data-do^=remove]:hover:enabled{color:#a52b34;background:#ffefee}
+.mini{border-radius:6px;width:52px;height:41px;flex:none;border:1.5px solid var(--c);background:linear-gradient(var(--soft) 27%,#fff 27%);position:relative;padding:16px 6px 5px}
+.mini:before{content:"";position:absolute;top:4px;left:5px;border-radius:50%;background:var(--c);width:3px;height:3px;box-shadow:5px 0 var(--c),10px 0 var(--c)}
+.mini span{display:flex;gap:3px;height:100%}
+.mini i{border-radius:2px;background:var(--soft);flex:1;border-top:4px solid var(--c)}
+.editTools{justify-content:space-between;padding:10px 0}
+.editTools button{padding:0 6px;color:#385472}
+#map{margin:0 24px 8px;background:#edf2f8;border:1px solid #d9e2ee;border-radius:10px;display:flex;align-items:center;gap:10px;padding:12px 15px;min-height:56px;overflow:hidden}
+.dots{display:flex;gap:4px;margin-right:6px}
+.dots i{width:7px;height:7px;background:#9aacbe;border-radius:50%}
+.rail{display:flex;gap:4px;align-items:center;min-width:0;border-bottom:3px solid var(--c);padding-bottom:3px}
+.rail.shut{border-color:transparent}
+.rail b{background:var(--soft);color:var(--ink);padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;border-radius:5px}
+.rail i{background:white;width:23px;min-width:3px;height:20px;border-radius:5px 5px 2px 2px}
+#preview{padding:0 24px 10px;scroll-padding:10px}
+#preview:focus-visible{outline-offset:-4px}
+.sectionHead{padding:12px 0 5px;gap:5px;flex-wrap:wrap}
+h3{display:flex;align-items:center;gap:9px;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+h3:before{content:"";background:var(--c);width:11px;height:11px;border-radius:4px;flex:none}
+.meta{margin-right:auto;margin-left:7px;font-size:13px}
+.link{display:flex;align-items:center;gap:13px;border-bottom:1px solid #e8edf4;padding:10px 0;min-height:64px}
+.index{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);width:20px}
+.glyph{border-radius:9px;background:var(--soft);color:var(--ink);width:32px;height:32px;display:grid;place-items:center;font-weight:700;flex:none}
+.linkBody{flex:1;min-width:0;overflow-wrap:anywhere}
+.linkBody b{display:block;font-size:15px;font-weight:600}
+.url{font-size:13px;color:var(--muted);unicode-bidi:isolate;overflow-wrap:anywhere}
+.url strong{font-weight:600;color:#385575}
+.rowTools{gap:2px}
+.bottom{justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 24px;border-top:1px solid #dbe4ef;background:#fbfcff}
+.privacy{cursor:pointer;display:flex;align-items:flex-start;gap:11px;flex:1;min-width:min(245px,100%)}
+.privacy input{margin-top:3px}
+.privacy b{font-size:14px}
+.caution{color:#895005}
+.actions{margin-left:auto}
+.actions button{min-height:44px}
+footer{justify-content:space-between;padding:15px 3px;color:var(--muted);font-size:13px;gap:8px;flex-wrap:wrap}
+footer span{gap:7px}
+footer svg{width:15px}
+.empty{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;min-height:225px;height:100%;color:#475f79;padding:20px}
+.empty svg{width:36px;height:36px;color:#627f9c}
+.empty b{font-size:18px;color:#223e5b}
+#notice{padding:11px 16px;background:#d5f3ea;color:#115640;border-radius:10px;margin-bottom:14px;overflow-wrap:anywhere}
+#notice.error,#problem{color:#9b2436;background:#ffeaeb}
+dialog{border:none;border-radius:16px;padding:26px;max-width:min(580px,92%);width:100%;color:inherit;box-shadow:0 18px 55px #091c3b42}
+dialog::backdrop{background:#132d4b70}
+dialog h2{font-size:23px}
+dialog p,dialog ol,dialog label{margin:16px 0}
+dialog p{line-height:1.65}
+dialog label{display:block;font-weight:600}
+dialog input:not([type=checkbox]),select{display:block;width:100%;margin-top:6px;border:1px solid #8395a9;border-radius:8px;padding:10px;font-weight:400}
+dialog input[type=checkbox]{vertical-align:middle;margin-right:8px}
+dialog ol{padding-left:25px}
+dialog li{padding:6px}
+dialog li svg{margin-right:8px;vertical-align:middle;color:var(--blue)}
+.dialogActions{justify-content:flex-end;margin-top:20px}
+.review{overflow:auto;max-height:42vh;overflow-wrap:anywhere;background:#f1f5fa;border-radius:10px;padding:12px 20px}
+.review h3{margin:10px 0}
+.review div{font-size:14px;padding:4px}
+#problem:not(:empty){padding:10px;border-radius:7px}
+@media(max-width:1190px){
+  .wrap{width:95%}.desk{gap:14px}.mini{width:39px;height:36px}.jump{gap:9px}
+  .wall{padding:0 10px}.cap{gap:7px}.noteText b{font-size:15px}
+  .bottom,.paper>.cap{padding:13px 16px}#preview{padding:0 16px 8px}#map{margin:0 16px 5px}
+  .tools button,.actions button{padding:0 10px}.link{gap:8px}
+}
+@media(max-width:900px){
+  .bar{gap:9px}.headline{padding:20px 0}.desk,body:has(#notice:not([hidden])) .desk{display:block;height:auto}
+  .wall{margin-bottom:16px}#groups{max-height:308px}.paper{min-height:390px}#preview{max-height:550px;flex:auto}
+  .cap{min-height:60px}.note{min-height:76px}.bar .spacer{display:none}#mode{display:none}
+  .bar{justify-content:space-between}.link{flex-wrap:wrap}.rowTools{margin-left:auto}
+  .sectionHead{flex-wrap:wrap}.linkBody{min-width:min(165px,65%)}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active:enabled{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand"><img width="36" height="36" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEm0lEQVRoge2a/U9TVxjHG/0TJve2xf2gMzjjBptsWew9BZ3FKkwzhI45myWMpOdclBWmKyAMpxAV9wpW2S9UbXBZhrD9MI3OZPi2DaNzC1H3TjZJtpgBcwZlKO2zPG247aW291b6ck12km9ycp/T83w/556e29ynOp2aZrPNfsi00WggYi5HREsyZSBi7hyzw4A5dTNtehMt5Anr4ggd5QmDVIoL5uzSC2x13Mbn5LEnecLOpto0Hx3mTIZAc9StOhFtHGG30m2anw4hsHGOiPaY5nmTo4wnzJ9us3x0+XGBo24bjtDbGjAJsbcTu8URMTty9QV2Lt3mePXb6fS9Tht4kJRBHKtCq0/o4XQb4uOVQL1B9zbbbDXn/MuUQcceCt42llR17KGBXIrbiLARnW7bLB0+YZUGNzdRgPMh9XkZ5K4JCvvhsUSpuYkqb6P8Sr1Ob3I8pTTw2nH55Mc6QzHsJwPg2nFlAPzZoeMFukxp4GR/6gEm+5UB0LsqgOmTRwPw9wdj+1oZXOqeOQSfaoCqagZPFNdD+dYPYH6BE95pZg8OwOBRCg8v3wTXR/4BbJd/HoKc52vB5YrcgpoEGOilsMBaDRN37sJUG/pzBIQNb0K5yODfL9MI0NPBoLE+JLsjFMM+XmuoY7DYykDc3gl37k5KEKM3xqCQtkJOEQPX6/J5GmMIcyYMYGmxitUIU6nzfbg5Ni5B3B6fALtrX1xzLFWTUy2A0VIVV3JUQcVO+Gv0pgQx6fPB5tYu1Z83qsmpFqDsSj+UDnwlabn3IymG/fAYquTSOVjs3A1P2xrh16HrEoTf74e3PJ9BptUJKz/5NOJz4cKcCQNY/8tFmSwf90gx7E+Po1786QLkbt8Lj611wcCPv0N46zzSB5kFr8K686fu+dkppRVgSqY2DzxirYEzF7+XQZS91gZk/0HtAwjtHlhYuFl2F3w+P6wob4F8z2FtA6D5rFU18O3V32TfA9fbH8K8F+rAdvlr7QII7gPRzZfUwroLp2OaTytAIsyvTyTAgpcaYK7VKcm4InRGYz88Znh2U1TzerMYOH3Cx8+NIsyZMIB4FM18InPw8QJYKj3w6Jo3JM23uqQY9vHawqIGMOaL8M2VQdlpU73LC8a8jZBV1CCbQ0mWSk/iANyfg0xVe7+TYtjHa/UHBmFR0ZYI84vWNsHOI39HzKFGfCoB3js6AfNWboF3Dx6DHwb/CPwqnYl5d6oBUHWeQcguaYHMZVUglLthV8+N+zbvTgdAosX/D0CCq9x+wpfyO9B+wqfuDuDLIaWBLd3DKQdo6R5WBMCSgA4LakoDi2t7ZZPXdFyFrOe2BoT9ZAAU1/YqAnDPVPCqX+6aK/aDfcdJeGX32aTKvuNkIJeieUKHAy93g6/XWZfiftOeDoUKHAJbrQFDEI8yzMwqq9JwhH6RblO8SnECPRVRI8M6rBbLq3yEeTbG5Tkej1oj1n6ZlZbGrBXjAKTU4MqPcya6Iab50PdBzMZ9phnzhPVF3TaxGpYysRqIBbXUm6bDmDvitLm/tm0WPrENZseSpP/dxuxYEvi7zdRDSqH9B3Jt97+kPkJGAAAAAElFTkSuQmCC">LXStashMural</div>
+    <span id="mode"></span>
+    <div class="spacer"></div>
+    <button id="guide"></button>
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="headline">
+    <div><h1></h1><p id="intro"></p></div>
+    <div class="tools">
+      <button id="sample"></button><button id="merge"></button>
+      <button id="open"></button><button id="scan" hidden></button>
+    </div>
+  </div>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+  <div class="desk">
+    <section class="wall" aria-labelledby="leftTitle">
+      <div class="cap"><h2 id="leftTitle"></h2><span id="source"></span><button id="all"></button></div>
+      <div id="groups"></div>
+      <div class="editTools"><button id="undo"></button><button id="clear"></button></div>
+    </section>
+    <section class="paper" aria-labelledby="rightTitle">
+      <div class="cap"><h2 id="rightTitle"></h2><strong id="summary"></strong><button id="unique"></button></div>
+      <div id="map" aria-hidden="true"></div>
+      <div id="preview" tabindex="0" role="region"></div>
+      <div class="bottom">
+        <label class="privacy"><input id="strip" type="checkbox"><span><b id="cleanLabel"></b><small id="warning"></small></span></label>
+        <div class="actions"><button id="save"></button><button id="restore" hidden></button></div>
+      </div>
+    </section>
+  </div>
+  <footer><span id="limits"></span><span id="local"></span></footer>
+</main>
+<dialog aria-labelledby="dialogTitle"><div id="dialogContent"></div></dialog>
+<script>
+'use strict';
+const Archive = (() => {
+  const colors = ['grey','blue','red','yellow','green','pink','purple','cyan','orange'];
+  const bytes = 1024 * 1024;
+  const check = (ok, code='invalid') => { if (!ok) throw new Error(code); };
+  const shape = (o,keys) => check(o && typeof o==='object' && !Array.isArray(o) &&
+    Object.keys(o).length===keys.length && keys.every(k=>Object.hasOwn(o,k)));
+  const safe = s => typeof s==='string' && !/[\p{Cs}\p{Cc}\u202a-\u202e\u2066-\u2069]/u.test(s);
+  function address(s) {
+    check(safe(s) && s.length<=4096 && /^https?:\/\/[^/?#]+/i.test(s) &&
+      !/[\s\\]/u.test(s) && !/^https?:\/\/[^/?#]*@/i.test(s),'url');
+    let u;
+    try { u=new URL(s); } catch { throw new Error('url'); }
+    check(u.hostname && !u.username && !u.password && ['http:','https:'].includes(u.protocol),'url');
+    return u;
+  }
+  function validate(groups) {
+    check(Array.isArray(groups) && groups.length);
+    check(groups.length<=20,'limit');
+    let n=0;
+    for(const g of groups) {
+      shape(g,['title','collapsed','color','tabs']);
+      check(safe(g.title) && g.title.length<=256 && colors.includes(g.color) && typeof g.collapsed==='boolean');
+      check(Array.isArray(g.tabs) && g.tabs.length);
+      n+=g.tabs.length;
+      check(n<=100,'limit');
+      for(const tab of g.tabs) {
+        shape(tab,['title','url']);
+        check(safe(tab.title) && tab.title.length<=1024);
+        address(tab.url);
+      }
+    }
+    return groups;
+  }
+  function size(s) {
+    check(typeof s==='string');
+    check(s.length<=bytes && new TextEncoder().encode(s).length<=bytes,'limit');
+  }
+  function parse(s) {
+    size(s);
+    let obj;
+    try { obj=JSON.parse(s); } catch { throw new Error('invalid'); }
+    // JSON.parse keeps only the last duplicate key. Check decoded keys per object.
+    const stack=[];
+    for(const [token] of s.matchAll(/"(?:[^"\\]|\\.)*"\s*:?|[{}]/g)) {
+      if(token==='{') stack.push(new Set());
+      else if(token==='}') stack.pop();
+      else if(token.endsWith(':')) {
+        const key=JSON.parse(token.slice(0,-1));
+        check(!stack.at(-1).has(key));
+        stack.at(-1).add(key);
+      }
+      check(stack.length<=4);
+    }
+    shape(obj,['format','version','groups']);
+    check(obj.format==='LXStashMural' && obj.version===1,'version');
+    return validate(obj.groups);
+  }
+  function stringify(groups) {
+    const s=JSON.stringify({format:'LXStashMural',version:1,groups:validate(groups)},null,2)+'\n';
+    size(s);
+    return s;
+  }
+  const strip = url => url.replace(/^([^?#]*)\?[^#]*/,'$1');
+  const project = (groups,remove) => groups.map(g=>({...g,tabs:g.tabs.map(t=>({...t,url:remove?strip(t.url):t.url}))}));
+  function unique(groups) {
+    const seen=new Set();
+    return groups.map(g=>({...g,tabs:g.tabs.filter(tab=>{
+      const key=address(tab.url).href;
+      if(seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })})).filter(g=>g.tabs.length);
+  }
+  return {colors,bytes,validate,parse,stringify,strip,address,project,unique};
+})();
+if(typeof module!=='undefined') module.exports=Archive;
+</script>
+
+<script>
+'use strict';
+const Copy = {
+  mode:['Offline editor','离线编辑器'], extension:['Browser extension','浏览器扩展'],
+  title:['Tab group archive','标签组便携存档'],
+  intro:['Review a local file, arrange its groups and export a new copy.','打开本地存档，整理标签组，再导出新副本。'],
+  liveIntro:['Read open groups or load an archive to restore in a new window.','读取已打开的标签组，或打开存档，在新窗口恢复。'],
+  sample:['Load sample','载入示例'],merge:['Merge file','合并文件'],open:['Open archive','打开存档'],
+  scan:['Read tab groups','读取标签组'],guide:['Extension guide','扩展指南'],help:['How to use','使用帮助'],
+  source:['Groups','标签组'],sampleTag:['Sample data','示例数据'],fileTag:['Local file','本地文件'],liveTag:['Browser','浏览器'],mergedTag:['Merged','已合并'],
+  all:['Select all','全选'],none:['Deselect all','取消全选'],undo:['Undo','撤销'],clear:['Clear','清空'],
+  preview:['Window preview','窗口预览'],summary:['{0} groups · {1} tabs','{0} 组 · {1} 个标签页'],count:['{0} tabs','{0} 个标签页'],
+  unique:['Remove duplicates','去除重复项'],strip:['Remove URL queries','移除网址查询参数'],
+  warning:['{0} links with queries. They may contain private data.','有 {0} 条链接含查询参数，可能泄露隐私。'],
+  clean:['Check titles, paths and fragments for private data too.','请同时检查标题、路径和片段中的隐私信息。'],
+  stripped:['{0} queries removed in preview. Some links may stop working.','预览已移除 {0} 处查询参数，部分链接可能失效。'],
+  save:['Export JSON','导出 JSON'],restore:['Review restore','预览恢复'],
+  limits:['Archive v1   ·   Up to 20 groups, 100 tabs and 1 MiB','存档 v1   ·   最多 20 组、100 个标签页、1 MiB'],
+  local:['Local editing · No uploads','本机编辑 · 不上传'],
+  expanded:['Expanded','已展开'],collapsed:['Collapsed','已折叠'],untitled:['Untitled group','未命名组'],
+  grey:['Grey','灰色'],blue:['Blue','蓝色'],red:['Red','红色'],yellow:['Yellow','黄色'],green:['Green','绿色'],pink:['Pink','粉色'],purple:['Purple','紫色'],cyan:['Cyan','青色'],orange:['Orange','橙色'],
+  up:['Move group up','上移标签组'],down:['Move group down','下移标签组'],tabUp:['Move tab up','上移标签页'],tabDown:['Move tab down','下移标签页'],
+  editGroup:['Edit group','编辑标签组'],editTab:['Edit tab','编辑标签页'],remove:['Remove tab','移除标签页'],removeGroup:['Remove group','移除标签组'],
+  focus:['View group','查看标签组'],select:['Include group','选入标签组'],name:['Title','标题'],urlLabel:['Web address','网页地址'],color:['Group color','分组颜色'],
+  empty:['No groups yet','暂无标签组'],choose:['Select a group to see its tabs.','勾选左侧标签组即可查看标签页。'],
+  start:['Open a JSON archive or load the sample.','打开 JSON 存档或载入示例。'],
+  liveStart:['Click Read tab groups to list open groups in normal windows.','点击“读取标签组”，列出普通窗口里已打开的分组。'],
+  ready:['Choose an archive or read open groups','打开存档或读取标签组'],
+  noGroups:['No eligible groups found. Group some HTTP or HTTPS pages in a normal window and try again.','未找到可导出的组。请在普通窗口中给 HTTP 或 HTTPS 网页分组后重试。'],
+  skipped:['Skipped {0} restricted or invalid tabs.','已跳过 {0} 个受限或无效的标签页。'],
+  read:['Read only. Select the groups to include below.','已只读获取。请在下方勾选需要的组。'],
+  scanError:['Could not read groups. Check extension permissions and try again.','读取失败。请检查扩展权限后重试。'],
+  limit:['Too large. Use at most 20 groups, 100 tabs and a 1 MiB file.','超出上限。请控制在 20 组、100 个标签页和 1 MiB 以内。'],
+  invalid:['Invalid archive or fields. Use an unmodified v1 structure and valid titles.','存档或字段无效。请检查 v1 文件结构和标题。'],
+  version:['Unknown file format or version. Open an LXStashMural v1 JSON archive.','无法识别格式或版本。请打开 LXStashMural v1 JSON 存档。'],
+  url:['Use an absolute HTTP or HTTPS address without credentials, spaces or control characters.','请使用完整的 HTTP 或 HTTPS 网址，不允许凭据、空格或控制字符。'],
+  saved:['Download requested. Check the JSON file in your downloads before closing.','已发起下载。关闭前请在下载列表核对 JSON 文件。'],
+  busy:['Reading…','正在读取…'],progress:['Opening tab {0} of {1}…','正在打开标签页 {0} / {1}…'],
+  removed:['Removed {0} duplicates. The first occurrence was kept.','已移除 {0} 个重复项，保留首次出现的链接。'],
+  merged:['Merged the file. Removed {0} duplicate links across all groups.','已合并文件，共移除 {0} 条重复链接。'],
+  mergeHint:['Append an archive and keep the first copy of each URL across all groups.','追加一份存档，全部组中相同网址仅保留第一条。'],
+  uniqueHint:['Keep the first occurrence of each full URL among selected groups. Undo to revert.','在选中组中按完整网址保留第一条。可撤销。'],
+  emptyPreview:['Your selected groups will appear here.','已选标签组将在此处显示。'],
+  cancel:['Cancel','取消'],apply:['Apply','应用'],close:['Close','关闭'],replace:['Replace board','替换当前内容'],
+  replaceTitle:['Replace unsaved changes?','替换尚未导出的更改？'],clearTitle:['Clear this board?','清空当前内容？'],
+  protect:['Cancel to export your work first. Original files and browser tabs will stay as they are.','可取消并先导出当前内容。原文件和浏览器标签页将保持不变。'],
+  confirm:['Restore in a new window','在新窗口恢复'],trust:['Only open links you trust. Sites will load using this browser’s session. The new window keeps a blank tab so groups can stay collapsed.','仅恢复可信链接。网页会使用当前浏览器的登录状态加载。新窗口保留一个空白页以维持分组折叠状态。'],
+  windowError:['Could not create the window. Check browser permissions and retry.','无法创建窗口，请检查浏览器权限后重试。'],
+  done:['Created {0} of {1} tabs in a new window. Page loads are not verified.','已在新窗口创建 {0} / {1} 个标签页。未验证网页加载结果。'],
+  partial:['Check these failures before retrying','重试前请检查以下失败项'],tabError:['Group {0}, tab {1}','第 {0} 组第 {1} 个标签页'],groupError:['Group {0} layout','第 {0} 组的分组或样式'],
+  guideTitle:['Use your own browser groups','使用自己的浏览器标签组'],
+  install1:['Extract LXStashMural-Extension.zip into a permanent folder.','把 LXStashMural-Extension.zip 解压到固定文件夹。'],
+  install2:['Visit chrome://extensions or edge://extensions and turn on Developer mode.','进入 chrome://extensions 或 edge://extensions，启用开发人员模式。'],
+  install3:['Choose Load unpacked and select the folder containing manifest.json. Open LXStashMural from Extensions.','点击“加载已解压的扩展程序”，选择含 manifest.json 的文件夹。在扩展菜单中打开 LXStashMural。'],
+  use1:['Read tab groups, select groups, and review the links. Only open HTTP(S) pages in normal groups can travel.','点击“读取标签组”，勾选分组并核对链接。仅包含普通窗口中已分组、已打开的 HTTP(S) 网页。'],
+  use2:['Export JSON and transfer the file privately. Use Open archive on the other computer. Merge file keeps the first copy of each URL, including unselected groups.','导出 JSON 并私下传送文件。在另一台电脑上打开存档。合并文件时会在全部组（含未勾选组）保留相同网址的首条记录。'],
+  use3:['Select Review restore in the extension. Check every address before confirming. Sample links are fictional. The offline editor cannot read or restore live tabs.','在扩展里点击“预览恢复”，逐条核对网址后再确认。示例链接为虚构数据。离线编辑器不能读取或恢复浏览器标签页。'],
+  privacy:['Archives are plain text. Inspect names, paths, queries and fragments before sharing. Only your language choice is saved by this tool.','存档为明文。分享前请检查名称、路径、查询参数和片段。工具只在本机保存语言选择。'],
+  denied:['Language applies to this session only.','语言选择仅在本次会话生效。'],
+  selected:['Selected','已选'],sampleOnly:['Open your own archive or read groups to restore.','请打开自己的存档或读取真实组后恢复。'],
+  sizeTitle:['Group title up to 256 characters. Tab title up to 1,024. URL up to 4,096.','组名最多 256 个字符，标签页标题 1024 个，网址 4096 个。'],
+  last:['Removing the last tab also removes its group. You can undo this.','移除最后一个标签页也会移除该组。可撤销。']
+};
+if(typeof module!=='undefined') module.exports=Copy;
+</script>
+<script>
+'use strict';
+(() => {
+  const $=id=>document.getElementById(id);
+  const live=location.protocol==='chrome-extension:';
+  const key='LXStashMural.lang';
+  let lang='en';
+  try { if(localStorage.getItem(key)==='zh-CN') lang='zh-CN'; } catch {}
+  const t=(id,...args)=>Copy[id][Number(lang==='zh-CN')].replace(/\{(\d+)\}/g,(_,i)=>args[i]);
+  const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const paths={
+    open:'M3 19V5h7l3 3h8v3H6L3 19h16l3-8',
+    sample:'M4 8l8-5 8 5-8 5zM4 12l8 5 8-5M4 16l8 5 8-5',
+    merge:'M5 4v5q0 4 5 4h8m-5-5 5 5-5 5M5 21v-2q0-3 3-3',
+    scan:'M3 4h18v14H3zM3 9h18M7 6.5h1M7 21h10',
+    save:'M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6',
+    restore:'M11 4H4v16h16v-7M14 3h7v7M21 3 10 14',
+    undo:'M9 5l-6 6 6 6M3 11h11q7 0 7 8',
+    clear:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15m-8 4v7m4-7v7',
+    unique:'M8 8h12v12H8zM4 16V4h12M11 14l2 2 4-4',
+    guide:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v.2',
+    local:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
+    up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',remove:'M6 6l12 12M6 18 18 6',
+    edit:'M4 16 16 4l4 4L8 20H4zm10-10 4 4',collapsed:'M9 6l6 6-6 6',
+    groups:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+    eye:'M2 12q10-16 20 0-10 16-20 0zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+    tab:'M3 5h7l2 3h9v12H3z',
+    info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 11v5m0-9v.3'
+  };
+  const icon=id=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[id]+'"/></svg>';
+  const number=i=>String(i+1).padStart(2,'0');
+  const sample=()=>[
+    ['Coastal fieldwork','blue',false,[
+      ['Tide tables for the north shore','tides','stations/north?month=may'],
+      ['Estuary trail map','atlas','routes/estuary'],
+      ['Shorebird field notes','journal','birds/waders']]],
+    ['Design references','purple',true,[
+      ['Coastal color studies','palette','marine?view=swatches'],
+      ['Type specimens','type','collections/serif'],
+      ['Grid and scale','studio','layout/grid']]],
+    ['Travel plans','green',false,[
+      ['Ferry timetable','ferry','spring'],
+      ['Walking routes','atlas','routes/estuary']]],
+    ['Reading list','orange',true,[
+      ['A history of navigation','books','navigation'],
+      ['Island geology','field','islands'],
+      ['Weather systems','climate','wind']]]].map(([title,color,collapsed,items])=>({
+        title,color,collapsed,tabs:items.map(([title,host,path])=>({title,url:'https://'+host+'.example/'+path}))
+      }));
+  const make=(groups,source,selected=true)=>({groups,source,selected:groups.map(()=>selected),strip:false,dirty:false,skipped:0});
+  let state=live?make([],'empty'):make(sample(),'sample');
+  let history=[],notice=null,busy=false,merge=false,modal=null;
+  const dialog=document.querySelector('dialog');
+  const name=g=>g.title||t('untitled');
+  const count=groups=>groups.reduce((n,g)=>n+g.tabs.length,0);
+  const selected=()=>state.groups.filter((g,i)=>state.selected[i]);
+  const output=()=>Archive.project(selected(),state.strip);
+  const position=()=>[$('groups').scrollTop,$('preview').scrollTop,window.scrollY];
+  function inform(id,args=[],error=false,extra='') {
+    notice=id?{id,args,error,extra}:null;
+    showNotice();
+  }
+  function showNotice() {
+    const n=$('notice');
+    n.hidden=!notice;
+    n.className=notice?.error?'error':'';
+    if(!notice) { n.textContent=''; return; }
+    n.textContent=t(notice.id,...notice.args);
+    if(notice.extra.length) n.textContent+=' '+t('partial')+' · '+notice.extra.map(x=>x.tab?t('tabError',x.group,x.tab):t('groupError',x.group)).join(' · ');
+  }
+  function error(ex) {
+    const id=['limit','invalid','url','version','scanError','windowError'].includes(ex.message)?ex.message:'invalid';
+    inform(id,[],true);
+  }
+  function control(action,i,j,label,disabled=false) {
+    const shape=({editGroup:'edit',editTab:'edit',tabUp:'up',tabDown:'down',removeGroup:'clear'})[action]||action;
+    const text=e(t(action)+' · '+label);
+    return '<button class="small" data-do="'+action+'" data-i="'+i+'" data-j="'+j+'" title="'+text+'" aria-label="'+text+'"'+(disabled?' disabled':'')+'>'+icon(shape)+'</button>';
+  }
+  function groupCard(g,i) {
+    const label=e(name(g)),on=state.selected[i];
+    const title=e(t('select')+' · '+name(g)+' · '+t(g.color)+' · '+t(g.collapsed?'collapsed':'expanded'));
+    const bars=g.tabs.slice(0,5).map(()=>'<i></i>').join('');
+    return '<article class="note '+g.color+(on?' chosen':'')+'">'+
+      '<label class="check"><input type="checkbox" aria-label="'+title+'" data-select="'+i+'" '+(on?'checked':'')+'></label>'+
+      '<button class="jump" data-do="focus" data-i="'+i+'" title="'+label+'" aria-label="'+e(t('focus'))+' · '+label+'">'+
+      '<span class="mini" aria-hidden="true"><span>'+bars+'</span></span>'+
+      '<span class="noteText"><b dir="auto">'+label+'</b><small>'+t('count',g.tabs.length)+' · '+t(g.collapsed?'collapsed':'expanded')+'</small></span></button>'+
+      '<div class="move">'+control('up',i,0,name(g),i===0)+control('down',i,0,name(g),i===state.groups.length-1)+'</div></article>';
+  }
+  function section(g,i) {
+    const label=name(g);
+    return '<section class="group '+g.color+'" id="section'+i+'">'+
+      '<div class="sectionHead"><h3 dir="auto">'+e(label)+'</h3><span class="meta">'+t(g.color)+' · '+t(g.collapsed?'collapsed':'expanded')+'</span>'+
+      control('editGroup',i,0,label)+control('removeGroup',i,0,label)+'</div>'+
+      g.tabs.map((tab,j)=>{
+        const u=Archive.address(tab.url);
+        const detail=(tab.url.match(/^https?:\/\/[^/?#]+(.*)$/i)||[])[1]||'';
+        const title=tab.title||u.host;
+        return '<div class="link"><span class="index">'+number(j)+'</span><span class="glyph" aria-hidden="true">'+e(u.hostname[0].toUpperCase())+'</span>'+
+          '<div class="linkBody"><b dir="auto">'+e(title)+'</b><div class="url" dir="ltr">'+e(u.protocol)+'//<strong>'+e(u.host)+'</strong><span>'+e(detail)+'</span></div>'+
+          '</div>'+
+          '<div class="rowTools">'+control('tabUp',i,j,title,j===0)+control('tabDown',i,j,title,j===g.tabs.length-1)+
+          control('editTab',i,j,title)+control('remove',i,j,title)+'</div></div>';
+      }).join('')+'</section>';
+  }
+  function paint(pos=position()) {
+    document.documentElement.lang=lang;
+    document.title='LXStashMural · '+t('title');
+    $('en').setAttribute('aria-pressed',lang==='en');
+    $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+    $('mode').textContent=t(live?'extension':'mode');
+    document.querySelector('h1').textContent=t('title');
+    $('intro').textContent=t(live?'liveIntro':'intro');
+    for(const id of ['guide','open','merge','sample','scan','unique','undo','clear','save','restore'])
+      $(id).innerHTML=icon(id)+t(id==='guide'&&live?'help':id);
+    $('scan').hidden=$('restore').hidden=!live;
+    $(live?'scan':'open').className='primary';
+    $(live?'restore':'save').className='primary';
+    $('leftTitle').innerHTML=icon('groups')+t('source');
+    $('rightTitle').innerHTML=icon('eye')+t('preview');
+    $('preview').setAttribute('aria-label',lang==='en'?'Tab details':'标签页详情');
+    $('source').dataset.source=state.source;
+    $('source').textContent=state.groups.length?t(state.source+'Tag'):'';
+    $('source').hidden=!state.groups.length;
+    $('all').textContent=t(state.selected.every(Boolean)&&state.groups.length?'none':'all');
+    const included=selected(),projected=output(),n=count(included);
+    const queries=included.flatMap(g=>g.tabs).filter(tab=>Archive.strip(tab.url)!==tab.url).length;
+    $('summary').textContent=t('summary',included.length,n);
+    $('groups').innerHTML=state.groups.map(groupCard).join('')||
+      '<div class="empty">'+icon('groups')+'<b>'+t('empty')+'</b>'+t(live?'liveStart':'start')+'</div>';
+    $('map').innerHTML='<div class="dots"><i></i><i></i><i></i></div>'+
+      included.slice(0,8).map(g=>'<span class="'+g.color+' rail '+(g.collapsed?'shut':'')+'"><b>'+e(name(g))+'</b>'+
+      (g.collapsed?'':g.tabs.slice(0,4).map(()=>'<i></i>').join(''))+'</span>').join('')+
+      (included.length>8?'<b>+'+(included.length-8)+'</b>':'');
+    $('map').hidden=!n;
+    let index=0;
+    $('preview').innerHTML=state.groups.map((g,i)=>state.selected[i]?section(projected[index++],i):'').join('')||
+      '<div class="empty">'+icon('scan')+'<b>'+t(state.groups.length?'choose':'ready')+'</b>'+t(state.groups.length?'emptyPreview':live?'liveStart':'start')+'</div>';
+    $('strip').checked=state.strip;
+    $('cleanLabel').textContent=t('strip');
+    $('warning').textContent=t(queries?(state.strip?'stripped':'warning'):'clean',queries);
+    $('warning').className=queries&&!state.strip?'caution':'';
+    $('limits').textContent=t('limits');
+    $('local').innerHTML=icon('local')+t('local');
+    $('merge').title=t('mergeHint');
+    $('unique').title=t('uniqueHint');
+    $('restore').title=state.source==='sample'?t('sampleOnly'):t('trust');
+    $('all').disabled=$('clear').disabled=!state.groups.length;
+    $('undo').disabled=!history.length;
+    $('unique').disabled=n<2;
+    $('merge').disabled=!state.groups.length||state.source==='sample';
+    $('save').disabled=!n;
+    $('restore').disabled=!n||state.source==='sample';
+    $('strip').disabled=!queries&&!state.strip;
+    if(state.skipped) $('source').textContent+=' · '+t('skipped',state.skipped);
+    showNotice();
+    $('groups').scrollTop=pos[0];
+    $('preview').scrollTop=pos[1];
+    window.scrollTo(0,pos[2]);
+  }
+  function update(change,reset=false) {
+    const previous=state;
+    const next=structuredClone(state);
+    next.dirty=true;
+    state=change(next)||next;
+    history.push(previous);
+    if(history.length>15) history.shift();
+    inform(null);
+    paint(reset?[0,0,0]:position());
+  }
+  function replace(next) {
+    const run=()=>update(()=>next,true);
+    if(state.dirty) confirmAction('replaceTitle','protect','replace',run);
+    else run();
+  }
+  function switchLanguage(value,persist=true) {
+    lang=value==='zh-CN'?'zh-CN':'en';
+    if(persist) try { localStorage.setItem(key,lang); } catch { if(!notice) inform('denied'); }
+    paint();
+  }
+  $('en').onclick=()=>switchLanguage('en');
+  $('zh').onclick=()=>switchLanguage('zh-CN');
+  window.addEventListener('storage',ev=>{
+    if(ev.key!==key) return;
+    if(dialog.open) { dialog.addEventListener('close',()=>switchLanguage(ev.newValue,false),{once:true}); }
+    else switchLanguage(ev.newValue,false);
+  });
+  $('guide').onclick=()=>{
+    const steps=live?['use1','use2','use3']:['install1','install2','install3','use1','use2','use3'];
+    show('guideTitle','<ol>'+steps.map((id,i)=>'<li>'+icon(['open','scan','tab','groups','save','restore'][live?i+3:i])+t(id)+'</li>').join('')+'</ol><p>'+t('privacy')+'</p>');
+  };
+  function show(title,html,action,run) {
+    modal=run;
+    $('dialogContent').innerHTML='<h2 id="dialogTitle">'+t(title)+'</h2>'+html+
+      '<p role="alert" id="problem"></p><div class="dialogActions"><button id="cancel">'+t(action?'cancel':'close')+'</button>'+
+      (action?'<button class="primary" id="apply">'+t(action)+'</button>':'')+'</div>';
+    $('cancel').onclick=()=>dialog.close();
+    if(action) $('apply').onclick=()=>{
+      try { const fn=modal; fn(); dialog.close(); }
+      catch(ex){ $('problem').textContent=t(ex.message==='url'?'url':'invalid'); }
+    };
+    dialog.showModal();
+  }
+  function confirmAction(title,message,action,run) {
+    show(title,'<p>'+t(message)+'</p>',action,run);
+  }
+  function edit(i,j,isGroup) {
+    const g=state.groups[i],item=isGroup?g:g.tabs[j];
+    const html='<label>'+t('name')+'<input id="editTitle" maxlength="'+(isGroup?256:1024)+'" value="'+e(item.title)+'"></label>'+
+      (isGroup?'<label>'+t('color')+'<select id="color">'+Archive.colors.map(c=>'<option value="'+c+'" '+(c===g.color?'selected':'')+'>'+t(c)+'</option>').join('')+
+      '</select></label><label><input id="collapse" type="checkbox" '+(g.collapsed?'checked':'')+'>'+t('collapsed')+'</label>':
+      '<label>'+t('urlLabel')+'<input dir="ltr" maxlength="4096" id="editUrl" value="'+e(item.url)+'"></label><p>'+t('last')+'</p>')+
+      '<small>'+t('sizeTitle')+'</small>';
+    show(isGroup?'editGroup':'editTab',html,'apply',()=>{
+      const changed=isGroup?{...g,title:$('editTitle').value,color:$('color').value,collapsed:$('collapse').checked}:
+        {title:$('editTitle').value,url:$('editUrl').value};
+      Archive.validate([isGroup?changed:{...g,tabs:[changed]}]);
+      update(s=>{if(isGroup) s.groups[i]=changed; else s.groups[i].tabs[j]=changed;});
+    });
+  }
+  $('sample').onclick=()=>replace(make(sample(),'sample'));
+  $('clear').onclick=()=>confirmAction('clearTitle','protect','clear',()=>update(()=>make([],'empty')));
+  $('undo').onclick=()=>{if(history.length){state=history.pop();inform(null);paint();}};
+  $('strip').onchange=()=>update(s=>{s.strip=$('strip').checked;});
+  $('all').onclick=()=>update(s=>{s.selected.fill(!s.selected.every(Boolean));});
+  function jump(i) {
+    const section=$('section'+i);
+    if(section) $('preview').scrollTop+=section.getBoundingClientRect().top-$('preview').getBoundingClientRect().top;
+  }
+  $('groups').onchange=ev=>{
+    const i=Number(ev.target.dataset.select);
+    update(s=>{s.selected[i]=ev.target.checked;});
+    document.querySelector('[data-select="'+i+'"]').focus({preventScroll:true});
+    if(state.selected[i]) jump(i);
+  };
+  function swap(a,i,k) {if(k>=0&&k<a.length) [a[i],a[k]]=[a[k],a[i]];}
+  function drop(s,i) {s.groups.splice(i,1);s.selected.splice(i,1);}
+  function act(ev) {
+    const b=ev.target.closest('button');
+    if(!b||busy) return;
+    const action=b.dataset.do,i=Number(b.dataset.i),j=Number(b.dataset.j);
+    if(action==='editTab'||action==='editGroup') return edit(i,j,action==='editGroup');
+    if(action==='focus') {
+      if(!state.selected[i]) update(s=>{s.selected[i]=true;});
+      jump(i);
+      $('preview').focus();
+      return;
+    }
+    const delta=action==='up'||action==='tabUp'?-1:1;
+    const move=action==='up'||action==='down';
+    update(s=>{
+      if(move) {swap(s.groups,i,i+delta);swap(s.selected,i,i+delta);}
+      else if(action==='removeGroup') drop(s,i);
+      else if(action==='remove') {
+        s.groups[i].tabs.splice(j,1);
+        if(!s.groups[i].tabs.length) drop(s,i);
+      } else swap(s.groups[i].tabs,j,j+delta);
+    });
+    const target=move?i+delta:i;
+    const tab=['tabUp','tabDown'].includes(action)?j+delta:j;
+    const focus=document.querySelector('[data-do="'+action+'"][data-i="'+target+'"][data-j="'+tab+'"]:not(:disabled)')||
+      document.querySelector('[data-do="focus"][data-i="'+target+'"]')||$('undo');
+    focus.focus({preventScroll:true});
+    if(move) jump(target);
+  }
+  $('groups').onclick=$('preview').onclick=act;
+  $('unique').onclick=()=>{
+    let removed=0;
+    update(s=>{
+      const seen=new Set();
+      for(let i=0;i<s.groups.length;i++) {
+        if(!s.selected[i]) continue;
+        const g=s.groups[i];
+        g.tabs=g.tabs.filter(tab=>{
+          const key=Archive.address(s.strip?Archive.strip(tab.url):tab.url).href;
+          if(seen.has(key)){removed++;return false;}
+          seen.add(key);
+          return true;
+        });
+        if(!g.tabs.length) drop(s,i--);
+      }
+    });
+    inform('removed',[removed]);
+  };
+  $('save').onclick=()=>{
+    try {
+      const content=Archive.stringify(output());
+      const a=document.createElement('a');
+      a.download='LXStashMural'+(state.source==='sample'?'-sample':'')+'-v1.json';
+      a.href=URL.createObjectURL(new Blob([content],{type:'application/json'}));
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+      if(state.selected.every(Boolean)) state.dirty=false;
+      inform('saved');
+    } catch(ex) {error(ex);}
+  };
+  function lock(value) {
+    busy=value;
+    document.querySelector('main').inert=value;
+    document.querySelector('main').setAttribute('aria-busy',value);
+  }
+  $('open').onclick=$('merge').onclick=ev=>{
+    merge=ev.currentTarget.id==='merge';
+    $('file').value='';
+    $('file').click();
+  };
+  $('file').onchange=async()=>{
+    const f=$('file').files[0];
+    if(!f||busy) return;
+    lock(true);inform('busy');
+    try {
+      if(f.size>Archive.bytes) throw new Error('limit');
+      const raw=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+      const loaded=Archive.parse(raw);
+      inform(null);
+      if(merge) {
+        const both=state.groups.concat(loaded);
+        const result=Archive.unique(both);
+        Archive.stringify(result);
+        const first=new Map(both.flatMap((g,i)=>g.tabs.map(tab=>[tab,state.selected[i]??true])));
+        const next=make(result,'merged');
+        next.selected=result.map(g=>first.get(g.tabs[0])??true);
+        next.strip=state.strip;
+        next.dirty=true;
+        update(()=>next,true);
+        inform('merged',[count(both)-count(result)]);
+      } else replace(make(loaded,'file'));
+    } catch(ex){error(ex);}
+    finally {lock(false);}
+  };
+  $('scan').onclick=async()=>{
+    if(!live||busy) return;
+    lock(true);inform('busy');
+    try {
+      const {groups,skipped}=await NativeGroups.scan(chrome);
+      inform(null);
+      if(!groups.length) {inform('noGroups',[],true);return;}
+      const next=make(groups,'live',false);
+      next.skipped=skipped;
+      replace(next);
+    } catch { inform('scanError',[],true); }
+    finally {lock(false);}
+  };
+  $('restore').onclick=()=>{
+    if(!live||busy||state.source==='sample') return;
+    const groups=output();
+    try { Archive.stringify(groups); } catch(ex) {error(ex);return;}
+    const html='<p>'+t('trust')+'</p><div class="review" tabindex="0">'+groups.map(g=>
+      '<h3 class="'+g.color+'">'+e(name(g))+' · '+t(g.color)+' · '+t(g.collapsed?'collapsed':'expanded')+'</h3>'+
+      g.tabs.map(tab=>'<div dir="ltr">'+e(tab.url)+'</div>').join('')).join('')+'</div><p>'+t('summary',groups.length,count(groups))+'</p>';
+    show('confirm',html,'confirm',()=>{restore(groups);});
+  };
+  async function restore(groups) {
+    const total=count(groups);
+    lock(true);
+    inform('progress',[0,total]);
+    try {
+      const result=await NativeGroups.restore(chrome,groups,n=>inform('progress',[n,total]));
+      inform('done',[result.opened,total],!!result.errors.length,result.errors);
+    } catch {inform('windowError',[],true);}
+    finally {lock(false);}
+  }
+  paint([0,0,0]);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- LXHuddleMantle 0.1.0
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXHuddleMantle</title>
+<style>*{box-sizing:border-box}
+:root{font:15px/1.45 "Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;color:#18233c;background:#eff2f8;--ink:#18233c;--sub:#56657c;--blue:#204bce;--pale:#eaf1ff;--rule:#dce3ee;--mute:#f5f7fa;--gold:#ffd359;--space:clamp(18px,2vw,36px);accent-color:var(--blue);caret-color:var(--blue);scrollbar-color:#afbbd2 transparent}
+body{margin:0;display:flex;flex-direction:column;height:100vh;min-height:610px}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.24}
+h1{font-size:22px;display:flex;align-items:center;gap:11px}
+h1 svg,h1 span{display:block;width:39px;height:39px}
+h2{font-size:25px;font-weight:680}
+h3{font-size:17px;margin-top:20px}
+button,select,input,textarea{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,select,summary{cursor:pointer}
+button,input,textarea,select{border-radius:9px;border:1px solid #cbd4e2;background:white}
+input,textarea,select{width:100%;padding:10px 12px}
+::placeholder{color:#637189;opacity:1}
+::selection{background:#ffe58a;color:#242b47}
+:focus-visible,article:focus{outline:3px solid #2960f4;outline-offset:2px}
+button{font-size:14px;font-weight:600;display:inline-flex;min-height:40px;align-items:center;justify-content:center;gap:8px;padding:8px 15px;transition:background-color .15s,color .15s;overflow-wrap:anywhere}
+button:hover{background:var(--mute);color:var(--blue)}
+button:active{transform:scale(.985)}
+button.primary{border:none;color:white;background:var(--blue)}
+button.primary:hover{background:#1237aa}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}
+header,#bar,.langs,.local,.heading,.views,.line,.actions,.meta,.roomRow,.sendRow,.waiting,.dialogHeading,.footer,.parcel,.threadTop,.roleTitle{display:flex;align-items:center}
+header{background:white;border-bottom:1px solid var(--rule);justify-content:space-between;padding:16px var(--space);gap:12px;flex-wrap:wrap}
+#bar{gap:10px;flex-wrap:wrap}
+.local{gap:8px;color:var(--sub);font-size:14px;margin-right:12px}
+.bare{border:0;width:40px;padding:0;color:var(--sub)}
+.bare .ico{width:21px;height:21px}
+.langs{background:#eef1f6;border-radius:10px;padding:3px;gap:2px}
+.langs button{font-size:13px;min-height:34px;border:0;background:transparent;padding:5px 11px;color:#43546b;border-radius:7px}
+.langs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #1b306124;color:#1845c5}
+main{flex:1;min-height:0;display:grid;grid-template-columns:clamp(224px,18vw,300px) clamp(318px,26vw,446px) minmax(0,1fr);margin:22px var(--space) 26px;border-radius:18px;overflow:hidden;box-shadow:0 6px 25px #19336a0c;background:white}
+.scroll{overflow:auto;min-height:0;scrollbar-width:thin}
+#rail{background:#214bd2;color:white;display:flex;flex-direction:column;padding:26px 19px 21px;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#93b0ff transparent}
+#rail :focus-visible{outline-color:var(--gold)}
+.roomRow,.roleTitle{justify-content:space-between;font-weight:600;font-size:14px;margin:0 5px 9px;color:#e0eaff}
+.demo{font-size:12px;color:#ffebaa;letter-spacing:.01em}
+.selectWrap{position:relative;display:flex;align-items:center}
+.selectWrap select{appearance:none;padding:0 28px 0 4px;font-size:clamp(16px,1.25vw,20px);height:40px;font-weight:650;letter-spacing:-.025em;background:transparent;border:0;text-overflow:ellipsis}
+.selectWrap option{color:var(--ink);background:white;font-size:15px}
+.selectWrap .ico{position:absolute;right:3px;pointer-events:none}
+.railBtn{width:100%;border:1px solid #89a7ff;background:#ffffff0d;color:white;margin-top:13px}
+.railBtn:hover,#rail .roles button:hover{background:#ffffff24;color:white}
+.roleTitle{margin:27px 0 12px;padding:22px 5px 0;border-top:1px solid #ffffff40}
+.roles{flex:0 1 auto;min-height:126px;padding:4px;margin:-4px}
+.roles button{display:flex;width:100%;justify-content:flex-start;gap:11px;background:transparent;border:0;color:white;padding:10px;font-size:15px;margin-bottom:4px}
+.roles button span{text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.roles button b{margin-left:auto;font-weight:500;font-size:13px}
+#rail .roles button[aria-pressed=true]{background:white;color:#163da9}
+.avatar,.seal{display:block;width:38px;height:38px;flex:none;border-radius:50%}
+.roles .avatar{width:33px;height:33px}
+.bottom{margin-top:auto}
+.letter{width:100%;max-height:19vh;display:block}
+#sample{margin-top:2px;border-color:transparent;background:transparent}
+#sample:hover{background:#ffffff1f}
+.bottom p{font-size:13px;color:#e0e9ff;text-align:center;line-height:1.5;padding:8px 6px 0}
+#mail,#conversation{display:flex;flex-direction:column;min-height:0;min-width:0}
+#mail{border-right:1px solid var(--rule)}
+#filters{padding:22px 21px 0}
+.heading,.dialogHeading,.sendRow,.waiting{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.search{display:flex;align-items:center;margin:18px 0 7px;position:relative}
+.search .ico{position:absolute;left:13px;color:var(--sub)}
+#search{background:var(--mute);padding:10px 10px 10px 39px;border-color:var(--rule);font-size:14px}
+.views{gap:23px}
+.views button{color:var(--sub);min-height:43px;padding:0 3px;border:0;border-bottom:3px solid transparent;border-radius:0}
+.views button[aria-pressed=true]{color:var(--blue);border-bottom-color:var(--blue)}
+#list{border-top:1px solid var(--rule);flex:1}
+.thread{width:100%;display:block;position:relative;padding:14px 22px 16px;text-align:left;border-radius:0;border:0;border-bottom:1px solid var(--rule);font-weight:400}
+.thread[aria-pressed=true]{background:var(--pale);color:#153eab;box-shadow:inset 4px 0 #2353de}
+.thread:focus-visible,#chain:focus-visible{outline-offset:-3px}
+.threadTop{gap:9px;margin-bottom:6px}
+.threadTop .avatar{width:27px;height:27px}
+.threadTop strong,.subject,.excerpt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.threadTop strong{font-weight:600}
+time{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;color:var(--sub);font-weight:400}
+.subject{font-size:16px;font-weight:650;margin:0 0 2px;letter-spacing:-.01em}
+.subject i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#285cea;vertical-align:middle;margin-right:8px}
+.excerpt,.hint,.empty p,.waiting,.meta,.sendRow span{color:var(--sub);font-size:14px}
+.excerpt .ico{margin:0 6px 3px 0;width:15px}
+#topic{padding:25px 0 20px;margin:0 var(--space);border-bottom:1px solid var(--rule);max-height:28%;overflow:auto}
+.meta{margin-top:9px;gap:8px;font-size:13px;flex-wrap:wrap}
+.meta .ico{width:16px}
+#chain{flex:1;position:relative;padding:24px var(--space) 0}
+article{position:relative;display:flex;gap:15px;padding:0 0 23px;scroll-margin:12px}
+article>div{min-width:0;flex:1}
+article:not(:last-child):before{content:"";position:absolute;top:42px;bottom:4px;left:18px;width:1px;background:#ced9eb}
+.line{min-height:30px;gap:10px;flex-wrap:wrap;overflow-wrap:anywhere}
+.line strong{font-size:16px;font-weight:650}
+.tag{border-radius:5px;background:#e8efff;color:#204bbb;font-size:12px;font-weight:600;padding:3px 8px}
+.ref,.actions button{border:none;background:none;font-size:13px;font-weight:500;color:var(--sub);padding:3px;min-height:27px}
+.ref:hover,.actions button:hover{color:var(--blue);background:var(--pale)}
+article p{max-width:68ch;line-height:1.58;white-space:pre-wrap;margin:5px 0;color:#2d3b52;font-size:16px}
+.actions{gap:18px;margin-top:5px;flex-wrap:wrap}
+.actions button{color:#224bc0;font-weight:600;gap:6px;min-height:30px}
+.actions .ico,.composerBox .ico{width:16px}
+.seal{display:grid;place-items:center;background:var(--gold);color:#50380a;outline:1px dashed #8c630a;outline-offset:-5px;transform:rotate(-9deg)}
+.seal .ico{stroke-width:2.4}
+.receipt .line{min-height:38px}
+.receipt .ref{color:#735000;background:#fff3cc;padding:3px 9px;border-radius:6px}
+#composer{margin:6px var(--space) 24px}
+.composerBox{border-radius:13px;border:1px solid #bdcade;padding:13px 17px 14px}
+.composerBox:focus-within{border-color:#3058db;box-shadow:0 0 0 1px #3058db}
+.composerBox label{display:flex;gap:7px;font-size:14px;font-weight:600;color:#2547af;align-items:center;overflow-wrap:anywhere}
+#answer{display:block;resize:none;border:none;outline:none;padding:9px 0;font-size:15px}
+.sendRow span{font-size:12px}
+.waiting{background:var(--mute);border-radius:10px;padding:13px}
+.empty{max-width:340px;text-align:center;margin:14% auto}
+.empty>.ico{width:48px;height:48px;color:var(--blue);margin-bottom:13px}
+.empty p,.hint{padding:18px}
+#status:not(:empty){position:fixed;bottom:20px;background:#18274b;color:white;padding:13px 21px;border-radius:12px;left:50%;transform:translateX(-50%);max-width:90%;pointer-events:none;box-shadow:0 5px 15px #22305425}
+dialog{width:min(500px,93%);max-height:92%;padding:24px 30px;border:0;border-radius:18px;box-shadow:0 18px 75px #14255542;color:var(--ink)}
+dialog::backdrop{background:#10234e64}
+dialog h2{margin:20px 0 12px}
+dialog label{font-size:14px;font-weight:600;margin:15px 0 6px;display:block}
+dialog p,summary{margin-top:8px;font-size:14px;color:var(--sub);line-height:1.55}
+textarea{resize:vertical}
+dialog .footer{gap:10px;justify-content:flex-end;margin-top:23px;flex-wrap:wrap}
+dialog .footer:empty{display:none}
+#fault{color:#ad271e;font-weight:600}
+#fault:empty{margin:0}
+.file{width:100%;background:var(--pale);color:var(--blue);border:1px dashed var(--blue);min-height:70px;margin:12px 0}
+.info,.parcel{margin-top:16px;padding:15px;background:var(--mute);border-radius:10px;overflow-wrap:anywhere}
+.parcel{background:var(--blue);color:white;gap:14px}
+.parcel .letter{width:110px;flex:none}
+.parcel strong,.parcel span{display:block}
+.parcel span{font-size:14px;margin-top:5px}
+details{margin-top:12px}
+summary{color:var(--blue);font-weight:600}
+#json{font:13px/1.45 Consolas,monospace;margin-top:10px}
+@media(max-height:790px){
+  #rail .letter{max-height:12vh}
+  #topic{padding:15px 0}
+  #chain{padding-top:15px}
+  article{padding-bottom:14px}
+  #composer{margin-bottom:15px}
+  .roleTitle{margin-top:15px;padding-top:12px}
+  .bottom p{padding-top:3px}
+}
+@media(max-width:1140px){
+  main{grid-template-columns:200px 288px minmax(0,1fr);margin:14px}
+  #rail{padding:17px 12px}
+  #filters{padding:17px 14px 0}
+  .thread{padding:12px 15px}
+  h2{font-size:21px}
+  #compose{padding:8px 10px}
+  .local{display:none}
+  article{gap:11px}
+  article p{font-size:15px}
+  .line{gap:6px}
+}
+@media(max-width:900px){
+  body{display:block;height:auto}
+  header{padding:12px 16px}
+  main{display:flex;flex-direction:column;margin:10px}
+  #rail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .roomRow,.roleTitle,.roles,.bottom{grid-column:1/-1}
+  .roomRow,.roleTitle{margin:0}
+  .roleTitle{padding-top:8px}
+  .railBtn{margin:0}
+  .roles,.bottom{display:flex;min-height:0;align-items:center;flex-wrap:wrap}
+  .roles button{width:auto;max-width:100%}
+  .bottom .letter{display:none}
+  #sample{width:auto}
+  .bottom p{flex:1;min-width:130px;text-align:left}
+  #mail{border-right:0;border-bottom:1px solid var(--rule)}
+  #list{flex:auto;max-height:215px}
+  #chain{flex:auto;max-height:520px}
+  #topic{max-height:none}
+  .parcel .letter{width:74px}
+  dialog{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}#status:not(:empty){left:5%}}</style>
+</head>
+<body>
+<header>
+  <h1><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<rect width="96" height="96" rx="23" fill="#224de1"/>
+<path d="M13 29q0-6 7-6h56q7 0 7 6L48 51Z" fill="#fff"/>
+<path d="M13 37l35 22 35-22v30q0 6-7 6H20q-7 0-7-6Z" fill="#fff"/>
+<circle cx="70" cy="66" r="20" fill="#ffcc46" stroke="#224de1" stroke-width="5"/>
+<path d="m61 66 6 6 11-12" fill="none" stroke="#182b65" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>LXHuddleMantle</h1>
+  <div id="bar"></div>
+</header>
+<main>
+  <aside id="rail"></aside>
+  <section id="mail">
+    <div id="filters"></div>
+    <div id="list" class="scroll"></div>
+  </section>
+  <section id="conversation">
+    <div id="topic"></div>
+    <div id="chain" class="scroll" tabindex="0"></div>
+    <div id="composer"></div>
+  </section>
+</main>
+<div id="status" role="status"></div>
+<dialog aria-labelledby="dialogTitle"><div id="panel"></div><p role="alert" id="fault"></p></dialog>
+<script>
+(()=>{
+const words={
+  "en": {
+    "offline": "Local only",
+    "import": "Import",
+    "export": "Export",
+    "help": "How it works",
+    "room": "Room",
+    "newRoom": "New room",
+    "sample": "Sample room",
+    "sampleOpen": "Open sample",
+    "roles": "Assistants",
+    "as": "Acting as {name}",
+    "session": "Export before closing. Messages only live in this tab.",
+    "threads": "Threads",
+    "compose": "New question",
+    "search": "Search messages",
+    "all": "All",
+    "received": "Received",
+    "sent": "Sent",
+    "empty": "No conversations here yet",
+    "emptyBody": "Ask another assistant a question or import a packet.",
+    "noResults": "No matching threads",
+    "noBody": "Try another search or choose All.",
+    "pick": "Choose a conversation",
+    "question": "Question",
+    "reply": "Reply",
+    "ack": "Receipt",
+    "confirmed": "Confirmed receipt of #{n}",
+    "acknowledge": "Acknowledge",
+    "replyTo": "Reply to {name}",
+    "to": "To",
+    "via": "{n} messages",
+    "viaOne": "1 message",
+    "write": "Write a reply…",
+    "send": "Send reply",
+    "enter": "Ctrl + Enter",
+    "noAnswer": "Waiting for {name} to reply.",
+    "switch": "Switch to {name}",
+    "choose": "Choose recipient",
+    "error": "Check the data and try again.",
+    "cancel": "Cancel",
+    "close": "Close",
+    "create": "Create room",
+    "roomName": "Room name",
+    "rolesIn": "Assistants, separated by commas",
+    "roleHelp": "2–12 names. The first is your starting role. Roles are labels anyone can use.",
+    "start": "Start your own room to keep your work separate from the sample.",
+    "subject": "Subject",
+    "body": "Question",
+    "ask": "Send question",
+    "newHint": "Adds a message here. Export a packet to reach another instance.",
+    "sentOk": "Message added to this room.",
+    "acked": "Receipt added.",
+    "file": "Choose JSON file",
+    "paste": "Or paste a packet",
+    "inspect": "Review packet",
+    "importPacket": "Import packet",
+    "expect": "Expected recipient",
+    "incoming": "Addressed to {name}",
+    "verify": "Verify the room ID and recipient with the sender. Existing messages are kept.",
+    "edit": "Back",
+    "merge": "Merge messages",
+    "readError": "Choose a valid JSON packet up to 1 MiB, or paste it below.",
+    "reading": "Reading packet…",
+    "merged": "Added {n} messages. Skipped {d} duplicates.",
+    "exportPacket": "Export packet",
+    "target": "Deliver to",
+    "scope": "Include",
+    "one": "This thread only",
+    "every": "All threads involving the recipient",
+    "download": "Save JSON",
+    "copy": "Copy JSON",
+    "copied": "JSON copied.",
+    "manual": "Select the JSON below and copy it manually.",
+    "preview": "View JSON",
+    "plain": "Plain text includes the room roster and both sides of each selected thread. Share only with people you trust.",
+    "summaryOne": "1 message in 1 thread",
+    "summarySingle": "{n} messages in 1 thread",
+    "summary": "{n} messages in {k} threads",
+    "messageCount": "Message count",
+    "threadCount": "Threads",
+    "saved": "Download requested. Keep the file before closing this tab.",
+    "storage": "Language will apply to this tab only.",
+    "how1": "Ask a question",
+    "how1b": "Try the sample or create a room. Choose your role on the left, then ask another assistant a question.",
+    "how2": "Reply or confirm",
+    "how2b": "Switch to the recipient. Use Reply on a specific message or acknowledge it. A receipt records delivery, not approval.",
+    "how3": "Pass a packet",
+    "how3b": "Export for one role, then manually pass the JSON to another tab or MCP process. Verify the recipient and room ID before importing. Repeat to return the reply.",
+    "caution": "Anyone can switch roles. Packets are unencrypted. No automatic delivery or sync. Export each needed conversation before closing.",
+    "remember": "Only your language choice is remembered.",
+    "loading": "Checking messages…",
+    "for": "For {name}",
+    "parent": "In reply to #{n}",
+    "details": "Message details",
+    "new": "New",
+    "go": "Go to message #{n}",
+    "sampleDesc": "Try the sample, or create a room for your own messages.",
+    "roleSwitch": "Switch assistant",
+    "recipient": "Recipient",
+    "today": "Today",
+    "leave": "Before closing, export the messages you need."
+  },
+  "zh-CN": {
+    "offline": "仅限本机",
+    "import": "导入",
+    "export": "导出",
+    "help": "使用帮助",
+    "room": "房间",
+    "newRoom": "新建房间",
+    "sample": "示例房间",
+    "sampleOpen": "打开示例",
+    "roles": "助手角色",
+    "as": "当前角色为 {name}",
+    "session": "消息仅在当前标签页保留，关闭前请导出。",
+    "threads": "对话",
+    "compose": "新提问",
+    "search": "搜索消息",
+    "all": "全部",
+    "received": "收件",
+    "sent": "发件",
+    "empty": "这里还没有对话",
+    "emptyBody": "向其他助手提问，或导入一份信封。",
+    "noResults": "没有匹配的对话",
+    "noBody": "请换个关键词，或切换到「全部」。",
+    "pick": "选择一条对话",
+    "question": "提问",
+    "reply": "回复",
+    "ack": "回执",
+    "confirmed": "已确认收到第 {n} 条消息",
+    "acknowledge": "确认收到",
+    "replyTo": "回复 {name}",
+    "to": "收件人",
+    "via": "共 {n} 条消息",
+    "viaOne": "共 1 条消息",
+    "write": "输入回复内容…",
+    "send": "发送回复",
+    "enter": "Ctrl + Enter",
+    "noAnswer": "等待 {name} 回复。",
+    "switch": "切换至 {name}",
+    "choose": "选择收件人",
+    "error": "请检查内容后重试。",
+    "cancel": "取消",
+    "close": "关闭",
+    "create": "创建房间",
+    "roomName": "房间名称",
+    "rolesIn": "助手角色，用逗号分隔",
+    "roleHelp": "填写 2–12 个名称，首个为初始角色。任何人都能切换角色。",
+    "start": "请用新房间处理自己的消息，与示例分开。",
+    "subject": "主题",
+    "body": "问题",
+    "ask": "发送问题",
+    "newHint": "只会写入本房间，跨实例传递需导出信封。",
+    "sentOk": "消息已加入本房间。",
+    "acked": "已添加回执。",
+    "file": "选择 JSON 文件",
+    "paste": "或粘贴信封内容",
+    "inspect": "检查信封",
+    "importPacket": "导入信封",
+    "expect": "预期收件角色",
+    "incoming": "信封标注的收件角色为 {name}",
+    "verify": "请与发件方核对房间 ID 和收件角色。原有消息会保留。",
+    "edit": "返回",
+    "merge": "合并消息",
+    "readError": "请选择不超过 1 MiB 的有效 JSON 信封，或在下方粘贴。",
+    "reading": "正在读取信封…",
+    "merged": "新增 {n} 条，跳过 {d} 条重复消息。",
+    "exportPacket": "导出信封",
+    "target": "交给谁",
+    "scope": "导出范围",
+    "one": "仅当前对话",
+    "every": "收件角色参与的全部对话",
+    "download": "保存 JSON",
+    "copy": "复制 JSON",
+    "copied": "已复制 JSON。",
+    "manual": "请选中下面的 JSON 手动复制。",
+    "preview": "查看 JSON",
+    "plain": "明文包含房间角色名单及所选对话双方的消息。请仅交给可信对象。",
+    "summaryOne": "共 1 条对话，1 条消息",
+    "summarySingle": "共 1 条对话，{n} 条消息",
+    "summary": "共 {k} 条对话，{n} 条消息",
+    "messageCount": "消息数",
+    "threadCount": "对话",
+    "saved": "已请求下载。请确认文件已保存再关闭标签页。",
+    "storage": "语言选择仅在当前标签页生效。",
+    "how1": "提出问题",
+    "how1b": "试用示例或新建房间。从左侧选择自己的角色，再向其他助手提问。",
+    "how2": "回复或确认",
+    "how2b": "切换到收件角色。可以指定消息回复，或确认收到。回执只表示收到，不代表同意。",
+    "how3": "传递信封",
+    "how3b": "为一个角色导出信封，手动把 JSON 交给另一个标签页或 MCP 进程。导入前核对收件人和房间 ID，回传答复时重复此步骤。",
+    "caution": "任何人都可切换角色，信封未加密。不会自动发送或同步，关闭前请导出需要的对话。",
+    "remember": "仅在本机记住语言选择。",
+    "loading": "正在校验消息…",
+    "for": "收件角色为 {name}",
+    "parent": "回复第 {n} 条",
+    "details": "消息详情",
+    "new": "新消息",
+    "go": "查看第 {n} 条",
+    "sampleDesc": "可直接试用示例，或新建房间处理自己的消息。",
+    "roleSwitch": "切换助手",
+    "recipient": "收件角色",
+    "today": "今天",
+    "leave": "关闭前请导出需要的消息。"
+  }
+};
+'use strict';
+// Shared by the offline page and the stdio service. All state belongs to one Relay.
+const messages = {
+  fields: ['Check the required fields and remove extra keys.', '请核对必填字段，移除多余字段。'],
+  room: ['Check the room ID. Import the original packet first.', '请核对房间 ID，先导入原始信封。'],
+  name: ['Use a room name of 1–60 characters on one line.', '房间名应为 1–60 个字符，且不能换行。'],
+  roles: ['Use 2–12 different roles, up to 24 letters, numbers, spaces, _ or - each.', '请填写 2–12 个不同的角色，每个最多 24 个字母、汉字、数字、空格、下划线或短横线。'],
+  recipient: ['Check the recipient. Only the addressed role can reply or confirm.', '请核对收件角色。只有原收件角色可以回复或确认。'],
+  subject: ['Enter a subject of 1–96 characters on one line.', '请输入 1–96 个字符的单行主题。'],
+  text: ['Enter 1–4,000 characters of plain text.', '请输入 1–4000 个字符的纯文本。'],
+  format: ['Invalid envelope. Use an unedited JSON packet exported here.', '信封格式不正确，请使用本工具导出的原始 JSON。'],
+  parent: ['Broken reply chain. Keep each question before its replies. Receipts are final.', '回复链断开。原问题应排在回复之前，回执不能再回复。'],
+  conflict: ['Same ID, different data. Nothing was merged. Check the original packet.', '相同 ID 的内容不同，未合并任何消息。请核对原始信封。'],
+  thread: ['Choose a conversation that includes this role.', '请选择该角色参与的对话。'],
+  limit: ['Session limit reached. Export your work before reopening.', '已达到会话上限，请先导出工作内容再重新打开。']
+};
+function explain(code,lang) {
+  return (Object.hasOwn(messages,code)?messages[code]:messages.format)[lang==='zh-CN'?1:0];
+}
+function check(condition,code='fields'){ if(!condition)throw new Error(code); }
+function fields(o,required,extra=[]){
+  check(o && typeof o==='object' && !Array.isArray(o));
+  check(required.every(k=>Object.hasOwn(o,k)) &&
+    Object.keys(o).every(k=>required.includes(k)||extra.includes(k)));
+}
+const copy=o=>structuredClone(o);
+const bytes=o=>new TextEncoder().encode(JSON.stringify(o)).length;
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const uid=()=>globalThis.crypto.randomUUID();
+const validId=s=>typeof s==='string' && /^[a-zA-Z0-9_-]{1,64}$/.test(s);
+function content(s,max,code,multi=false){
+  check(typeof s==='string' && s.length<=max && s.trim() &&
+    !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\p{Cs}]/u.test(s) &&
+    (multi || !/[\r\n\t\u2028\u2029]/.test(s)),code);
+}
+function header(o){
+  fields(o,['id','name','roles']);
+  const {id,name,roles}=o;
+  check(validId(id),'room');
+  content(name,60,'name');
+  check(Array.isArray(roles) && roles.length>=2 && roles.length<=12 &&
+    roles.every(r=>typeof r==='string' && r.length<=24 && r.trim()===r &&
+      /^[\p{L}\p{N}][\p{L}\p{N} _-]*$/u.test(r)) &&
+    new Set(roles.map(r=>r.normalize('NFKC').toLowerCase())).size===roles.length,'roles');
+  return {id,name,roles:[...roles]};
+}
+const member=(m,role)=>m.to===role || m.from===role;
+const keys=['id','room','root','parent','kind','from','to','subject','text','at'];
+function validate(m,info,prior){
+  fields(m,keys);
+  check(validId(m.id)&&validId(m.root)&&['question','reply','ack'].includes(m.kind),'format');
+  check(m.room===info.id,'room');
+  check(info.roles.includes(m.from)&&info.roles.includes(m.to)&&m.to!==m.from,'recipient');
+  check(typeof m.at==='string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(m.at)
+    && Number.isFinite(Date.parse(m.at)) && new Date(m.at).toISOString()===m.at,'format');
+  if(m.kind==='question'){
+    check(m.parent===null && m.root===m.id,'parent');
+    content(m.subject,96,'subject');
+  }else{
+    const p=prior.get(m.parent);
+    check(p && p.kind!=='ack' && p.root===m.root && m.subject==='' && m.id!==p.id,'parent');
+    check(m.from===p.to && m.to===p.from,'recipient');
+  }
+  if(m.kind==='ack')check(m.text==='','text');
+  else content(m.text,4000,'text',true);
+  return Object.fromEntries(keys.map(k=>[k,m[k]]));
+}
+function blank(info){return {info,items:new Map(),size:0};}
+function append(state,m){
+  const length=bytes(m)+1;
+  check(state.items.size<500 && state.size+length<=524288,'limit');
+  state.items.set(m.id,m);
+  state.size+=length;
+}
+class Relay {
+  #rooms=new Map();
+  #room(id){
+    check(this.#rooms.has(id),'room');
+    return this.#rooms.get(id);
+  }
+  list_rooms(args={}){
+    fields(args,[]);
+    return {rooms:copy([...this.#rooms.values()].map(r=>r.info))};
+  }
+  create_room(args){
+    fields(args,['name','roles']);
+    check(this.#rooms.size<16,'limit');
+    const info=header({...args,id:uid()});
+    this.#rooms.set(info.id,blank(info));
+    return copy(info);
+  }
+  #add(args,kind){
+    const {room,from}=args;
+    const state=this.#room(room);
+    const id=uid(),at=new Date().toISOString();
+    let data;
+    if(kind==='question'){
+      data={...args,kind,id,root:id,parent:null,at};
+    }else{
+      const p=state.items.get(args.parent);
+      check(p && p.kind!=='ack','parent');
+      check(p.to===from,'recipient');
+      if(kind==='ack'){
+        for(const item of state.items.values()){
+          if(item.kind==='ack' && item.parent===p.id)return copy(item);
+        }
+      }
+      data={...args,id,kind,at,to:p.from,root:p.root,subject:'',text:kind==='ack'?'':args.text};
+    }
+    const m=validate(data,state.info,state.items);
+    append(state,m);
+    return copy(m);
+  }
+  send_question(args){
+    fields(args,['room','from','to','subject','text']);
+    return this.#add(args,'question');
+  }
+  reply(args){
+    fields(args,['room','parent','from','text']);
+    return this.#add(args,'reply');
+  }
+  acknowledge(args){
+    fields(args,['room','parent','from']);
+    return this.#add(args,'ack');
+  }
+  inbox(args){
+    fields(args,['room','role'],['view','root']);
+    const {room,role,view='received',root}=args;
+    const state=this.#room(room);
+    check(state.info.roles.includes(role),'recipient');
+    check(['all','received','sent'].includes(view));
+    if(root!==undefined){
+      const m=state.items.get(root);
+      check(m && m.kind==='question' && member(m,role),'thread');
+    }
+    const items=[...state.items.values()].filter(m=>(!root||m.root===root) &&
+      (view==='all'?member(m,role):view==='sent'?m.from===role:m.to===role));
+    return {messages:copy(items)};
+  }
+  export_packet(args){
+    fields(args,['room','role'],['root']);
+    const {messages}=this.inbox({...args,view:'all'});
+    return {format:'LXHuddleMantle/1',room:copy(this.#room(args.room).info),recipient:args.role,messages};
+  }
+  import_packet(args){
+    fields(args,['room','role','packet']);
+    const {room,role,packet}=args;
+    fields(packet,['format','room','recipient','messages']);
+    check(packet.format==='LXHuddleMantle/1' && Array.isArray(packet.messages),'format');
+    const info=header(packet.room);
+    check(room===info.id,'room');
+    check(role===packet.recipient && info.roles.includes(role),'recipient');
+    const old=this.#rooms.get(room);
+    check(old || this.#rooms.size<16,'limit');
+    check(!old || same(old.info,info),'conflict');
+    check(packet.messages.length<=500,'limit');
+    // Stage the entire merge. A packet must stand alone even if the destination
+    // already happens to know a missing ancestor.
+    const next=old?{...old,items:new Map(old.items)}:blank(info);
+    const seen=new Map();
+    let added=0;
+    for(const entry of packet.messages){
+      const m=validate(entry,info,seen);
+      check(member(m,role),'recipient');
+      const existing=next.items.get(m.id);
+      if(existing)check(same(existing,m),'conflict');
+      else { append(next,m); added++; }
+      seen.set(m.id,m);
+    }
+    this.#rooms.set(room,next);
+    return {room,role,added,duplicates:packet.messages.length-added};
+  }
+}
+if(typeof module!=='undefined')module.exports={Relay,explain};
+const paths={
+  plus:'M12 5v14M5 12h14',
+  down:'m6 9 6 6 6-6',
+  inbox:'M4 6h16l2 9v5H2v-5zM2 15h6l2 2h4l2-2h6',
+  file:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4',
+  import:'M4 14v6h16v-6M12 3v12m-5-5 5 5 5-5',
+  export:'M4 14v6h16v-6M12 15V3M7 8l5-5 5 5',
+  search:'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2 6 5 5',
+  arrow:'M4 12h16m-5-5 5 5-5 5',
+  close:'M6 6l12 12M18 6 6 18',
+  reply:'M10 5 3 11l7 6v-4c7 0 9 2 11 6 0-8-3-10-11-10Z',
+  ack:'m3 12 5 5L19 6m-7 10 2 2 8-9',
+  tick:'m4 12 5 5L20 6',
+  sample:'M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z',
+  send:'M3 4l18 8-18 8 2-8zM5 12h9',
+  compose:'M13 4H4v16h16v-9M10 14l1-4 8-8 3 3-8 8z',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9c0-4 6-4 6 0 0 2-3 2-3 5m0 3h.01',
+  copy:'M8 8h12v13H8zM4 16V3h12',
+  box:'m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10',
+  disk:'M3 5h18v12H3zM9 21h6m-3-4v4',
+  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 7v6l4 2',
+  chat:'M21 15a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3zM8 9h8m-8 4h5'
+};
+function icon(name){
+  return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
+}
+function avatar(name){
+  const n=info.roles.indexOf(name)%4;
+  const bg=['#bdd7ff','#ffcca9','#c9baff','#a7e5cd'][n];
+  const ink=['#173c9b','#8e3812','#4d3493','#155d53'][n];
+  const face=[
+    '<rect x="7" y="12" width="26" height="19" rx="7"/><path d="M20 13V8" stroke="currentColor" stroke-width="2.6"/><circle cx="20" cy="7" r="2.5"/>',
+    '<path d="M8 7l9 6h6l9-6v17c0 10-24 10-24 0z"/>',
+    '<path d="M5 23Q6 10 20 10t15 13l-5 8-5-2-5 3-5-3-5 2z"/><circle cx="20" cy="8" r="2"/>',
+    '<rect x="8" y="13" width="24" height="18" rx="9"/><path d="M20 16q-10 0-10-9 10 0 10 9 0-11 10-11 0 11-10 11"/>'
+  ][n];
+  return '<svg class="avatar" aria-hidden="true" style="color:'+ink+';background:'+bg+'" viewBox="0 0 40 40"><g fill="currentColor">'+face+'</g><g fill="white"><rect x="14" y="18" width="3.4" height="6" rx="1.7"/><rect x="23" y="18" width="3.4" height="6" rx="1.7"/></g></svg>';
+}
+const letter='<svg class="letter" viewBox="0 0 240 154" aria-hidden="true">'+
+  '<g fill="none" stroke="#8cb3ff" stroke-width="1.5"><path d="M-5 91q39-56 84-11t85 16 83-64" stroke-dasharray="5 5"/><path d="M33 43h12m-6-6v12m140-24h12m-6-6v12M190 119h12m-6-6v12"/></g>'+
+  '<g transform="rotate(-13 118 76)"><rect x="56" y="42" width="123" height="82" rx="9" fill="#1538b6"/><rect x="56" y="35" width="123" height="82" rx="9" fill="#a8caff"/>'+
+  '<path d="M56 110 106 68h23l50 42q0 7-8 7H64q-8 0-8-7" fill="#d8e7ff"/><path d="M56 43q0-8 8-8h107q8 0 8 8l-54 41q-8 6-16 0z" fill="white"/>'+
+  '<path d="M65 108h40m-36-6h19" stroke="#8bb0f9" stroke-width="2"/></g>'+
+  '<g transform="translate(162 94) rotate(12)"><circle r="30" fill="#ffcc49"/><circle r="24" stroke="#9a5b12" fill="none" stroke-dasharray="2 3" stroke-width="1.6"/><path d="m-12 0 8 8L12-9" fill="none" stroke="#233572" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g></svg>';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const pref='LXHuddleMantle.lang';
+let lang='en';
+try{if(localStorage.getItem(pref)==='zh-CN')lang='zh-CN'}catch{}
+const t=(key,args={})=>words[lang][key].replace(/\{(\w+)\}/g,(_,k)=>args[k]);
+const btn=(id,label,svg='',cls='',extra='')=>`<button type="button" id="${id}" class="${cls}" ${extra}>${svg?icon(svg):''}${esc(label)}</button>`;
+const relay=new Relay();
+const drafts=new Map(), targets=new Map();
+const draftKey=id=>[info.id,role,id].join(':');
+const targetKey=()=>draftKey(root);
+let info,role,root,focusId,view='all',query='',dirty=false;
+let current=[],timer;
+function sampleData(){
+  const roles=['Atlas','Pixel','Echo','Sage'];
+  const room=relay.create_room({name:'Coastal Field Guide',roles});
+  let minutes=8*60+10;
+  const packet={format:'LXHuddleMantle/1',room,recipient:roles[0],messages:[]};
+  function note(from,to,subject,text,p=null,ack=false){
+    const id=crypto.randomUUID();
+    const kind=ack?'ack':p?'reply':'question';
+    const at=new Date(Date.UTC(2026,4,18,0,minutes)).toISOString();
+    minutes+=7;
+    const m={id,kind,at,from:roles[from],to:roles[to],room:room.id,subject,text,parent:p?.id||null,root:p?.root||id};
+    packet.messages.push(m);
+    return m;
+  }
+  const print=note(0,2,'Print dimensions','Will the pocket edition fit on a single sheet?');
+  note(2,0,'','Yes. Fold the sheet twice for an A6 booklet.',print);
+  note(1,0,'Map legend','Could we label the two walking routes with distinct line styles?');
+  const tide=note(3,0,'Tide chart sources','Should the chart credit appear below the data or on the last page?');
+  note(0,3,'','Below the chart, next to the observation date.',tide);
+  note(0,1,'Photo credits','Can we use just the photographer’s initials in the index?');
+  const checklist=note(0,3,'Shorebird checklist','Did we include every species in the field notes?');
+  note(3,0,'','All 12 species are in the final list.',checklist);
+  note(2,0,'Captions for the rock pools','Do we want a scale bar in each of the close-ups?');
+  const cover=note(1,0,'Cover illustration','I’ve narrowed the cover down to a lighthouse and a heron. Which one feels more like a field guide?');
+  const decision=note(0,1,'','Let’s go with the heron. Keep the shoreline visible so readers can recognize the habitat.',cover);
+  note(1,0,'','',decision,true);
+  note(1,0,'','The heron is in place. Should I keep the title on one line?',decision);
+  relay.import_packet({room:room.id,role:roles[0],packet});
+  return room;
+}
+const sample=sampleData();
+function notify(label){
+  clearTimeout(timer);
+  $('status').textContent=label;
+  timer=setTimeout(()=>$('status').textContent='',3600);
+}
+function languages(dialog=false){
+  return `<div class="langs">${[['en','English'],['zh-CN','简体中文']].map(([code,name],i)=>
+    btn((dialog?'d':'')+(i?'zh':'en'),name,'','',`data-lang="${code}" lang="${code}" aria-pressed="${lang===code}"`)).join('')}</div>`;
+}
+const stamp=at=>at.slice(11,16);
+function time(m,base=m){
+  return `<time datetime="${m.at}" title="${m.at}">${base.at.slice(0,10)===m.at.slice(0,10)?'':m.at.slice(0,10)+' · '}${stamp(m.at)}</time>`;
+}
+function load(room,as=room.roles[0],thread=null){
+  info=room; role=as; root=thread; view='all';query='';
+  render();
+  $('list').scrollTop=0;
+  $('chain').scrollTop=$('chain').scrollHeight;
+}
+function refresh(){
+  current=relay.inbox({room:info.id,role,view:'all'}).messages;
+}
+function render(){
+  refresh();
+  $('bar').innerHTML=`<span class="local">${icon('disk')}${t('offline')}</span>
+    ${btn('import',t('import'),'import')}${btn('export',t('export'),'export')}
+    ${btn('help','','help','bare',`aria-label="${t('help')}" title="${t('help')}"`)}${languages()}`;
+  const rooms=relay.list_rooms().rooms;
+  $('rail').innerHTML=`<div class="roomRow"><label for="room">${t('room')}</label>${info.id===sample.id?`<span class="demo">${t('sample')}</span>`:`<span title="${info.id}">#${info.id.slice(0,6)}</span>`}</div>
+    <div class="selectWrap"><select id="room" title="${esc(info.name)} · ${info.id}">${rooms.map(r=>`<option value="${r.id}" ${r.id===info.id?'selected':''}>${esc(r.name)}${rooms.filter(o=>o.name===r.name).length>1?' · '+r.id.slice(0,6):''}</option>`).join('')}</select>${icon('down')}</div>
+    ${btn('newRoom',t('newRoom'),'plus','railBtn')}
+    <div class="roleTitle">${t('roles')} <span>${info.roles.length}</span></div>
+    <div class="roles scroll">${info.roles.map((name,i)=>{
+      const n=relay.inbox({room:info.id,role:name,view:'all'}).messages.filter(m=>m.kind==='question').length;
+      return `<button type="button" data-role="${i}" aria-pressed="${name===role}" title="${esc(t('switch',{name}))}">${avatar(name)}<span>${esc(name)}</span><b>${n}</b></button>`;
+    }).join('')}</div>
+    <div class="bottom">${letter}${btn('sample',t('sampleOpen'),'sample','railBtn')}<p>${t('session')}</p></div>`;
+  $('filters').innerHTML=`<div class="heading"><h2>${t('threads')}</h2>${btn('compose',t('compose'),'compose','primary')}</div>
+    <label class="search">${icon('search')}<input type="search" id="search" maxlength="100" value="${esc(query)}" placeholder="${t('search')}" aria-label="${t('search')}"></label>
+    <div class="views">${['all','received','sent'].map(v=>btn(v,t(v),'','',`aria-pressed="${view===v}"`)).join('')}</div>`;
+  renderList();
+}
+function renderList(){
+  const groups=new Map();
+  for(const m of current){
+    if(!groups.has(m.root))groups.set(m.root,[]);
+    groups.get(m.root).push(m);
+  }
+  const shown=[...groups.values()].filter(arr=>arr.some(m=>
+    (view==='all'||(view==='received'?m.to===role:m.from===role)) &&
+    [m.from,m.to,m.subject,m.text].join(' ').toLowerCase().includes(query.trim().toLowerCase())
+  )).sort((a,b)=>b.at(-1).at.localeCompare(a.at(-1).at));
+  if(!shown.some(arr=>arr[0].id===root))root=shown[0]?.[0].id;
+  $('list').innerHTML=shown.map(arr=>{
+    const q=arr[0],last=arr.at(-1),peer=q.to===role?q.from:q.to;
+    const pending=last.to===role&&last.kind!=='ack';
+    return `<button type="button" class="thread" data-root="${q.id}" aria-pressed="${root===q.id}">
+      <span class="threadTop">${avatar(peer)}<strong>${esc(peer)}</strong>${time(last)}</span>
+      <span class="subject">${pending?'<i></i>':''}${esc(q.subject)}</span>
+      <span class="excerpt">${last.kind==='ack'?icon('ack'):last.from===role?icon('reply'):''}${esc(last.text||t('ack'))}</span></button>`;
+  }).join('')||`<p class="hint">${t(current.length?'noBody':'emptyBody')}</p>`;
+  renderThread();
+}
+function renderThread(){
+  const chain=current.filter(m=>m.root===root);
+  const q=chain[0];
+  if(!q){
+    $('topic').innerHTML=$('composer').innerHTML='';
+    $('chain').innerHTML=`<div class="empty">${icon('inbox')}<h2>${t(current.length?'noResults':'empty')}</h2>
+      <p>${t(current.length?'noBody':'emptyBody')}</p>${current.length?'':btn('askFirst',t('compose'),'compose','primary')}</div>`;
+    return;
+  }
+  const peer=q.from===role?q.to:q.from;
+  const incoming=chain.filter(m=>m.kind!=='ack' && m.to===role);
+  focusId=targets.get(targetKey())||incoming.at(-1)?.id;
+  const index=id=>chain.findIndex(m=>m.id===id)+1;
+  $('topic').innerHTML=`<h2>${esc(q.subject)}</h2>
+    <div class="meta">${icon('chat')}${t(chain.length===1?'viaOne':'via',{n:chain.length})}<span>·</span>${q.at.slice(0,10)} <span>·</span> UTC</div>`;
+  $('chain').innerHTML=chain.map((m,i)=>{
+    const ack=m.kind==='ack',received=m.to===role;
+    const confirmed=chain.some(x=>x.kind==='ack' && x.parent===m.id);
+    const reference=`<button type="button" class="ref" data-ref="${m.parent}" title="${t('go',{n:index(m.parent)})}">${esc(t(ack?'confirmed':'parent',{n:index(m.parent)}))}</button>`;
+    return `<article id="m-${m.id}" class="${ack?'receipt':'note'}" tabindex="-1">
+      ${ack?`<span class="seal">${icon('ack')}</span>`:avatar(m.from)}
+      <div><div class="line"><strong>${esc(m.from)}</strong>
+        ${m.parent?reference:`<span class="tag">${t('question')}</span>`}${time(m,q)}</div>
+        ${ack?'':`<p>${esc(m.text)}</p>`}
+        ${!ack&&received?`<div class="actions">
+          <button type="button" class="pick" data-reply="${m.id}">${icon('reply')}${t('reply')}</button>
+          ${confirmed?'':`<button type="button" class="ack" data-ack="${m.id}">${icon('ack')}${t('acknowledge')}</button>`}</div>`:''}
+      </div></article>`;
+  }).join('');
+  $('composer').innerHTML=focusId?`<div class="composerBox"><label for="answer">${icon('reply')}${esc(t('replyTo',{name:peer}))} · #${index(focusId)}</label>
+    <textarea id="answer" maxlength="4000" rows="2" placeholder="${t('write')}"></textarea>
+    <div class="sendRow"><span>${t('enter')}</span>${btn('send',t('send'),'send','primary')}</div></div>`:
+    `<div class="waiting"><span>${esc(t('noAnswer',{name:peer}))}</span>${btn('switch',t('switch',{name:peer}),'arrow')}</div>`;
+  if(focusId)$('answer').value=drafts.get(draftKey(focusId))||'';
+}
+function post(kind,parent){
+  const args={room:info.id,from:role,parent};
+  if(kind==='reply')args.text=$('answer').value;
+  relay[kind](args);
+  dirty=true;
+  if(kind==='reply'){drafts.delete(draftKey(parent));targets.delete(targetKey())}
+  load(info,role,root);
+  notify(t(kind==='reply'?'sentOk':'acked'));
+}
+
+const dialog=document.querySelector('dialog');
+let mode,packet,reading=false;
+const label=(id,key,control)=>`<label for="${id}">${t(key)}</label>${control}`;
+const input=(id,key,max)=>label(id,key,`<input id="${id}" maxlength="${max}" autocomplete="off">`);
+const select=(id,items,selected)=>`<select id="${id}">${items.map(([v,l])=>`<option value="${esc(v)}" ${v===selected?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
+const roleList=roles=>roles.map(r=>[r,r]);
+function openPanel(kind,restore=false){
+  $('status').textContent='';
+  mode=kind;
+  let title=kind,body='',ok='',tail='';
+  const others=info.roles.filter(r=>r!==role);
+  if(kind==='newRoom'){
+    body=input('roomName','roomName',60)+input('roles','rolesIn',310)+`<p>${t('roleHelp')}</p>`;
+    ok='create';
+  }else if(kind==='compose'){
+    body=`<p>${esc(t('as',{name:role}))}</p>`+label('to','to',select('to',roleList(others)))+input('subject','subject',96)+
+      label('question','body','<textarea id="question" maxlength="4000" rows="4"></textarea>')+`<p>${t('newHint')}</p>`;
+    ok='ask';
+  }else if(kind==='help'){
+    body=['how1','how2','how3'].map(k=>`<h3>${t(k)}</h3><p>${t(k+'b')}</p>`).join('')+`<p class="info">${t('caution')} ${t('remember')}</p>`;
+  }else if(kind==='export'){
+    title='exportPacket';
+    const last=current.filter(m=>m.root===root).at(-1);
+    body=`<div class="parcel">${letter}<div><strong>${esc(info.name)}</strong><span id="summary"></span></div></div>`+
+      label('scope','scope','<select id="scope"></select>')+
+      label('target','target',select('target',roleList(info.roles),last?.to||role))+
+      `<p>${t('plain')}</p><details><summary>${t('preview')}</summary><textarea readonly aria-label="JSON" id="json" rows="4"></textarea></details>`;
+    tail=btn('copy',t('copy'),'copy')+btn('download',t('download'),'import','primary');
+  }else if(kind==='import'){
+    title='importPacket';
+    body=`<input hidden type="file" id="packetFile" accept=".json,application/json">${btn('file',t('file'),'file','file')}
+      ${label('payload','paste','<textarea id="payload" rows="7" spellcheck="false"></textarea>')}`;
+    tail=btn('inspect',t('inspect'),'arrow','primary');
+  }else if(kind==='review'){
+    title='importPacket';
+    const r=packet.room;
+    body=`<div class="info"><strong>${esc(r.name)}</strong><p>ID · ${esc(r.id)}</p>${esc(t('incoming',{name:packet.recipient}))} · ${t(packet.messages.length===1?'viaOne':'via',{n:packet.messages.length})}</div>
+      ${label('expected','expect',select('expected',[['',t('choose')],...roleList(r.roles)]))}
+      <p>${t('verify')}</p>`;
+    tail=btn('back',t('edit'));ok='merge';
+  }
+  const previous=restore?[...dialog.querySelectorAll('textarea,input:not([type="file"]),select')].map(e=>[e.id,e.value]):[];
+  $('fault').textContent='';
+  $('panel').innerHTML=`<div class="dialogHeading">${languages(true)}${btn('close','','close','bare',`aria-label="${t('close')}"`)}</div>
+    <h2 id="dialogTitle">${t(title)}</h2>${body}
+    <div class="footer">${tail || (ok?btn('cancel',t('cancel')):'')}${ok?btn('confirm',t(ok),'','primary'):''}</div>`;
+  for(const [id,v] of previous)if($(id))$(id).value=v;
+  if(mode==='export')updatePacket(previous.find(([id])=>id==='scope')?.[1]);
+  if(!dialog.open)dialog.showModal();
+  if(kind==='help')$('close').focus();
+  const first=dialog.querySelector('input:not([hidden]),select,#file');
+  if(first)first.focus();
+}
+function updatePacket(scope){
+  const scoped=current.find(m=>m.id===root);
+  $('scope').innerHTML=(scoped?`<option value="one">${t('one')}</option>`:'')+`<option value="every">${t('every')}</option>`;
+  if(scope==='every')$('scope').value=scope;
+  // Changing recipient must never widen a single-thread export.
+  const single=$('scope').value==='one';
+  for(const item of $('target').options)item.disabled=single && !member(scoped,item.value);
+  if(single && !member(scoped,$('target').value))$('target').value=role;
+  const args={room:info.id,role:$('target').value};
+  if($('scope').value==='one')args.root=root;
+  const data=relay.export_packet(args);
+  $('json').value=JSON.stringify(data);
+  const n=data.messages.length,k=new Set(data.messages.map(m=>m.root)).size;
+  $('summary').textContent=t(n===1?'summaryOne':k===1?'summarySingle':'summary',{n,k});
+}
+function inspect(){
+  const text=$('payload').value;
+  if(new TextEncoder().encode(text).length>1048576)throw new Error('readError');
+  try{packet=JSON.parse(text)}catch{throw new Error('readError')}
+  if(!packet?.room || !Array.isArray(packet.messages))throw new Error('format');
+  // Preview against an isolated relay. The user confirms the intended recipient separately.
+  new Relay().import_packet({room:packet.room.id,role:packet.recipient,packet});
+  openPanel('review');
+}
+function confirm(){
+  if(mode==='newRoom'){
+    const roles=$('roles').value.split(/[,，]/).map(r=>r.trim());
+    const data=relay.create_room({name:$('roomName').value,roles});
+    dirty=true;load(data);
+  }else if(mode==='compose'){
+    const q=relay.send_question({room:info.id,from:role,to:$('to').value,subject:$('subject').value,text:$('question').value});
+    dirty=true;load(info,role,q.id);notify(t('sentOk'));
+  }else if(mode==='review'){
+    const result=relay.import_packet({room:packet.room.id,role:$('expected').value,packet});
+    const last=packet.messages.at(-1);
+    dirty=true;load(packet.room,result.role,last?.root);
+    notify(t('merged',{n:result.added,d:result.duplicates}));
+  }
+  dialog.close();
+}
+function translate(code){
+  const positions=['chain','list','rail'].map(id=>[id,$(id).scrollTop]);
+  lang=code;
+  document.documentElement.lang=lang;
+  $('status').textContent='';
+  try{localStorage.setItem(pref,lang)}catch{notify(t('storage'))}
+  render();
+  for(const [id,v] of positions)$(id).scrollTop=v;
+  if(dialog.open)openPanel(mode,true);
+  else $(lang==='en'?'en':'zh').focus();
+}
+function fail(error){
+  const message=error.message==='readError'?t('readError'):explain(error.message,lang);
+  if(dialog.open)$('fault').textContent=message;
+  else notify(message);
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');
+  if(!b||reading)return;
+  const d=b.dataset;
+  try{
+    if(d.lang)return translate(d.lang);
+    if(d.role)return load(info,info.roles[Number(d.role)],root);
+    if(d.root){
+      root=d.root;renderList();$('chain').scrollTop=$('chain').scrollHeight;
+      document.querySelector('[data-root="'+root+'"]').focus({preventScroll:true});
+      return;
+    }
+    if(d.ref)return $('m-'+d.ref).focus();
+    if(d.reply){
+      targets.set(targetKey(),d.reply);renderThread();$('answer').focus();return;
+    }
+    if(d.ack)return post('acknowledge',d.ack);
+    switch(b.id){
+      case 'send':post('reply',focusId);break;
+      case 'sample':load(sample);break;
+      case 'switch':load(info,current.find(m=>m.root===root).to,root);break;
+      case 'sent':case 'received':case 'all':view=b.id;render();$(view).focus();break;
+      case 'close':case 'cancel':dialog.close();break;
+      case 'askFirst':openPanel('compose');break;
+      case 'help':case 'compose':case 'newRoom':case 'export':case 'import':openPanel(b.id);break;
+      case 'file':$('packetFile').click();break;
+      case 'inspect':inspect();break;
+      case 'back':openPanel('import');$('payload').value=JSON.stringify(packet);break;
+      case 'confirm':confirm();break;
+      case 'copy':
+        try{await navigator.clipboard.writeText($('json').value);$('fault').textContent=t('copied')}
+        catch{dialog.querySelector('details').open=true;$('json').select();$('fault').textContent=t('manual')}
+        break;
+      case 'download':{
+        const a=document.createElement('a');
+        const href=URL.createObjectURL(new Blob([$('json').value],{type:'application/json'}));
+        a.href=href;
+        a.download='LXHuddleMantle-'+info.id.slice(0,8)+'-'+$('target').value+'.json';
+        a.click();setTimeout(()=>URL.revokeObjectURL(href),30000);dialog.close();notify(t('saved'));break;
+      }
+    }
+  }catch(error){fail(error)}
+});
+document.addEventListener('change',async e=>{
+  const x=e.target;
+  try{
+    if(x.id==='room')load(relay.list_rooms().rooms.find(r=>r.id===x.value));
+    if(x.id==='target'||x.id==='scope')updatePacket($('scope').value);
+    if(x.id==='packetFile'&&x.files.length){
+      const f=x.files[0];x.value='';
+      if(f.size>1048576)throw new Error('readError');
+      reading=true;$('fault').textContent=t('reading');dialog.setAttribute('aria-busy','true');
+      try{
+        const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+        $('payload').value=text;
+      }catch{throw new Error('readError')}
+      finally{reading=false;dialog.removeAttribute('aria-busy')}
+      inspect();
+    }
+  }catch(error){fail(error)}
+});
+dialog.addEventListener('cancel',e=>{if(reading)e.preventDefault()});
+document.addEventListener('input',e=>{
+  if(e.target.id==='search'){query=e.target.value;renderList()}
+  if(e.target.id==='answer')drafts.set(draftKey(focusId),e.target.value);
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.id==='answer' && (e.ctrlKey||e.metaKey) && e.key==='Enter'&&!e.isComposing){
+    e.preventDefault();$('send').click();
+  }
+});
+window.addEventListener('beforeunload',e=>{
+  if(dirty||[...drafts.values()].some(Boolean)||(dialog.open && dialog.querySelector('input:not([hidden]),textarea:not([readonly])')?.value)){
+    e.preventDefault();e.returnValue=true;
+  }
+});
+document.documentElement.lang=lang;
+load(sample);
+})();
+</script>
+</body>
+</html>

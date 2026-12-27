@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LXShadeBirch</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyNiIgZmlsbD0iIzI5MzMzNiIvPjxwYXRoIGQ9Ik0yMiAyM0g3NkwxMDYgNTNIMjJaIiBmaWxsPSIjZjRlOWQ2Ii8+PHBhdGggZD0iTTc2IDIzVjUzSDEwNloiIGZpbGw9IiNmMDhiNTEiLz48cGF0aCBkPSJNMjIgNjlIMTA2TTIyIDk0SDc3IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMDhiNTEiIHN0cm9rZS13aWR0aD0iMTIiLz48L3N2Zz4K">
+<style>*{box-sizing:border-box}
+:root{--ink:#253235;--sub:#516064;--line:#c5c9c4;--copper:#98421e;--paper:#f7f6f1;--serif:Georgia,"Songti SC",SimSun,serif;--body:"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 var(--body);font-variant-numeric:tabular-nums}
+::selection{background:#f9d7bf;color:#202e30}
+.wrap{max-width:1290px;width:90%;margin:auto}
+header{background:var(--ink);color:#fcfbf6;border-bottom:3px solid #cf7744}
+.bar,.heading,.tools,.inputtools,.measure,.brand,nav,.languages,.actions,.privacy,button,.summary,.detailText,li{display:flex;align-items:center;gap:12px}
+.bar,.heading,.tools,.inputtools,.summary,.detailText{justify-content:space-between}
+.bar{min-height:72px}
+.brand{font-weight:650;font-size:21px;letter-spacing:-.5px;gap:8px}
+nav{gap:26px}.languages{gap:0;padding:3px;background:#172225;border-radius:7px}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid transparent;justify-content:center;font-size:14px;font-weight:600;line-height:1.35;min-height:36px;padding:6px 10px;border-radius:5px;gap:8px;background:transparent;transition:background-color .14s}
+button:hover{background:#e6e7e1}
+button:disabled{opacity:.53;cursor:default}
+nav button:hover{background:#3e5154}.languages button{transition:none}.languages button[aria-pressed=true]{color:var(--ink);background:#fcfaf4}
+:focus-visible{outline:3px solid #00719d;outline-offset:3px}header :focus-visible{outline-color:#ffbf90}
+i,svg{display:block;width:18px;height:18px;flex:none}
+.heading{padding:31px 0 28px;align-items:center}
+h1,h2,p{margin:0}
+h1{font:600 clamp(36px,3.1vw,48px)/1.15 var(--serif);letter-spacing:-1.3px}
+h2{font:600 21px/1.35 var(--serif)}
+:lang(zh-CN) h1,:lang(zh-CN) h2{letter-spacing:0}
+.heading p,.hint,#status,.privacy p,dialog p{color:var(--sub)}
+.heading p{margin-top:8px}
+.ink,.copper{background:var(--ink);color:white;padding:12px 19px;font-size:15px}
+.ink:hover{background:#3a4d50}
+.copper{background:var(--copper)}.copper:hover{background:#763115}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(328px,32%);gap:clamp(26px,3.5vw,56px);border-top:2px solid var(--ink);padding-bottom:30px}
+.tools{min-height:68px;flex-wrap:wrap;gap:6px}
+.tools button,.inputtools button{padding:6px 7px}
+.actions{gap:5px;flex-wrap:wrap}
+#collection{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#collection span{color:var(--sub);font:500 14px var(--body)}
+#sample,.toggle{color:var(--copper)}
+#sample:hover,.toggle:hover{background:#f6e5d8}
+#source{background:#fffefa;display:block;width:100%;resize:vertical;border:1px solid #9fa8a6;border-radius:6px;min-height:160px;height:270px;padding:12px 14px;line-height:1.62;font-size:15px;caret-color:var(--copper);scrollbar-color:#8d9b97 #f4f3ee}
+#source::placeholder{color:#5b686b}
+.hint{font-size:15px;margin-bottom:13px}
+.inputtools{margin:4px 0 10px}
+#build{width:100%}
+#status{font-size:14px;margin:10px 0 18px}
+#status.error{color:#992c1a;font-weight:600}
+.privacy{padding:19px 0 0;border-top:1px solid var(--line);align-items:flex-start;font-size:14px}
+.privacy i{margin-top:2px}
+.privacy p{margin-top:5px}
+.entry{border-top:1px solid var(--line);position:relative}
+.entry:first-child{border-top-color:#85928e}
+.summary{min-height:65px;padding:10px 0}
+.number{color:#74655a;font:14px Consolas,monospace;min-width:24px}
+.summary strong{font-size:16px;line-height:1.35;flex:1;overflow-wrap:anywhere}
+.domain{color:var(--sub);font-size:14px;overflow-wrap:anywhere;max-width:30%}
+.toggle{padding:7px 10px;min-width:96px;flex:none;border:1px solid #cdb4a1}
+.toggle svg{width:15px;height:15px}
+.entry.open{border-top:2px solid #b35b2d;background:#fffefa}
+.open .summary{padding:13px 14px}
+.open .summary strong{font:600 22px/1.2 var(--serif)}
+.detail{width:100%;padding:0 0 14px}
+.detail img{width:100%;height:clamp(145px,12vw,182px);object-fit:cover;display:block}
+.detailText{flex-wrap:wrap;padding:12px 16px 0;gap:6px}
+.detailText p,.detailText a{font-size:15px;overflow-wrap:anywhere}
+.detailText a{color:var(--copper);text-underline-offset:3px}
+.entry:not(.open) .detail{position:absolute;visibility:hidden;pointer-events:none;top:0;left:0}
+.entry:not(.open){overflow:clip}
+.toggle:focus-visible{outline-offset:0}
+.measure{border-top:2px solid var(--ink);padding:15px 0;color:var(--sub);font-size:14px;flex-wrap:wrap}
+#ruler{width:112px;height:9px;background:#d9ded9}
+#ruler span{height:100%;display:block;background:#a34e24}
+.empty{border-block:1px solid var(--line);padding:80px 20px;text-align:center;color:var(--sub)}
+dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-top:3px solid var(--copper);border-radius:8px;padding:30px;width:min(540px,90%);overflow-wrap:anywhere}
+dialog::backdrop{background:#15222588}
+dialog h2{font-size:26px;margin-bottom:12px}
+dialog p{font-size:15px}dialog form,dialog .actions{display:flex;justify-content:end;margin-top:22px}
+ol{padding:0;margin:0}li{padding:16px 0;align-items:start;border-bottom:1px solid var(--line)}li:last-child{border:0}
+li i,li svg{width:25px;height:25px;color:var(--copper)}
+@media(max-width:1120px){.wrap{width:93%}.summary{gap:8px;flex-wrap:wrap}.summary strong{min-width:40%}.tools{padding:9px 0}.domain{max-width:25%}.open .summary strong{font-size:19px}.heading p{max-width:56ch}}
+@media(max-width:900px){.bar,.heading,nav{flex-wrap:wrap;gap:10px}.bar{padding:12px 0}.workspace{display:flex;flex-direction:column;gap:12px}.heading{padding:22px 0}aside{border-top:1px solid var(--ink)}.heading p{font-size:15px}.tools{min-height:54px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+PHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyNiIgZmlsbD0iIzI5MzMzNiIvPjxwYXRoIGQ9Ik0yMiAyM0g3NkwxMDYgNTNIMjJaIiBmaWxsPSIjZjRlOWQ2Ii8+PHBhdGggZD0iTTc2IDIzVjUzSDEwNloiIGZpbGw9IiNmMDhiNTEiLz48cGF0aCBkPSJNMjIgNjlIMTA2TTIyIDk0SDc3IiBmaWxsPSJub25lIiBzdHJva2U9IiNmMDhiNTEiIHN0cm9rZS13aWR0aD0iMTIiLz48L3N2Zz4K" width="38" height="38">LXShadeBirch</div>
+  <nav><button id="guide"><i data-icon="plug"></i><span data-key="guide"></span></button>
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><h1 data-key="heading"></h1><p data-key="tagline"></p></div>
+    <button id="save" class="ink"><i data-icon="download"></i><span data-key="save"></span></button>
+  </div>
+  <div class="workspace">
+    <section class="reading" aria-labelledby="collection">
+      <div class="tools">
+        <h2 id="collection"></h2>
+        <div class="actions"><button id="fold"><i data-icon="fold"></i><span data-key="fold"></span></button><button id="expand"><i data-icon="expand"></i><span data-key="expand"></span></button></div>
+      </div>
+      <div id="index"></div>
+      <div class="measure"><div id="ruler"><span></span></div><span id="height"></span></div>
+    </section>
+    <aside aria-labelledby="inputTitle">
+      <div class="tools">
+        <h2 id="inputTitle"><label for="source" data-key="source"></label></h2>
+        <button id="sample"><i data-icon="sample"></i><span data-key="sample"></span></button>
+      </div>
+      <p class="hint" id="format" data-key="format"></p>
+      <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="format"></textarea>
+      <div class="inputtools">
+        <input type="file" id="file" accept=".md,.txt,.tsv,text/plain,text/markdown" hidden>
+        <button id="open"><i data-icon="folder"></i><span data-key="open"></span></button>
+        <button id="clear"><i data-icon="trash"></i><span data-key="clear"></span></button>
+      </div>
+      <button id="build" class="copper"><span data-key="build"></span><i data-icon="arrow"></i></button>
+      <p id="status" role="status"></p>
+      <div class="privacy"><i data-icon="lock"></i><div><strong data-key="privacy"></strong><p data-key="safe"></p><p id="limited"></p></div></div>
+    </aside>
+  </div>
+</main>
+<dialog id="help" aria-labelledby="helpTitle">
+  <h2 id="helpTitle" data-key="guide"></h2>
+  <ol>
+    <li><i data-icon="folder"></i><div><strong data-key="unzip"></strong><p>LXShadeBirch-Extension.zip</p></div></li>
+    <li><i data-icon="plug"></i><div><strong data-key="manage"></strong><p>chrome://extensions &nbsp; / &nbsp; edge://extensions</p><p data-key="load"></p></div></li>
+    <li><i data-icon="fold"></i><div><strong data-key="click"></strong><p data-key="use"></p></div></li>
+  </ol>
+  <p data-key="limit"></p><form method="dialog"><button class="ink" data-key="close"></button></form>
+</dialog>
+<dialog id="protect" aria-labelledby="replaceTitle">
+  <h2 id="replaceTitle" data-key="replace"></h2><p data-key="warning"></p>
+  <div class="actions"><button id="cancel" data-key="cancel"></button><button id="confirm" class="copper" data-key="confirm"></button></div>
+</dialog>
+<script>(() => {
+  'use strict';
+  function ref(raw, name) {
+    if (typeof raw !== 'string' || raw.length > 4096 || !/^https?:\/\/[^/]/i.test(raw) ||
+        /[\s\\\u0000-\u001f<>"]/.test(raw) || typeof name !== 'string') return null;
+    let url;
+    try { url = new URL(raw); } catch { return null; }
+    if (url.username || url.password) return null;
+    url.search = '';
+    url.hash = '';
+    const title = name.split(/[?#]/)[0].replace(/[\u202a-\u202e\u2066-\u2069]/g,'')
+      .replace(/\s+/g,' ').trim();
+    if (!title || title.length > 280) return null;
+    return {title, host:url.hostname, url:url.href};
+  }
+
+  function parse(source) {
+    if (typeof source !== 'string' || source.length > 200000) throw new RangeError();
+    const items = [];
+    let skipped = 0;
+    for (const raw of source.split(/\r\n?|\n/)) {
+      const line = raw.trim();
+      if (!line) continue;
+      let item;
+      if (line.length <= 4500 && (line.match(/https?:\/\//ig) || []).length === 1) {
+        const md = line.match(/^\[([^\]]+)\]\((https?:\/\/\S+)\)$/i);
+        if (md) item = ref(md[2],md[1]);
+        else {
+          const m = /\bhttps?:\/\/[^\s|]+/i.exec(line);
+          if (m) {
+            const left = line.slice(0,m.index).replace(/[\s|]+$/g,'');
+            const right = line.slice(m.index+m[0].length).replace(/^[\s|]+/,'');
+            if (!(left && right)) {
+              item = ref(m[0], left || right || 'link');
+              if (item && !left && !right) item.title = item.host;
+            }
+          }
+        }
+      }
+      if (item) items.push(item);
+      else skipped++;
+      if (items.length > 500) throw new RangeError();
+    }
+    return {items, skipped};
+  }
+
+  const api = {
+    ref, parse,
+    draft:items => items.map(i => i.title + '\t' + i.url + '\n').join(''),
+    language:value => value === 'zh-CN' ? value : 'en'
+  };
+  if (typeof module !== 'undefined') module.exports = api;
+  else globalThis.LXBirch = api;
+})();
+
+(() => {
+  'use strict';
+  const labels={"en":{"guide":"Extension setup","heading":"Link previews","tagline":"Fold large previews into a reading list. Expand any entry to see its details.","save":"Save list (.txt)","fold":"Fold all","expand":"Expand all","source":"Source text","sample":"Load sample","format":"One title and HTTP(S) link per line, or Markdown.","placeholder":"Title https://example.org/page","open":"Open file","clear":"Clear","build":"Build list","privacy":"Offline workspace","safe":"Only your language choice is remembered. Links in the list and downloads omit queries and fragments, so destinations may change.","limited":"Language is temporary while storage is unavailable.","unzip":"Extract the extension ZIP and keep its folder.","manage":"Open your browser’s extensions page.","load":"Turn on Developer mode. Choose Load unpacked and select the folder containing manifest.json.","click":"Click LXShadeBirch on a website.","use":"Check the matches. Fold individual cards, a site or all previews. Expand a row for its original link or restore all to exit.","limit":"The extension only recognizes some large, explicitly marked link cards. It cannot prevent loading or filter sensitive content. This offline desk does not control other tabs.","close":"Got it","replace":"Replace the current text?","warning":"This will discard the current source and list. Cancel to keep editing or save a copy first.","cancel":"Cancel","confirm":"Discard and continue","sampleName":"Sample edition","listName":"Reading list","n":"{n} links","one":"1 link","show":"Expand","hide":"Fold","height":"Card height   {a} → {b} px   ·   {c}% shorter","full":"Card height   {a} px   ·   All expanded","example":"Fictional sample. Paste your own links to replace it.","empty":"Paste links or load the sample to start.","update":"Text changed. Build the list to update it.","done":"Ready to save. Each line includes a title and link.","skipped":"Skipped {n} invalid lines. Check the source before saving.","invalid":"No usable links. Try a title followed by an HTTP or HTTPS URL.","max":"Use up to 200,000 characters, 500 links and 1 MB per file.","read":"Use a UTF-8 text file (.txt, .md or .tsv).","wait":"Reading local text…","saved":"Download requested. Check your browser’s downloads.","sample1":"Across the northern divide","sample2":"A guide to the timberline","sample3":"Where the meltwater goes","sample4":"The changing shape of a river","sample5":"Night skies above the valley","desc1":"A ridge walk through pine forests and glacial valleys.","desc2":"How altitude and exposure shape the last stands of pine.","desc3":"Tracing seasonal streams from snowfields to the valley floor.","desc4":"Reading bends, bars and old channels on a floodplain.","desc5":"A notebook of autumn constellations from a remote pass."},"zh-CN":{"guide":"安装扩展","heading":"链接预览折叠","tagline":"将大块预览折叠为简明清单，随时展开单条查看详情。","save":"保存清单 (.txt)","fold":"全部折叠","expand":"全部展开","source":"原始文本","sample":"载入示例","format":"每行粘贴一个标题和 HTTP(S) 链接，也支持 Markdown 链接。","placeholder":"标题 https://example.org/page","open":"打开文件","clear":"清空","build":"生成清单","privacy":"离线工作区","safe":"只记住你选择的语言。清单和下载文件中的链接会移除查询参数与片段，可能改变访问结果。","limited":"存储不可用，当前语言仅本次有效。","unzip":"解压扩展压缩包，保留解压后的文件夹。","manage":"打开浏览器扩展管理页。","load":"打开“开发者模式”，点击“加载解压缩的扩展”或“加载已解压的扩展程序”，选择包含 manifest.json 的文件夹。","click":"在普通网页点击 LXShadeBirch。","use":"核对命中结果后，按单卡、目标站点或全部折叠。展开紧凑行可访问原链接，全部还原即可退出。","limit":"扩展仅识别带明确标记的部分大型链接预览卡，不能阻止加载或过滤敏感内容。此离线工作区无法控制其他标签页。","close":"知道了","replace":"替换当前文本？","warning":"当前原文和清单将被替换。可以取消后继续编辑或先保存副本。","cancel":"取消","confirm":"放弃并继续","sampleName":"示例清单","listName":"阅读清单","n":"{n} 条链接","one":"1 条链接","show":"展开","hide":"折叠","height":"卡片总高   {a} → {b} 像素   ·   减少 {c}%","full":"卡片总高   {a} 像素   ·   已全部展开","example":"以上为虚构示例。粘贴自己的链接即可替换。","empty":"粘贴链接或载入示例即可开始。","update":"原文已更改，请重新生成清单。","done":"可以保存了。每行包含一个标题和链接。","skipped":"已跳过 {n} 行无效内容，请核对原文后保存。","invalid":"没有可用链接。请在标题后添加 HTTP 或 HTTPS 网址。","max":"每次最多 200,000 个字符、500 条链接，文件不超过 1 MB。","read":"请选择 UTF-8 文本文件（.txt、.md 或 .tsv）。","wait":"正在读取本地文本…","saved":"已请求下载，请查看浏览器下载记录。","sample1":"翻越北方分水岭","sample2":"林线观察手册","sample3":"融水流向何方","sample4":"河流形态的变迁","sample5":"山谷上空的夜色","desc1":"沿山脊穿过松林与冰川谷地。","desc2":"海拔和坡向如何影响山顶附近的松林。","desc3":"追踪季节性溪流从雪原到谷底的路径。","desc4":"从漫滩辨认河曲、沙洲和古河道。","desc5":"记录偏远山口秋夜可见的星座。"}};
+  const key='LXShadeBirch.language', $=id=>document.getElementById(id);
+  const icons={
+    plug:'M5 4h5a3 3 0 1 1 6 0h4v6a3 3 0 1 0 0 6v5h-6a3 3 0 1 0-6 0H4v-6a3 3 0 1 0 0-6V4Z',
+    download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    arrow:'M4 12h16m-6-6 6 6-6 6',fold:'m7 3 5 5 5-5M4 12h16m-13 9 5-5 5 5',
+    expand:'m7 8 5-5 5 5M4 12h16m-13 4 5 5 5-5', up:'m5 15 7-7 7 7',down:'m5 9 7 7 7-7',
+    sample:'M4 3h16v18H4zM8 8h8M8 12h8M8 16h5',trash:'M4 6h16M9 6V3h6v3M6 7l1 14h10l1-14M10 10v7m4-7v7',
+    folder:'M3 6V4h7l2 3h9v13H3V6ZM3 10h18',lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3'
+  };
+  function icon(id){
+    const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'), p=document.createElementNS(ns,'path');
+    for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linejoin':'round','stroke-linecap':'round','aria-hidden':'true'}))svg.setAttribute(k,v);
+    p.setAttribute('d',icons[id]);svg.append(p);return svg;
+  }
+  for(const i of document.querySelectorAll('i[data-icon]'))i.append(icon(i.dataset.icon));
+  const source=$('source');
+  const paths=['ridge.example/divide','ridge.example/pines','delta.example/water','maps.example/river','dusk.example/stars'];
+  let lang='en', t, limited=false, items=[], active=new Set(), sample=false, dirty=false;
+  let skipped=0, state='empty', pending, busy=false;
+  function status(code){
+    state=code;
+    $('status').classList.toggle('error',['max','read','invalid','skipped'].includes(code));
+    $('status').textContent=t[code].replace('{n}',skipped);
+    $('limited').textContent=limited?t.limited:'';
+  }
+  function node(tag,text,cls){
+    const el=document.createElement(tag);
+    if(text)el.textContent=text;
+    if(cls)el.className=cls;
+    return el;
+  }
+  function draw(){
+    $('collection').replaceChildren(document.createTextNode(sample?t.sampleName:t.listName),
+      node('span',items.length===1?t.one:t.n.replace('{n}',items.length)));
+    const target=$('index');
+    target.replaceChildren();
+    $('fold').disabled=$('expand').disabled=$('save').disabled=!items.length||busy;
+    if(!items.length)target.append(node('p',state==='update'?t.update:t.empty,'empty'));
+    items.forEach((item,i)=>{
+      const entry=node('div','','entry'), summary=node('div','','summary'), toggle=node('button','','toggle');
+      const title=node('strong',item.title);title.dir='auto';
+      summary.append(node('span',String(i+1).padStart(2,'0'),'number'),title,node('span',item.host,'domain'),toggle);
+      const detail=node('div','','detail'), content=node('div','','detailText');
+      if(sample){
+        if(!i){
+          const picture=node('img');picture.alt='';picture.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDM0MCIgd2lkdGg9IjEyMDAiIGhlaWdodD0iMzQwIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0ic2t5IiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmNWQ3YTciLz48c3RvcCBvZmZzZXQ9Ii44IiBzdG9wLWNvbG9yPSIjZmZlY2QwIi8+PC9saW5lYXJHcmFkaWVudD4KPHBhdGggaWQ9InBpbmUiIGQ9Ik0wLTUwIC03LTI4IC00LTI5IC0xMS0xNSAtNi0xNyAtMTQgMCAxMyAwIDYtMTcgMTEtMTUgNC0yOSA3LTI4WiIvPgo8L2RlZnM+CjxwYXRoIGZpbGw9InVybCgjc2t5KSIgZD0iTTAgMEgxMjAwVjM0MEgwWiIvPgo8Y2lyY2xlIGN4PSI4MzgiIGN5PSIxMDQiIHI9IjY2IiBmaWxsPSIjZTQ2YTM4Ii8+CjxwYXRoIGZpbGw9IiNmZmYzY2YiIGQ9Ik0wIDc0UTE1MCA2MyAzMDAgNzVMOTAgNzhaTTYzNCA5MVE3MzAgODIgODU0IDkwWk04MDcgMTE0UTk1MCAxMDQgMTExMSAxMTFaTTE1NCAyNFEyNjAgMTUgNDA1IDIzWiIvPgo8cGF0aCBmaWxsPSIjY2I5NzcxIiBkPSJNMCAxNTUgMTE1IDEyNCAxNzggMTI2IDI5MSA4NSAzNTkgMTE5IDQ2MyA4MyA1NzIgMTIwIDYyNyAxMjkgNzA3IDExMSA3NzggMTQzIDgzMyAxMzggODg1IDE1NiA5OTQgMTA0IDExMzAgMTM3IDEyMDAgOTdWMzQwSDBaIi8+CjxwYXRoIGZpbGw9IiM4MjdlNzIiIGQ9Ik0wIDk1IDc2IDEwNyAxNDMgMTMxIDI4MyA1MyAzNDEgODMgNDEyIDMyIDU0OCAxMjEgNjA3IDE0NyA2NjUgMTY2IDgxMSAxNzYgOTQ0IDE1MSA5OTkgMTMyIDExMDQgNzEgMTIwMCAxMzRWMzQwSDBaIi8+CjxwYXRoIGZpbGw9IiNmZmVkY2MiIGQ9Ik0yMTMgOTMgMjgzIDUzIDM0MSA4MyA0MTIgMzIgNTA0IDkyIDQzMSA2NCA0NDYgODIgNDA3IDU0IDM2NSA5NyAzODAgNzAgMzMzIDEwMyAyODIgNjggMjkyIDgxIDI3MCA3M1pNMTA0NCAxMDYgMTEwNCA3MSAxMTcyIDExNiAxMTAwIDg2IDEwNzIgMTEwIDEwODIgODlaIi8+CjxwYXRoIGZpbGw9IiM1NDY0NjAiIGQ9Ik0wIDEzOSAxMDMgMTIyIDIxOSAxNjYgMzIyIDE0MiAzOTggMTAyIDUwMiAxMzMgNTg1IDE2NiA3ODEgMjA4IDkwOCAxNzAgMTAxNyAxNTQgMTE0NCAxMDcgMTIwMCAxMDhWMzQwSDBaIi8+CjxwYXRoIGZpbGw9IiMzNDRmNTAiIGQ9Ik0wIDEyNFExMjggMTM5IDIzNyAxOTJMMzc1IDE2MCA1MTQgMTg5IDYwNyAyMTQgOTM4IDIxNyAxMjAwIDEzMlYzNDBIMFoiLz4KPHBhdGggZmlsbD0iI2Q5YWY4MCIgZD0iTTAgMjMwIDUxOCAyMTYgMTA0OCAyMTMgMTIwMCAzMjFIMFoiLz4KPHBhdGggZmlsbD0iI2ZmZTRhYyIgZD0iTTU2OCAyMThIOTM4TDg0MSAyMjNINzM3TDgwNiAyMzAgNjI3IDIzNSA3NTAgMjQxIDYwNiAyNDcgNzk4IDI1MiA2OTAgMjU3IDc1MCAyNzUgNDQ3IDI2NFoiLz4KPGcgZmlsbD0iIzIxM2U0MCI+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAyNjQpIHNjYWxlKDAuNykiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNDcgMjU2KSBzY2FsZSgxLjE0KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwNDEgMjU1KSBzY2FsZSgwLjI2KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE4OCAyNzYpIHNjYWxlKDAuODQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkgMjcyKSBzY2FsZSgwLjMyKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM3NiAyNTgpIHNjYWxlKDAuOTgpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA3MCAyNDkpIHNjYWxlKDAuMzYpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjE3IDI3OSkgc2NhbGUoMC40MikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1OCAyNzYpIHNjYWxlKDAuMjgpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDA1IDI2MCkgc2NhbGUoMC41NikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDk5IDI0OCkgc2NhbGUoMC43NikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDYgMjc4KSBzY2FsZSgwLjI0KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk0MCAyNjgpIHNjYWxlKDEuMTQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODcgMjc0KSBzY2FsZSgwLjYpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDM0IDI1OSkgc2NhbGUoMC4yNikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTI4IDI1MSkgc2NhbGUoMS4xKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3NSAyNzEpIHNjYWxlKDAuNDYpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTY5IDI2OSkgc2NhbGUoMC45OCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTYgMjcxKSBzY2FsZSgxKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ2MyAyNTQpIHNjYWxlKDAuMzQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE1NyAyNTcpIHNjYWxlKDEuMDgpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzA0IDI2Mikgc2NhbGUoMC44OCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5OTggMjY3KSBzY2FsZSgwLjU2KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0NSAyNzApIHNjYWxlKDEuMTQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE4NiAyNjApIHNjYWxlKDAuNzIpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzMzIDI1Nykgc2NhbGUoMS4xNCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDI3IDI2MCkgc2NhbGUoMC4yNikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNzQgMjczKSBzY2FsZSgwLjg2KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE1IDI2OSkgc2NhbGUoMC4zNCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNjIgMjU3KSBzY2FsZSgwLjk4KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwNTYgMjUxKSBzY2FsZSgwLjM0KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwMyAyNzgpIHNjYWxlKDAuNDQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDQgMjc1KSBzY2FsZSgwLjI2KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM5MSAyNjApIHNjYWxlKDAuNTgpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA4NSAyNDcpIHNjYWxlKDAuNzIpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjMyIDI3OSkgc2NhbGUoMC4yNCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5MjYgMjY2KSBzY2FsZSgxLjE0KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDczIDI3Nikgc2NhbGUoMC41OCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0MjAgMjYwKSBzY2FsZSgwLjI2KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMTQgMjQ5KSBzY2FsZSgxLjA4KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI2MSAyNzUpIHNjYWxlKDAuNDQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTU1IDI2OCkgc2NhbGUoMSkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDIgMjcyKSBzY2FsZSgwLjk4KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQ0OSAyNTcpIHNjYWxlKDAuMzQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE0MyAyNTQpIHNjYWxlKDEuMDgpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjkwIDI2Nykgc2NhbGUoMC44NikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5ODQgMjY4KSBzY2FsZSgwLjU4KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzMSAyNjkpIHNjYWxlKDEuMTQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE3MiAyNTkpIHNjYWxlKDAuNzQpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzE5IDI1OSkgc2NhbGUoMS4xNCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMDEzIDI2Mykgc2NhbGUoMC4yNikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjAgMjcxKSBzY2FsZSgwLjg4KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEgMjY0KSBzY2FsZSgwLjM0KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM0OCAyNTYpIHNjYWxlKDEpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTA0MiAyNTUpIHNjYWxlKDAuMzIpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTg5IDI3Nikgc2NhbGUoMC40NikiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMCAyNzIpIHNjYWxlKDAuMjYpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzc3IDI1OCkgc2NhbGUoMC42KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEwNzEgMjQ5KSBzY2FsZSgwLjcpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjE4IDI3OSkgc2NhbGUoMC4yNCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1OSAyNzcpIHNjYWxlKDAuNTYpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNDA2IDI2MCkgc2NhbGUoMC4yOCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTAwIDI0OCkgc2NhbGUoMS4wOCkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDcgMjc4KSBzY2FsZSgwLjQyKSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk0MSAyNjcpIHNjYWxlKDEuMDIpIi8+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoODggMjc0KSBzY2FsZSgwLjk4KSIvPgo8cGF0aCBkPSJNMCAyMTYgMjM3IDI0MyA0NTggMjM2IDYwOCAyNDMgNjY5IDI1MCA1NzEgMjU4IDQ5MyAyNjggNTM4IDI3NSA3ODAgMjg4IDkwNCAzMDcgODcwIDMyMyA2OTEgMzQwSDBaTTEyMDAgMjA1IDk3MiAyMjQgNzIxIDIzNiA4MDggMjQ2IDczNyAyNTQgNjEzIDI2NyA4MTEgMjc1IDk2OSAyOTAgMTAyOCAzMDYgOTk1IDM0MEgxMjAwWiIvPjwvZz4KPHBhdGggZmlsbD0iIzEyMmYzNCIgZD0iTTAgMjYxUTMwNSAyNTAgNTI2IDMwMEw2MzUgMzQwSDBaTTEyMDAgMjYzIDEwMjMgMzE3IDkxNCAzNDBIMTIwMFoiLz4KPGcgZmlsbD0iIzEyMmYzNCI+PHVzZSBocmVmPSIjcGluZSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjAgMzMwKSBzY2FsZSg1KSIvPjx1c2UgaHJlZj0iI3BpbmUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzNSAzMjQpIHNjYWxlKDMuNSkiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTAwIDMyMCkgc2NhbGUoMykiLz48dXNlIGhyZWY9IiNwaW5lIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTcwIDMyMCkgc2NhbGUoNC41KSIvPjwvZz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzg0MzQxIiBzdHJva2Utd2lkdGg9IjMiIGQ9Ik02MjcgNjFxMTEtMSAxNiA4IDctMTEgMTktMTFtLTYwIDI1cTggMCAxMSA2IDQtOCAxMy03bTYyLTQ0cTYgMCAxMCA1IDMtNiAxMC02Ii8+Cjwvc3ZnPgo=';
+          detail.append(picture);
+        }
+        content.append(node('p',t['desc'+(i+1)]));
+      }
+      const link=node('a',item.url);
+      link.href=item.url;link.rel='noreferrer noopener';link.target='_blank';
+      content.append(link);detail.append(content);
+      entry.append(summary,detail);target.append(entry);
+      toggle.onclick=()=>{
+        if(active.has(i))active.delete(i);else active.add(i);
+        show(entry,i);measure();
+      };
+      show(entry,i);
+    });
+    measure();status(state);
+  }
+  function show(entry,i){
+    const open=active.has(i), button=entry.querySelector('button');
+    entry.classList.toggle('open',open);
+    const label=open?t.hide:t.show;
+    button.setAttribute('aria-expanded',open);button.setAttribute('aria-label',label+' · '+items[i].title);
+    button.replaceChildren(label,icon(open?'up':'down'));
+  }
+  // Measure the same entries in the full layout without cloning user data.
+  function measure(){
+    $('ruler').hidden=!items.length;
+    if(!items.length){$('height').textContent='';return}
+    const entries=Array.from($('index').children);
+    const current=$('index').offsetHeight;
+    const folded=entries.filter(e=>!e.classList.contains('open'));
+    for(const e of folded)e.classList.add('open');
+    const full=$('index').offsetHeight;
+    for(const e of folded)e.classList.remove('open');
+    const percent=Math.round((1-current/full)*100);
+    $('height').textContent=(folded.length?t.height:t.full).replace('{a}',full).replace('{b}',current).replace('{c}',percent);
+    $('ruler').firstChild.style.width=Math.min(100,100-percent)+'%';
+  }
+  function parse(code){
+    items=[];skipped=0;
+    try{
+      const out=LXBirch.parse(source.value);
+      items=out.items;skipped=out.skipped;
+      state=!source.value.trim()?'empty':!items.length?'invalid':skipped?'skipped':code;
+    }catch{state='max'}
+  }
+  function loadSample(){
+    source.value=paths.map((url,i)=>t['sample'+(i+1)]+' https://'+url).join('\n');
+    sample=true;dirty=false;active=new Set([0]);parse('example');draw();
+  }
+  function translate(next){
+    lang=LXBirch.language(next);t=labels[lang];document.documentElement.lang=lang;
+    document.title='LXShadeBirch · '+t.heading;
+    for(const el of document.querySelectorAll('[data-key]'))el.textContent=t[el.dataset.key];
+    $('zh').setAttribute('aria-pressed',lang==='zh-CN');$('en').setAttribute('aria-pressed',lang==='en');
+    source.placeholder=t.placeholder;
+    if(sample){
+      const previous=state;
+      source.value=paths.map((url,i)=>t['sample'+(i+1)]+' https://'+url).join('\n');
+      parse(previous);
+    }
+    draw();
+  }
+  for(const [id,value] of [['en','en'],['zh','zh-CN']]){
+    $(id).onclick=()=>{
+      try{localStorage.setItem(key,value)}catch{limited=true}
+      translate(value);
+    };
+  }
+  window.addEventListener('storage',e=>{if(e.key===key)translate(e.newValue)});
+  function protect(fn){
+    if(!dirty || !source.value)return fn();
+    pending=fn;$('protect').showModal();$('cancel').focus();
+  }
+  $('cancel').onclick=()=>$('protect').close();
+  $('confirm').onclick=()=>{const action=pending;$('protect').close();action()};
+  $('protect').onclose=()=>{pending=null};
+  $('guide').onclick=()=>$('help').showModal();
+  $('sample').onclick=()=>protect(loadSample);
+  $('clear').onclick=()=>protect(()=>{
+    source.value='';items=[];sample=false;dirty=false;active.clear();state='empty';draw();source.focus();
+  });
+  source.onfocus=()=>{if(sample)source.select()};
+  source.oninput=()=>{
+    sample=false;dirty=true;active.clear();items=[];state=source.value.trim()?'update':'empty';draw();
+  };
+  source.onkeydown=e=>{
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();$('build').click()}
+  };
+  $('build').onclick=()=>{parse(sample?'example':'done');active.clear();draw()};
+  $('fold').onclick=()=>{active.clear();draw()};
+  $('expand').onclick=()=>{active=new Set(items.keys());draw()};
+  $('open').onclick=()=>$('file').click();
+  $('file').onchange=()=>{
+    const file=$('file').files[0];$('file').value='';
+    if(!file)return;
+    if(file.size>1000000)return status('max');
+    if(!/\.(txt|md|tsv)$/i.test(file.name))return status('read');
+    protect(async()=>{
+      busy=true;
+      for(const id of ['source','clear','sample','build','open','save'])$(id).disabled=true;
+      status('wait');
+      try{
+        const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+        if(text.includes('\0'))throw new TypeError();
+        const result=LXBirch.parse(text);
+        if(!result.items.length){state='invalid';return}
+        source.value=text;sample=false;dirty=true;active.clear();items=result.items;skipped=result.skipped;
+        state=skipped?'skipped':'done';
+      }catch(e){state=e instanceof RangeError?'max':'read'}
+      finally{
+        busy=false;
+        for(const id of ['source','clear','sample','build','open'])$(id).disabled=false;
+        draw();
+      }
+    });
+  };
+  $('save').onclick=()=>{
+    const blob=new Blob([LXBirch.draft(items)],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob), a=node('a');
+    a.download='LXShadeBirch.txt';a.href=url;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);status('saved');
+  };
+  let next;
+  try{next=localStorage.getItem(key)}catch{limited=true}
+  translate(next);loadSample();
+  window.addEventListener('resize',measure);
+})();
+</script></body></html>

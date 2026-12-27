@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXLogDuplex</title>
+<link rel="icon" href="@@favicon@@">
+<style>@@css@@</style>
+</head>
+<body>
+<header><div class="wrap mast">
+  <div class="brand"><span aria-hidden="true">@@logo@@</span>LXLogDuplex</div>
+  <nav data-aria="navigation">
+    <button id="desk"><i data-i="pairs"></i><span data-t="desk"></span></button>
+    <button id="transcript"><i data-i="lines"></i><span data-t="transcript"></span></button>
+    <button id="source"><i data-i="code"></i><span data-t="source"></span></button>
+  </nav>
+  <div class="utilities">
+    <button id="help" data-aria="help"><i data-i="help"></i><span data-t="help"></span></button>
+    <div class="language" role="group" data-aria="language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div>
+      <h1 data-t="title"></h1>
+      <div class="meta"><span id="origin"></span><span id="filename"></span><span id="turns"></span><span id="offline"><i data-i="shield"></i><span data-t="offline"></span></span></div>
+    </div>
+    <div class="actions">
+      <button id="sample" class="plain"><i data-i="flask"></i><span data-t="sample"></span></button>
+      <button id="export" class="outline"><i data-i="download"></i><span data-t="export"></span></button>
+      <button id="import" class="primary"><i data-i="upload"></i><span data-t="import"></span></button>
+    </div>
+  </div>
+  <div id="workspace">
+    <section class="sheet" data-aria="desk">
+      <div class="tools">
+        <div role="group" data-aria="filters" class="tabs">
+          <button id="all"><span data-t="all"></span><b></b></button>
+          <button id="matched"><span data-t="matched"></span><b></b></button>
+          <button id="review"><span data-t="review"></span><b></b></button>
+        </div>
+        <label class="search"><i data-i="search"></i><input type="search" id="search" data-aria="find" autocomplete="off"></label>
+      </div>
+      <div class="columns" aria-hidden="true">
+        <span class="clay"><i data-i="out"></i><span data-t="call"></span></span>
+        <span class="teal"><i data-i="in"></i><span data-t="result"></span></span>
+      </div>
+      <div id="records"></div>
+    </section>
+    <aside class="sheet" data-aria="inspect">
+      <div class="paneHead"><h2 data-t="inspect"></h2><div><button id="prev" data-aria="prev"><i data-i="up"></i></button><button id="next" data-aria="next"><i data-i="down"></i></button></div></div>
+      <div id="details"></div>
+    </aside>
+  </div>
+  <section id="reader" class="sheet" hidden>
+    <div class="paneHead"><h2 id="rawTitle"></h2><div><button id="edit" data-t="edit"></button><button id="back"><i data-i="left"></i><span data-t="back"></span></button></div></div>
+    <p id="rawNote"></p>
+    <pre id="raw" tabindex="0"></pre>
+  </section>
+  <footer><span><i data-i="shield"></i><span data-t="privacy"></span></span><span>LXLogDuplex &nbsp; 0.1.0</span></footer>
+</main>
+<dialog id="ingest" aria-labelledby="importTitle">
+  <div class="paneHead"><h2 id="importTitle" data-t="import"></h2>
+    <div class="language" role="group" data-aria="language"><button id="dialogEn" lang="en">English</button><button id="dialogZh" lang="zh-CN">简体中文</button></div>
+  </div>
+  <div class="body">
+    <p data-t="inputHint"></p>
+    <div class="field"><label for="input" data-t="inputLabel"></label><button id="choose"><i data-i="folder"></i><span data-t="select"></span></button></div>
+    <input type="file" id="file" hidden accept=".json,application/json">
+    <textarea id="input" rows="7" placeholder='{"messages": […], "events": […]}' spellcheck="false"></textarea>
+    <div class="field"><label for="extra" data-t="extraLabel"></label><button id="chooseExtra"><i data-i="folder"></i><span data-t="select"></span></button></div>
+    <input type="file" id="eventFile" hidden accept=".json,application/json">
+    <textarea id="extra" rows="3" placeholder='[{"role":"tool","tool_call_id":"c1","content":"…"}]' spellcheck="false"></textarea>
+    <small data-t="extraHint"></small>
+    <div class="field"><button id="fill"><i data-i="flask"></i><span data-t="exampleFill"></span></button><small id="fileStatus" role="status"></small></div>
+    <p id="error" role="alert" hidden></p>
+    <div class="foot"><button id="cancel" class="outline" data-t="cancel"></button><button id="run" class="primary" data-t="match"></button></div>
+  </div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="paneHead"><h2 id="guideTitle" data-t="guide"></h2><button id="close" data-aria="close"><i data-i="x"></i></button></div>
+  <div class="body">
+    <h3 data-t="step1"></h3><p data-t="step1Text"></p>
+    <pre tabindex="0">{
+  "messages": [
+    {"role":"user","content":"Find a map"},
+    {"role":"assistant","tool_calls":[
+      {"id":"c1","type":"function",
+       "function":{"name":"find_map","arguments":"{}"}}
+    ]}
+  ],
+  "events": [
+    {"role":"tool","tool_call_id":"c1","content":"Map 3"}
+  ]
+}</pre>
+    <h3 data-t="step2"></h3><p data-t="step2Text"></p>
+    <h3 data-t="step3"></h3><p data-t="step3Text"></p><small data-t="limits"></small>
+  </div>
+</dialog>
+<div id="notice" role="status"></div>
+<script>@@core@@</script>
+<script>const words = @@messages@@;
+@@app@@</script>
+</body>
+</html>

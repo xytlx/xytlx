@@ -1,0 +1,145 @@
+'use strict';
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const {pathToFileURL}=require('node:url');
+const {resolve,join}=require('node:path');
+const fs=require('node:fs');
+const html=resolve(process.argv[2]||'LXYamlGlint.html');
+const channel=process.argv[3]||'msedge';
+const capture=process.env.GLINT_SHOTS;
+const url=pathToFileURL(html).href;
+const sample='agent: Willow\nmodel: "2.0"\nenabled: true\nretries: 3\ntools:\n  - name: search\n    limit: 10\n  - name: notes\n    limit: null';
+const storage='LXYamlGlint.language';
+async function run(){
+ assert.ok(fs.existsSync(html),'Build the single-file converter before opening it');
+ const browser=await chromium.launch({channel,headless:true});
+ console.log(channel,browser.version(),process.platform);
+ try{
+  const ctx=await browser.newContext({locale:'zh-CN',viewport:{width:1440,height:900},offline:true,acceptDownloads:true});
+  const page=await ctx.newPage(), errors=[];
+  ctx.on('request',r=>{if(/^https?:/.test(r.url()))errors.push(r.url());});
+  page.on('pageerror',err=>errors.push(err.message));
+  page.setDefaultTimeout(10000);
+  const el=id=>page.locator('#'+id);
+  const click=async id=>el(id).click();
+  const val=id=>el(id).inputValue();
+  const lang=()=>page.locator('html').getAttribute('lang');
+  const wait=async(selector)=>page.locator(selector).first().waitFor({state:'visible'});
+  const done=()=>wait('body[data-state="ok"]');
+  const shot=async name=>{if(capture){await page.evaluate(()=>document.fonts.ready);await page.screenshot({animations:'disabled',path:join(capture,name+'.png')});}};
+  async function axe(){
+    if(!process.env.AXE_PATH)return;
+    await page.evaluate(fs.readFileSync(process.env.AXE_PATH,'utf8'));
+    const issues=await page.evaluate(async()=>(await axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>[n.target,n.failureSummary]).slice(0,5)]));
+    assert.deepEqual(issues,[]);
+  }
+  await page.goto(url);await done();
+  assert.equal(await lang(),'en');
+  assert.match(await page.title(),/LXYamlGlint/);
+  assert.equal(await val('source'),sample);
+  assert.equal(JSON.parse(await val('result')).tools[1].limit,null);
+  assert.equal(await page.evaluate(()=>localStorage.length),0);
+  await shot('en');
+  assert.ok((await page.locator('body').ariaSnapshot()).includes('YAML'));
+  assert.equal(await val('format'),'yaml');
+  await el('format').selectOption('json');await wait('body[data-state="error"]');
+  assert.equal(await val('source'),sample);
+  await el('format').selectOption('yaml');await done();
+  await axe();
+  await click('help');await wait('dialog[open]');await page.keyboard.press('Escape');
+  await click('clear');await wait('body[data-state="empty"]');
+  assert.equal(await val('result'),'');
+  assert.ok(await el('save').isDisabled());
+  await el('source').fill('port: 081\n');
+  assert.ok(await el('save').isDisabled());
+  await wait('body[data-state="error"]');
+  assert.match(await el('problem').innerText(),/1.*7/);
+  assert.equal(await val('result'),'');
+  await axe();
+  await click('jump');assert.equal(await el('source').evaluate(e=>e.selectionStart),6);
+  await click('zh');assert.equal(await lang(),'zh-CN');
+  assert.match(await el('problem').innerText(),/歧义/);
+  await click('clear');await click('cancel');
+  assert.equal(await val('source'),'port: 081\n');
+  await click('clear');await click('accept');
+  await click('sample');await done();
+  await click('swap');await done();
+  assert.equal(JSON.parse(await val('source')).agent,'Willow');
+  assert.match(await val('result'),/enabled: true/);
+  await page.mouse.move(2,2);
+  await shot('zh');await axe();
+  await page.reload();await done();
+  assert.equal(await lang(),'zh-CN');
+  await el('en').focus();await page.keyboard.press('Enter');assert.equal(await lang(),'en');
+  const chooser=page.waitForEvent('filechooser');
+  await click('open');
+  await (await chooser).setFiles({name:'agent.yaml',mimeType:'text/plain',buffer:Buffer.from('workspace: Meadow\nagent:\n  id: "0042" # local identifier\n  active: true\n  summary: |-\n    Find matching records.\n    Return the top three.\n  retries: 2\n  fallback: null')});
+  await done();await wait('#notes[data-count="3"]');
+  assert.equal(JSON.parse(await val('result')).agent.id,'0042');
+  await click('notes');await page.mouse.move(2,2);await shot('action');
+  assert.match(await el('rows').innerText(),/comment/);
+  assert.match(await el('rows').innerText(),/agent\.id/);
+  await click('save');await click('cancel');
+  const dl=page.waitForEvent('download');await click('save');await click('accept');
+  const data=await dl;
+  assert.equal(data.suggestedFilename(),'converted.json');
+  assert.equal(fs.readFileSync(await data.path(),'utf8'),await val('result'));
+  await click('copy');await click('accept');
+  await page.waitForFunction(()=>/Copied|Result selected/.test(document.querySelector('#toast').textContent));
+  const before=await val('source');
+  await click('swap');await click('cancel');
+  assert.equal(await val('source'),before);
+  await click('types');await el('filter').fill('agent.id');
+  await page.locator('#rows button').first().click();
+  assert.equal(await el('source').evaluate(e=>e.selectionStart),before.indexOf('"0042"'));
+  await click('zh');assert.equal(await val('filter'),'agent.id');
+  assert.equal(await val('source'),before);
+  await click('en');
+  await click('sample');await click('cancel');assert.equal(await val('source'),before);
+  await click('swap');await click('accept');await done();
+  assert.equal(JSON.parse(await val('source')).agent.active,true);
+  await click('undo');await done();assert.equal(await val('source'),before);
+  await click('clear');await click('accept');
+  await el('file').setInputFiles({name:'bad.yml',mimeType:'application/octet-stream',buffer:Buffer.from([255])});
+  await page.waitForFunction(()=>document.querySelector('#toast').textContent.includes('UTF-8'));
+  assert.equal(await val('source'),'');
+  await el('file').setInputFiles({name:'data.json',mimeType:'application/json',buffer:Buffer.from('{"item":3}')});
+  await done();assert.match(await val('result'),/item: 3/);
+  const second=page.waitForEvent('download');await click('save');
+  const yaml=await second;
+  assert.equal(yaml.suggestedFilename(),'converted.yaml');
+  assert.equal(fs.readFileSync(await yaml.path(),'utf8'),'item: 3');
+  await el('source').fill('{"step":1,"step":2}');
+  await wait('body[data-state="error"]');
+  assert.match(await el('problem').innerText(),/Duplicate/);
+  await el('source').fill('{"step":true}');
+  await done();assert.equal(await val('result'),'step: true');
+  await el('source').fill(JSON.stringify(Array.from({length:70},(_,i)=>i)));
+  await done();await click('more');
+  assert.equal(await page.locator('#rows button').count(),71);
+  await page.evaluate(key=>localStorage.setItem(key,'invalid'),storage);
+  await page.reload();await done();assert.equal(await lang(),'en');
+  await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked');}}));
+  await page.reload();await done();await click('zh');assert.equal(await lang(),'zh-CN');
+  await el('source').fill('asset: "<img src=x>"');await done();
+  assert.equal(await page.locator('img').count(),0);
+  assert.deepEqual(JSON.parse(await val('result')),{asset:'<img src=x>'});
+  await page.reload();await done();assert.equal(await lang(),'en');
+  for(const width of [960,1280,1440])for(const zoom of [1,1.25,2]){
+    await page.setViewportSize({width,height:900});
+    await page.evaluate(z=>{document.body.style.zoom=String(z);},zoom);
+    for(const id of ['zh','en']){
+      await click(id);
+      const fit=await page.evaluate(()=>({
+        width:document.documentElement.scrollWidth, viewport:innerWidth,
+        overflow:[...document.querySelectorAll('button:not([hidden])')].filter(b=>b.clientWidth&&b.scrollWidth>b.clientWidth+2).map(b=>b.id||b.className)
+      }));
+      assert.ok(fit.width<=fit.viewport+2 && !fit.overflow.length,JSON.stringify({width,zoom,id,fit}));
+      assert.equal(await val('source'),sample);
+    }
+  }
+  assert.deepEqual(errors,[]);
+  console.log('PASS offline, storage, sample, errors, keyboard, round trip, files, loss gate, layout 960/1280/1440 at 100/125/200%, both languages',process.env.AXE_PATH?'axe checked':'axe unavailable');
+ }finally{await browser.close();}
+}
+run().catch(e=>{console.error(e);process.exitCode=1;});

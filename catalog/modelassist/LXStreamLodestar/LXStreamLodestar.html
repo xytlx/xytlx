@@ -1,0 +1,995 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LXStreamLodestar</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CjxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMzEiIGZpbGw9IiMxOTFlMzkiLz4KPGVsbGlwc2UgY3g9IjY0IiBjeT0iNjQiIHJ4PSI1OSIgcnk9IjI0IiB0cmFuc2Zvcm09InJvdGF0ZSgtMzMgNjQgNjQpIiBmaWxsPSJub25lIiBzdHJva2U9IiM5YTk5ZmYiIHN0cm9rZS13aWR0aD0iNyIvPgo8cGF0aCBkPSJNNjQgN0M3MCA0OSA3NiA1NSAxMTEgNjRDNzYgNzEgNzEgNzkgNjQgMTIxQzU2IDc5IDUyIDcyIDE3IDY0QzUyIDU2IDU3IDQ5IDY0IDdaIiBmaWxsPSIjNzNmMWNlIi8+CjxjaXJjbGUgY3g9IjI2IiBjeT0iMjciIHI9IjciIGZpbGw9IiNmZmYiLz4KPC9zdmc+">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0d1021;--panel:#151a32;--edge:#303654;--muted:#abb5d3;--quiet:#96a3c4;--ink:#eff3ff;--mint:#75edce;--peach:#ffae86;--violet:#b6acff;--mono:Consolas,"SFMono-Regular",monospace;font-family:"Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);scrollbar-color:#495375 transparent;caret-color:var(--mint)}
+body,h1,h2,p,pre{margin:0}
+body{font-size:15px;background:radial-gradient(ellipse at 20% 0,#181c3b66,transparent 60%);min-height:100vh;padding-bottom:28px}
+[hidden],#alert:empty,#error:empty,#toast:empty{display:none!important}
+::selection{background:#58569a;color:white}
+button,select,textarea{font:inherit;color:inherit;border:none;border-radius:8px;background:transparent}
+button,select{cursor:pointer;font-weight:550;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 13px;line-height:1.35}
+button{color:var(--muted);transition:background .14s,color .14s}
+button:hover:not(:disabled),select:hover{color:white;background:#2b3151}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.54;cursor:default}
+:focus-visible{outline:3px solid #89fbe2;outline-offset:2px}
+option{background-color:var(--panel);color:var(--ink)}
+svg{display:block;flex-shrink:0}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.row,.brand,h2,.offline,#status,.switch{display:flex;align-items:center}
+.row{gap:12px;flex-wrap:wrap}
+.wrap{width:91%;max-width:1360px;margin:auto;container-type:inline-size}
+.right,#zhDialog,#report,#toEnd,#finish,#end,#size{margin-left:auto}
+header{border-bottom:1px solid #272c48;background:#101429}
+header>.row{min-height:74px;padding:10px 0;gap:22px}
+.brand{font-size:21px;font-weight:650;letter-spacing:-.65px;gap:11px}
+.brand svg{width:42px;height:42px}
+.offline{color:var(--muted);font-size:13px;gap:6px;border-left:1px solid var(--edge);padding-left:20px}
+.offline svg{color:var(--mint);width:16px}
+.switch{padding:3px;gap:2px;background:#0b0f23;border:1px solid #303653;border-radius:10px}
+.switch button{min-height:33px;font-size:13px;padding-inline:13px;border-radius:6px}
+.switch button[aria-pressed=true]{background:#303654;color:white}
+.toolbar{padding:28px 0 23px;gap:18px}
+h1{font-weight:620;letter-spacing:-.9px;font-size:30px;line-height:1.22}
+:lang(zh-CN) h1{letter-spacing:0}
+h2{font-size:17px;gap:10px;font-weight:610;letter-spacing:-.16px}
+.pick{position:relative}
+.pick>span{position:absolute;pointer-events:none;top:50%;transform:translateY(-50%);right:10px;color:var(--violet)}
+.pick select{appearance:none;color:#c9c2ff;background:#242442;min-height:36px;padding:0 32px 0 12px;border:1px solid #42406a;font-size:13px}
+.pick select:hover{background:#353453}
+.primary,.outline{padding-inline:17px;border:1px solid #424967;color:#e5ebff;background:#1b203c;min-height:43px}
+.primary{background:var(--mint);color:#0c2d2c;border-color:transparent;font-weight:650}
+button.primary:hover:not(:disabled){background:#98ffe2;color:#102930}
+.square{width:40px;padding:0}
+.panel{border:1px solid var(--edge);border-radius:16px;background:var(--panel);min-width:0}
+.signal{padding:19px 25px 0;overflow:hidden;position:relative;background:radial-gradient(ellipse at 92% -50%,#343463,transparent 60%),linear-gradient(105deg,#161f39,#181d38 70%,#1e2040)}
+.signal:before{content:"";position:absolute;inset:0 0 0 auto;width:43%;pointer-events:none;opacity:.43;background:radial-gradient(circle at 25% 65%,#dee1fe 1px,transparent 1.5px) 0 0 / 127px 91px,radial-gradient(circle at 86% 74%,#b6acff 1px,transparent 1.4px) 0 0 / 83px 61px,radial-gradient(ellipse 65% 33% at 65% -3%,transparent 93%,#9f9bef44 94%,transparent 94.5%);mask-image:linear-gradient(90deg,transparent,black)}
+.sigTop{gap:17px;position:relative}
+.signal h2 svg{color:var(--mint);width:23px;height:23px}
+#identity{color:var(--muted);font:13px var(--mono);padding-left:17px;border-left:1px solid #465070;white-space:pre-wrap}
+#status{color:var(--peach);background:#3b2c38;border:1px solid #795048;padding:5px 11px;border-radius:20px;gap:7px;font-size:13px;font-weight:600;margin-left:auto}
+#status.ended{color:var(--mint);background:#163735;border-color:#2e665a}
+#status svg{width:16px;height:16px}
+#chart{position:relative;margin:14px 0 11px;height:136px}
+button.event:focus-visible{outline-offset:-3px}
+#chart .grid{stroke:#8998ca;stroke-opacity:.16;stroke-dasharray:2 4}
+#chart text{fill:var(--muted);font:12px var(--mono)}
+.pin{position:absolute;right:0;top:60px;transform:translateY(-50%)!important;flex-direction:column;gap:5px;padding:8px 0;border:1px solid transparent;background:#1d203f}
+.pin small{font:13px var(--mono);color:var(--muted)}
+.metrics{min-height:47px;gap:14px;border-top:1px solid var(--edge);color:var(--muted);padding:9px 0;font-size:13px;position:relative}
+.metrics span{display:flex;gap:14px;align-items:center}
+#count:after{content:"";width:3px;height:3px;background:var(--quiet);border-radius:50%}
+#scale{border-right:1px solid #3e4762;padding-right:18px;gap:8px}
+#scale:before{content:"";width:13px;height:3px;background:var(--mint);border-radius:3px}
+#end{font:13px var(--mono)}
+.panels{display:grid;grid-template-columns:minmax(0,1.41fr) minmax(398px,1fr);gap:20px;margin-top:20px}
+.reader,.inspector{display:flex;flex-direction:column;overflow:hidden;height:clamp(426px,calc(100vh - 478px),700px)}
+.panelHead{border-bottom:1px solid var(--edge);padding:0 18px;gap:16px;min-height:61px}
+.panelHead .right{gap:3px}
+.panelHead button{padding:0 9px}
+.panelHead .tab{border-radius:0;min-height:60px;font-size:15px;position:relative;font-weight:600;padding:0 4px}
+.tab[aria-pressed=true]{color:var(--ink)}
+.tab[aria-pressed=true]:after{content:"";height:2px;position:absolute;bottom:0;inset-inline:0;background:var(--mint)}
+.tab[aria-pressed=true] svg{color:var(--mint)}
+.badge{font:600 12px var(--mono);color:#ffc29f;background:#48303b;padding:3px 7px;border-radius:6px}
+#save{color:var(--mint)}
+.detail,.foot{padding:0 22px;color:var(--muted);font-size:13px;min-height:44px}
+.detail{padding-top:5px}
+#fileName{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:50%;color:#bdb6ff}
+#choice{padding:5px 9px;color:var(--mint);background:#203644;min-height:32px}
+#size,.foot{font:12.5px var(--mono)}
+.scroll{flex:1;overflow:auto;position:relative;min-height:0;scrollbar-width:thin;outline-offset:-3px}
+#page{padding:8px 24px 18px}
+#bodyText,#sourceText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+#bodyText{font-size:17px;font-weight:400;color:#e8edff;letter-spacing:.05px}
+#sourceText{font:14px/1.7 var(--mono);color:#ccd8f0;tab-size:2}
+mark{color:#fff0d7;background:#604032;border-radius:3px}
+#boundary,.gap{display:flex;align-items:center;gap:10px;color:var(--peach);margin:14px 0 3px;font:13px var(--mono)}
+#boundary:before,.gap:before{content:"";width:12px;height:14px;background:repeating-linear-gradient(115deg,transparent 0 3px,var(--peach) 3px 5px)}
+#boundary:after,.gap:after{content:"";flex:1;border-top:1px dashed #79564f}
+.gap{background:#332837;width:100%;min-height:36px;text-align:left;justify-content:flex-start}
+.foot{border-top:1px solid var(--edge);min-height:48px;padding-block:5px;gap:8px;background:#14182d;overflow-wrap:anywhere}
+#columns,.event{display:grid;grid-template-columns:55px 108px minmax(0,1fr) 45px;align-items:center;text-align:left;gap:7px;color:var(--muted);padding:0 22px}
+#columns{font-size:12px;letter-spacing:.45px;color:var(--quiet);min-height:41px}
+#columns span:last-child,.ln{text-align:right}
+.event{font-weight:400;width:100%;min-height:39px;font-size:13px;line-height:1.4;border-radius:0;outline-offset:-3px}
+.event[aria-pressed=true]{background:#2a3051;box-shadow:inset 3px 0 var(--violet)}
+.ln,.num,.excerpt{font:13px var(--mono)}
+.type{display:flex;align-items:center;gap:8px;color:var(--mint)}
+.type:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.flag .type,.flag .num,.flag .ln{color:var(--peach)}
+.flag .type:before{border-radius:1px;transform:rotate(45deg)}
+.excerpt{font-size:14px;color:#e0e6fb;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+#columns.diag,.event.diag{grid-template-columns:82px 1fr}
+#columns.diag span:last-child{text-align:left}
+.event.diag{font-size:14px;padding-block:12px;border-bottom:1px solid var(--edge);color:#e3e8ff;overflow-wrap:anywhere}
+.event.diag span:first-child{font:14px var(--mono);color:var(--peach)}
+.diag small{display:block;margin-top:4px;color:var(--muted)}
+.inspector .foot{padding:3px 10px}
+.foot button{min-width:35px;padding:0 7px}
+#toEnd{font:13px "Segoe UI",system-ui,sans-serif;flex-direction:row-reverse}
+#empty{text-align:center;padding:72px 24px}
+#empty h2{justify-content:center;font-size:24px}
+p,.notice,label{color:var(--muted);line-height:1.6;margin:16px 0}
+.notice{padding:0 22px}
+dialog{width:min(580px,90vw);border-radius:16px;border:1px solid #465579;background:#191f38;color:var(--ink);padding:26px;box-shadow:0 25px 80px #0007}
+dialog::backdrop{background:#07091ccc}
+dialog h2{font-size:21px}
+dialog label{display:block}
+textarea{width:100%;height:220px;padding:14px;font:14px/1.6 var(--mono);background:#0f1328;border:1px solid #606d92;resize:vertical}
+.actions{justify-content:flex-end;margin-top:20px}
+#alert,#busy,#error{color:#ffd1b6;margin:12px 0}
+#toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:var(--mint);color:#101a2a;padding:13px 20px;border-radius:9px;font-weight:600;box-shadow:0 9px 32px #06081c88}
+@container(max-width:1090px){
+  .panels{gap:13px;grid-template-columns:minmax(0,1.25fr) minmax(352px,1fr)}
+  .panelHead{padding:0 10px;gap:10px}
+  .panelHead .tab{font-size:14px}
+  .panelHead button{padding-inline:5px;gap:5px}
+  .panelHead .tab svg{display:none}
+  .toolbar{gap:12px}
+  #columns,.event{padding:0 15px;grid-template-columns:45px 88px minmax(0,1fr) 40px}
+  #bodyText{font-size:16px}
+  h1{font-size:26px}
+}
+@container(max-width:880px){
+  .panels{grid-template-columns:100%}
+  .toolbar .right{margin-left:0}
+  .signal{padding-inline:15px}
+  .offline{display:none}
+  .metrics{gap:10px}
+  #end{margin-left:0}
+  .sigTop{gap:8px}
+  .panelHead .tab{min-height:48px}
+  .reader,.inspector{height:auto;min-height:390px}
+  .scroll{flex:auto;max-height:400px}
+  .detail,.foot{padding-inline:13px}
+}
+@container(max-width:540px){
+  #identity{padding-left:0;border:0}
+  .panelHead .right{margin:0}
+  .panelHead{gap:7px}
+  .panelHead .tab{font-size:14px}
+  .toolbar .right{gap:6px}
+  .primary,.outline{padding-inline:10px}
+  .pick select{max-width:100%}
+  #columns,.event{grid-template-columns:42px 81px minmax(0,1fr) 32px}
+  #page{padding-inline:15px}
+  .brand{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active:not(:disabled){transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap row">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="31" fill="#191e39"/>
+<ellipse cx="64" cy="64" rx="59" ry="24" transform="rotate(-33 64 64)" fill="none" stroke="#9a99ff" stroke-width="7"/>
+<path d="M64 7C70 49 76 55 111 64C76 71 71 79 64 121C56 79 52 72 17 64C52 56 57 49 64 7Z" fill="#73f1ce"/>
+<circle cx="26" cy="27" r="7" fill="#fff"/>
+</svg></span>LXStreamLodestar</div>
+  <span class="offline" data-icon="shield" data-t="offline"></span>
+  <div class="row right">
+    <button id="guide" data-icon="book" data-t="help"></button>
+    <div class="switch"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="toolbar row">
+    <h1 data-t="title"></h1>
+    <div class="pick">
+      <select id="sample" data-aria="samples">
+        <option value="" disabled data-t="samples"></option>
+        <option value="cut" data-t="cut"></option>
+        <option value="blocks" data-t="blocks"></option>
+        <option value="choices" data-t="choices"></option>
+      </select><span data-icon="down"></span>
+    </div>
+    <div class="row right">
+      <button id="reset" class="square" data-aria="clear" data-icon="trash"></button>
+      <button id="paste" class="outline" data-icon="paste" data-t="paste"></button>
+      <button id="open" class="primary" data-icon="open" data-t="open"></button>
+      <input type="file" id="file" accept=".sse,.jsonl,.ndjson,.txt,.json,.log" hidden>
+    </div>
+  </div>
+  <div id="alert" role="alert"></div>
+  <div id="busy" role="status" hidden data-t="working"></div>
+  <section id="empty" class="panel" hidden><h2 data-t="empty"></h2><p data-t="hint"></p><button id="try" class="primary" data-t="try"></button></section>
+  <div id="workspace">
+    <section class="panel signal">
+      <div class="row sigTop">
+        <h2 data-icon="wave" data-t="signal"></h2>
+        <span id="identity"></span>
+        <span id="status" role="status"></span>
+      </div>
+      <div id="chart"></div>
+      <div class="row metrics">
+        <span id="scale"></span>
+        <span id="count"></span>
+        <span id="parts"></span>
+        <span id="end"></span>
+      </div>
+    </section>
+    <div class="panels">
+      <section class="panel reader">
+        <div class="row panelHead">
+          <button class="tab" id="textTab" data-icon="text" data-t="body"></button>
+          <button class="tab" id="sourceTab" data-icon="code" data-t="source"></button>
+          <div class="row right">
+            <button id="copy" data-icon="copy" data-t="copy"></button>
+            <button id="save" data-icon="download" data-t="save"></button>
+          </div>
+        </div>
+        <div class="row detail"><select id="choice" data-aria="choice"></select><span id="fileName"></span><span id="size"></span></div>
+        <div class="scroll" id="page" tabindex="0" role="region" data-aria="body">
+          <div id="bodyText" dir="auto"></div>
+          <pre id="sourceText" hidden></pre>
+          <span id="noText" data-t="noText" hidden></span>
+          <div id="boundary"></div>
+        </div>
+        <div class="row foot"><span id="last"></span><span id="finish"></span></div>
+      </section>
+      <section class="panel inspector">
+        <div class="row panelHead">
+          <button id="timeline" class="tab" data-t="timeline"></button>
+          <button id="diagnostics" class="tab"></button>
+          <button id="report" class="square" data-icon="download" data-aria="export"></button>
+        </div>
+        <div class="row detail" id="columns"></div>
+        <div class="scroll" id="log" role="region" data-aria="timeline" tabindex="0"></div>
+        <div class="row foot">
+          <button id="prev" data-icon="left" data-aria="prev"></button>
+          <span id="range"></span>
+          <button id="next" data-icon="right" data-aria="next"></button>
+          <button id="toEnd" data-icon="tail" data-t="toEnd"></button>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<div id="toast" role="status"></div>
+<dialog id="entry" aria-labelledby="pasteHeading">
+  <div class="row"><h2 id="pasteHeading" data-t="paste"></h2><button class="outline" id="zhDialog"></button></div>
+  <label for="data" data-t="input"></label>
+  <textarea id="data" autofocus spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+  <div id="error" role="alert"></div>
+  <div class="row actions"><button data-close data-t="cancel"></button><button class="primary" id="recover" data-t="recover"></button></div>
+</dialog>
+<dialog id="guard" aria-labelledby="replace"><h2 id="replace" data-t="replace"></h2><p data-t="warning"></p><div class="row actions"><button autofocus data-close data-t="cancel"></button><button id="confirm" class="primary" data-t="confirm"></button></div></dialog>
+<dialog id="manual" aria-labelledby="helpHeading"><h2 id="helpHeading" data-t="help"></h2><p data-t="how"></p><p data-t="explain"></p><p data-t="privacy"></p><div class="row actions"><button class="primary" data-close data-t="close"></button></div></dialog>
+<script>'use strict'
+
+// Shared by the static page and the stdio process. No host or file access.
+const StreamRecovery = (() => {
+  const maxBytes = 1048576
+  const fail = code => { throw new Error(code) }
+  const object = x => x !== null && typeof x === 'object' && !Array.isArray(x)
+  const index = x => Number.isSafeInteger(x) && x >= 0
+  const chars = s => Array.from(s).length
+  const validText = s => typeof s === 'string' && !/[\uD800-\uDFFF]/u.test(s)
+
+  function frames(source) {
+    const lines = source.replace(/^\uFEFF/,'').split(/\r\n?|\n/)
+    if (lines.length > 60000) fail('capacity')
+    const sse = lines.some(s => /^(?:data|event|retry|id)(?:$|:)|^:/.test(s))
+    const entries = []
+    function add(value, line, last, name = '', open = false) {
+      if (entries.length >= 5000) fail('capacity')
+      entries.push({value,line,last,name,open})
+    }
+    if (!sse) {
+      lines.forEach((s,i)=>{ if (s.trim()) add(s.trim(),i+1,i+1) })
+    } else {
+      // A trailing line terminator alone is not the blank line that dispatches an event.
+      if (lines.at(-1) === '') lines.pop()
+      let first = 1, data = [], name = '', unknown = false
+      function flush(last,open) {
+        if (first <= last) {
+          const payload = data.length ? data.join('\n') : unknown ? '' : null
+          add(payload, first, last, name, open && data.length > 0)
+        }
+        data = []
+        name = ''
+        unknown = false
+      }
+      lines.forEach((s,i) => {
+        if (!s) { flush(i,false); first=i+2; return }
+        const colon = s.indexOf(':')
+        const key = colon < 0 ? s : s.slice(0,colon)
+        const value = colon < 0 ? '' : s.slice(colon+1).replace(/^ /,'')
+        if (key === 'data') data.push(value)
+        else if (key === 'event') name = value
+        else if (key && key !== 'id' && key !== 'retry') unknown = true
+      })
+      flush(lines.length,true)
+    }
+    return {entries,format:sse?'SSE':'JSONL'}
+  }
+
+  function recover(source) {
+    if (typeof source !== 'string' || !source.trim()) fail('input')
+    if (source.length > maxBytes || new TextEncoder().encode(source).length > maxBytes) fail('size')
+    const {entries,format} = frames(source)
+    const events = [], issues = [], byChoice = new Map(), blocks = new Map(), numbers = new Set()
+    let protocol, marker = null, messageStarted = false, highest = -1, lastSeq, streamId, parts = 0
+    let event, interrupted = false, truncated = false, messageDelta = false
+    function issue(code,detail='',at=event) {
+      if (issues.length >= 10000) fail('capacity')
+      issues.push({code,event:at.number,line:at.line,detail})
+    }
+    function use(type) {
+      if (protocol && protocol !== type) fail('mixed')
+      protocol = type
+    }
+    function track(i) {
+      if (!byChoice.has(i)) {
+        if (byChoice.size >= 128) fail('capacity')
+        byChoice.set(i,{index:i,finish:null,pieces:[],characters:0})
+      }
+      return byChoice.get(i)
+    }
+    function append(t,text,block=null) {
+      if (!validText(text)) { issue('invalid_field'); return }
+      if (!text) return
+      if (++parts > 10000) fail('capacity')
+      const prev = t.pieces.at(-1)
+      if (prev && prev.block === block && prev.text === text) issue('repeat',String(t.index))
+      t.pieces.push({event:event.number,line:event.line,block,text})
+      event.characters += chars(text)
+      event.kind='text'
+    }
+    function finish(t,reason) {
+      if (reason == null) return
+      if (typeof reason !== 'string' || !/^[a-z_]{1,48}$/.test(reason)) { issue('invalid_field'); return }
+      if (t.finish) issue('order')
+      t.finish = reason
+      if (['length','content_filter','max_tokens','model_context_window_exceeded'].includes(reason)) {
+        truncated = true
+        issue('limit',reason)
+      } else if (!['stop','tool_calls','function_call','end_turn','tool_use','stop_sequence'].includes(reason)) {
+        issue('other_stop',reason)
+      }
+    }
+    function sequence(n) {
+      if (n === undefined) return
+      if (!index(n)) { issue('invalid_field'); return }
+      event.sequence = n
+      if (numbers.has(n)) issue('duplicate_sequence',String(n))
+      else if (n < lastSeq) issue('order',String(n))
+      else if (n > lastSeq + 1) issue('sequence_gap',(lastSeq+1)+'–'+(n-1))
+      numbers.add(n)
+      lastSeq = n
+    }
+    function chat(v) {
+      use('chat')
+      if (typeof v.id === 'string' && v.id) {
+        if (streamId && v.id !== streamId) fail('mixed')
+        streamId = v.id
+      }
+      event.kind = 'meta'
+      for (const choice of v.choices) {
+        if (!object(choice) || !index(choice.index) || !object(choice.delta)) {
+          issue('invalid_field')
+          continue
+        }
+        const t = track(choice.index)
+        if (!event.choices) event.choices=[]
+        if (event.choices.length >= 128) fail('capacity')
+        event.choices.push(choice.index)
+        if (t.finish) issue('order',String(t.index))
+        const d=choice.delta
+        if (d.content != null) append(t,d.content)
+        if (!event.characters) {
+          if (choice.finish_reason) event.kind='finish'
+          else if (d.tool_calls || d.function_call || d.refusal != null) event.kind='nontext'
+        }
+        finish(t,choice.finish_reason)
+      }
+    }
+    function messages(v,type) {
+      use('messages')
+      const t = track(0)
+      if (type === 'message_start') {
+        if (messageStarted || blocks.size || t.finish) fail('mixed')
+        messageStarted = true
+        event.kind='start'
+        return
+      }
+      if (type === 'message_stop') {
+        marker=type
+        event.kind='end'
+        return
+      }
+      if (type === 'message_delta') {
+        messageDelta=true
+        event.kind='finish'
+        finish(t,v.delta?.stop_reason)
+        return
+      }
+      const i=v.index
+      if (!index(i)) { issue('invalid_field'); return }
+      event.block=i
+      if (i < highest || messageDelta) issue('order',String(i))
+      highest = Math.max(highest,i)
+      let b=blocks.get(i)
+      if (type==='content_block_start') {
+        if (b) issue('order',String(i))
+        b={type:v.content_block?.type,closed:false,at:event}
+        blocks.set(i,b)
+        event.kind=b.type==='text'?'start':'nontext'
+        if (!b.type) issue('invalid_field')
+        if (b.type==='text' && v.content_block.text != null) append(t,v.content_block.text,i)
+        return
+      }
+      if (!b) {
+        issue('missing_block_start',String(i))
+        b={closed:false,at:event}
+        blocks.set(i,b)
+      }
+      if (b.closed) issue('order',String(i))
+      if (type==='content_block_stop') {
+        b.closed=true
+        event.kind='block_end'
+      } else if (v.delta?.type==='text_delta') {
+        if (b.type && b.type!=='text') issue('invalid_field')
+        else append(t,v.delta.text,i)
+      } else {
+        event.kind='nontext'
+        if (!v.delta?.type) issue('invalid_field')
+      }
+    }
+
+    for (const f of entries) {
+      event={number:events.length+1,line:f.line,last:f.last,kind:'meta',characters:0}
+      events.push(event)
+      if (f.open) issue('open_frame')
+      if (f.value === null || (f.name === 'ping' && ['', 'ping'].includes(f.value.trim()))) { event.kind='heartbeat'; continue }
+      if (f.value.trim()==='[DONE]') {
+        if (marker || protocol === 'messages') fail('mixed')
+        event.kind='end'
+        marker='[DONE]'
+        continue
+      }
+      let v
+      try { v=JSON.parse(f.value) }
+      catch {
+        event.kind='invalid'
+        issue('invalid_json')
+        if (event.number === entries.length) interrupted=true
+        continue
+      }
+      if (!object(v)) { issue('invalid_field'); event.kind='invalid'; continue }
+      const type = v.type ?? f.name
+      sequence(v.sequence_number)
+      if (type==='ping') { event.kind='heartbeat'; continue }
+      if (marker) fail('mixed')
+      if (type==='error' || v.error) {
+        event.kind='error'
+        interrupted=true
+        issue('stream_error')
+      } else if (Array.isArray(v.choices)) chat(v)
+      else if (['message_start','message_delta','message_stop','content_block_start','content_block_delta','content_block_stop'].includes(type)) messages(v,type)
+      else { event.kind='unknown'; issue('unknown') }
+    }
+    if (!byChoice.size) fail('unsupported')
+    const tracks=Array.from(byChoice.values()).sort((a,b)=>a.index-b.index)
+    if (protocol==='chat') {
+      let expected=0
+      const firstSeen=new Map()
+      for (const e of events) for (const i of e.choices||[]) {
+        if (!firstSeen.has(i)) firstSeen.set(i,e)
+      }
+      for (const t of tracks) {
+        if (t.index>expected) issue('choice_gap',expected+'–'+(t.index-1),firstSeen.get(t.index))
+        expected=t.index+1
+      }
+    }
+    if (protocol==='messages') {
+      if (!messageStarted) issue('missing_start','',events[0])
+      let expected=0
+      for (const [i,b] of Array.from(blocks).sort(([a],[b])=>a-b)) {
+        if (i>expected) issue('block_gap',expected+'–'+(i-1),b.at)
+        if (!b.closed) issue('open_block',String(i))
+        expected=i+1
+      }
+      if (!marker) { interrupted=true; issue('missing_stop') }
+    }
+    for (const t of tracks) {
+      if (!t.finish) {
+        issue('missing_finish',String(t.index))
+        if (!marker) interrupted=true
+      }
+      if (protocol==='messages') t.pieces.sort((a,b)=>a.block-b.block)
+      for (const p of t.pieces) {
+        p.start=t.characters
+        t.characters+=chars(p.text)
+        p.end=t.characters
+      }
+      t.text=t.pieces.map(p=>p.text).join('')
+    }
+    if (protocol==='chat' && format==='SSE' && !marker) { interrupted=true; issue('missing_done') }
+    const status=interrupted?'interrupted':truncated?'truncated':issues.length?'review':'ended'
+    // The first internal fault and the last observed boundary may be different events.
+    const error=issues.find(x=>x.code==='stream_error')
+    const limit=issues.find(x=>x.code==='limit')
+    const tail=events.at(-1)
+    const termination=error?'error':tail.kind==='invalid'?'damaged_tail':limit?'limit':
+      interrupted?'unconfirmed':'observed'
+    const boundaryEvent=error?.event || (termination==='limit'?limit.event:
+      termination==='observed'?events.find(e=>e.kind==='end')?.number || tail.number:tail.number)
+    return {format,protocol,status,marker,termination,boundaryEvent,events,issues,tracks}
+  }
+  // A capture can end between the bytes of a character. Only discard an
+  // incomplete final sequence. Invalid bytes anywhere else remain an error.
+  function recoverBytes(bytes) {
+    if (bytes.byteLength>maxBytes) fail('size')
+    const decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true})
+    const text=decoder.decode(bytes,{stream:true})
+    const report=recover(text)
+    try { decoder.decode() }
+    catch {
+      const count=bytes.byteLength-new TextEncoder().encode(text).length
+      const line=text.split(/\r\n?|\n/).length
+      let tail=report.events.at(-1)
+      if (tail.last<line) {
+        if (report.events.length>=5000) fail('capacity')
+        tail={number:tail.number+1,line,last:line,kind:'invalid',characters:0}
+        report.events.push(tail)
+      }
+      if (report.issues.length>=10000) fail('capacity')
+      report.issues.push({event:tail.number,line,code:'utf8_tail',detail:String(count)})
+      report.status='interrupted'
+      report.termination='damaged_tail'
+      report.boundaryEvent=tail.number
+    }
+    return {text,report}
+  }
+  return {recover,recoverBytes,maxBytes}
+})()
+if (typeof module !== 'undefined') module.exports = StreamRecovery
+
+;
+'use strict'
+// Fictional observing notes. Input is kept identical across UI locales.
+function example(name) {
+  const choice=(index,content,finish_reason=null)=>({index,delta:{content},finish_reason})
+  const split=s=>s.match(/\S+\s*/g)
+  if(name==='cut') {
+    const text='At dusk, the western sky was still bright enough to read the markings on the telescope. We waited for the first stars to appear above the ridge.\n\n'+
+      'By 21:15, the Milky Way stretched from the southern horizon to the roof of the observatory. A narrow band of cloud drifted past the Summer Triangle, then broke apart.\n\n'+
+      'We turned the telescope toward Saturn. Through the eyepiece, the rings appeared as a fine silver line, with a small shadow just'
+    const frames=split(text).map(s=>'data: '+JSON.stringify({choices:[choice(0,s)]}))
+    return frames.join('\n\n')+'\n\ndata: {"choices":[{"index":0,"delta":{'
+  }
+  if(name==='blocks'){
+    const events=[{type:'message_start',message:{content:[]}}]
+    for(const [index,notes] of [[0,'Three exposures were taken from the eastern platform. The first shows a thin crescent Moon against the last light of sunset.\n\n'],
+      [2,'In the final exposure, a low bank of fog obscures the tree line. Above it, the brightest stars remain sharp and the sky is clear.']]){
+      events.push({type:'content_block_start',index,content_block:{type:'text',text:''}})
+      for(const text of split(notes))events.push({type:'content_block_delta',index,delta:{type:'text_delta',text}})
+      events.push({type:'content_block_stop',index})
+    }
+    events.push({type:'message_delta',delta:{stop_reason:'end_turn'}},{type:'message_stop'})
+    return events.map(e=>JSON.stringify(e)).join('\n')
+  }
+  const options=[
+    split('Look for Jupiter above the eastern horizon after sunset. With binoculars, you may see its four largest moons lined up on either side of the planet.'),
+    split('Venus rises before dawn this week. Find a clear view of the eastern horizon and look for a steady point of light above the pale band of sunrise.\n\nA small telescope will reveal its phase. Finish observing before the Sun rises, and keep the telescope pointed away from the Sun.')
+  ]
+  return Array.from({length:Math.max(...options.map(a=>a.length))},(_,i)=>JSON.stringify({
+    choices:options.flatMap((a,k)=>i<a.length?[choice(k,a[i],i===a.length-1?'stop':null)]:[])
+  })).join('\n')
+}
+
+;
+'use strict'
+const labels={
+  offline:['Offline','离线运行'],help:['Guide','使用指南'],title:['Stream recovery','模型分段回复复原'],
+  samples:['Load a sample','载入示例'],cut:['Sample · Interrupted','示例 · 回复中断'],blocks:['Sample · Missing block','示例 · 缺失内容块'],choices:['Sample · Two choices','示例 · 两个候选'],
+  paste:['Paste stream','粘贴数据'],open:['Open file','打开文件'],clear:['Clear workspace','清空工作区'],working:['Reading stream…','正在读取数据…'],
+  empty:['Ready for a stream','等待导入数据'],hint:['Open a UTF-8 file or paste saved SSE or JSONL events.','打开 UTF-8 文件或粘贴已保存的 SSE 或 JSONL 事件。'],try:['Try a sample','体验示例'],
+  signal:['Event signal','事件波形'],body:['Recovered text','复原正文'],source:['Source','源数据'],copy:['Copy','复制'],save:['Save TXT','保存 TXT'],
+  choice:['Choice','候选'],message:['Message','消息'],noText:['No text was received in this selection.','当前选项未收到可复原正文。'],
+  timeline:['Timeline','时间序列'],export:['Save diagnostics as JSON, including recovered text','保存 JSON 诊断，内含复原正文'],diagnostics:['Diagnostics','诊断'],
+  prev:['Previous page','上一页'],next:['Next page','下一页'],toEnd:['Latest','末尾'],first:['Earliest','开头'],input:['Paste one UTF-8 SSE or JSONL response, up to 1 MiB.','粘贴单次回复的 UTF-8 SSE 或 JSONL 数据，最多 1 MiB。'],
+  cancel:['Cancel','取消'],recover:['Recover text','复原正文'],replace:['Discard the current stream?','放弃当前数据？'],warning:['Any unsaved work in this view will be lost. Cancel to save it first.','尚未导出的结果会丢失。可取消并先保存。'],confirm:['Discard and continue','放弃并继续'],close:['Close','关闭'],
+  how:['Open or paste one Chat Completions or Claude Messages stream. The signal shows received Unicode characters in event order, across all choices. Select an event or a diagnostic to locate its source.','打开或粘贴一份 Chat Completions 或 Claude Messages 流。波形按接收顺序显示每个事件中所有候选的 Unicode 码点数。选择事件或诊断可定位源数据。'],
+  explain:['An end marker cannot prove that every piece arrived. Missing indices and explicit sequence jumps are clues. Identical adjacent fragments stay in the text. A damaged record contributes no guessed words.','结束标记无法证明所有片段都已收到。索引或显式序号跳变提示可能有缺口。相邻重复片段照原样保留，损坏记录不补写。'],
+  privacy:['Only your language choice is remembered. TXT and Copy use the selected text without warning labels. Diagnostic JSON includes all recovered text and event positions. Treat both as private.','仅在本机记住语言。TXT 与复制只含所选正文，不含警告标注。诊断 JSON 含全部复原文字及事件位置，请妥善保管。'],
+  event:['Event','事件'],line:['Line','行'],kind:['Type','类型'],piece:['Fragment','片段'],location:['Location','位置'],finding:['Finding','检查结果'],
+  chars:['characters','个字符'],events:['events','个事件'],pieces:['text fragments','个正文片段'],axis:['Characters per event','每个事件的字符数'],binned:['Peak per group','每组峰值'],
+  marker:['End marker','结束标记'],absent:['Absent','未见'],reasons:['Finish reasons','结束原因'],last:['Last text','末段正文'],finish:['Finish','结束原因'],none:['None','无'],
+  choice_gap:['Missing choice indices','缺失的候选索引'],unconfirmed:['End unconfirmed','未确认结束'],observedTo:['Seen through','收到至'],
+  interrupted:['Interrupted','已中断'],truncated:['Truncated','已截断'],review:['Review needed','需核对'],ended:['Ended','已结束'],
+  stopAt:['Cut at','中断于'],gapAt:['Check','核对'],endAt:['End at','结束于'],lastAt:['Last received character','已收到的末字符'],gap:['Check gap','核对缺口'],jump:['Inspect source','查看源数据'],
+  sampleFile:['Sample','示例数据'],pasted:['Pasted stream','粘贴的数据'],notice:['No issues detected in the observed events.','在已收到的事件中未发现异常。'],copied:['Text copied','已复制正文'],copyFail:['Selection ready. Press Ctrl+C or ⌘C.','已选中正文，按 Ctrl+C 或 ⌘C 复制。'],
+  inputError:['Paste the saved stream to continue.','请先粘贴流数据。'],size:['File too large. Use a stream up to 1 MiB.','数据过大，请使用不超过 1 MiB 的流。'],capacity:['Too many events or choices. Try a smaller excerpt.','事件或候选过多，请截取较短的片段。'],
+  mixed:['Multiple responses detected. Open one response at a time.','检测到多份回复，请逐份导入。'],unsupported:['No supported events. Try raw Chat Completions or Claude Messages SSE or JSONL.','未识别到支持的事件。请使用 Chat Completions 或 Claude Messages 的 SSE 或 JSONL 原文。'],encoding:['Cannot read this file. Try a UTF-8 text file.','文件读取失败，请尝试 UTF-8 文本文件。'],
+  text:['Text','正文'],start:['Start','开始'],nontext:['Non-text','非正文'],block_end:['Block end','块结束'],end:['End','结束'],heartbeat:['Heartbeat','心跳'],invalid:['Invalid','损坏'],meta:['Metadata','元数据'],error:['Error','错误'],unknown:['Unknown event','未知事件'],
+  utf8_tail:['Incomplete UTF-8 at EOF. Omitted byte count','文件末尾的 UTF-8 字符残缺，未计入的字节数'],
+  invalid_json:['Invalid or cut JSON. Excluded from text.','JSON 损坏或被截断，未计入正文。'],open_frame:['No blank line closed this SSE event.','SSE 事件缺少结尾空行。'],
+  missing_done:['No [DONE] at the end of the stream.','流末尾未见 [DONE]。'],missing_finish:['No finish reason for index','未见结束原因，索引'],missing_stop:['Missing message_stop at stream end.','流末尾缺少 message_stop。'],
+  missing_start:['No message_start in capture.','输入中未见 message_start。'],missing_block_start:['Missing start for block','缺少开始标记，块'],open_block:['No end for block','缺少结束标记，块'],
+  stream_error:['A stream error was received.','收到流错误事件。'],invalid_field:['Missing or invalid event field.','事件字段缺失或无效。'],block_gap:['Missing block indices','缺失的块索引'],sequence_gap:['Sequence jump over','序号跳过'],order:['Out of order or repeated boundary','顺序异常或边界重复'],duplicate_sequence:['Repeated sequence number','重复的序号'],repeat:['Repeated text kept at index','已保留重复正文，索引'],limit:['Output limited by','输出受限于'],other_stop:['Check finish reason','请核对结束原因'],
+  tooMany:['More than 128 choices. Use a smaller capture.','候选超过 128 个，请缩小范围。']
+}
+const icons={
+  shield:'M12 3 4 6v6q0 6 8 9 8-3 8-9V6z M9 12l2 2 4-5',
+  book:'M12 6Q7 3 3 5v14q5-2 9 1 4-3 9-1V5q-4-2-9 1v14',
+  down:'m7 10 5 5 5-5',left:'m14 6-6 6 6 6',right:'m10 6 6 6-6 6',tail:'M5 6l6 6-6 6M12 6l6 6-6 6',
+  trash:'M3 6h18M6 6l1 15h10l1-15M9 6V3h6v3M10 10v7m4-7v7',
+  paste:'M8 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-3M8 3h8v5H8zM8 12h8m-8 4h5',
+  open:'M3 18V5h7l2 3h8v3M3 19l3-8h16l-3 8z',
+  wave:'M1 12h3m2-5v10m4-14v18m4-13v8m4-11v14m3-7h2',
+  text:'M5 4h14m-14 5h14m-14 5h9M5 19h12',code:'m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16',
+  copy:'M9 9h12v12H9zM15 6V3H3v12h3',download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  check:'M4 13l5 5L20 6',warn:'M12 3 2 21h20zM12 9v5m0 3v.1',cut:'M9 4 4 12h7l-1 8 10-11h-7l2-5z'
+}
+
+;
+'use strict'
+const $=id=>document.getElementById(id)
+const key='LXStreamLodestar.lang'
+let zh=false, result, source='', filename='', sample='', choice=0, diagnostic=false, raw=false
+let selected=0, offset=0, pending, toastTimer, errorKey='', alertKey='', busy=false
+const batch=40
+try { zh=localStorage.getItem(key)==='zh-CN' } catch {}
+const t=k=>labels[k][zh?1:0]
+const el=(tag,text,cls)=>{
+  const e=document.createElement(tag)
+  e.textContent=text
+  if(cls)e.className=cls
+  return e
+}
+function icon(k) {
+  const box=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  box.setAttribute('viewBox','0 0 24 24')
+  box.setAttribute('class','icon')
+  box.setAttribute('aria-hidden','true')
+  const path=document.createElementNS(box.namespaceURI,'path')
+  path.setAttribute('d',icons[k])
+  box.append(path)
+  return box
+}
+function pressed(id,on){$(id).setAttribute('aria-pressed',String(on))}
+function named(e,label){e.setAttribute('aria-label',label);e.title=label}
+function announce(msg){
+  clearTimeout(toastTimer)
+  $('toast').textContent=msg
+  toastTimer=setTimeout(()=>$('toast').textContent='',3200)
+}
+function language(next,remember=true){
+  const pos=[$('log').scrollTop,$('page').scrollTop,$('page').scrollLeft]
+  zh=next
+  const code=zh?'zh-CN':'en'
+  if(remember)try{localStorage.setItem(key,code)}catch{}
+  document.documentElement.lang=code
+  document.title='LXStreamLodestar · '+t('title')
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t)
+  for(const e of document.querySelectorAll('[data-aria]'))named(e,t(e.dataset.aria))
+  for(const e of document.querySelectorAll('[data-icon]')){
+    if(!e.querySelector('svg'))e.prepend(icon(e.dataset.icon))
+  }
+  $('zhDialog').textContent=zh?'English':'简体中文'
+  pressed('zh',zh)
+  pressed('en',!zh)
+  $('error').textContent=errorKey?t(errorKey):''
+  $('alert').textContent=alertKey?t(alertKey):''
+  $('toast').textContent=''
+  if(result){
+    render()
+    $('log').scrollTop=pos[0]
+    $('page').scrollTop=pos[1]
+    $('page').scrollLeft=pos[2]
+  }
+}
+const id=n=>'#'+String(n).padStart(2,'0')
+const line=e=>t('line')+' '+e.line+(e.last>e.line?'–'+e.last:'')
+const list=()=>diagnostic?result.issues:result.events
+const current=()=>result.tracks[choice]
+const endPage=()=>Math.floor(Math.max(list().length-1,0)/batch)*batch
+const isCut=()=>['interrupted','truncated'].includes(result.status)
+const showSource=(v)=>{
+  raw=v
+  renderText()
+  if(!selected)$('page').scrollTop=0
+}
+function signal(){
+  if(!result)return
+  const {events,issues,status}=result
+  const max= Math.max(1,...events.map(e=>e.characters))
+  const focus=issues.find(x=>['invalid_json','stream_error','limit','sequence_gap','block_gap','choice_gap'].includes(x.code))||issues[0]
+  const n=isCut()?result.boundaryEvent:(focus?.event||result.boundaryEvent)
+  const e=events[n-1]
+  const w=Math.max(265,Math.floor($('chart').getBoundingClientRect().width/(parseFloat(getComputedStyle(document.documentElement).zoom)||1)))
+  const end=w-(w>640?184:104)
+  const bins=Math.min(events.length,Math.floor(end/5))
+  const step=(end-12)/bins
+  const x=i=>6+(i-.5)*step
+  const boundary=Math.min(end,x(n*bins/events.length+.5))
+  const color=status==='ended'?'#76edcf':'#ffad85'
+  // Numeric geometry only. All capture-derived strings are inserted via textContent.
+  let svg='<svg aria-hidden="true" width="100%" height="136" viewBox="0 0 '+w+' 136" preserveAspectRatio="none">'
+  svg+='<defs><linearGradient id="bar" x2="0" y2="1"><stop stop-color="#87ffdc"/><stop offset=".52" stop-color="#50e8c3"/><stop offset="1" stop-color="#40bea9"/></linearGradient><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="'+color+'" stroke-opacity=".13"/></pattern></defs>'
+  for(let y=12;y<114;y+=24)svg+='<path d="M0 '+y+'H'+end+'" class="grid"/>'
+  const ticks=Math.min(events.length,Math.max(2,Math.floor(end/83)))
+  for(let j=0;j<ticks;j++){
+    const i=1+Math.round(j*(events.length-1)/Math.max(1,ticks-1))
+    const a=x((i-.5)*bins/events.length+.5)
+    svg+='<path d="M'+a+' 6v106" class="grid"/><text x="'+a+'" y="130" text-anchor="'+(j===0?'start':j===ticks-1?'end':'middle')+'">'+id(i)+'</text>'
+  }
+  svg+='<path d="M0 60H'+end+'" stroke="#508b93"/>'
+  for(let b=0;b<bins;b++){
+    const group=events.slice(Math.floor(b*events.length/bins),Math.floor((b+1)*events.length/bins))
+    const h=Math.max(2,96*Math.max(...group.map(item=>item.characters))/max)
+    const width=Math.min(9,step*.64)
+    const hot=selected && group.some(item=>item.number===selected)
+    const issue=group.some(item=>item.number===n) && focus
+    svg+='<rect x="'+(x(b+1)-width/2)+'" y="'+(60-h/2)+'" width="'+width+'" height="'+h+'" rx="'+Math.min(4,width/2)+'" fill="'+(hot?'white':issue?color:'url(#bar)')+'"/>'
+  }
+  if(isCut())svg+='<rect x="'+end+'" y="5" width="'+(w-end)+'" height="108" fill="url(#hatch)"/>'
+  svg+='<path d="M'+boundary+' 4v110" stroke="'+color+'" stroke-width="1.5" stroke-dasharray="4 3"/><circle cx="'+boundary+'" cy="60" r="5" fill="'+color+'" stroke="#181d38" stroke-width="2"/>'
+  svg+='</svg>'
+  const chart=$('chart')
+  chart.innerHTML=svg
+  const jump=el('button','')
+  jump.className='pin'
+  jump.style.color=color
+  jump.style.width=(w-end-8)+'px'
+  jump.append(el('span',t(result.termination==='unconfirmed'?'observedTo':isCut()?'stopAt':focus?'gapAt':'endAt')+' '+id(n)),el('small',line(e)))
+  named(jump,t('jump')+' · '+line(e))
+  jump.onclick=()=>inspect(n)
+  chart.append(jump)
+  $('scale').textContent=t(bins<events.length?'binned':'axis')
+}
+function renderText(){
+  const tr=current()
+  const {events,issues}=result
+  pressed('textTab',!raw)
+  pressed('sourceTab',raw)
+  $('bodyText').hidden=raw
+  $('sourceText').hidden=!raw
+  $('boundary').hidden=raw || !tr.text || !isCut()
+  $('noText').hidden=raw || !!tr.text
+  $('copy').disabled=$('save').disabled=!tr.text
+  $('choice').hidden=raw || result.tracks.length<2
+  $('fileName').textContent=filename||(sample?t('sampleFile'):t('pasted'))
+  $('size').textContent=raw?result.format:tr.characters+' '+t('chars')
+  named($('page'),t(raw?'source':'body'))
+  $('bodyText').replaceChildren()
+  $('sourceText').replaceChildren()
+  if(raw){
+    const e=events[selected-1]
+    if(!e)$('sourceText').textContent=source
+    else {
+      const lines=source.split(/\r\n?|\n/)
+      const before=lines.slice(0,e.line-1).join('\n')
+      $('sourceText').append(before?before+'\n':'',el('mark',lines.slice(e.line-1,e.last).join('\n')),'\n'+lines.slice(e.last).join('\n'))
+    }
+  }else{
+    const gaps=issues.filter(x=>['sequence_gap','invalid_json','block_gap','stream_error','invalid_field','unknown'].includes(x.code)).map(x=>x.event).sort((a,b)=>a-b)
+    let g=0
+    const fragment=document.createDocumentFragment()
+    for(const p of tr.pieces){
+      if(g<gaps.length && gaps[g]<=p.event){
+        const gap=el('button',t('gap')+' · '+id(gaps[g]),'gap')
+        const number=gaps[g]
+        gap.onclick=()=>inspect(number)
+        fragment.append(gap)
+        while(g<gaps.length && gaps[g]<=p.event)g++
+      }
+      const s=el(selected===p.event?'mark':'span',p.text)
+      s.title=id(p.event)+' · '+t('line')+' '+p.line+' · '+(p.start+1)+'–'+p.end
+      fragment.append(s)
+    }
+    $('bodyText').append(fragment)
+    $('boundary').textContent=t('lastAt')+' · '+tr.characters
+  }
+  const last=tr.pieces.at(-1)
+  $('last').textContent=t('last')+'  '+(last?id(last.event)+' · '+t('line')+' '+last.line:'—')
+  $('finish').textContent=t('finish')+'  '+(tr.finish||'—')
+  const mark=$('page').querySelector('mark')
+  if(mark)$('page').scrollTop=mark.offsetTop-$('page').clientHeight/2
+}
+function inspect(number){
+  selected=number
+  raw=true
+  const event=result.events[number-1]
+  const i=result.tracks.findIndex(x=>event.choices?.includes(x.index))
+  if(i>=0 && !event.choices?.includes(current().index))choice=i
+  if(!diagnostic)offset=Math.floor((number-1)/batch)*batch
+  render()
+  const active=$('log').querySelector('[aria-pressed=true]')
+  if(active)$('log').scrollTop=active.offsetTop-$('log').clientHeight/2
+  $('page').focus({preventScroll:true})
+}
+function renderLog(){
+  const log=$('log'), data=list(), cols=$('columns')
+  log.replaceChildren()
+  named(log,t(diagnostic?'diagnostics':'timeline'))
+  cols.classList.toggle('diag',diagnostic)
+  cols.replaceChildren(...(diagnostic?['location','finding']:['event','kind','piece','line']).map(k=>el('span',t(k))))
+  if(!data.length)log.append(el('p',t('notice'),'notice'))
+  const preview=new Map()
+  for(const tr of result.tracks)for(const p of tr.pieces){
+    const old=preview.get(p.event)
+    if(!old || tr===current())preview.set(p.event,(result.tracks.length>1?'['+tr.index+'] ':'')+p.text.slice(0,100))
+  }
+  for(const item of data.slice(offset,offset+batch)){
+    const e=diagnostic?result.events[item.event-1]:item
+    const b=el('button','',diagnostic?'event diag':'event')
+    b.setAttribute('aria-pressed',String(e.number===selected))
+    b.onclick=()=>inspect(e.number)
+    const hasIssue=result.issues.some(x=>x.event===e.number)
+    if(hasIssue)b.classList.add('flag')
+    if(diagnostic){
+      const loc=el('span',id(e.number))
+      loc.append(el('small',line(e)))
+      b.append(loc,el('span',t(item.code)+(item.detail?' · '+item.detail.replace(/^(\d+)–\1$/,'$1'):'')))
+    } else {
+      const desc=el('span',t(e.kind),'type')
+      const fragment=el('span',preview.get(e.number)||'—','excerpt')
+      const num=el('span',id(e.number),'num')
+      b.append(num,desc,fragment,el('span',String(e.line),'ln'))
+    }
+    b.title=[t('jump'),id(e.number),line(e),e.characters+' '+t('chars')].join(' · ')
+    log.append(b)
+  }
+  $('prev').disabled=offset===0
+  $('next').disabled=offset+batch>=data.length
+  $('range').textContent=data.length?(offset+1)+'–'+Math.min(offset+batch,data.length)+' / '+data.length:'0 / 0'
+  $('toEnd').disabled=!data.length
+}
+function render(){
+  $('workspace').hidden=!result
+  $('empty').hidden=!!result
+  $('reset').disabled=!result
+  $('sample').value=sample
+  if(!result)return
+  const {events,tracks,format,protocol,marker,status,issues}=result
+  $('identity').textContent=(protocol==='chat'?'Chat Completions':'Claude Messages')+'   /   '+format
+  $('status').className=status
+  $('status').replaceChildren(icon(status==='ended'?'check':'warn'),t(result.termination==='unconfirmed'?'unconfirmed':status))
+  $('count').textContent=events.length+' '+t('events')
+  $('parts').textContent=tracks.reduce((a,b)=>a+b.pieces.length,0)+' '+t('pieces')
+  $('end').textContent=t('marker')+'  ·  '+(marker||(format==='JSONL' && protocol==='chat' && tracks.every(v=>v.finish)?t('reasons'):t('absent')))
+  $('choice').replaceChildren(...tracks.map((v,i)=>new Option(t('choice')+' '+v.index,String(i))))
+  $('choice').value=String(choice)
+  $('diagnostics').replaceChildren(t('diagnostics'),el('span',String(issues.length),'badge'))
+  pressed('timeline',!diagnostic)
+  pressed('diagnostics',diagnostic)
+  signal()
+  renderText()
+  renderLog()
+}
+function install(next,str='',file='',demo=''){
+  result=next
+  source=str
+  filename=file
+  sample=demo
+  choice=selected=0
+  diagnostic=raw=false
+  errorKey=alertKey=''
+  $('alert').textContent=$('error').textContent=$('data').value=''
+  offset=result?endPage():0
+  render()
+  $('page').scrollTop=0
+  $('log').scrollTop=$('log').scrollHeight
+}
+function protect(action){
+  if(result && !sample){
+    pending=action
+    $('guard').showModal()
+  }else action()
+}
+function demo(name){
+  $('sample').value=sample
+  const str=example(name)
+  protect(()=>install(StreamRecovery.recover(str),str,'',name))
+}
+function save(text,type,name){
+  const a=el('a','')
+  const url=URL.createObjectURL(new Blob([text],{type}))
+  a.href=url
+  a.download=name
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+async function load(file){
+  if(busy)return
+  busy=true
+  const fromDialog=!file
+  $('busy').hidden=false
+  $('recover').disabled=true
+  $('recover').textContent=t('working')
+  $('alert').textContent=$('error').textContent=''
+  $('workspace').inert=true
+  document.querySelector('.toolbar').inert=true
+  try{
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+    if(file && file.size>StreamRecovery.maxBytes)throw Error('size')
+    const {text:data,report}=file?StreamRecovery.recoverBytes(await file.arrayBuffer()):
+      {text:$('data').value,report:StreamRecovery.recover($('data').value)}
+    if(fromDialog && !$('entry').open)return
+    if(fromDialog)$('entry').close()
+    protect(()=>install(report,data,file?.name))
+  }catch(err){
+    const code=err.message==='input'?(file?'unsupported':'inputError'):Object.hasOwn(labels,err.message)?err.message:'encoding'
+    if(fromDialog){
+      errorKey=code
+      $('error').textContent=t(code)
+      $('data').focus()
+    }else{
+      alertKey=code
+      $('alert').textContent=t(code)
+    }
+  }finally{
+    busy=false
+    $('workspace').inert=false
+    document.querySelector('.toolbar').inert=false
+    $('busy').hidden=true
+    $('recover').disabled=false
+    $('recover').textContent=t('recover')
+  }
+}
+$('en').onclick=()=>language(false)
+$('zh').onclick=()=>language(true)
+$('zhDialog').onclick=()=>language(!zh)
+$('guide').onclick=()=>$('manual').showModal()
+$('sample').onchange=e=>demo(e.target.value)
+$('try').onclick=()=>demo('cut')
+$('reset').onclick=()=>protect(()=>install(null))
+$('confirm').onclick=()=>{ $('guard').close(); pending?.(); pending=null }
+$('guard').onclose=()=>{pending=null}
+for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close()
+$('open').onclick=()=>$('file').click()
+$('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)load(f)}
+$('paste').onclick=()=>{
+  errorKey=''
+  $('error').textContent=''
+  $('entry').showModal()
+  $('data').focus()
+}
+$('recover').onclick=()=>load()
+$('data').onkeydown=e=>{
+  if(e.key==='Enter' && (e.ctrlKey||e.metaKey)){e.preventDefault();load()}
+}
+$('choice').onchange=e=>{ choice=Number(e.target.value);selected=0;render();$('page').scrollTop=0 }
+$('textTab').onclick=()=>showSource(false)
+$('sourceTab').onclick=()=>showSource(true)
+$('timeline').onclick=()=>{diagnostic=false; offset=endPage(); render(); $('log').scrollTop=$('log').scrollHeight}
+$('diagnostics').onclick=()=>{diagnostic=true; offset=0; render(); $('log').scrollTop=0}
+$('prev').onclick=()=>{offset-=batch;renderLog();$('log').scrollTop=0}
+$('next').onclick=()=>{offset+=batch;renderLog();$('log').scrollTop=0}
+$('toEnd').onclick=()=>{offset=endPage();renderLog();$('log').scrollTop=$('log').scrollHeight}
+$('save').onclick=()=>save(current().text,'text/plain;charset=utf-8','recovered-'+current().index+'.txt')
+$('report').onclick=()=>save(JSON.stringify(result,null,2),'application/json','diagnostics.json')
+$('copy').onclick=async()=>{
+  const text=current().text
+  try{await navigator.clipboard.writeText(text);announce(t('copied'))}
+  catch{
+    const temp=el('textarea','')
+    temp.value=text
+    document.body.append(temp)
+    temp.select()
+    const ok=document.execCommand('copy')
+    temp.remove()
+    if(!ok){
+      $('data').value=text
+      $('paste').click()
+      $('data').select()
+    }
+    announce(t(ok?'copied':'copyFail'))
+  }
+}
+new ResizeObserver(()=>{if(result)signal()}).observe($('chart'))
+language(zh,false)
+demo('cut')
+</script>
+</body>
+</html>

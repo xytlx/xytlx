@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXIndentLark</title>
+<style>*{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --ink:#122444;--muted:#536987;--blue:#184edb;--deep:#1139ad;--border:#ccd9ec;
+  --faint:#e1e9f5;--tint:#eff5ff;--green:#08725c;--gold:#864009;
+  --mono:Consolas,"SFMono-Regular","Liberation Mono",monospace;
+  --rhythm:25px;--font:15px;--gutter:61px;--pad:15px;
+  font:15px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);background:#f2f6fc;
+}
+body{container-type:inline-size;margin:0;min-height:100vh;background:linear-gradient(145deg,#f9fbff,#edf4fe 70%,#f5f9ff)}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,select,input[type=number]{border:1px solid #b9cae1;background:white;border-radius:8px}
+button,select{height:40px;white-space:nowrap;font-size:14px;font-weight:600}
+button{padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s ease-out}
+button:enabled:hover,select:enabled:hover{color:var(--deep);background:#e7efff}
+button:active:enabled{transform:translateY(1px)}
+button.bare{border-color:transparent;background:transparent;color:#354d6c}
+button.primary{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 3px 6px #143caa1f}
+button.primary:enabled:hover{background:var(--deep);color:white}
+button:disabled,select:disabled{opacity:.52;cursor:default;box-shadow:none}
+button[data-a]{width:40px;padding:0}
+select{padding:0 10px}
+:focus-visible{outline:3px solid #2459de;outline-offset:2px}
+::selection{color:var(--ink);background:#b9d5ff}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex-shrink:0}
+.container{width:min(92%,1344px);margin:0 auto}
+header{border-bottom:1px solid var(--border);background:#ffffffed}
+.toolbar,.brand,.actions,.example,.intro,.options,.seg,.bar,h2,.readout,.line,.bottom,.export,.ruler,.scale,footer,footer>span,#status,.online,.buttons{display:flex;align-items:center}
+.toolbar{min-height:76px;gap:20px}
+.brand{gap:12px;font-size:21px;font-weight:700;letter-spacing:-.7px}
+.brand svg{display:block;width:39px;height:39px}
+.online{gap:6px;font-size:13px;color:var(--green);font-weight:600}
+.online .icon,footer .icon{width:16px;height:16px}
+.actions{gap:10px;margin-left:auto}
+.example{gap:7px;padding-left:12px;border-radius:8px;background:var(--tint);color:var(--deep);font-size:14px}
+.example select{background:transparent;border:none;color:var(--deep);padding-left:0}
+.example select:disabled{opacity:1}
+.reset{padding:0 10px}
+.seg{border:1px solid var(--border);border-radius:9px;padding:3px;background:#edf2fa;gap:2px}
+.seg button{height:31px;border:0;color:var(--muted);background:none;padding:0 12px;font-size:13px;border-radius:6px}
+.seg button[aria-pressed=true]{background:white;color:var(--deep);box-shadow:0 1px 4px #25416d29}
+.languages{margin-left:10px}
+.intro{justify-content:space-between;gap:14px;padding:27px 0 23px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(27px,2.5vw,34px);line-height:1.23;letter-spacing:-1px;font-weight:680}
+:lang(zh-CN) h1{letter-spacing:0}
+p{color:var(--muted);margin-top:7px}
+.options{gap:10px}
+.switch{width:32px;height:19px;border-radius:14px;background:#7487a4;padding:3px;display:inline-flex}
+.switch:before{content:"";width:13px;height:13px;background:white;border-radius:50%}
+[aria-pressed=true] .switch{background:var(--blue);justify-content:flex-end}
+#settings{background:white}
+#settings:hover{border-color:var(--blue)}
+#settings.active{color:var(--deep);background:var(--tint);border-color:#7099ee}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);grid-template-rows:repeat(2,minmax(300px,1fr));gap:18px 22px;min-height:clamp(618px,calc(100vh - 257px),900px)}
+.panel{background:white;border:1px solid var(--border);border-radius:15px;box-shadow:0 3px 8px #24467408;display:flex;flex-direction:column;min-width:0}
+.input:focus-within{border-color:#648ce3;box-shadow:0 0 0 2px #b5d1ff}
+.bar{min-height:60px;padding:8px 18px 8px 21px;gap:12px;border-bottom:1px solid var(--faint)}
+.bar h2{margin-right:auto}
+h2{font-size:17px;letter-spacing:-.3px;font-weight:650;gap:10px}
+h2 .icon{width:20px;height:20px;color:var(--blue)}
+.line,.subtle{font-size:13px;color:var(--muted);font-weight:500;gap:9px}
+#line[aria-invalid=true]{border-color:var(--gold);color:var(--gold)}
+#line{width:74px;padding:4px 0 4px 8px;text-align:center;height:32px;font:600 15px var(--mono);color:var(--deep);background:#f6f9ff}
+.readout{justify-content:space-between;border-top:1px solid var(--faint);font-size:13px;min-height:39px;color:var(--muted);gap:6px;padding:4px 20px}
+.readout span:first-child{font-weight:600;color:#445c7e}
+.readout span:first-child:before{content:"";display:inline-block;width:13px;height:10px;margin-right:8px;border-left:1px dashed currentColor;border-right:1px dashed currentColor;background:linear-gradient(currentColor,currentColor) center/75% 1px no-repeat;vertical-align:middle}
+.editor,.preview{position:relative;flex:1;min-height:0}
+.mirror,.editor textarea,.preview{font:var(--font)/var(--rhythm) var(--mono);font-variant-ligatures:none;letter-spacing:0;tab-size:4;white-space:pre}
+.mirror,.editor textarea{position:absolute;inset:0;width:100%;height:100%;border:0;margin:0;resize:none;outline:0}
+.mirror{pointer-events:none;overflow:hidden;padding:var(--pad) 0}
+.editor textarea{color:transparent;background:transparent;padding:var(--pad) 12px var(--pad) var(--gutter);caret-color:var(--blue);overflow:auto}
+.editor textarea::selection{color:transparent;background:#80afff55}
+.editor textarea::placeholder{color:#586e8c}
+.mirror,.preview,.editor textarea{scrollbar-width:thin;scrollbar-color:#bdcde4 transparent}
+.row{height:var(--rhythm);display:flex;min-width:100%;width:max-content;padding-right:16px}
+.num{display:inline-block;flex:none;width:var(--gutter);padding-right:19px;text-align:right;color:#627692;font-size:13px;user-select:none;font-variant-numeric:tabular-nums}
+.anchor{background:#e9f1ff}
+.anchor .num{color:var(--blue);font-weight:bold;position:relative}
+.anchor .num:before{position:absolute;left:12px;content:"";top:calc(50% - 5px);border-left:7px solid var(--blue);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.ind{position:relative;color:#5979ab;white-space:pre;display:inline-block}
+.ind:before{content:"";position:absolute;inset:2px 0;pointer-events:none;background:radial-gradient(ellipse at center,#bed0e9 0.85px,transparent 1px) left top/2px 4px repeat-y}
+.ind.tab{width:4ch}
+.kw{color:#7937b3;font-weight:600}
+.str{color:#007452}.fn{color:#124fbd}.digit{color:#a23913}.comment{color:#546f7e;font-style:italic}
+.result{grid-area:1/2/3/3;border-color:#b5cbf4}
+.result .bar{min-height:64px}
+.preview{overflow:auto;padding:21px 0;flex:1 1 0;height:0;min-height:245px;outline-offset:-4px}
+.preview .row.context{color:#536783}
+.preview .inserted{background:#ebf3ff}
+.preview .inserted .num{color:var(--blue);position:relative}
+.preview .inserted .num:before{content:"+";position:absolute;left:12px;font-size:15px;font-weight:600}
+.preview .start{box-shadow:inset 0 1px #c1d9fe}
+.preview .end{border-bottom:1px solid #c1d9fe}
+.preview .standalone .num{color:var(--blue)}
+.preview .ind{color:#3d66a9}
+.placeholder{padding:14px 22px;color:var(--muted);font:15px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;white-space:normal}
+.ruler{padding:15px 21px;gap:12px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--faint);font-size:14px;font-weight:600;color:#364c6d}
+.scale{gap:3px}
+.scale button,.scale select{height:33px;min-width:32px;border:1px solid transparent;border-radius:6px;padding:0 7px;color:#415677;font:600 14px var(--mono)}
+.scale select{max-width:55px;background:#f0f5fc;padding:0 4px}
+.scale #auto{font:600 13px "Segoe UI","Microsoft YaHei",system-ui,sans-serif;padding:0 11px;margin-right:5px}
+.scale button:not(#auto){padding-top:5px;background-image:linear-gradient(#94aaca,#94aaca);background-repeat:no-repeat;background-size:1px 5px;background-position:top center}
+.scale .current{background-color:var(--tint);border-color:#a4c4ff;color:var(--deep)}
+.scale [aria-pressed=true],.scale .chosen{background-color:var(--blue);color:white}
+.bottom{justify-content:space-between;gap:14px;border-top:1px solid var(--faint);padding:21px;flex-wrap:wrap}
+#status{gap:7px;color:var(--green);font-size:15px;font-weight:650}
+#status.caution{color:var(--gold)}
+#summary{color:var(--muted);font-size:13px;display:block;margin-top:3px}
+.export{gap:9px}
+.export button{height:45px}
+#save{width:45px}
+#copy{min-width:159px;font-size:15px;padding:0 19px}
+#notice{margin:0 20px 16px;border-radius:8px;background:#fff4db;padding:10px 14px;font-size:14px;color:var(--gold)}
+footer{justify-content:space-between;gap:8px;color:var(--muted);font-size:13px;padding:17px 2px}
+footer>span{gap:7px}
+dialog{color:var(--ink);border:1px solid var(--border);width:min(92%,480px);border-radius:16px;box-shadow:0 20px 60px #14285130;padding:26px}
+dialog::backdrop{background:#12284c52}
+dialog h2{font-size:21px}
+dialog label{margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+dialog select{width:120px}
+dialog p{margin-top:15px}
+.buttons{margin-top:24px;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#copyArea{margin-top:14px;min-height:160px;width:100%;font-family:var(--mono)}
+@media(min-height:980px){:root{--rhythm:27px;--font:16px}}
+@container (max-width:1150px){
+ .container{width:95%}.toolbar,.actions{gap:6px}.online{display:none}.workspace{gap:14px}
+ .bar,.bottom,.ruler{padding-inline:14px;gap:7px}.scale{gap:1px}.scale button{min-width:27px;padding-inline:5px}
+ .scale #auto{padding-inline:6px}.seg button{padding-inline:9px}.languages{margin:0}
+ .options{gap:0}#copy{min-width:134px;padding:0 11px}
+ .workspace{--font:14px;--gutter:51px}
+}
+@container (max-width:930px){
+ .toolbar,.intro{flex-wrap:wrap;padding-block:16px}
+ .actions{flex-wrap:wrap;margin-left:0}.intro{gap:10px}.workspace{grid-template-columns:minmax(0,1fr);grid-template-rows:320px 320px 590px}
+ .result{grid-area:auto}.workspace:has(#notice:not([hidden])){grid-template-rows:320px 320px minmax(685px,auto)}
+ .intro p{font-size:14px}.online{display:flex}.container{max-width:760px}
+}
+@container (max-width:600px){
+ .bar,.ruler,.bottom{flex-wrap:wrap;padding:9px 10px}
+ .actions,.options{flex-wrap:wrap}.readout{padding-inline:10px}
+ .ruler{justify-content:center}.workspace{grid-template-rows:320px 320px 660px}
+ .toolbar{gap:12px}.languages{margin-left:0}.result .bar{padding-block:12px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+@media(forced-colors:active){.mirror{display:none}.editor textarea{color:CanvasText}.scale button[aria-pressed=true],.seg button[aria-pressed=true]{outline:2px solid Highlight}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<symbol id="i-clear" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.7L4 9m0-6v6h6"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4.5 2.6Q12 12.4 12 14m0 3h.01"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm6 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><path d="M8 3h8l4 4v14H4V3zM14 3v6h6M8 13h8m-8 4h5"/></symbol>
+<symbol id="i-snippet" viewBox="0 0 24 24"><path d="m7 8-5 4 5 4m10-8 5 4-5 4M14 4l-4 16"/></symbol>
+<symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 18V5h7l2 3h8v3M3 19l3-8h16l-3 8z"/></symbol>
+<symbol id="i-result" viewBox="0 0 24 24"><path d="M4 5h16M4 19h16m-9-9h9m-9 4h6M3 9l3 3-3 3"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 8h11v13H9zM5 16H3V3h11v2"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-14 0 3 3 5-6"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 21h20L12 3Zm0 6v5m0 3h.01"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="i-example" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 3v18m4-13h4m-4 4h4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-5-5 5 5-5 5"/></symbol>
+</svg>
+
+<header>
+  <div class="container toolbar">
+    <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#184edb"/>
+  <path fill="#96dcff" d="M6 15 38 25 21 32Z"/>
+  <path fill="white" d="M8 7 38 25 47 17 59 21 49 24 37 40 27 42 13 55 17 39 30 34Z"/>
+  <path fill="#a9e6ff" d="M17 39 38 25 30 35 27 42 13 55Z"/>
+  <path d="M35 48h17M41 55h11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+</svg>
+</span>LXIndentLark</div>
+    <span class="online"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span data-t="offline"></span></span>
+    <div class="actions">
+      <label class="example"><svg class="icon" aria-hidden="true"><use href="#i-example"/></svg><span id="sampleTag" data-t="example"></span>
+        <select id="example" data-a="sampleLabel">
+          <option value="custom" data-t="custom" disabled></option>
+          <option value="python">Python</option><option value="js">JavaScript</option><option value="tabs">TypeScript</option>
+        </select>
+      </label>
+      <button class="bare reset" id="clear"><svg class="icon" aria-hidden="true"><use href="#i-clear"/></svg><span data-t="clear"></span></button>
+      <button class="bare" id="help" data-a="help"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg></button>
+      <div class="seg languages" role="group" data-a="lang">
+        <button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="container" aria-busy="true">
+  <div class="intro">
+    <div><h1 data-t="title"></h1><p data-t="intro"></p></div>
+    <div class="options">
+      <button id="guides" class="bare" aria-pressed="true"><span class="switch"></span><span data-t="guides"></span></button>
+      <button id="settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span data-t="settings"></span></button>
+    </div>
+  </div>
+  <div class="workspace">
+    <section class="panel input" aria-labelledby="targetLabel">
+  <div class="bar">
+    <h2 id="targetLabel"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><label for="target" data-t="target"></label></h2>
+    <label class="line" for="line"><span data-t="line"></span><input type="number" min="1" id="line" value="1"></label>
+    <button id="targetOpen" class="bare" data-a="openTarget"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></button>
+    <input type="file" id="targetFile" hidden data-a="openTarget">
+  </div>
+  <div class="editor">
+    <div class="mirror" id="targetMirror" aria-hidden="true"></div>
+    <textarea id="target" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" autocorrect="off" data-ph="targetPlaceholder"></textarea>
+  </div>
+  <div class="readout"><span id="targetRead"></span><span id="targetMeta"></span></div>
+</section>
+    <section class="panel input" aria-labelledby="snippetLabel">
+  <div class="bar">
+    <h2 id="snippetLabel"><svg class="icon" aria-hidden="true"><use href="#i-snippet"/></svg><label for="snippet" data-t="snippet"></label></h2>
+    <span class="subtle" id="snippetCount"></span>
+    <button id="snippetOpen" class="bare" data-a="openSnippet"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></button>
+    <input type="file" id="snippetFile" hidden data-a="openSnippet">
+  </div>
+  <div class="editor">
+    <div class="mirror" id="snippetMirror" aria-hidden="true"></div>
+    <textarea id="snippet" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" autocorrect="off" data-ph="snippetPlaceholder"></textarea>
+  </div>
+  <div class="readout"><span id="snippetRead"></span><span id="snippetMeta"></span></div>
+</section>
+    <section class="panel result" aria-labelledby="previewTitle">
+      <div class="bar">
+        <h2 id="previewTitle"><svg class="icon" aria-hidden="true"><use href="#i-result"/></svg><span data-t="result"></span></h2>
+        <div class="seg">
+          <button id="context" aria-pressed="true" data-t="context"></button>
+          <button id="only" aria-pressed="false" data-t="only"></button>
+        </div>
+      </div>
+      <div class="preview" id="preview" role="region" tabindex="0" data-a="output"></div>
+      <div class="ruler">
+        <span id="levelLabel" data-t="level"></span>
+        <div role="group" class="scale" aria-labelledby="levelLabel">
+          <button id="auto" data-t="auto"></button>
+          <button id="lv0">0</button><button id="lv1">1</button><button id="lv2">2</button><button id="lv3">3</button><button id="lv4">4</button><button id="lv5">5</button><button id="lv6">6</button>
+          <select id="levels" data-a="more"><option value="">…</option></select>
+        </div>
+      </div>
+      <div class="bottom">
+        <div class="info" role="status" aria-live="polite">
+          <strong id="status"></strong><span id="summary"></span>
+        </div>
+        <div class="export">
+          <button id="save" data-a="save" disabled><svg class="icon" aria-hidden="true"><use href="#i-save"/></svg></button>
+          <button id="copy" class="primary" disabled><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-t="copy"></span></button>
+        </div>
+      </div>
+      <div id="notice" role="alert" hidden></div>
+    </section>
+  </div>
+  <footer><span><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg><span data-t="local"></span></span><span>v0.1.0</span></footer>
+</main>
+<dialog id="prefs" aria-labelledby="settingsTitle">
+  <h2 id="settingsTitle" data-t="settings"></h2>
+  <p data-t="settingsText"></p>
+  <label><span data-t="style"></span><select id="style"><option value="" data-t="auto"></option><option value="spaces" data-t="spaces"></option><option value="tabs" data-t="tab"></option></select></label>
+  <label><span data-t="step"></span><select id="step"><option value="" data-t="auto"></option></select></label>
+  <label><span data-t="sourceStep"></span><select id="sourceStep"><option value="" data-t="auto"></option></select></label>
+  <div class="buttons"><button data-t="reset" id="reset"></button><button class="primary" data-close data-t="done"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle" data-t="help"></h2>
+  <p data-t="anchorHint"></p><p data-t="levelHint"></p><p data-t="copyHelp"></p><p data-t="limitHelp"></p>
+  <div class="buttons"><button class="primary" data-close data-t="dismiss"></button></div>
+</dialog>
+<dialog id="ask" aria-labelledby="replaceTitle">
+  <h2 id="replaceTitle" data-t="replace"></h2><p data-t="replaceText"></p>
+  <div class="buttons"><button id="cancel" data-t="cancel" autofocus data-close></button><button id="confirm" class="primary" data-t="confirm"></button></div>
+</dialog>
+<dialog id="manual" aria-labelledby="manualTitle">
+  <h2 id="manualTitle" data-t="copyManual"></h2><p data-t="copyHint"></p>
+  <textarea id="copyArea" readonly data-a="copyArea" spellcheck="false"></textarea>
+  <div class="buttons"><button data-close class="primary" data-t="dismiss"></button></div>
+</dialog>
+<script>(()=>{
+'use strict';
+
+// Both front ends use the same limits and error identifiers.
+const bounds = {line:[1,2000], level:[0,32], step:[1,8], sourceStep:[1,8]};
+const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+function fail(id) { throw new RangeError(id); }
+
+function rows(text) {
+  if (typeof text !== 'string') fail('invalid');
+  if (text.length > 65536) fail('limit');
+  if (/\0|[\uD800-\uDFFF]/u.test(text)) fail('encoding');
+  const parts = text.split(/(\r\n?|\n)/);
+  if (parts.length > 3999) fail('limit');
+  const result = [];
+  for (let i=0; i<parts.length; i+=2) {
+    const indent = /^[ \t]*/.exec(parts[i])[0];
+    if (indent.length > 1024) fail('depth');
+    result.push({indent, body:parts[i].slice(indent.length), eol:parts[i+1] || ''});
+  }
+  return result;
+}
+
+// Vote over distinct observed margins. Never infer a one-space step just
+// because two incompatible widths have a greatest common divisor of one.
+function inspect(lines, source) {
+  const active = lines.filter(r => r.body.trim());
+  const margins = active.map(r => r.indent);
+  const base = Math.min(...margins.map(x => x.length), source && active.length ? Infinity : 0);
+  const spaces = margins.some(x => x.includes(' '));
+  const tabs = margins.some(x => x.includes('\t'));
+  const mixed = spaces && tabs;
+  const widths = [...new Set(margins.filter(x=>!x.includes('\t')).map(x=>x.length))];
+  if (!source && !widths.includes(0)) widths.push(0);
+  widths.sort((a,b)=>a-b);
+  const votes = new Map();
+  for (let i=1; i<widths.length; i++) {
+    const gap = widths[i]-widths[i-1];
+    if (gap <= 8) votes.set(gap,(votes.get(gap)||0)+1);
+  }
+  const rank = n => [2,4,3,8,6,5,7,1].indexOf(n);
+  const step = [...votes.keys()].sort((a,b)=>votes.get(b)-votes.get(a)||rank(a)-rank(b))[0];
+  return { count:active.length, base, mixed, tabs, spaces, step,
+    irregular:widths.some(w=>(w-base)%(step||4)!==0),
+    unusual:lines.some(r=>/^\s/u.test(r.body)) };
+}
+
+// Track likely open delimiters across complete lines before the insertion
+// point. This is deliberately a guard, not a parser for a particular language.
+function openLiteral(lines, stopEarly) {
+  let close;
+  for (const row of lines) {
+    for (const [token] of row.body.matchAll(/\\.|"""|'''|\/\*|\*\/|\/\/|#|["'\x60]|\$(?:[A-Za-z_]\w*)?\$/g)) {
+      if (token[0]==='\\') continue;
+      if (close) {
+        if (token===close) close=undefined;
+      } else if (token==='#' || token==='//') break;
+      else if (token!=='*/') close=token==='/*' ? '*/' : token;
+    }
+    if (stopEarly && close) return true;
+  }
+  return Boolean(close);
+}
+
+function literalRisk(text, lines) {
+  if (lines.length === 1) return false;
+  // Closed single-line templates are safe. Treat ambiguous delimiters conservatively.
+  return openLiteral(lines,true) || /"""|'''|<<-?\s*['"]?[A-Za-z_]|\\(?:\r\n?|\n)|\[\[|\/\*/.test(text) ||
+    lines.some(r => (r.body.split('\x60').length % 2 === 0) ||
+      /:\s*[>|][+-]?\d?\s*(?:#.*)?$/.test(r.body) || /^\s*\$\w*\$/.test(r.body));
+}
+
+function matchIndent(args) {
+  if (!record(args)) fail('invalid');
+  const allowed = ['target','snippet','style',...Object.keys(bounds)];
+  for (const [k,v] of Object.entries(args)) {
+    if (!allowed.includes(k)) fail('invalid');
+    if (k === 'style' && !['spaces','tabs'].includes(v)) fail('invalid');
+    if (bounds[k] && (!Number.isInteger(v) || v<bounds[k][0] || v>bounds[k][1])) fail('invalid');
+  }
+  const target = rows(args.target), snippet = rows(args.snippet);
+  const line = args.line ?? 1;
+  if (line > target.length) fail('line');
+  const warnings = [];
+  const src = inspect(snippet,true), dst = inspect(target,false);
+  const usable = r => r.body.trim() || r.indent;
+  const anchor = usable(target[line-1]) ? target[line-1] :
+    target.slice(0,line-1).reverse().find(usable) || target.slice(line).find(usable) || target[line-1];
+  const prefix = anchor.indent;
+  const sourceStyle = src.tabs ? 'tabs' : 'spaces';
+  const sourceStep = src.tabs ? 1 : args.sourceStep ?? src.step ?? 4;
+  const detected = prefix ? (prefix[0]==='\t' ? 'tabs' : 'spaces') :
+    dst.spaces ? 'spaces' : dst.tabs ? 'tabs' : sourceStyle;
+  const style = args.style ?? detected;
+  const step = style === 'tabs' ? 1 : args.step ?? dst.step ?? (src.tabs ? 4 : sourceStep);
+  const unit = style === 'tabs' ? '\t' : ' '.repeat(step);
+  const spacesPerLevel = args.style==='tabs' ? dst.step || 4 : step;
+  const measured = prefix.startsWith('\t') ? prefix.length : prefix.length/spacesPerLevel;
+  const partial = !Number.isInteger(measured) || (prefix.includes(' ') && prefix.includes('\t'));
+  const level = args.level ?? (partial ? null : measured);
+  const margin = args.level === undefined && (!args.style || partial) ? prefix : unit.repeat(level);
+  if (!dst.count || (!dst.spaces && !dst.tabs)) warnings.push('noTarget');
+  if (dst.mixed) warnings.push('mixedTarget');
+  if (dst.irregular || dst.unusual) warnings.push('irregularTarget');
+  if (partial && args.level === undefined) warnings.push('partialAnchor');
+  if (!usable(target[line-1]) && anchor!==target[line-1]) warnings.push('nearby');
+
+  let reason;
+  if (!src.count) reason='empty';
+  else if (literalRisk(args.snippet,snippet)) reason='literal';
+  else if (openLiteral(target.slice(0,line-1),false)) reason='literalTarget';
+  else if (src.unusual) reason='unusual';
+  else if (src.mixed) reason='mixedSource';
+  else if (snippet.some(r=>r.body.trim() && (r.indent.length-src.base)%sourceStep)) reason='partialSource';
+  if (reason) warnings.push(reason);
+
+  let changed=0, length=0;
+  const code = snippet.map(r=>{
+    let pre = r.indent;
+    if (!reason && r.body.trim()) {
+      const delta=(r.indent.length-src.base)/sourceStep;
+      if (margin.length+delta*step > 1024) fail('depth');
+      pre = margin+unit.repeat(delta);
+      if (pre!==r.indent) changed++;
+    }
+    length += pre.length+r.body.length+r.eol.length;
+    if (length>262144) fail('limit');
+    return pre+r.body+r.eol;
+  }).join('');
+  return { code, analysis:{ line, anchorLine:target.indexOf(anchor)+1, level, changed,
+    source:{style:src.mixed?'mixed':sourceStyle, step:sourceStep, base:src.base},
+    target:{style, step, mixed:dst.mixed, inferredStep:dst.step ?? null} },
+    warnings, protected:Boolean(reason) };
+}
+
+if (typeof module !== 'undefined') module.exports = {matchIndent, bounds, record};
+
+const alerts = {
+  "en": {
+    "invalid": "Check the arguments, text fields and numeric ranges.",
+    "encoding": "Remove NUL characters or invalid Unicode.",
+    "limit": "Use up to 65,536 characters and 2,000 lines per input. Keep output under 262,145 characters.",
+    "line": "Select a line within the target.",
+    "depth": "Reduce indentation to at most 1,024 characters per line.",
+    "empty": "Paste a snippet with at least one nonblank line.",
+    "literal": "Possible multiline text. The snippet is unchanged. Select code outside the literal.",
+    "unusual": "Unusual leading whitespace. The original snippet is preserved.",
+    "mixedSource": "The snippet mixes tabs and spaces. Use one style before matching.",
+    "partialSource": "Some indents are not whole levels. Check the snippet step. No lines were changed.",
+    "noTarget": "No clear target indent. Check the style and level.",
+    "mixedTarget": "Target mixes tabs and spaces. Review the anchor or choose a style and level.",
+    "irregularTarget": "Uneven target indentation. Check the detected step.",
+    "partialAnchor": "Kept the exact line prefix. Choose a level to override it.",
+    "nearby": "Blank line. Using nearby indentation.",
+    "literalTarget": "The target line may be inside multiline text. Select another line."
+  },
+  "zh-CN": {
+    "invalid": "请检查参数、文本字段和数值范围。",
+    "encoding": "请移除空字符或无效的 Unicode。",
+    "limit": "每份输入限 65,536 个字符、2,000 行，结果限 262,144 个字符。",
+    "line": "请选择目标代码内的行号。",
+    "depth": "请将每行缩进减少至 1,024 个字符以内。",
+    "empty": "请粘贴至少含一行非空内容的代码片段。",
+    "literal": "可能含有多行文本，已保留原片段。请选取文本块以外的代码。",
+    "unusual": "行首含特殊空白字符，已保留原片段。",
+    "mixedSource": "片段混用制表符和空格，已保持原样。请先统一缩进方式。",
+    "partialSource": "部分缩进不足整级，已保留原片段。请核对片段步长。",
+    "noTarget": "目标缩进依据不足，请确认缩进方式和层级。",
+    "mixedTarget": "目标混用制表符和空格。请核对参照行或手选方式和层级。",
+    "irregularTarget": "目标缩进不规则，请确认识别出的步长。",
+    "partialAnchor": "已保留参照行的原始缩进。如需替换，请指定层级。",
+    "nearby": "当前行为空，沿用临近行的缩进。",
+    "literalTarget": "参照行可能在多行文本内，请选择其他行。"
+  }
+}
+;
+const labels = {
+  "en": {
+    "offline": "Offline",
+    "example": "Example",
+    "custom": "Your code",
+    "python": "Python",
+    "js": "JavaScript",
+    "tabs": "TypeScript",
+    "clear": "Start fresh",
+    "help": "Quick guide",
+    "lang": "Language",
+    "title": "Match indentation",
+    "intro": "Pick a line in the target code, then paste your snippet.",
+    "guides": "Show whitespace",
+    "settings": "Indent settings",
+    "target": "Target code",
+    "snippet": "New snippet",
+    "result": "Preview",
+    "line": "Match line",
+    "file": "Open UTF-8 file",
+    "targetPlaceholder": "Paste the surrounding code here",
+    "snippetPlaceholder": "Paste the code you want to insert",
+    "only": "Snippet only",
+    "context": "In context",
+    "level": "Indent level",
+    "auto": "Auto",
+    "more": "More levels",
+    "changed": "{count} lines adjusted",
+    "one": "1 line adjusted",
+    "same": "Already aligned",
+    "protected": "Original preserved",
+    "empty": "Waiting for a snippet",
+    "problem": "Check the input",
+    "loading": "Updating preview…",
+    "copy": "Copy snippet",
+    "copied": "Copied",
+    "save": "Save snippet as UTF-8 text",
+    "local": "Code stays in this tab. Only your language choice is saved.",
+    "spaces": "Spaces",
+    "unit": "{count} spaces",
+    "oneSpace": "1 space",
+    "tab": "Tabs",
+    "mixed": "Mixed",
+    "base": "Base",
+    "lineCount": "{count} lines",
+    "oneLine": "1 line",
+    "style": "Target style",
+    "step": "Spaces per target level",
+    "sourceStep": "Spaces per snippet level",
+    "reset": "Use detected values",
+    "done": "Done",
+    "dismiss": "Close",
+    "settingsText": "Changes update the preview immediately. One tab always counts as one level.",
+    "replace": "Replace your current code?",
+    "replaceText": "The text in the affected fields will be lost. Save your work before continuing.",
+    "cancel": "Keep editing",
+    "confirm": "Replace",
+    "copyManual": "Copy manually",
+    "copyHint": "Clipboard unavailable. Press Ctrl+C or ⌘C to copy the selected text.",
+    "invalidFile": "Choose a valid UTF-8 text file up to 256 KiB. Your code is unchanged.",
+    "anchorHint": "Click inside a target line or use the line number. The preview inserts before it, using its indentation. An empty line borrows nearby indentation.",
+    "levelHint": "Auto follows the line. Choose a number for an absolute level, starting at 0. Check the inferred step, especially if levels were skipped.",
+    "copyHelp": "Only the new snippet is copied. Dots show spaces and arrows show tabs. Use UTF-8 file input and download for exact line endings. Editors and clipboards can normalize them.",
+    "limitHelp": "Review before pasting. This tool checks indentation, not syntax. Avoid text blocks and indentation-sensitive literals. Each input allows 2,000 lines and 65,536 UTF-16 units.",
+    "match": "Same as line {count}",
+    "insert": "Inserted snippet",
+    "sampleLabel": "Load an example",
+    "settingsApplied": "Custom settings",
+    "copyArea": "Snippet to copy",
+    "output": "Code preview",
+    "targetLine": "Click a line to match its indent",
+    "openTarget": "Open target file",
+    "openSnippet": "Open snippet file",
+    "busy": "Reading file…",
+    "precise": "Exact prefix",
+    "add": "Inserted",
+    "warning": "Review",
+    "fileRead": "Read a file"
+  },
+  "zh-CN": {
+    "offline": "离线运行",
+    "example": "示例",
+    "custom": "自定义代码",
+    "python": "Python",
+    "js": "JavaScript",
+    "tabs": "TypeScript",
+    "clear": "清空输入",
+    "help": "使用说明",
+    "lang": "界面语言",
+    "title": "适配代码缩进",
+    "intro": "在目标代码中选一行，再粘贴新片段。",
+    "guides": "显示空白符",
+    "settings": "缩进设置",
+    "target": "目标代码",
+    "snippet": "新片段",
+    "result": "预览",
+    "line": "参照行",
+    "file": "打开 UTF-8 文件",
+    "targetPlaceholder": "在此粘贴插入点附近的代码",
+    "snippetPlaceholder": "在此粘贴待插入的代码",
+    "only": "仅片段",
+    "context": "上下文",
+    "level": "缩进层级",
+    "auto": "自动",
+    "more": "更多层级",
+    "changed": "已调整 {count} 行",
+    "one": "已调整 1 行",
+    "same": "缩进已匹配",
+    "protected": "已保留原片段",
+    "empty": "等待输入新片段",
+    "problem": "请检查输入",
+    "loading": "正在更新预览…",
+    "copy": "复制片段",
+    "copied": "已复制",
+    "save": "将片段另存为 UTF-8 文本",
+    "local": "代码仅留在当前标签页，只保存语言偏好。",
+    "spaces": "空格",
+    "unit": "{count} 个空格",
+    "oneSpace": "1 个空格",
+    "tab": "制表符",
+    "mixed": "混排",
+    "base": "基准",
+    "lineCount": "{count} 行",
+    "oneLine": "1 行",
+    "style": "目标缩进方式",
+    "step": "目标每级空格数",
+    "sourceStep": "片段每级空格数",
+    "reset": "恢复自动识别",
+    "done": "完成",
+    "dismiss": "关闭",
+    "settingsText": "调整后预览立即更新。每个制表符按一级计算。",
+    "replace": "替换当前代码？",
+    "replaceText": "受影响的输入框会被覆盖，请先保存工作。",
+    "cancel": "继续编辑",
+    "confirm": "确认替换",
+    "copyManual": "手动复制",
+    "copyHint": "无法访问剪贴板，请按 Ctrl+C 或 ⌘C 复制选中的文本。",
+    "invalidFile": "请选择不超过 256 KiB 的有效 UTF-8 文本文件，已保留现有代码。",
+    "anchorHint": "点击目标代码中的一行或指定行号。预览在该行之前插入片段，默认沿用该行缩进。空行会借用附近缩进。",
+    "levelHint": "自动模式跟随参照行。选择数字可指定绝对层级，从 0 开始。遇到跳级缩进时，请检查识别出的步长。",
+    "copyHelp": "只复制新片段。点表示空格，箭头表示制表符。需要准确保留换行时，请用 UTF-8 文件导入和下载，编辑框与剪贴板可能会统一换行。",
+    "limitHelp": "粘贴前请检查结果。工具只判断缩进，不解析语法。请避开多行文本和依赖缩进的字面量。每份输入限 2,000 行和 65,536 个 UTF-16 单位。",
+    "match": "跟随第 {count} 行",
+    "insert": "插入片段",
+    "sampleLabel": "载入示例",
+    "settingsApplied": "自定义设置",
+    "copyArea": "待复制片段",
+    "output": "代码预览",
+    "targetLine": "点选要参照的行",
+    "openTarget": "打开目标文件",
+    "openSnippet": "打开片段文件",
+    "busy": "正在读取文件…",
+    "precise": "保留原缩进",
+    "add": "新插入",
+    "warning": "请核对",
+    "fileRead": "读取文件"
+  }
+}
+;
+const $=id=>document.getElementById(id);
+const main=document.querySelector('main');
+const fields=['target','snippet'];
+const key='LXIndentLark.language';
+const samples={
+  python:{
+    target:'def build_report(orders):\n  rows = []\n  for order in orders:\n    total = order.amount\n    rows.append((order.id, total))\n  return rows',
+    line:5,
+    snippet:'if order.is_member:\n    discount = total * 0.10\n    if discount > 25:\n        discount = 25\n    total -= discount\n    log_saving(order.id, discount)'
+  },
+  js:{
+    target:'function collect(events) {\n    const items = [];\n    for (const event of events) {\n        items.push(event);\n    }\n    return items;\n}',
+    line:4,
+    snippet:'if (event.kind === "alert") {\n  const label = event.label.trim();\n  if (label.length > 0) {\n    notify(label);\n  } else {\n    notify("Untitled");\n  }\n}'
+  },
+  tabs:{
+    target:'function sync(tasks: Task[]) {\n\tfor (const task of tasks) {\n\t\tconst id = task.id;\n\t\tqueue.add(id);\n\t}\n}',
+    line:4,
+    snippet:'if (!task.ready) {\n  if (task.retries < 3) {\n    retry(id);\n  }\n  continue;\n}'
+  }
+};
+let locale='en', example='python', level, line=1, context=true, guides=true;
+let output, timer, copiedTimer, pending, revision=0, busyFile=false;
+const raw={target:'',snippet:''};
+const custom=new Set();
+try { if(localStorage.getItem(key)==='zh-CN') locale='zh-CN'; } catch {}
+const t=(id,count)=>labels[locale][id].replace('{count}',count);
+const alertText=id=>alerts[locale][id]||alerts[locale].invalid;
+const normalized=text=>text.replace(/\r\n?/g,'\n');
+function icon(name) {
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('class','icon');
+  svg.setAttribute('aria-hidden','true');
+  const use=document.createElementNS(svg.namespaceURI,'use');
+  use.setAttribute('href','#i-'+name);
+  svg.append(use);
+  return svg;
+}
+function translate(next,persist=false) {
+  locale=next;
+  if(persist) try { localStorage.setItem(key,locale); } catch {}
+  document.documentElement.lang=locale;
+  document.title='LXIndentLark · '+t('title');
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-a]').forEach(e=>{
+    e.title=t(e.dataset.a);
+    e.setAttribute('aria-label',e.title);
+  });
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+  $('en').setAttribute('aria-pressed',locale==='en');
+  $('zh').setAttribute('aria-pressed',locale==='zh-CN');
+  if(!busyFile) render();
+}
+
+// Build the highlighting layer from text nodes. Code is never injected as HTML.
+const token=/\/\/.*|#.*|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b(?:if|else|elif|for|of|in|return|def|function|const|let|var|while|from|import|continue|async|await|new|class|break|try|except|not|and|or|true|false)\b|\b[\w$]+(?=\()|\b\d+(?:\.\d+)?\b/g;
+function span(parent,cls,text) {
+  const part=document.createElement('span');
+  part.className=cls;
+  part.textContent=text;
+  parent.append(part);
+  return part;
+}
+function drawLine(parent,text,n,kind,step) {
+  const row=document.createElement('div');
+  row.className='row '+kind;
+  const num=span(row,'num',String(n));
+  num.setAttribute('aria-hidden','true');
+  const body=span(row,'code','');
+  if (text.length>2500) {body.textContent=text;parent.append(row);return;}
+  const indent=/^[ \t]*/.exec(text)[0];
+  // Mixed prefixes use native tab stops to stay aligned with the editing surface.
+  if(indent.includes('\t') && indent.includes(' ')) body.append(indent);
+  else if(indent.length>96) body.append(indent);
+  else {
+    const tab=indent.startsWith('\t');
+    const stride=tab?1:step;
+    for(let i=0;i<indent.length;i+=stride) {
+      const part=indent.slice(i,i+stride);
+      span(body,tab?'ind tab':'ind',guides?(tab?'→':'·'.repeat(part.length)):part);
+    }
+  }
+  const rest=text.slice(indent.length);
+  let offset=0;
+  if(!kind.includes('context') && rest.length<1000) {
+    for (const match of rest.matchAll(token)) {
+      const word=match[0];
+      body.append(rest.slice(offset,match.index));
+      const cls=/^[#/]/.test(word)?'comment':/^["']/.test(word)?'str':
+        /^\d/.test(word)?'digit':rest[match.index+word.length]==='('?'fn':'kw';
+      span(body,cls,word);
+      offset=match.index+word.length;
+    }
+  }
+  body.append(rest.slice(offset));
+  parent.append(row);
+}
+function sync(id) {
+  const field=$(id),mirror=$(id+'Mirror');
+  mirror.scrollTop=field.scrollTop;
+  mirror.scrollLeft=field.scrollLeft;
+}
+function mirror(id,step) {
+  const field=$(id), layer=$(id+'Mirror');
+  layer.replaceChildren();
+  const tooLong=field.value.length>65536 || field.value.split('\n',2001).length>2000;
+  field.style.color=tooLong?'var(--ink)':'';
+  if(tooLong) return;
+  const fragment=document.createDocumentFragment();
+  field.value.split('\n').forEach((v,i)=>drawLine(fragment,v,i+1,id==='target' && i+1===line?'anchor':'',step));
+  layer.append(fragment);
+  sync(id);
+}
+function preview(r) {
+  const pane=$('preview');
+  const oldTop=pane.scrollTop,oldLeft=pane.scrollLeft;
+  const fragment=document.createDocumentFragment();
+  const step=r.analysis.target.step;
+  const target=normalized(raw.target).split('\n');
+  const added=normalized(r.code).split('\n');
+  if (added.at(-1)==='') added.pop();
+  const combined=context && !r.protected;
+  const insert=combined?line-1:0;
+  if(combined) target.slice(0,insert).forEach((v,i)=>drawLine(fragment,v,i+1,'context',step));
+  added.forEach((v,i)=>{
+    const cls=context && raw.target && !r.protected ? 'inserted'+(i===0?' start':'')+(i===added.length-1?' end':''):'standalone';
+    drawLine(fragment,v,i+1+insert,cls,step);
+  });
+  if(combined && raw.target) target.slice(insert).forEach((v,i)=>drawLine(fragment,v,i+1+insert+added.length,'context',step));
+  pane.replaceChildren(fragment);
+  pane.scrollLeft=oldLeft;
+  pane.scrollTop=oldTop;
+  const first=pane.querySelector('.inserted');
+  if(first && pane.dataset.line!==String(line)) {
+    const y=first.offsetTop;
+    if(y<oldTop || y+48>oldTop+pane.clientHeight) pane.scrollTop=Math.max(0,y-76);
+  }
+  pane.dataset.line=String(line);
+}
+function describe(part) {
+  if(part.style==='tabs') return t('tab');
+  if(part.style==='mixed') return t('mixed');
+  return part.step===1?t('oneSpace'):t('unit',part.step);
+}
+function numberLines(n) { return n===1?t('oneLine'):t('lineCount',n); }
+function resetCopy() {
+  clearTimeout(copiedTimer);
+  $('copy').replaceChildren(icon('copy'),t('copy'));
+}
+function showNotice(text) {
+  $('notice').hidden=!text;
+  $('notice').textContent=text;
+}
+function status(text,caution=false) {
+  $('status').classList.toggle('caution',caution);
+  $('status').replaceChildren(icon(caution?'warn':'ok'),text);
+}
+function render() {
+  clearTimeout(timer);
+  revision++;
+  resetCopy();
+  $('example').value=example;
+  $('sampleTag').hidden=example==='custom';
+  $('guides').setAttribute('aria-pressed',guides);
+  $('auto').setAttribute('aria-pressed',level===undefined);
+  $('levels').value=level>6?String(level):'';
+  $('levels').classList.toggle('chosen',level>6);
+  const request={...raw,line};
+  if(level!==undefined) request.level=level;
+  for(const k of ['style','step','sourceStep']) if($(k).value) request[k]=k==='style'?$(k).value:Number($(k).value);
+  $('step').disabled=request.style==='tabs';
+  $('settings').classList.toggle('active',!!(request.style||request.step||request.sourceStep));
+  const n=$('target').value.split('\n',2001).length;
+  $('line').max=n;
+  $('line').value=line||'';
+  let error;
+  $('line').setAttribute('aria-invalid',!Number.isInteger(line)||line<1||line>n);
+  try { output=matchIndent(request); }
+  catch (e) { output=null;error=alertText(e.message); }
+  const a=output?.analysis;
+  $('context').disabled=!!output?.protected;
+  $('context').setAttribute('aria-pressed',context && !output?.protected);
+  $('only').setAttribute('aria-pressed',!context || !!output?.protected);
+  mirror('target',a?.target.step||4);
+  mirror('snippet',a?.source.step||4);
+  for(let i=0;i<=6;i++){
+    $('lv'+i).setAttribute('aria-pressed',level===i);
+    $('lv'+i).classList.toggle('current',level===undefined && a?.level===i);
+  }
+  const marker=id=>example==='custom' && !custom.has(id) && raw[id] ? t('example')+' · ' : '';
+  $('snippetCount').textContent=marker('snippet')+numberLines($('snippet').value.split('\n').length);
+  $('targetRead').textContent=a?describe(a.target):'—';
+  $('snippetRead').textContent=a?describe(a.source):'—';
+  $('targetMeta').textContent=marker('target')+t('targetLine');
+  $('snippetMeta').textContent=[...new Set(raw.snippet.match(/\r\n?|\n/g)||[])].map(e=>e==='\n'?'LF':e==='\r'?'CR':'CRLF').join(' / ');
+  const empty=output?.warnings.includes('empty');
+  const locked=!output || output.protected;
+  $('copy').disabled=$('save').disabled=locked;
+  if(!output || empty) {
+    $('preview').replaceChildren();
+    span($('preview'),'placeholder',error||alertText('empty'));
+    status(t(error?'problem':'empty'),Boolean(error));
+    $('summary').textContent='';
+    showNotice(error||'');
+  } else {
+    preview(output);
+    const warnings=output.warnings.map(alertText);
+    showNotice(warnings.join(' '));
+    status(locked?t('protected'):warnings.length?t('warning'):a.changed===0?t('same'):a.changed===1?t('one'):t('changed',a.changed),warnings.length>0);
+    $('summary').textContent=locked?'':describe(a.source)+' → '+describe(a.target)+'  ·  '+(a.level===null?t('precise'):t('level')+' '+a.level);
+  }
+  main.setAttribute('aria-busy','false');
+}
+function pendingRender() {
+  revision++;
+  main.setAttribute('aria-busy','true');
+  $('copy').disabled=$('save').disabled=true;
+  $('status').textContent=t('loading');
+  clearTimeout(timer);
+  timer=setTimeout(render,45);
+}
+function setLineFromCaret() {
+  const field=$('target');
+  const next=field.value.slice(0,field.selectionStart).split('\n').length;
+  if(next!==line) {line=next;render();}
+}
+function setInput(id,text) {
+  raw[id]=text;
+  $(id).value=text;
+  $(id).scrollTop=$(id).scrollLeft=0;
+}
+function resetOptions() {
+  level=undefined;
+  for (const k of ['style','step','sourceStep']) $(k).value='';
+}
+function loadExample(name) {
+  const sample=samples[name];
+  example=name;
+  custom.clear();
+  for(const id of fields) setInput(id,sample?.[id]||'');
+  resetOptions();
+  context=true;
+  line=sample?.line||1;
+  $('preview').scrollTop=$('preview').scrollLeft=0;
+  render();
+  if(!sample) $('target').focus();
+}
+function protect(ids,act) {
+  if(!ids.some(id=>custom.has(id) && raw[id])) return act();
+  pending=act;
+  $('ask').showModal();
+}
+function changed(id) {
+  custom.add(id);
+  example='custom';
+  if(id==='target') line=$('target').value.slice(0,$('target').selectionStart).split('\n').length;
+  pendingRender();
+}
+for(const id of fields) {
+  const field=$(id);
+  field.addEventListener('input',()=>{
+    // Native text controls use LF. Keep the original separators for unchanged
+    // lines when editing an imported or pasted block.
+    const before=normalized(raw[id]),after=field.value;
+    const previous=raw[id].split(/\r\n?|\n/);
+    const endings=raw[id].match(/\r\n?|\n/g)||[];
+    const next=after.split('\n');
+    let tail=0;
+    while(tail<Math.min(previous.length,next.length) && previous.at(-1-tail)===next.at(-1-tail)) tail++;
+    if(before!==after) raw[id]=next.map((v,i)=>{
+      const old=i>=next.length-tail-1?i+previous.length-next.length:i;
+      return v+(i===next.length-1?'':endings[old]||'\n');
+    }).join('');
+    changed(id);
+  });
+  field.addEventListener('paste',e=>{
+    const pasted=e.clipboardData?.getData('text/plain');
+    if(pasted && field.selectionStart===0 && field.selectionEnd===field.value.length && normalized(pasted)!==field.value) {
+      // Retain the paste event's exact separators while allowing native undo.
+      raw[id]=pasted;
+    }
+  });
+  field.addEventListener('scroll',()=>sync(id));
+  $(id+'Open').onclick=()=>$(id+'File').click();
+  $(id+'File').onchange=async e=>{
+    const file=e.target.files[0];
+    e.target.value='';
+    if(!file || busyFile) return;
+    clearTimeout(timer);
+    busyFile=true;
+    main.inert=true;
+    main.setAttribute('aria-busy','true');
+    $('status').textContent=t('busy');
+    let text, fileError;
+    try {
+      if(file.size>262144) throw Error();
+      text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer());
+      rows(text);
+    } catch (error) {
+      fileError=alerts[locale][error.message] || t('invalidFile');
+      text=undefined;
+    } finally {
+      main.inert=false;
+      busyFile=false;
+      render();
+    }
+    if(text===undefined) return showNotice(fileError);
+    protect([id],()=>{
+      setInput(id,text);
+      example='custom';
+      custom.add(id);
+      if(id==='target') line=1;
+      render();
+    });
+  };
+}
+$('target').onclick=setLineFromCaret;
+$('target').onkeyup=e=>{if(/^(Arrow|Page|End|Home)/.test(e.key)) setLineFromCaret()};
+$('line').oninput=()=>{
+  line=Number($('line').value);
+  render();
+  $('target').scrollTop=Math.max(0,(line-3)*parseFloat(getComputedStyle($('target')).lineHeight));
+};
+
+$('confirm').onclick=()=>{const task=pending;$('ask').close();task?.()};
+$('ask').onclose=()=>{pending=undefined};
+document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+$('example').onchange=e=>{
+  const next=e.target.value;
+  e.target.value=example;
+  protect(fields,()=>loadExample(next));
+};
+$('clear').onclick=()=>protect(fields,()=>loadExample('custom'));
+$('help').onclick=()=>$('guide').showModal();
+$('settings').onclick=()=>$('prefs').showModal();
+$('reset').onclick=()=>{resetOptions();render()};
+for(const id of ['step','sourceStep']) for(let i=1;i<=8;i++) $(id).add(new Option(i,i));
+for(const id of ['style','step','sourceStep']) $(id).onchange=render;
+$('guides').onclick=()=>{guides=!guides;render()};
+$('context').onclick=()=>{context=true;$('preview').dataset.line='';render()};
+$('only').onclick=()=>{context=false;render()};
+$('auto').onclick=()=>{level=undefined;render()};
+for(let i=0;i<=6;i++) $('lv'+i).onclick=()=>{level=i;render()};
+for(let i=7;i<=32;i++) $('levels').add(new Option(i,i));
+$('levels').onchange=()=>{level=Number($('levels').value)||undefined;render()};
+$('en').onclick=()=>translate('en',true);
+$('zh').onclick=()=>translate('zh-CN',true);
+$('copy').onclick=async()=>{
+  if(!output || output.protected) return;
+  const value=output.code,at=revision;
+  try {
+    await navigator.clipboard.writeText(value);
+    if(revision!==at) return;
+    resetCopy();
+    $('copy').replaceChildren(icon('check'),t('copied'));
+    copiedTimer=setTimeout(resetCopy,1800);
+  } catch {
+    if(revision!==at) return;
+    $('copyArea').value=value;
+    $('manual').showModal();
+    $('copyArea').select();
+  }
+};
+$('save').onclick=()=>{
+  if(!output || output.protected) return;
+  const link=document.createElement('a');
+  link.download='snippet.txt';
+  link.href=URL.createObjectURL(new Blob([output.code],{type:'text/plain;charset=utf-8'}));
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+translate(locale);
+loadExample('python');
+
+})();</script>
+</body>
+</html>

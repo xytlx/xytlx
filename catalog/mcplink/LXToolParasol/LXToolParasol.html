@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LXToolParasol · MCP</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23192e45%22%2F%3E%0A%3Cpath%20d%3D%22M32%2012v32a7%207%200%200%200%2014%200%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22%2F%3E%0A%3Cpath%20fill%3D%22%23ff744e%22%20d%3D%22M7%2032C11%205%2053%205%2057%2032l-8-3-8%204-9-4-9%204-8-4Z%22%2F%3E%0A%3Cpath%20fill%3D%22%23ffe9d9%22%20d%3D%22M23%2033q1-15%209-21%208%206%209%2021l-9-4Z%22%2F%3E%0A%3C%2Fsvg%3E">
+<style>:root{--ink:#172f46;--muted:#50657a;--line:#d9e2ea;--paper:#fff;--bg:#edf2f6;--hot:#be3f20;--warm:#fff3ec;--slate:#203951;--focus:#0870c5;--green:#00695b;font:15px/1.45 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);caret-color:var(--hot);scrollbar-color:#9babbc var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,pre{margin:0}
+::selection{color:white;background:#984024}
+button,input,textarea,select{font:inherit;color:inherit}
+button,.actions,.line,.bar,.intro,.toolbar,.languages,.approve,.meter,.state,.query,#serverLabel,#offline,li,th div{display:flex;align-items:center}
+button,.query,input:not([type=checkbox]),textarea,select{border:1px solid #b5c5d3;background:var(--paper);border-radius:8px}
+button{gap:7px;font-size:14px;font-weight:600;line-height:1.3;padding:0 14px;min-height:39px;cursor:pointer;justify-content:center}
+button:hover:not(:disabled){background:#e4edf4;border-color:#8fa3b7}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{cursor:default;opacity:.57}
+:focus-visible,.query:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+header :focus-visible,.summary :focus-visible,pre:focus-visible{outline-color:#ffad7a}
+button.primary{color:white;background:var(--hot);border-color:var(--hot)}
+button.primary:hover:not(:disabled){background:#a83316;border-color:#9d3117}
+button.primary:disabled{opacity:1;background:#e3eaf0;color:#506377;border-color:#e3eaf0}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(94%,1536px);margin-inline:auto}
+.spacer{flex:1}
+header{background:#192e45;color:#fff}
+.bar{min-height:70px;gap:16px;flex-wrap:wrap;padding-block:10px}
+.mark svg{width:47px;height:47px;stroke:none;display:block}
+.mark{margin-left:-6px;margin-right:-10px}
+.brand{font-size:21px;letter-spacing:-.6px;font-weight:650}
+#brand{font-size:14px;border-left:1px solid #617186;padding-left:16px;color:#c9d6e0}
+#offline{gap:6px;color:#b8e3d8;font-size:13px}
+#offline svg{width:15px}
+.bar button{background:none;border:0;color:#e1eaf4}
+.bar button:hover:not(:disabled){background:#37536d;color:white}
+.languages{border-radius:8px;padding:3px;background:#102338}
+.languages button{min-height:32px;font-size:13px;padding:0 12px;border-radius:6px}
+.languages button[aria-pressed=true]{background:#f2f6fa;color:var(--ink)}
+#skip{position:absolute;top:-100px;color:#fff;text-underline-offset:3px}
+#skip:focus{top:14px;background:#13293e;padding:8px;z-index:2}
+.intro{justify-content:space-between;gap:18px;flex-wrap:wrap;padding:29px 0 24px}
+h1{font-size:32px;line-height:1.2;letter-spacing:-.85px;font-weight:660}
+h2{font-size:20px;line-height:1.2;letter-spacing:-.3px;font-weight:650}
+h3{font-size:16px}
+#desc{color:var(--muted);margin-top:6px}
+.actions{flex-wrap:wrap;gap:9px}
+#sample,#modeActions button,#detail,#close{background:none;border-color:transparent}
+#sample:hover,#modeActions button:hover:not(:disabled),#detail:hover,#close:hover{background:#e8eff5}
+#sample{color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,2.16fr) minmax(354px,1fr);align-items:start;gap:22px;padding-bottom:44px}
+#matrix,#review{background:var(--paper);border-radius:15px;min-width:0;overflow:hidden;box-shadow:0 4px 16px #1930450c,0 1px 3px #1930451c}
+.toolbar{gap:12px;flex-wrap:wrap;padding:17px 22px}
+#serverLabel{gap:10px;flex-wrap:wrap;max-width:100%;font-size:17px}
+#serverLabel strong,.modeTag,code,li,pre,th{overflow-wrap:anywhere;min-width:0}
+.rack{display:grid;place-items:center;color:#3b5e7d;background:#e6eef6;width:35px;height:35px;border-radius:9px}
+.rack svg{width:21px;height:21px}
+.demo,.dirty{font-size:12px;color:#395778;font-weight:600}
+.demo{padding:3px 9px;border-radius:5px;background:#e9f0f8}
+.dirty{color:#a53e1c}
+.query{gap:8px;padding:0 10px;max-width:100%;min-height:36px;color:var(--muted)}
+#lens{display:flex}
+#search{min-width:0;width:140px;font-size:14px;border:0;outline:0}
+::placeholder{color:#57697c;opacity:1}
+#changes{font-size:13px;padding:0 11px;min-height:36px}
+#changes[aria-pressed=true]{background:var(--slate);color:white}
+#grid{overflow:auto;max-height:max(320px,62vh);scroll-padding-top:58px}
+thead th{position:sticky;top:0;z-index:1}
+@media(max-width:760px){
+  #grid{scroll-padding-left:178px}
+  tbody th[scope=row]{position:sticky;left:0;background:var(--paper);z-index:1}
+  thead th:first-child{left:0;z-index:2}
+}
+table{border-spacing:0;width:100%;font-size:14px}
+th,td{padding:0;text-align:center;border-top:1px solid var(--line);height:46px;min-width:95px}
+th[scope=row],thead th:first-child{width:32%;min-width:176px;text-align:left;padding:0 12px 0 25px}
+th div{gap:12px}
+th div svg{color:#607792;width:17px}
+code,pre,textarea{font:14px/1.55 Consolas,"SFMono-Regular",monospace}
+thead th{background:#f3f6f9;color:#445c72;font-weight:600;height:47px}
+thead th button{background:none;border:0;width:100%;min-height:46px;padding:6px;border-radius:0;color:inherit;overflow-wrap:anywhere}
+.chosen{background:#fff6f1}
+thead .chosen{background:#ffe0ce;color:#932b10}
+thead .chosen button{font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+thead button:focus-visible{outline-offset:-4px}
+.gate th,.gate td{height:49px;font-size:14px;font-weight:600}
+.gate th div svg{color:var(--ink);stroke-width:2.3}
+tbody tr:hover{background:#f4f8fc}
+tbody tr:hover .chosen{background:#ffece1}
+.state{gap:7px;justify-content:center;color:#5e7083;font-size:13px;font-weight:500}
+.state.yes{color:var(--green)}
+.state svg{width:16px}
+button[role=switch]{display:inline-flex;width:60px;padding:0;min-height:40px;background:none;border:0}
+button[role=switch]:hover:not(:disabled){background:#3449660c}
+button[role=switch] span{background:#798da0;width:41px;height:23px;border-radius:18px;display:flex;align-items:center;padding:0 4px;justify-content:flex-start;position:relative}
+button[role=switch] span:before{content:"";width:17px;height:17px;position:absolute;background:white;border-radius:50%;left:3px;box-shadow:0 1px 2px #172f4652}
+button[role=switch] svg{width:14px;color:white;stroke-width:2.7;margin-left:auto}
+button[role=switch][aria-checked=true] span{background:#395b78}
+button[role=switch][aria-checked=true] span:before{left:auto;right:3px}
+button[role=switch][aria-checked=true] svg{margin-left:0}
+.chosen button[role=switch][aria-checked=true] span{background:#c94320}
+#modeActions{border-top:1px solid var(--line);padding:11px 13px;gap:3px}
+#modeActions button{padding:0 11px;font-size:13px;color:#405971}
+#modeActions #add{color:#a93516}
+#modeActions svg,#detail svg{width:16px}
+#empty,.neutral{padding:23px;text-align:center;color:var(--muted)}
+#review{scroll-margin:15px}
+.summary{padding:17px 23px;background:#213c56;color:white}
+.line{gap:9px}
+.summary .line>svg{width:21px;height:21px;color:#ff9772}
+.modeTag{max-width:42%;font-size:13px;line-height:1.4;color:#ffe0ce;font-weight:600}
+.baseline{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:#dfebf5;margin-top:14px;gap:10px}
+.baseline select{background:#2c4b67;color:white;border-color:#7992a9;border-radius:6px;min-height:32px;max-width:60%;padding:3px 8px;cursor:pointer}
+.meter{gap:8px;margin:10px 0 10px;line-height:1.2;color:#d7e1eb}
+.meter strong{font-size:25px;font-weight:650;color:white}
+.gain{color:var(--green)}
+.loss{color:#af3619}
+.meter b{font-weight:600;font-size:15px;min-width:32px;text-align:right}
+.meter .gain{color:#9deade}
+.meter .loss{color:#ffad90}
+.bars{display:flex;gap:clamp(1px,.2vw,4px);height:8px}
+.bars.dense{gap:1px}
+.bars i{flex:1;background:#536d86;border-radius:2px}
+.bars .lit{background:#7ee0d5}
+.body{padding:5px 23px 17px}
+ul{padding:5px 0;list-style:none;max-height:225px;overflow:auto}
+li{gap:10px;min-height:39px;padding:5px 0;border-bottom:1px solid #e6edf2}
+li:last-child{border-bottom:none}
+li span{margin-left:auto;font-size:13px;white-space:nowrap}
+li code{color:var(--ink)}
+li svg{background:#ffece5;width:20px;height:20px;padding:3px;border-radius:5px;stroke-width:2.6}
+li.gain svg{background:#dcf4ee}
+.sub{border-top:1px solid var(--line);padding:12px 0 9px;flex-wrap:wrap}
+#detail{padding:0 3px;min-height:32px;font-size:13px;color:#395f7e}
+pre{background:#182f46;color:#f3f8fb;padding:14px 16px;border-radius:9px;white-space:pre-wrap;max-height:190px;overflow:auto}
+.guidance{margin:12px 0 0;text-wrap:pretty;font-size:13px;line-height:1.6;color:#465e74}
+.guidance code{font-size:13px;color:var(--ink);font-weight:600}
+.approve{padding:16px 0 13px;gap:8px;font-size:14px;cursor:pointer}
+.approve input{accent-color:var(--hot);width:18px;height:18px;margin:0}
+#copy{width:100%;min-height:44px}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+.pause,#issues p,dialog p:has(svg),#problem:not(:empty){padding:10px 12px;background:#fff3dd;color:#80410a;border-radius:7px;margin:7px 0;font-size:14px;overflow-wrap:anywhere}
+.attention svg,#issues svg,dialog p svg{color:#a4540c;vertical-align:middle;margin-right:5px}
+#status:not(:empty){position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:12px 22px;background:#122c44;color:white;box-shadow:0 5px 15px #172f462b;border-radius:9px;width:max-content;max-width:90%;pointer-events:none}
+dialog{width:min(92%,560px);border:none;padding:25px 28px;border-radius:15px;color:var(--ink);box-shadow:0 12px 44px #091f3340}
+dialog::backdrop{background:#14283d85}
+dialog label,dialog h3{display:block;font-weight:600;margin:15px 0 6px}
+dialog p{margin:11px 0;color:#455b6e}
+dialog input,dialog textarea,dialog select{display:block;margin-top:6px;font-weight:400;padding:9px;width:100%}
+dialog textarea{resize:vertical}
+dialog .actions{justify-content:flex-end;margin-top:17px}
+#close{padding:0;width:39px}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:open .16s ease-out}@keyframes open{from{opacity:0;transform:translateY(5px)}}}
+@media(max-width:1250px){.wrap{width:96%}.intro{padding:20px 0;gap:12px}.workspace{gap:15px}.toolbar{padding:13px;gap:8px}#search{width:112px}.body,.summary{padding-inline:17px}th[scope=row],thead th:first-child{padding-left:15px}.actions button{padding-inline:10px}}
+@media(max-width:1080px){.workspace{grid-template-columns:1fr}#review{display:grid;grid-template-columns:minmax(230px,33%) 1fr}.summary .line{flex-wrap:wrap}.bar{gap:8px}#brand{display:none}}
+@media(max-width:760px){#review{display:block}#offline{display:none}.bar,.toolbar{gap:8px}.bar .spacer{display:none}.intro h1{font-size:27px}.actions{gap:5px}#modeActions .spacer{display:none}.languages button{padding-inline:9px}.toolbar .spacer{flex:auto}#serverLabel{width:100%}.toolbar{justify-content:space-between}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a id="skip" href="#review"></a>
+    <div class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="15" fill="#192e45"/>
+<path d="M32 12v32a7 7 0 0 0 14 0" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path fill="#ff744e" d="M7 32C11 5 53 5 57 32l-8-3-8 4-9-4-9 4-8-4Z"/>
+<path fill="#ffe9d9" d="M23 33q1-15 9-21 8 6 9 21l-9-4Z"/>
+</svg></div>
+    <strong class="brand">LXToolParasol</strong>
+    <span id="brand"></span>
+    <div class="spacer"></div>
+    <span id="offline"></span>
+    <button id="help"></button>
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1 id="title"></h1><p id="desc"></p></div>
+    <div class="actions"><button id="sample"></button><button id="open"></button><button id="save"></button><button id="new" class="primary"></button></div>
+  </div>
+  <div class="workspace">
+    <section id="matrix" aria-labelledby="title">
+      <div class="toolbar">
+        <div id="serverLabel"></div>
+        <div class="spacer"></div>
+        <label class="query"><span id="lens"></span><input type="search" id="search" maxlength="128" autocomplete="off"></label>
+        <button id="changes" aria-pressed="false"></button>
+      </div>
+      <div id="grid"></div>
+      <div id="modeActions" class="actions"></div>
+    </section>
+    <aside id="review" tabindex="-1" aria-labelledby="reviewTitle"></aside>
+  </div>
+  <input id="file" type="file" accept=".json,application/json" hidden>
+  <div id="status" role="status"></div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<script>'use strict'
+const Parasol = (() => {
+  const messages = {
+    shape:['Check the required fields and remove unsupported keys.', '请核对必填项并移除不支持的字段。'],
+    server:['Use 1–64 letters (A–Z, a–z), digits, _ or - for the server.', '服务器名限 1–64 个英文字母、数字、下划线或短横线。'],
+    list:['Use up to 128 unique names per list (1–128 letters A–Z or a–z, digits, dot, _ or -). Supply at least one tool.', '每个列表最多 128 个不同名称，每个名称限 1–128 个英文字母、数字、点、下划线或短横线。名册不能为空。'],
+    bool:['Use true or false for enabled.', 'enabled 只接受 true 或 false。'],
+    edits:['Show and hide must be disjoint subsets of the roster.', '显示和隐藏列表只能包含名册中的工具，且不能重叠。'],
+    syntax:['Unsupported or duplicate field. Use one switch per line and double-quoted names.', '字段重复或语法不支持。每行一个开关字段，名称请用英文双引号。'],
+    header:['The optional first table header must match the server.', '可选的首行表头必须与服务器名称一致。'],
+    file:['Invalid or oversized JSON, duplicate keys or too many levels. Open a saved workspace.', 'JSON 无效、过大、字段重复或嵌套过深。请选择已保存的方案文件。'],
+    mode:['Use 1–4 modes with distinct names of 1–32 characters and a valid selection.', '请保留 1–4 个名称各异的方案，每个名称限 1–32 个字符，并选择其中一个。']
+  }
+  function fail(code,line=0) {
+    const e = new Error(messages[code][0])
+    e.reason = code
+    e.line = line
+    throw e
+  }
+  function explain(e,lang) {
+    const zh = lang==='zh-CN'
+    const msg = (messages[e.reason] || messages.shape)[Number(zh)]
+    return e.line ? (zh ? '第 '+e.line+' 行 · ' : 'Line '+e.line+' · ')+msg : msg
+  }
+  function shape(v,keys,required=[]) {
+    if (!v || Object.getPrototypeOf(v)!==Object.prototype ||
+      Object.keys(v).some(k=>!keys.includes(k)) || required.some(k=>!Object.hasOwn(v,k))) fail('shape')
+  }
+  function list(v,roster=false) {
+    if (!Array.isArray(v) || (roster && !v.length) || v.length>128 || new Set(v).size!==v.length ||
+      v.some(x=>typeof x!=='string'|| !/^[a-zA-Z0-9_.-]{1,128}$/.test(x) || /^\.+$/.test(x))) fail('list')
+  }
+  const fields = ['enabled','enabled_tools','disabled_tools']
+  function switches(v,keys) {
+    shape(v,keys)
+    for(const [key,value] of Object.entries(v)) {
+      if(key==='enabled') {
+        if(typeof value!=='boolean') fail('bool')
+      } else list(value)
+    }
+  }
+  function inspect(tools,p) {
+    const allow = p.enabled_tools
+    const deny = p.disabled_tools || []
+    const eligible = tools.filter(x=>(!allow || allow.includes(x)) && !deny.includes(x))
+    const overlap = (allow || []).filter(x=>deny.includes(x))
+    const unknown = [...new Set([...(allow || []), ...deny])].filter(x=>!tools.includes(x))
+    return {eligible, visible:p.enabled===false ? [] : eligible, issues:{overlap,unknown}}
+  }
+  const format = value=>Array.isArray(value) ? '['+value.map(x=>JSON.stringify(x)).join(', ')+']' : String(value)
+  function evaluate(input,edits={}) {
+    shape(input,['server','tools','current'],['server','tools'])
+    const {server,tools,current={}}=input
+    if(typeof server!=='string'||!/^[a-zA-Z0-9_-]{1,64}$/.test(server)) fail('server')
+    list(tools,true)
+    switches(current,fields)
+    switches(edits,['enabled','show','hide'])
+    const {show=[],hide=[]}=edits
+    if([...show,...hide].some(x=>!tools.includes(x)) || show.some(x=>hide.includes(x))) fail('edits')
+    const policy={...current}
+    if ('enabled' in edits && edits.enabled !== (current.enabled ?? true)) policy.enabled=edits.enabled
+    // Keep an open catalog open and an explicit allow list closed to future names.
+    const allow=current.enabled_tools
+    if(allow) policy.enabled_tools=allow.filter(x=>!hide.includes(x)).concat(show.filter(x=>!allow.includes(x)))
+    const deny=current.disabled_tools || []
+    const blocked=deny.filter(x=>!show.includes(x))
+    if(!allow) blocked.push(...hide.filter(x=>!deny.includes(x)))
+    if(blocked.length || current.disabled_tools) policy.disabled_tools=blocked
+    switches(policy,fields)
+    const before=inspect(tools,current)
+    const after=inspect(tools,policy)
+    return diff(server,current,policy,before,after)
+  }
+  function between(input,from,to) {
+    const prev=evaluate(input,from)
+    const goal=evaluate(input,to)
+    const policy={...goal.policy}
+    // An applied mode can materialize implicit defaults in the user's table.
+    if ('enabled' in prev.policy && !('enabled' in policy)) policy.enabled=true
+    if ('disabled_tools' in prev.policy && !('disabled_tools' in policy)) policy.disabled_tools=[]
+    return diff(input.server,prev.policy,policy,inspect(input.tools,prev.policy),inspect(input.tools,policy))
+  }
+  function diff(server,current,policy,before,after) {
+    const changes={
+      shown:after.visible.filter(x=>!before.visible.includes(x)),
+      hidden:before.visible.filter(x=>!after.visible.includes(x))
+    }
+    const changed=fields.filter(key=>format(current[key])!==format(policy[key]))
+    const snippet=changed.map(key=>key+' = '+format(policy[key])).join('\n')
+    return {server,policy,...after,before,changes,changed,snippet}
+  }
+
+  // Deliberately small TOML subset. Never ignore unknown fields or extra sections.
+  function parseFields(text,server) {
+    if(typeof text!=='string' || text.length>65536) fail('syntax')
+    const out={}
+    let first=true
+    text.split(/\r?\n/).forEach((raw,i)=>{
+      if(/[\r\x00-\x08\x0b-\x1f\x7f]/.test(raw)) fail('syntax',i+1)
+      const line=raw.split('#')[0].replace(/^[ \t]+|[ \t]+$/g,'')
+      if(!line) return
+      const header=first && line.startsWith('[')
+      first=false
+      if(header) {
+        if(line!=='[mcp_servers.'+server+']') fail('header',i+1)
+        return
+      }
+      const m=/^(enabled|enabled_tools|disabled_tools)[ \t]*=[ \t]*(.+)$/.exec(line)
+      if(!m || Object.hasOwn(out,m[1])) fail('syntax',i+1)
+      const [,key,value]=m
+      if(key==='enabled') {
+        if(!/^(true|false)$/.test(value)) fail('bool',i+1)
+      } else if(!/^\[[ \t]*(?:"[A-Za-z0-9._-]+"[ \t]*(?:,[ \t]*"[A-Za-z0-9._-]+"[ \t]*)*)?\]$/.test(value)) fail('syntax',i+1)
+      out[key]=JSON.parse(value)
+      try { switches(out,fields) } catch(e) {e.line=i+1;throw e}
+    })
+    return out
+  }
+
+  // JSON.parse validates the grammar. Check decoded keys too, before using the result.
+  function parseJSON(text) {
+    if(typeof text!=='string' || text.length>262144) fail('file')
+    let obj
+    try {obj=JSON.parse(text)} catch {fail('file')}
+    const stack=[]
+    for(const [token] of text.matchAll(/"(?:[^"\\]|\\.)*"\s*:?|[{}\[\]]/g)) {
+      if(token==='{'||token==='[') stack.push(new Set())
+      else if(token==='}'||token===']') stack.pop()
+      else if(token.endsWith(':')) {
+        const key=JSON.parse(token.slice(0,-1))
+        if(stack.at(-1).has(key)) fail('file')
+        stack.at(-1).add(key)
+      }
+      if(stack.length>16) fail('file')
+    }
+    return obj
+  }
+  function checkBook(book) {
+    const keys=['version','server','tools','current','modes','active']
+    shape(book,[...keys,'sample'],keys)
+    if('sample' in book && typeof book.sample!=='boolean') fail('file')
+    const {server,tools,current,modes,active}=book
+    if(book.version!==1 || !Array.isArray(modes) || modes.length<1 || modes.length>4 ||
+      !Number.isInteger(active) || active<0 || active>=modes.length) fail('mode')
+    const names=new Set()
+    for(const mode of modes) {
+      shape(mode,['name','edits','label'],['name','edits'])
+      if('label' in mode && !['research','writing','reviewing','default'].includes(mode.label)) fail('file')
+      const {name,edits}=mode
+      if(typeof name!=='string'|| !name || name!==name.trim() || name.length>32 ||
+        /[\p{Cc}\p{Cf}\p{Cs}<>]/u.test(name)||names.has(name)) fail('mode')
+      names.add(name)
+      evaluate({server,tools,current},edits)
+    }
+    return book
+  }
+  return {evaluate,between,parseFields,parseJSON,checkBook,explain,format}
+})()
+if(typeof module!=='undefined') module.exports=Parasol
+
+const labels={
+  "en": {
+    "title": "Tool visibility",
+    "desc": "Select a task column to review its changes against the current settings.",
+    "brand": "MCP policy editor",
+    "offline": "Offline",
+    "help": "How it works",
+    "sample": "Load sample",
+    "demo": "Sample data",
+    "open": "Open",
+    "save": "Save modes",
+    "new": "New roster",
+    "active": "Selected mode",
+    "from": "Compare from",
+    "current": "Current",
+    "tool": "Tool name",
+    "gate": "Server enabled",
+    "visible": "Visible",
+    "hidden": "Hidden",
+    "changes": "Changes only",
+    "search": "Filter tools",
+    "none": "No matching tools. Clear the filter or show all rows.",
+    "add": "Add mode",
+    "rename": "Rename",
+    "remove": "Delete mode",
+    "reset": "Reset mode",
+    "dirty": "Unsaved",
+    "detail": "View settings",
+    "review": "Review changes",
+    "shown": "Newly visible",
+    "removed": "Now hidden",
+    "count": "visible",
+    "off": "Server off. Turn it on to edit individual tools.",
+    "issue": "Listed in both · deny wins",
+    "unknown": "Outside roster · preserved",
+    "nochange": "No changes. Toggle a tool or the server to begin.",
+    "same": "Visibility stays the same.",
+    "snippet": "Changed fields",
+    "inside": "Replace or add these keys inside",
+    "warning": "Keep other keys. Do not repeat the table header.",
+    "approve": "I reviewed these changes",
+    "copy": "Copy changes",
+    "copied": "Copied. Paste only inside the existing server table.",
+    "manual": "Select the text and press Ctrl+C or ⌘C.",
+    "server": "Server name",
+    "roster": "Tool names · one per line or comma-separated",
+    "fields": "Current switches · optional",
+    "limit": "Use raw names only. Enter up to 128 tools. No URLs, commands, secrets or full files.",
+    "syntax": "Only enabled, enabled_tools and disabled_tools. One per line. Use double quotes in single-line arrays. Blank means default settings.",
+    "load": "Create workspace",
+    "cancel": "Cancel",
+    "close": "Close",
+    "apply": "Apply",
+    "replace": "Replace this workspace? Unsaved changes will be lost.",
+    "drop": "Delete this mode and its changes?",
+    "restore": "Discard this mode’s edits and return to the current settings?",
+    "name": "Mode name",
+    "clone": "Start from",
+    "default": "New mode",
+    "busy": "Opening workspace…",
+    "saved": "Download requested. Keep the JSON file to reopen your modes.",
+    "opened": "Workspace opened. Review again before copying.",
+    "storage": "Language changed for this session. Storage unavailable.",
+    "help1": "Start with New roster. Enter one existing Codex server and its complete raw tool list. Add only the three supported switches. The sample is fictional.",
+    "help2": "A missing allow list admits all names. An empty one admits none. Denied names always lose access. Server off hides everything without clearing filters. Names are case sensitive.",
+    "help3": "Set Compare from to the mode already applied, or leave it on Current. Select a column or switch to edit it. An existing allow list stays restrictive. Otherwise edits change the deny list and new tools remain visible by default. Check the settings before copying.",
+    "help4": "Save modes downloads a local JSON workspace. Open restores it. Only the language preference is stored automatically after selection. Treat exported names as private.",
+    "help5": "This preview covers one table only. It cannot predict other policies, connection status or tool availability. It never connects, reads client settings or applies changes.",
+    "defaultRules": "No explicit switches. All tools are visible.",
+    "research": "Research",
+    "writing": "Writing",
+    "reviewing": "Review",
+    "tools": "tools",
+    "modes": "modes",
+    "clean": "No changes to copy",
+    "reviewHint": "Local preview only. Nothing is applied automatically.",
+    "loadError": "Cannot read this workspace. Choose a UTF-8 JSON file saved by this app.",
+    "jump": "Skip to review",
+    "curMode": "Current settings",
+    "all": "All tools"
+  },
+  "zh-CN": {
+    "title": "工具可见性",
+    "desc": "选择任务列，对照当前设置复核变化。",
+    "brand": "MCP 开关方案",
+    "offline": "离线",
+    "help": "使用帮助",
+    "sample": "载入示例",
+    "demo": "示例数据",
+    "open": "打开方案",
+    "save": "保存方案",
+    "new": "新建名册",
+    "active": "选中方案",
+    "from": "对照基准",
+    "current": "当前",
+    "tool": "工具名称",
+    "gate": "启用服务器",
+    "visible": "可见",
+    "hidden": "隐藏",
+    "changes": "仅看变化",
+    "search": "筛选工具",
+    "none": "没有匹配的工具。请清除筛选条件或显示全部。",
+    "add": "新增方案",
+    "rename": "重命名",
+    "remove": "删除方案",
+    "reset": "还原方案",
+    "dirty": "未保存",
+    "detail": "查看设置",
+    "review": "复核变更",
+    "shown": "新增可见",
+    "removed": "改为隐藏",
+    "count": "可见",
+    "off": "服务器已关闭。开启后可逐项调整工具。",
+    "issue": "名单重叠，禁用优先",
+    "unknown": "不在名册中，保留原值",
+    "nochange": "暂无变化。切换工具或服务器开关开始编辑。",
+    "same": "可见范围不变。",
+    "snippet": "变更字段",
+    "inside": "仅在这个已有表中替换或新增字段",
+    "warning": "保留其他字段，勿重复表头。",
+    "approve": "我已复核这些变更",
+    "copy": "复制变更",
+    "copied": "已复制。请仅粘贴到对应服务器的已有表内。",
+    "manual": "请选择片段后按 Ctrl+C 或 ⌘C。",
+    "server": "服务器名称",
+    "roster": "工具名称 · 每行一个或以英文逗号分隔",
+    "fields": "当前开关字段 · 可选",
+    "limit": "仅使用原始名称，最多输入 128 个工具。请勿粘贴网址、命令、凭据或完整文件。",
+    "syntax": "只支持 enabled、enabled_tools 和 disabled_tools。每行一个字段，数组使用英文双引号且不能跨行。留空按默认设置计算。",
+    "load": "创建工作区",
+    "cancel": "取消",
+    "close": "关闭",
+    "apply": "确定",
+    "replace": "要替换当前工作区吗？未保存的修改将丢失。",
+    "drop": "要删除该方案及其修改吗？",
+    "restore": "放弃此方案的修改并还原为当前设置吗？",
+    "name": "方案名称",
+    "clone": "基于",
+    "default": "新方案",
+    "busy": "正在打开方案…",
+    "saved": "已请求下载。请保留 JSON 文件，之后可重新打开方案。",
+    "opened": "方案已打开。复制前请重新复核。",
+    "storage": "存储不可用，语言仅在本次使用期间生效。",
+    "help1": "从“新建名册”开始。填写一个已有 Codex 服务器和完整原始工具名册。仅输入支持的三个开关字段。示例均为虚构数据。",
+    "help2": "省略允许名单时默认全部允许，空允许名单表示全部隐藏。禁用名单优先。关闭服务器会隐藏所有工具并保留过滤规则。名称区分大小写。",
+    "help3": "对照基准请选择已应用的方案，或保留当前设置。选择方案列或切换开关即可编辑。已有允许名单时保持限制，否则修改禁用名单，未来新工具默认可见。复制前请核对设置。",
+    "help4": "“保存方案”下载本地 JSON 工作区文件。“打开方案”可以恢复。程序仅在您选择语言后自动记住语言偏好。请妥善保管导出的名称。",
+    "help5": "预览只覆盖一个表，无法预测其他策略、连接状态或工具实际可用性。程序不连接服务器、不读取客户端设置、不应用变更。",
+    "defaultRules": "未显式设置开关，全部工具可见。",
+    "research": "资料检索",
+    "writing": "文档编写",
+    "reviewing": "内容审核",
+    "tools": "个工具",
+    "modes": "个方案",
+    "clean": "没有可复制的变化",
+    "reviewHint": "仅在本机预览，不自动应用任何变更。",
+    "loadError": "无法读取方案。请使用本程序保存的 UTF-8 JSON 文件。",
+    "jump": "跳至复核区",
+    "curMode": "当前设置",
+    "all": "全部工具"
+  }
+}
+
+'use strict'
+const $=id=>document.getElementById(id)
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let lang='en'
+const pref='LXToolParasol.lang'
+try { if(localStorage.getItem(pref)==='zh-CN') lang='zh-CN' } catch {}
+const t=k=>labels[lang][k]
+const paths={
+  help:'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0 M9 9a3 3 0 1 1 4 3q-1 .5-1 2 M12 17h.01',
+  offline:'M5 10V8a7 7 0 0 1 14 0v2 M4 10h16v11H4Z M12 14v3',
+  sample:'M4 5v5h5 M4 10a8 8 0 1 1 1 7',
+  open:'M3 19V5h7l2 3h9v3 M3 19l3-8h16l-3 8Z',
+  save:'M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5',
+  plus:'M12 4v16M4 12h16', minus:'M4 12h16', close:'M6 6l12 12M6 18 18 6',
+  server:'M3 4h18v6H3ZM3 14h18v6H3ZM7 7h1M7 17h1',
+  search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0 M15.5 15.5 21 21',
+  filter:'M3 6h18M6 12h12M9 18h6', check:'M5 12l5 5 9-10',
+  eye:'M2 12Q12-3 22 12 12 27 2 12Z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  hide:'M4 4l16 16 M9 6q7-2 13 6l-3 4M5 8l-3 4q5 8 13 6',
+  power:'M12 2v10M7 5a9 9 0 1 0 10 0',
+  doc:'M5 3h10l4 4v14H5ZM14 3v5h5M9 12h6m-6 4h4',
+  grid:'M4 4h6v6H4ZM14 4h6v6h-6ZM4 14h6v6H4ZM14 14h6v6h-6Z',
+  chat:'M4 4h16v13H9l-5 4ZM8 9h8m-8 4h5',
+  addchat:'M4 4h16v13H9l-5 4ZM9 10h6m-3-3v6',
+  pen:'M4 16 16 4l4 4L8 20l-5 1ZM13 7l4 4',
+  adddoc:'M5 3h10l4 4v14H5ZM9 13h6m-3-3v6',
+  box:'M3 4h18v5H3Zm2 5v11h14V9m-9 4h4',
+  code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+  remove:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  diff:'M6 3a3 3 0 1 0 0 6 3 3 0 1 0 0-6ZM18 15a3 3 0 1 0 0 6 3 3 0 1 0 0-6ZM6 9v11m12-5V7h-6m3-3-3 3 3 3',
+  copy:'M9 9h12v12H9ZM5 15H3V3h12v2',
+  warn:'M12 3 2 21h20ZM12 10v4m0 3v.1'
+}
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'
+function btn(id,key,image,attr='') {
+  return '<button id="'+id+'" '+attr+'>'+icon(image)+esc(t(key))+'</button>'
+}
+const roster=['search_docs','read_page','list_spaces','list_comments','add_comment','edit_page','create_page','archive_page','export_pdf']
+
+function sample() {
+  return {version:1,sample:true,server:'atlas_docs',tools:roster,current:{disabled_tools:['archive_page','export_pdf']},active:0,
+    modes:[
+      {name:'Research',label:'research',edits:{hide:['add_comment','edit_page','create_page'],show:['export_pdf']}},
+      {name:'Writing',label:'writing',edits:{hide:['list_spaces'],show:['export_pdf']}},
+      {name:'Review',label:'reviewing',edits:{hide:['edit_page','create_page','list_spaces']}}
+    ]}
+}
+let book=sample(), from=-1, dirty=false, only=false, approved=false, timer
+const active=()=>book.modes[book.active]
+const base=()=>({server:book.server,tools:book.tools,current:book.current})
+const calc=(mode=active())=>Parasol.evaluate(base(),mode.edits)
+const name=mode=>mode.label && mode.name===labels.en[mode.label]?t(mode.label):mode.name
+const source=()=>book.modes[from]
+const choice=()=>source()?Parasol.between(base(),source().edits,active().edits):calc()
+const keep=()=>!dirty || confirm(t('replace'))
+function status(message=''){
+  clearTimeout(timer)
+  $('status').textContent=message
+  if(message) timer=setTimeout(()=>$('status').textContent='',5500)
+}
+function replace(next,isDirty=false){
+  if(!keep()) return false
+  book=next
+  from=-1
+  dirty=isDirty
+  only=false
+  $('search').value=''
+  $('grid').scrollTo(0,0)
+  redraw()
+  return true
+}
+function commit(next) {
+  try {Parasol.checkBook(next)} catch(e) {status(Parasol.explain(e,lang));return}
+  book=next
+  dirty=true
+  redraw()
+}
+function setText() {
+  document.documentElement.lang=lang
+  document.title='LXToolParasol · '+t('title')
+  $('skip').textContent=t('jump')
+  for(const k of ['title','desc','brand']) $(k).textContent=t(k)
+  for(const k of ['sample','open','save','new','help','offline','changes']) {
+    $(k).innerHTML=icon(k==='new'?'plus':k==='changes'?'filter':k)+t(k)
+  }
+  for(const id of ['en','zh']) $(id).setAttribute('aria-pressed',String((id==='en')===(lang==='en')))
+  $('lens').innerHTML=icon('search')
+  $('search').placeholder=t('search')
+  $('search').setAttribute('aria-label',t('search'))
+}
+function toggle(id,on,label,disabled=false){
+  return '<button role="switch" id="'+id+'" aria-label="'+esc(label)+'" aria-checked="'+on+'" '+
+    (disabled?'disabled':'')+'><span>'+icon(on?'check':'minus')+'</span></button>'
+}
+function renderGrid(){
+  const results=book.modes.map(m=>calc(m))
+  const r=choice(), before=results[book.active].before
+  const q=$('search').value.toLowerCase().trim()
+  const start=$('grid').scrollLeft, top=$('grid').scrollTop
+  const cells=(fn,tag='td')=>results.map((v,i)=>'<'+tag+(tag==='th'?' scope="col"':'')+
+    (book.active===i?' class="chosen"':'')+'>'+fn(v,i)+'</'+tag+'>').join('')
+  const state=on=>'<span class="state '+(on?'yes':'')+'">'+icon(on?'eye':'hide')+t(on?'visible':'hidden')+'</span>'
+  const head=cells((v,i)=>'<button id="mode-'+i+'" aria-pressed="'+(i===book.active)+'">'+
+    esc(name(book.modes[i]))+'</button>','th')
+  const gates=cells((v,i)=>toggle('gate-'+i,v.policy.enabled!==false,name(book.modes[i])+' · '+t('gate')))
+  const glyphs=['search','doc','grid','chat','addchat','pen','adddoc','box','save']
+  let rows=''
+  book.tools.forEach((x,j)=>{
+    const is=before.visible.includes(x)
+    if(!x.toLowerCase().includes(q) || (only && r.before.visible.includes(x)===r.visible.includes(x))) return
+    const glyph=glyphs[roster.indexOf(x)] || 'code'
+    const conflict=before.issues.overlap.includes(x)
+    rows+='<tr><th scope="row"><div>'+icon(glyph)+'<code>'+esc(x)+'</code>'+
+      (conflict?'<span class="attention" role="img" aria-label="'+t('issue')+'" title="'+t('issue')+'">'+icon('warn')+'</span>':'')+
+      '</div></th><td>'+state(is)+'</td>'+cells((v,i)=>
+        toggle('toggle-'+i+'-'+j,v.visible.includes(x),name(book.modes[i])+' · '+x,v.policy.enabled===false))+'</tr>'
+  })
+  $('grid').innerHTML='<table aria-label="'+t('title')+'"><thead><tr><th scope="col">'+t('tool')+'</th><th scope="col">'+
+    t('current')+'</th>'+head+'</tr></thead><tbody><tr class="gate"><th scope="row"><div>'+icon('power')+t('gate')+
+    '</div></th><td>'+state(book.current.enabled!==false)+'</td>'+gates+'</tr>'+rows+'</tbody></table>'+
+    (!rows?'<p id="empty">'+t('none')+'</p>':'')
+  $('grid').scrollLeft=start
+  $('grid').scrollTop=top
+  $('changes').setAttribute('aria-pressed',String(only))
+}
+function warnings(issues){
+  return ['overlap','unknown'].map(k=>issues[k].length?'<p>'+icon('warn')+t(k==='overlap'?'issue':'unknown')+
+    ' · <code>'+esc(issues[k].join(', '))+'</code></p>':'').join('')
+}
+function renderReview(){
+  const r=choice()
+  const n=book.tools.length,shown=r.changes.shown,hidden=r.changes.hidden
+  const changes=[...shown,...hidden].map(x=>{
+    const add=shown.includes(x)
+    return '<li class="'+(add?'gain':'loss')+'">'+icon(add?'plus':'minus')+'<code>'+esc(x)+'</code><span>'+
+      t(add?'shown':'removed')+'</span></li>'
+  }).join('')
+  const bars=book.tools.map(x=>'<i class="'+(r.visible.includes(x)?'lit':'')+'"></i>').join('')
+  $('review').innerHTML='<div class="summary"><div class="line">'+icon('diff')+'<h2 id="reviewTitle">'+t('review')+
+    '</h2><span class="spacer"></span><span class="modeTag">'+esc(name(active()))+'</span></div>'+
+    '<label class="baseline">'+t('from')+'<select id="from"><option value="-1">'+t('current')+'</option>'+
+    book.modes.map((m,i)=>i===book.active?'':'<option value="'+i+'" '+(i===from?'selected':'')+'>'+esc(name(m))+'</option>').join('')+'</select></label>'+
+    '<div class="meter"><strong>'+r.visible.length+'</strong> / '+n+' '+t('count')+
+    '<span class="spacer"></span><b class="gain">+'+shown.length+'</b><b class="loss">−'+hidden.length+'</b></div>'+
+    '<div class="bars'+(n>60?' dense':'')+'" aria-hidden="true">'+bars+'</div></div>'+
+    '<div class="body">'+(r.policy.enabled===false?'<p class="pause">'+t('off')+'</p>':'')+
+    '<div id="issues">'+warnings(r.issues)+'</div>'+
+    (changes?'<ul>'+changes+'</ul>':'<p class="neutral">'+t(r.snippet?'same':'nochange')+'</p>')+
+    '<div class="line sub"><h3>'+t('snippet')+'</h3><span class="spacer"></span>'+btn('detail','detail','code')+'</div>'+
+    '<pre id="snippet" tabindex="0" dir="ltr">'+esc(r.snippet||t('clean'))+'</pre>'+
+    '<div class="guidance">'+t('inside')+' <code>[mcp_servers.'+esc(book.server)+']</code>'+ (lang==='en'?'. ':'。')+t('warning')+'</div>'+
+    '<label class="approve"><input type="checkbox" id="approved" '+(r.snippet?'':'disabled ')+(approved?'checked':'')+'>'+
+    t('approve')+'</label>'+btn('copy','copy','copy','class="primary" '+(approved?'':'disabled'))+
+    '<p class="foot">'+t('reviewHint')+'</p></div>'
+}
+function redraw(invalidate=true){
+  if(from===book.active) from=-1
+  const focus=document.activeElement?.id
+  if(invalidate) {approved=false;status()}
+  setText()
+  $('serverLabel').innerHTML='<span class="rack">'+icon('server')+'</span><strong>'+esc(book.server)+'</strong>'+
+    (book.sample?'<span class="demo">'+t('demo')+'</span>':'')+(dirty?'<span class="dirty">'+t('dirty')+'</span>':'')
+  renderGrid()
+  $('modeActions').innerHTML=btn('add','add','plus',book.modes.length>=4?'disabled':'')+
+    '<div class="spacer"></div>'+btn('rename','rename','pen')+btn('reset','reset','sample')+
+    btn('remove','remove','remove',book.modes.length===1?'disabled':'')
+  renderReview()
+  if(focus && $(focus) && document.activeElement!==$(focus)) $(focus).focus({preventScroll:true})
+}
+function edit(id){
+  const [kind,idx,j]=id.split('-')
+  const next=structuredClone(book)
+  next.active=Number(idx)
+  if(kind==='mode'){book.active=next.active;redraw();return}
+  const mode=next.modes[idx], r=calc(mode), edits=mode.edits
+  if(kind==='gate') edits.enabled=r.policy.enabled===false
+  else {
+    const x=book.tools[j], want=!r.eligible.includes(x)
+    for(const k of ['show','hide']) edits[k]=(edits[k]||[]).filter(a=>a!==x)
+    if(want!==r.before.eligible.includes(x)) edits[want?'show':'hide'].push(x)
+  }
+  commit(next)
+}
+
+function settings(p) {
+  return '<pre>'+esc(Object.entries(p).map(([k,v])=>k+' = '+Parasol.format(v)).join('\n') || t('defaultRules'))+'</pre>'
+}
+const dialog=$('dialog')
+function modal(type){
+  const isNew=type==='new', adding=type==='add'
+  const r=choice()
+  let body='',action=''
+  if(isNew){
+    body='<p>'+t('limit')+'</p><label>'+t('server')+'<input id="server" placeholder="atlas_docs" autocomplete="off"></label>'+
+      '<label>'+t('roster')+'<textarea spellcheck="false" id="roster" rows="5" placeholder="read_page&#10;edit_page"></textarea></label>'+
+      '<label>'+t('fields')+'<textarea id="fields" spellcheck="false" rows="4" placeholder=\'enabled = true&#10;disabled_tools = ["edit_page"]\'></textarea></label>'+
+      '<p>'+t('syntax')+'</p>'
+    action=btn('load','load','check','class="primary"')
+  } else if(type==='detail') {
+    body='<code>[mcp_servers.'+esc(book.server)+']</code><h3>'+(source()?esc(name(source())):t('current'))+'</h3>'+settings(source()?calc(source()).policy:book.current)+warnings(r.before.issues)+
+      '<h3>'+esc(name(active()))+'</h3>'+settings(r.policy)+warnings(r.issues)+'<p>'+t('help2')+'</p>'
+  } else if(type==='help') body=[1,2,3,4,5].map(i=>'<p>'+t('help'+i)+'</p>').join('')
+  else {
+    body='<label>'+t('name')+'<input id="modeName" maxlength="32" autocomplete="off" value="'+
+      (adding?'':esc(name(active())))+'"></label>'
+    if(adding) body+='<label>'+t('clone')+'<select id="clone"><option value="-1">'+t('current')+'</option>'+
+      book.modes.map((m,i)=>'<option value="'+i+'">'+esc(name(m))+'</option>').join('')+'</select></label>'
+    action=btn('applyName','apply','check','class="primary"')
+  }
+  dialog.innerHTML='<div class="line"><h2 id="dialogTitle">'+t(type)+'</h2><div class="spacer"></div>'+
+    '<button id="close" aria-label="'+t('close')+'">'+icon('close')+'</button></div>'+body+
+    '<p id="problem" role="alert"></p>'+(action?'<div class="actions">'+btn('cancel','cancel','close')+action+'</div>':'')
+  dialog.showModal()
+  if(isNew) $('server').focus()
+  else if($('modeName')) $('modeName').select()
+}
+function apply(id) {
+  try {
+    if(id==='load') {
+      const server=$('server').value.trim()
+      const current=Parasol.parseFields($('fields').value,server)
+      const text=$('roster').value.trim()
+      const tools=text.split(/\r?\n/).flatMap(x=>x.split(',')).map(x=>x.trim())
+      const data={version:1,server,current,tools,modes:[{name:labels.en.default,label:'default',edits:{}}],active:0}
+      if(!replace(Parasol.checkBook(data),true)) return
+    } else {
+      const next=structuredClone(book)
+      const value=$('modeName').value.trim()
+      if($('clone')){
+        const source=next.modes[$('clone').value]
+        next.active=next.modes.push({name:value,edits:structuredClone(source?.edits||{})})-1
+      } else {
+        next.modes[next.active].name=value
+        delete next.modes[next.active].label
+      }
+      commit(Parasol.checkBook(next))
+    }
+    dialog.close()
+  } catch(e) {$('problem').textContent=Parasol.explain(e,lang)}
+}
+async function openFile() {
+  const file=$('file').files[0]
+  if(!file) return
+  $('file').value=''
+  status(t('busy'))
+  try {
+    if(file.size>262144) throw new Error()
+    const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+    const next=Parasol.checkBook(Parasol.parseJSON(text))
+    if(replace(next)) status(t('opened'))
+    else status()
+  } catch(e){status(e.reason?Parasol.explain(e,lang):t('loadError'))}
+}
+function save() {
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(book)],{type:'application/json'}))
+  link.download='LXToolParasol-'+book.server+'.json'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+  dirty=false
+  redraw(false)
+  status(t('saved'))
+}
+async function copy() {
+  const text=choice().snippet
+  if(!approved || !text) return
+  try {
+    await navigator.clipboard.writeText(text)
+    status(t('copied'))
+  } catch {
+    const selection=getSelection()
+    const range=document.createRange()
+    range.selectNodeContents($('snippet'))
+    selection.removeAllRanges()
+    selection.addRange(range)
+    status(t('manual'))
+  }
+}
+$('search').oninput=()=>{$('grid').scrollTop=0;renderGrid()}
+$('file').onchange=openFile
+$('review').onchange=e=>{
+  if(e.target.id==='from') {from=Number(e.target.value);redraw()}
+  if(e.target.id==='approved') {
+    approved=e.target.checked
+    $('copy').disabled=!approved
+  }
+}
+document.addEventListener('click',e=>{
+  const id=e.target.closest('button')?.id
+  if(!id) return
+  if(id==='zh'||id==='en'){
+    lang=id==='zh'?'zh-CN':'en'
+    status()
+    redraw(false)
+    try{localStorage.setItem(pref,lang)}catch{status(t('storage'))}
+  } else if(id==='sample') replace(sample())
+  else if(id==='changes') {only=!only;renderGrid()}
+  else if(id==='open') $('file').click()
+  else if(id==='save') save()
+  else if(id==='copy') copy()
+  else if(['new','help','detail','add','rename'].includes(id)) modal(id)
+  else if(id==='load'||id==='applyName') apply(id)
+  else if(id==='cancel'||id==='close') dialog.close()
+  else if(id==='reset' && confirm(t('restore'))){
+    const next=structuredClone(book)
+    next.modes[next.active].edits={}
+    commit(next)
+  } else if(id==='remove' && confirm(t('drop'))){
+    const next=structuredClone(book)
+    if(from>next.active) from--
+    next.modes.splice(next.active,1)
+    next.active=Math.min(next.active,next.modes.length-1)
+    commit(next)
+  } else if(/^(gate|toggle|mode)-/.test(id)) edit(id)
+})
+window.addEventListener('beforeunload',e=>{
+  if(dirty){e.preventDefault();e.returnValue=true}
+})
+window.addEventListener('storage',e=>{
+  if(e.key===pref) {lang=e.newValue==='zh-CN'?'zh-CN':'en';redraw(false)}
+})
+redraw()
+</script>
+</body>
+</html>

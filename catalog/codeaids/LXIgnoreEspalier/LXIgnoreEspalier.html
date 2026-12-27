@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXIgnoreEspalier</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMxOTRkNDAiLz4KPHBhdGggZD0iTTMxIDUzVjE4TTMxIDQzQzE5IDQzIDEzIDM4IDEzIDI5TTMxIDM0QzQzIDM0IDQ5IDI5IDQ5IDIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNmNmY1ZGQiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTMwIDI4UTEyIDI3IDEyIDExUTI5IDExIDMwIDI4TTMzIDIzUTMzIDggNDggOFE0OCAyMiAzMyAyMyIgZmlsbD0iI2JmZGE5ZSIvPgo8Y2lyY2xlIGN4PSI0OCIgY3k9IjQ0IiByPSI3IiBmaWxsPSIjZjE5OTcwIi8+Cjwvc3ZnPgo=">
+<style>*{box-sizing:border-box;scrollbar-color:#96aa9d transparent;scrollbar-width:thin}
+:root{--ink:#183d32;--body:#203b33;--soft:#52665e;--paper:#fffefa;--back:#f3f5ef;--wash:#e7ede3;--line:#d6ddd2;--pine:#205743;--rust:#a43f26;--pale:#faeee6;--mono:Consolas,"SFMono-Regular",Menlo,monospace;color:var(--body);font:15px/1.45 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;background:var(--back);caret-color:var(--pine)}
+body,h1,h2,h3,p,ol,ul,pre{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button,.bar,.brand,.tools,.languages,.toolbar,.head,.actions,.sectionHead,.subhead,.filter,.folder,#legend,.resultHead,.crumb,.summary,.meta,.patch>div,.rule,.dialogHead,.buttons,.sourceInput>div,footer,.diff,.diff span{display:flex;align-items:center}
+button{gap:8px;justify-content:center;font-size:14px;font-weight:600;line-height:1.35;padding:0 16px;min-height:40px;background:var(--paper);border:1px solid #bdc9bf;border-radius:8px;cursor:pointer;transition:background .14s,color .14s;overflow-wrap:anywhere}
+button:hover:not(:disabled){background:var(--wash)}
+button:disabled{cursor:default;color:#617069;background:transparent;opacity:.8}
+button.primary{color:#fff;background:var(--pine);border-color:var(--pine)}
+button.primary:hover{background:#133e31}
+button.quiet{border-color:transparent;background:transparent;padding:0 10px}
+button.mini{min-height:32px;padding:0 9px;font-size:13px;gap:6px}
+input,textarea{padding:9px 11px;border:1px solid #a8b7ae;border-radius:7px;min-width:0;width:100%;background:white}
+textarea{resize:vertical;min-height:78px}
+input::placeholder,textarea::placeholder{color:#65756e}
+:focus-visible{outline:3px solid #974826;outline-offset:2px}
+::selection{color:white;background:#35654f}
+svg{flex:none;display:block}
+code,pre,textarea,.sourceName,#replacement{font:inherit;font-family:var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+[hidden]{display:none!important}
+h1,h2,h3,strong{color:var(--ink)}
+h1{font:normal clamp(29px,2.5vw,39px)/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.035em}
+:lang(zh-CN) h1{font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;font-size:31px;font-weight:600;letter-spacing:0}
+h2{font-size:18px;letter-spacing:-.02em}
+h3{font-size:16px;font-weight:650}
+h2,p,label,.tip,footer span,.offline,#legend span,.badge,.mark,#source{overflow-wrap:anywhere}
+h2,.tip,footer span,.offline,#legend span,.badge,.mark,#source{display:flex;align-items:center;gap:8px}
+.wrap{width:min(94%,1510px);margin:auto}
+header{background:#fcfdf9;border-bottom:1px solid var(--line)}
+.bar,.toolbar,.sectionHead,.meta,.patch>div,.dialogHead,.diff,footer{justify-content:space-between}
+.bar{min-height:72px;gap:10px}
+.brand{gap:11px;color:var(--ink);font-size:21px;letter-spacing:-.035em;font-weight:670}
+.brand svg{width:38px;height:38px}
+.tools,.actions{gap:10px}
+.offline{color:var(--soft);font-size:13px;border-right:1px solid var(--line);padding-right:18px}
+.languages{padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--back)}
+.languages button{background:transparent;border:none;min-height:30px;font-size:13px;border-radius:6px;padding:0 13px}
+.languages button[aria-pressed=true]{background:var(--pine);color:#fff}
+.languages button[aria-pressed=true]:hover{background:#174635}
+.toolbar{gap:16px;padding:26px 0 22px;flex-wrap:wrap}
+.head{gap:16px;flex-wrap:wrap}
+#source{font-size:13px;color:#486044;font-weight:600;border-radius:5px;background:#e3eadb;padding:5px 9px}
+#source:before{content:"";width:6px;height:6px;border-radius:50%;background:#638154}
+.bench{display:grid;grid-template-columns:minmax(0,24fr) minmax(0,48fr) minmax(0,28fr);background:var(--paper);border:1px solid #c9d4c9;border-radius:16px;overflow:hidden;min-height:660px;height:calc(100vh - 224px)}
+.pane{min-width:0;min-height:0;display:flex;flex-direction:column}
+.paths{background:#edf2e9;border-right:1px solid var(--line)}
+.rules{background:#fafbf6;border-left:1px solid var(--line)}
+.sectionHead{padding:20px 22px 15px;min-height:68px;gap:6px;flex-wrap:wrap}
+.sectionHead h2{gap:10px}
+.sectionHead h2 svg{color:#466b54}
+.count{font:600 13px/1.6 var(--mono);background:#e2eadf;color:#355740;border:1px solid #cedacb;border-radius:6px;padding:0 7px}
+.filter{margin:0 18px 12px;background:#fafcf7;border:1px solid #b9c9bb;gap:7px;border-radius:8px;padding:0 11px;color:var(--soft)}
+.filter input{background:none;padding:8px 0;font-size:14px;border:none;color:var(--body)}
+#tree,#ruleList,#detail{overflow:auto}
+#tree{padding:0 14px 12px;flex:1;min-height:130px}
+#tree ul{list-style:none;padding:0}
+#tree ul ul{margin-left:17px;padding-left:7px;border-left:1px solid #c2cfc0}
+#tree ul ul ul ul ul{margin-left:0;padding-left:2px;border-left:none}
+#tree:has(ul ul ul ul ul) ul ul{margin-left:3px;padding-left:1px}
+.folder,.leaf{min-height:35px;gap:9px;font-size:14px;padding:5px 9px;border:1px solid transparent;border-radius:7px}
+.folder{font-weight:600;overflow-wrap:anywhere}
+.folder svg,.leaf>svg{color:#54725f}
+.folder svg{fill:#d3e2cb}
+.leaf{width:100%;text-align:left;font-weight:450;background:none;justify-content:flex-start}
+.leaf[aria-pressed=true],.leaf[aria-pressed=true]:hover{background:#d3e4d2;color:#103f2e;font-weight:650;border-color:#bad1b9}
+.leaf:hover:not(:disabled){background:#e1eade}
+.leaf>span:first-of-type{min-width:0;white-space:pre-wrap}
+.mark{margin-left:auto}
+.hidden{color:var(--rust)}
+.visible{color:var(--pine)}
+#legend{gap:18px;border-top:1px solid #d4dfd2;padding:18px 20px;font-size:13px;font-weight:600;flex-wrap:wrap}
+#legend span{gap:6px}
+.resultHead{justify-content:space-between;background:#f7f9f2;gap:16px;min-height:149px;padding:22px 31px;border-bottom:1px solid var(--line)}
+.resultHead>div{min-width:0;flex:1}
+.crumb{gap:7px;font:14px/1.4 var(--mono);color:var(--soft);overflow-wrap:anywhere;white-space:pre-wrap}
+.resultHead h2{display:block;overflow-wrap:anywhere;white-space:pre-wrap;font:600 28px/1.25 var(--mono);letter-spacing:-.04em;margin:5px 0 9px}
+.orchard{width:36%;max-width:206px}
+.badge{display:inline-flex;gap:6px;border-radius:6px;font-size:13px;line-height:1.3;font-weight:650;padding:5px 9px}
+.badge.hidden,.summary.hidden{background:var(--pale)}
+.badge.visible,.summary.visible{background:#e3f0e3}
+.body{padding:22px 30px 10px}
+.summary{border-radius:10px;align-items:flex-start;padding:15px 17px;gap:12px}
+.summary svg{margin-top:2px}
+.summary h3{color:inherit}
+.summary p,.body p,dialog p{font-size:14px;line-height:1.5;margin-top:5px;color:var(--soft)}
+.summary p{margin-top:3px;color:var(--body)}
+.summary code{font-weight:bold}
+.subhead{gap:10px;margin:23px 0 13px}
+.subhead h3,.previewTitle{font-size:18px}
+.chain{padding:0;list-style:none}
+.chain li{display:flex;position:relative;gap:15px;padding-bottom:16px;align-items:flex-start}
+.chain li:not(:last-child):before{content:"";position:absolute;top:22px;bottom:0;left:11px;border-left:1px dashed #acbbaf}
+.chain li.decision:not(:last-child):before{border-color:#bc684a}
+.node{border-radius:50%;width:23px;height:23px;flex:none;display:grid;place-items:center;background:#e9ede5;color:var(--soft);border:1px solid #cdd5ca}
+.decision .node{color:white;background:var(--rust);border-color:var(--rust)}
+.match{min-width:0;flex:1}
+.meta{font:13px/1.5 var(--mono);color:var(--soft);gap:10px;flex-wrap:wrap}
+.meta span{font:600 12px/1.4 "Segoe UI","Microsoft YaHei UI",sans-serif}
+.meta b{color:var(--rust)}
+.decision .meta{color:var(--rust)}
+.raw{display:block;font-weight:600;margin-top:3px;font-size:16px}
+.at{font:13px/1.4 var(--mono);color:var(--soft);overflow-wrap:anywhere;white-space:pre-wrap}
+.detailFoot{margin-top:auto;padding:0 30px 23px}
+.detailFoot button{min-height:43px;gap:10px}
+.detailFoot button svg:last-child{margin-left:12px}
+.group h3{display:flex;align-items:center;gap:9px;font:600 14px/1.35 var(--mono);padding:11px 21px;overflow-wrap:anywhere;background:#eaf0e7;border-block:1px solid var(--line)}
+.group{padding-bottom:16px}
+.group h3+div{margin-top:8px}
+.rule{margin:0 12px;padding-right:6px;gap:4px;border-radius:6px}
+.pattern{background:none;flex:1;min-width:0;text-align:left;justify-content:flex-start;font:14px/1.4 var(--mono);padding:6px 4px;min-height:37px;gap:12px;border:none}
+.pattern code{min-width:0}
+.ln{min-width:23px;color:#657367;text-align:right;font-size:13px}
+.comment code{color:var(--soft)}
+.struck{text-decoration:line-through}
+.rule.decisive{background:#f9e8dc}
+.rule.decisive .pattern,.rule.decisive .ln{color:var(--rust);font-weight:bold}
+.edited .ln{font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+.spacer{height:10px}
+.toggle{border:none;min-height:33px;min-width:36px;flex:none;background:none;padding:0 2px}
+.toggle span{background:#758279;width:31px;height:18px;border-radius:12px;display:flex;padding:3px}
+.toggle span:before{content:"";display:block;border-radius:100%;width:12px;height:12px;background:white}
+.toggle[aria-checked=true] span{background:#367358;justify-content:flex-end}
+.tip{margin-top:auto;padding:17px 22px;align-items:flex-start;font-size:13px;color:var(--soft);line-height:1.5;border-top:1px solid var(--line)}
+.tip svg{margin-top:1px}
+#changes{overflow:auto;min-height:107px;padding:12px 18px;border-top:1px solid var(--line);font-size:13px}
+#changes p{margin:4px 0}
+#ruleList{min-height:138px}
+#ruleList:has(+ #changes:not([hidden])){max-height:55%}
+.diff{gap:6px;flex-wrap:wrap;padding:10px 0;font-size:14px;border-bottom:1px solid var(--line)}
+.diff span{gap:5px;font-size:13px}
+.diff code{min-width:0}
+#back{padding-left:0;color:var(--pine)}
+.previewTitle{margin:10px 0 2px;font-size:21px}
+.patch{margin:18px 0 21px}
+.patch>div{gap:8px;font-size:14px;font-weight:600;overflow-wrap:anywhere;margin-bottom:8px;flex-wrap:wrap}
+.patch pre{border-radius:9px;background:#173c32;padding:17px;color:#e4f7d2;font-size:15px;line-height:1.7}
+.patch code:before{content:"+";margin-right:12px;color:#a6c88e}
+.body .note{margin:12px 0;font-size:13px}
+footer{font-size:13px;padding:16px 0 18px;color:var(--soft);gap:12px;flex-wrap:wrap}
+footer svg{width:15px}
+#status{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+dialog{width:min(560px,93%);max-height:91vh;overflow:auto;color:var(--body);background:var(--paper);border:none;border-radius:15px;padding:25px;box-shadow:0 16px 60px #102b2533}
+dialog::backdrop{background:#0d2b2680}
+dialog h2{font-size:22px}
+dialog h3,dialog label{font-size:16px;font-weight:600;display:block;margin-top:17px}
+dialog p{margin-bottom:10px}
+#editor{width:min(900px,94%)}
+.inputs{display:grid;gap:21px;grid-template-columns:minmax(0,4fr) minmax(0,6fr)}
+.sourceInput{margin-bottom:10px}
+.sourceInput>div{gap:6px;margin-bottom:5px}
+.buttons{justify-content:flex-end;gap:10px;margin-top:18px;flex-wrap:wrap}
+#replacement{margin:7px 0 12px}
+[role=alert]{font-weight:600;color:var(--rust)}
+@media(max-width:1170px){
+.wrap{width:96%}.bench{grid-template-columns:minmax(0,25fr) minmax(0,45fr) minmax(0,30fr)}
+.sectionHead{padding:16px}.body,.resultHead{padding:18px}.detailFoot{padding:0 18px 18px}
+.rule{margin:0 6px}.pattern{gap:8px}.sectionHead h2{font-size:16px}.folder,.leaf{gap:6px;padding-inline:5px}
+#tree{padding:2px 8px}#tree ul ul{margin-left:10px;padding-left:4px}#legend{gap:10px;padding-inline:10px}
+}
+@media(max-width:900px){
+.bench{display:grid;grid-template-columns:38% 62%;height:auto}.rules{grid-column:1/-1;border-top:1px solid var(--line);border-left:0}
+#detail{overflow:visible}.toolbar{padding:18px 0}.bar,.tools,.actions{flex-wrap:wrap}
+#tree,#ruleList{max-height:640px}.offline{display:none}.bar{padding:12px 0}
+}
+@media(max-width:690px){
+.wrap{width:93%}.bench,.inputs{display:block}.paths{border:0}.head,.actions{gap:8px}.actions button{padding:0 10px}
+#tree{max-height:260px}.body{padding:15px}.resultHead{border-top:1px solid var(--line)}
+.bar{justify-content:center}.languages button{padding:0 8px}.tools{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head><body>
+<header><div class="wrap bar">
+<div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="15" fill="#194d40"/>
+<path d="M31 53V18M31 43C19 43 13 38 13 29M31 34C43 34 49 29 49 22" fill="none" stroke="#f6f5dd" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M30 28Q12 27 12 11Q29 11 30 28M33 23Q33 8 48 8Q48 22 33 23" fill="#bfda9e"/>
+<circle cx="48" cy="44" r="7" fill="#f19970"/>
+</svg>
+</span>LXIgnoreEspalier</div>
+<div class="tools">
+<span class="offline" data-icon="shield" data-t="offline"></span>
+<button class="quiet" id="help" data-icon="help" data-t="help"></button>
+<div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div>
+</div></header>
+<main class="wrap">
+<div class="toolbar">
+<div class="head"><h1 data-t="title"></h1><span id="source"></span></div>
+<div class="actions">
+<button class="quiet" id="sample" data-icon="refresh" data-t="sample"></button>
+<button id="export" data-icon="download" data-t="export"></button>
+<button id="edit" class="primary" data-icon="edit" data-t="edit"></button>
+</div>
+</div>
+<div class="bench">
+<section class="paths pane" aria-labelledby="pathsTitle">
+<div class="sectionHead"><h2 id="pathsTitle" data-icon="tree" data-t="paths"></h2><span class="count" id="pathCount"></span></div>
+<label class="filter"><span id="searchIcon"></span><input type="search" id="filter" autocomplete="off" spellcheck="false"></label>
+<div id="tree"></div>
+<div id="legend"></div>
+</section>
+<section class="pane" id="detail"></section>
+<section class="rules pane" aria-labelledby="rulesTitle">
+<div class="sectionHead"><h2 id="rulesTitle" data-t="rules" data-icon="layers"></h2><button id="undo" class="quiet mini" data-icon="undo" data-t="undo"></button></div>
+<div id="ruleList"></div><div id="changes" hidden></div>
+<p class="tip" data-icon="bulb" data-t="tips"></p>
+</section>
+</div>
+<footer><span data-icon="lock" data-t="local"></span><span>LXIgnoreEspalier &nbsp; 0.1.0</span></footer>
+<div id="status" role="status"></div>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+<div class="dialogHead"><h2 id="editorTitle" data-t="editor"></h2><button id="new" class="mini" data-t="new"></button></div>
+<div class="inputs">
+<div><label for="paths" data-t="pathsLabel"></label><p data-t="pathsHelp"></p>
+<textarea id="paths" rows="15" spellcheck="false" placeholder="src/index.js&#10;build/out.log" maxlength="30000"></textarea></div>
+<div><h3 data-t="sources"></h3><p data-t="sourceHelp"></p>
+<div id="sources"></div><button id="add" data-icon="plus" data-t="add"></button></div>
+</div>
+<p role="alert" id="problem"></p>
+<div class="buttons"><button data-t="cancel" id="cancel"></button><button class="primary" id="analyze" data-t="analyze" data-icon="arrow"></button></div>
+</dialog>
+<dialog id="lineEditor" aria-labelledby="lineTitle"><h2 id="lineTitle" data-t="replace"></h2>
+<p data-t="replaceTip"></p><label for="replacement" id="lineAddress"></label>
+<input id="replacement" autocomplete="off" spellcheck="false" maxlength="512">
+<p role="alert" id="lineIssue"></p>
+<div class="buttons"><button data-t="cancel" id="cancelLine"></button><button id="applyLine" class="primary" data-t="apply"></button></div></dialog>
+<dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle" data-t="help"></h2>
+<h3 data-t="start"></h3><p data-t="how"></p><p data-t="inputGuide"></p>
+<h3 data-t="helpEdit"></h3><p data-t="howEdit"></p>
+<h3 data-t="scopeTitle"></h3><p data-t="scope"></p><p data-t="scope2"></p>
+<div class="buttons"><button class="primary" id="close" data-t="dismiss"></button></div>
+</dialog>
+<script>
+(()=> {
+const messages={
+  "en": {
+    "title": "Ignore rule inspector",
+    "sample": "Load sample",
+    "offline": "Local only",
+    "help": "Guide",
+    "edit": "Edit inputs",
+    "export": "Export JSON",
+    "demo": "Sample data",
+    "custom": "Your inputs",
+    "paths": "Paths",
+    "search": "Filter paths",
+    "hidden": "Ignored",
+    "visible": "Visible",
+    "rules": "Rules",
+    "undo": "Reset edits",
+    "local": "Supplied paths only. No files are read or changed.",
+    "changed": "Visibility changes",
+    "empty": "No paths match this filter.",
+    "clear": "Clear filter",
+    "tips": "Select a rule to edit it. Switch it off to test its impact.",
+    "editor": "Edit paths and rules",
+    "pathsLabel": "Relative paths",
+    "pathsHelp": "One per line. Use / between folders and end directories with /.",
+    "sources": "Ignore files",
+    "sourceHelp": "Paste rules below each .gitignore location. Keep blank lines to preserve line numbers.",
+    "add": "Add layer",
+    "file": "Ignore file path",
+    "text": "Rule text",
+    "remove": "Remove layer",
+    "cancel": "Cancel",
+    "analyze": "Trace paths",
+    "loading": "Tracing…",
+    "replace": "Replace line",
+    "replaceTip": "Changes are temporary. Leave empty to disable this rule.",
+    "apply": "Preview edit",
+    "dismiss": "Close",
+    "trace": "Match trace",
+    "blocked": "Parent directory ignored",
+    "blockedDesc": "{path} is excluded. Git stops here, before it can apply any file exceptions.",
+    "direct": "Excluded by a rule",
+    "negative": "Included by an exception",
+    "none": "No exclusion applies",
+    "decision": "Decisive",
+    "earlier": "Earlier match",
+    "skipped": "Skipped",
+    "on": "Matches {path}",
+    "at": "at",
+    "preview": "Preview exception",
+    "exception": "Exception preview",
+    "back": "Match trace",
+    "append": "Append to {file}",
+    "copy": "Copy rules",
+    "copied": "Copied",
+    "select": "Select the rules and copy them manually.",
+    "impact": "{n} of {total} supplied paths change",
+    "limited": "Only the selected path changes in this sample.",
+    "guard": "Reopen required folders and exclude their other children. Check any rules you did not supply before applying.",
+    "literal": "The leading slash pins this exception to the chosen location.",
+    "edited": "Based on temporary edits.",
+    "confirm": "Replace the current inputs and edits with the sample? Export JSON first if you need a copy.",
+    "discard": "Discard unsaved changes to these inputs?",
+    "restore": "Discard all temporary rule changes?",
+    "discardLayer": "Remove this layer from the draft?",
+    "off": "Disabled",
+    "toggle": "Toggle rule",
+    "start": "Try a path",
+    "how": "Select a file in the tree. The trace shows matches from parent folders to the file. The last applicable rule at each level wins. A skipped match cannot override an excluded parent.",
+    "inputGuide": "Use Edit inputs to paste paths and the contents of each .gitignore. Root rules use .gitignore, nested rules use names like src/.gitignore. Use / as the separator. To start fresh, replace the sample and remove any unused layers.",
+    "scopeTitle": "What this checks",
+    "scope": "Assumes untracked, case-sensitive paths. Supports /, **, *, ?, ASCII sets, escapes and trailing spaces. Wildcards match UTF-8 bytes. POSIX classes and malformed patterns are rejected. Limits: 120 paths, 16 files, 240 rule lines.",
+    "scope2": "This does not inspect your index, global excludes, file contents, search settings or agent instructions. JSON includes your inputs and the current trace. Only your explicit language choice is saved here.",
+    "helpEdit": "Test a change",
+    "howEdit": "Click a rule to edit one line or toggle it off. Reset edits restores the supplied rules. Preview exception shows lines to append by hand. Opening the input editor includes temporary changes in the draft. Tracing it sets a new baseline.",
+    "emptyRules": "No active lines",
+    "root": "Repository root",
+    "unchanged": "No visibility changes",
+    "before": "Before",
+    "after": "After",
+    "active": "{n} temporary edits",
+    "sourceCount": "{n} files",
+    "emptyTrace": "No matching rules for this path or its parents.",
+    "save": "Check your input",
+    "new": "Start blank",
+    "blankConfirm": "Clear this draft? Cancel the editor to restore the current workspace.",
+    "warning": "Missing folders or additional rules may change the result.",
+    "enabled": "Enabled",
+    "results": "Trace result",
+    "nomatch": "No match"
+  },
+  "zh-CN": {
+    "title": "忽略规则逐条追踪",
+    "sample": "载入样例",
+    "offline": "仅本机",
+    "help": "使用指南",
+    "edit": "编辑输入",
+    "export": "导出 JSON",
+    "demo": "样例数据",
+    "custom": "自定义输入",
+    "paths": "路径",
+    "search": "筛选路径",
+    "hidden": "已忽略",
+    "visible": "可见",
+    "rules": "规则",
+    "undo": "还原修改",
+    "local": "仅分析输入的路径，不读取或修改对应文件。",
+    "changed": "可见性变化",
+    "empty": "没有符合筛选条件的路径。",
+    "clear": "清除筛选",
+    "tips": "点击规则可编辑单行，关闭开关可测试影响。",
+    "editor": "编辑路径与规则",
+    "pathsLabel": "相对路径",
+    "pathsHelp": "每行一条，以 / 分隔，目录以 / 结尾。",
+    "sources": "忽略文件",
+    "sourceHelp": "在各层 .gitignore 路径下粘贴规则，保留空行可保持原始行号。",
+    "add": "添加层级",
+    "file": "忽略文件路径",
+    "text": "规则文本",
+    "remove": "移除层级",
+    "cancel": "取消",
+    "analyze": "追踪路径",
+    "loading": "正在追踪…",
+    "replace": "替换行",
+    "replaceTip": "修改只在本次预演生效。留空可停用此规则。",
+    "apply": "预演修改",
+    "dismiss": "关闭",
+    "trace": "命中链",
+    "blocked": "父目录已被忽略",
+    "blockedDesc": "{path} 已被排除。Git 在这里停止遍历，下级文件的例外无法生效。",
+    "direct": "规则排除了此路径",
+    "negative": "例外已生效",
+    "none": "没有生效的排除规则",
+    "decision": "决定结果",
+    "earlier": "先前命中",
+    "skipped": "未生效",
+    "on": "匹配 {path}",
+    "at": "位于",
+    "preview": "预演例外",
+    "exception": "例外预演",
+    "back": "返回命中链",
+    "append": "追加到 {file}",
+    "copy": "复制规则",
+    "copied": "已复制",
+    "select": "请选择规则后手动复制。",
+    "impact": "所列 {total} 条路径中有 {n} 条变化",
+    "limited": "所列路径中仅选中项发生变化。",
+    "guard": "逐层放行必要目录，继续排除同级其他项。应用前请核对未提供的规则。",
+    "literal": "开头的斜杠将例外限定在选定位置。",
+    "edited": "基于临时修改。",
+    "confirm": "用样例替换当前输入和修改？如需保留，请先导出 JSON。",
+    "discard": "放弃尚未应用的输入修改？",
+    "restore": "放弃全部临时规则修改？",
+    "discardLayer": "从草稿中移除此层？",
+    "off": "已停用",
+    "toggle": "切换规则",
+    "start": "选择路径",
+    "how": "在左侧选择文件，从父目录到文件逐级查看匹配。每级最后一条适用规则生效。已忽略的父目录会阻止下级例外。",
+    "inputGuide": "点击「编辑输入」，粘贴路径和各层 .gitignore 内容。根目录填 .gitignore，子目录可填 src/.gitignore。路径用 / 分隔。请替换样例并删除不用的层级。",
+    "scopeTitle": "检查范围",
+    "scope": "假定路径未被跟踪且区分大小写。支持 /、**、*、?、ASCII 字符集、转义和尾空格。通配符按 UTF-8 字节匹配。不支持 POSIX 命名字符类和不完整的表达式。上限为 120 条路径、16 份文件、240 行规则。",
+    "scope2": "不检查索引、全局排除、文件内容、搜索设置或助手指令。JSON 包含输入和当前追踪结果。本页只保存你明确选择的语言。",
+    "helpEdit": "预演改动",
+    "howEdit": "点击规则修改单行，或关闭开关临时停用。「还原修改」恢复原规则。「预演例外」列出可手动追加的行。打开输入编辑器时，草稿包含当前临时修改，重新追踪后成为新的对照基准。",
+    "emptyRules": "没有规则行",
+    "root": "仓库根目录",
+    "unchanged": "可见性无变化",
+    "before": "修改前",
+    "after": "修改后",
+    "active": "临时修改 {n} 行",
+    "sourceCount": "{n} 份规则文件",
+    "emptyTrace": "该路径及其父级没有命中任何规则。",
+    "save": "请检查输入",
+    "new": "从空白开始",
+    "blankConfirm": "清空草稿？取消编辑可恢复当前工作区。",
+    "warning": "未提供的目录层级或其他规则可能改变结果。",
+    "enabled": "已启用",
+    "results": "追踪结果",
+    "nomatch": "未命中"
+  }
+}
+;
+'use strict';
+// Git matches glob wildcards against bytes. No user-supplied regular expressions.
+const encoder = new TextEncoder();
+const bytes = s => Array.from(encoder.encode(s));
+const depth = file => file.split('/').length-1;
+const base = file => file.slice(0,-10);
+const plain = x => !!x && typeof x==='object' && !Array.isArray(x);
+const shape = (x,keys) => plain(x) && Object.keys(x).every(k=>keys.includes(k));
+const validString = s => typeof s==='string' && !/[\uD800-\uDFFF]/u.test(s);
+
+function validPath(s) {
+  if(!validString(s) || !s || s.length>240 || /[\\:\x00-\x1f\x7f]/.test(s))return false;
+  const pieces=s.replace(/\/$/,'').split('/');
+  return pieces.length<=20 && pieces.every(v=>v && v!=='.' && v!=='..' && !/^\.git$/i.test(v));
+}
+
+function tokens(segment,bad) {
+  const chars=bytes(segment), out=[];
+  let i=0;
+  function literal(){
+    if(chars[i]===92)i++;
+    if(i>=chars.length)bad();
+    return chars[i++];
+  }
+  while(i<chars.length){
+    const c=chars[i];
+    if(c===42){
+      if(out.at(-1)!=='*')out.push('*');
+      i++;
+    }else if(c===63){out.push('?');i++;}
+    else if(c===91){
+      i++;
+      const neg=chars[i]===33 || chars[i]===94;
+      if(neg)i++;
+      const set=new Set();
+      while(i<chars.length && (chars[i]!==93 || !set.size)){
+        if(chars[i]===91 && chars[i+1]===58)bad();
+        const start=literal();
+        let end=start;
+        if(chars[i]===45 && chars[i+1]!==93){
+          i++;
+          end=literal();
+        }
+        if(end<start || end>=128)bad();
+        for(let n=start;n<=end;n++)set.add(n);
+      }
+      if(chars[i++]!==93 || !set.size)bad();
+      out.push({set,neg});
+    }else out.push(literal());
+  }
+  return out;
+}
+function compile(file,line,raw,fail){
+  const bad=()=>fail('Unsupported pattern. Check brackets, escapes and slashes.',
+    '不支持该规则，请检查字符集、转义和斜杠。',file+':'+line+' · ');
+  let s=raw;
+  if(!s || s.startsWith('#'))return null;
+  while(s.endsWith(' ')){
+    let i=s.length-2;
+    while(s[i]==='\\')i--;
+    if((s.length-2-i)%2)break;
+    s=s.slice(0,-1);
+  }
+  const negate=s.startsWith('!');
+  if(negate)s=s.slice(1);
+  const dir=s.endsWith('/');
+  if(dir)s=s.slice(0,-1);
+  if(!s)return null;
+  const local=s.includes('/');
+  if(s.startsWith('/'))s=s.slice(1);
+  const parts=s.split('/');
+  if(parts.some(x=>!x))bad();
+  return {file,line,raw,negate,dir,local,base:base(file),offset:depth(file),
+    parts:parts.map(x=>x==='**' && local?null:tokens(x,bad))};
+}
+function matchesPart(pattern,value,tick){
+  let i=0,j=0,star=-1,retry=0;
+  while(j<value.length){
+    tick();
+    const t=pattern[i];
+    if(t==='*'){star=i++;retry=j;}
+    else if(t==='?' || t===value[j] || (typeof t==='object' && t.set.has(value[j])!==t.neg)){
+      i++; j++;
+    }else if(star>=0){i=star+1;j=++retry;}
+    else return false;
+  }
+  return i===pattern.length || (i===pattern.length-1 && pattern[i]==='*');
+}
+function matches(rule,pieces,end,tick){
+  if(!rule.local)return matchesPart(rule.parts[0],pieces[end-1],tick);
+  const memo=new Map();
+  function visit(i,j){
+    if(i===rule.parts.length)return j===end;
+    if(j>=end)return false;
+    const id=i*32+j;
+    if(memo.has(id))return memo.get(id);
+    tick();
+    const part=rule.parts[i];
+    const hit=part===null ? (i===rule.parts.length-1 || visit(i+1,j) || visit(i,j+1))
+      : matchesPart(part,pieces[j],tick) && visit(i+1,j+1);
+    memo.set(id,hit);
+    return hit;
+  }
+  return visit(0,rule.offset);
+}
+function evaluate(path,rules,tick,fail,zh){
+  const dir=path.endsWith('/'), names=path.replace(/\/$/,'').split('/');
+  const pieces=names.map(bytes), chain=[];
+  let blockedBy=null,winner=null;
+  for(let n=1;n<=names.length;n++){
+    const folder=n<names.length || dir;
+    const at=names.slice(0,n).join('/')+(folder?'/':'');
+    if(!blockedBy)winner=null;
+    for(const rule of rules){
+      tick();
+      if((rule.dir && !folder) || n<=rule.offset || !at.startsWith(rule.base))continue;
+      if(!matches(rule,pieces,n,tick))continue;
+      const hit={file:rule.file,line:rule.line,pattern:rule.raw,at,negate:rule.negate,skipped:!!blockedBy};
+      chain.push(hit);
+      if(chain.length>256)fail('Too many matches. Use fewer rules.','命中过多，请减少规则。');
+      if(!blockedBy)winner=hit;
+    }
+    if(!blockedBy && n<names.length && winner && !winner.negate)blockedBy=at;
+  }
+  const ignored=!!winner && !winner.negate;
+  const reason=blockedBy?(zh?'父目录已被排除，后续规则无法生效。':'An excluded parent prevents later matches from taking effect.')
+    :ignored?(zh?'最后一条命中规则排除了该路径。':'The last matching rule excludes this path.')
+    :winner?(zh?'最后一条例外使该路径可见。':'The last matching exception keeps this path visible.')
+    :(zh?'没有规则排除该路径。':'No rule excludes this path.');
+  return {path,ignored,blockedBy,winner,chain,reason};
+}
+function differences(before,after){
+  return after.flatMap(({path,ignored},i)=>before[i].ignored===ignored?[]:[{path,before:before[i].ignored,ignored}]);
+}
+// Open each required parent, then immediately close its children before opening the next.
+// Use the deepest supplied rules file that can actually govern that particular entry.
+function suggest(target,files,current,run,fail){
+  const additions=new Map();
+  function add(path,guard){
+    const governing=files.filter(f=>path.startsWith(base(f.file)) &&
+      path.length>base(f.file).length).at(-1);
+    if(!governing)fail('Add the root .gitignore first.','请先提供根目录 .gitignore。');
+    const relative=path.slice(base(governing.file).length,guard?-1:undefined);
+    const escaped=relative.replace(/[*?\[\] ]/g,'\\$&');
+    const lines=additions.get(governing.file)||[];
+    lines.push(guard?'/'+escaped+'*':'!/'+escaped);
+    additions.set(governing.file,lines);
+  }
+  const dirs=target.path.replace(/\/$/,'').split('/');
+  const start=target.blockedBy?target.blockedBy.split('/').length-1:dirs.length;
+  for(let i=start;i<=dirs.length;i++){
+    const directory=i<dirs.length || target.path.endsWith('/');
+    const at=dirs.slice(0,i).join('/')+(directory?'/':'');
+    add(at,false);
+    if(directory)add(at+'*',true);
+  }
+  const extra=Array.from(additions,([file,lines])=>({file,lines}));
+  const after=run(additions);
+  const changes=differences(current,after);
+  const result=after.find(r=>r.path===target.path);
+  if(result.ignored || changes.some(c=>c.path!==target.path && !target.path.startsWith(c.path)))
+    fail('Cannot isolate this exception. Review the directory layers.','无法单独放行该路径，请检查目录层级。');
+  return {target:target.path,additions:extra,changes,result};
+}
+
+function trace(input,lang='en'){
+  const zh=lang==='zh-CN';
+  function fail(en,cn,prefix=''){throw new Error(prefix+(zh?cn:en));}
+  let budget=8000000;
+  function tick(){if(--budget<0)fail('Work limit reached. Split the sample.','计算超限，请拆分样本。');}
+  const invalid=()=>fail('Supply 1–16 .gitignore files and 1–120 relative paths.','请提供 1–16 份 .gitignore 和 1–120 条相对路径。');
+  if(!shape(input,['files','paths','edits','target']))invalid();
+  const {files,paths,edits=[],target}=input;
+  if(!Array.isArray(files)||!files.length||files.length>16||!Array.isArray(paths)||!paths.length||paths.length>120)invalid();
+  const seen=new Set();
+  let total=0;
+  const sources=files.map(f=>{
+    if(!shape(f,['file','text']) || !validPath(f.file) || !/(^|\/)\.gitignore$/.test(f.file) ||
+       seen.has(f.file) || !validString(f.text) || f.text.length>48000 || /[\0\x0b\x0c]|\r(?!\n)/.test(f.text))invalid();
+    seen.add(f.file);
+    const lines=f.text.replace(/^\uFEFF/,'').split(/\r?\n/);
+    if(lines.at(-1)==='')lines.pop();
+    total+=lines.length;
+    if(total>240 || lines.some(l=>l.length>512))fail('Limit: 240 lines, 512 characters per line.','最多 240 行，每行 512 个字符。');
+    return {file:f.file,lines};
+  }).sort((a,b)=>depth(a.file)-depth(b.file));
+  const names=new Set();
+  for(const p of paths){
+    if(!validPath(p) || names.has(p.replace(/\/$/,'')) || (!p.endsWith('/') &&
+      [...paths,...seen].some(other=>typeof other==='string' && other.startsWith(p+'/'))) ||
+      [...seen].some(f=>p.startsWith(f+'/')))
+      fail('Use unique relative paths with /, no . or .. segments. End directories with /.','请使用不重复的相对路径，以 / 分隔，目录末尾加 /，不得包含 . 或 .. 路径段。');
+    names.add(p.replace(/\/$/,''));
+  }
+  if(target!==undefined && !paths.includes(target))fail('Choose a target from the path list.','请从路径清单中选择目标。');
+  const overrides=new Map();
+  const badEdit=()=>fail('Edit one existing line at a time. Use an empty string to disable it.','每条修改须对应一个已有行号，留空表示停用。');
+  if(!Array.isArray(edits)||edits.length>240)badEdit();
+  for(const e of edits){
+    if(!shape(e,['file','line','text']) || !seen.has(e.file) || !Number.isInteger(e.line) || e.line<1 ||
+      e.line>sources.find(f=>f.file===e.file).lines.length || !validString(e.text) ||
+      e.text.length>512 || /[\r\n\0\x0b\x0c]/.test(e.text) || overrides.has(e.file+':'+e.line))badEdit();
+    overrides.set(e.file+':'+e.line,e.text);
+  }
+  function run(additions=new Map(),original=false){
+    const rules=sources.flatMap(({file,lines})=>[...lines,...(additions.get(file)||[])].map((raw,i)=>{
+      const line=i+1;
+      return compile(file,line,original?raw:(overrides.get(file+':'+line)??raw),fail);
+    }).filter(Boolean));
+    let hits=0;
+    return paths.map(p=>{
+      const r=evaluate(p,rules,tick,fail,zh);
+      hits+=r.chain.length;
+      if(hits>2400)fail('Too many matches. Split the paths.','命中过多，请拆分路径。');
+      return r;
+    });
+  }
+  const current=run();
+  const original=edits.length?run(new Map(),true):current;
+  const focus=current.find(r=>r.path===target);
+  const proposal=focus?.ignored?suggest(focus,sources,current,run,fail):null;
+  return {results:current.map((r,i)=>({...r,before:original[i].ignored,beforeWinner:original[i].winner})),
+    changes:differences(original,current),proposal,
+    scope:zh?'仅模拟所给规则和路径，区分大小写，假定未跟踪。':'Only supplied rules and paths. Case-sensitive, assuming untracked entries.'};
+}
+if(typeof module!=='undefined')module.exports={trace};
+
+'use strict';
+const $=id=>document.getElementById(id);
+const storageKey='LXIgnoreEspalier.language';
+let language='en';
+try{if(localStorage.getItem(storageKey)==='zh-CN')language='zh-CN';}catch{}
+const t=(key,values={})=>messages[language][key].replace(/\{(\w+)\}/g,(_,name)=>values[name]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icons={
+  shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8 12l3 3 5-6',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2q-2 1-2 3 M12 17h.1',
+  refresh:'M4 11a8 8 0 1 1 2 7 M4 5v6h6',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+  edit:'M15 5l4 4M4 20l5-1L21 7l-4-4L5 15Z M14 20h7',tree:'M3 3h6v6H3ZM6 9v10h8M6 12h8M14 9h7v6h-7ZM14 17h7v5h-7Z',
+  layers:'m12 2 10 5-10 5L2 7ZM2 12l10 5 10-5M2 17l10 5 10-5',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+  undo:'M3 10h11a6 6 0 0 1 0 12h-4M8 5l-5 5 5 5',arrow:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4m6 6-6-6 6-6',
+  bulb:'M9 18q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4ZM10 22h4',plus:'M4 12h16M12 4v16',
+  lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+  folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20',
+  file:'M5 3h9l5 5v13H5ZM14 3v6h5M9 13h6m-6 4h4',
+  hidden:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M5 19 19 5',
+  visible:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7.5 12l3 3 6-6',
+  rules:'M6 3h12v18H6ZM3 7h5M3 12h5M3 17h5M11 8h4m-4 4h4m-4 4h3',
+  fork:'M5 5v9q0 4 4 4h5M5 11h9M4 3h2v2H4Zm10 6h6v4h-6Zm0 7h6v4h-6Z',
+  copy:'M9 8h12v13H9ZM5 16H3V3h12v2',x:'M5 5l14 14M5 19 19 5',
+  warn:'M12 3 2 21h20ZM12 9v5m0 3h.1',branch:'M6 3v18m0-8q12 0 12-8M14 5h7M18 2v7',
+  next:'M9 5l7 7-7 7',check:'M4 12l5 5 11-11'
+};
+function icon(name,size=18){
+  return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>';
+}
+// A trained fruit tree with paired tiers. Geometric linework stays clear at small sizes.
+function orchard(){
+  const leaves=[[91,33,-33],[97,24,210],[102,13,-56],[119,41,-62],[133,39,3],[146,33,-76],[145,64,11],[160,60,-39],[109,65,-45],[120,69,46],[68,65,134],[78,51,205],[42,72,188],[31,63,224],[37,49,164],[57,40,-123],[75,38,200],[129,63,-103],[52,63,-78]];
+  const fruit=[[38,58],[123,39],[72,33],[157,52],[103,62]];
+  return '<svg class="orchard" aria-hidden="true" viewBox="0 0 190 112"><g fill="none" stroke="#bdcbba" stroke-width="1"><path d="M6 45H184M6 72H184M18 28V96M173 28V96M1 96H189M20 100H72M112 100H167"/></g>'+
+    '<g stroke="#47694f" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M94 95Q93 63 97 13M94 84Q92 69 71 69H49Q31 69 34 49M95 82Q97 68 115 68H139Q160 68 160 48M95 54Q94 42 78 42H65Q50 42 50 30M96 57Q98 42 116 42H128Q143 42 146 29M86 96Q95 95 94 86Q95 96 104 96"/></g>'+
+    leaves.map(([x,y,r],i)=>'<g transform="translate('+x+' '+y+') rotate('+r+')"><path d="M0 0Q3-11 19-4Q13 7 0 0" fill="'+['#537c58','#285942','#7a985a'][i%3]+'"/><path d="M0 0L13-3" stroke="#dae6c8" stroke-width=".8"/></g>').join('')+
+    fruit.map(([x,y])=>'<g transform="translate('+x+' '+y+')"><path d="M0 0l-2-10" stroke="#5b6940" stroke-width="1.5"/><circle r="6.2" fill="#bb5838"/><circle cx="-2" cy="-2" r="1.6" fill="#f6be85"/></g>').join('')+'</svg>';
+}
+const sample={
+  paths:['build/reports/harvest.csv','build/reports/totals.csv','build/run.log','plots/seed.csv','plots/drafts/map.svg','plots/field.csv','src/grow.js','.env.example','README.md'],
+  files:[{file:'.gitignore',text:'# Generated files\n*.csv\n/build/\n!build/reports/harvest.csv\n\n# Local settings\n*.log\n.env*\n!.env.example'},
+    {file:'plots/.gitignore',text:'# Field records\n/drafts/\n!seed.csv'}]
+};
+const muted=new Map();
+let inputs=sample, edits=[], selected=inputs.paths[0], previewing=false, report, draft='', activeLine;
+const address=(f,n)=>f+':'+n;
+const stateKey=b=>b?'hidden':'visible';
+const linesOf=f=>f.text.replace(/^\uFEFF/,'').split(/\r?\n/);
+function effective(f,n){
+  return edits.find(e=>e.file===f.file&&e.line===n)?.text??linesOf(f)[n-1];
+}
+const resultOf=()=>report.results.find(r=>r.path===selected);
+function translate(){
+  document.documentElement.lang=language;
+  document.title='LXIgnoreEspalier · '+t('title');
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    el.innerHTML=(el.dataset.icon?icon(el.dataset.icon):'')+esc(t(el.dataset.t));
+  });
+  $('filter').placeholder=t('search');
+  $('filter').setAttribute('aria-label',t('search'));
+  $('searchIcon').innerHTML=icon('search',17);
+  $('en').setAttribute('aria-pressed',language==='en');
+  $('zh').setAttribute('aria-pressed',language==='zh-CN');
+}
+function showTree(){
+  const value=$('filter').value.toLowerCase();
+  const root=new Map();
+  let count=0;
+  for(const r of report.results){
+    if(!r.path.toLowerCase().includes(value))continue;
+    let group=root;
+    count++;
+    const parts=r.path.replace(/\/$/,'').split('/');
+    parts.forEach((part,i)=>{
+      if(!group.has(part))group.set(part,{name:part,children:new Map()});
+      const node=group.get(part);
+      if(i===parts.length-1)node.result=r;
+      group=node.children;
+    });
+  }
+  function branch(nodes){
+    return '<ul>'+Array.from(nodes.values()).map(({name,children,result:r})=>{
+      const dir=children.size||r?.path.endsWith('/');
+      const body=icon(dir?'folder':'file',17)+'<span>'+esc(name)+'</span>';
+      return '<li>'+(r?'<button class="leaf" data-path="'+esc(r.path)+'" aria-pressed="'+(r.path===selected)+'" title="'+esc(r.path)+'" aria-label="'+esc(r.path)+' · '+t(stateKey(r.ignored))+'">'+body+
+        '<span class="mark '+stateKey(r.ignored)+'">'+icon(stateKey(r.ignored),16)+'</span></button>':'<div class="folder">'+body+'</div>')+
+        (children.size?branch(children):'')+'</li>';
+    }).join('')+'</ul>';
+  }
+  $('pathCount').textContent=value?count+' / '+report.results.length:count;
+  $('tree').innerHTML=count?branch(root):'<p>'+t('empty')+'</p><button id="clearFilter">'+t('clear')+'</button>';
+  const ignored=report.results.filter(r=>r.ignored).length;
+  $('legend').innerHTML=['hidden','visible'].map((k,i)=>'<span class="'+k+'">'+icon(k,16)+(i?report.results.length-ignored:ignored)+' '+t(k)+'</span>').join('');
+}
+function showRules(){
+  const winner=resultOf().winner;
+  $('ruleList').innerHTML=inputs.files.map(f=>{
+    const lines=linesOf(f);
+    if(lines.at(-1)==='')lines.pop();
+    return '<div class="group"><h3>'+icon('rules',17)+esc(f.file)+'</h3>'+
+      (lines.map((raw,i)=>{
+        const line=i+1, key=address(f.file,line),value=effective(f,line),changed=value!==raw;
+        if(!raw && !changed)return '<div class="spacer"></div>';
+        const decisive=winner?.file===f.file && winner.line===line;
+        const comment=value.startsWith('#')||!value;
+        return '<div class="rule'+(decisive?' decisive':'')+(changed?' edited':'')+(comment?' comment':'')+'">'+
+          '<button class="pattern" data-line="'+esc(key)+'" title="'+t('replace')+' · '+esc(key)+'"><span class="ln">'+line+'</span><code'+(!value?' class="struck"':'')+'>'+esc(value||muted.get(key)||raw)+'</code></button>'+
+          (comment&&(!changed||value||raw.startsWith('#')&&!muted.has(key))?'':'<button class="toggle" data-switch="'+esc(key)+'" role="switch" aria-label="'+t('toggle')+' '+esc(key)+'" aria-checked="'+!comment+'"><span></span></button>')+'</div>';
+      }).join('')||'<p>'+t('emptyRules')+'</p>')+'</div>';
+  }).join('');
+  $('undo').disabled=!edits.length;
+  $('changes').hidden=!edits.length;
+  $('changes').innerHTML='<strong>'+t('active',{n:edits.length})+'</strong><p>'+t(report.changes.length?'changed':'unchanged')+'</p>'+differencesHtml(report.changes);
+}
+function differencesHtml(changes){
+  return changes.map(c=>'<div class="diff"><code>'+esc(c.path)+'</code><span>'+t(stateKey(c.before))+icon('arrow',15)+'<b class="'+stateKey(c.ignored)+'">'+t(stateKey(c.ignored))+'</b></span></div>').join('');
+}
+function heading(r){
+  const segments=r.path.replace(/\/$/,'').split('/');
+  const name=segments.pop()+(r.path.endsWith('/')?'/':'');
+  const state=stateKey(r.ignored);
+  return '<div class="resultHead"><div><div class="crumb">'+icon('folder',16)+esc(segments.length?segments.join(' / ')+' /':t('root'))+'</div><h2>'+esc(name)+'</h2><span class="badge '+state+'">'+icon(state,15)+t(state)+'</span></div>'+orchard()+'</div>';
+}
+function tracePanel(r){
+  const summary=r.blockedBy?'blocked':r.ignored?'direct':r.winner?'negative':'none';
+  const chain=r.chain.map(hit=>{
+    const decisive=hit===r.winner;
+    const state=decisive?'decision':hit.skipped?'skipped':'earlier';
+    return '<li class="'+state+'"><div class="node">'+icon(decisive?(r.ignored?'hidden':'visible'):hit.skipped?'x':'check',14)+'</div>'+
+      '<div class="match"><div class="meta"><code>'+esc(hit.file)+'<b>:'+hit.line+'</b></code><span>'+t(state)+'</span></div>'+
+      '<code class="raw">'+esc(hit.pattern)+'</code><div class="at">'+t('on',{path:esc(hit.at)})+'</div></div></li>';
+  }).join('');
+  return '<div class="body"><div class="summary '+stateKey(r.ignored)+'">'+icon(r.ignored?'hidden':'visible',21)+
+    '<div><h3>'+t(summary)+'</h3><p>'+(r.blockedBy?t('blockedDesc',{path:'<code>'+esc(r.blockedBy)+'</code>'}):esc(r.reason))+'</p></div></div>'+
+    '<div class="subhead"><h3>'+t('trace')+'</h3><span class="count">'+r.chain.length+'</span></div>'+
+    (chain?'<ol class="chain">'+chain+'</ol>':'<p>'+t('emptyTrace')+'</p>')+'</div>'+
+    (r.ignored?'<div class="detailFoot"><button id="preview" class="primary">'+icon('branch')+t('preview')+icon('arrow')+'</button></div>':'');
+}
+function previewPanel(){
+  const p=report.proposal;
+  return '<div class="body"><button class="quiet mini" id="back">'+icon('back',16)+t('back')+'</button>'+
+    '<h3 class="previewTitle">'+t('exception')+'</h3><p>'+(edits.length?t('edited')+' ':'')+t(p.additions.some(a=>a.lines.length>1)?'guard':'literal')+'</p>'+
+    p.additions.map((a,i)=>'<div class="patch"><div><span>'+t('append',{file:esc(a.file)})+'</span><button class="mini" data-copy="'+i+'">'+icon('copy',15)+t('copy')+'</button></div>'+
+      '<pre tabindex="0">'+a.lines.map(s=>'<code>'+esc(s)+'</code>').join('\n')+'</pre></div>').join('')+
+    '<h3>'+t('impact',{n:p.changes.length,total:report.results.length})+'</h3>'+differencesHtml(p.changes)+'<p class="note">'+t('warning')+'</p></div>';
+}
+function render(){
+  const r=resultOf();
+  $('source').textContent=t(inputs===sample?'demo':'custom');
+  $('detail').setAttribute('aria-label',t('results'));
+  $('detail').innerHTML=heading(r)+(previewing && report.proposal?previewPanel():tracePanel(r));
+  showTree();showRules();
+  $('status').textContent=r.path+' · '+t(stateKey(r.ignored))+' · '+r.reason+(edits.length?' '+t('active',{n:edits.length}):'');
+}
+function refresh(data=inputs,temp=edits,path=selected){
+  const next=trace({...data,edits:temp,target:path},language);
+  inputs=data;edits=temp;selected=path;report=next;
+  if(!report.proposal)previewing=false;
+  render();
+}
+
+function changeLanguage(value,persist=true){
+  language=value;
+  if(persist)try{localStorage.setItem(storageKey,value);}catch{}
+  const scroll=['tree','detail','ruleList'].map(id=>$(id).scrollTop);
+  translate();refresh();
+  ['tree','detail','ruleList'].forEach((id,i)=>{$(id).scrollTop=scroll[i];});
+}
+$('en').onclick=()=>changeLanguage('en');
+$('zh').onclick=()=>changeLanguage('zh-CN');
+window.addEventListener('storage',e=>{
+  if(e.key===storageKey && !document.querySelector('dialog[open]'))changeLanguage(e.newValue==='zh-CN'?'zh-CN':'en',false);
+});
+$('filter').oninput=showTree;
+function refocus(key,value){
+  Array.from(document.querySelectorAll('[data-'+key+']')).find(el=>el.dataset[key]===value)?.focus({preventScroll:true});
+}
+$('tree').onclick=e=>{
+  if(e.target.id==='clearFilter'){$('filter').value='';showTree();$('filter').focus();return;}
+  const leaf=e.target.closest('[data-path]');
+  if(!leaf)return;
+  previewing=false;
+  refresh(inputs,edits,leaf.dataset.path);
+  $('detail').scrollTop=0;
+  refocus('path',selected);
+};
+$('detail').onclick=async e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  if(button.dataset.copy!==undefined){
+    const value=report.proposal.additions[+button.dataset.copy].lines.join('\n');
+    try{
+      await navigator.clipboard.writeText(value);
+      button.textContent=t('copied');
+      setTimeout(()=>{button.innerHTML=icon('copy',15)+t('copy');},1800);
+    }catch{
+      const range=document.createRange();
+      range.selectNodeContents(button.closest('.patch').querySelector('pre'));
+      const selection=getSelection();
+      selection.removeAllRanges();selection.addRange(range);alert(t('select'));
+    }
+    return;
+  }
+  previewing=button.id==='preview';
+  render();
+  $('detail').scrollTop=0;
+  $(previewing?'back':'preview').focus({preventScroll:true});
+};
+function modify(text){
+  const {file,line,raw}=activeLine;
+  const changes=edits.filter(e=>e.file!==file || e.line!==line);
+  if(text!==raw)changes.push({file,line,text});
+  previewing=false;
+  refresh(inputs,changes);
+}
+$('ruleList').onclick=e=>{
+  const button=e.target.closest('button');
+  if(!button)return;
+  const key=button.dataset.line||button.dataset.switch;
+  const [file,n]=key.split(':'),line=Number(n);
+  const source=inputs.files.find(f=>f.file===file);
+  const raw=linesOf(source)[line-1],value=effective(source,line);
+  activeLine={file,line,raw};
+  if(button.dataset.switch){
+    try{
+      if(value && !value.startsWith('#')){
+        muted.set(key,value);
+        modify('');
+      }else{
+        modify(muted.get(key)??raw);
+        muted.delete(key);
+      }
+      refocus('switch',key);
+    }catch(err){alert(err.message);}
+  }else{
+    $('lineIssue').textContent='';
+    $('lineAddress').textContent=key;
+    $('replacement').value=value;
+    $('lineEditor').showModal();
+    $('replacement').focus();
+  }
+};
+$('applyLine').onclick=()=>{
+  try{modify($('replacement').value);muted.delete(address(activeLine.file,activeLine.line));$('lineEditor').close();refocus('line',address(activeLine.file,activeLine.line));}
+  catch(err){$('lineIssue').textContent=err.message;}
+};
+$('replacement').onkeydown=e=>{if(e.key==='Enter')$('applyLine').click();};
+$('cancelLine').onclick=()=>$('lineEditor').close();
+$('undo').onclick=()=>{if(!confirm(t('restore')))return;muted.clear();previewing=false;refresh(inputs,[]);$('edit').focus({preventScroll:true});};
+$('sample').onclick=()=>{
+  if((inputs!==sample||edits.length)&&!confirm(t('confirm')))return;
+  $('filter').value='';previewing=false;
+  muted.clear();refresh(sample,[],sample.paths[0]);
+  $('detail').scrollTop=$('tree').scrollTop=$('ruleList').scrollTop=0;
+};
+$('help').onclick=()=>$('guide').showModal();
+$('close').onclick=()=>$('guide').close();
+$('export').onclick=()=>{
+  const data={...report,inputs,edits,selected,language};
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+  a.download='LXIgnoreEspalier.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+function addLayer(file='',text=''){
+  const group=document.createElement('div');
+  group.className='sourceInput';
+  group.innerHTML='<div><input class="sourceName" spellcheck="false" autocomplete="off" aria-label="'+t('file')+'" placeholder="src/.gitignore" maxlength="240"><button aria-label="'+t('remove')+'" title="'+t('remove')+'" class="mini">'+icon('x',16)+'</button></div>'+
+    '<textarea spellcheck="false" class="sourceText" aria-label="'+t('text')+'" rows="5" maxlength="48000" placeholder="*.log"></textarea>';
+  group.querySelector('input').value=file;
+  group.querySelector('textarea').value=text;
+  group.querySelector('button').onclick=()=>{
+    if(group.querySelector('textarea').value && !confirm(t('discardLayer')))return;
+    group.remove();$('add').disabled=false;$('add').focus();
+  };
+  $('sources').appendChild(group);
+  $('add').disabled=$('sources').children.length>=16;
+  return group;
+}
+function readDraft(){
+  return {paths:$('paths').value.split('\n').filter(p=>p!==''),
+    files:Array.from($('sources').children,g=>({file:g.querySelector('input').value,text:g.querySelector('textarea').value}))};
+}
+$('edit').onclick=()=>{
+  $('problem').textContent='';
+  $('paths').value=inputs.paths.join('\n');
+  $('sources').replaceChildren();
+  for(const f of inputs.files)addLayer(f.file,linesOf(f).map((_,i)=>effective(f,i+1)).join('\n'));
+  draft=JSON.stringify(readDraft());
+  $('editor').showModal();$('paths').focus();$('paths').select();
+};
+$('new').onclick=()=>{
+  if(JSON.stringify(readDraft())!==draft && !confirm(t('blankConfirm')))return;
+  $('paths').value='';$('sources').replaceChildren();addLayer('.gitignore','');
+  $('problem').textContent='';$('paths').focus();
+};
+$('add').onclick=()=>addLayer().querySelector('input').focus();
+$('cancel').onclick=()=>{if(JSON.stringify(readDraft())===draft || confirm(t('discard')))$('editor').close();};
+$('editor').oncancel=e=>{
+  if(JSON.stringify(readDraft())!==draft && !confirm(t('discard')))e.preventDefault();
+};
+$('analyze').onclick=()=>{
+  const data=readDraft();
+  $('analyze').disabled=true;$('analyze').textContent=t('loading');
+  $('problem').textContent='';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    try{
+      if(!$('editor').open)return;
+      const focus=data.paths.includes(selected)?selected:data.paths[0];
+      const next=trace({...data,target:focus},language);
+      $('filter').value='';previewing=false;
+      muted.clear();inputs=data;edits=[];selected=focus;report=next;
+      render();$('editor').close();
+      $('detail').scrollTop=$('tree').scrollTop=$('ruleList').scrollTop=0;
+    }catch(err){$('problem').textContent=err.message;}
+    finally{$('analyze').disabled=false;$('analyze').innerHTML=icon('arrow')+t('analyze');}
+  }));
+};
+translate();refresh();
+
+})();
+</script>
+</body></html>

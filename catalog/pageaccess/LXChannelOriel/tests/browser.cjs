@@ -1,0 +1,127 @@
+'use strict';
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const { pathToFileURL } = require('node:url');
+const fs = require('node:fs');
+const path = require('node:path');
+const [file, channel='chrome'] = process.argv.slice(2);
+assert.ok(fs.existsSync(file), 'Offline file is required');
+const url = pathToFileURL(path.resolve(file)).href;
+(async()=>{
+  const b = await chromium.launch({channel,headless:true});
+  try {
+    const c = await b.newContext({locale:'zh-CN',offline:true, viewport:{width:1440,height:900}});
+    const page = await c.newPage();
+    const errors = [];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('request',r=>{ if(/^https?:/.test(r.url())) errors.push(r.url()) });
+    page.setDefaultTimeout(30000);
+    page.setDefaultNavigationTimeout(60000);
+    const $ = s=>page.locator(s);
+    const click = s=>$(s).click();
+    const lang = async code=>assert.equal(await $('html').getAttribute('lang'),code);
+    const count = async n=>assert.equal(await $('.entry .copy:visible').count(),n);
+    const snap = async name=>{if(process.env.ORIEL_SHOTS) await page.screenshot({path:path.join(process.env.ORIEL_SHOTS,name+'.png')})};
+    const layout = async()=>{
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      assert.ok(await page.evaluate(()=>[...document.querySelectorAll('button')].every(el=>!el.offsetWidth || el.scrollWidth<=el.clientWidth+2)));
+    };
+    await page.goto(url);
+    await lang('en');
+    assert.match(await page.title(),/LXChannelOriel/);
+    await count(12);
+    assert.equal(await page.evaluate(()=>localStorage.length),0);
+    await snap('en');
+    if (process.env.AXE_PATH) {
+      await page.evaluate(fs.readFileSync(process.env.AXE_PATH,'utf8'));
+      const issues = await page.evaluate(async()=> (await axe.run()).violations.map(x=>[x.id,x.nodes.map(n=>n.target)]));
+      assert.deepEqual(issues,[]);
+    }
+    await $('[data-value="en"]').focus();
+    await page.keyboard.press('Enter');
+    await count(7);
+    await click('#zh');
+    await lang('zh-CN');
+    await count(7);
+    await snap('zh');
+    assert.match(await $('#filters').ariaSnapshot(),/switch "未标注/);
+    await click('button[data-kind="unknown"]');
+    await count(5);
+    await click('button[data-kind="mixed"]');
+    await count(3);
+    await $('.entry.folded button').first().click();
+    await count(4);
+    const download = page.waitForEvent('download');
+    await click('#export');
+    assert.equal(JSON.parse(fs.readFileSync(await (await download).path(),'utf8')).length,4);
+    await click('#reset');
+    await count(12);
+    await page.reload();
+    await lang('zh-CN');
+    await click('#en');
+    for(const width of [960,1280,1440]){
+      await page.setViewportSize({width,height:900});
+      for(const zoom of [1,1.25,2]){
+        await page.evaluate(z=>document.documentElement.style.zoom=z,zoom);
+        for(const id of ['zh','en']){await click('#'+id);await layout()}
+      }
+    }
+    await page.evaluate(()=>document.documentElement.style.zoom='');
+    await click('#import');
+    await $('#raw').fill('invalid');
+    await click('#apply');
+    await $('#problem').waitFor();
+    await count(12);
+    await page.keyboard.press('Escape');
+    await click('#zh');
+    await click('#import');
+    assert.equal(await $('#raw').inputValue(),'invalid');
+    const html = '<section lang="fr"><article>unlabelled</article><article lang="EN"><p lang="">empty</p></article><article lang="zh"><p lang="ZH-Hant-tw"><b>臺灣</b></p></article><article lang="es">hola <i lang="en">there</i><script>alert(1)</script><img src="https://invalid.test/img"></article></section>';
+    await $('#raw').fill(html);
+    await click('#apply');
+    await $('#editor').waitFor({state:'hidden'});
+    await count(4);
+    assert.deepEqual(await $('.entry').evaluateAll(els=>els.map(e=>e.dataset.kind)),['unknown','unknown','single','mixed']);
+    await click('[data-mode="exact"]');
+    await click('[data-value="zh-Hant-TW"]');
+    await click('button[data-kind="mixed"]');
+    await count(3);
+    await click('#en');
+    assert.doesNotMatch(await $('#list').innerText(),/alert/);
+    await click('#sample');
+    await page.keyboard.press('Escape');
+    await count(3);
+    await click('#import');
+    await $('#file').setInputFiles({name:'rows.csv',mimeType:'text/csv',buffer:Buffer.from('lang,text\nfr,"été, ici"\nen,news')});
+    await page.waitForFunction(()=>document.querySelector('#raw').value.startsWith('lang,text'));
+    await click('#apply');
+    await click('#confirm');
+    await count(2);
+    await click('#sample');await click('#confirm');await count(12);
+    await click('#import');
+    await $('#raw').fill('<article lang="fr">Bon<b>jour</b> !<br>Lundi <span lang="en">News</span></article>');
+    await click('#apply'); await $('#editor').waitFor({state:'hidden'});
+    assert.equal(await $('.copy').textContent(),'Bonjour !\nLundi News');
+    await click('#import');
+    await $('#raw').fill('<p lang="zh-Hans">甲</p><p lang="zh-Hant">乙</p><p>丙</p>');
+    await click('#apply');await click('#confirm');await count(3);
+    await click('[data-mode="exact"]');await click('[data-value="zh-Hant"]');
+    await count(2);
+    await click('button[data-kind="unknown"]');await count(1);
+    assert.equal(await $('.copy').textContent(),'乙');
+    await $('.entry:not(.folded) button').click();
+    assert.ok(await $('#export').isDisabled());
+    await click('#reset');await count(3);
+    await click('#import');
+    await $('#file').setInputFiles({name:'large.txt',mimeType:'text/plain',buffer:Buffer.alloc(2097153)});
+    await $('#problem').waitFor();
+    await page.keyboard.press('Escape');await count(3);
+    await click('#install');assert.ok(await $('#guide').isVisible());await page.keyboard.press('Escape');
+    await page.evaluate(()=>localStorage.setItem('lxchanneloriel.ui','bad'));
+    await page.reload();await lang('en');
+    await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('unavailable')}}));
+    await page.reload();await lang('en');await click('#zh');await lang('zh-CN');await count(12);
+    assert.deepEqual(errors,[]);
+    console.log(channel,b.version(),'offline PASS');
+  } finally {await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

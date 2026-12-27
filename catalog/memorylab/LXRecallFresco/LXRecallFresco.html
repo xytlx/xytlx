@@ -1,0 +1,1038 @@
+<!doctype html>
+<!-- LXRecallFresco 0.1.0
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>LXRecallFresco</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#222d50;--indigo:#23305c;--soft:#d0d6ea;--paper:#fffaf0;--line:#ddd6c7;--gold:#ffd795;--quiet:#615f62;--serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;font:15px/1.48 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f2f0e9;font-variant-numeric:tabular-nums}
+body{margin:0 auto;max-width:1584px;padding:0 clamp(20px,4.3vw,72px);container-type:inline-size}
+h1,h2,p,blockquote{margin:0}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.2}
+h1{display:flex;align-items:center;gap:12px;font-size:26px;letter-spacing:-.8px;font-weight:600}
+h1 span,h1 svg{display:block;width:40px;height:40px}
+h2{font-size:29px;letter-spacing:-.5px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button,.row,header,.tools,.prefs,.switch,.tabs,.actions,.indexHead,footer,#bottom,#privacy,#tip,.meta,.chip{display:flex;align-items:center;gap:9px}
+button{background:none;border:none;padding:8px 13px;border-radius:8px;justify-content:center;min-height:40px;line-height:1.25;font-size:14px;font-weight:600;transition:background-color .15s}
+button:hover{background:#232d5011}
+button:disabled{cursor:default;opacity:.52}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #a95108;outline-offset:2px}
+button:active:not(:disabled){box-shadow:inset 0 0 0 2px #a57443}
+::selection{background:#bfcff4;color:#172349}
+[hidden]{display:none!important}
+.icon{width:40px;padding:8px}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+header{gap:clamp(16px,3.6vw,58px);min-height:96px;padding:18px 0;flex-wrap:wrap}
+.tools,.prefs{gap:6px}
+.prefs{margin-left:auto;gap:14px}
+.prefs .icon svg{width:21px;height:21px}
+.primary{background:var(--indigo);color:white;padding:10px 19px}
+.primary:hover{background:#3a4c89}
+.switch{gap:0;border:1px solid #cccac6;border-radius:9px;padding:3px;background:#eae8e1}
+.switch button{min-height:32px;font-size:13px;padding:6px 12px;border-radius:6px;color:#555767}
+.switch button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 2px 4px #1b234815}
+main{display:grid;grid-template-columns:34% minmax(0,1fr);min-height:650px;height:calc(100dvh - 154px);max-height:1050px;position:relative;box-shadow:0 15px 40px -18px #24234135,0 2px 5px #43382116;border-radius:18px;overflow:hidden}
+section{min-width:0;min-height:0;display:flex;flex-direction:column}
+#drawer{background:var(--indigo);color:white;--pad:clamp(18px,2.2vw,36px)}
+#scene{flex:none;height:clamp(105px,17vh,178px);overflow:hidden}
+#scene svg{width:100%;height:100%;display:block}
+.indexHead,.row,footer{justify-content:space-between}
+.indexHead{padding:16px var(--pad) 18px}
+#drawer button:focus-visible,#drawer [tabindex]:focus-visible,#drawer textarea:focus-visible{outline-color:var(--gold)}
+#drawer button:hover{background:#ffffff17}
+#new{border:1px solid #8b96b6;font-weight:500;font-size:14px;min-height:36px;padding:7px 11px}
+#shelf,#editor,#reading,#results{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#c7bfae transparent}
+#shelf,#editor{padding:4px calc(var(--pad) - 6px);scrollbar-color:#7a86aa transparent}
+#shelf:focus-visible,#reading:focus-visible,#results:focus-visible{outline-offset:-4px}
+.entry{position:relative;border-bottom:1px solid #ffffff24}
+.entry:last-child,.entry.active{border-color:transparent}
+.entry.active{background:#f9f3e5;border-radius:10px;color:var(--ink)}
+#drawer .entry.active button:hover{background:#bb823416}
+.note{display:flex;width:100%;align-items:flex-start;justify-content:flex-start;text-align:left;gap:16px;padding:17px 43px 17px 16px;font-size:16px;line-height:1.43;font-weight:500}
+.num{font:italic 20px/1.15 var(--serif);color:#e9be81}
+.active .num{color:#92531a}
+.noteBody{min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.meta{font-size:13px;font-weight:400;color:var(--soft);margin-top:8px;gap:6px}
+.active .meta{color:#595c69}
+.meta svg{width:15px;height:15px}
+.edit{position:absolute;top:9px;right:3px;color:var(--soft)}
+.active .edit{color:var(--ink)}
+.edit svg{width:16px}
+#empty{color:var(--soft);padding:20px 12px;font-size:16px}
+.sizes{margin:18px var(--pad) 24px;color:var(--soft);font-size:13px}
+.sizes strong{color:var(--gold);font-size:14px}
+.meter{margin:10px 0 9px;background:#52608b;height:6px;border-radius:3px}
+#fill{height:100%;background:var(--gold);border-radius:3px}
+#editor:not([hidden])~.sizes{display:none}
+#drawer:has(#editor:not([hidden])) #scene{height:85px}
+#editor{padding:4px var(--pad) 25px}
+#editor .row{font-size:14px;flex-wrap:wrap}
+#editor .row:last-child{justify-content:flex-end;margin-top:18px}
+#remove{margin-right:auto}
+#summary{background:#fffdf6;color:var(--ink);margin-bottom:6px}
+#drawer .gold{background:var(--gold);color:var(--ink)}
+#drawer .gold:hover{background:#ffe6bc}
+.chip{padding:10px 0;border-bottom:1px solid #ffffff24;font-size:14px}
+.chip span:nth-child(2){overflow-wrap:anywhere;flex:1}
+.chip b{color:var(--gold)}
+#paper{background:linear-gradient(90deg,#ede3ce 0,transparent 13px),var(--paper);--gutter:clamp(60px,5.8vw,94px);--edge:clamp(32px,4.4vw,70px)}
+#paperHead{margin:0 var(--edge) 0 var(--gutter);padding-top:clamp(28px,5vh,56px)}
+.title{justify-content:flex-start;gap:16px;flex-wrap:wrap}
+.title h2{font-size:clamp(28px,2.8vw,43px);letter-spacing:-1.1px;overflow-wrap:anywhere}
+#tag{font-size:13px;background:#f3e5cd;color:#75471d;border-radius:6px;font-weight:600;padding:4px 10px}
+.tabs{gap:24px;border-bottom:1px solid var(--line);margin-top:22px;flex-wrap:wrap}
+.tabs button{color:#66615d;padding:12px 0;border-radius:0;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{border-color:#283766;color:var(--ink)}
+.tabs button:hover{color:var(--ink);background:none;border-color:#bba98e}
+#range{margin-left:auto;font-weight:500}
+#reading,#results{padding:26px var(--edge) 26px var(--gutter)}
+#source,blockquote{font-family:var(--serif);font-size:clamp(18px,1.42vw,23px);line-height:1.76;color:#333340;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+:lang(zh-CN) #source,:lang(zh-CN) blockquote{line-height:1.95}
+mark{background:#ffe2a5;box-shadow:0 1px #c48a30;color:#362412;border-radius:2px;padding:2px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#wires{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;overflow:visible}
+#wires path{fill:none;stroke:#c48e4e;stroke-width:1.6}
+#wires circle{fill:#f5cc85;stroke:#ab7636;stroke-width:1}
+#wires text{font:600 13px "Segoe UI",sans-serif;fill:#49321b;text-anchor:middle}
+#bottom{margin:0 var(--edge) 0 var(--gutter);border-top:1px solid var(--line);min-height:76px;flex-wrap:wrap;padding:12px 0}
+#tip{font-size:14px;color:var(--quiet);flex:1;min-width:135px}
+#tip svg{width:19px;height:19px}
+#bottom button{white-space:normal}
+#results{padding-top:16px}
+.context{justify-content:flex-start;font-size:14px;flex-wrap:wrap}
+.excerpt{padding:22px 0;border-bottom:1px solid var(--line)}
+.excerpt:last-child{border:0}
+.excerpt .row{justify-content:flex-start;gap:12px;color:#6f532f;font-size:14px}
+.excerpt .row{flex-wrap:wrap;gap:8px}
+.excerpt .row .locate{margin-left:auto}
+.excerpt button{padding:8px;gap:6px}
+#passageText{margin:0 0 16px}
+.letter{background:#ffe1a2;color:#66421e;min-width:28px;text-align:center;line-height:28px;border-radius:50%}
+.excerpt blockquote{margin-top:10px;color:#68615c;font-size:19px}
+footer{color:#61616a;min-height:56px;font-size:13px;flex-wrap:wrap;padding:10px 0}
+#privacy svg{width:15px}
+#status{color:var(--ink);font-weight:500}
+dialog{background:#fffaf2;color:var(--ink);border:none;border-radius:16px;padding:28px;width:min(548px,92vw);box-shadow:0 24px 60px #10173330}
+dialog::backdrop{background:#121c3d75}
+dialog p,li{color:#535362;line-height:1.6;margin:12px 0}
+label{font-weight:600}
+textarea,input,select{border:1px solid #918e8a;padding:10px;border-radius:6px;background:#fffefa;min-width:0}
+select{font-size:14px;padding:8px}
+textarea,input{width:100%;resize:vertical;margin-top:10px}
+textarea::placeholder{color:#64616a}
+.pair{display:flex;gap:18px}
+.pair>*{flex:1;min-width:0}
+.actions{margin-top:20px;justify-content:flex-end}
+.error:not(:empty){color:#a12618;margin-top:12px}
+#editError:not(:empty){color:#ffdaba}
+#posPreview{max-height:180px;overflow:auto;margin-top:12px}
+.fileButton,#private,#share{margin-top:20px;padding:13px;width:100%}
+.fileButton,#share{border:1px solid #88889a}
+@container (max-width:1080px){
+  main{grid-template-columns:37% minmax(0,1fr)}
+  .indexHead{gap:5px}h2{font-size:24px}
+  header{gap:10px}.prefs{gap:4px}header button{padding:8px}
+  #drawer{--pad:17px}.note{padding:14px 39px 14px 11px;gap:10px;font-size:15px}
+  #paper{--edge:28px;--gutter:50px}.tabs{gap:14px}
+  #new{padding:6px;font-size:13px}
+}
+@container (max-width:860px){
+  .prefs{order:1}.tools{width:100%;order:2}
+  #paper{--gutter:34px;--edge:22px}
+  .indexHead{flex-wrap:wrap}.tabs{gap:10px}
+  #range{margin-left:0}.tabs button{font-size:13px}
+  .num{display:none}
+}
+@container (max-width:720px){
+  main{height:auto;max-height:none;display:flex;flex-direction:column}
+  #drawer{max-height:570px}#scene{height:86px}#paper{min-height:540px;max-height:780px}
+  #wires{display:none}#shelf,#editor{flex:auto}#reading,#results{flex:auto}
+  #paperHead{padding-top:24px}.num{display:block}
+  .prefs{margin-left:0}.tools{flex-wrap:wrap}.switch button{padding:5px 8px}
+  .title h2{font-size:26px}.title{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<header><h1><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="14" fill="#263461"/>
+<path d="M10 15Q21 12 30 19V50Q22 44 10 46ZM54 15Q43 12 34 19V50Q45 44 54 46Z" fill="#fff5d9"/>
+<path d="M40 12H49V34L44.5 30L40 34Z" fill="#ecb35d"/>
+<path d="M15 24L25 26M15 31L25 33" stroke="#374675" stroke-width="3"/>
+</svg>
+</span>LXRecallFresco</h1>
+<div class="tools">
+<button id="open" class="primary" data-i="folder" data-t="open"></button>
+<button id="sample" data-i="book" data-t="load"></button>
+<button id="export" data-i="down" data-t="export"></button>
+</div>
+<div class="prefs">
+<button id="help" class="icon" data-i="help" data-label="help"></button>
+<div class="switch"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div>
+</header>
+<main>
+<section id="drawer" aria-labelledby="indexHeading">
+<div id="scene" aria-hidden="true"><svg viewBox="0 0 560 184" width="560" height="184" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1b254c"/><stop offset=".54" stop-color="#52649a"/><stop offset="1" stop-color="#e1bda0"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#6978a4"/><stop offset="1" stop-color="#23305c"/></linearGradient>
+<linearGradient id="beam"><stop stop-color="#fff5bb" stop-opacity="0"/><stop offset="1" stop-color="#fff5bb" stop-opacity=".86"/></linearGradient>
+<path id="fir" d="M0 0l-3 12 2-1-6 11 4-2-7 14 5-2-8 16 11-3v8h4v-8l11 3-8-16 5 2-7-14 4 2-6-11 2 1z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H560V184H0Z"/>
+<g fill="#fce8b3"><circle cx="142" cy="66" r="29"/>
+<path d="M49 38h3l1-5 1 5h4l-4 1-1 5-1-5ZM243 28l2 5 5 1-5 1-2 5-1-5-5-1 5-1ZM483 47h4l1-5 1 5h5l-5 1-1 5-1-5Z"/>
+<path stroke="#faf0cf" stroke-width="2.2" stroke-linecap="round" d="M95 23h.1M177 14h.1M189 54h.1M320 40h.1M353 18h.1M281 61h.1M472 20h.1M515 35h.1M75 76h.1M128 26h.1M212 75h.1M405 26h.1M52 60h.1"/>
+</g>
+<path d="M0 104L51 83 99 103 174 97 227 121 288 107 331 103 382 112 457 84 521 80 560 67V140H0Z" fill="#465882"/>
+<path d="M0 102L60 100 115 120 182 123 212 119 254 126 318 117 353 114 375 121 527 92 560 108V144H0Z" fill="#32416c"/>
+<path d="M0 129H560V184H0Z" fill="url(#water)"/>
+<path stroke="#f4dbab" stroke-width="1.8" stroke-linecap="round" d="M110 130h67m-53 4h36m-48 4h55m-26 5h40m-66 0h17m-16 5h46m-22 5h19m-37 4h30m-16 5h23m202-31h62m-41 5h32m-26 5h17m-203-9h45m-178 0h14"/>
+<path fill="url(#beam)" d="M112 15L400 56V65L112 95Z"/>
+<path d="M401 31v20m-17 9h34m-34 3h34m-33-6v11h32V57" stroke="#1b2449" fill="none" stroke-width="2"/>
+<path fill="#fff0bd" d="M393 51h16V65H393Z"/><path fill="#f7cd8e" d="M393 69l-5 52h26l-6-52Z"/>
+<path fill="#202c54" d="M388 52l13-12 13 12Zm-4 14h34l-5 5h-24zm20 4h6l6 51h-10zm-7 10h4v7h-4zm0 19h4v7h-4zm-17 9h-22l-9 10h40z"/>
+<path fill="#ffc985" d="M354 118h31v7h-31Z"/>
+<path fill="#1d294f" d="M293 133l52-13 40 2 41-12 86-6 48 11v20l-117-6-47 4-41-3z"/>
+<g fill="#1d294f"><use href="#fir" transform="translate(438 76) scale(.8)"/><use href="#fir" transform="translate(454 70) scale(1)"/><use href="#fir" transform="translate(473 88) scale(.6)"/><use href="#fir" transform="translate(492 51) scale(1.4)"/><use href="#fir" transform="translate(515 68) scale(1)"/><use href="#fir" transform="translate(540 34) scale(1.8)"/></g>
+<g fill="#202c53"><use href="#fir" transform="translate(8 44) scale(2)"/><use href="#fir" transform="translate(30 76) scale(1.4)"/><use href="#fir" transform="translate(53 88) scale(1.1)"/><use href="#fir" transform="translate(72 108) scale(.7)"/>
+<path d="M0 118l41 7 40 12 36 18 54 12 32 17H0Zm560-5-39 3-40 18-58 7-32 16-80 17-35 10h284z"/></g>
+<path d="M0 143l46 4 21 13 75 11 68 6 90-4 75-14 70-8 46-17 69-8V184H0Z" fill="#23305c"/>
+<g stroke="#1f2a50" stroke-width="2" fill="none"><path d="M209 85q7-2 11 4 2-7 9-8m22 12q6-1 9 3 3-6 8-6m20-12q4-2 8 2 2-5 6-5"/></g>
+</svg>
+</div>
+<div class="indexHead"><h2 id="indexHeading" data-t="index"></h2><button id="new" data-i="plus" data-t="new"></button></div>
+<div id="shelf" tabindex="0" data-label="entries" role="region"></div>
+<div id="editor" hidden>
+<label for="summary" id="editTitle"></label>
+<textarea id="summary" maxlength="500" rows="3" data-hint="summaryHint"></textarea>
+<div class="row"><span id="refCount"></span><span id="counter"></span></div>
+<div id="draftRefs"></div>
+<div id="editError" class="error" role="alert"></div>
+<div class="row"><button id="remove" class="icon" data-i="bin" data-label="remove"></button>
+<button id="cancel" data-t="cancel"></button><button id="save" class="gold" data-t="save" data-i="check"></button></div>
+</div>
+<div class="sizes">
+<div class="row"><span data-t="sizeTitle"></span><strong id="percent"></strong></div>
+<div class="meter"><div id="fill"></div></div>
+<div class="row"><span id="compact"></span><span id="original"></span></div>
+</div>
+</section>
+<section id="paper" aria-labelledby="docTitle">
+<div id="paperHead">
+<div class="row title"><h2 id="docTitle"></h2><span id="tag" data-t="sample"></span></div>
+<div class="tabs"><button id="full" data-i="page"></button><button id="excerpts" data-i="quote"></button>
+<button id="range" data-i="select" data-t="range"></button></div>
+</div>
+<div id="reading" tabindex="0" role="region" data-label="full">
+<div id="source"></div>
+</div>
+<div id="results" hidden tabindex="0" role="region" data-label="excerpts">
+<div class="row context"><label for="context" data-t="context"></label><select id="context">
+<option value="0"></option><option value="40"></option><option value="80"></option><option value="160"></option><option value="500"></option>
+</select></div>
+<div id="clips"></div>
+</div>
+<div id="bottom"><span id="tip"></span><button id="append" data-t="append"></button>
+<button id="use" class="primary" data-i="plus"></button></div>
+</section>
+<svg id="wires" aria-hidden="true"></svg>
+</main>
+<footer><span id="privacy" data-i="lock" data-t="offline"></span><div role="status" id="status"></div></footer>
+<dialog id="input" aria-labelledby="inputTitle">
+<div class="row"><h2 id="inputTitle" data-t="open"></h2><button class="close icon" data-i="close" data-label="close"></button></div>
+<button class="fileButton" data-i="folder" data-t="choose"></button>
+<input type="file" id="file" hidden accept=".txt,.md,.json,.jsonl">
+<p data-t="formats"></p>
+<div class="row"><label for="raw" data-t="paste"></label>
+<select id="format" data-label="format"><option value="text" data-t="text"></option><option value="json" data-t="json"></option><option value="jsonl">JSONL</option></select></div>
+<textarea rows="6" id="raw" data-hint="pasteTip"></textarea>
+<div id="inputError" class="error" role="alert"></div>
+<div class="actions"><button class="close" data-t="cancel"></button><button id="apply" class="primary" data-t="apply"></button></div>
+</dialog>
+<dialog id="position" aria-labelledby="posTitle">
+<div class="row"><h2 data-t="range" id="posTitle"></h2><button class="icon close" data-label="close" data-i="close"></button></div>
+<p id="posHint"></p><textarea id="passageText" data-label="full" readonly rows="5"></textarea><div class="pair">
+<label><span data-t="start"></span><input id="start" type="number" step="1" min="0"></label>
+<label><span data-t="end"></span><input id="end" type="number" step="1" min="1"></label></div>
+<blockquote id="posPreview"></blockquote><div id="posError" class="error" role="alert"></div>
+<div class="actions"><button id="take" data-t="take" class="primary"></button></div>
+</dialog>
+<dialog id="output" aria-labelledby="outTitle">
+<div class="row"><h2 id="outTitle" data-t="export"></h2><button class="icon close" data-i="close" data-label="close"></button></div>
+<button id="private" class="primary" data-i="lock" data-t="private"></button>
+<p data-t="privateHint"></p>
+<button id="share" data-i="page" data-t="share"></button>
+<p data-t="shareHint"></p><div role="alert" id="outError" class="error"></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="row"><h2 id="guideTitle" data-t="help"></h2><button class="icon close" data-i="close" data-label="close"></button></div>
+<ol><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li><li data-t="step4"></li></ol>
+<p data-t="limits"></p><p data-t="mcp"></p>
+</dialog>
+<script>'use strict';
+// Shared by the single-file reader and the stdio server. No filesystem access.
+const Recall = (() => {
+  const maxBytes = 4194304;
+  const encode = s => new TextEncoder().encode(s);
+  const bytes = s => encode(s).length;
+  function check(ok, code='invalid') {
+    if (!ok) throw new Error(code);
+  }
+  const validString = (s, max) => typeof s === 'string' && s.length <= max &&
+    !!s.trim() && !/[\0\uD800-\uDFFF]/u.test(s);
+  const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const exact = (x,keys) => object(x) && Object.keys(x).length === keys.length &&
+    keys.every(k => Object.hasOwn(x,k));
+  const integer = (n,lo,hi) => Number.isSafeInteger(n) && n>=lo && n<=hi;
+  function readText(s, format) {
+    check(typeof s==='string' && bytes(s)<=maxBytes,'size');
+    if(format!=='text') {
+      let rows;
+      try {
+        if(format==='jsonl') rows=s.split(/\r?\n/).filter(x=>x.trim()).map(x=>JSON.parse(x));
+        else {
+          const json=JSON.parse(s);
+          rows=Array.isArray(json) ? json : json?.messages;
+        }
+      } catch { throw new Error('chat'); }
+      check(['json','jsonl'].includes(format) && Array.isArray(rows) && rows.length>0,'chat');
+      s=rows.map(row=>{
+        const msg=row?.message ?? row;
+        check(validString(msg?.role,80) && !/[\r\n]/.test(msg.role),'chat');
+        let body=msg.content;
+        if(Array.isArray(body)) body=body.map(block=>{
+          check(block?.type==='text' && typeof block.text==='string','chat');
+          return block.text;
+        }).join('\n');
+        check(validString(body,300000),'chat');
+        return msg.role+': '+body;
+      }).join('\n\n');
+    }
+    check(s.length<=300000,'size');
+    check(validString(s,300000),'source');
+    return s;
+  }
+  function validate(source,notes) {
+    readText(source,'text');
+    check(Array.isArray(notes) && notes.length<=200,'limit');
+    const seen=new Set();
+    for(const note of notes) {
+      check(exact(note,['id','text','refs']) && typeof note.id==='string' &&
+        /^n[1-9]\d{0,8}$/.test(note.id) && !seen.has(note.id) && validString(note.text,500));
+      seen.add(note.id);
+      check(Array.isArray(note.refs) && integer(note.refs.length,1,12),'limit');
+      const ranges=new Set();
+      for(const ref of note.refs) {
+        check(exact(ref,['start','end','quote']));
+        const {start,end,quote}=ref;
+        check(integer(start,0,source.length-1) && integer(end,start+1,source.length) &&
+          validString(quote,4096) && source.slice(start,end)===quote,'mismatch');
+        const key=start+':'+end;
+        check(!ranges.has(key),'duplicate');
+        ranges.add(key);
+      }
+    }
+    check(bytes(JSON.stringify({source,notes}))+150<=maxBytes,'size');
+  }
+  // Include positions in the fingerprint, even if another occurrence has identical text.
+  async function seal(source,notes) {
+    validate(source,notes);
+    const format='LXRecallFresco/1';
+    const values=notes.map(n=>[n.id,n.text,n.refs.map(r=>[r.start,r.end,r.quote])]);
+    const hash=await globalThis.crypto.subtle.digest('SHA-256',encode(JSON.stringify([format,source,values])));
+    const digest=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+    return {format,source,notes,digest};
+  }
+  async function verify(a) {
+    check(exact(a,['format','source','notes','digest']) && a.format==='LXRecallFresco/1','archive');
+    const clean=await seal(a.source,a.notes);
+    check(clean.digest===a.digest,'mismatch');
+    return clean;
+  }
+  const share=a=>a.notes.map(n=>n.text).join('\n\n');
+  function list(a) {
+    return {sourceBytes:bytes(a.source),summaryBytes:bytes(share(a)),
+      notes:a.notes.map(n=>({id:n.id,text:n.text,passages:n.refs.length}))};
+  }
+  function recall(a,id,passage,context=0) {
+    const note=a.notes.find(n=>n.id===id);
+    check(note,'missing');
+    check(integer(context,0,500) && (passage===undefined || integer(passage,1,note.refs.length)),'bounds');
+    const {source}=a;
+    const passages=[];
+    note.refs.forEach(({start,end,quote},i)=>{
+      if(passage!==undefined && passage!==i+1) return;
+      let l=Math.max(0,start-context), r=Math.min(source.length,end+context);
+      // Shrink context at a split surrogate rather than returning broken Unicode.
+      if(/[\uDC00-\uDFFF]/.test(source.charAt(l))) ++l;
+      if(/[\uDC00-\uDFFF]/.test(source.charAt(r))) --r;
+      passages.push({passage:i+1,start,end,quote,before:source.slice(l,start),after:source.slice(end,r)});
+    });
+    return {id,text:note.text,passages};
+  }
+  return {readText,validate,seal,verify,list,share,recall,bytes,maxBytes};
+})();
+if (typeof module !== 'undefined') module.exports = Recall;
+</script>
+<script>const messages={
+  "en": {
+    "open": "Import text",
+    "load": "Load sample",
+    "export": "Export",
+    "help": "How to use",
+    "index": "Summary index",
+    "entries": "Saved notes",
+    "new": "New note",
+    "remove": "Delete note",
+    "cancel": "Cancel",
+    "close": "Close",
+    "save": "Save note",
+    "summaryHint": "Write a short note about your selections…",
+    "sizeTitle": "Summary size",
+    "sample": "Sample",
+    "range": "Select by position",
+    "full": "Full text",
+    "excerpts": "Excerpts",
+    "context": "Surrounding text",
+    "append": "Add to note",
+    "offline": "Offline · Only your language preference is saved",
+    "choose": "Open a file or private archive",
+    "formats": "Choose UTF-8 text, Markdown, a JSON conversation, JSONL or a private JSON archive. Chat messages need role and content fields.",
+    "paste": "Or paste here",
+    "format": "Pasted text format",
+    "text": "Plain text",
+    "json": "JSON / Archive",
+    "pasteTip": "Paste a transcript or document…",
+    "apply": "Use this text",
+    "start": "Start (inclusive)",
+    "end": "End (exclusive)",
+    "take": "Link passage",
+    "private": "Private archive · JSON",
+    "privateHint": "Includes the full source and all notes. Keep this unencrypted file private. Import it to resume or use it with MCP.",
+    "share": "Summary only · TXT",
+    "shareHint": "Only the words in your notes. Review them for sensitive details. This file cannot restore links.",
+    "step1": "Import a file or paste your text. The sample is fictional. Replacing the source starts a new notebook.",
+    "step2": "Drag over a passage and choose New note. Or enter offsets with Select by position. Write your own summary and link more passages before saving.",
+    "step3": "Click a note to see its highlights. Excerpts shows exact quotes with optional context. Copy takes only the highlighted words. Use the pencil to edit.",
+    "step4": "Export a private archive before closing. A summary-only file omits the source. No recovery after closing without a file.",
+    "limits": "Limits in UTF-16 units — source 300,000, note 500, passage 4,096. Up to 200 notes, 12 passages per note, 4 MiB per file. Sizes below the index use UTF-8 bytes.",
+    "mcp": "Optional MCP access requires Node 20+ and the separate adapter. Your assistant can read the linked wording. Only connect a trusted client.",
+    "edit": "Edit note",
+    "empty": "Select a passage in the source to write your first note.",
+    "count": "{n} passages",
+    "single": "1 passage",
+    "unlink": "Unlink passage",
+    "smaller": "{n}% smaller",
+    "ratio": "{n}% of source",
+    "compact": "Summary · {n} B",
+    "original": "Source · {n} B",
+    "title": "North Pier soundwalk",
+    "imported": "Source document",
+    "zero": "Quote only",
+    "units": "± {n} units",
+    "locate": "Locate",
+    "copy": "Copy quote",
+    "copied": "Quote copied",
+    "copyFail": "Copy blocked. Select the highlighted words and copy manually.",
+    "tip": "Select text to link it to a note.",
+    "draftTip": "Select text, then link the passage.",
+    "clipTip": "Only the highlighted words are copied.",
+    "selected": "{n} UTF-16 units selected",
+    "posHint": "Select text with Shift + Arrow keys, or enter offsets from 0 to {n} in UTF-16 units.",
+    "invalid": "Check the summary and link at least one passage.",
+    "size": "Too large. Limit the source to 300,000 UTF-16 units and each file to 4 MiB.",
+    "limit": "Use 1–12 passages per note and at most 200 notes.",
+    "mismatch": "Archive mismatch. Check the source and offsets or reopen the original export.",
+    "duplicate": "This passage is already linked.",
+    "source": "Enter valid, nonempty text first.",
+    "chat": "Invalid conversation. Check role and text content, or select plain text.",
+    "archive": "Invalid file. Use UTF-8 text, a supported chat or an unchanged private export.",
+    "bounds": "Select 1–4,096 units of nonblank text inside the source. Keep emoji intact.",
+    "replace": "Replace this notebook? Any work you have not exported will be lost.",
+    "discard": "Discard the current draft?",
+    "delete": "Delete this note and its links? The source will stay intact.",
+    "saved": "Note saved in this tab. Export to keep it.",
+    "done": "Download requested. Check your downloads.",
+    "busy": "Checking the file…",
+    "blocked": "Language changed for this tab only.",
+    "loaded": "Ready for review",
+    "deleted": "Note deleted",
+    "draftFirst": "Save or cancel your draft first."
+  },
+  "zh-CN": {
+    "open": "导入文本",
+    "load": "载入示例",
+    "export": "导出",
+    "help": "使用帮助",
+    "index": "摘要索引",
+    "entries": "已保存的摘要",
+    "new": "新建摘要",
+    "remove": "删除摘要",
+    "cancel": "取消",
+    "close": "关闭",
+    "save": "保存摘要",
+    "summaryHint": "为所选片段写一句摘要…",
+    "sizeTitle": "摘要体积",
+    "sample": "合成示例",
+    "range": "按位置选段",
+    "full": "原文",
+    "excerpts": "引文",
+    "context": "每侧上下文",
+    "append": "加入当前摘要",
+    "offline": "离线运行 · 仅保存语言偏好",
+    "choose": "选择文件或私有归档",
+    "formats": "支持 UTF-8 文本、Markdown、JSON 对话、JSONL 或私有 JSON 归档。对话消息需含 role 和 content 字段。",
+    "paste": "或粘贴内容",
+    "format": "粘贴格式",
+    "text": "纯文本",
+    "json": "JSON / 归档",
+    "pasteTip": "粘贴对话记录或文档…",
+    "apply": "使用这段内容",
+    "start": "起点（含）",
+    "end": "终点（不含）",
+    "take": "关联片段",
+    "private": "私有归档 · JSON",
+    "privateHint": "含全部原文与摘要，未经加密，请妥善保管。可重新导入继续编辑或提供给 MCP。",
+    "share": "仅分享摘要 · TXT",
+    "shareHint": "仅含你写的摘要，请先检查敏感内容。此文件无法恢复引文链接。",
+    "step1": "导入文件或粘贴文本。示例为虚构内容。更换原文会新建一份笔记。",
+    "step2": "拖选一段原文，点“新建摘要”。也可以按位置选段。自己填写摘要，保存前可以继续关联多个片段。",
+    "step3": "点摘要查看高亮。切换至“引文”查看原话和上下文。复制仅取高亮内容。点铅笔可编辑。",
+    "step4": "关闭前请导出私有归档。仅分享摘要的文件不含原文。关闭后无法从网页找回未导出的工作。",
+    "limits": "按 UTF-16 单元计数，原文最多 300,000，摘要 500，每段 4,096。最多 200 条摘要，每条 12 段，单文件 4 MiB。索引下方显示 UTF-8 字节数。",
+    "mcp": "可选的 MCP 接入需 Node 20+ 和独立适配器。助手可读取关联原话，请仅连接可信客户端。",
+    "edit": "编辑摘要",
+    "empty": "在原文中选取一段，写下第一条摘要。",
+    "count": "{n} 处引文",
+    "single": "1 处引文",
+    "unlink": "移除引文",
+    "smaller": "减少 {n}%",
+    "ratio": "占原文 {n}%",
+    "compact": "摘要 · {n} B",
+    "original": "原文 · {n} B",
+    "title": "北栈桥听音记录",
+    "imported": "原文记录",
+    "zero": "只看原话",
+    "units": "前后各 {n} 单元",
+    "locate": "定位原文",
+    "copy": "复制原话",
+    "copied": "原话已复制",
+    "copyFail": "复制受限，请选中高亮内容后手动复制。",
+    "tip": "选取原文，即可关联到摘要。",
+    "draftTip": "选中原文，再点“关联片段”。",
+    "clipTip": "复制仅包含高亮原话。",
+    "selected": "已选 {n} 个 UTF-16 单元",
+    "posHint": "用 Shift 加方向键选取原文，或输入从 0 到 {n} 的位置，按 UTF-16 单元计数。",
+    "invalid": "请填写摘要，并至少关联一段原话。",
+    "size": "内容过大。原文限 300,000 个 UTF-16 单元，单文件限 4 MiB。",
+    "limit": "每条摘要需 1 至 12 个片段，最多 200 条摘要。",
+    "mismatch": "归档失配。请检查原文和偏移，或重新导入原始归档。",
+    "duplicate": "该片段已关联。",
+    "source": "请先输入有效的非空文本。",
+    "chat": "对话格式无效。请检查 role 和文本 content，或选择纯文本。",
+    "archive": "文件无效。请使用 UTF-8 文本、受支持的对话或未经修改的私有归档。",
+    "bounds": "请在原文内选择 1 到 4,096 个单元的非空白文本，勿截断表情符号。",
+    "replace": "要替换当前笔记吗？未导出的内容将丢失。",
+    "discard": "放弃当前草稿吗？",
+    "delete": "删除这条摘要及关联？原文会保留。",
+    "saved": "摘要已保存在当前页面。请导出以便日后使用。",
+    "done": "已请求下载，请检查下载目录。",
+    "busy": "正在校验文件…",
+    "blocked": "语言仅在当前页面生效。",
+    "loaded": "已载入，可开始查看",
+    "deleted": "摘要已删除",
+    "draftFirst": "请先保存或取消草稿。"
+  }
+}
+;
+'use strict';
+const $=id=>document.getElementById(id);
+const key='LXRecallFresco.lang';
+let lang='en';
+try {if(localStorage.getItem(key)==='zh-CN') lang='zh-CN'} catch {}
+const t=(k,n)=>messages[lang][k].replace('{n}',String(n));
+const icons={
+  folder:'M3 19h16l3-11H7L3 19V5h6l2 2h8',
+  book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+  down:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2q-2 1-2 3m0 3v.2',
+  plus:'M5 12h14M12 5v14',bin:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  check:'M4 13l5 5L20 6',page:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6',
+  quote:'M4 6h6v7l-4 5H4l3-6H4zM14 6h6v7l-4 5h-2l3-6h-3z',
+  select:'M8 4H4v4m12-4h4v4M4 16v4h4m8 0h4v-4M9 8h6m-3 0v8m-2 0h4',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
+  close:'M6 6l12 12M18 6 6 18',edit:'M4 16 16 4a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4',
+  link:'M9 15l6-6m-4-2 3-3a4.3 4.3 0 0 1 6 6l-3 3M7 11l-3 3a4.3 4.3 0 0 0 6 6l3-3',
+  copy:'M9 9h11v12H9zM15 6V3H4v12h2',cursor:'M5 3l14 10-7 1-3 7z'
+};
+function node(tag,cls,text){
+  const e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(text!==undefined)e.textContent=text;
+  return e;
+}
+function svg(tag,attrs,parent){
+  const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
+  if(parent)parent.append(e);
+  return e;
+}
+function icon(name){
+  const el=svg('svg',{viewBox:'0 0 24 24',class:'ico','aria-hidden':'true'});
+  svg('path',{d:icons[name]},el);
+  return el;
+}
+function label(el,text){
+  el.replaceChildren();
+  if(el.dataset.i)el.append(icon(el.dataset.i));
+  if(text)el.append(text);
+}
+function tool(cls,name,title,action){
+  const el=node('button',cls);
+  el.append(icon(name));el.title=title;el.setAttribute('aria-label',title);
+  el.onclick=action;
+  return el;
+}
+const letter=i=>String.fromCharCode(i+65);
+const count=n=>n===1?t('single'):t('count',n);
+const state={source:'',notes:[]};
+let active=0,draft=null,selection=null,example=true,dirty=false,view='full',loading=false;
+const current=()=>state.notes[active];
+const tell=k=>{$('status').textContent=k?t(k):''};
+const ref=(start,end)=>({start,end,quote:state.source.slice(start,end)});
+const supported=r=>r && Number.isSafeInteger(r.start) && Number.isSafeInteger(r.end) &&
+  r.start>=0 && r.end>r.start && r.end<=state.source.length && r.quote.length<=4096 &&
+  r.quote.trim() && !/[\uD800-\uDFFF]/u.test(r.quote);
+
+function loadSample(){
+  const cn=lang==='zh-CN';
+  const paragraphs=cn?[
+    '傍晚六点，我们沿木栈道走向北栈桥。风刚停，岸边还听得见咖啡馆收椅子的声音。潮水一点点漫过最低的一级石阶。',
+    '我在西侧支起话筒，耳机里一直有缆绳敲击旗杆的脆响。东侧的石墙挡住了风，也隔开了码头的杂音。',
+    '六点四十分，最后一班渡轮离港。我们又等了十分钟，直到发动机的低鸣完全消失。此时只能听见水从桥板下退去。',
+    '我把录音机移到东侧，离水面一米高。连续三分钟的录音里没有人声，只剩下潮声和远处的鸟鸣。',
+    '回程时，灯塔亮了。我们把两个声道分开保存，左声道收近处的水声，右声道留给更远的环境音。下次来时，记得带一副备用耳机。'
+  ]:[
+    'At dusk we followed the boardwalk to North Pier. The wind had dropped, and the café was stacking chairs on the quay. Water covered the lowest of the stone steps.',
+    'I set up on the west side first. A loose halyard kept tapping against the flagpole. On the east side, the sea wall cut out both the wind and the noise from the marina.',
+    'The last ferry left at 6:40 pm. We waited another ten minutes for the engine hum to fade. Then we could hear water drawing back under the boards.',
+    'I moved the recorder east, one metre above the water. For three minutes we heard only the tide and a few distant gulls. No voices made it onto the track.',
+    'The lighthouse came on as we packed up. We kept the channels separate, with close water on the left and the wider soundscape on the right. Next time, bring spare headphones.'
+  ];
+  const rows=cn?[
+    ['东侧有石墙遮挡，适合录制干净的潮声。','东侧的石墙挡住了风，也隔开了码头的杂音。','连续三分钟的录音里没有人声，只剩下潮声和远处的鸟鸣。'],
+    ['末班渡轮离港后再等十分钟。','六点四十分，最后一班渡轮离港。我们又等了十分钟，直到发动机的低鸣完全消失。'],
+    ['录音机架在水面上一米。','我把录音机移到东侧，离水面一米高。'],
+    ['左声道录水声，右声道录环境音。','左声道收近处的水声，右声道留给更远的环境音。']
+  ]:[
+    ['The east wall sheltered the quietest recording spot.','On the east side, the sea wall cut out both the wind and the noise from the marina.','For three minutes we heard only the tide and a few distant gulls.'],
+    ['Wait ten minutes after the last ferry.','The last ferry left at 6:40 pm. We waited another ten minutes for the engine hum to fade.'],
+    ['Set the recorder one metre above the water.','I moved the recorder east, one metre above the water.'],
+    ['Keep close water and ambient sound on separate channels.','We kept the channels separate, with close water on the left and the wider soundscape on the right.']
+  ];
+  const source=paragraphs.join('\n\n');
+  const notes=rows.map(([text,...quotes],i)=>({id:'n'+(i+1),text,refs:quotes.map(quote=>{
+    const start=source.indexOf(quote);
+    return {start,end:start+quote.length,quote};
+  })}));
+  Recall.validate(source,notes);
+  replace(source,notes,true);
+}
+function replace(source,notes,sample=false){
+  if((dirty||draft) && !confirm(t('replace')))return false;
+  Object.assign(state,{source,notes});
+  example=sample;active=0;draft=selection=null;dirty=false;view='full';
+  $('shelf').scrollTop=$('reading').scrollTop=0;
+  localize();
+  tell(sample?null:'loaded');
+  return true;
+}
+function localize(){
+  document.documentElement.lang=lang;
+  for(const el of document.querySelectorAll('[data-t]'))label(el,t(el.dataset.t));
+  for(const el of document.querySelectorAll('[data-label]')){
+    el.setAttribute('aria-label',t(el.dataset.label));
+    if(el.matches('button')){label(el);el.title=t(el.dataset.label)}
+  }
+  for(const el of document.querySelectorAll('[data-hint]'))el.placeholder=t(el.dataset.hint);
+  $('en').setAttribute('aria-pressed',lang==='en');
+  $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+  for(const el of $('context').options)el.textContent=+el.value?t('units',el.value):t('zero');
+  $('docTitle').textContent=t(example?'title':'imported');
+  $('tag').hidden=!example;
+  tell(null);
+  render();
+}
+function change(next){
+  lang=next;localize();
+  try{localStorage.setItem(key,lang)}catch{tell('blocked')}
+}
+function render(jump=false){
+  $('shelf').hidden=!!draft;$('editor').hidden=!draft;
+  $('new').hidden=!!draft;
+  $('export').disabled=!!draft || !state.notes.length;
+  $('editError').textContent='';
+  if(draft){
+    $('editTitle').textContent=t(draft.id?'edit':'new');
+    $('remove').hidden=!draft.id;
+    $('refCount').textContent=count(draft.refs.length);
+    $('counter').textContent=draft.text.length+' / 500';
+    $('draftRefs').replaceChildren();
+    draft.refs.forEach((r,i)=>{
+      const item=node('div','chip');
+      item.append(node('b','',letter(i)),node('span','',r.quote.length>110?r.quote.slice(0,107)+'…':r.quote),
+        tool('icon','close',t('unlink')+' '+letter(i),()=>{draft.refs.splice(i,1);render()}));
+      $('draftRefs').append(item);
+    });
+  }else{
+    const list=$('shelf');
+    list.replaceChildren();
+    if(!state.notes.length){
+      const e=node('p','',t('empty'));e.id='empty';list.append(e);
+    }
+    state.notes.forEach((note,i)=>{
+      const item=node('div',i===active?'entry active':'entry');
+      const btn=node('button','note');
+      btn.setAttribute('aria-pressed',i===active);
+      const body=node('span','noteBody',note.text);
+      const details=node('span','meta');
+      details.append(icon('link'),count(note.refs.length));
+      body.append(details);
+      btn.append(node('span','num',note.id.slice(1).padStart(2,'0')),body);
+      btn.onclick=()=>{
+        active=i;selection=null;view='full';tell(null);render(true);
+        list.querySelector('.active .note').focus({preventScroll:true});
+      };
+      item.append(btn,tool('edit icon','edit',t('edit')+' '+note.id,()=>{active=i;begin(true)}));
+      list.append(item);
+    });
+    const {sourceBytes,summaryBytes}=Recall.list(state);
+    const pct=Math.round(100*summaryBytes/sourceBytes);
+    $('fill').style.width=Math.min(pct,100)+'%';
+    $('percent').textContent=summaryBytes && pct<100?t('smaller',100-pct):t('ratio',pct);
+    $('compact').textContent=t('compact',summaryBytes.toLocaleString(lang));
+    $('original').textContent=t('original',sourceBytes.toLocaleString(lang));
+  }
+  const refs=(draft||current())?.refs||[];
+  label($('full'),t('full'));
+  label($('excerpts'),t('excerpts')+' ('+refs.length+')');
+  $('excerpts').disabled=!refs.length||!!draft;
+  for(const key of ['full','excerpts'])$(key).setAttribute('aria-pressed',view===key);
+  $('reading').hidden=view!=='full';$('results').hidden=view==='full';
+  $('range').hidden=view!=='full';
+  if(view==='full')highlight(refs,jump);
+  else showExcerpts();
+  actions();queueWires();
+}
+function actions(){
+  const has=!!selection;
+  $('append').hidden=!has||!!draft||!current();
+  $('use').hidden=!has;
+  label($('use'),t(draft?'take':'new'));
+  $('tip').replaceChildren(icon(view==='full'?'cursor':'copy'),has?t('selected',selection.quote.length):t(view!=='full'?'clipTip':draft?'draftTip':'tip'));
+}
+function highlight(refs,jump){
+  const area=$('source'),scroll=$('reading');
+  const old=scroll.scrollTop;
+  area.replaceChildren();
+  const edges=[...new Set([0,state.source.length,...refs.flatMap(r=>[r.start,r.end])])].sort((a,b)=>a-b);
+  for(let i=1;i<edges.length;i++){
+    const start=edges[i-1],end=edges[i],text=state.source.slice(start,end);
+    if(refs.some(r=>r.start<=start&&end<=r.end)){
+      const mark=node('mark','',text);
+      mark.dataset.offset=start;
+      area.append(mark);
+    }else area.append(text);
+  }
+  scroll.scrollTop=old;
+  if(jump){
+    const mark=area.querySelector('mark');
+    if(!mark)return;
+    const b=mark.getBoundingClientRect(),outer=scroll.getBoundingClientRect();
+    if(b.top<outer.top+12||b.bottom>outer.bottom-12)scroll.scrollTop+=b.top-outer.top-46;
+  }
+}
+let scheduled=false;
+function queueWires(){
+  if(scheduled)return;
+  scheduled=true;
+  requestAnimationFrame(()=>{
+    scheduled=false;
+    const canvas=$('wires');
+    canvas.replaceChildren();
+    if(view!=='full'||!canvas.clientWidth)return;
+    const bounds=canvas.getBoundingClientRect(),source=$('source').getBoundingClientRect();
+    const scale=canvas.clientWidth/bounds.width;
+    const anchor=document.querySelector(draft?'#refCount':'.entry.active');
+    if(!anchor)return;
+    const row=anchor.getBoundingClientRect(),clip=$(draft?'editor':'shelf').getBoundingClientRect();
+    const inside=$('reading').getBoundingClientRect();
+    const x=(row.right-bounds.left)*scale;
+    const y=((row.top+row.bottom)/2-bounds.top)*scale;
+    const target=(source.left-bounds.left)*scale-26;
+    const linked=row.top<clip.bottom && row.bottom>clip.top && x<target-16;
+    let previous=-100;
+    const refs=(draft||current()).refs;
+    refs.map((r,i)=>({i,start:r.start})).sort((a,b)=>a.start-b.start).forEach(({i,start})=>{
+      const mark=document.querySelector('mark[data-offset="'+start+'"]');
+      const b=mark?.getClientRects()[0];if(!b)return;
+      const center=(b.top+b.bottom)/2;
+      const top=Math.max(previous+28,(center-bounds.top)*scale);
+      if(center<inside.top+9||top>(inside.bottom-bounds.top)*scale-12)return;
+      previous=top;
+      if(linked){
+        const mid=(x+target)/2;
+        svg('path',{d:'M'+x+' '+y+' C'+mid+' '+y+' '+mid+' '+top+' '+target+' '+top},canvas);
+        svg('circle',{cx:x,cy:y,r:4},canvas);
+      }
+      svg('circle',{cx:target,cy:top,r:11},canvas);
+      svg('text',{x:target,y:top+4},canvas).textContent=letter(i);
+    });
+  });
+}
+function showExcerpts(){
+  $('clips').replaceChildren();
+  const data=Recall.recall(state,current().id,undefined,+$('context').value);
+  data.passages.forEach((p,i)=>{
+    const clip=node('div','excerpt'),head=node('div','row'),quote=node('blockquote');
+    const locate=tool('locate','select',t('locate'),()=>{
+      view='full';render();
+      const mark=document.querySelector('mark[data-offset="'+p.start+'"]');
+      const panel=$('reading');
+      panel.scrollTop+=mark.getBoundingClientRect().top-panel.getBoundingClientRect().top-42;
+      panel.focus({preventScroll:true});
+    });
+    locate.append(t('locate'));
+    const copy=tool('copy','copy',t('copy'),async()=>{
+      try{await navigator.clipboard.writeText(p.quote);tell('copied')}catch{tell('copyFail')}
+    });
+    copy.append(t('copy'));
+    head.append(node('b','letter',letter(i)),node('span','',p.start+' – '+p.end+' · UTF-16'),locate,copy);
+    let {before,after}=p;
+    // Trim only clipped English word fragments in the preview. Never change the quote.
+    if(before && before.length<p.start){
+      if(/[a-z]/i.test(state.source[p.start-before.length-1]))before=before.replace(/^[a-z]+\b\s*/i,'');
+      before='… '+before;
+    }
+    if(after && p.end+after.length<state.source.length){
+      if(/[a-z]/i.test(state.source[p.end+after.length]))after=after.replace(/\s*\b[a-z]+$/i,'');
+      after+=' …';
+    }
+    quote.append(before,node('mark','',p.quote),after);
+    clip.append(head,quote);$('clips').append(clip);
+  });
+}
+
+function begin(editing,add){
+  draft=editing?structuredClone(current()):{text:'',refs:[]};
+  $('summary').value=draft.text;
+  selection=null;view='full';tell(null);
+  if(add)link(add);else render();
+  $('editor').scrollTop=0;
+  $('summary').focus();
+}
+function link(r){
+  if(!draft){begin(false,r);return}
+  if(!supported(r))return tell('bounds');
+  if(draft.refs.length>=12)return tell('limit');
+  if(draft.refs.some(a=>a.start===r.start&&a.end===r.end)){
+    render();$('editError').textContent=t('duplicate');return;
+  }
+  draft.refs.push(r);selection=null;
+  tell(null);render();
+}
+function finish(message){
+  draft=selection=null;view='full';dirty=true;render(true);tell(message);
+  const btn=document.querySelector('.active .note');
+  if(btn)btn.focus();else $('new').focus();
+}
+function save(){
+  const notes=state.notes.slice();
+  const next=draft.id?active:notes.length;
+  const number=1+Math.max(0,...notes.map(n=>Number(n.id.slice(1))));
+  notes[next]={...draft,id:draft.id||'n'+number};
+  try{
+    if(!draft.text.trim()||!draft.refs.length)throw Error('invalid');
+    Recall.validate(state.source,notes);
+  }catch(e){$('editError').textContent=t(e.message in messages.en?e.message:'invalid');return}
+  active=next;state.notes=notes;finish('saved');
+}
+$('source').parentElement.addEventListener('mouseup',()=>{
+  const s=window.getSelection(),area=$('source');
+  selection=null;
+  if(s.rangeCount && !s.isCollapsed && area.contains(s.anchorNode)&&area.contains(s.focusNode)){
+    const r=s.getRangeAt(0),prefix=r.cloneRange();
+    prefix.selectNodeContents(area);prefix.setEnd(r.startContainer,r.startOffset);
+    const start=prefix.toString().length;
+    const item=ref(start,start+r.toString().length);
+    if(supported(item)){selection=item;tell(null)}else tell('bounds');
+  }
+  actions();
+});
+$('range').onclick=()=>{
+  $('posHint').textContent=t('posHint',state.source.length);
+  $('start').value=selection?.start??0;$('end').value=selection?.end??'';
+  $('posError').textContent='';
+  const input=$('passageText');
+  input.value=state.source;
+  input.setSelectionRange(0,0);
+  preview();$('position').showModal();input.focus();
+};
+$('passageText').onkeydown=e=>{
+  // Some desktop browsers route Ctrl+Home/End to the document in a read-only field.
+  if((e.ctrlKey||e.metaKey) && !e.shiftKey && ['Home','End'].includes(e.key)){
+    e.preventDefault();
+    const pos=e.key==='Home'?0:e.target.value.length;
+    e.target.setSelectionRange(pos,pos);
+    e.target.scrollTop=pos?e.target.scrollHeight:0;
+  }
+};
+$('passageText').onkeyup=$('passageText').onselect=()=>{
+  const input=$('passageText');
+  if(input.selectionStart===input.selectionEnd)return;
+  // A textarea collapses CRLF to LF. Map its offsets back into the untouched source.
+  let raw=0,visible=0;
+  while(visible<input.selectionEnd){
+    if(visible===input.selectionStart)$('start').value=raw;
+    raw+=state.source.startsWith('\r\n',raw)?2:1;
+    visible++;
+  }
+  $('end').value=raw;preview();
+};
+const rangeInput=()=>ref($('start').valueAsNumber,$('end').valueAsNumber);
+function preview(){
+  $('posError').textContent='';
+  const r=rangeInput();
+  $('posPreview').textContent=supported(r)?r.quote:'';
+}
+$('start').oninput=$('end').oninput=preview;
+$('take').onclick=()=>{
+  const r=rangeInput();
+  if(!supported(r)){$('posError').textContent=t('bounds');return}
+  $('position').close();link(r);
+};
+$('use').onclick=()=>link(selection);
+$('append').onclick=()=>begin(true,selection);
+$('new').onclick=()=>begin(false,selection);
+$('summary').oninput=()=>{
+  draft.text=$('summary').value;
+  $('counter').textContent=draft.text.length+' / 500';
+};
+$('save').onclick=save;
+$('cancel').onclick=()=>{
+  const changed=draft.id?JSON.stringify(draft)!==JSON.stringify(current()):draft.text||draft.refs.length;
+  if(changed&&!confirm(t('discard')))return;
+  draft=selection=null;render();$('new').focus();
+};
+$('remove').onclick=()=>{
+  if(!confirm(t('delete')))return;
+  state.notes.splice(active,1);active=Math.max(0,active-1);finish('deleted');
+};
+for(const name of ['full','excerpts'])$(name).onclick=()=>{
+  view=name;selection=null;render(true);
+  if(name==='excerpts')$('results').scrollTop=0;
+};
+$('context').onchange=showExcerpts;
+$('en').onclick=()=>change('en');
+$('zh').onclick=()=>change('zh-CN');
+$('sample').onclick=loadSample;
+$('help').onclick=()=>$('guide').showModal();
+for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close();
+$('open').onclick=()=>{
+  $('inputError').textContent='';
+  $('input').showModal();
+};
+async function accept(raw,format){
+  if(format==='json'){
+    let obj;
+    try{obj=JSON.parse(raw)}catch{throw Error('chat')}
+    if(obj && !Array.isArray(obj) && ('format' in Object(obj)||'digest' in Object(obj)||'notes' in Object(obj))){
+      const a=await Recall.verify(obj);
+      return replace(a.source,a.notes);
+    }
+  }
+  return replace(Recall.readText(raw,format),[]);
+}
+async function importData(file){
+  if(loading)return;
+  loading=true;
+  $('inputError').textContent=t('busy');
+  $('apply').disabled=true;
+  document.querySelector('.fileButton').disabled=true;
+  try{
+    let raw=$('raw').value,format=$('format').value;
+    if(file){
+      if(file.size>Recall.maxBytes)throw Error('size');
+      raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+      const ext=file.name.split('.').pop().toLowerCase();
+      format=['json','jsonl'].includes(ext)?ext:'text';
+    }
+    if(Recall.bytes(raw)>Recall.maxBytes)throw Error('size');
+    if(!$('input').open)return;
+    if(await accept(raw,format)){
+      $('input').close();$('raw').value='';$('format').value='text';
+    }
+    $('inputError').textContent='';
+  }catch(e){
+    const key=['source','chat','size','archive','mismatch','duplicate','limit'].includes(e.message)?e.message:'archive';
+    $('inputError').textContent=t(key);
+  }finally{
+    loading=false;$('file').value='';$('apply').disabled=false;
+    document.querySelector('.fileButton').disabled=false;
+  }
+}
+document.querySelector('.fileButton').onclick=()=>$('file').click();
+$('file').onchange=()=>{if($('file').files.length)importData($('file').files[0])};
+$('apply').onclick=()=>importData();
+$('export').onclick=()=>{$('outError').textContent='';$('output').showModal()};
+async function download(full){
+  try{
+    const data=full?JSON.stringify(await Recall.seal(state.source,state.notes)):Recall.share(state);
+    const type=full?'application/json':'text/plain';
+    const url=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}));
+    const a=node('a');
+    a.href=url;a.download='LXRecallFresco-'+(full?'private.json':'summary.txt');
+    a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    $('output').close();tell('done');
+    if(full)dirty=false;
+  }catch{$('outError').textContent=t('archive')}
+}
+$('private').onclick=()=>download(true);
+$('share').onclick=()=>download(false);
+for(const id of ['reading','shelf','editor'])$(id).addEventListener('scroll',queueWires);
+new ResizeObserver(queueWires).observe($('paper'));
+window.addEventListener('beforeunload',event=>{
+  if(dirty||draft){event.preventDefault();event.returnValue=true}
+});
+loadSample();
+</script>
+</body>
+</html>

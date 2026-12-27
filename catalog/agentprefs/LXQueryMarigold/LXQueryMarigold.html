@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXQueryMarigold</title>
+<style>*{box-sizing:border-box}
+:root{
+  --ink:#39291f;--muted:#746252;--orange:#97430d;--border:#e3d7c9;--rule:#e7dccc;
+  --page:#fffcf6;--accent:#ffb442;--green:#376542;--field:#fffcf8;
+  font:16px/1.5 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+  color:var(--ink);background:#f8efe3;caret-color:var(--orange);
+  scrollbar-color:#c8a783 transparent
+}
+body,h1,h2,p,ol,fieldset,legend{margin:0;padding:0}
+::selection{background:#ffda94;color:#442603}
+[hidden]{display:none!important}
+button,textarea,input{font:inherit;color:inherit}
+button,.upload{border:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;cursor:pointer;
+  min-height:38px;font-weight:600;font-size:.9rem;border-radius:8px;padding:7px 12px;line-height:1.35}
+button:hover,.upload:hover{background:#f4e4cf}
+button:disabled{opacity:.5;cursor:default;background:transparent}
+button:active:not(:disabled){transform:translateY(1px)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.upload:focus-within{outline:3px solid #8b4318;outline-offset:3px}
+.icon{width:19px;height:19px;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.75;fill:none;flex:none}
+header{background:var(--page);border-bottom:1px solid var(--border)}
+.bar,.brand,.tools,.langs,.line,.turn,.filter,.extras,.decision,footer,footer span,.quiet span,.actions,.upload span{display:flex;align-items:center}
+.bar,main{max-width:1280px;width:90%;margin:auto}
+.bar{min-height:82px;gap:clamp(18px,3vw,52px);padding:13px 0}
+.brand{font:bold 1.42rem Georgia,serif;letter-spacing:-.03em;gap:12px;white-space:nowrap}
+.brand svg,.brand span{width:42px;height:42px;display:block}
+.tools{margin-left:auto;gap:5px}
+#open,.primary,#export{color:#fffaf2;background:#4e3021}
+#open:hover,.primary:hover,#export:hover{background:#753e1d}
+#open{padding:10px 17px;margin-right:5px}
+.langs{border-radius:10px;background:#f5ecdf;padding:4px}
+.langs button{padding:6px 12px;min-height:32px;font-size:.84rem;color:#6e5948}
+.langs [aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #562a0f24;border-radius:7px}
+main{display:grid;grid-template-columns:minmax(270px,26%) minmax(0,1fr);gap:0 clamp(35px,4vw,62px);margin-top:clamp(24px,3.6vh,55px);padding-bottom:14px}
+aside,.page,.question>div:first-child,.paper,dialog{min-width:0;overflow-wrap:anywhere}
+aside{display:flex;flex-direction:column;padding:6px 0 0}
+.line,footer{justify-content:space-between;gap:12px}
+#tag,#counter{font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+#tag{background:#f9dfba;padding:4px 9px;border-radius:5px;font-size:.68rem}
+#version,#meta,.count{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+h1,h2{font-family:Georgia,"Times New Roman","Microsoft YaHei",serif;text-wrap:pretty;font-weight:normal;line-height:1.18;letter-spacing:-.023em}
+h1{font-size:1.98rem;margin:14px 0 17px}
+.count{font-weight:500}
+.track{height:6px;border-radius:5px;background:#e4d5c1;margin-top:9px}
+#meter{height:100%;border-radius:inherit;background:#b4601b}
+.filter{gap:21px;margin-top:21px;border-bottom:1px solid #d8c6b2}
+.filter button{border-radius:0;padding:7px 0 11px;color:var(--muted);border-bottom:2px solid transparent}
+.filter button[aria-pressed=true]{border-color:#a9571b;color:#78380f}
+#queue{margin:12px 0 18px;display:flex;flex-direction:column;gap:4px;max-height:465px;overflow:auto;padding:3px}
+#queue button{text-align:left;flex-shrink:0;padding:11px 14px;width:100%;min-height:67px;gap:15px;justify-content:flex-start;border-radius:9px}
+#queue button[aria-current]{background:#ffdfaa;box-shadow:inset 3px 0 #b95711}
+#queue button:focus-visible{outline-offset:-3px}
+.entry{min-width:0;display:grid;gap:3px}
+.entry b{min-width:0;font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+b{font-weight:600}
+small{display:block;color:var(--muted);font-weight:400;font-size:.84rem;line-height:1.45}
+.number{color:#8a532b;font:1.1rem Georgia,serif;font-variant-numeric:tabular-nums}
+.mark{margin-left:auto;display:flex;align-items:center;justify-content:center;width:20px;height:20px;flex:none;color:#866a4c}
+.mark.answered{background:var(--green);border-radius:50%;color:white}
+.answered svg{width:15px;stroke-width:2.6}
+.mark.draft,.mark.deferred{color:#8a3e07}
+#export{padding:13px 16px;width:100%;font-size:.98rem;margin-top:auto}
+.extras{justify-content:space-between;gap:6px;margin-top:8px;flex-wrap:wrap}
+.extras button{font-size:.85rem;padding:6px;color:#64442e}
+.paper{background:var(--page);border-radius:18px;box-shadow:0 2px 4px #5e380e0d,0 13px 28px #5e380e0b;display:flex;flex-direction:column}
+.page{padding:24px clamp(30px,3.6vw,58px) 0;flex:1}
+.turn{gap:8px}
+.turn button,button[data-icon=x]{border:1px solid var(--border);padding:0;width:36px;min-height:36px;border-radius:50%}
+.heading{margin-bottom:8px}
+.question{position:relative;display:flex;min-height:150px;align-items:center;gap:6px;margin-bottom:18px}
+.question>div:first-child{flex:1}
+#art{width:28%;flex:none;align-self:center}
+#art svg{display:block;width:100%;max-height:157px}
+#prompt{font-size:2.28rem;outline:none;white-space:pre-wrap}
+#context,dialog p,#guide li,#queue p{color:var(--muted);line-height:1.62;font-size:1rem}
+#context{margin-top:14px;white-space:pre-wrap;max-width:54ch}
+fieldset{border:0;min-width:0}
+legend{font-weight:600;font-size:.96rem;margin-bottom:12px}
+.option{border:1px solid #ded0bf;display:flex;align-items:center;gap:16px;cursor:pointer;border-radius:10px;
+ padding:12px 19px;background:#fffefa;min-height:56px;line-height:1.32;white-space:pre-wrap}
+.option+.option{margin-top:10px}
+.option small{margin-top:3px;font-size:.88rem}
+.option:hover{background:#fff7eb;border-color:#bf844b}
+.option:has(:checked){background:#fff3d9;border-color:#ac5e19;box-shadow:inset 0 0 0 1px #ac5e19}
+.option:has(#customRadio) b{font-weight:500}
+input[type=radio]{width:19px;height:19px;margin:0;accent-color:#9d4914;flex:none;cursor:pointer}
+.note{font-size:.88rem;color:var(--muted);min-height:48px;padding:6px 0}
+.note button{padding:4px 6px;font-size:.85rem;color:var(--orange);flex:none}
+.decision{background:#ffedce;gap:12px;padding:17px clamp(24px,3.6vw,58px);border-radius:0 0 18px 18px;flex-wrap:wrap}
+.quiet{margin-right:auto;font-size:.88rem;color:#765332}
+.quiet span,footer span,.upload span{gap:8px}
+#defer{min-height:46px;color:#6a431f}
+#defer:hover{background:#ffe0a6}
+#confirm{background:var(--accent);padding:13px 22px;color:#412405;font-size:.98rem}
+#confirm:hover{background:#ffa321}
+#confirm svg{stroke-width:2.3}
+footer{grid-column:2;font-size:.84rem;color:var(--muted);margin:16px 4px 0;overflow-wrap:anywhere}
+footer .icon{width:16px}
+#meta{font-size:.79rem}
+dialog{color:var(--ink);border:none;border-radius:18px;background:var(--page);width:min(560px,92vw);max-height:90vh;
+  box-shadow:0 16px 80px #2814033d;padding:30px;scrollbar-width:thin}
+dialog::backdrop{background:#36221066}
+dialog h2{font-size:1.84rem}
+dialog p,#guide ol{margin:17px 0}
+#guide ol{padding-left:21px}
+#guide li{margin-bottom:12px;color:var(--ink)}
+dialog label{display:block;font-size:.9rem;font-weight:600;margin:16px 0 6px}
+input:not([type=radio]),textarea{display:block;border:1px solid #ad947e;border-radius:8px;background:white;padding:11px 14px;
+ width:100%;margin-top:7px;font-size:1rem;font-weight:400}
+textarea{resize:vertical;min-height:70px}
+::placeholder{color:var(--muted)}
+#raw{font: .9rem/1.55 Consolas,monospace}
+.upload{position:relative;width:100%;display:flex;border:1px dashed #ad7743;padding:17px}
+#file{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.actions{gap:8px;justify-content:flex-end;margin-top:20px}
+.actions button{min-height:42px;padding:10px 16px}
+[role=alert]:not(:empty){color:#9e3613;font-size:.92rem;margin:10px 0 18px}
+#report{list-style:none}
+#report li{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--rule)}
+#report li>div{min-width:0}#report small{margin-top:3px;white-space:pre-wrap}
+#report li>span{background:#f9e6bf;color:#814009;font-weight:600;font-size:.82rem;padding:4px 10px;border-radius:6px;flex:none}
+#report li>.passed{background:#deeccc;color:#365d37}
+#report li>.conflict,#report li>.stale{background:#f8dbca;color:#943512}
+#replace{background:#953a16;color:white}
+.form{padding:4px 0 12px;margin:16px 0;border-block:1px solid var(--border)}
+.form button{color:var(--orange)}
+#add{background:#fee9c9}
+:lang(zh-CN) h1,:lang(zh-CN) h2{font-weight:600;letter-spacing:0}
+@media(max-width:1120px){
+ .bar,main{width:94%}.bar{gap:14px}.tools button{padding:8px}.brand{font-size:1.22rem}
+ main{gap:0 28px}.page{padding:25px 30px 0}#prompt{font-size:1.95rem}
+ .decision{padding:16px 25px;gap:6px}.quiet{font-size:.8rem}
+ #confirm{padding:12px 14px}#defer{padding:8px}
+}
+@media(max-width:940px){
+ .bar{flex-wrap:wrap}.tools{width:100%;order:3}.langs{margin-left:auto}
+ main{grid-template-columns:220px minmax(0,1fr);column-gap:18px}
+ .extras{justify-content:center}.page{padding:20px 22px 0}#art{width:24%}
+ .quiet{width:100%}.decision{justify-content:flex-end}#queue button{padding:10px 8px;gap:8px}
+ .filter{gap:10px}.filter button{font-size:.82rem}
+}
+@media(max-width:760px){
+ .bar{gap:10px}.brand{font-size:1.08rem;gap:6px}.brand svg,.brand span{width:32px;height:32px}
+ .tools{flex-wrap:wrap}.tools button,#open{font-size:.8rem;padding:7px;gap:4px;margin:0}
+ .langs button{padding:5px 8px}
+ main{display:flex;flex-direction:column;margin-top:14px}
+ aside{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px}
+ aside .line,.filter,.track,#queue{grid-column:1/-1}h1{font-size:1.55rem;margin:8px 0;grid-column:1}
+ #export{grid-column:2;grid-row:2;margin:auto;padding:10px;font-size:.88rem}
+ .filter{margin-top:8px}#queue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:6px 0;max-height:175px}
+ #queue button{width:100%;min-width:0;min-height:50px;padding:6px 8px}
+ .extras{grid-column:1/-1;margin:0 0 8px;justify-content:flex-start}
+ .question{min-height:136px}#prompt{font-size:1.7rem}
+ .option{padding:12px;gap:10px}.decision{padding:14px;gap:5px}
+ footer{flex-wrap:wrap}.note{flex-wrap:wrap}
+}
+@media(forced-colors:active){button,.option{border:1px solid ButtonText}button[aria-current],button[aria-pressed=true],.option:has(:checked){outline:2px solid Highlight}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="16" fill="#603724"/>
+<path fill="#ffb938" d="M32 29C4 15 32-9 36 15C54-5 63 25 47 25C73 29 50 56 39 40C47 60 16 60 26 40C10 56-6 26 17 25C0 14 24 0 26 19Z"/>
+<circle cx="32" cy="28" r="13" fill="#ffbc3e"/>
+<circle cx="32" cy="28" r="8" fill="#603724"/>
+<path fill="#fff1cb" d="M32 57C21 57 13 51 12 44C23 44 29 49 32 57M32 57Q40 42 53 44Q49 56 32 57"/>
+</svg>
+</span>LXQueryMarigold</div>
+    <div class="tools">
+      <button id="open" data-icon="folder" data-t="open"></button>
+      <button id="new" data-icon="plus" data-t="new"></button>
+      <button id="sample" data-icon="book" data-t="sample"></button>
+      <button id="help" data-icon="help" data-t="help"></button>
+    </div>
+    <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</header>
+<main>
+  <aside>
+    <div class="line"><span id="tag"></span><span id="version"></span></div>
+    <h1 id="title"></h1>
+    <div class="line count"><span id="progressText"></span><span id="pct"></span></div>
+    <div class="track"><div id="meter"></div></div>
+    <div class="filter"><button id="all" data-t="all"></button><button id="pending"></button></div>
+    <nav id="queue"></nav>
+    <button id="export" data-icon="download" data-t="export"></button>
+    <div class="extras"><button id="original" data-icon="paper" data-t="original"></button><button id="verify" data-icon="checklist" data-t="verify"></button></div>
+  </aside>
+  <section class="paper" aria-labelledby="prompt">
+    <div class="page">
+      <div class="line heading"><strong id="counter"></strong><div class="turn"><button id="prev" data-icon="left"></button><button id="next" data-icon="right"></button></div></div>
+      <div class="question">
+        <div><h2 id="prompt" tabindex="-1"></h2>
+        <p id="context"></p></div>
+        <div id="art" aria-hidden="true"><svg viewBox="0 0 232 186" xmlns="http://www.w3.org/2000/svg" fill="none">
+<defs>
+ <path id="petal" d="M-3 3Q-17-18-9-39C-6-45-3-44-1-42C5-48 10-41 10-36Q12-14 3 4Z"/>
+ <g id="bloom" stroke="#b45418" stroke-width=".8">
+ <g transform="rotate(0) scale(1 1)"><use href="#petal" fill="#ffcb61"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <g transform="rotate(24) scale(1 0.94)"><use href="#petal" fill="#ffdb82"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <g transform="rotate(48) scale(1 1.04)"><use href="#petal" fill="#ffbf4b"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <g transform="rotate(72) scale(1 1)"><use href="#petal" fill="#ffcb61"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <g transform="rotate(96) scale(1 0.94)"><use href="#petal" fill="#ffdb82"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <g transform="rotate(120) scale(1 1.04)"><use href="#petal" fill="#ffbf4b"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <g transform="rotate(144) scale(1 1)"><use href="#petal" fill="#ffcb61"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <g transform="rotate(168) scale(1 0.94)"><use href="#petal" fill="#ffdb82"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <g transform="rotate(192) scale(1 1.04)"><use href="#petal" fill="#ffbf4b"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <g transform="rotate(216) scale(1 1)"><use href="#petal" fill="#ffcb61"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <g transform="rotate(240) scale(1 0.94)"><use href="#petal" fill="#ffdb82"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <g transform="rotate(264) scale(1 1.04)"><use href="#petal" fill="#ffbf4b"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <g transform="rotate(288) scale(1 1)"><use href="#petal" fill="#ffcb61"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <g transform="rotate(312) scale(1 0.94)"><use href="#petal" fill="#ffdb82"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <g transform="rotate(336) scale(1 1.04)"><use href="#petal" fill="#ffbf4b"/><path d="M0-6Q-4-24-3-36M3-10L5-27" stroke="#dc8822"/></g>
+ <use href="#petal" transform="rotate(12) scale(.72 .66)" fill="#ffa826"/>
+ <use href="#petal" transform="rotate(45) scale(.72 .66)" fill="#ffb42d"/>
+ <use href="#petal" transform="rotate(78) scale(.72 .66)" fill="#ffa826"/>
+ <use href="#petal" transform="rotate(111) scale(.72 .66)" fill="#ffb42d"/>
+ <use href="#petal" transform="rotate(144) scale(.72 .66)" fill="#ffa826"/>
+ <use href="#petal" transform="rotate(177) scale(.72 .66)" fill="#ffb42d"/>
+ <use href="#petal" transform="rotate(210) scale(.72 .66)" fill="#ffa826"/>
+ <use href="#petal" transform="rotate(243) scale(.72 .66)" fill="#ffb42d"/>
+ <use href="#petal" transform="rotate(276) scale(.72 .66)" fill="#ffa826"/>
+ <use href="#petal" transform="rotate(309) scale(.72 .66)" fill="#ffb42d"/>
+ <use href="#petal" transform="rotate(342) scale(.72 .66)" fill="#ffa826"/>
+ <circle r="14" fill="#a64c14"/>
+ <circle transform="rotate(0)" cx="0.0" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(137.5)" cx="2.5" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(275)" cx="3.5" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(412.5)" cx="4.3" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(550)" cx="5.0" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(687.5)" cx="5.5" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(825)" cx="6.1" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(962.5)" cx="6.6" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(1100)" cx="7.0" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(1237.5)" cx="7.4" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(1375)" cx="7.8" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(1512.5)" cx="8.2" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(1650)" cx="8.6" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(1787.5)" cx="8.9" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(1925)" cx="9.3" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(2062.5)" cx="9.6" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(2200)" cx="9.9" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(2337.5)" cx="10.2" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(2475)" cx="10.5" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(2612.5)" cx="10.8" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(2750)" cx="11.1" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(2887.5)" cx="11.4" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(3025)" cx="11.6" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(3162.5)" cx="11.9" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(3300)" cx="12.1" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(3437.5)" cx="12.4" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(3575)" cx="12.6" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(3712.5)" cx="12.9" cy="0" r="1.6" fill="#ffce58" stroke="none"/><circle transform="rotate(3850)" cx="13.1" cy="0" r="1.6" fill="#ffce58" stroke="none"/>
+ </g>
+ <g id="leaf" stroke="#596041" stroke-width=".8" fill="#9fa26a"><path d="M0 0Q3-11 13-12L11-8Q17-13 22-12L19-9Q30-12 39-9Q34-4 27-2L28-5Q23 0 13 0L15-3Q7 1 0 0Z"/><path d="M0 0Q16-7 34-8"/></g>
+</defs>
+<ellipse cx="119" cy="91" rx="86" ry="83" fill="#fff1d5"/>
+<g stroke="#6d6d3d" stroke-width="2" stroke-linecap="round">
+<path d="M100 179Q123 118 108 51M107 158Q132 114 179 96M109 145Q106 117 57 110M104 167Q126 148 160 149"/>
+</g>
+<use href="#leaf" transform="translate(114 121) rotate(-49) scale(1.4 1.2)"/>
+<use href="#leaf" transform="translate(110 142) scale(-1.28 1) rotate(21)"/>
+<use href="#leaf" transform="translate(105 166) scale(-1.55 1.3) rotate(30)"/>
+<use href="#leaf" transform="translate(122 136) rotate(6) scale(1.36 1.1)"/>
+<use href="#leaf" transform="translate(132 152) rotate(22)"/>
+<use href="#leaf" transform="translate(151 111) rotate(-64)"/>
+<use href="#leaf" transform="translate(148 112) rotate(13)"/>
+<use href="#leaf" transform="translate(87 117) scale(-.82 .84) rotate(49)"/>
+<use href="#bloom" transform="translate(178 90) rotate(17) scale(.67 .58)"/>
+<use href="#bloom" transform="translate(55 106) rotate(-31) scale(.49 .42)"/>
+<use href="#bloom" transform="translate(105 56) rotate(-12) scale(1.15 1.06)"/>
+</svg>
+</div>
+      </div>
+      <fieldset><legend data-t="pick"></legend><div id="answers"></div></fieldset>
+      <div class="line note"><span id="notice" role="status"></span><button id="clearAnswer" data-icon="undo" data-t="clear"></button></div>
+      <div id="warning" role="alert"></div>
+    </div>
+    <div class="decision">
+      <div class="quiet"><span data-icon="pause" data-t="noTimer"></span></div>
+      <button id="defer" data-icon="later" data-t="defer"></button>
+      <button id="confirm" data-icon="tick"></button>
+    </div>
+  </section>
+  <footer><span data-icon="lock" data-t="privacy"></span><span id="meta"></span></footer>
+</main>
+<dialog id="reader" aria-labelledby="readTitle">
+  <div class="line"><h2 id="readTitle"></h2><button data-close data-icon="x"></button></div>
+  <div id="source">
+    <p id="tips"></p>
+    <label class="upload"><span data-icon="folder" data-t="choose"></span><input id="file" type="file" accept="application/json,.json"></label>
+    <label for="raw" data-t="paste"></label>
+    <textarea id="raw" rows="7" spellcheck="false"></textarea>
+    <div role="alert" id="problem"></div>
+    <div class="actions"><button data-close data-t="cancel"></button><button id="load" class="primary"></button></div>
+  </div>
+  <div id="result" hidden>
+    <p id="resultInfo"></p>
+    <ol id="report"></ol>
+    <div class="actions"><button data-close class="primary" data-t="done"></button></div>
+  </div>
+</dialog>
+<dialog id="protect" aria-labelledby="protectTitle">
+  <h2 id="protectTitle" data-t="protect"></h2><p id="protectText"></p>
+  <div class="actions"><button data-close data-t="back"></button><button id="replace" data-t="replace"></button></div>
+</dialog>
+<dialog id="builder" aria-labelledby="buildTitle">
+  <div class="line"><h2 id="buildTitle" data-t="new"></h2><button data-close data-icon="x"></button></div>
+  <label><span data-t="title"></span><input id="sheetTitle" maxlength="120"></label>
+  <div id="forms"></div>
+  <button id="add" data-icon="plus" data-t="add"></button><div role="alert" id="buildError"></div>
+  <div class="actions"><button data-close data-t="cancel"></button><button id="start" data-t="start" class="primary"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="helpTitle">
+  <div class="line"><h2 data-t="helpTitle" id="helpTitle"></h2><button data-close data-icon="x"></button></div>
+  <ol><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li><li data-t="step4"></li></ol>
+  <p data-t="limit"></p><div class="actions"><button class="primary" data-close data-t="done"></button></div>
+</dialog>
+<script>const messages={
+  "en": {
+    "open": "Open sheet",
+    "new": "New sheet",
+    "sample": "Load sample",
+    "help": "Help",
+    "all": "All questions",
+    "pending": "Pending",
+    "export": "Export reply",
+    "original": "Save original",
+    "verify": "Check reply",
+    "pick": "Choose an answer",
+    "clear": "Clear answer",
+    "noTimer": "No timer or default answer",
+    "defer": "Decide later",
+    "confirm": "Confirm answer",
+    "update": "Update answer",
+    "privacy": "Offline only. Export a reply to keep your progress.",
+    "choose": "Choose a JSON file",
+    "paste": "Or paste JSON",
+    "cancel": "Cancel",
+    "done": "Done",
+    "back": "Go back",
+    "protect": "Replace your work?",
+    "protectBody": "Your changes will be lost. Go back to confirm drafts and export your reply first.",
+    "replace": "Discard and replace",
+    "title": "Sheet title",
+    "add": "Add question",
+    "start": "Create sheet",
+    "helpTitle": "How to use the question sheet",
+    "step1": "Open a question sheet from your assistant, make a new one, or try the sample. Save the original separately for checking replies.",
+    "step2": "Choose or write an answer, then confirm it. Decide later leaves a question pending. You can return to change or clear a confirmed answer.",
+    "step3": "Export a reply before closing. Open the reply file to resume later. It includes the questions, confirmed answers and deferred items in plain text.",
+    "step4": "To check a reply, open the original first and choose Check reply. Your assistant can also use check_reply with that same original. Never rely on the reply alone to verify it.",
+    "limit": "Nothing is sent or executed. Matching text does not prove who answered or grant permission. This page cannot pause an assistant.",
+    "sampleTag": "Sample sheet",
+    "sheetTag": "Question sheet",
+    "replyTag": "Imported reply",
+    "progress": "{a} of {b} answered",
+    "position": "Question {a} of {b}",
+    "prev": "Previous question",
+    "next": "Next question",
+    "close": "Close",
+    "empty": "No pending questions. Export your reply when ready.",
+    "answered": "Answered",
+    "deferred": "Deferred",
+    "draft": "Draft",
+    "custom": "Write my own answer",
+    "placeholder": "Type your answer here",
+    "saved": "Confirmed. You can still change this answer.",
+    "disclaimer": "This imported answer has not been checked against an original.",
+    "draftInfo": "Confirm this draft or discard it before exporting.",
+    "discard": "Discard draft",
+    "deferredInfo": "Still pending. You can answer whenever you’re ready.",
+    "select": "Choose an option or write a non-empty answer first.",
+    "exportDraft": "Confirm or discard this draft before exporting.",
+    "downloaded": "Reply prepared. Keep the downloaded JSON to resume.",
+    "originalSaved": "Original prepared. Keep it separate from the reply.",
+    "finished": "All answers confirmed. Export your reply to keep them.",
+    "openInfo": "Open a question sheet or resume an exported reply. Opening a reply does not verify its origin.",
+    "verifyInfo": "Compare a reply with the current sheet. Make sure you opened the independently saved original first.",
+    "needOriginal": "Open the original sheet before checking a reply.",
+    "checkTitle": "Reply review",
+    "checked": "{a} of {b} answers match. This check does not verify identity or grant permission.",
+    "passed": "Passed",
+    "conflict": "Conflict",
+    "stale": "Stale",
+    "sheet": "Different sheet ID",
+    "missing": "Missing question",
+    "unknown": "Unknown ID",
+    "duplicate": "Duplicate ID, option or JSON key. Remove the duplicate.",
+    "question": "Invalid question",
+    "version": "Version changed",
+    "content": "Question or options changed",
+    "answer": "Invalid answer or ID. Check the original options.",
+    "unanswered": "No answer recorded",
+    "json": "Invalid JSON. Paste one complete sheet or reply object.",
+    "format": "Check the required fields and remove extra fields. Use a sheet or reply from this tool.",
+    "id": "Use 1–64 letters or digits for IDs and versions. Dots, hyphens and underscores are allowed after the first character.",
+    "text": "Check for empty, too long or unsupported text.",
+    "size": "Too large or deeply nested. Split the sheet into smaller sets.",
+    "count": "Use 1–30 questions and at most one answer per question.",
+    "options": "Use up to eight options per question, each up to 200 characters.",
+    "loading": "Reading file…",
+    "readFail": "Cannot read this file. Try another UTF-8 JSON file.",
+    "ask": "Question",
+    "context": "Context (optional)",
+    "variants": "Options, one per line (leave blank for free text)",
+    "remove": "Remove question",
+    "fill": "Give the sheet a title and fill in every question.",
+    "replyBlocked": "Please open a separate original before checking replies.",
+    "createInfo": "Sheet created. Save the original before sharing.",
+    "sampleTitle": "Spring field guide",
+    "t0": "Primary audience",
+    "t1": "Geographic scope",
+    "t2": "Plant selection",
+    "t3": "Illustration style",
+    "t4": "Publication format",
+    "q0": "Who is the field guide for?",
+    "q1": "Which area should we cover?",
+    "q2": "Which wildflowers should we include?",
+    "q3": "How should we illustrate each species?",
+    "q4": "How will people read the guide?",
+    "c0": "The audience will shape the language, the level of detail and how we explain plant identification.",
+    "c1": "A smaller area leaves room for more detail about each habitat.",
+    "c2": "The pocket edition has space for twelve plants. Choose how to narrow the list.",
+    "c3": "Use a consistent style so readers can compare leaves and petals across entries.",
+    "c4": "The format determines page size, margins and image resolution.",
+    "o00": "First-time visitors",
+    "o01": "Amateur naturalists",
+    "o02": "Field researchers",
+    "o10": "The meadow trail",
+    "o11": "All park trails",
+    "o12": "The entire valley",
+    "o20": "Most frequently seen",
+    "o21": "A range of habitats",
+    "o22": "Early spring blooms",
+    "o30": "Botanical drawings",
+    "o31": "Watercolor plates",
+    "o32": "Field photographs",
+    "o40": "Folded trail map",
+    "o41": "Pocket booklet",
+    "o42": "Printable PDF",
+    "d0": "Plain language and easy visual cues",
+    "d1": "Common names with identification tips",
+    "d2": "Scientific names and detailed descriptions",
+    "lose": "Remove this answer?",
+    "loseInfo": "This will remove the current answer or draft and leave the question pending.",
+    "discardInfo": "Your previous answer will be kept, if there is one. The current edit will be lost.",
+    "loseDraft": "Discard this draft?"
+  },
+  "zh-CN": {
+    "open": "打开问题单",
+    "new": "新建问题单",
+    "sample": "载入示例",
+    "help": "帮助",
+    "all": "全部问题",
+    "pending": "待答",
+    "export": "导出回复",
+    "original": "保存原单",
+    "verify": "核对回复",
+    "pick": "选择答案",
+    "clear": "撤回答案",
+    "noTimer": "不限时，不预选答案",
+    "defer": "暂缓回答",
+    "confirm": "确认答案",
+    "update": "确认改答",
+    "privacy": "仅在本页处理。请导出回复以保留进度。",
+    "choose": "选择 JSON 文件",
+    "paste": "或粘贴 JSON",
+    "cancel": "取消",
+    "done": "完成",
+    "back": "返回",
+    "protect": "替换当前内容？",
+    "protectBody": "当前更改会丢失。可先返回确认草稿并导出回复。",
+    "replace": "放弃更改并替换",
+    "title": "问题单标题",
+    "add": "添加问题",
+    "start": "创建问题单",
+    "helpTitle": "问题单使用方法",
+    "step1": "打开助手给出的问题单，或自行新建、试用示例。请单独保存原单，用来核对回复。",
+    "step2": "选择或自填后点击确认。暂缓的题目仍然待答。可随时返回改答或撤回。",
+    "step3": "关闭前请导出回复。下次打开回复文件即可续答。文件以明文包含问题、已确认答案和暂缓标记。",
+    "step4": "先打开原单，再点“核对回复”。助手也可用同一原单调用 check_reply。单凭回复文件无法验证其内容。",
+    "limit": "不会发送数据或执行决定。内容一致无法证明答题人身份，也不构成授权。本页不能暂停助手。",
+    "sampleTag": "示例问题单",
+    "sheetTag": "问题单",
+    "replyTag": "已导入回复",
+    "progress": "{a} / {b} 已答",
+    "position": "第 {a} 题，共 {b} 题",
+    "prev": "上一题",
+    "next": "下一题",
+    "close": "关闭",
+    "empty": "已全部回答，可导出回复。",
+    "answered": "已答",
+    "deferred": "已暂缓",
+    "draft": "草稿",
+    "custom": "自填答案",
+    "placeholder": "请在此输入答案",
+    "saved": "已确认。仍可改答。",
+    "disclaimer": "导入的答案尚未与原单核对。",
+    "draftInfo": "导出前请确认或放弃草稿。",
+    "discard": "放弃草稿",
+    "deferredInfo": "仍为待答，可随时回来回答。",
+    "select": "请先选择一项或填写非空答案。",
+    "exportDraft": "请先确认或放弃此草稿，然后再导出。",
+    "downloaded": "回复已生成。请保留下载的 JSON 以便续答。",
+    "originalSaved": "原单已生成。请与回复分开保存。",
+    "finished": "已全部确认。请导出回复以保存。",
+    "openInfo": "打开问题单，或导入已导出的回复继续作答。打开回复不会验证其来源。",
+    "verifyInfo": "把回复与当前问题单比较。请确保当前打开的是独立保存的原单。",
+    "needOriginal": "请先打开原单，再核对回复。",
+    "checkTitle": "回复核对结果",
+    "checked": "{a} / {b} 项回答核对通过。核对不验证身份，也不授予权限。",
+    "passed": "通过",
+    "conflict": "冲突",
+    "stale": "过期",
+    "sheet": "问题单标识不同",
+    "missing": "缺少原题",
+    "unknown": "未知题号",
+    "duplicate": "题号、选项或 JSON 键重复，请去掉重复项。",
+    "question": "题目格式无效",
+    "version": "版本已变更",
+    "content": "问题内容或选项已变更",
+    "answer": "答案或题号无效，请核对原选项。",
+    "unanswered": "尚未作答",
+    "json": "JSON 无效，请粘贴完整的问题单或回复对象。",
+    "format": "请检查必填字段并删除多余字段，使用本工具的问题单或回复。",
+    "id": "标识和版本用 1 至 64 位英文字母或数字，首位之后可用点、短横线、下划线。",
+    "text": "请检查空白、超长文本或不支持的字符。",
+    "size": "文件过大或嵌套过深，请拆成几份问题单。",
+    "count": "每单限 1 至 30 题，每题最多一个答案。",
+    "options": "每题最多 8 个选项，每项不超过 200 个字符。",
+    "loading": "正在读取文件…",
+    "readFail": "读取失败，请改用其他 UTF-8 JSON 文件。",
+    "ask": "问题",
+    "context": "背景（可选）",
+    "variants": "选项，每行一个（留空为自填题）",
+    "remove": "移除问题",
+    "fill": "请填写标题和每道问题。",
+    "replyBlocked": "请先打开单独保存的原单，才能核对回复。",
+    "createInfo": "已创建问题单。分享前请保存原单。",
+    "sampleTitle": "春日野花图鉴",
+    "t0": "主要读者",
+    "t1": "地理范围",
+    "t2": "植物选择",
+    "t3": "插图风格",
+    "t4": "出版形式",
+    "q0": "这本图鉴主要写给谁？",
+    "q1": "图鉴要覆盖哪些区域？",
+    "q2": "图鉴要收录哪些野花？",
+    "q3": "每种植物采用哪种插图？",
+    "q4": "读者会怎样使用图鉴？",
+    "c0": "读者群体会影响行文用语、内容深度，以及植物鉴别特征的讲解方式。",
+    "c1": "范围越小，就能越详细地介绍各类生境。",
+    "c2": "便携版可收录十二种植物，请确定筛选标准。",
+    "c3": "统一风格有助于读者对照不同植物的花瓣和叶片。",
+    "c4": "出版形式会影响页面尺寸、页边距和图像分辨率。",
+    "o00": "初次到访的游客",
+    "o01": "自然观察爱好者",
+    "o02": "野外研究人员",
+    "o10": "草甸小径",
+    "o11": "园内全部步道",
+    "o12": "整个山谷",
+    "o20": "最常见的种类",
+    "o21": "覆盖多类生境",
+    "o22": "早春开花的种类",
+    "o30": "植物学线描",
+    "o31": "水彩图版",
+    "o32": "野外照片",
+    "o40": "折页步道地图",
+    "o41": "口袋小册子",
+    "o42": "可打印的 PDF",
+    "d0": "通俗易懂，突出外观特征",
+    "d1": "介绍常用名和辨认技巧",
+    "d2": "使用学名，详细描述形态",
+    "lose": "移除当前回答？",
+    "loseInfo": "此操作会移除当前答案或草稿，问题将保持待答。",
+    "discardInfo": "将放弃当前编辑。如有先前确认的答案，将保留该答案。",
+    "loseDraft": "放弃这份草稿？"
+  }
+}
+;</script>
+<script>'use strict';
+// Pure operations shared by the single-file notebook and the stdio service.
+const Marigold = (() => {
+  function need(ok, code='format'){ if(!ok) throw new Error(code); }
+  const object = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  function fields(v, required, optional=[]){
+    need(object(v) && required.every(k=>Object.hasOwn(v,k)) &&
+      Object.keys(v).every(k=>required.includes(k)||optional.includes(k)));
+  }
+  const id = s => need(typeof s==='string' && /^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$/.test(s),'id');
+  function text(s,limit,allowEmpty=false){
+    need(typeof s==='string' && s.length<=limit && (allowEmpty || /[^\p{Z}\p{C}]/u.test(s))
+      && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069\p{Cs}]/u.test(s),'text');
+  }
+  // Native parsing checks JSON grammar. Reject duplicate keys before accepting
+  // the resulting object, including keys that use different escape sequences.
+  function parse(raw){
+    need(typeof raw==='string' && raw.length<=2097152,'size');
+    let value;
+    try { value=JSON.parse(raw); } catch { throw new Error('json'); }
+    const stack=[];
+    for(const token of raw.matchAll(/"(?:[^"\\]|\\.)*"|[{}\[\]]/g)){
+      const s=token[0];
+      if(s[0]==='"'){
+        const decoded=JSON.parse(s);
+        need(!/\p{Cs}/u.test(decoded),'text');
+        let i=token.index+s.length;
+        while(/\s/.test(raw[i]||'')) i++;
+        if(raw[i]===':'){
+          const keys=stack.at(-1);
+          need(!keys.has(decoded),'duplicate');
+          keys.add(decoded);
+        }
+      } else if(s==='{'||s==='['){
+        need(stack.length<24,'size');
+        stack.push(new Set());
+      } else stack.pop();
+    }
+    return value;
+  }
+  function header(s){
+    fields(s,['id','version','title','questions']);
+    id(s.id);id(s.version);text(s.title,120);
+    need(Array.isArray(s.questions) && s.questions.length>=1 && s.questions.length<=30,'count');
+  }
+  function question(q){
+    fields(q,['id','version','prompt','options'],['context','topic']);
+    id(q.id);id(q.version);text(q.prompt,500);
+    if('context' in q) text(q.context,1200,true);
+    if('topic' in q) text(q.topic,80);
+    need(Array.isArray(q.options) && q.options.length<=8,'options');
+    const labels = new Set();
+    for(const label of q.options){
+      text(label,200);
+      const key=label.normalize('NFKC').replace(/\p{Cf}/gu,'').trim().replace(/\s+/gu,' ').toLowerCase();
+      need(!labels.has(key),'duplicate');
+      labels.add(key);
+    }
+  }
+  function create(sheet){
+    header(sheet);
+    const ids=new Set();
+    for(const q of sheet.questions){
+      question(q);
+      need(!ids.has(q.id),'duplicate'); ids.add(q.id);
+    }
+    need(JSON.stringify(sheet).length<=48000,'size');
+    return sheet;
+  }
+  function answer(q,a){
+    fields(a,['id'],['choice','custom','deferred']);
+    need(q.id===a.id && Object.keys(a).length===2,'answer');
+    if('choice' in a) need(q.options.includes(a.choice),'answer');
+    else if('custom' in a) text(a.custom,1200);
+    else need(a.deferred===true,'answer');
+  }
+  function unpack(reply){
+    fields(reply,['sheet','answers']);
+    header(reply.sheet);
+    need(Array.isArray(reply.answers) && reply.answers.length<=60,'count');
+    for(const a of [...reply.sheet.questions,...reply.answers]){
+      need(object(a));id(a.id);
+    }
+  }
+  function resume(reply){
+    unpack(reply);create(reply.sheet);
+    const unseen=new Map(reply.sheet.questions.map(q=>[q.id,q]));
+    for(const a of reply.answers){
+      need(unseen.has(a.id),'answer');
+      answer(unseen.get(a.id),a);unseen.delete(a.id);
+    }
+    return reply;
+  }
+  function inspect(original,snapshot,q,answers){
+    const matches=snapshot.questions.filter(x=>x.id===q.id);
+    const bad=reason=>({id:q.id,status:'conflict',reason});
+    if(original.id!==snapshot.id) return bad('sheet');
+    if(matches.length!==1 || answers.length>1) return bad(matches.length?'duplicate':'missing');
+    const old=matches[0], a=answers[0];
+    try { question(old); } catch {return bad('question');}
+    if(original.version!==snapshot.version || old.version!==q.version)
+      return {id:q.id,status:'stale',reason:'version'};
+    if(original.title!==snapshot.title || q.prompt!==old.prompt || q.topic!==old.topic ||
+       q.context!==old.context || JSON.stringify(q.options)!==JSON.stringify(old.options))
+      return bad('content');
+    if(!a) return {id:q.id,status:'pending',reason:'unanswered'};
+    try { answer(q,a); } catch {return bad('answer');}
+    if(a.deferred) return {id:q.id,status:'pending',reason:'deferred'};
+    return {id:q.id,status:'passed',answer:a};
+  }
+  function check(original,reply){
+    create(original);unpack(reply);
+    const items=original.questions.map(q=>inspect(original,reply.sheet,q,reply.answers.filter(a=>a.id===q.id)));
+    const known=new Set(items.map(i=>i.id));
+    for(const {id} of [...reply.sheet.questions,...reply.answers]){
+      if(!known.has(id)){items.push({id,status:'conflict',reason:'unknown'});known.add(id);}
+    }
+    return {items};
+  }
+  return {create,check,resume,parse,fields};
+})();
+if(typeof module!=='undefined') module.exports=Marigold;
+</script>
+<script>'use strict';
+const $=selector=>document.querySelector(selector);
+const el=(tag,txt,cls)=>{
+  const item=document.createElement(tag);
+  if(txt!==undefined)item.textContent=txt;
+  if(cls)item.className=cls;
+  return item;
+};
+const paths={
+  folder:'M3 7V5h6l2 2h10v12H3ZM3 11h18',
+  plus:'M12 5v14M5 12h14',
+  book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1Zm0 0v14',
+  help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 5 2.2Q12 12 12 14M12 17h.01',
+  left:'M14 6l-6 6 6 6',right:'M10 6l6 6-6 6',x:'M6 6l12 12M18 6L6 18',
+  paper:'M5 3h9l5 5v13H5ZM13 3v6h6M9 13h6M9 17h4',
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  checklist:'M9 5H5v16h14V5h-4M9 3h6v4H9Zm-1 11 3 3 5-6',
+  later:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2',
+  tick:'M4 12l5 5L20 6',undo:'M9 4 4 9l5 5M4 9h10a5 5 0 1 1 0 10h-4',
+  pause:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M10 9v6M14 9v6',
+  lock:'M5 10h14v11H5Zm3 0V7a4 4 0 1 1 8 0v3M12 14v3',
+  draft:'m4 16 12-12 4 4L8 20H4ZM13 7l4 4',
+  pending:'M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0'
+};
+function icon(key){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+  svg.classList.add('icon');
+  const p=document.createElementNS(svg.namespaceURI,'path');
+  p.setAttribute('d',paths[key]);svg.append(p);return svg;
+}
+const pref='LXQueryMarigold.lang';
+let lang='en';
+try{if(localStorage.getItem(pref)==='zh-CN')lang='zh-CN';}catch{}
+const tr=(k,a,b)=>messages[lang][k].replace('{a}',a).replace('{b}',b);
+function label(node,text){
+  node.replaceChildren();
+  if(node.dataset.icon)node.append(icon(node.dataset.icon));
+  if(text)node.append(document.createTextNode(text));
+}
+function translate(){
+  document.documentElement.lang=lang;
+  document.title='LXQueryMarigold · '+tr('sheetTag');
+  document.querySelectorAll('[data-t],[data-icon]').forEach(n=>label(n,n.dataset.t?tr(n.dataset.t):''));
+  for(const n of document.querySelectorAll('[data-close]:not([data-t]),#prev,#next')){
+    n.setAttribute('aria-label',tr(n.id||'close'));n.title=tr(n.id||'close');
+  }
+  $('#en').setAttribute('aria-pressed',lang==='en');
+  $('#zh').setAttribute('aria-pressed',lang==='zh-CN');
+}
+function language(value){
+  lang=value;
+  try{localStorage.setItem(pref,lang);}catch{}
+  translate();render();
+}
+$('#en').onclick=()=>language('en');$('#zh').onclick=()=>language('zh-CN');
+const sample={
+  id:'spring-guide',version:'1',title:messages.en.sampleTitle,
+  questions:Array.from({length:5},(_,i)=>({
+    id:'Q'+(i+1),version:'1',topic:messages.en['t'+i],prompt:messages.en['q'+i],
+    context:messages.en['c'+i],options:[0,1,2].map(j=>messages.en['o'+i+j])
+  }))
+};
+let sheet=sample,kind='sampleTag',index=0,filter=false,dirty=false,unsavedOriginal=false;
+let saved=new Map(),drafts=new Map(),notice='',warning='';
+const questions=()=>sheet.questions;
+const current=()=>questions()[index];
+const isSample=()=>kind==='sampleTag';
+const confirmed=q=>saved.has(q.id)&&!saved.get(q.id).deferred;
+const topic=(q,i)=>isSample()?tr('t'+i):q.topic||q.prompt;
+const status=q=>drafts.has(q.id)?'draft':confirmed(q)?'answered':saved.has(q.id)?'deferred':'pending';
+const state=()=>drafts.get(current().id)||saved.get(current().id);
+const num=n=>String(n).padStart(2,'0');
+function queue(){
+  const done=questions().filter(confirmed).length, total=questions().length;
+  $('#title').textContent=isSample()?tr('sampleTitle'):sheet.title;
+  $('#tag').textContent=tr(kind);$('#version').textContent='v'+sheet.version;
+  $('#progressText').textContent=tr('progress',done,total);
+  $('#pct').textContent=Math.round(done/total*100)+'%';
+  $('#meter').style.width=done/total*100+'%';
+  $('#all').setAttribute('aria-pressed',!filter);$('#pending').setAttribute('aria-pressed',filter);
+  $('#pending').textContent=tr('pending')+' ('+(total-done)+')';
+  const nav=$('#queue');nav.setAttribute('aria-label',tr('all'));nav.replaceChildren();
+  questions().forEach((q,i)=>{
+    if(filter && confirmed(q) && !drafts.has(q.id))return;
+    const btn=el('button'),s=status(q);
+    if(i===index)btn.setAttribute('aria-current','step');
+    const info=el('span',undefined,'entry');
+    info.append(el('b',topic(q,i)),el('small',tr(s)));
+    const mark=el('span',undefined,'mark '+s);
+    mark.append(icon({draft:'draft',answered:'tick',deferred:'later',pending:'pending'}[s]));
+    btn.title=topic(q,i);
+    btn.append(el('span',num(i+1),'number'),info,mark);btn.onclick=()=>go(i);
+    nav.append(btn);
+  });
+  if(!nav.childElementCount)nav.append(el('p',tr('empty')));
+  $('#verify').disabled=kind==='replyTag';
+  $('#original').disabled=kind==='replyTag';
+  $('#original').title=kind==='replyTag'?tr('needOriginal'):tr('original');
+  $('#verify').title=kind==='replyTag'?tr('needOriginal'):tr('verifyInfo');
+}
+function feedback(){
+  const q=current(),draft=drafts.has(q.id);
+  const fallback=draft?'draftInfo':confirmed(q)?(kind==='replyTag'?'disclaimer':'saved'):saved.has(q.id)?'deferredInfo':'';
+  $('#notice').textContent=(notice||fallback)?tr(notice||fallback):'';
+  $('#warning').textContent=warning?tr(warning):'';
+  $('#clearAnswer').hidden=!draft&&!saved.has(q.id);
+  label($('#clearAnswer'),tr(draft?'discard':'clear'));
+  label($('#confirm'),tr(confirmed(q)?'update':'confirm'));
+}
+function edit(value){
+  const q=current();
+  drafts.set(q.id,{id:q.id,...value});notice='';warning='';
+  queue();feedback();
+}
+function render(){
+  queue();
+  const q=current(),chosen=state(),area=$('#answers');
+  $('#counter').textContent=tr('position',num(index+1),num(questions().length));
+  $('#prompt').textContent=isSample()?tr('q'+index):q.prompt;
+  $('#context').textContent=isSample()?tr('c'+index):q.context||'';
+  $('#meta').textContent=sheet.id+'  /  '+q.id+'  ·  v'+q.version;
+  $('#prev').disabled=index===0;$('#next').disabled=index===questions().length-1;
+  area.replaceChildren();
+  const custom=el('textarea');
+  custom.id='custom';custom.rows=2;custom.maxLength=1200;custom.placeholder=tr('placeholder');
+  custom.setAttribute('aria-label',tr('custom'));custom.value=chosen?.custom??'';
+  custom.hidden=!!q.options.length && chosen?.custom===undefined;
+  custom.oninput=()=>edit({custom:custom.value});
+  function option(text,checked,onchange,detail){
+    const row=el('label',undefined,'option'),radio=el('input');
+    radio.type='radio';radio.name='answer';radio.checked=checked;
+    radio.onchange=onchange;
+    const words=el('span'); words.append(el('b',text));
+    if(detail)words.append(el('small',detail));
+    row.append(radio,words);area.append(row);return radio;
+  }
+  q.options.forEach((value,i)=>option(isSample()?tr('o'+index+i):value,chosen?.choice===value,()=>{
+    custom.hidden=true;edit({choice:value});
+  },isSample()&&index===0?tr('d'+i):''));
+  if(q.options.length){
+    const customRadio=option(tr('custom'),chosen?.custom!==undefined,()=>{
+      custom.hidden=false;edit({custom:custom.value});custom.focus();
+    });
+    customRadio.id='customRadio';
+  }
+  area.append(custom);feedback();
+}
+function go(i,message='',error=''){
+  index=i;notice=message;warning=error;
+  if(filter&&confirmed(current())&&!drafts.has(current().id))filter=false;
+  render();
+  $('#prompt').focus({preventScroll:true});
+  const bounds=$('.paper').getBoundingClientRect();
+  if(bounds.top<0 || bounds.top>innerHeight*.5)$('.paper').scrollIntoView({block:'start'});
+}
+$('#prev').onclick=()=>go(index-1);$('#next').onclick=()=>go(index+1);
+$('#all').onclick=()=>{filter=false;queue();};
+$('#pending').onclick=()=>{
+  filter=true;
+  const i=questions().findIndex(q=>!confirmed(q));
+  if(confirmed(current())&&i>=0)go(i);else queue();
+};
+function record(a){
+  saved.set(a.id,a);drafts.delete(a.id);dirty=true;
+  const next=questions().findIndex((q,i)=>i>index&&!saved.has(q.id)&&!drafts.has(q.id));
+  const first=questions().findIndex(q=>!saved.has(q.id)&&!drafts.has(q.id));
+  const target=next>=0?next:first>=0?first:index;
+  if(questions().every(confirmed)){filter=false;go(index,'finished');}
+  else go(target);
+}
+$('#confirm').onclick=()=>{
+  const q=current(),a=state();
+  try{
+    if(!a||a.deferred)throw Error();
+    Marigold.resume({sheet,answers:[a]});
+  }catch{warning='select';feedback();return;}
+  record(a);
+};
+function protect(title,description,action,fn){
+  $('#protectTitle').textContent=tr(title);
+  $('#protectText').textContent=tr(description);
+  $('#replace').textContent=tr(action);
+  $('#replace').onclick=()=>{$('#protect').close();fn();};
+  $('#protect').showModal();
+}
+$('#defer').onclick=()=>{
+  const later=()=>record({id:current().id,deferred:true});
+  if(drafts.has(current().id)||confirmed(current()))protect('lose','loseInfo','defer',later);
+  else later();
+};
+$('#clearAnswer').onclick=()=>{
+  if(drafts.has(current().id)){
+    protect('loseDraft','discardInfo','discard',()=>{drafts.delete(current().id);go(index);});
+  }else protect('lose','loseInfo','clear',()=>{saved.delete(current().id);dirty=true;go(index);});
+};
+function reply(){
+  return Marigold.resume({sheet,answers:questions().filter(q=>saved.has(q.id)).map(q=>saved.get(q.id))});
+}
+function download(data,type){
+  const a=el('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+  a.download='LXQueryMarigold-'+type+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+  warning='';notice=type==='reply'?'downloaded':'originalSaved';feedback();
+}
+$('#export').onclick=()=>{
+  if(drafts.size)return go(questions().findIndex(q=>drafts.has(q.id)),'','exportDraft');
+  download(reply(),'reply');dirty=false;unsavedOriginal=false;
+};
+$('#original').onclick=()=>{download(sheet,'sheet');unsavedOriginal=false;};
+const unsaved=()=>dirty||unsavedOriginal||drafts.size;
+window.addEventListener('beforeunload',e=>{if(unsaved()){e.preventDefault();e.returnValue=true;}});
+
+function openSheet(data,type){
+  const apply=()=>{
+    document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+    kind=type;sheet=data.sheet;saved=new Map(data.answers.map(a=>[a.id,a]));
+    drafts=new Map();filter=false;dirty=false;unsavedOriginal=type==='created';
+    if(unsavedOriginal)kind='sheetTag';
+    const i=questions().findIndex(q=>!confirmed(q));
+    go(Math.max(i,0),unsavedOriginal?'createInfo':type==='replyTag'?'disclaimer':'');
+  };
+  if(unsaved())protect('protect','protectBody','replace',apply);
+  else apply();
+}
+$('#sample').onclick=()=>openSheet({sheet:sample,answers:[]},'sampleTag');
+$('#help').onclick=()=>$('#guide').showModal();
+document.querySelectorAll('[data-close]').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close());
+let verifying=false,fileRequest=0;
+function reader(check){
+  verifying=check;
+  $('#readTitle').textContent=tr(check?'verify':'open');
+  $('#tips').textContent=tr(check?'verifyInfo':'openInfo');
+  $('#load').textContent=tr(check?'verify':'open');$('#load').disabled=false;
+  $('#problem').textContent='';$('#raw').value='';$('#file').value='';
+  $('#source').hidden=false;$('#result').hidden=true;
+  $('#reader').showModal();
+}
+$('#reader').onclose=()=>{fileRequest++;};
+$('#open').onclick=()=>reader(false);$('#verify').onclick=()=>reader(true);
+$('#file').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  const ticket=++fileRequest;
+  $('#raw').value='';
+  $('#problem').textContent=tr('loading');$('#load').disabled=true;
+  try{
+    if(file.size>1048576)throw Error('size');
+    const bytes=await file.arrayBuffer();
+    if(ticket!==fileRequest)return;
+    $('#raw').value=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+    $('#problem').textContent='';
+  }catch(err){
+    if(ticket===fileRequest)$('#problem').textContent=tr(err.message==='size'?'size':'readFail');
+  }finally{if(ticket===fileRequest)$('#load').disabled=false;}
+};
+function report(data){
+  const {items}=Marigold.check(sheet,data),list=$('#report');list.replaceChildren();
+  $('#readTitle').textContent=tr('checkTitle');
+  $('#resultInfo').textContent=tr('checked',items.filter(x=>x.status==='passed').length,items.length);
+  items.forEach(item=>{
+    const row=el('li'),info=el('div'),i=questions().findIndex(q=>q.id===item.id);
+    info.append(el('b',i<0?item.id:topic(questions()[i],i)));
+    info.append(el('small',item.answer?.choice??item.answer?.custom??tr(item.reason)));
+    row.append(info,el('span',tr(item.status),item.status));list.append(row);
+  });
+  $('#source').hidden=true;$('#result').hidden=false;$('#result button').focus();
+}
+const errorText=e=>tr(Object.hasOwn(messages.en,e.message)?e.message:'format');
+$('#load').onclick=()=>{
+  try{
+    const raw=$('#raw').value;
+    if(raw.length>1048576)throw Error('size');
+    const data=Marigold.parse(raw);
+    if(verifying)return report(data);
+    if(data&&Object.hasOwn(data,'answers'))openSheet(Marigold.resume(data),'replyTag');
+    else openSheet({sheet:Marigold.create(data),answers:[]},'sheetTag');
+  }catch(err){$('#problem').textContent=errorText(err);}
+};
+function addQuestion(){
+  const box=el('div',undefined,'form');
+  for(const [key,len] of [['ask',500],['context',1200],['variants',1608]]){
+    const label=el('label',tr(key)),input=el(key==='variants'?'textarea':'input',undefined,key);
+    input.maxLength=len;label.append(input);box.append(label);
+  }
+  const remove=el('button',tr('remove'));
+  remove.onclick=()=>{box.remove();formState();};
+  box.append(remove);$('#forms').append(box);formState();
+  box.querySelector('input').focus();
+}
+function formState(){
+  const forms=document.querySelectorAll('.form');
+  forms.forEach(box=>box.querySelector('button').hidden=forms.length===1);
+  $('#add').disabled=forms.length>=30;
+}
+$('#new').onclick=()=>{
+  $('#sheetTitle').value='';$('#forms').replaceChildren();$('#buildError').textContent='';
+  addQuestion();$('#builder').showModal();$('#sheetTitle').focus();
+};
+$('#add').onclick=addQuestion;
+$('#start').onclick=()=>{
+  const title=$('#sheetTitle').value;
+  const items=[...document.querySelectorAll('.form')].map((box,i)=>({
+    id:'Q'+(i+1),version:'1',prompt:box.querySelector('.ask').value,context:box.querySelector('.context').value,
+    options:box.querySelector('.variants').value.split('\n').filter(s=>s.trim())
+  }));
+  try{
+    if(!title.trim()||items.some(q=>!q.prompt.trim()))throw Error('fill');
+    const sheet=Marigold.create({id:'sheet-'+crypto.randomUUID(),version:'1',title,questions:items});
+    openSheet({sheet,answers:[]},'created');
+  }catch(err){$('#buildError').textContent=errorText(err);}
+};
+translate();render();
+</script>
+</body></html>

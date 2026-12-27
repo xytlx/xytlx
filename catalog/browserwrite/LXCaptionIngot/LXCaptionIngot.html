@@ -1,0 +1,762 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'">
+<title>LXCaptionIngot</title>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAABYlAAAWJQFJUiTwAAACLUlEQVRYhWNgQAL/n/pw/b/lkv//ltvh/7fc3vy/5fafShhk1mGw2Y8sOJHthIP/t90t/990fUxFS7Hjm66P/t9yscBiudt3mlsOdwTILqgj/oOCnR4+xxYSjyw4GaBxTl/LEY7IY4AmuIFxwC23gwz/b7q+QxacU2n731LCmCYYZDaaA94w/L/p9m/AHHDT7R8oCv5T0wH5vhb/D811+L+0yfa/k6IJoRD4T1UHeGma/v9xGWEWyBF0dUCcjRmKWQfnOdDXAdZSJv9PLHEEm/P9kuv/XG8L6jtgbZfd/0R7c7yOAIWEp4YpMbngP0kOaIy3Aqt5dsj5v4caagIDYRdlTDGqOSDUxOz/l/OucHVnVjj+t5FGyEdZmv1/c9zlf4arOfUdYCdr8v/mVmcMzcuaIWp9tE3/vzjsAhb7fM4VHAVUdcDaLjucxWlbitX/a5ucUMReHXP5H2RgRh0HVEVYklXOP9nv/N9bi8KCKEDf9P/Hs4h4JxXf3u7031XFhHwHLKyz/X9qmSNFeHqJDf0KIksCeGg4YMtE+/9ZHuY0wSCzCTrgP50xA3qDBBnf2ub8/+xKR5IwqCCCFdcwMZwOuAlukLi+xaUAFGykxjPMQuS0hNsBrq/wNkr7c61JjmdQqKGnJTxRcHAQNMsfWXBCukv0ttztIbyfCOom0blr9u3/TVdz1P4h2BF0CAmQz9EthzsCEh15/2+5Hvp/y+01FS0GmXUQbDZa9xwAJ6UBjeCttkEAAAAASUVORK5CYII=">
+<style>*{box-sizing:border-box}
+:root{--plum:#281327;--ink:#321b31;--berry:#502642;--paper:#fffcf7;--sun:#ffda46;--muted:#705d6b;--line:#d9d0d3;--frost:#dbc5d5;font:16px/1.48 "Segoe UI","Microsoft YaHei UI",sans-serif;color:#fff9f2;background:var(--plum);font-variant-numeric:tabular-nums}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 5% 25%,#4d1c3c 0,transparent 59%)}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,summary{cursor:pointer;transition:background-color .15s,color .15s}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;border-radius:9px;background:transparent;padding:9px 16px;min-height:42px;font-weight:600;line-height:1.3;font-size:.92rem}
+button svg,svg{display:inline-block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button:disabled{cursor:default;color:#706570;background:#eee9e9;border-color:transparent}
+button:enabled:hover{background:#ffffff16}
+button:enabled:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #218bb8;outline-offset:3px}
+.tray :focus-visible,header :focus-visible{outline-color:var(--sun)}
+::selection{background:var(--sun);color:var(--ink)}
+.bar,main,footer{width:min(1260px,92%);margin-inline:auto}
+header{border-bottom:1px solid #ffffff21}
+.bar,.line,footer,.tools,h1,.langs,.safety,.type,.buttons,#target{display:flex;align-items:center;gap:12px}
+.bar,footer{justify-content:space-between}
+.bar{min-height:84px}
+h1,h2,h3,p{margin:0}
+h1{font:700 1.29rem/1.25 "Trebuchet MS","Segoe UI",sans-serif;letter-spacing:-.03em}
+h2,h3{font-weight:640;letter-spacing:-.025em;line-height:1.25;text-wrap:balance}
+h2{font-size:1.58rem}
+h3{font-size:1.45rem}
+:lang(zh-CN) h2,:lang(zh-CN) h3{letter-spacing:.02em}
+.langs{gap:1px;padding:4px;border:1px solid #78526c;border-radius:11px}
+.langs button{color:#f2e6ed;min-height:34px;padding:5px 14px;border-radius:7px;font-size:.87rem}
+.langs button[aria-pressed=true]{background:#fff7ee;color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0, .94fr) minmax(0,1.06fr);gap:clamp(32px,4.5vw,76px);padding-top:clamp(24px,4.8vh,58px)}
+.tray,.paper{min-width:0;display:flex;flex-direction:column}
+.tray{padding-top:18px}
+.line{min-height:42px}
+.counter,.number,.type{font:600 .87rem/1.4 Consolas,monospace}
+.counter{color:var(--sun);background:#ffdc5116;padding:4px 9px;border-radius:5px}
+#clear{margin-left:auto;color:var(--frost);padding-inline:8px}
+#drop{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:25px 16px 30px;margin:24px 0 12px;border:1.5px dashed #bc88ab;border-radius:19px;background:#ffffff05;gap:18px}
+#drop.over{background:#ffda4620;border-color:var(--sun)}
+#art{position:relative;width:min(95%,415px);aspect-ratio:2/1;margin:4px 0 8px}
+canvas{position:absolute;display:block;width:54%;border:6px solid #fff9ec;border-bottom-width:15px;border-radius:5px;box-shadow:0 10px 22px #16061559}
+canvas:first-child{left:2%;top:20%;transform:rotate(-13deg)}
+canvas:nth-child(2){left:23%;top:5%;transform:rotate(-3deg);z-index:1}
+canvas:last-child{right:2%;top:20%;transform:rotate(12deg)}
+#intro p{margin-top:13px;color:var(--frost)}
+kbd{border:1px solid #b38ca7;border-bottom-width:2px;border-radius:6px;padding:3px 7px;font:600 .86rem/1.4 Consolas,monospace;margin-right:6px;color:#fff}
+.yellow,.yellow:enabled{background:var(--sun);color:var(--ink);font-size:1rem;padding:14px 26px;min-width:200px}
+.yellow:enabled:hover{background:#ffe572}
+.small,.safety,.hint,.details,.empty,.example,#target,.fields label,details label,footer{font-size:.89rem}
+.small,.safety{color:var(--frost)}
+#sampleBox{text-align:center}
+#feedback{background:#fff0be;color:var(--ink);padding:12px 15px;border-radius:8px}
+#sample{color:var(--sun)}
+.safety{justify-content:center;margin:17px 0 7px;gap:7px}
+.safety svg{width:17px}
+.paper,dialog{color:var(--ink);background:var(--paper);border-radius:20px;padding:clamp(24px,2.8vw,44px);box-shadow:0 12px 32px #1c071c26}
+.paper{min-height:620px}
+.type{margin-left:auto;gap:7px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(154px,1fr) minmax(80px,.58fr);gap:17px 12px;margin:20px 0 6px}
+label{display:flex;min-width:0;flex-direction:column;gap:6px;font-weight:600}
+input,textarea{font-weight:400;border:1px solid #938392;border-radius:8px;min-height:44px;padding:9px 11px;width:100%;background:white;font-size:1rem}
+textarea{resize:vertical}
+input[aria-invalid=true]{border-color:#a82527;background:#fff2e9}
+.wide{grid-column:1/-1}
+details{font-size:.91rem}
+summary{color:#703550;font-weight:600;padding:9px 0}
+summary:hover{text-decoration:underline;text-underline-offset:4px}
+details label{padding-bottom:10px}
+.rule{border-top:1px solid var(--line);padding-top:21px;margin:15px 0 13px}
+.rule h2{font-size:1.34rem}
+.paper button,dialog button{border-color:#b9abb4}
+.paper button:enabled:hover,dialog button:enabled:hover{background:#f2e8ee}
+#copy{margin-left:auto;padding:8px 12px}
+.paper button:disabled{border-color:#e0d9de}
+#links:not(:empty){background:#f2edef;padding:9px 18px;border-radius:11px;color:var(--ink)}
+.link{display:flex;align-items:flex-start;padding:12px 0;gap:12px}
+.link+.link{border-top:1px solid #d8cdd2}
+.number{background:var(--sun);color:#381a31;padding:3px 7px;border-radius:4px;letter-spacing:.02em}
+code,.filename{font: .91rem/1.65 Consolas,"Courier New","Microsoft YaHei",monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.example{font-weight:650;padding-top:5px}
+.empty{color:var(--muted);padding-bottom:6px}
+.hint{margin:20px 0 14px;color:var(--muted);overflow-wrap:anywhere}
+.hint.alert,#skip{color:#9b2126}
+#skip{max-height:120px;overflow:auto}
+.bottom{margin-top:auto}
+.buttons{gap:10px;flex-wrap:wrap}
+.buttons button{min-height:49px;font-size:.96rem}
+#save{flex:1}
+.paper .primary:enabled{background:var(--berry);color:white;border-color:var(--berry)}
+.paper .primary:enabled:hover{background:#73375e}
+footer{padding:23px 0 28px;color:#ddc9d6}
+#status{display:flex;align-items:center;gap:10px;overflow-wrap:anywhere}
+#status:before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:#a8e4c2}
+#status.warn{color:#ffe27c;font-weight:600}
+#status.warn:before{background:var(--sun)}
+#mode{white-space:nowrap}
+#drop.compact{flex:0;padding:14px;margin:16px 0;gap:9px}
+.compact #art,.compact #intro h3{display:none}
+.compact #intro p{margin:0;font-size:.9rem}
+.compact .yellow:enabled{padding:8px 16px}
+.frame{display:grid;grid-template-columns:auto minmax(0,1fr) auto;position:relative;gap:14px;align-items:center;padding:17px 0;border-bottom:1px solid #ffffff2a}
+.frame .number{position:absolute;top:12px;left:-4px}
+.frame img{width:clamp(104px,11vw,156px);height:109px;background:#1a101a;object-fit:contain;border-radius:8px}
+.info{min-width:0}
+.filename{font-weight:600}
+.details{color:var(--frost);overflow-wrap:anywhere;margin:3px 0 7px}
+.frame input{background:#ffffff0a;color:white;font-size:.92rem;padding:6px 9px;min-height:39px}
+.frame input::placeholder{color:#d6bfcd}
+.remove{padding:10px}
+#target{padding:12px 0;border-bottom:1px solid var(--line);justify-content:space-between;flex-wrap:wrap}
+#where{flex:1 1 180px;overflow-wrap:anywhere}
+#target.success{color:#19503b;background:#e4f3e8;border:1px solid #b3d5be;border-radius:9px;padding:12px 15px;font-weight:600;margin-top:12px}
+#insert:enabled{background:var(--sun);border-color:#bc952e}
+dialog{width:min(630px,93vw);max-height:90vh;border:0}
+dialog::backdrop{background:#190819b8}
+#close{margin-left:auto;padding:10px}
+dialog p{margin:13px 0}
+dialog h3{font-size:1.14rem;margin-top:24px}
+ol{padding:0;list-style:none;counter-reset:guide}
+li{display:flex;align-items:center;gap:11px;counter-increment:guide;margin:9px 0;font-size:.95rem}
+li:before{content:counter(guide);background:var(--sun);border-radius:5px;padding:3px 9px;font-weight:700}
+@media(max-width:1100px){
+  .bar,main,footer{width:95%}
+  main{gap:26px;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+  .paper{padding:23px}.frame{gap:8px}.frame img{height:82px}.frame .number{top:16px}
+}
+@media(max-width:930px){
+  .bar,main,footer{width:min(700px,92%)}
+  main{grid-template-columns:1fr;padding-top:8px}
+  .bar,.tools,footer{flex-wrap:wrap}.bar{padding:16px 0}
+  #drop{margin-top:12px}#art{width:min(75%,320px)}
+  .paper{min-height:auto}
+}
+@media(max-width:560px){
+  .fields{grid-template-columns:minmax(0,1fr) 94px}.fields label:first-child{grid-column:1/-1}
+  .tools{gap:6px}.paper{padding:18px}.line{gap:8px;flex-wrap:wrap}
+  .frame img{width:86px}.remove{padding:6px}
+  .buttons{flex-direction:column;align-items:stretch}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <h1><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAABYlAAAWJQFJUiTwAAACLUlEQVRYhWNgQAL/n/pw/b/lkv//ltvh/7fc3vy/5fafShhk1mGw2Y8sOJHthIP/t90t/990fUxFS7Hjm66P/t9yscBiudt3mlsOdwTILqgj/oOCnR4+xxYSjyw4GaBxTl/LEY7IY4AmuIFxwC23gwz/b7q+QxacU2n731LCmCYYZDaaA94w/L/p9m/AHHDT7R8oCv5T0wH5vhb/D811+L+0yfa/k6IJoRD4T1UHeGma/v9xGWEWyBF0dUCcjRmKWQfnOdDXAdZSJv9PLHEEm/P9kuv/XG8L6jtgbZfd/0R7c7yOAIWEp4YpMbngP0kOaIy3Aqt5dsj5v4caagIDYRdlTDGqOSDUxOz/l/OucHVnVjj+t5FGyEdZmv1/c9zlf4arOfUdYCdr8v/mVmcMzcuaIWp9tE3/vzjsAhb7fM4VHAVUdcDaLjucxWlbitX/a5ucUMReHXP5H2RgRh0HVEVYklXOP9nv/N9bi8KCKEDf9P/Hs4h4JxXf3u7031XFhHwHLKyz/X9qmSNFeHqJDf0KIksCeGg4YMtE+/9ZHuY0wSCzCTrgP50xA3qDBBnf2ub8/+xKR5IwqCCCFdcwMZwOuAlukLi+xaUAFGykxjPMQuS0hNsBrq/wNkr7c61JjmdQqKGnJTxRcHAQNMsfWXBCukv0ttztIbyfCOom0blr9u3/TVdz1P4h2BF0CAmQz9EthzsCEh15/2+5Hvp/y+01FS0GmXUQbDZa9xwAJ6UBjeCttkEAAAAASUVORK5CYII=" alt="" width="34" height="34">LXCaptionIngot</h1>
+  <div class="tools">
+    <button id="help" data-icon="help"><span data-t="help"></span></button>
+    <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main>
+<section class="tray">
+  <div class="line"><h2 data-t="tray"></h2><span class="counter" id="count">0 / 12</span>
+    <button id="clear" hidden data-t="clear"></button>
+  </div>
+  <div id="drop">
+    <div id="art" aria-hidden="true"></div>
+    <div id="intro"><h3 data-t="paste"></h3>
+    <p><kbd id="keys">Ctrl + V</kbd> <span data-t="drop"></span></p></div>
+    <button class="yellow" id="choose" data-icon="plus"><span data-t="choose"></span></button>
+    <input id="files" hidden type="file" accept="image/png,image/jpeg" multiple>
+    <p class="small" data-t="limits"></p>
+  </div>
+  <div id="feedback" hidden></div>
+  <div id="sampleBox"><button id="sample" data-icon="stack"><span data-t="sample"></span></button></div>
+  <div id="cards"></div>
+  <div class="safety" data-icon="shield"><span data-t="safe"></span></div>
+</section>
+<section class="paper">
+  <div class="line"><h2 data-t="naming"></h2><span class="type" data-icon="image">PNG</span></div>
+  <div class="fields">
+    <label><span data-t="title"></span><input id="title" maxlength="60" value="capture" spellcheck="false" autocomplete="off"></label>
+    <label><span data-t="date"></span><input id="date" type="date"></label>
+    <label><span data-t="start"></span><input id="start" type="number" min="1" max="9999" step="1" value="1"></label>
+    <label class="wide"><span data-t="folder"></span><input id="folder" value="images" maxlength="80" autocomplete="off" spellcheck="false"></label>
+  </div>
+  <details id="conflicts"><summary data-t="existing"></summary>
+    <label><span data-t="one"></span><textarea rows="3" id="used" spellcheck="false" maxlength="16001"></textarea></label>
+  </details>
+  <div id="skip" hidden></div>
+  <div class="line rule"><h2 data-t="preview"></h2><button id="copy" data-icon="copy"><span data-t="copy"></span></button></div>
+  <div id="links"></div>
+  <textarea id="manual" rows="4" readonly hidden></textarea>
+  <div id="target" hidden><span id="where"></span><button id="insert" data-icon="insert"><span data-t="insert"></span></button></div>
+  <div class="bottom">
+    <p class="hint" id="hint"></p>
+    <div class="buttons"><button id="save" class="primary" data-icon="down"><span data-t="save"></span></button>
+    <button id="md" data-icon="note"><span data-t="md"></span></button></div>
+  </div>
+</section>
+</main>
+<footer><div id="status" role="status" aria-atomic="true"></div><span id="mode"></span></footer>
+<dialog id="guide" aria-labelledby="helpTitle">
+  <div class="line"><h2 id="helpTitle" data-t="help"></h2><button id="close" data-icon="cross"></button></div>
+  <p data-t="how"></p>
+  <h3 data-t="install"></h3>
+  <ol><li data-icon="down"><span data-t="unpack"></span></li><li data-icon="settings"><span data-t="manage"></span></li><li data-icon="folder"><span data-t="load"></span></li></ol>
+  <p data-t="use"></p><p data-t="website"></p>
+</dialog>
+<script>'use strict';
+const Ingot = (() => {
+  const limits = {count:12, file:8*1024**2, total:32*1024**2, encoded:64*1024**2};
+  const encoder = new TextEncoder();
+  const reject = code => { throw new Error(code); };
+  const key = name => name.normalize('NFC').toUpperCase().normalize('NFC');
+  const allowed = /^[\p{L}\p{N}\p{M}._ -]+$/u;
+  function directory(path) {
+    const parts = path.split('/');
+    if (!path || path.length>80 || encoder.encode(path).length>160 || parts.length>6 ||
+        parts.some(p=>!allowed.test(p) || !/^[\p{L}\p{N}_-]/u.test(p) || /[ .]$/.test(p)
+          || /^(con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³]) *(?:\.|$)/i.test(p)
+          || /^links\.md$/i.test(p) || encoder.encode(p).length>120)) reject('folder');
+    return path;
+  }
+  function plan({title, date, start, folder, used}, captions) {
+    if (captions.length>limits.count) reject('limit');
+    const stem = title.normalize('NFC').replace(/[^\p{L}\p{M}\p{N}_-]+/gu,'-').replace(/^-+|-+$/g,'');
+    if (!/[\p{L}\p{N}]/u.test(stem) || title.length>60 || encoder.encode(stem).length>180) reject('title');
+    if (!/^[1-9]\d{3}-\d\d-\d\d$/.test(date) || !Number.isFinite(Date.parse(date)) ||
+        new Date(date).toISOString().slice(0,10)!==date) reject('date');
+    if (!/^\d{1,4}$/.test(start) || Number(start)<1) reject('start');
+    directory(folder);
+    if (used.length>16000) reject('used');
+    const taken = new Set(used.split(/\r?\n/).map(s=>key(s.trim().split(/[\\/]/).pop())));
+    const skipped=[];
+    let next = Number(start);
+    const rows=captions.map(caption=>{
+      if (caption.length>120 || /[\p{Cc}\p{Zl}\p{Zp}\u202a-\u202e\u2066-\u2069]/u.test(caption)) reject('caption');
+      let name, number;
+      do {
+        if (next>9999) reject('start');
+        number=String(next++).padStart(3,'0');
+        name=stem+'-'+date+'-'+number+'.png';
+        if (!taken.has(key(name))) break;
+        skipped.push(name);
+      } while (true);
+      const alt=caption.trim() || stem+' '+number;
+      const path=folder+'/'+name;
+      const link='!['+alt.replace(/[!-/:-@[-\x60{-~]/g,'\\$&')+']('+path.replaceAll(' ','%20')+')';
+      return {name,number,path,link,alt};
+    });
+    return {rows, skipped, stem, markdown:rows.map(r=>r.link).join('\n\n')};
+  }
+
+  // Validate the declared format and bound raster dimensions before native decoding.
+  function inspect(bytes, name, mime) {
+    if (bytes.length<24 || bytes.length>limits.file) reject('image');
+    const data = new DataView(bytes.buffer,bytes.byteOffset,bytes.length);
+    const u32 = i=>data.getUint32(i);
+    const u16 = i=>data.getUint16(i);
+    let width=0,height=0;
+    if (u32(0)===0x89504e47 && u32(4)===0x0d0a1a0a) {
+      if (!/\.png$/i.test(name) || (mime && mime!=='image/png') || u32(8)!==13 || u32(12)!==0x49484452) reject('image');
+      width=u32(16);
+      height=u32(20);
+      let done=false;
+      for(let i=8;i+12<=bytes.length;){
+        const len=u32(i), type=u32(i+4);
+        if (type===0x6163544c || (i!==8 && type===0x49484452) || i+len+12>bytes.length ||
+            crc(bytes.subarray(i+4,i+8+len))!==u32(i+len+8)) reject('image');
+        i+=len+12;
+        if(type===0x49454e44){ done=i===bytes.length && !len; break; }
+      }
+      if(!done) reject('image');
+    } else if (u16(0)===0xffd8) {
+      if (!/\.jpe?g$/i.test(name) || (mime && mime!=='image/jpeg') || u16(bytes.length-2)!==0xffd9) reject('image');
+      let i=2;
+      while(i+4<=bytes.length){
+        if(bytes[i++]!==255) reject('image');
+        while(bytes[i]===255) i++;
+        const marker=bytes[i++];
+        if(i+2>bytes.length) reject('image');
+        const len=u16(i);
+        if(len<2 || i+len>bytes.length) reject('image');
+        if([192,193,194].includes(marker)){
+          if(len<8 || width) reject('image');
+          height=u16(i+3);
+          width=u16(i+5);
+        }
+        if(marker===218) break;
+        i+=len;
+      }
+    } else reject('image');
+    if(!width || !height || width>8192 || height>8192 || width*height>16000000) reject('image');
+    return {width,height};
+  }
+
+  // ZIP32 store mode. No compression or platform-specific extra fields.
+  const table=Uint32Array.from({length:256},(_,i)=>{
+    for(let n=0;n<8;n++) i=(i>>>1)^((i&1)?0xedb88320:0);
+    return i;
+  });
+  function crc(data) {
+    let c=0xffffffff;
+    for(let i=0;i<data.length;i++) c=(c>>>8)^table[(c^data[i])&255];
+    return (c^0xffffffff)>>>0;
+  }
+  function zip(entries) {
+    const parts=[], central=[];
+    let size=0, indexSize=0;
+    const word = (view,i,n)=>view.setUint16(i,n,true);
+    const dword = (view,i,n)=>view.setUint32(i,n,true);
+    for(const [path,data] of entries) {
+      if(path!=='links.md'){
+        const cut=path.lastIndexOf('/');
+        if(cut<1 || !/^[\p{L}\p{M}\p{N}_-]+\.png$/u.test(path.slice(cut+1))) reject('folder');
+        directory(path.slice(0,cut));
+      }
+      const name=encoder.encode(path);
+      const head=new Uint8Array(30+name.length), item=new Uint8Array(46+name.length);
+      const a=new DataView(head.buffer), b=new DataView(item.buffer);
+      dword(a,0,0x04034b50); word(a,4,20); word(a,6,2048); word(a,12,33);
+      dword(a,14,crc(data)); dword(a,18,data.length); dword(a,22,data.length);
+      word(a,26,name.length); head.set(name,30);
+      dword(b,0,0x02014b50); word(b,4,20); item.set(head.subarray(4,30),6);
+      dword(b,42,size); item.set(name,46);
+      parts.push(head,data);
+      central.push(item);
+      size+=head.length+data.length;
+      indexSize+=item.length;
+    }
+    const result=new Uint8Array(size+indexSize+22);
+    let at=0;
+    for(const part of [...parts,...central]) {result.set(part,at);at+=part.length;}
+    const end=new DataView(result.buffer,at);
+    dword(end,0,0x06054b50); word(end,8,entries.length); word(end,10,entries.length);
+    dword(end,12,indexSize); dword(end,16,size);
+    return result;
+  }
+  return {limits, plan, inspect, zip, crc};
+})();
+if (typeof module!=='undefined') module.exports=Ingot;
+</script>
+<script>'use strict';
+// Three original, reproducible landscape prints. The tray and sample export use the same pixels.
+function landscape(scene) {
+  const canvas=document.createElement('canvas');
+  const w=canvas.width=900, h=canvas.height=600, c=canvas.getContext('2d');
+  let seed=749+scene*31;
+  const random=()=> (seed=seed*16807%2147483647)/2147483647;
+  const themes=[
+    ['#482760','#ee686b','#ffc77c','#fff2bd','#d85956','#91335b','#561e4d','#2a142e'],
+    ['#046086','#80c9c6','#ffeeaf','#fff7d9','#5796a5','#29637d','#103f58','#092936'],
+    ['#342166','#9658c9','#ffc4a8','#fff9dc','#a25b9e','#603782','#36245e','#1b153e']
+  ];
+  const [high,mid,low,sun,...mountains]=themes[scene];
+  function fade(y,dy,a,b,d){
+    const g=c.createLinearGradient(0,y,0,dy);
+    g.addColorStop(0,a);g.addColorStop(0.55,b);g.addColorStop(1,d);
+    c.fillStyle=g;c.fillRect(0,y,w,dy-y);
+  }
+  function disk(x,y,r,color){
+    c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill();
+  }
+  function shape(points,color){
+    c.fillStyle=color;c.beginPath();
+    for(const p of points)c.lineTo(...p);
+    c.closePath();c.fill();
+  }
+  const sx=[588,306,625][scene], sy=[225,178,163][scene];
+  fade(0,386,high,mid,low);
+  if(scene===2) for(let i=0;i<160;i++) disk(random()*w,random()*200,random()*1.7,sun);
+  disk(sx,sy,[109,74,89][scene],sun);
+  c.globalAlpha=.35;
+  for(let i=0;i<32;i++){
+    let x=random()*w,y=85+random()*184;
+    c.fillStyle=low;c.fillRect(x,y,20+random()*180,random()*4);
+  }
+  c.globalAlpha=1;
+  function ridge(y,amp,phase,color,base=600){
+    const p=[[0,base]];
+    let jitter=0;
+    for(let x=0;x<=w;x+=3){
+      jitter=jitter*.92+(random()-.5)*6;
+      p.push([x,y+amp*(.59*Math.sin(x/135+phase)+.24*Math.sin(x/57-phase)+.1*Math.sin(x/18))+jitter]);
+    }
+    shape([...p,[w,base]],color);
+  }
+  ridge(294,101,scene?0:3,mountains[0]);
+  ridge(344,86,scene?3.6:5,mountains[1]);
+  fade(372,h,scene===1?'#9be1d2':low,mid,mountains[1]);
+  for(let i=0;i<470;i++){
+    const y=372+random()*228;
+    const x=i%2?sx+(random()-.5)*(50+(y-370)*1.15):random()*w;
+    c.fillStyle=i%2?sun:mountains[1];c.globalAlpha=random()*.72;
+    c.fillRect(x,y,4+random()*36,1+random()*3);
+  }
+  c.globalAlpha=1;
+  const bank=(x)=>390+100*Math.sin(x/310+scene*.9)+95*Math.sin(x/506+.1);
+  const shore=[[0,h]];
+  for(let x=0;x<=w;x+=4)shore.push([x,bank(x)-random()*4]);
+  shape([...shore,[w,h]],mountains[2]);
+  function pine(x,y,a){
+    c.fillStyle=mountains[3];c.fillRect(x-a*.012,y-a,a*.024,a);
+    for(let n=0;n<11;n++){
+      const b=y-a+n*a*.076,r=(.038+n*.011)*a;
+      shape([[x-r,b+a*.18],[x,b],[x+r,b+a*.18],[x,b+a*.15]],mountains[3]);
+    }
+  }
+  for(let i=0;i<230;i++){
+    const x=random()*w;
+    pine(x,bank(x)+17,18+random()*Math.max(5,Math.abs(x-480)*.21));
+  }
+  ridge(588,68,scene+4,mountains[3]);
+  for(let i=0;i<20;i++){
+    const x=scene===1?830+random()*90:random()*149;
+    pine(x,625,80+random()*240);
+  }
+  c.strokeStyle=mountains[3];c.lineWidth=4;
+  for(let i=0;i<6;i++){
+    const x=(scene===1?520:255)+random()*134,y=111+random()*99,r=6+random()*10;
+    c.beginPath();c.moveTo(x-r,y-4);c.quadraticCurveTo(x-3,y-4,x,y+3);
+    c.quadraticCurveTo(x+3,y-4,x+r,y-6);c.stroke();
+  }
+  const image=c.getImageData(0,0,w,h), pixels=image.data;
+  for(let i=0;i<pixels.length;i+=4){
+    const grain=(random()-.5)*17;
+    pixels[i]+=grain;pixels[i+1]+=grain;pixels[i+2]+=grain;
+  }
+  c.putImageData(image,0,0);
+  return canvas;
+}
+</script>
+<script>'use strict';
+(() => {
+const words={
+  help:['Quick guide','使用指南'], tray:['Image tray','图片托盘'], clear:['Clear all','清空全部'],
+  paste:['Paste your screenshots','粘贴你的截图'], drop:['or drop images here','或将图片拖到这里'],
+  choose:['Choose images','选择图片'], add:['Add images','添加图片'],
+  limits:['PNG or JPEG  ·  8 MiB each  ·  32 MiB total','PNG 或 JPEG  ·  单张 8 MiB  ·  合计 32 MiB'],
+  sample:['Try 3 sample images','试用 3 张示例图片'], samples:['Sample images','示例图片'],
+  safe:['Local processing only. Your originals stay intact.','仅在本机处理，保留原图。'],
+  naming:['File names','图片命名'], title:['Title','标题'], date:['Date','日期'], start:['Start at','起始序号'],
+  folder:['Image folder relative to the note','图片目录（相对于笔记）'],
+  existing:['Check against existing names','检查已有文件名'],
+  one:['Paste one name per line. Matching names are skipped. No disk scan.','每行粘贴一个已有文件名，自动跳过同名项。不会扫描硬盘。'],
+  preview:['Markdown','Markdown 插图'], copy:['Copy links','复制链接'], insert:['Insert into note','插入笔记'],
+  save:['Save images + Markdown (.zip)','打包图片和笔记 (.zip)'], md:['Save .md','保存 .md'],
+  hint:['Unzip beside your note. Keep {dir}/ next to the note so images load.','请在笔记旁解压，确保 {dir}/ 与笔记放在一起，图片才能显示。'],
+  example:['Example link','链接示例'], waiting:['Add an image to create a link.','添加图片即可生成链接。'],
+  idle:['Ready for images','等待添加图片'], ready:['{n} links ready','已生成 {n} 条链接'],
+  mode:['Offline edition','离线版'], extension:['Browser extension','浏览器扩展'],
+  how:['Paste, drop or choose your own PNG or JPEG files. Edit the title or each image description. Check the numbered links, then save a ZIP with links.md and the PNG copies. Extract into an empty folder first to avoid overwriting files.','粘贴、拖入或选择自有 PNG 或 JPEG。可改标题和每张图片的说明。核对编号和链接后，保存包含 links.md 和 PNG 副本的 ZIP。请先解压到空目录，避免覆盖已有文件。'],
+  install:['Optional browser extension','安装浏览器扩展（可选）'],
+  unpack:['Extract LXCaptionIngot-Extension.zip. Keep the folder.','解压 LXCaptionIngot-Extension.zip，保留解压目录。'],
+  manage:['Open chrome://extensions or edge://extensions and turn on Developer mode.','打开 chrome://extensions 或 edge://extensions，启用开发者模式。'],
+  load:['Choose Load unpacked and select the folder containing manifest.json.','选择“加载解压缩的扩展”，选中含 manifest.json 的文件夹。'],
+  use:['Place the caret in a plain multiline web note, click the extension icon, then add your images. Check the site before inserting. Only the Markdown goes into the note. Other editors can use Copy links.','将光标放在网页的普通多行笔记框中，点击扩展图标，再添加图片。插入前核对网站，仅写入 Markdown。其他编辑器请用“复制链接”。'],
+  website:['A site may save edits itself. Relative links need files in the matching folder. A web service may not support local images.','网站可能自行保存编辑内容。相对链接需要对应目录里的图片。部分网站不支持本地图片。'],
+  close:['Close guide','关闭指南'], alt:['Image description','图片说明'], remove:['Remove image','移除图片'],
+  busy:['Checking images…','正在检查图片…'], packing:['Preparing ZIP…','正在生成 ZIP…'],
+  image:['Use a valid, still PNG or JPEG up to 8 MiB, 16 MP and 8192 px per side.','请选择有效的静态 PNG 或 JPEG，单张不超过 8 MiB、1600 万像素、单边 8192 像素。'],
+  limit:['Use up to 12 images, 32 MiB total and 64 MiB after PNG conversion.','最多 12 张，合计不超过 32 MiB，转成 PNG 后不超过 64 MiB。'],
+  none:['No image found. Paste a screenshot or choose an image file.','未找到图片，请粘贴截图或选择图片文件。'],
+  badtitle:['Use a title with letters or numbers, up to 60 characters.','请输入含文字或数字的标题，最多 60 个字符。'],
+  baddate:['Choose a valid date from 1000 to 9999.','请选择有效日期，年份为 1000 至 9999。'],
+  badstart:['Choose a start number that keeps every image within 1–9999.','请调整起始序号，确保全部编号在 1–9999 之间。'],
+  badfolder:['Use a short relative folder like images or notes/pics. Avoid URLs, reserved names and dot segments.','请用 images 或 notes/pics 这样的短相对目录，避开网址、保留名和点路径。'],
+  badused:['The existing list is limited to 16,000 characters.','已有文件名清单上限为 16000 个字符。'],
+  badcaption:['Use up to 120 characters without control marks.','说明限 120 个字符，请去掉控制符。'],
+  skipped:['Skipped {n} existing names','已跳过 {n} 个同名项'],
+  discard:['Remove these images from the tray? Unsaved edits will be lost.','从托盘移除这些图片？未保存的编辑将丢失。'],
+  replace:['Replace the sample set with your images?','用你的图片替换示例图片？'],
+  copied:['Markdown copied','已复制 Markdown'], manual:['Copy the selected Markdown manually.','请手动复制已选中的 Markdown。'],
+  saved:['ZIP download requested. Unzip before using the links.','已发起 ZIP 下载，使用链接前请先解压。'],
+  mdSaved:['Markdown download requested. Save the images separately.','已发起 Markdown 下载，请另存图片。'],
+  error:['Could not finish. Try fewer files or copy the links.','操作未完成，请减少图片数量或复制链接。'],
+  restricted:['Protected page. Copy links manually.','此页面受限，请手动复制链接。'],
+  noTarget:['To insert, focus a plain multiline note before opening the extension. You can still copy links.','如需插入，请先点击普通多行笔记框，再打开扩展。仍可复制链接。'],
+  selection:['Selected text is protected. Place a caret and reopen or copy links.','已保护选中文字。放置光标后重新打开扩展，或复制链接。'],
+  connected:['Target · {site} · This site may autosave.','目标网页 · {site} · 网站可能自动保存。'],
+  stale:['The page or caret changed. Copy the links or reopen the extension.','页面或光标已改变，请复制链接或重新打开扩展。'],
+  full:['Not enough space in this note. Copy links manually.','笔记框剩余容量不足，请手动复制链接。'],
+  inserted:['Inserted {n} links at the caret on {site}. Images stay local.','已在 {site} 光标处插入 {n} 条链接。图片仍保留在本机。']
+};
+const paths={
+  help:'M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01',
+  plus:'M12 4v16M4 12h16', cross:'M6 6l12 12M18 6 6 18',
+  stack:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  shield:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6',
+  copy:'M9 9h12v12H9zM5 15H3V3h12v2',
+  insert:'M3 12h14m-5-5 5 5-5 5M20 4v16',
+  down:'M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5',
+  image:'M2 4h20v16H2zM3 17l6-7 5 6 3-4 5 6M16 8h.5',
+  note:'M5 2h9l5 5v15H5zM14 2v6h5M9 13h6m-6 4h5',
+  settings:'M3 7h4m4 0h10M3 17h10m4 0h4M7 4h4v6H7zm6 10h4v6h-4z',
+  folder:'M2 5h8l2 3h10v12H2z'
+};
+function icon(name) {
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('aria-hidden','true');svg.setAttribute('viewBox','0 0 24 24');
+  const path=document.createElementNS(svg.namespaceURI,'path');
+  path.setAttribute('d',paths[name]);svg.append(path);
+  return svg;
+}
+const $=id=>document.getElementById(id);
+function tag(type,css='',text=''){
+  const el=document.createElement(type);el.className=css;el.textContent=text;return el;
+}
+const key='LXCaptionIngot.language';
+const isExtension=location.protocol==='chrome-extension:';
+let lang='en', target={}, targetState='noTarget', done=0;
+try {if(localStorage.getItem(key)==='zh-CN') lang='zh-CN';} catch {}
+if(isExtension){
+  try { target=JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch {}
+  targetState=target.error || (target.ticket?'connected':'noTarget');
+  $('target').hidden=false;
+}
+function t(name,params={}){
+  return (words[name]||words.error)[lang==='en'?0:1].replace(/\{(\w+)\}/g,(_,k)=>params[k]);
+}
+let items=[], model=null, busy=false, notice='', invalid='';
+const rules=['title','date','start','folder','used'];
+const date=new Date();
+$('date').value=new Date(date-date.getTimezoneOffset()*60000).toISOString().slice(0,10);
+if(/Mac/.test(navigator.platform)) $('keys').textContent='⌘ + V';
+const art=[1,0,2].map(landscape);
+$('art').append(...art);
+function status(code=''){
+  notice=code;
+  const state=notice || invalid || (items.length?'ready':'idle');
+  $('feedback').hidden=!['busy','image','limit','none','error'].includes(state);
+  $('feedback').textContent=$('feedback').hidden?'':t(state);
+  $('status').textContent=t(state,{n:items.length});
+  $('status').classList.toggle('warn',Boolean(invalid)||['error','none','limit','manual','image'].includes(state));
+}
+function controls(){
+  for(const id of ['save','md','copy','insert']) $(id).disabled=busy || !model || !items.length;
+  for(const id of [...rules,'clear','sample','choose']) $(id).disabled=busy;
+  for(const el of $('cards').querySelectorAll('button,input')) el.disabled=busy;
+  $('insert').hidden=targetState!=='connected';
+  $('where').textContent=t(targetState,{site:target.origin,n:done});
+  $('target').classList.toggle('success',targetState==='inserted');
+  document.querySelector('.tray').setAttribute('aria-busy',String(busy));
+}
+function localize(){
+  document.documentElement.lang=lang;
+  document.title='LXCaptionIngot · '+t(isExtension?'extension':'mode');
+  $('en').setAttribute('aria-pressed',lang==='en');
+  $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  $('close').setAttribute('aria-label',t('close'));
+  $('manual').setAttribute('aria-label',t('manual'));
+  $('mode').textContent=t(isExtension?'extension':'mode')+'  /  0.1.0';
+  drawCards();update(notice);
+}
+function drawCards(){
+  const some=items.length>0;
+  $('cards').replaceChildren();
+  $('count').textContent=items.length+' / 12';
+  $('drop').classList.toggle('compact',some);
+  $('clear').hidden=!some;
+  $('sampleBox').hidden=some;
+  $('choose').querySelector('span').textContent=t(some?'add':'choose');
+  items.forEach((item,i)=>{
+    const card=tag('article','frame');
+    const stamp=tag('span','number');
+    const photo=tag('img');photo.src=item.url;photo.alt='';
+    const info=tag('div','info');
+    const name=tag('strong','filename');
+    const detail=tag('div','details',(item.sample?t('samples'):item.source)+'   ·   '+item.width+' × '+item.height);
+    const input=tag('input');
+    input.maxLength=120;input.placeholder=t('alt');input.value=item.caption;
+    input.setAttribute('aria-label',t('alt')+' '+(i+1));
+    input.addEventListener('input',()=>{item.caption=input.value;update();});
+    info.append(name,detail,input);
+    const remove=tag('button','remove');
+    remove.setAttribute('aria-label',t('remove')+' '+(i+1));remove.title=t('remove');
+    remove.append(icon('cross'));
+    remove.onclick=()=>{
+      if(!item.sample && !confirm(t('discard'))) return;
+      URL.revokeObjectURL(item.url);items.splice(i,1);drawCards();update();
+      ($('cards').querySelectorAll('input')[Math.min(i,items.length-1)]||$('choose')).focus();
+    };
+    card.append(stamp,photo,info,remove);
+    $('cards').append(card);
+  });
+}
+function update(code=''){
+  const opts=Object.fromEntries(rules.map(id=>[id,$(id).value]));
+  const empty=!items.length;
+  $('links').replaceChildren();$('skip').hidden=true;$('manual').hidden=true;
+  for(const id of rules) $(id).removeAttribute('aria-invalid');
+  invalid='';model=null;
+  try {
+    model=Ingot.plan(opts,empty?['']:items.map(i=>i.caption));
+  } catch(e) {
+    invalid='bad'+e.message;
+    if(rules.includes(e.message)) $(e.message).setAttribute('aria-invalid','true');
+  }
+  [...$('cards').children].forEach((card,i)=>{
+    const row=model?.rows[i];
+    card.querySelector('.filename').textContent=row?.name||'—';
+    card.querySelector('.number').textContent=row?.number||'—';
+    card.querySelector('img').alt=row?.alt||t('alt');
+  });
+  $('hint').textContent=model?t('hint',{dir:opts.folder}):t(invalid);
+  $('hint').classList.toggle('alert',!model);
+  if(model){
+    if(model.skipped.length){
+      $('skip').hidden=false;
+      const detail=tag('details');
+      detail.append(tag('summary','',t('skipped',{n:model.skipped.length})),tag('code','',model.skipped.join('\n')));
+      $('skip').replaceChildren(detail);
+    }
+    if(empty) $('links').append(tag('div','example',t('example')));
+    for(const row of model.rows){
+      const line=tag('div','link');
+      line.append(tag('span','number',row.number),tag('code','',row.link));$('links').append(line);
+    }
+    if(empty) $('links').append(tag('p','empty',t('waiting')));
+  }
+  status(code);controls();
+}
+for(const id of rules) $(id).addEventListener('input',()=>update());
+for(const [id,value] of [['en','en'],['zh','zh-CN']]) $(id).onclick=()=>{
+  lang=value;
+  try{localStorage.setItem(key,value);}catch{}
+  localize();
+};
+window.addEventListener('storage',e=>{
+  if(e.key===key){lang=e.newValue==='zh-CN'?'zh-CN':'en';localize();}
+});
+document.querySelectorAll('[data-icon]').forEach(el=>el.prepend(icon(el.dataset.icon)));
+$('help').onclick=()=>$('guide').showModal();
+$('close').onclick=()=>$('guide').close();
+$('clear').onclick=()=>{
+  if(!confirm(t('discard'))) return;
+  items.forEach(i=>URL.revokeObjectURL(i.url));items=[];drawCards();update();$('choose').focus();
+};
+function blobFrom(canvas){
+  return new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('image')),'image/png'));
+}
+async function convert(file,sample){
+  if(sample) return {blob:await blobFrom(file),width:file.width,height:file.height,bytes:0,sample:true,caption:''};
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  const size=Ingot.inspect(bytes,file.name,file.type);
+  const bitmap=await createImageBitmap(file);
+  const canvas=document.createElement('canvas');
+  try{
+    if(bitmap.width*bitmap.height!==size.width*size.height) throw new Error('image');
+    canvas.width=bitmap.width;canvas.height=bitmap.height;
+    canvas.getContext('2d').drawImage(bitmap,0,0);
+    return {blob:await blobFrom(canvas),width:canvas.width,height:canvas.height,
+      bytes:file.size,source:file.name.slice(0,200),sample:false,caption:''};
+  }finally{bitmap.close();canvas.width=canvas.height=1;}
+}
+async function accept(inputs,sample=false){
+  if(busy) return;
+  if(!inputs.length) return status('none');
+  const replace=items.some(i=>i.sample) && !sample;
+  const keep=replace?[]:items;
+  const {limits}=Ingot;
+  if(keep.length+inputs.length>limits.count) return status('limit');
+  if(!sample && inputs.some(f=>!f.size||f.size>limits.file)) return status('image');
+  if(!sample && [...keep.map(i=>i.bytes),...inputs.map(i=>i.size)].reduce((n,v)=>n+v,0)>limits.total) return status('limit');
+  busy=true;status('busy');controls();
+  const added=[];
+  let message='';
+  try{
+    let total=keep.reduce((n,i)=>n+i.blob.size,0);
+    for(const file of inputs){
+      const frame=await convert(file,sample);
+      total+=frame.blob.size;
+      if(total>limits.encoded) throw new Error('limit');
+      added.push(frame);
+    }
+    if(replace && !confirm(t('replace'))) return;
+    for(const item of added) item.url=URL.createObjectURL(item.blob);
+    if(replace) items.forEach(i=>URL.revokeObjectURL(i.url));
+    items=[...keep,...added];drawCards();
+  }catch(e){message=e.message==='limit'?'limit':'image';}
+  finally{busy=false;update(message);}
+}
+$('choose').onclick=()=>$('files').click();
+$('files').onchange=e=>{const files=Array.from(e.target.files);e.target.value='';accept(files);};
+$('sample').onclick=()=>accept(art,true);
+document.addEventListener('paste',e=>{
+  if($('guide').open || !e.clipboardData) return;
+  const files=Array.from(e.clipboardData.files);
+  if(!files.length && e.target.matches?.('input,textarea')) return;
+  e.preventDefault();accept(files);
+});
+document.addEventListener('dragover',e=>{e.preventDefault();$('drop').classList.add('over');});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget) $('drop').classList.remove('over');});
+document.addEventListener('drop',e=>{
+  e.preventDefault();$('drop').classList.remove('over');
+  if(!$('guide').open) accept(Array.from(e.dataTransfer.files));
+});
+function download(data,name){
+  const a=tag('a');a.href=URL.createObjectURL(data);a.download=name;
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+}
+const utf8=text=>new TextEncoder().encode(text+'\n');
+$('md').onclick=()=>{download(new Blob([utf8(model.markdown)],{type:'text/markdown'}),'links.md');status('mdSaved');};
+$('save').onclick=async()=>{
+  busy=true;status('packing');controls();
+  const batch=model;
+  try{
+    const entries=[['links.md',utf8(batch.markdown)]];
+    for(const [i,item] of items.entries()) entries.push([batch.rows[i].path,new Uint8Array(await item.blob.arrayBuffer())]);
+    download(new Blob([Ingot.zip(entries)],{type:'application/zip'}),batch.stem+'-'+$('date').value+'.zip');
+    status('saved');
+  }catch{status('error');}finally{busy=false;controls();}
+};
+$('copy').onclick=async()=>{
+  const text=model.markdown;
+  try{await navigator.clipboard.writeText(text);status('copied');}
+  catch{$('manual').hidden=false;$('manual').value=text;$('manual').focus();$('manual').select();status('manual');}
+};
+$('insert').onclick=async()=>{
+  if(!isExtension || targetState!=='connected' || !model || !items.length || busy) return;
+  busy=true;controls();
+  try{
+    const tab=await chrome.tabs.get(target.tabId);
+    if(!tab.active || tab.windowId!==target.windowId) throw new Error();
+    const [answer]=await chrome.scripting.executeScript({
+      target:{tabId:target.tabId,documentIds:[target.doc]},
+      func:(ticket,md)=>globalThis.ingotCaret?.(ticket,md)||'stale',
+      args:[target.ticket,model.markdown]
+    });
+    targetState=answer.result || 'stale';done=items.length;
+  }catch{targetState='stale';}
+  finally{busy=false;controls();$('where').focus();}
+};
+$('where').tabIndex=-1;
+$('where').setAttribute('role','status');
+localize();
+})();
+</script>
+</body>
+</html>

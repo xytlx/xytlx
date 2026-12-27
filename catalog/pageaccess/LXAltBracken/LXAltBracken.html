@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXAltBracken</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#f5f4eb;--white:#fffef9;--ink:#203829;--muted:#536458;--green:#29593e;--pale:#e1ebdb;--line:#cfd6c9;--serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;color:var(--ink);background:var(--paper);font:16px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;scrollbar-color:#8c9e88 var(--paper)}
+body,h1,h2,h3,p{margin:0}
+::selection{background:#d1deb8;color:#192b21}
+button,select,textarea{font:inherit;color:inherit;accent-color:var(--green);caret-color:var(--ink)}
+button,select,.select{display:inline-flex;gap:10px;align-items:center;justify-content:center;border:1px solid #95a38c;background:var(--white);font-weight:600;padding:9px 16px;border-radius:8px;font-size:15px;cursor:pointer;min-height:40px}
+button:hover,summary:hover{background:#ecf1e7}
+:focus-visible,.item:focus{outline:3px solid #9a5016;outline-offset:3px}
+button:disabled{opacity:.65;cursor:wait}
+.wrap{width:min(1184px,91%);margin:auto}
+header{background:var(--white);border-bottom:1px solid var(--line)}
+.bar,.brand,.mast,.line,.actions,.toolbar,.badge,.placeholder,h3{display:flex;align-items:center}
+.bar{min-height:80px;gap:20px;flex-wrap:wrap;padding:12px 0}
+.brand{gap:12px;font:600 24px var(--serif);letter-spacing:-.65px}
+.mark,.mark svg{width:39px;height:39px;display:block}
+.edition{font-size:14px;border-left:1px solid #c3cabb;padding:1px 0 1px 18px;color:var(--muted)}
+.ghost{background:none;border:0;padding:8px;color:var(--green)}
+#guide{margin-left:auto}
+.lang{display:flex;gap:3px;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:3px}
+.lang button{padding:5px 14px;border:none;min-height:32px;background:none;font-size:14px;border-radius:6px}
+.lang button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:transparent}
+.lang button:hover,.primary:hover{background:#183f29;color:white}
+i,i svg{display:inline-block;flex:none;vertical-align:middle;width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.mast{justify-content:space-between;gap:22px;flex-wrap:wrap;padding:44px 0 37px;border-bottom:1px solid #bcc7b7}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.16}
+h1{font-size:clamp(38px,3.8vw,56px);letter-spacing:-.038em}
+h2{font-size:29px;letter-spacing:-.02em}
+:lang(zh-CN) h1,:lang(zh-CN) h2{font-weight:600;letter-spacing:.02em}
+.mast p{color:var(--muted);margin-top:11px;font-size:17px}
+.primary{font-size:16px;padding:13px 21px}
+.desk{display:grid;grid-template-columns:255px minmax(0,1fr);gap:54px;padding:32px 0 64px}
+aside{align-self:start}
+aside h2{font:600 16px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:0}
+aside h2:lang(en){font-size:13px;text-transform:uppercase;letter-spacing:.14em}
+#index{display:grid;gap:4px;margin:17px 0 22px}
+#index button{display:grid;grid-template-columns:auto 1fr auto;text-align:left;border:0;background:transparent;min-height:44px;padding:9px 12px;font-weight:500}
+#index button:hover{background:#ebede5}
+#index button[aria-pressed=true]{background:#dde7d4;color:#204c32;font-weight:700}
+#index b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.asideNotes{border-block:1px solid #c8d1c3;margin-bottom:13px;padding-bottom:22px}
+h3{font-size:15px;gap:9px;margin-top:22px;font-weight:600}
+.asideNotes p{font-size:14px;line-height:1.58;padding-top:6px;color:var(--muted)}
+.toolbar{justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+#count{margin-top:6px;color:var(--muted);font-size:15px;white-space:pre-wrap}
+.select{padding:0 0 0 12px;gap:0;max-width:100%}
+select{border:0;background:transparent;min-width:0;max-width:100%;padding:10px 8px;min-height:41px}
+#feed,article{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.item{display:grid;grid-template-columns:29% minmax(0,1fr);gap:26px;align-items:center;background:var(--white);padding:18px 24px 18px 18px;border:1px solid #d8ddce;border-radius:14px}
+.media{width:100%;aspect-ratio:1.56;border-radius:8px;overflow:hidden;display:grid;place-items:center;background:#e4ebdf;color:#57765d}
+.media svg{width:100%;height:100%}
+.media i{width:44px;height:44px}
+.line{gap:12px;flex-wrap:wrap}
+.number{font:600 14px "Segoe UI","Microsoft YaHei",sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.badge{gap:6px;border-radius:6px;font-size:13px;font-weight:600;padding:3px 9px;background:#e3eedd;color:#27583c}
+.badge i,.badge svg{height:16px;width:16px;stroke-width:2}
+.missing .badge,.empty .badge{background:#fbecd5;color:#814412}
+.unknown .badge,.decor .badge{background:#e7eae7;color:#46564a}
+#index .missing i,#index .empty i{color:#8b4b19}
+#index .text i{color:#26734d}
+.caption{font:400 clamp(21px,1.67vw,25px)/1.36 var(--serif);margin:10px 0;letter-spacing:-.012em;white-space:pre-wrap}
+.caption:lang(zh-CN){line-height:1.5;letter-spacing:0}
+.copy,li,dialog{overflow-wrap:anywhere}
+.copy{min-width:0}
+.group,.aux,details,.src{font-size:14px;color:var(--muted)}
+.aux,.group{margin-top:6px}
+.src,.raw{font-family:Consolas,monospace;font-size:13px}
+summary{cursor:pointer;color:var(--green);font-weight:600;max-width:100%;width:fit-content;padding:3px 3px 3px 0}
+details p{margin-top:6px}
+.placeholder{gap:14px;background:#f0ecdb;border:1px dashed #a18e6a;flex-wrap:wrap;border-radius:10px;padding:16px 20px;color:#694313}
+.reveal{margin-left:auto}
+.no{padding:30px 0;font-size:18px}
+dialog{color:var(--ink);border:1px solid var(--line);border-radius:16px;background:var(--white);padding:32px;margin:auto;width:min(580px,92%);box-shadow:0 20px 70px #10221733}
+dialog::backdrop{background:#172f2370}
+dialog p{margin:15px 0;color:var(--muted)}
+textarea{width:100%;height:180px;padding:12px;background:#f8f9f4;border:1px solid #869480;border-radius:6px;resize:vertical;display:block;margin:15px 0}
+textarea::placeholder{color:#59695c}
+.actions{gap:12px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+#problem{color:#9d320d}
+ol{list-style:none;padding:0;counter-reset:item}
+li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+li i,li i svg{width:30px;height:30px;color:var(--green)}
+li:before{counter-increment:item;content:counter(item);font:22px var(--serif)}
+@media(max-width:1050px){.desk{grid-template-columns:218px minmax(0,1fr);gap:30px}.item{gap:18px;padding:14px}.bar{gap:12px}.edition{display:none}}
+@media(max-width:850px){.desk{grid-template-columns:minmax(0,1fr);gap:24px}.bar{justify-content:space-between}.mast{padding:24px 0}#index{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));margin:10px 0}.asideNotes{display:none}#guide{margin-left:0}.item{grid-template-columns:1fr}.media{max-width:300px}.desk{padding-top:20px}.primary{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="30" fill="#244936"/>
+<path d="M23 33h40v13H23zm0 25h28v13H23zm0 25h36v13H23z" fill="#fff9e2"/>
+<path fill="#c9dc8f" d="M68 82C52 56 74 34 108 21c-3 50-10 61-32 65l17-40z"/>
+<path d="M67 104q1-19 14-39" fill="none" stroke="#c9dc8f" stroke-width="9" stroke-linecap="round"/>
+</svg>
+</span>LXAltBracken</div>
+  <span class="edition" data-t="offline"></span>
+  <button id="guide" class="ghost"><i data-i="box"></i><span data-t="guide"></span></button>
+  <div class="lang"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+  <div class="mast">
+    <div><h1 data-t="title"></h1><p data-t="intro"></p></div>
+    <button id="import" class="primary"><i data-i="add"></i><span data-t="start"></span></button>
+  </div>
+  <div class="desk">
+    <aside>
+      <h2 data-t="index"></h2>
+      <div id="index"></div>
+      <div class="asideNotes"><h3><i data-i="info"></i><span data-t="tips"></span></h3><p data-t="hint"></p>
+      <h3><i data-i="lock"></i><span data-t="private"></span></h3><p data-t="local"></p></div>
+      <button id="sample" class="ghost"><i data-i="reload"></i><span data-t="examples"></span></button>
+    </aside>
+    <section aria-labelledby="feedtitle">
+      <div class="toolbar"><div><h2 id="feedtitle"></h2><div id="count" role="status"></div></div>
+        <div class="select"><i data-i="fold"></i><select id="mode"><option value="off" data-t="off"></option><option value="any" data-t="any"></option><option value="all" data-t="all"></option></select></div>
+      </div>
+      <div id="feed"></div>
+    </section>
+  </div>
+</main>
+<dialog id="editor" aria-labelledby="inputTitle">
+  <h2 id="inputTitle" data-t="paste"></h2><p data-t="format"></p>
+  <textarea id="draft" aria-labelledby="inputTitle" spellcheck="false" autofocus placeholder='[{"entry":"A","alt":"Sunrise"},{"entry":"B"}]'></textarea>
+  <input id="file" type="file" hidden accept=".txt,.html,.htm,.json">
+  <button id="load" class="ghost"><i data-i="folder"></i><span data-t="load"></span></button>
+  <div id="problem" role="alert"></div>
+  <div class="actions"><button id="dismiss" data-t="cancel"></button><button class="primary" id="scan" data-t="scan"></button></div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+  <h2 id="helpTitle" data-t="helpTitle"></h2>
+  <ol><li><i data-i="folder"></i><span data-t="step1"></span></li><li><i data-i="toggle"></i><span data-t="step2"></span></li>
+  <li><i data-i="box"></i><span data-t="step3"></span></li><li><i data-i="tap"></i><span data-t="step4"></span></li></ol>
+  <button id="done" class="primary" data-t="cancel"></button>
+</dialog>
+<script>// The same evidence model runs in the isolated world, offline reader and Node tests.
+(() => {
+  'use strict';
+  const fields=['alt','role','title','aria-hidden','aria-label','aria-labelledby','aria-description','aria-describedby'];
+  const nonempty=s=>!!s?.trim();
+  function read(data, lookup=()=>null) {
+    const alt=data.alt??null, notes=[];
+    let unresolved=false;
+    for(const key of fields.slice(4)){
+      let value=data[key];
+      if(!nonempty(value))continue;
+      if(key.endsWith('by')){
+        const parts=value.trim().split(/\s+/).map(lookup);
+        if(!parts.every(nonempty))unresolved=true;
+        value=parts.filter(nonempty).join(' ');
+      }
+      if(nonempty(value))notes.push([key,value]);
+    }
+    const decor=/^(none|presentation)$/i.test(data.role?.trim())||/^true$/i.test(data['aria-hidden']?.trim());
+    const kind=decor?'decor':nonempty(alt)||notes.length?'text':
+      unresolved||nonempty(data.title)?'unknown':alt===null?'missing':'empty';
+    if(nonempty(data.title))notes.push(['title',data.title]);
+    return {kind,alt,notes,unresolved,gap:kind==='missing'||kind==='empty'};
+  }
+  function fold(items,mode){
+    const seen=items.filter(i=>i.kind!=='decor');
+    return mode==='any'?seen.some(x=>x.gap):mode==='all'&&seen.length>0&&seen.every(x=>x.gap);
+  }
+  function list(input){
+    if(!Array.isArray(input)||input.length>500)throw Error('list');
+    const groups=new Map();
+    for(const row of input){
+      if(!row||typeof row!=='object'||Array.isArray(row)||
+        Object.entries(row).some(([k,v])=>!(fields.includes(k)||k==='entry')||typeof v!=='string'))throw Error('list');
+      const id=row.entry||Symbol();
+      if(!groups.has(id))groups.set(id,{name:row.entry,items:[]});
+      groups.get(id).items.push(read(row));
+    }
+    return [...groups.values()];
+  }
+  // Read only explicitly referenced text. Do not touch controls, scripts, URLs or form values.
+  function textOf(node){
+    if(!node||node.closest('script,style,template,noscript,input,select,textarea,option,[contenteditable],form,[data-lx-reader],[data-lx-gap]'))return '';
+    const walker=node.ownerDocument.createTreeWalker(node,5,{
+      acceptNode(n){
+        if(n.nodeType===3)return 1;
+        return n.matches('script,style,template,noscript,input,select,textarea,option,[contenteditable],form,[data-lx-reader],[data-lx-gap]')?2:3;
+      }
+    });
+    const parts=[];
+    while(walker.nextNode())parts.push(walker.currentNode.data);
+    return parts.join('').trim();
+  }
+  function collect(root,selector,live=false){
+    const entries=new Map(), refs=new Map();
+    const lookup=id=>{
+      if(!refs.has(id))refs.set(id,textOf(root.getElementById(id)));
+      return refs.get(id);
+    };
+    const images=root.querySelectorAll('img,[role="img" i]');
+    if(images.length>500)throw Error('limit');
+    for(const image of images){
+      if(image.closest('template,noscript,script,style,[data-lx-reader],[data-lx-gap]'))continue;
+      const entry=image.closest(selector);
+      const key=entry||image;
+      if(!entries.has(key))entries.set(key,{node:entry,items:[]});
+      const raw={};
+      for(const f of fields)if(image.hasAttribute(f))raw[f]=image.getAttribute(f);
+      const row=read(raw,lookup);
+      if(image.localName!=='img'&&row.gap){
+        row.kind='unknown';
+        row.gap=false;
+      }
+      if(live)row.image=image;
+      entries.get(key).items.push(row);
+    }
+    return [...entries.values()];
+  }
+  const api={read,fold,list,collect};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  else globalThis.AltBracken=api;
+})();
+
+globalThis.AltWords = {
+  "en": {
+    "text": "Described",
+    "missing": "Alt not set",
+    "empty": "Empty alt",
+    "unknown": "Name uncertain",
+    "decor": "Decorative / hidden",
+    "allImages": "All images",
+    "entry": "Entry {n}",
+    "image": "Image {n}",
+    "missingAlt": "No alt attribute",
+    "blankAlt": "Blank alt text",
+    "broken": "A text reference could not be resolved.",
+    "any": "Fold if any are missing",
+    "all": "Fold if all are missing",
+    "off": "Show all entries",
+    "filter": "Fold entries",
+    "show": "Show entry",
+    "folded": "Folded entries · {n}",
+    "hidden": "Entry {n} folded · {g} without text",
+    "hint": "Only missing or blank alt without other text counts. Intent is unknown.",
+    "emptyFeed": "No images found. Try a different page or another snippet.",
+    "title": "Image descriptions",
+    "limit": "Over 500 images. Use a smaller page or snippet.",
+    "scope": "Group by",
+    "article": "Articles",
+    "section": "Sections",
+    "li": "List items",
+    "pause": "Pause updates",
+    "resume": "Resume updates",
+    "close": "Close and restore",
+    "move": "Switch sides",
+    "jump": "Locate",
+    "restore": "Show all",
+    "summary": "{n} images · {g} without text",
+    "pending": "Reading image text…",
+    "solo": "Outside group",
+    "failure": "Unable to read this page. Close the reader and try another page.",
+    "persist": "Language applies until this view closes.",
+    "name": "Language",
+    "sample": "Sample feed",
+    "offline": "Offline reader",
+    "start": "Scan your content",
+    "guide": "Install extension",
+    "index": "Scan index",
+    "feed": "Reading view",
+    "private": "Stays on this device",
+    "local": "Images are never requested. Only your language choice is saved.",
+    "results": "Your scan",
+    "illustrations": "Illustrated sample",
+    "tips": "Reading notes",
+    "advice": "About this result",
+    "tiptext": "Check whether the wording conveys the image’s purpose in context. A label alone may be insufficient.",
+    "tipmissing": "If the image conveys information, add a concise alt. For a decorative image, use an empty alt.",
+    "tipempty": "An empty alt can be intentional. Describe the image only if its meaning is missing from the surrounding text.",
+    "tipunknown": "Check the referenced text or add an explicit alt. A title alone cannot confirm the accessible name.",
+    "tipdecor": "The image is marked as presentational or hidden. Verify that no essential information is lost.",
+    "bodymissing": "This image has no alternative text.",
+    "bodyempty": "The alt attribute was left blank.",
+    "bodyunknown": "The image name could not be confirmed.",
+    "bodydecor": "Excluded from folding.",
+    "detail": "Declared text",
+    "load": "Open file",
+    "paste": "Paste HTML or a JSON list",
+    "format": "Use <img> tags inside <article>, or a list like the example below. Maximum 500 images and 1 MB.",
+    "cancel": "Back to reader",
+    "scan": "Read descriptions",
+    "invalid": "Check the HTML or JSON list. Use string fields such as alt, role and entry.",
+    "tooBig": "Choose a file or snippet up to 1 MB.",
+    "replace": "Replace your current draft with this file?",
+    "failedFile": "Cannot read this file. Try a UTF-8 HTML, TXT or JSON file.",
+    "noscan": "Paste a snippet or choose a file first.",
+    "retry": "No matching images. Change the index filter.",
+    "helpTitle": "Read a live page",
+    "step1": "Extract LXAltBracken-Extension.zip to a folder you can keep.",
+    "step2": "Open chrome://extensions or edge://extensions and turn on Developer mode.",
+    "step3": "Choose Load unpacked and select the folder containing manifest.json.",
+    "step4": "On an ordinary web page, click LXAltBracken in Extensions. Click again to close and restore.",
+    "intro": "Read alt text and other descriptions without loading images.",
+    "examples": "Use sample",
+    "byline": "{n} entries",
+    "pick": "Content source",
+    "group": "Group {n}",
+    "sub": "Image {n} of {total}",
+    "original": "Original text",
+    "recheck": "Refresh",
+    "note": "Only the current tab. No image requests."
+  },
+  "zh-CN": {
+    "text": "有文字说明",
+    "missing": "未设置 alt",
+    "empty": "空 alt",
+    "unknown": "名称未确认",
+    "decor": "标为装饰或隐藏",
+    "allImages": "全部图片",
+    "entry": "动态 {n}",
+    "image": "图片 {n}",
+    "missingAlt": "没有 alt 属性",
+    "blankAlt": "alt 内容为空",
+    "broken": "部分引用未解析。",
+    "any": "任一张缺说明时折起",
+    "all": "全部缺说明时折起",
+    "off": "展开全部动态",
+    "filter": "折叠动态",
+    "show": "查看动态",
+    "folded": "已折起 {n} 条",
+    "hidden": "动态 {n} 已折起 · {g} 张缺少说明",
+    "hint": "仅统计未设或空 alt 且无其他说明的图片。无法判断作者意图。",
+    "emptyFeed": "未找到图片。请换一个页面或片段重试。",
+    "title": "图片说明",
+    "limit": "图片超过 500 张。请换用较小的页面或片段。",
+    "scope": "分组依据",
+    "article": "文章",
+    "section": "区段",
+    "li": "列表项",
+    "pause": "暂停更新",
+    "resume": "继续更新",
+    "close": "关闭并还原",
+    "move": "移到另一侧",
+    "jump": "定位",
+    "restore": "全部展开",
+    "summary": "共 {n} 张图片 · {g} 张缺说明",
+    "pending": "正在读取图片说明…",
+    "solo": "未分组",
+    "failure": "无法读取此页。请关闭阅读器并尝试其他页面。",
+    "persist": "语言选择仅在当前窗口生效。",
+    "name": "语言",
+    "sample": "示例动态",
+    "offline": "离线阅读器",
+    "start": "扫描自己的内容",
+    "guide": "安装扩展",
+    "index": "扫描索引",
+    "feed": "阅读视图",
+    "private": "仅在本机处理",
+    "local": "不会请求图片。仅保存手动选择的语言。",
+    "results": "扫描结果",
+    "illustrations": "原创插画示例",
+    "tips": "阅读提示",
+    "advice": "查看判定依据",
+    "tiptext": "请结合上下文核对文字能否传达图片用途。仅有标签可能不够。",
+    "tipmissing": "若图片传达信息，请补写简短的 alt。纯装饰图可使用空 alt。",
+    "tipempty": "空 alt 可能是有意设置。仅当上下文缺少图片信息时才需要补写。",
+    "tipunknown": "请检查引用文字或补写 alt。仅凭 title 无法确认可访问名称。",
+    "tipdecor": "图片标为装饰或隐藏。请确认没有遗漏关键信息。",
+    "bodymissing": "这张图片没有替代文字。",
+    "bodyempty": "这张图片的 alt 属性为空。",
+    "bodyunknown": "无法确认这张图片的名称。",
+    "bodydecor": "折叠时忽略这张图片。",
+    "detail": "声明的文字",
+    "load": "打开文件",
+    "paste": "粘贴 HTML 片段或 JSON 清单",
+    "format": "将 <img> 放在 <article> 内，或使用下方格式的清单。最多 500 张图片、1 MB。",
+    "cancel": "返回阅读器",
+    "scan": "读取说明",
+    "invalid": "请检查 HTML 或 JSON 清单格式。alt、role 和 entry 等字段须为字符串。",
+    "tooBig": "请选择不超过 1 MB 的文件或片段。",
+    "replace": "用此文件替换现有草稿？",
+    "failedFile": "读取失败。请改用 UTF-8 编码的 HTML、TXT 或 JSON 文件。",
+    "noscan": "请先粘贴片段或选择文件。",
+    "retry": "没有匹配的图片，请更换索引筛选条件。",
+    "helpTitle": "阅读当前网页",
+    "step1": "将 LXAltBracken-Extension.zip 解压到准备保留的文件夹。",
+    "step2": "打开 chrome://extensions 或 edge://extensions，启用开发者模式。",
+    "step3": "选择“加载已解压的扩展程序”，选中包含 manifest.json 的文件夹。",
+    "step4": "在普通网页的扩展菜单点击 LXAltBracken。再次点击即可关闭并还原。",
+    "intro": "直接阅读替代文字和辅助说明，无需加载原图。",
+    "examples": "载入示例",
+    "byline": "{n} 条动态",
+    "pick": "内容来源",
+    "group": "第 {n} 组",
+    "sub": "第 {n} 张，共 {total} 张",
+    "original": "原文",
+    "recheck": "刷新",
+    "note": "仅当前标签页，不请求图片。"
+  }
+};
+
+// Original vector scenes for the built-in sample only. Nothing comes from user markup.
+function landscape(index){
+  const palettes=[
+    ['#f6d69a','#f8ebc7','#b6b593','#73918a','#416f64','#204b43','#9cb7a6'],
+    ['#bfd7d4','#f4e5c5','#b1bca9','#638f91','#37777d','#224d53','#8db9b4'],
+    ['#ecb49c','#ffdfb3','#c6977f','#96685a','#785146','#433c39','#d7aa88'],
+    ['#becdbd','#e2e7d0','#b9c5ae','#92ac8c','#4f795e','#264f46','#91b5a5'],
+    ['#99bbce','#e9e3d8','#adbec5','#728596','#425d77','#1c384b','#829da8'],
+    ['#e3c270','#fff0c4','#c5b77d','#93975d','#626e3d','#344831','#abbb86']
+  ];
+  const [sky,fog,far,mid,near,ink,water]=palettes[index%6];
+  const id='paint'+index;
+  let seed=57+index*714;
+  function random(){seed=seed*16807%2147483647;return seed/2147483647}
+  const path=(d,fill,opacity=1)=>'<path fill="'+fill+'" opacity="'+opacity+'" d="'+d+'"/>';
+  function pine(x,y,h,color){
+    let d='M'+x+' '+(y-h);
+    for(const side of [1,-1]){
+      for(let k=1;k<7;k++)d+='L'+(x+side*(0.036+k*.021)*h)+' '+(y-h+k*h*.15)+'l'+(-side*(.035+k*.009)*h)+' '+(-h*.035);
+      d+='L'+x+' '+y+'Z M'+x+' '+(y-h);
+    }
+    return path(d,color);
+  }
+  let art='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 256" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="'+fog+'"/></linearGradient></defs><rect width="400" height="256" fill="url(#'+id+')"/>';
+  art+='<circle cx="'+[255,91,301,136,288,192][index%6]+'" cy="71" r="32" fill="#fff6d2"/>';
+  for(let i=0;i<10;i++){
+    const x=random()*420-40,y=24+random()*82;
+    art+=path('M'+x+' '+y+'q24 -4 85 0q-30 4 -85 0',fog,.65);
+  }
+  for(let k=0;k<3;k++){
+    let d='M-4 216';
+    for(let x=-4;x<=408;x+=4){
+      const y=104+k*31+Math.sin(x/42+index*2+k*2)*22+Math.sin(x/17+k+index)*5+random()*6;
+      d+='L'+x+' '+y;
+      if(k===2&&index!==1&&random()<.85)art+=pine(x,y+6,9+random()*22,near);
+    }
+    art+=path(d+'V230H-4Z',[far,mid,near][k]);
+  }
+  art+=path('M0 181H400V256H0Z',water);
+  for(let i=0;i<72;i++){
+    const x=random()*418-18,y=184+random()*70;
+    art+=path('M'+x+' '+y+'h'+(random()*60+8)+'l-7 1.8Z',i%3?fog:mid,.55);
+  }
+  if(index===1){
+    art+=path('M235 194L250 91H278L293 194Z','#fff4d6')+
+      path('M243 137H285L288 159H240ZM242 78L264 61L286 78Z','#b95136')+
+      path('M247 78H281V94H247ZM237 94H291V99H237ZM260 111h9v14h-9Z',ink)+
+      path('M252 81H276V91H252Z','#ffd591')+path('M156 201L201 182L266 176L319 185L400 157V212H200Z',ink);
+  }else if(index===2){
+    art+=path('M163 153H249V199H163Z','#f4d6a7')+path('M146 155L177 124H233L263 155Z','#813625')+
+      path('M177 169h13v15h-13zm38-4h18v34h-18zm8-32v-21h10v21Z',ink);
+  }
+  if(index!==1){
+    art+=path('M0 197Q64 179 132 196T224 207L0 217Z',ink);
+    for(let i=0;i<22;i++){
+      const x=random()*154;
+      art+=pine(x,202-random()*11,(150-x)*(.25+.6*random())+12,ink);
+    }
+  }
+  for(let i=0;i<4;i++){
+    const x=140+random()*94,y=33+random()*47;
+    art+=path('M'+x+' '+y+'q7 -2 11 3q6 -6 14 -6q-10 3 -14 10q-4 -6 -11 -7',ink);
+  }
+  art+=path('M0 238 Q67 215 170 245 T400 218V256H0Z',ink);
+  for(let i=0;i<45;i++){
+    const x=random()*120+(i%2?300:-35);
+    art+=path('M'+x+' 257l'+(random()*40-22)+' '+(-random()*58)+'l12 60',ink);
+  }
+  return art+'</svg>';
+}
+if(typeof module!=='undefined')module.exports=landscape;
+
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const key='LXAltBracken.lang', core=globalThis.AltBracken;
+  let lang='en', data=[], sample=true, filter='allImages', opened=new Set(), problem='', busy=false;
+  try{if(localStorage.getItem(key)==='zh-CN')lang='zh-CN'}catch{}
+  const t=(k,args={})=>AltWords[lang][k].replace(/\{(\w+)\}/g,(_,v)=>args[v]);
+  const shapes={
+    add:'M12 5v14M5 12h14',box:'M4 4h6a3 3 0 1 1 5 0h5v7a3 3 0 1 0 0 5v4H4v-5a3 3 0 1 0 0-6Z',
+    lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+    info:'M12 3a9 9 0 1 0 .01 0M12 11v5M12 7v.6',
+    fold:'M3 6h18M6 12h12M9 18h6',reload:'M3 10a9 9 0 1 1 1 7M3 4v6h6',
+    allImages:'M3 4h18v16H3ZM4 17l5-6 4 4 3-3 5 6M15 8h1',
+    text:'M12 3a9 9 0 1 0 .01 0M8 12l3 3 5-6',empty:'M12 3a9 9 0 1 0 .01 0M8 12h8',
+    missing:'M12 3l10 17H2ZM12 9v4M12 16v.5',unknown:'M12 3a9 9 0 1 0 .01 0M9 10a3 3 0 1 1 4 3l-1 1M12 17v.1',
+    decor:'M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z',
+    folder:'M3 5h6l3 3h9v12H3Z',toggle:'M7 6h10a6 6 0 1 1 0 12H7A6 6 0 0 1 7 6M16 9a3 3 0 1 0 .01 0',
+    tap:'M5 4l15 7-6 2 4 6-3 2-4-6-4 4Z'
+  };
+  function node(tag,cls='',text=''){
+    const e=document.createElement(tag);
+    e.className=cls;e.textContent=text;return e;
+  }
+  function icon(k){
+    const i=node('i');
+    i.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+shapes[k]+'"/></svg>';
+    return i;
+  }
+  document.querySelectorAll('[data-i]').forEach(i=>i.replaceWith(icon(i.dataset.i)));
+  const samples=[
+    {alt:'Morning light falls across a still lake, with dark pines on the near shore.'},
+    {},
+    {'aria-label':'A red-roofed cabin by the water','aria-description':'A flock of birds passes above the treetops at sunset.'},
+    {alt:''},{'aria-labelledby':'unavailable'},{alt:'',role:'presentation'}
+  ];
+  function reset(entries,example){
+    sample=example;data=entries;filter='allImages';opened.clear();$('mode').value='off';draw();
+  }
+  function useSample(){reset(core.list(samples),true)}
+  function updateLanguage(next,save){
+    lang=next==='zh-CN'?'zh-CN':'en';
+    if(save)try{localStorage.setItem(key,lang)}catch{}
+    document.documentElement.lang=lang;
+    document.title='LXAltBracken · '+t('title');
+    $('zh').setAttribute('aria-pressed',String(lang==='zh-CN'));
+    $('en').setAttribute('aria-pressed',String(lang==='en'));
+    $('mode').setAttribute('aria-label',t('filter'));
+    document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
+    report(problem);draw();
+  }
+  function report(code){problem=code;$('problem').textContent=code?t(code):''}
+  function item(row,n,entry,num){
+    const {kind,notes,alt}=row;
+    const e=node('div','item '+kind);e.dataset.kind=kind;e.tabIndex=-1;
+    const media=node('div','media');
+    if(sample)media.innerHTML=landscape(n-1);
+    else media.append(icon('allImages'));
+    const copy=node('div','copy'), head=node('div','line');
+    const idx=node('span','number',t('image',{n:String(n).padStart(2,'0')}));
+    const badge=node('span','badge',t(kind));badge.prepend(icon(kind));
+    head.append(idx,badge);
+    copy.append(head);
+    if(!sample)copy.append(node('div','group',entry.name||t('entry',{n:num})));
+    const caption=node('p','caption',alt?.trim()?alt:kind==='text'?notes[0][1]:t('body'+kind));
+    caption.dir='auto';copy.append(caption);
+    if(kind==='text'&&!alt?.trim())copy.append(node('span','src',notes[0][0]+' · '+t(alt===null?'missingAlt':'blankAlt')));
+    for(const [k,v] of notes){
+      if(!alt?.trim()&&kind==='text'&&k===notes[0][0])continue;
+      const info=node('div','aux');info.dir='auto';info.append(node('span','src',k),document.createTextNode(' '+v));
+      copy.append(info);
+    }
+    if(row.unresolved)copy.append(node('div','aux',t('broken')));
+    const more=node('details'), label=node('summary','',t('advice'));
+    more.dataset.num=n;
+    more.append(label,node('p','',t('tip'+kind)));
+    if(kind!=='text'||alt?.trim())more.append(node('p','raw',alt===null?t('missingAlt'):'alt = '+JSON.stringify(alt)));
+    copy.append(more);e.append(media,copy);return e;
+  }
+  function draw(){
+    const openNotes=new Set([...$('feed').querySelectorAll('details[open]')].map(d=>d.dataset.num));
+    const all=data.flatMap(x=>x.items);
+    $('feedtitle').textContent=sample?t('sample'):t('results');
+    $('index').replaceChildren();
+    for(const k of ['allImages','text','missing','empty','unknown','decor']){
+      const count=k==='allImages'?all.length:all.filter(x=>x.kind===k).length;
+      const button=node('button',k);
+      button.dataset.filter=k;button.setAttribute('aria-pressed',String(k===filter));
+      button.append(icon(k),node('span','',t(k)),node('b','',String(count)));
+      button.onclick=()=>{
+        filter=k;draw();document.querySelector('[data-filter="'+k+'"]').focus({preventScroll:true});
+      };
+      $('index').append(button);
+    }
+    const feed=$('feed'), frag=document.createDocumentFragment();
+    let n=0,folded=0;
+    data.forEach((entry,i)=>{
+      const rows=entry.items.map(r=>({row:r,n:++n})).filter(x=>filter==='allImages'||filter===x.row.kind);
+      if(!rows.length)return;
+      const wrap=node('article');
+      if(!opened.has(i)&&core.fold(entry.items,$('mode').value)){
+        folded++;
+        const label=node('div','placeholder');
+        const show=node('button','reveal',t('show'));
+        show.onclick=()=>{opened.add(i);draw();$('row'+rows[0].n).focus()};
+        label.append(icon('fold'),node('span','',t('hidden',{n:i+1,g:entry.items.filter(x=>x.gap).length})),show);
+        wrap.append(label);
+      }else for(const x of rows){
+        const el=item(x.row,x.n,entry,i+1);el.id='row'+x.n;
+        if(openNotes.has(String(x.n)))el.querySelector('details').open=true;
+        wrap.append(el);
+      }
+      frag.append(wrap);
+    });
+    if(!frag.childNodes.length)frag.append(node('p','no',t(all.length?'retry':'emptyFeed')));
+    feed.replaceChildren(frag);
+    $('count').textContent=t('summary',{n:all.length,g:all.filter(r=>r.gap).length})+
+      '  /  '+(folded?t('folded',{n:folded}):t('byline',{n:data.length}));
+  }
+  function setBusy(on){
+    busy=on;
+    for(const id of ['load','dismiss','scan','draft'])$(id).disabled=on;
+    $('scan').textContent=t(on?'pending':'scan');
+    $('editor').setAttribute('aria-busy',String(on));
+  }
+  $('editor').oncancel=e=>{if(busy)e.preventDefault()};
+  $('import').onclick=()=>{$('editor').showModal();$('draft').focus()};
+  $('guide').onclick=()=>$('help').showModal();
+  $('dismiss').onclick=()=>$('editor').close();
+  $('done').onclick=()=>$('help').close();
+  $('mode').onchange=()=>{opened.clear();draw()};
+  $('sample').onclick=useSample;
+  $('load').onclick=()=>$('file').click();
+  $('file').onchange=async()=>{
+    const f=$('file').files[0];$('file').value='';
+    if(!f)return;
+    if(f.size>1000000)return report('tooBig');
+    if(!/\.(html?|txt|json)$/i.test(f.name))return report('failedFile');
+    if($('draft').value&&!confirm(t('replace')))return;
+    setBusy(true);
+    try{
+      const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+      $('draft').value=text;report('');
+    }catch{report('failedFile')}finally{setBusy(false);$('draft').focus()}
+  };
+  $('scan').onclick=async()=>{
+    const src=$('draft').value.trim();
+    if(!src)return report('noscan');
+    if(new Blob([src]).size>1000000)return report('tooBig');
+    setBusy(true);report('');
+    await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));
+    try{
+      let entries;
+      if(src.startsWith('<')){
+        const holder=document.createElement('template');
+        holder.innerHTML=src; // inert, never attached, never cloned into the document
+        entries=core.collect(holder.content,'article,[role="article"]');
+      }else entries=core.list(JSON.parse(src));
+      reset(entries,false);$('editor').close();
+    }catch(e){report(e.message==='limit'?'limit':'invalid')}
+    finally{setBusy(false);if(problem)$('draft').focus()}
+  };
+  $('zh').onclick=()=>updateLanguage('zh-CN',true);
+  $('en').onclick=()=>updateLanguage('en',true);
+  window.addEventListener('storage',e=>{if(e.key===key)updateLanguage(e.newValue,false)});
+  updateLanguage(lang,false);useSample();
+})();
+</script>
+</body></html>
