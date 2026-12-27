@@ -1,0 +1,7 @@
+# Rights and compatibility
+
+LXIssueTamarack 0.1.0 is an independent MIT-licensed utility. Copyright 2026 xytlx. Retain the notice in LICENSE with redistributed copies or substantial portions. The code, synthetic examples, interface, SVG marks, documentation and preview of this interface are original to this project. Fonts are resolved locally. There are no embedded third-party fonts, logos, remote assets, hosted scripts or bundled runtimes.
+
+GitHub and Model Context Protocol names identify file formats or protocol compatibility. Their owners have not sponsored or endorsed this project. The implementation uses public [milestone semantics](https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones), the [MCP stdio transport](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) and [tool discovery and invocation](https://modelcontextprotocol.io/specification/2025-11-25/server/tools) for interoperability. It includes no third-party SDK, user posts or repository content.
+
+Use only data you may process and share. Issue titles, repository identifiers and history can be confidential. The board and adapter do not require a token or a network connection. The caller controls exports and any subsequent sharing. Node.js, the browser, Playwright and optional accessibility checks are external prerequisites for their respective operations and are not distributed here.

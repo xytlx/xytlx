@@ -1,0 +1,133 @@
+{
+  "files": [
+    "src/editor.ts",
+    "src/summary.ts",
+    "src/history.ts",
+    "src/drafts.ts",
+    "src/dates.ts",
+    "src/filters.ts",
+    "src/export.ts",
+    "src/print.ts"
+  ],
+  "rounds": [
+    {
+      "name": "Initial review",
+      "reviewed": [
+        "src/editor.ts",
+        "src/summary.ts",
+        "src/history.ts"
+      ],
+      "findings": [
+        {
+          "id": "a1",
+          "file": "src/editor.ts",
+          "start": 42,
+          "end": 49,
+          "rule": "STATE-04",
+          "severity": "high",
+          "summary": "Switching tabs discards unsaved edits",
+          "evidence": "Type a note, switch to Preview, then return to Edit. The note reverts to the last saved text."
+        },
+        {
+          "id": "b1",
+          "file": "src/summary.ts",
+          "start": 86,
+          "end": 86,
+          "rule": "TOTAL-02",
+          "severity": "medium",
+          "summary": "Weekly total includes hidden rows",
+          "evidence": "After filtering out Friday, the footer still adds its hours to the visible weekly subtotal."
+        },
+        {
+          "id": "c1",
+          "file": "src/history.ts",
+          "start": 112,
+          "end": 115,
+          "rule": "FOCUS-03",
+          "severity": "low",
+          "summary": "Caret jumps to the first line after undo",
+          "evidence": "Undo a change on line eight. The content returns, but the caret moves to the top."
+        }
+      ]
+    },
+    {
+      "name": "State transitions",
+      "reviewed": [
+        "src/editor.ts",
+        "src/drafts.ts",
+        "src/filters.ts"
+      ],
+      "findings": [
+        {
+          "id": "a2",
+          "file": "src/editor.ts",
+          "start": 42,
+          "end": 49,
+          "rule": "STATE-04",
+          "severity": "medium",
+          "summary": "Switching tabs discards unsaved edits",
+          "evidence": "A second tab change reproduces the loss. Only edits made after the last save disappear."
+        },
+        {
+          "id": "d1",
+          "file": "src/editor.ts",
+          "start": 47,
+          "end": 53,
+          "rule": "DRAFT-01",
+          "severity": "high",
+          "summary": "Tab change clears the draft buffer",
+          "evidence": "The tab handler creates an empty draft before the previous buffer has been saved."
+        }
+      ]
+    },
+    {
+      "name": "Boundary cases",
+      "reviewed": [
+        "src/summary.ts",
+        "src/dates.ts"
+      ],
+      "findings": [
+        {
+          "id": "b2",
+          "file": "src/summary.ts",
+          "start": 86,
+          "end": 86,
+          "rule": "TOTAL-02",
+          "severity": "medium",
+          "summary": "Weekly total includes hidden rows",
+          "evidence": "The footer shows 32 hours even though the four remaining entries add up to 26."
+        },
+        {
+          "id": "e1",
+          "file": "src/dates.ts",
+          "start": 24,
+          "end": 27,
+          "rule": "TIME-08",
+          "summary": "Month label uses UTC at local midnight",
+          "severity": "medium",
+          "evidence": "The June view still shows May during the first hour in an eastern time zone."
+        }
+      ]
+    }
+  ],
+  "goals": {
+    "coverage": 8,
+    "distinct": 6,
+    "maxRounds": 6,
+    "quiet": 2
+  },
+  "decisions": [
+    {
+      "ids": [
+        "c1"
+      ],
+      "status": "keep"
+    },
+    {
+      "ids": [
+        "e1"
+      ],
+      "status": "keep"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<!--
+{{LICENSE}}
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXResetGnomon</title>
+<style>{{web/style.css}}</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span aria-hidden="true">{{icon.svg}}</span>LXResetGnomon</div>
+  <div class="tools">
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <button id="import" data-icon="import" data-i="import"></button>
+    <button id="save" data-icon="save" data-i="save"></button>
+    <button id="help" data-icon="help" data-i="help"></button>
+  </div>
+  <div class="segments language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+  <div class="top">
+    <h1 data-i="title"></h1>
+    <div class="segments scope"><button id="demo" data-i="demo" data-icon="flask"></button><button id="mine" data-i="mine"></button></div>
+    <button id="export" class="dark" data-i="export" data-icon="calendar"></button>
+  </div>
+  <div id="notice" role="status" hidden></div>
+  <div class="layout">
+    <section class="board" aria-labelledby="timing">
+      <div class="sky">
+        <div class="art" aria-hidden="true">{{web/sky.svg}}</div>
+        <div class="watch">
+          <h2 id="timing"></h2>
+          <div id="digits" role="timer"></div>
+          <div id="nextName"></div>
+        </div>
+        <div class="clock"><span data-icon="globe" id="localZone"></span><span id="localTime"></span></div>
+        <div class="axis" aria-hidden="true" id="axis"></div>
+      </div>
+      <div class="list">
+        <div class="filters">
+          <div id="filters"><button data-filter="up"></button><button data-filter="all"></button><button data-filter="used"></button><button data-filter="expired"></button><button data-filter="past"></button></div>
+          <label class="sort"><span data-icon="sort"></span><select id="order" data-a="sort"><option value="next" data-i="next"></option><option value="expiry" data-i="expiry"></option></select></label>
+        </div>
+        <div class="columns grid" aria-hidden="true"><span data-i="service"></span><span data-i="moment"></span><span data-i="left"></span><span></span></div>
+        <div id="rows"></div>
+      </div>
+    </section>
+    <aside id="ticket" aria-labelledby="editorTitle">
+      <div class="ticketTop"><h2 id="editorTitle"></h2><span class="bars" aria-hidden="true"></span></div>
+      <div class="tear"></div>
+      <form id="editor" novalidate autocomplete="off">
+        <div class="segments kinds"><button type="button" id="reset" data-i="reset" data-icon="ticket"></button><button type="button" id="recovery" data-i="recovery" data-icon="recover"></button></div>
+        <label for="service" data-i="service"></label>
+        <input id="service" required maxlength="80" data-p="serviceHint" dir="auto">
+        <label for="label" data-i="label"></label>
+        <input id="label" maxlength="80" data-p="labelHint" dir="auto">
+        <div class="field"><label for="zone" data-i="zone"></label><button type="button" id="local" data-i="local"></button></div>
+        <input id="zone" list="zones" maxlength="54" spellcheck="false" data-p="zoneHint">
+        <datalist id="zones"></datalist>
+        <div id="resetTimes">
+          <label for="start" data-i="start"></label>
+          <div class="time"><input id="start" maxlength="80" data-p="timeHint" spellcheck="false"><button type="button" data-pick="start" data-icon="calendar" data-a="pickStart"></button></div>
+          <label for="expiry" data-i="expiryTime"></label>
+          <div class="time"><input id="expiry" maxlength="80" data-p="timeHint" spellcheck="false"><button type="button" data-pick="expiry" data-icon="calendar" data-a="pickExpiry"></button></div>
+        </div>
+        <div id="recoverTimes" hidden>
+          <label for="recover" data-i="recoverTime"></label>
+          <div class="time"><input id="recover" maxlength="80" data-p="timeHint" spellcheck="false"><button type="button" data-pick="recover" data-icon="calendar" data-a="pickRecover"></button></div>
+        </div>
+        <p class="hint" data-i="timeNote"></p>
+        <p id="error" role="alert" hidden></p>
+        <div class="buttons"><button type="button" id="cancel" data-i="cancel" hidden></button><button id="submit" class="gold"></button></div>
+      </form>
+      <div id="detail" hidden>
+        <div id="info"></div>
+        <div class="buttons"><button id="back" data-i="back"></button><button id="edit" class="dark"></button></div>
+        <div class="buttons"><button id="used"></button><button id="remove" data-i="remove" data-icon="trash"></button></div>
+      </div>
+    </aside>
+  </div>
+  <div class="foot"><span data-icon="lock" data-i="privacy"></span><span>LXResetGnomon 0.1.0</span></div>
+</main>
+<dialog id="calendar" aria-labelledby="calTitle">
+  <div class="dialogTop"><h2 id="calTitle" data-i="export"></h2><button data-close data-a="close" data-icon="x"></button></div>
+  <p id="calSummary"></p>
+  <div id="preview"></div>
+  <label for="alarm" data-i="alarm"></label>
+  <select id="alarm"></select>
+  <p class="hint" data-i="calHelp"></p>
+  <button id="ics" class="gold" data-icon="save" data-i="download"></button>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="dialogTop"><h2 id="guideTitle" data-i="help"></h2><button data-close data-a="close" data-icon="x"></button></div>
+  <h3 data-i="add"></h3><p data-i="g1"></p>
+  <h3 data-i="zone"></h3><p data-i="g2"></p>
+  <h3 data-i="save"></h3><p data-i="g3"></p>
+  <h3 data-i="export"></h3><p data-i="g4"></p>
+</dialog>
+<dialog id="picker" aria-labelledby="pickLabel">
+  <div class="dialogTop"><h2 id="pickLabel"></h2><button data-close data-a="close" data-icon="x"></button></div>
+  <label for="chosen" data-i="dateTime"></label>
+  <input type="datetime-local" id="chosen" min="2000-01-01T00:00" max="2099-12-31T23:59:59" step="1">
+  <p id="pickedZone"></p>
+  <button id="apply" data-i="apply" class="gold"></button>
+</dialog>
+<script>
+{{adapter/core.cjs}}
+const messages={{web/messages.json}}
+{{web/app.js}}
+{{web/actions.js}}
+</script>
+</body>
+</html>

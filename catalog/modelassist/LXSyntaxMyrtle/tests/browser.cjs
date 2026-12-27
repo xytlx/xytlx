@@ -1,0 +1,197 @@
+'use strict'
+// Test-only Playwright script. Point AXE_PATH at a trusted local axe-core distribution.
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+const {pathToFileURL}=require('node:url')
+const fs=require('node:fs')
+const path=require('node:path')
+const [, ,html,channel]=process.argv
+const axe=process.env.AXE_PATH||process.env.AXE_JS
+const url=pathToFileURL(path.resolve(html)).href
+const key='LXSyntaxMyrtle.language'
+const pretty=x=>JSON.stringify(x,null,2)
+const schema={type:'object',properties:{
+  route:{type:'string',minLength:3}, mode:{type:'string',enum:['rail','ferry']},
+  stops:{type:'array',items:{type:'object',properties:{city:{type:'string'},minutes:{type:'integer',minimum:1}},
+    required:['city','minutes']}},confirmed:{type:'boolean'}},
+  required:['route','mode','stops','confirmed'],additionalProperties:false}
+const sample=(route,mode,minutes,ok)=>({route,mode,stops:[{city:'Harbor',minutes}],confirmed:ok})
+const custom=[sample('Orchard','rail',12,true),sample('Bayside','ferry',8,false),
+  sample('Lakeside','air',-4,'yes'),sample('Hillcrest','rail',18,true)]
+async function run(){
+  assert(fs.existsSync(html))
+  const browser=await chromium.launch({channel,headless:true})
+  try {
+    console.log(channel,browser.version(),process.platform,process.version)
+    const errors=[]
+    async function pageFor(width=1440,height=900,scale=1){
+      const ctx=await browser.newContext({locale:'zh-CN',offline:true,
+        viewport:{width,height},deviceScaleFactor:scale})
+      await ctx.route(/^https?:/,route=>{errors.push('network');return route.abort()})
+      const page=await ctx.newPage()
+      page.setDefaultTimeout(6000)
+      page.on('pageerror',e=>errors.push(e.message))
+      return page
+    }
+    const p=await pageFor()
+    const click=id=>p.locator('#'+id).click()
+    const lang=page=>page.locator('html').getAttribute('lang')
+    const shot=async name=>{
+      if(!process.env.SHOTS)return
+      await p.mouse.move(2,2)
+      await p.locator('#notice:empty').waitFor({state:'attached'})
+      await p.screenshot({path:path.join(process.env.SHOTS,name+'.png'),animations:'disabled',fullPage:true})
+    }
+    async function scan(label) {
+      if(!axe) return
+      if(!await p.evaluate(()=>!!window.axe)) await p.evaluate(fs.readFileSync(axe,'utf8'))
+      const issues=await p.evaluate(async()=>(await window.axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target).slice(0,6),v.nodes[0].failureSummary]))
+      console.log('axe',label,JSON.stringify(issues))
+      assert.deepEqual(issues,[])
+    }
+    async function layout(page){
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+      for(const id of ['en','zh','load','schema','edit','export']) assert(await page.locator('#'+id).isVisible(),id)
+    }
+    const setDraft=s=>p.locator('#draft').fill(s)
+    const submit=async()=>{await click('apply');await p.locator('dialog[open]').waitFor({state:'hidden'})}
+    const download=async id=>{
+      const event=p.waitForEvent('download')
+      await click(id)
+      const file=await event
+      return fs.readFileSync(await file.path(),'utf8')
+    }
+    await p.goto(url)
+    assert.equal(await lang(p),'en')
+    await layout(p)
+    assert.equal(await p.locator('#rail button').count(),6)
+    assert.equal(await p.locator('#issues .finding').count(),2)
+    await shot('en')
+    await scan('sample')
+    await p.locator('#issues .finding').last().focus()
+    await p.keyboard.press('Enter')
+    assert.match(await p.locator('#pointer').innerText(),/\/care\/days/)
+    await click('edit')
+    const edit=p.locator('#editor')
+    await edit.fill('{"name":"Zoë"}')
+    await click('zh')
+    assert.equal(await lang(p),'zh-CN')
+    assert.equal(await edit.inputValue(),'{"name":"Zoë"}')
+    await click('en')
+    p.once('dialog',d=>d.accept())
+    await click('cancelEdit')
+    await click('schema')
+    await setDraft('{"items":{"pattern":"x"}}')
+    await click('apply')
+    await p.locator('#error').filter({hasText:'/items/pattern'}).waitFor()
+    await setDraft(pretty(schema))
+    await submit()
+    await click('load')
+    await p.selectOption('#format','array')
+    await setDraft('not an array')
+    await click('apply')
+    await p.waitForFunction(()=>document.getElementById('error').textContent.length>0)
+    await scan('import error')
+    await setDraft(pretty(custom))
+    await submit()
+    await p.locator('#rail button').nth(2).click()
+    assert.equal(await p.locator('#issues .finding').count(),3)
+    await p.locator('#issues .finding').nth(1).click()
+    await p.evaluate(()=>scrollTo(0,0))
+    await shot('action')
+    assert.equal(await p.locator('#source mark').innerText(),'-4')
+    await click('edit')
+    const fixed=pretty(sample('Lakeside','rail',9,true))
+    await edit.fill(fixed)
+    await click('recheck')
+    await p.locator('#restore').waitFor()
+    await click('zh')
+    await p.evaluate(()=>scrollTo(0,0))
+    assert.doesNotMatch(await p.locator('#notice').innerText(),/updated/)
+    assert.notEqual(await p.locator('#notice').evaluate(el=>getComputedStyle(el).position),'fixed')
+    await shot('zh')
+    await scan('corrected zh')
+    p.once('dialog',d=>d.accept())
+    await click('restore')
+    await click('export')
+    const r=JSON.parse(await download('report'))
+    assert.equal(r.failed,1)
+    assert.equal(r.results[2].issues[1].path,'/stops/0/minutes')
+    assert.match(r.results[2].issues[1].message,/范围/)
+    assert.deepEqual(JSON.parse(await download('rules')),schema)
+    assert.deepEqual(JSON.parse(await download('good')),[custom[0],custom[1],custom[3]])
+    assert.deepEqual(JSON.parse(JSON.parse(await download('bad'))[0].text),custom[2])
+    await p.keyboard.press('Escape')
+    p.once('dialog',d=>d.dismiss())
+    await click('sample')
+    assert.equal(await p.locator('#rail button').count(),4)
+    await click('failed')
+    assert.equal(await p.locator('#rail button').count(),1)
+    await click('all')
+    p.on('dialog',d=>d.accept())
+    await click('load')
+    await p.selectOption('#format','jsonl')
+    const payload='{"route":"<svg onload=alert(1)>"}\nnot JSON\n{}'
+    await p.locator('#file').setInputFiles({name:'batch.jsonl',mimeType:'text/plain',buffer:Buffer.from(payload)})
+    await p.waitForFunction(s=>document.querySelector('#draft').value===s,payload)
+    await submit()
+    assert.equal(await p.locator('#rail button').count(),3)
+    await p.locator('#rail button').nth(1).click()
+    await p.locator('#issues').filter({hasText:'JSON'}).waitFor()
+    await click('load')
+    await p.selectOption('#format','single')
+    await setDraft(fixed)
+    await submit()
+    assert.equal(await p.locator('#rail button').count(),1)
+    await click('passed')
+    await click('load')
+    await p.selectOption('#format','single')
+    await p.selectOption('#operation','append')
+    const two=sample('New','rail',-1,true)
+    two.stops.push({city:'North',minutes:-2})
+    await setDraft(JSON.stringify(two))
+    await submit()
+    assert.equal(await p.locator('#rail button').count(),2)
+    await p.locator('#issues .finding').last().click()
+    assert.equal(await p.locator('#source mark').textContent(),'-2')
+    assert.equal(await p.locator('#tree .focused').getAttribute('data-path'),'/stops/1/minutes')
+    await click('edit')
+    await edit.fill(' '.repeat(65537))
+    await click('recheck')
+    await p.locator('#warning').filter({hasText:'65,536'}).waitFor()
+    await click('cancelEdit')
+    await click('clear')
+    assert.equal(await p.locator('#rail button').count(),0)
+    await scan('empty')
+    await click('sample')
+    await p.reload()
+    assert.equal(await lang(p),'zh-CN')
+    await p.evaluate(k=>localStorage.setItem(k,'invalid'),key)
+    await p.reload()
+    assert.equal(await lang(p),'en')
+    await p.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}}))
+    await p.reload()
+    await click('zh')
+    assert.equal(await lang(p),'zh-CN')
+    await click('en')
+    await click('help')
+    await p.keyboard.press('Escape')
+    assert(await p.locator('#help').evaluate(el=>el===document.activeElement))
+    for(const [width,height,scale] of [[960,720,1],[1280,800,1],[1152,720,1.25],[720,450,2]]){
+      // Match the CSS viewport and pixel density at desktop zoom on a 1440 × 900 screen.
+      const q=await pageFor(width,height,scale)
+      await q.goto(url)
+      await layout(q)
+      await q.click('#zh')
+      await layout(q)
+      await q.click('#edit')
+      await q.click('#recheck')
+      await q.locator('#edit').waitFor()
+      await q.context().close()
+      console.log('layout',width,height,scale)
+    }
+    assert.deepEqual(errors,[])
+    console.log('PASS offline, sample, edit, import, restore, downloads, language, keyboard and layout')
+  } finally {await browser.close()}
+}
+run().catch(e=>{console.error(e); process.exitCode=1})

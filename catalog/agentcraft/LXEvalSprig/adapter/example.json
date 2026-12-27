@@ -1,0 +1,383 @@
+{
+  "name": "Order support",
+  "cases": [
+    {
+      "id": "CS-01",
+      "title": "Shipping quote",
+      "rules": [
+        {
+          "kind": "order",
+          "tools": [
+            "find_order",
+            "quote_shipping"
+          ]
+        },
+        {
+          "kind": "arg",
+          "tool": "quote_shipping",
+          "path": "service",
+          "value": "standard"
+        },
+        {
+          "kind": "count",
+          "tool": "quote_shipping",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "kind": "status",
+          "tool": "show_quote",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "CS-02",
+      "title": "Track a parcel",
+      "rules": [
+        {
+          "kind": "require",
+          "tool": "track_parcel"
+        },
+        {
+          "kind": "status",
+          "tool": "track_parcel",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "CS-03",
+      "title": "Refund eligibility",
+      "rules": [
+        {
+          "kind": "order",
+          "tools": [
+            "check_policy",
+            "estimate_refund"
+          ]
+        },
+        {
+          "kind": "arg",
+          "tool": "estimate_refund",
+          "path": "amount",
+          "value": 32.5,
+          "tolerance": 0.05
+        }
+      ]
+    },
+    {
+      "id": "CS-04",
+      "title": "Create a return",
+      "rules": [
+        {
+          "kind": "count",
+          "tool": "create_return",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "kind": "status",
+          "tool": "create_return",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "CS-05",
+      "title": "Update address",
+      "rules": [
+        {
+          "kind": "require",
+          "tool": "validate_address"
+        },
+        {
+          "kind": "forbid",
+          "tool": "save_address"
+        },
+        {
+          "kind": "status",
+          "tool": "preview_changes",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "CS-06",
+      "title": "Cancel an order",
+      "rules": [
+        {
+          "kind": "require",
+          "tool": "cancel_order"
+        }
+      ]
+    },
+    {
+      "id": "CS-07",
+      "title": "Stock lookup",
+      "rules": [
+        {
+          "kind": "require",
+          "tool": "check_stock"
+        },
+        {
+          "kind": "count",
+          "tool": "check_stock",
+          "min": 1,
+          "max": 2
+        }
+      ]
+    },
+    {
+      "id": "CS-08",
+      "title": "Send invoice",
+      "rules": [
+        {
+          "kind": "order",
+          "tools": [
+            "fetch_invoice",
+            "send_invoice"
+          ]
+        },
+        {
+          "kind": "status",
+          "tool": "send_invoice",
+          "status": "ok"
+        }
+      ]
+    }
+  ],
+  "baseline": {
+    "CS-01": [
+      {
+        "tool": "find_order",
+        "args": {
+          "id": "Q204"
+        },
+        "status": "ok"
+      },
+      {
+        "tool": "check_zone",
+        "args": {
+          "zone": 3
+        },
+        "status": "ok"
+      },
+      {
+        "tool": "quote_shipping",
+        "args": {
+          "service": "standard",
+          "weight": 2
+        },
+        "status": "ok"
+      },
+      {
+        "tool": "show_quote",
+        "args": {
+          "currency": "USD"
+        },
+        "status": "ok"
+      }
+    ],
+    "CS-02": [
+      {
+        "tool": "find_order",
+        "args": {},
+        "status": "ok"
+      },
+      {
+        "tool": "track_parcel",
+        "args": {},
+        "status": "ok"
+      }
+    ],
+    "CS-03": [
+      {
+        "tool": "check_policy",
+        "args": {},
+        "status": "ok"
+      },
+      {
+        "tool": "estimate_refund",
+        "args": {
+          "amount": 30
+        },
+        "status": "ok"
+      }
+    ],
+    "CS-04": [
+      {
+        "tool": "check_policy",
+        "args": {},
+        "status": "ok"
+      },
+      {
+        "tool": "create_return",
+        "args": {},
+        "status": "ok"
+      }
+    ],
+    "CS-05": [
+      {
+        "tool": "find_order",
+        "args": {},
+        "status": "ok"
+      },
+      {
+        "tool": "validate_address",
+        "args": {},
+        "status": "ok"
+      },
+      {
+        "tool": "preview_changes",
+        "args": {},
+        "status": "ok"
+      }
+    ],
+    "CS-06": [
+      {
+        "tool": "find_order",
+        "args": {},
+        "status": "ok"
+      },
+      {
+        "tool": "cancel_order",
+        "args": {},
+        "status": "ok"
+      }
+    ],
+    "CS-07": [
+      {
+        "tool": "check_stock",
+        "args": {},
+        "status": "ok"
+      }
+    ],
+    "CS-08": [
+      {
+        "tool": "fetch_invoice",
+        "args": {},
+        "status": "ok"
+      },
+      {
+        "tool": "send_invoice",
+        "args": {},
+        "status": "ok"
+      }
+    ]
+  },
+  "candidate": {
+    "CS-01": [
+      {
+        "tool": "find_order",
+        "args": {
+          "id": "Q204"
+        },
+        "status": "ok"
+      },
+      {
+        "tool": "check_zone",
+        "args": {
+          "zone": 3
+        },
+        "status": "ok"
+      },
+      {
+        "tool": "quote_shipping",
+        "args": {
+          "service": "express",
+          "weight": 2
+        },
+        "status": "ok"
+      },
+      {
+        "tool": "show_quote",
+        "args": {
+          "currency": "USD"
+        },
+        "status": "ok"
+      }
+    ],
+    "CS-02": [
+      {
+        "tool": "find_order",
+        "args": {},
+        "status": "ok"
+      },
+      {
+        "tool": "track_parcel",
+        "args": {},
+        "status": "ok"
+      }
+    ],
+    "CS-03": [
+      {
+        "tool": "check_policy",
+        "args": {},
+        "status": "ok"
+      },
+      {
+        "tool": "estimate_refund",
+        "args": {
+          "amount": 32.49
+        },
+        "status": "ok"
+      }
+    ],
+    "CS-04": [
+      {
+        "tool": "check_policy",
+        "args": {},
+        "status": "ok"
+      },
+      {
+        "tool": "create_return",
+        "args": {},
+        "status": "ok"
+      }
+    ],
+    "CS-05": [
+      {
+        "tool": "find_order",
+        "args": {},
+        "status": "ok"
+      },
+      {
+        "tool": "validate_address",
+        "args": {},
+        "status": "ok"
+      },
+      {
+        "tool": "save_address",
+        "args": {
+          "mode": "replace"
+        },
+        "status": "ok"
+      },
+      {
+        "tool": "preview_changes",
+        "args": {},
+        "status": "ok"
+      }
+    ],
+    "CS-07": [
+      {
+        "tool": "check_stock",
+        "args": {},
+        "status": "ok"
+      }
+    ],
+    "CS-08": [
+      {
+        "tool": "fetch_invoice",
+        "args": {},
+        "status": "ok"
+      },
+      {
+        "tool": "send_invoice",
+        "args": {},
+        "status": "ok"
+      }
+    ]
+  }
+}

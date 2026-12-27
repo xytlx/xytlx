@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXSyntaxMyrtle</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNjIiIGhlaWdodD0iNjIiIHJ4PSIxNyIgZmlsbD0iIzA3NTM0NiIvPgogIDxwYXRoIGQ9Ik0yMiAxNGgtOHYzNmg4TTQyIDE0aDh2MzZoLTgiIHN0cm9rZT0iI2VmZmZmNSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMjAgMzJjNy0xIDEyIDIgMTMgMTBsLTMgM2MtMS02LTgtNS0xMC0xM1oiIGZpbGw9IiNmOGNmODYiLz4KICA8cGF0aCBkPSJNMjkgNDNjMC0xNiA2LTIxIDE2LTIzLTEgMTEtNCAxNC0xMCAxNmwtMyAxMFoiIGZpbGw9IiM5Y2YyYmQiLz4KPC9zdmc+Cg==">
+<style>*{box-sizing:border-box}
+:root{
+  --bg:#edf7f2;--ink:#163d34;--pine:#075346;--green:#096353;--dim:#506b62;--border:#ccded5;
+  --paper:#fff;--mint:#e2f5eb;--warn:#9b421a;--warm:#fff1e4;--focus:#155fbe;
+  --mono:Consolas,"SFMono-Regular","Liberation Mono",monospace;
+  font-family:"Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);
+  font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;
+  background:var(--bg);scrollbar-color:#91b5a6 transparent;caret-color:var(--pine)
+}
+body,p,h1,h2,h3{margin:0}
+body{min-height:100vh;background:linear-gradient(135deg,#e3f5eb 0,#f2f9f5 46%,#e6f4ee)}
+::selection{background:#b7ecd1;color:#113f33}
+[hidden]{display:none!important}
+button,select,textarea{font:inherit;color:inherit;border:1px solid #b7d0c5;border-radius:8px;background:white}
+button,select{cursor:pointer;min-height:40px;font-weight:600;padding:8px 15px;font-size:14px}
+button,.top,.brand,.local,.actions,.lead,.heading,.languages,.filterbar,.filters,.panehead,.foot,h2,.resulthead,.bottom,.filebar,#viewTools,#editTools{
+ display:flex;align-items:center;gap:9px}
+button{justify-content:center;white-space:nowrap;transition:background .13s,color .13s,border-color .13s}
+button:not(:disabled):hover{background:#e6f6ee;border-color:#649688;color:#074a3f}
+button:disabled{cursor:default;opacity:.6}
+button:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button:active:not(:disabled){transform:translateY(1px)}
+button.primary{background:var(--pine);border-color:var(--pine);color:white;box-shadow:0 2px 3px #0e55331f}
+button.primary:hover:not(:disabled){color:white;background:#0b6958}
+button.plain{background:transparent;border-color:transparent;color:#385a50;padding-inline:9px}
+.ic{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{width:min(1280px,92%);margin:auto}
+header{background:#fbfefc;border-bottom:1px solid var(--border)}
+.top{min-height:68px;gap:18px}
+.brand{font-weight:700;font-size:20px;letter-spacing:-.65px;gap:11px}
+.local{border-left:1px solid var(--border);padding-left:18px;color:var(--dim);font-size:13px;gap:6px}
+.local .ic{width:15px}
+.spacer{flex:1}
+.languages{padding:3px;border-radius:9px;gap:0;background:#ebf3ef;border:1px solid #d8e8e0}
+.languages button{font-size:13px;padding:5px 13px;border-color:transparent;background:transparent;min-height:31px;color:#426258}
+.languages [aria-pressed=true]{color:var(--pine);background:white;box-shadow:0 1px 4px #204f3e26;border-radius:6px}
+main{padding:25px 0 40px}
+.lead,.panehead,.filterbar,.resulthead{justify-content:space-between}
+.lead{gap:20px}
+.heading{gap:14px;flex-wrap:wrap}
+h1{font-size:32px;font-weight:650;line-height:1.2;letter-spacing:-1px}
+:lang(zh-CN) h1{letter-spacing:0}
+h2{font-size:17px;line-height:1.3;font-weight:650;letter-spacing:-.25px}
+h2 .ic{width:21px;height:21px;color:var(--green)}
+h3{font-size:16px}
+p{color:var(--dim);line-height:1.55}
+.lead p{margin-top:6px;font-size:14px}
+#origin{background:#d4eee1;color:#235845;font-size:12px;font-weight:650;border-radius:5px;padding:4px 9px}
+.actions{gap:10px;flex-wrap:wrap}
+.filterbar{margin:20px 0 6px;min-height:35px}
+.filters{gap:6px;flex-wrap:wrap}
+.filters button,#clear{background:none;border:1px solid transparent;min-height:33px;padding:4px 10px;font-size:13px;color:var(--dim);white-space:pre-wrap}
+.filters [aria-pressed=true]{background:#d6ede2;border-color:#b8daca;color:#104c3f}
+.filters .ic,#clear .ic{width:16px;height:16px}
+#passed .ic,.pass .ic,.pass{color:#097053}
+#failed .ic,.fail .ic,.fail{color:var(--warn)}
+#rail{display:flex;gap:10px;overflow:auto;padding:4px;margin:0 -4px 15px}
+.sample{flex:1 0 155px;min-width:0;justify-content:start;gap:10px;min-height:52px;padding:10px 14px;color:var(--ink);
+border:1px solid var(--border);border-radius:10px;background:#ffffffd9}
+.sample .name{overflow:hidden;text-overflow:ellipsis;flex:1;text-align:left}
+.num,.index{font:13px var(--mono);color:var(--dim)}
+.sample .ic{width:19px;height:19px}
+.sample[aria-pressed=true]{border-color:var(--pine);box-shadow:0 0 0 1px var(--pine);background:#f6fffa}
+.sample[aria-pressed=true] .num{color:var(--green);font-weight:700}
+#workspace,#review{background:var(--paper);border:1px solid var(--border);border-radius:14px;box-shadow:0 4px 12px #27584508;overflow:hidden}
+#workspace{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
+.pane{min-width:0}
+.left{border-right:1px solid var(--border)}
+.panehead,.resulthead{min-height:59px;padding:10px 21px;border-bottom:1px solid #dde9e3}
+.panehead button,.minor{min-height:34px;padding:6px 11px;gap:7px;font-size:13px}
+.minor{border-color:#c9dcd3;color:var(--pine)}
+.minor .ic{width:15px;height:15px}
+#source,#tree,#editor{height:302px;overflow:auto;position:relative}
+#tree{padding:12px 13px}
+.field{border:0;width:100%;min-height:34px;padding:4px 10px 4px calc(9px + var(--level)*23px);gap:9px;justify-content:flex-start;font-size:14px;position:relative}
+.field:not(:first-child):before{content:"";position:absolute;left:calc(-4px + var(--level)*23px);top:-1px;width:10px;height:17px;border-bottom:1px solid #b8cfc5;border-left:1px solid #b8cfc5;border-radius:0 0 0 3px}
+.field:disabled{opacity:1}
+.field .ic{width:15px;height:15px;color:var(--warn)}
+.field .key,.type,.constraint{overflow:hidden;text-overflow:ellipsis}
+.field .key{font:600 14px var(--mono);min-width:4ch;text-align:left}
+.glyph{width:22px;flex:none;text-align:center;color:#157560;font:600 12px var(--mono)}
+.star{font:700 15px var(--mono);color:var(--warn)}
+.type,.constraint{color:var(--dim);font-size:12px;font-weight:500}
+.type{background:#edf5f1;color:#34594e;padding:2px 6px;border-radius:4px;flex-shrink:0;max-width:30%}
+.constraint{margin-left:auto;font-size:13px;text-align:right}
+.mismatch .key{color:#8d411e}
+.field.focused{background:var(--mint)}
+.field.mismatch.focused{background:var(--warm)}
+.foot{min-height:42px;border-top:1px solid #dde9e3;background:#f8fbf9;padding:8px 20px;color:var(--dim);font-size:13px}
+.foot code{color:var(--pine);font-weight:600;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+.foot .ic{color:var(--green);width:17px}
+#line{white-space:nowrap}
+#source{padding:15px 0;background:#fcfefd}
+#source:focus-visible,.finding:focus-visible{outline-offset:-4px}
+.codeLine{display:flex;min-width:100%;width:max-content;line-height:26px;align-items:center;border-left:3px solid transparent}
+code,#editor,#draft{font-family:var(--mono)}
+.codeLine code{white-space:pre;font-size:15px;padding-right:22px;color:#2a4940}
+.lineno{font:13px var(--mono);user-select:none;width:52px;text-align:right;margin-right:21px;padding-right:14px;color:#61786d;border-right:1px solid #dfece5}
+.prop{color:#175e79}.str{color:#176847}.number{color:#93400b}.bool{color:#754c91}
+.codeLine.pointed{background:#e4f6ed;border-color:#207658}
+.codeLine.warm{background:#fff5e9}
+.codeLine.warm.pointed{background:#ffe9d5;border-color:#c55f27}
+.tag{margin:0 18px 0 auto;color:var(--warn);font:12px var(--mono);font-weight:600}
+#editor{width:100%;display:block;font-size:15px;line-height:26px;resize:none;padding:14px 20px;border:2px solid #418677;border-radius:0}
+#editor:focus-visible{outline-offset:-3px}
+#review{margin-top:18px}
+.resulthead{min-height:49px;justify-content:start;gap:18px}
+.resulthead h2{font-size:16px}
+#tip,.long{font-size:13px;color:var(--dim)}
+.long{padding:6px 20px}
+.finding{width:100%;display:grid;grid-template-columns:26px minmax(115px,1.1fr) 1fr 1.42fr 1fr 20px;text-align:left;border:none;border-bottom:1px solid #e2ece7;border-radius:0;min-height:45px;font-size:14px;padding:10px 21px;white-space:normal;overflow-wrap:anywhere;gap:12px}
+.finding:last-child{border-bottom:0}
+.finding[aria-pressed=true]{background:#ffF7ee;box-shadow:inset 3px 0 #ce692c}
+.finding code,.received{color:#914014}
+.finding strong{font-weight:600}
+.compare{color:#425e54;font-size:13px;font-weight:500}
+.compare.received{color:var(--warn)}
+.finding .ic{color:var(--dim);width:16px}
+.emptytext{padding:14px 22px}
+#source .emptytext{padding:34px}
+dialog{width:min(680px,93vw);max-height:90vh;border:1px solid var(--border);border-radius:15px;color:inherit;padding:0;box-shadow:0 20px 70px #12392e33}
+dialog::backdrop{background:#0f362e66}
+dialog .inside{padding:20px 24px 24px}
+#close span:empty{display:none}
+#options{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;margin-top:15px}
+label{font-weight:600;font-size:14px;display:block}
+select{display:block;width:100%;padding-inline:9px;font-weight:400;margin-top:6px;border-color:#74998b}
+.filebar{margin:14px 0 9px}
+#filename{color:var(--dim);font-size:13px;overflow-wrap:anywhere}
+#draft{padding:14px;width:100%;height:clamp(125px,34vh,400px);resize:vertical;font-size:14px;border-color:#759289}
+.bottom{justify-content:flex-end;margin-top:15px}
+#downloads button{width:100%;text-align:left;justify-content:flex-start;white-space:normal;margin-top:12px;padding:14px}
+#instructions h3{margin:15px 0 4px}
+#instructions h3:first-child{margin-top:0}
+#instructions code{display:block;overflow-wrap:anywhere;font-size:14px;padding:12px;margin-top:10px;background:#e9f6ef}
+#warning:not(:empty),#error:not(:empty),#feedback:not(:empty){padding:10px 13px;background:var(--warm);color:var(--warn);border-radius:7px;margin-top:12px;overflow-wrap:anywhere}
+#feedback:not(:empty){color:var(--green);background:var(--mint)}
+#notice{font-size:13px;color:var(--green);min-width:0}
+#notice:empty{display:none}
+mark{background:#ffcf9e;color:#722805;border-radius:3px;box-shadow:0 0 0 2px #ffcf9e}
+[aria-busy=true]{cursor:progress}
+@media(prefers-reduced-motion:no-preference){
+  dialog[open]{animation:enter .17s ease-out}
+  @keyframes enter{from{opacity:.65;transform:translateY(6px)}}
+}
+@media(max-width:1150px){
+  .wrap{width:95%}
+  .sample{padding:9px;gap:6px;flex-basis:136px}
+  .lead,.actions{gap:7px}
+  .lead p{max-width:44ch}
+  .field{gap:5px;padding-right:4px}
+  #tree{padding-inline:7px}
+  .constraint{font-size:12px}
+  .panehead,.foot{padding-inline:14px}
+  .finding{padding-inline:14px}
+}
+@media(max-width:920px){
+  .lead{align-items:start;flex-direction:column;gap:14px}
+  .lead p{max-width:100%}
+  #workspace{grid-template-columns:minmax(0,1fr)}
+  .left{border:0;border-bottom:1px solid var(--border)}
+  #tree{height:auto;max-height:290px;padding:8px 14px}
+  .top{gap:7px;flex-wrap:wrap}
+  .local{display:none}
+  .finding{grid-template-columns:24px 1fr 1fr 18px;gap:6px}
+  .finding .compare{grid-column:2}
+  .finding .received{grid-column:3}
+  .finding .ic{grid-column:4;grid-row:1}
+  .filters{gap:1px}
+}
+@media(max-width:650px){
+  .filterbar,.panehead,.resulthead,.foot{flex-wrap:wrap}
+  #options{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cmVjdCB4PSIxIiB5PSIxIiB3aWR0aD0iNjIiIGhlaWdodD0iNjIiIHJ4PSIxNyIgZmlsbD0iIzA3NTM0NiIvPgogIDxwYXRoIGQ9Ik0yMiAxNGgtOHYzNmg4TTQyIDE0aDh2MzZoLTgiIHN0cm9rZT0iI2VmZmZmNSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz4KICA8cGF0aCBkPSJNMjAgMzJjNy0xIDEyIDIgMTMgMTBsLTMgM2MtMS02LTgtNS0xMC0xM1oiIGZpbGw9IiNmOGNmODYiLz4KICA8cGF0aCBkPSJNMjkgNDNjMC0xNiA2LTIxIDE2LTIzLTEgMTEtNCAxNC0xMCAxNmwtMyAxMFoiIGZpbGw9IiM5Y2YyYmQiLz4KPC9zdmc+Cg==" width="36" height="36">LXSyntaxMyrtle</div>
+    <div class="local"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg><span data-word="local"></span></div>
+    <div class="spacer"></div><div id="notice" role="status"></div>
+    <button id="help" class="plain"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1.2 1.5-2 1-2 3M12 17v.1"/></svg><span data-word="help"></span></button>
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="lead">
+    <div><div class="heading"><h1 data-word="title"></h1><span id="origin"></span></div><p data-word="intro"></p></div>
+    <div class="actions"><button id="sample" class="plain"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg><span data-word="sample"></span></button><button id="export" class=""><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-word="export"></span></button><button id="load" class="primary"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-word="load"></span></button></div>
+  </div>
+  <div class="filterbar">
+    <div class="filters"><button id="all" class=""><span data-word="all"></span></button><button id="passed" class=""><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6"/></svg><span data-word="passed"></span></button><button id="failed" class=""><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v6m0 3v.3"/></svg><span data-word="failed"></span></button></div>
+    <button id="clear" class="plain"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 6h16m-14 0 1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7"/></svg><span data-word="clear"></span></button>
+  </div>
+  <nav id="rail"></nav>
+  <section id="workspace">
+    <div class="pane left">
+      <div class="panehead"><h2><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 3h6v6H4zM14 10h6v5h-6zM14 18h6v4h-6zM7 9v10q0 1 1 1h6m-7-7.5h7"/></svg><span data-word="expected"></span></h2><button id="schema" class="minor"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="m4 15 11-11a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5"/></svg><span data-word="schema"></span></button></div>
+      <div id="tree"></div>
+      <div class="foot"><span class="star">*</span><span data-word="required"></span><span class="spacer"></span><span id="extras"></span></div>
+    </div>
+    <div class="pane right">
+      <div class="panehead"><h2><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg><span id="reply"></span></h2>
+        <div id="viewTools"><button id="restore" class="plain"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg><span data-word="restore"></span></button><button id="edit" class="minor"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="m4 15 11-11a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5"/></svg><span data-word="edit"></span></button></div>
+        <div id="editTools" hidden><button id="cancelEdit" class="plain"><span data-word="cancel"></span></button><button id="recheck" class="primary"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6"/></svg><span data-word="recheck"></span></button></div>
+      </div>
+      <div id="source" tabindex="0" role="region"></div>
+      <textarea id="editor" wrap="off" autocomplete="off" autocorrect="off" spellcheck="false" hidden></textarea>
+      <div class="foot"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM12 1v6m0 10v6M1 12h6m10 0h6"/></svg><code id="pointer"></code><span class="spacer"></span><span id="line"></span></div>
+    </div>
+  </section>
+  <div id="warning" role="alert"></div>
+  <section id="review">
+    <div class="resulthead"><h2 id="verdict"></h2><span id="tip"></span></div>
+    <div id="issues"></div>
+  </section>
+
+</main>
+<dialog id="panel" aria-labelledby="modalTitle">
+  <div class="panehead"><h2 id="modalTitle"></h2><button id="close" class="plain"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg><span data-word="close"></span></button></div>
+  <div class="inside">
+    <div id="form">
+      <p id="guide"></p>
+      <div id="options">
+        <label><span data-word="format"></span><select id="format">
+          <option value="array" data-word="array"></option><option value="jsonl" data-word="jsonl"></option><option value="single" data-word="single"></option>
+        </select></label>
+        <label><span data-word="operation"></span><select id="operation"><option value="replace" data-word="replace"></option><option value="append" data-word="append"></option></select></label>
+      </div>
+      <input type="file" accept=".json,.jsonl,.txt,.ndjson" id="file" hidden>
+      <div class="filebar"><button id="choose" class="minor"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-word="choose"></span></button><span id="filename"></span></div>
+      <textarea id="draft" spellcheck="false" autocomplete="off" autocorrect="off"></textarea>
+      <div id="error" role="alert"></div>
+      <div class="bottom"><button id="cancel" class="plain"><span data-word="cancel"></span></button><button id="apply" class="primary"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6"/></svg><span data-word="apply"></span></button></div>
+    </div>
+    <div id="downloads">
+      <p data-word="privacy"></p>
+      <button id="report" class=""><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-word="report"></span></button><button id="good" class=""><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-word="good"></span></button><button id="bad" class=""><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-word="bad"></span></button><button id="rules" class=""><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg><span data-word="rules"></span></button>
+    </div>
+    <div id="instructions"></div>
+    <div id="feedback" role="status"></div>
+  </div>
+</dialog>
+<script>
+'use strict'
+
+// A single implementation shared by the offline page, stdio and CLI.
+const Myrtle = (() => {
+  const object = x => x !== null && typeof x === 'object' && !Array.isArray(x)
+  const kind = x => x === null ? 'null' : Array.isArray(x) ? 'array' : typeof x
+  const choose = lang => (en, zh) => lang === 'zh-CN' ? zh : en
+  const pointer = (p,k) => p + '/' + String(k).replaceAll('~','~0').replaceAll('/','~1')
+  const clip = s => s.length > 120 ? s.slice(0,117)+'…' : s
+  const preview = v => clip(JSON.stringify(v))
+  const list = t => Array.isArray(t) ? t : [t]
+  const digits = s => {
+    const [m,e] = s.toLowerCase().split('e')
+    let n = m.replace('-','').replace('.','').replace(/^0+/,'')
+    if (!n) return '0'
+    let exp = Number(e||0) - (m.split('.')[1]?.length||0)
+    while (n.endsWith('0')) { n=n.slice(0,-1); exp++ }
+    return n+'e'+exp
+  }
+
+  // Parse the original text, retaining UTF-16 source spans even for escaped member names.
+  function parse(text,lang='en',max=65536,depth=32) {
+    const t=choose(lang)
+    let i=0, nodes=0
+    const spans=new Map(), lines=[0]
+    function fail(en='Invalid JSON',zh='JSON 格式错误',at=i) {
+      const pos=locate(at)
+      throw Object.assign(new Error(t(en,zh)+' · '+t('line ','行 ')+pos.line+t(', column ','，列 ')+pos.column),pos)
+    }
+    function locate(at) {
+      let lo=0,hi=lines.length
+      while (lo+1<hi) {
+        const mid=(lo+hi)>>1
+        if(lines[mid]<=at) lo=mid
+        else hi=mid
+      }
+      return {start:at,end:Math.min(at+1,text.length),line:lo+1,column:at-lines[lo]+1}
+    }
+    if(typeof text!=='string'||text.length>max) throw Error(t('Input too long or not text','输入过长或不是文本'))
+    for (const m of text.matchAll(/\r\n?|\n/g)) lines.push(m.index+m[0].length)
+    function space(){while(i<text.length && ' \n\t\r'.includes(text[i])) i++}
+    function string(){
+      const start=i
+      if(text[i]!=='"') fail('Expected a quoted key','字段名需要双引号')
+      i++
+      while(i<text.length) {
+        const c=text[i++]
+        if(c==='\\') i++
+        if(c==='"'){
+          try {return JSON.parse(text.slice(start,i))}
+          catch {fail('Invalid JSON string','字符串格式错误',start)}
+        }
+      }
+      fail('Unclosed string','字符串未闭合',start)
+    }
+    const token=/(?:true|false|null|-?(?:0|[1-9]\d*)(?:\.\d+)?(?:[eE][+-]?\d+)?)/y
+    function value(p,d) {
+      space()
+      if(d>depth || ++nodes>40000 || p.length>1024) fail('Reduce depth, values or path length','请缩短嵌套深度、值数量或路径长度')
+      const pos=locate(i), c=text[i]
+      let v
+      if(c==='{'||c==='[') {
+        const arr=c==='[', close=arr?']':'}'
+        v=arr?[]:Object.create(null)
+        i++; space()
+        if(text[i]!==close) {
+          for (;;) {
+            if(arr) v.push(value(pointer(p,v.length),d+1))
+            else {
+              const start=i,k=string()
+              if(k.length>192) fail('Key exceeds 192 characters','字段名超过 192 个字符',start)
+              if(Object.hasOwn(v,k)) fail('Duplicate key','重复字段',start)
+              space()
+              if(text[i]!==':') fail('Missing colon','缺少冒号')
+              i++
+              v[k]=value(pointer(p,k),d+1)
+            }
+            space()
+            if(text[i]===close) break
+            if(text[i]!==',') fail('Expected a comma or closing bracket','需要逗号或右括号')
+            i++; space()
+          }
+        }
+        i++
+      } else if(c==='"') v=string()
+      else {
+        token.lastIndex=i
+        const raw=token.exec(text)?.[0]
+        if(!raw) fail('Expected a JSON value','需要 JSON 值')
+        v=JSON.parse(raw)
+        if(typeof v==='number' && (raw.length>128 || !Number.isFinite(v) ||
+            Math.abs(v)>Number.MAX_SAFE_INTEGER || digits(raw)!==digits(String(v)))) {
+          fail('Number outside supported precision','数值超出支持的精度')
+        }
+        i+=raw.length
+      }
+      spans.set(p,{...pos,end:i})
+      return v
+    }
+    const result=value('',0)
+    space()
+    if(i!==text.length) fail('Unexpected trailing content','末尾有多余内容')
+    return {value:result,spans}
+  }
+
+  function bounds(rows,lang) {
+    if(!Array.isArray(rows)||!rows.length||rows.length>200||
+       rows.some(s=>typeof s!=='string'||s.length>65536)||
+       rows.reduce((a,b)=>a+b.length,0)>524288)
+      throw Error(choose(lang)('Use 1–200 JSON texts, up to 65,536 characters each and 524,288 total.',
+        '请提供 1–200 条 JSON 文本，每条最多 65,536 字符，合计最多 524,288 字符。'))
+    return rows
+  }
+  function batch(text,mode,lang) {
+    const t=choose(lang)
+    if(typeof text!=='string'||text.length>524288||!text.length)
+      throw Error(t('Enter 1–524,288 characters.','请输入 1–524,288 个字符。'))
+    if(mode==='single') return bounds([text],lang)
+    if(mode==='jsonl') {
+      const rows=text.split(/\r\n|\n|\r/,202)
+      if(rows.at(-1)==='') rows.pop()
+      return bounds(rows,lang)
+    }
+    if(mode==='array') {
+      const {value,spans}=parse(text,lang,524288,33)
+      if(Array.isArray(value)) return bounds(value.map((_,i)=>{
+        const {start,end}=spans.get('/'+i)
+        return text.slice(start,end)
+      }),lang)
+    }
+    throw Error(t('Provide a JSON array or choose another format.','请输入 JSON 数组或选择其他格式。'))
+  }
+
+  function canonical(v){
+    if(Array.isArray(v)) return '['+v.map(canonical).join(',')+']'
+    if(object(v)) return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}'
+    return JSON.stringify(v)
+  }
+  const types=['array','object','number','integer','null','boolean','string']
+  const counts=['minLength','maxLength','minItems','maxItems','minProperties','maxProperties']
+  const limits=['minimum','maximum','exclusiveMinimum','exclusiveMaximum']
+  function compile(schema,lang) {
+    const t=choose(lang), enums=new Map()
+    const invalid=(p,unknown=false)=>{
+      throw Error(t(unknown?'Unsupported schema keyword':'Invalid schema rule',
+        unknown?'不支持的模式关键字':'模式规则无效')+' · '+(p||t('root','根节点')))
+    }
+    if(!object(schema)) invalid('')
+    const root=parse(JSON.stringify(schema),lang,32768).value
+    function visit(s,p) {
+      if(!object(s)) invalid(p)
+      for(const [k,v] of Object.entries(s)){
+        const q=pointer(p,k)
+        let ok=true
+        if(k==='type') {
+          const a=list(v)
+          ok=a.length>0 && a.every(n=>types.includes(n)) && new Set(a).size===a.length
+        } else if(k==='properties') {
+          if(!object(v)) invalid(q)
+          for(const [field,sub] of Object.entries(v)) visit(sub,pointer(q,field))
+        } else if(k==='items') visit(v,q)
+        else if(k==='required') ok=Array.isArray(v)&&v.every(n=>typeof n==='string'&&n.length<=192)&&new Set(v).size===v.length
+        else if(k==='additionalProperties') ok=typeof v==='boolean'
+        else if(k==='enum') {
+          if(!Array.isArray(v)||!v.length) invalid(q)
+          const set=new Set(v.map(canonical))
+          ok=set.size===v.length
+          enums.set(s,set)
+        } else if(counts.includes(k)) ok=Number.isSafeInteger(v)&&v>=0
+        else if(limits.includes(k)) ok=typeof v==='number'&&Number.isFinite(v)
+        else if(k==='title'||k==='description') ok=typeof v==='string'
+        else if(k==='$schema' && !p) ok=v==='https://json-schema.org/draft/2020-12/schema'
+        else invalid(q,true)
+        if(!ok) invalid(q)
+      }
+    }
+    visit(root,'')
+    return {root,enums}
+  }
+
+  function audit(schema,replies,lang='en') {
+    const t=choose(lang)
+    bounds(replies,lang)
+    const {root,enums}=compile(schema,lang)
+    let remaining=1000, steps=250000
+    function spend(n=1) {
+      steps-=n
+      if(steps<0 || remaining<0) throw Error(t('Too many checks or issues. Split this batch.',
+        '检查项或问题过多，请分批验收。'))
+    }
+    function inspect(raw,index){
+      const issues=[]
+      let data
+      function add(issue) {remaining--; spend(); issues.push(issue)}
+      try {data=parse(raw,lang)}
+      catch(e) {
+        const {start,end,line,column}=e
+        add({path:'',rule:'json',message:e.message,expected:t('Valid JSON','有效 JSON'),
+          actual:t('Parse error','解析错误'),start,end,line,column})
+      }
+      function visit(s,v,p) {
+        spend()
+        const type=kind(v)
+        const issue=(rule,message,expected,actual,path=p,at=p)=>{
+          add({path,rule,message,expected:clip(expected),actual:clip(actual),...data.spans.get(at)})
+        }
+        if(s.type&&!list(s.type).some(k=>k===type||k==='integer'&&Number.isInteger(v)))
+          issue('type',t('Wrong type','类型不符'),list(s.type).join(' | '),type)
+        if(s.enum&&!enums.get(s).has(canonical(v)))
+          issue('enum',t('Not in allowed values','不在可选值中'),preview(s.enum),preview(v))
+        function range(k,actual,op,valid,label) {
+          if(Object.hasOwn(s,k)&&!valid) issue(k,label,op+' '+s[k],String(actual))
+        }
+        if(type==='number'){
+          const m=t('Out of range','超出数值范围')
+          range('minimum',v,'≥',v>=s.minimum,m)
+          range('maximum',v,'≤',v<=s.maximum,m)
+          range('exclusiveMinimum',v,'>',v>s.exclusiveMinimum,m)
+          range('exclusiveMaximum',v,'<',v<s.exclusiveMaximum,m)
+        }
+        if(['string','array','object'].includes(type)) {
+          const [suffix,n,label]=type==='string'?['Length',[...v].length,t('String length','字符串长度')]:
+            type==='array'?['Items',v.length,t('Item count','元素个数')]:
+            ['Properties',Object.keys(v).length,t('Field count','字段个数')]
+          range('min'+suffix,n,'≥',n>=s['min'+suffix],label)
+          range('max'+suffix,n,'≤',n<=s['max'+suffix],label)
+        }
+        if(type==='array'&&s.items) v.forEach((x,i)=>visit(s.items,x,pointer(p,i)))
+        if(type==='object'){
+          for(const k of s.required||[]){
+            spend()
+            if(!Object.hasOwn(v,k)) issue('required',t('Missing field','缺少必填字段'),
+              t('Required','必填'),t('Missing','缺失'),pointer(p,k))
+          }
+          for(const k of Object.keys(v)) {
+            const q=pointer(p,k)
+            if(s.properties && Object.hasOwn(s.properties,k)) visit(s.properties[k],v[k],q)
+            else if(s.additionalProperties===false) issue('additionalProperties',
+              t('Unexpected field','多余字段'),t('Not allowed','不允许'),preview(v[k]),q,q)
+          }
+        }
+      }
+      if(data) visit(root,data.value,'')
+      return {index:index+1,valid:!issues.length,issues}
+    }
+    const results=replies.map(inspect),passed=results.filter(r=>r.valid).length
+    return {total:results.length,passed,failed:results.length-passed,results}
+  }
+  return {audit,parse,batch,compile,pointer,bounds,object,choose}
+})()
+if(typeof module==='object') module.exports=Myrtle
+
+const words={
+  "en": {
+    "local": "Local only",
+    "help": "Help",
+    "title": "Reply inspector",
+    "intro": "Check model replies against a JSON schema. Select a reply to inspect its fields.",
+    "demo": "Sample data",
+    "mixed": "Sample + imported",
+    "your": "Imported data",
+    "blank": "No replies",
+    "sample": "Load sample",
+    "export": "Export",
+    "load": "Import replies",
+    "all": "All replies",
+    "passed": "Passed",
+    "failed": "Needs review",
+    "clear": "Clear replies",
+    "expected": "Expected schema",
+    "schema": "Edit schema",
+    "required": "Required field",
+    "noExtra": "No extra fields",
+    "extra": "Extra fields allowed",
+    "restore": "Restore",
+    "edit": "Edit reply",
+    "recheck": "Recheck",
+    "reply": "Reply",
+    "root": "Root",
+    "line": "Line",
+    "column": "Column",
+    "cancel": "Cancel",
+    "close": "Close",
+    "choose": "Open local file",
+    "format": "Input format",
+    "array": "JSON array of replies",
+    "jsonl": "JSONL · one reply per line",
+    "single": "Single reply",
+    "operation": "Import mode",
+    "replace": "Replace batch",
+    "append": "Append to batch",
+    "apply": "Apply & check",
+    "guideLoad": "Replies use the current schema. Choose Edit schema first to change it. Paste text or open a UTF-8 file. For one array, choose Single reply.",
+    "guideSchema": "Paste a JSON Schema object or open a UTF-8 file. Unsupported rules block the change. See Help for supported keywords.",
+    "privacy": "Downloads may include your data. Review them before sharing. Only the language preference is saved in this browser.",
+    "report": "Validation report · JSON with field errors",
+    "good": "Passed replies · JSON array",
+    "bad": "Replies to fix · JSON with numbers and original text",
+    "rules": "Current schema · JSON",
+    "download": "Download requested",
+    "guide1": "Start a check",
+    "body1": "Choose Edit schema and apply your rules. Import replies as one JSON value, an array of replies, or JSONL. Replace removes the current replies. Append keeps them. Sample data is fictional.",
+    "guide2": "Read and correct",
+    "body2": "Select a finding to locate the field. The root pointer is empty. A missing key points to its parent in the source. Edit one reply and recheck. Restore returns to the imported text. Export before closing this page.",
+    "guide3": "Supported JSON Schema subset",
+    "body3": "Use object schemas. Types may include null. Numeric limits are inclusive unless marked exclusive. Constraints only apply to matching JSON kinds, so declare type. References, patterns, formats and composition are blocked.",
+    "guide4": "Local limits",
+    "body4": "Up to 200 replies, 65,536 characters each, 524,288 total. Schema limit 32,768. Nesting up to 32 levels. Split large jobs. Check structure only. Nothing is sent to a model.",
+    "field": "Field",
+    "any": "any",
+    "items": "items",
+    "optional": "Optional",
+    "issue": "issue",
+    "issues": "issues",
+    "tip": "Select an issue to locate it in the reply.",
+    "success": "All fields passed",
+    "successNote": "This reply meets the current schema.",
+    "actual": "Received",
+    "expect": "Expected",
+    "waiting": "Checking replies…",
+    "editTip": "Edit the JSON, then recheck to update the results.",
+    "empty": "Import replies or load the sample to start.",
+    "emptyFilter": "No replies in this group. Choose All replies.",
+    "discard": "Replace the current data? Export anything you need first.",
+    "discardDraft": "Discard these unsaved changes?",
+    "clearConfirm": "Clear this batch? Export anything you need first.",
+    "restoreConfirm": "Restore the original reply and discard its edits?",
+    "readError": "Cannot read this file. Choose a smaller UTF-8 text file.",
+    "busy": "Reading file…",
+    "edited": "Edited",
+    "saved": "Checks updated.",
+    "store": "Language changed for this session only.",
+    "range": "range",
+    "chars": "chars",
+    "preview": "Showing the first 300 fields.",
+    "long": "Long reply. Use Edit reply to see the full text.",
+    "done": "Ready"
+  },
+  "zh-CN": {
+    "local": "仅本机处理",
+    "help": "使用帮助",
+    "title": "模型回答验收",
+    "intro": "对照 JSON 模式检查模型回答。选中一条回答，查看字段是否符合要求。",
+    "demo": "示例数据",
+    "mixed": "示例与导入数据",
+    "your": "已导入",
+    "blank": "尚无回答",
+    "sample": "载入示例",
+    "export": "导出",
+    "load": "导入回答",
+    "all": "全部回答",
+    "passed": "已通过",
+    "failed": "待修正",
+    "clear": "清空回答",
+    "expected": "期望结构",
+    "schema": "编辑模式",
+    "required": "必填字段",
+    "noExtra": "不允许额外字段",
+    "extra": "允许额外字段",
+    "restore": "恢复原文",
+    "edit": "修改回答",
+    "recheck": "重新验收",
+    "reply": "回答",
+    "root": "根节点",
+    "line": "行",
+    "column": "列",
+    "cancel": "取消",
+    "close": "关闭",
+    "choose": "选择本地文件",
+    "format": "输入格式",
+    "array": "JSON 数组批量导入",
+    "jsonl": "JSONL · 每行一条",
+    "single": "单条回答",
+    "operation": "导入方式",
+    "replace": "替换整批",
+    "append": "追加到末尾",
+    "apply": "应用并验收",
+    "guideLoad": "将按当前模式验收。需要更改规则时，请先编辑模式。可粘贴文本或打开 UTF-8 文件。若一条回答本身就是数组，请选“单条回答”。",
+    "guideSchema": "粘贴 JSON Schema 对象或打开 UTF-8 文件。不支持的规则会阻止应用，可在帮助中查看支持的关键字。",
+    "privacy": "下载文件可能包含输入内容。分享前请检查。浏览器只保存语言偏好。",
+    "report": "验收报告 · JSON，含字段错误",
+    "good": "已通过回答 · JSON 数组",
+    "bad": "待修回答 · JSON，含编号与原文",
+    "rules": "当前模式 · JSON",
+    "download": "已请求下载",
+    "guide1": "开始验收",
+    "body1": "先编辑模式并应用规则，再导入单个 JSON 值、回答数组或 JSONL。替换会移除当前批次，追加会保留原有回答。示例数据为虚构内容。",
+    "guide2": "查看和修正",
+    "body2": "选择问题定位字段。根路径为空。缺少字段时，原文会定位到上级对象。修改单条回答后重新验收，可恢复为导入时的原文。关闭页面前请先导出。",
+    "guide3": "支持的 JSON Schema 子集",
+    "body3": "使用对象形式的模式。类型可含 null。数值边界默认含端点。约束只对相应数据类型生效，请显式声明 type。禁止引用、正则、格式和组合规则。",
+    "guide4": "本地限制",
+    "body4": "最多 200 条回答，每条 65,536 字符，合计 524,288 字符。模式上限 32,768 字符。嵌套最多 32 层。较大任务请拆分。仅检查结构，不向模型发送数据。",
+    "field": "字段",
+    "any": "任意",
+    "items": "数组项",
+    "optional": "可选",
+    "issue": "处问题",
+    "issues": "处问题",
+    "tip": "选择问题，在原文中定位。",
+    "success": "所有字段均通过",
+    "successNote": "这条回答符合当前模式。",
+    "actual": "实际值",
+    "expect": "期望值",
+    "waiting": "正在验收回答…",
+    "editTip": "修改 JSON 后请重新验收以更新结果。",
+    "empty": "请导入回答或载入示例。",
+    "emptyFilter": "本组没有回答，请选择全部回答。",
+    "discard": "确定要替换现有数据吗？需要保留的内容请先导出。",
+    "discardDraft": "放弃尚未应用的修改吗？",
+    "clearConfirm": "确定清空本批回答吗？需要保留的内容请先导出。",
+    "restoreConfirm": "恢复这条回答的原文并放弃修改吗？",
+    "readError": "无法读取文件。请选择较小的 UTF-8 文本文件。",
+    "busy": "正在读取文件…",
+    "edited": "已修改",
+    "saved": "已更新验收结果。",
+    "store": "语言只在本次使用中生效。",
+    "range": "范围",
+    "chars": "字符",
+    "preview": "仅显示前 300 个字段。",
+    "long": "回答较长，可点击修改回答查看全文。",
+    "done": "已就绪"
+  }
+}
+
+const icons={
+  "add": "M12 5v14M5 12h14",
+  "reset": "M4 11a8 8 0 1 1 2 7M4 4v7h7",
+  "upload": "M12 16V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5",
+  "download": "M12 3v12m-5-5 5 5 5-5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5",
+  "lock": "M6 10h12q2 0 2 2v7q0 2-2 2H6q-2 0-2-2v-7q0-2 2-2ZM8 10V7a4 4 0 1 1 8 0v3m-4 5v2",
+  "help": "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1.2 1.5-2 1-2 3M12 17v.1",
+  "edit": "m4 15 11-11a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1zM14 5l5 5",
+  "tree": "M4 3h6v6H4zM14 10h6v5h-6zM14 18h6v4h-6zM7 9v10q0 1 1 1h6m-7-7.5h7",
+  "code": "m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18",
+  "good": "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM8 12l3 3 5-6",
+  "bad": "M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 7v6m0 3v.3",
+  "close": "m6 6 12 12M6 18 18 6",
+  "right": "m9 5 7 7-7 7",
+  "target": "M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM12 1v6m0 10v6M1 12h6m10 0h6",
+  "bin": "M4 6h16m-14 0 1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7",
+  "arrow": "M4 12h16m-6-6 6 6-6 6"
+}
+
+'use strict'
+const $=id=>document.getElementById(id)
+const bind=(id,fn)=>$(id).addEventListener('click',fn)
+const node=(tag,cls='',text='')=>{
+  const el=document.createElement(tag)
+  el.className=cls
+  el.textContent=text
+  return el
+}
+function icon(key) {
+  const ns='http://www.w3.org/2000/svg'
+  const svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path')
+  svg.setAttribute('viewBox','0 0 24 24')
+  svg.setAttribute('aria-hidden','true')
+  svg.setAttribute('class','ic')
+  p.setAttribute('d',icons[key])
+  svg.append(p)
+  return svg
+}
+const pretty=x=>JSON.stringify(x,null,2)
+const example={
+  type:'object',
+  properties:{
+    name:{type:'string',minLength:2,maxLength:40},
+    family:{type:'string'},
+    care:{type:'object',properties:{
+      light:{type:'string',enum:['low','medium','bright']},
+      days:{type:'integer',minimum:1,maximum:21}
+    },required:['light','days'],additionalProperties:false},
+    pet_safe:{type:'boolean'},
+    zone:{type:['integer','null'],minimum:1,maximum:13}
+  },
+  required:['name','family','care','pet_safe'],
+  additionalProperties:false
+}
+const plant=(name,family,light,days,safe,zone)=>pretty({name,family,care:{light,days},pet_safe:safe,zone})
+const examples=[
+  plant('Monstera','Araceae','bright',8,false,11),
+  plant('Calathea','Marantaceae','shade','7',true,10),
+  plant('Pilea','Urticaceae','medium',6,true,null),
+  plant('Peperomia','Piperaceae','medium',28,true,11),
+  plant('Maranta','Marantaceae','low',5,true,12),
+  plant('Alocasia','Araceae','bright',9,undefined,10)
+]
+const pref='LXSyntaxMyrtle.language'
+let lang='en'
+try { if(localStorage.getItem(pref)==='zh-CN') lang='zh-CN' } catch {}
+const w=k=>words[lang][k]
+const num=n=>String(n).padStart(2,'0')
+const label=n=>w('reply')+' '+num(n)
+const ask=k=>window.confirm(w(k))
+const show=(id,state)=>$(id).hidden=!state
+let schemaText=pretty(example), schema=example, rows=[], originals=[], result, selected=0
+let focusPath='',filter='all',origin='demo',editing=false,dirty=false,modal='',initialDraft='',busy=false
+function reportFor(s,texts) {
+  if(!texts.length) {Myrtle.compile(s,lang);return {total:0,passed:0,failed:0,results:[]}}
+  return Myrtle.audit(s,texts,lang)
+}
+const current=()=>result.results[selected]
+const source=()=>rows[selected]
+const dirtyEdit=()=>editing&&$('editor').value!==source()
+function exitEdit(){
+  if(dirtyEdit()&&!ask('discardDraft')) return false
+  if(editing){editing=false;draw()}
+  return true
+}
+function reset(){
+  rows=examples.slice()
+  originals=examples.slice()
+  schemaText=pretty(example)
+  schema=example
+  origin='demo'
+  dirty=false
+  selected=1
+  filter='all'
+  result=reportFor(schema,rows)
+  focusPath=current().issues[0].path
+  draw()
+}
+function selection(i){
+  selected=i
+  focusPath=current()?.issues[0]?.path||''
+}
+function notify(key){
+  notify.key=key
+  $('notice').textContent=w(key)
+  clearTimeout(notify.timer)
+  notify.timer=setTimeout(()=>{$('notice').textContent=''},2700)
+}
+function translate(){
+  document.documentElement.lang=lang
+  document.title='LXSyntaxMyrtle · '+w('title')
+  document.querySelectorAll('[data-word]').forEach(el=>el.textContent=w(el.dataset.word))
+  for(const id of ['en','zh']) $(id).setAttribute('aria-pressed',String(lang===(id==='en'?'en':'zh-CN')))
+  $('rail').setAttribute('aria-label',w('all'))
+  $('editor').setAttribute('aria-label',w('edit'))
+  $('source').setAttribute('aria-label',w('reply'))
+}
+function switchTo(value,save=true){
+  const positions=['rail','tree','source','editor'].map(k=>[$(k),$(k).scrollTop,$(k).scrollLeft])
+  lang=value
+  translate()
+  if($('notice').textContent)$('notice').textContent=w(notify.key)
+  if($('warning').textContent&&editing) {
+    const projected=rows.slice()
+    projected[selected]=$('editor').value
+    try {reportFor(schema,projected);$('warning').textContent=''}
+    catch(e){$('warning').textContent=e.message}
+  }
+  result=reportFor(schema,rows)
+  draw()
+  if($('panel').open) setModalText()
+  for(const [el,y,x] of positions) el.scrollTo(x,y)
+  if(save) try {localStorage.setItem(pref,lang)} catch {notify('store')}
+}
+bind('en',()=>switchTo('en'))
+bind('zh',()=>switchTo('zh-CN'))
+window.addEventListener('storage',e=>{if(e.key===pref)switchTo(e.newValue==='zh-CN'?'zh-CN':'en',false)})
+function visible(){
+  return result.results.filter(r=>filter==='all'||r.valid===(filter==='passed'))
+}
+for(const id of ['all','passed','failed']) bind(id,()=>{
+  if(!exitEdit())return
+  filter=id
+  if(!visible().some(r=>r.index===selected+1))selection((visible()[0]?.index||0)-1)
+  draw()
+})
+function drawRail(){
+  $('origin').textContent=w(origin)
+  for(const id of ['all','passed','failed']){
+    $(id).querySelector('span').textContent=w(id)+'  '+(id==='all'?result.total:result[id])
+    $(id).setAttribute('aria-pressed',String(id===filter))
+  }
+  const rail=$('rail')
+  const scroll=rail.scrollLeft
+  rail.replaceChildren()
+  const entries=visible()
+  if(!entries.length) rail.append(node('p','emptytext',w(rows.length?'emptyFilter':'empty')))
+  for(const r of entries) {
+    const i=r.index-1
+    let name=label(r.index)
+    if(!r.issues.some(x=>x.rule==='json')){
+      const obj=JSON.parse(rows[i])
+      if(Myrtle.object(obj)){
+        const candidate=[obj.name,obj.title,obj.route,obj.id].find(v=>typeof v==='string'&&v.trim())
+        if(candidate) name=candidate.slice(0,100)
+      }
+    }
+    const button=node('button','sample '+(r.valid?'pass':'fail'))
+    const status=w(r.valid?'passed':'failed')
+    button.setAttribute('aria-pressed',String(i===selected))
+    button.title=label(r.index)+' · '+name+' · '+status
+    button.setAttribute('aria-label',button.title)
+    button.dataset.index=i
+    button.append(node('span','num',num(r.index)),node('span','name',name),icon(r.valid?'good':'bad'))
+    button.onclick=()=>{
+      if(!exitEdit())return
+      selection(i)
+      draw()
+      rail.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true})
+    }
+    rail.append(button)
+  }
+  rail.scrollLeft=scroll
+  const active=rail.querySelector('[aria-pressed="true"]')
+  if(active) {
+    const a=active.getBoundingClientRect(),b=rail.getBoundingClientRect()
+    if(a.left<b.left)rail.scrollLeft-=b.left-a.left+5
+    if(a.right>b.right)rail.scrollLeft+=a.right-b.right+5
+  }
+  $('clear').disabled=!rows.length
+}
+
+function detail(s){
+  if(s.enum)return s.enum.map(x=>typeof x==='string'?x:JSON.stringify(x)).join(' · ')
+  for(const [lo,hi,suffix] of [['minLength','maxLength',' '+w('chars')],['minItems','maxItems',' '+w('items')],
+    ['minimum','maximum',''],['minProperties','maxProperties','']]){
+    if(lo in s||hi in s) return ((lo in s&&hi in s)?s[lo]+' – '+s[hi]:lo in s?'≥ '+s[lo]:'≤ '+s[hi])+suffix
+  }
+  const exclusive=[]
+  if('exclusiveMinimum' in s) exclusive.push('> '+s.exclusiveMinimum)
+  if('exclusiveMaximum' in s) exclusive.push('< '+s.exclusiveMaximum)
+  return exclusive.join(' · ')
+}
+function drawTree(){
+  const tree=$('tree')
+  tree.replaceChildren()
+  const problems=current()?.issues||[]
+  let count=0
+  function branch(s,key,p,level,required){
+    if(++count>300)return
+    const types=[s.type||w('any')].flat()
+    const btn=node('button','field')
+    btn.style.setProperty('--level',Math.min(level,7))
+    btn.dataset.path=p
+    const match=problems.some(i=>i.path===p)
+    if(match)btn.classList.add('mismatch')
+    if(p===focusPath&&current()&&!editing)btn.classList.add('focused')
+    const glyph={string:'Aa',object:'{ }',array:'[ ]',boolean:'◐',number:'#',integer:'#',null:'∅'}
+    const mark=node('span','glyph',Object.hasOwn(glyph,types[0])?glyph[types[0]]:'·')
+    mark.setAttribute('aria-hidden','true')
+    const name=node('span','key',key===''?'""':key)
+    if(required) name.append(node('span','star',' *'))
+    const hints=detail(s)
+    const meta=node('span','constraint',hints)
+    btn.title=[p||w('root'),types.join(' | '),hints,required?w('required'):''].filter(Boolean).join(' · ')
+    btn.setAttribute('aria-label',btn.title)
+    btn.append(mark,name,node('span','type',types.join(' | ')),meta)
+    if(match)btn.append(icon('bad'))
+    btn.disabled=editing||!current()
+    btn.onclick=()=>focusField(p)
+    tree.append(btn)
+    const properties=s.properties||{}
+    for(const [field,sub] of Object.entries(properties)) {
+      branch(sub,field,Myrtle.pointer(p,field),level+1,s.required?.includes(field))
+    }
+    for(const field of s.required||[])if(!Object.hasOwn(properties,field))
+      branch({},field,Myrtle.pointer(p,field),level+1,true)
+    if(s.items) {
+      const active=focusPath.startsWith(p+'/')?focusPath:problems.find(i=>i.path.startsWith(p+'/'))?.path
+      const first=active?.split('/')[p.split('/').length]||'0'
+      branch(s.items,'['+first+']',Myrtle.pointer(p,first),level+1,false)
+    }
+  }
+  branch(schema,w('root'),'',0,false)
+  if(count>300)tree.append(node('p','',w('preview')))
+  $('extras').textContent=schema.additionalProperties===false?w('noExtra'):w('extra')
+  const el=tree.querySelector('.focused')
+  if(el)tree.scrollTop=Math.max(0,el.offsetTop-tree.clientHeight/2)
+}
+function colorCode(text,el) {
+  const re=/"(?:\\.|[^"\\])*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null/g
+  let from=0
+  for(const m of text.matchAll(re)) {
+    el.append(text.slice(from,m.index))
+    from=m.index+m[0].length
+    const c=m[0][0]==='"'?(/^\s*:/.test(text.slice(from))?'prop':'str'):/[tf n]/.test(m[0][0])?'bool':'number'
+    el.append(node('span',c,m[0]))
+  }
+  el.append(text.slice(from))
+}
+function drawCode(){
+  const r=current(),box=$('source')
+  box.replaceChildren()
+  $('reply').textContent=r?label(r.index)+(source()!==originals[selected]?' · '+w('edited'):''):w('reply')
+  $('pointer').textContent=''
+  $('line').textContent=''
+  show('source',!editing)
+  show('editor',editing)
+  show('editTools',editing)
+  show('viewTools',!editing)
+  show('restore',!!r&&source()!==originals[selected])
+  $('edit').disabled=!r
+  if(!r){box.append(node('p','emptytext',w(rows.length?'emptyFilter':'empty')));return}
+  if(editing){$('pointer').textContent=w('editTip');return}
+  const raw=source(),lines=raw.split(/\r\n?|\n/)
+  let position=r.issues.find(x=>x.path===focusPath)
+  if(!position&&!r.issues.some(x=>x.rule==='json'))position=Myrtle.parse(raw,lang).spans.get(focusPath)
+  $('pointer').textContent=focusPath||w('root')
+  $('pointer').title=$('pointer').textContent
+  $('line').textContent=position?w('line')+' '+position.line+' · '+w('column')+' '+position.column:'—'
+  const target=(position?.line||1)-1
+  const start=Math.max(0,target-250),end=Math.min(lines.length,start+500)
+  if(start)box.append(node('div','long',w('long')))
+  for(let j=start;j<end;j++){
+    const problem=position?.rule&&j===target?position:r.issues.find(x=>x.line===j+1)
+    const line=node('div','codeLine'+(problem?' warm':'')+(target===j&&position?' pointed':''))
+    const code=node('code')
+    const render=s=>s.length<3000?colorCode(s,code):code.append(s)
+    if(j===target && position?.rule && position.rule!=='required' && position.start<position.end) {
+      const a=position.column-1,b=Math.min(lines[j].length,a+position.end-position.start)
+      render(lines[j].slice(0,a))
+      code.append(node('mark','',lines[j].slice(a,b)))
+      render(lines[j].slice(b))
+    } else render(lines[j])
+    const no=node('span','lineno',String(j+1))
+    no.setAttribute('aria-hidden','true')
+    line.append(no,code)
+    if(problem)line.append(node('span','tag',problem.rule))
+    box.append(line)
+  }
+  if(end<lines.length)box.append(node('div','long',w('long')))
+  const hit=box.querySelector('.pointed')
+  box.scrollTop=hit?Math.max(0,hit.offsetTop-box.clientHeight/2):0
+  box.scrollLeft=position&&position.column>55?Math.max(0,position.column*8-box.clientWidth/2):0
+}
+
+function drawFindings(){
+  const r=current(), issues=$('issues')
+  $('verdict').replaceChildren()
+  $('tip').textContent=''
+  issues.replaceChildren()
+  show('review',!!r&&!editing)
+  if(!r||editing)return
+  const n=r.issues.length
+  $('verdict').append(icon(n?'bad':'good'),node('span','',n?
+    label(r.index)+' · '+n+' '+w(n===1?'issue':'issues'):w('success')))
+  $('verdict').className=n?'fail':'pass'
+  $('tip').textContent=w(n?'tip':'successNote')
+  for(const [idx,item] of r.issues.entries()){
+    const row=node('button','finding')
+    row.dataset.path=item.path
+    row.setAttribute('aria-pressed',String(item.path===focusPath))
+    row.append(node('span','index',num(idx+1)),node('code','path',item.path||w('root')),
+      node('strong','',item.message),node('span','compare',w('expect')+'  '+item.expected),
+      node('span','compare received',w('actual')+'  '+item.actual),icon('right'))
+    row.onclick=()=>focusField(item.path)
+    issues.append(row)
+  }
+}
+function focusField(p){
+  focusPath=p
+  drawCode()
+  const refocus=$('tree').contains(document.activeElement)
+  drawTree()
+  if(refocus)$('tree').querySelector('.focused')?.focus({preventScroll:true})
+  for(const el of $('issues').children)el.setAttribute('aria-pressed',String(el.dataset.path===p))
+  const field=$('tree').querySelector('.focused')
+  if(field)$('tree').scrollTop=Math.max(0,field.offsetTop-$('tree').clientHeight/2)
+}
+function draw(){
+  $('warning').textContent=''
+  drawRail()
+  drawTree()
+  drawCode()
+  drawFindings()
+}
+function protect(){return !dirty||ask('discard')}
+bind('sample',()=>{if(exitEdit()&&protect())reset()})
+bind('clear',()=>{
+  if(!exitEdit()||!ask('clearConfirm'))return
+  rows=[]
+  originals=[]
+  origin='blank'
+  filter='all'
+  result=reportFor(schema,rows)
+  selection(-1)
+  draw()
+})
+bind('edit',()=>{
+  const pos=current().issues.find(x=>x.path===focusPath)
+  editing=true
+  const editor=$('editor')
+  editor.value=source()
+  draw()
+  editor.focus()
+  if(pos) {
+    const index=n=>source().slice(0,n).replace(/\r\n/g,'\n').length
+    editor.setSelectionRange(index(pos.start),index(pos.end))
+    editor.scrollTop=Math.max(0,(pos.line-4)*26)
+  }
+})
+bind('cancelEdit',()=>{if(exitEdit())$('edit').focus()})
+function updateRow(text) {
+  const next=rows.slice()
+  next[selected]=text
+  const checked=reportFor(schema,next)
+  rows=next
+  result=checked
+  filter='all'
+  dirty=true
+  editing=false
+  selection(selected)
+  draw()
+  $('edit').focus({preventScroll:true})
+  notify('saved')
+}
+function delayCheck(button,area,action){
+  if(busy)return
+  busy=true
+  button.setAttribute('aria-busy','true')
+  const parent=button.closest('dialog')||document.querySelector('main')
+  const active=document.activeElement
+  parent.inert=true
+  area.textContent=w('waiting')
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    area.textContent=''
+    try{action()}catch(e){area.textContent=e.message}
+    finally {
+      busy=false
+      parent.inert=false
+      if(parent.contains(active)&&active.getClientRects().length)active.focus({preventScroll:true})
+      else if(button.id==='recheck')$('edit').focus({preventScroll:true})
+      button.removeAttribute('aria-busy')
+    }
+  }))
+}
+bind('recheck',()=>delayCheck($('recheck'),$('warning'),()=>updateRow($('editor').value)))
+bind('restore',()=>{
+  if(!ask('restoreConfirm'))return
+  try{updateRow(originals[selected])}catch(e){$('warning').textContent=e.message}
+})
+
+function setModalText(){
+  $('modalTitle').textContent=w(modal)
+  $('guide').textContent=w(modal==='load'?'guideLoad':'guideSchema')
+  $('draft').setAttribute('aria-label',w(modal))
+  $('file').setAttribute('aria-label',w('choose'))
+  $('instructions').replaceChildren()
+  for(let i=1;i<=4;i++){
+    $('instructions').append(node('h3','',w('guide'+i)),node('p','',w('body'+i)))
+    if(i===3)$('instructions').append(node('code','',
+      'type, properties, required, additionalProperties (boolean), items, enum, minLength, maxLength, minItems, maxItems, minProperties, maxProperties, minimum, maximum, exclusiveMinimum, exclusiveMaximum, title, description, $schema (2020-12)'))
+  }
+}
+function openModal(kind){
+  if(busy)return
+  if(kind!=='help'&&!exitEdit())return
+  modal=kind
+  const form=kind==='load'||kind==='schema'
+  setModalText()
+  show('form',form)
+  show('options',kind==='load')
+  show('downloads',kind==='export')
+  show('instructions',kind==='help')
+  $('feedback').textContent=''
+  $('error').textContent=''
+  $('filename').textContent=''
+  $('file').value=''
+  $('format').value='array'
+  $('operation').value='replace'
+  $('good').disabled=!result.passed
+  $('bad').disabled=!result.failed
+  $('report').disabled=!result.total
+  initialDraft=kind==='schema'?schemaText:''
+  $('draft').value=initialDraft
+  $('panel').showModal()
+  if(form)$('draft').focus()
+}
+for(const k of ['schema','help','load','export'])bind(k,()=>openModal(k))
+function closeModal(){
+  if(busy)return
+  if($('draft').value!==initialDraft&&!ask('discardDraft'))return
+  $('panel').close()
+}
+bind('cancel',closeModal)
+bind('close',closeModal)
+$('panel').addEventListener('cancel',e=>{e.preventDefault();closeModal()})
+bind('choose',()=>$('file').click())
+$('file').addEventListener('change',async()=>{
+  const file=$('file').files[0]
+  if(!file||busy)return
+  $('file').value=''
+  if($('draft').value!==initialDraft&&!ask('discardDraft'))return
+  busy=true
+  $('error').textContent=w('busy')
+  try{
+    if(file.size>2097152)throw Error()
+    const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+    if(raw.length>(modal==='schema'?32768:524288))throw Error()
+    $('filename').textContent=file.name
+    $('draft').value=raw
+    if(modal==='load'&&/\.(jsonl|ndjson)$/i.test(file.name))$('format').value='jsonl'
+    $('error').textContent=''
+  }catch{$('error').textContent=w('readError')}
+  finally{busy=false}
+})
+bind('apply',()=>delayCheck($('apply'),$('error'),()=>{
+  const text=$('draft').value
+  if(modal==='schema'){
+    const candidate=Myrtle.parse(text,lang,32768).value
+    result=reportFor(candidate,rows)
+    schema=candidate
+    schemaText=text
+    dirty=true
+    filter='all'
+    selection(selected<0?0:selected)
+  }else{
+    const items=Myrtle.batch(text,$('format').value,lang)
+    const append=$('operation').value==='append'&&rows.length>0
+    const next=append?rows.concat(items):items
+    const checked=reportFor(schema,next)
+    if(!append&&rows.length&&origin!=='demo'&&!protect())return
+    if(!append&&origin==='demo'&&rows.some((s,i)=>s!==originals[i])&&!protect())return
+    const first=append?rows.length:0
+    originals=append?originals.concat(items):items.slice()
+    rows=next
+    result=checked
+    origin=append&&origin!=='your'?'mixed':'your'
+    dirty=true
+    filter='all'
+    selection(first)
+  }
+  $('panel').close()
+  draw()
+  notify('saved')
+}))
+function download(name,text) {
+  const a=node('a')
+  a.href=URL.createObjectURL(new Blob([text],{type:'application/json;charset=utf-8'}))
+  a.download='Myrtle-'+name+'.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  $('feedback').textContent=w('download')+' · '+a.download
+}
+bind('rules',()=>download('schema',schemaText))
+bind('report',()=>download('report',pretty({language:lang,source:w(origin),...result})))
+bind('good',()=>download('passed','[\n'+rows.filter((_,i)=>result.results[i].valid).join(',\n')+'\n]'))
+bind('bad',()=>download('review',pretty(result.results.filter(r=>!r.valid)
+  .map(({index})=>({index,text:rows[index-1],original:originals[index-1]})))))
+window.addEventListener('beforeunload',e=>{
+  if(dirty||dirtyEdit()||($('panel').open&&$('draft').value!==initialDraft)){
+    e.preventDefault()
+    e.returnValue=true
+  }
+})
+translate()
+reset()
+
+</script>
+</body>
+</html>

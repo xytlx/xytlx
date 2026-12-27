@@ -1,0 +1,670 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en" class="offline">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXStripQuince</title>
+<style>
+:root{font:16px/1.45 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:#173b2d;background:#f4f6ee;--ink:#103f30;--muted:#52665b;--line:#d5ddce;--lime:#dafa66;--mono:Consolas,"SFMono-Regular",monospace;scrollbar-color:#869889 transparent;accent-color:var(--ink)}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+[hidden],.popup .desktop{display:none!important}
+svg:not(.fruit){width:19px;height:19px;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none}
+button,input,textarea{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid #a5b3a6;border-radius:9px;padding:9px 16px;cursor:pointer;font-size:.94rem;font-weight:600;min-height:38px}
+button:hover:enabled{background:#edf3e6;border-color:#56775c}
+button:active:enabled{transform:translateY(1px)}
+button:disabled{cursor:default;color:#58665f;border-color:#d8dfd6;background:#eef0e9}
+:focus-visible{outline:3px solid #995105;outline-offset:2px;position:relative;z-index:2}
+::selection{color:#143824;background:#dbf77a}
+.plain,.plain:disabled{background:transparent;border:0;padding:4px 8px;min-height:34px}
+.strong,.langs button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.strong:hover:enabled,.langs button[aria-pressed=true]:hover{background:#235e49}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,main{width:min(1160px,93%);margin:auto}
+.bar,.brand,.heading,.langs,.actions,.line,footer,label{display:flex;align-items:center;gap:12px}
+.bar{min-height:76px;gap:25px}
+.brand{font-weight:720;letter-spacing:-.035em;font-size:1.32rem;margin-right:auto;gap:10px}
+.langs{gap:3px;border:1px solid #c1ccbf;border-radius:10px;padding:3px}
+.langs button{border:0;min-height:32px;padding:4px 12px;border-radius:7px;font-size:.87rem}
+.heading{margin:32px 0 23px;flex-wrap:wrap;gap:15px}
+h1{font-size:2rem;letter-spacing:-.035em;line-height:1.24}
+#source{font-size:.84rem;font-weight:650;background:#e0edbb;color:#324f20;padding:4px 10px;border-radius:6px}
+.actions{margin-left:auto;gap:10px}
+.layout{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(340px,1fr);gap:22px;align-items:start}
+.paper,.queue,dialog{background:white;border:1px solid var(--line);border-radius:16px;padding:25px 28px;min-width:0}
+.line{justify-content:space-between;flex-wrap:wrap;gap:4px}
+h2{font-size:1.22rem;letter-spacing:-.02em;font-weight:660}
+#position,#count,.hint,footer,.empty{font-size:.9rem;color:var(--muted)}
+#position,#count{font-variant-numeric:tabular-nums}
+.url,textarea{font:1.04rem/1.65 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap;max-height:215px;overflow:auto}
+#original{padding:16px 18px;border-radius:9px;background:#f3f6ef;margin:13px 0 24px;border:1px solid #dfe6d9}
+mark{color:#8b3519;background:#ffe6d5;text-decoration:line-through;text-decoration-thickness:1px;box-decoration-break:clone}
+#reset{font-size:.88rem}
+.hint{margin:4px 0 17px}
+#fields,#list{max-height:400px;overflow:auto;scrollbar-width:thin}
+.field,.item{width:100%;border-radius:0;display:grid;text-align:left;background:white;border:none;border-top:1px solid #e0e6dc;justify-content:normal}
+.field{grid-template-columns:28px minmax(0,1.05fr) minmax(0,1fr) 94px;font:1rem/1.35 var(--mono);gap:10px;padding:12px 5px;min-height:57px;overflow-wrap:anywhere}
+.field:hover:enabled,.item:hover:enabled{background:#f4f7eb;border-color:#ccd9c7}
+.field:focus-visible,.item:focus-visible{outline-offset:-3px}
+.num{font:normal .83rem var(--mono);color:#506151}
+.name{font-weight:650}
+.value{color:#3b594d}
+.muted{font:italic .88rem "Segoe UI","Microsoft YaHei",sans-serif}
+.tag{font:600 .85rem/1.32 "Segoe UI","Microsoft YaHei",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#e5f1e5;color:#25563d;padding:6px;border-radius:7px}
+.tag:before{content:"";display:block;width:10px;height:5px;border-bottom:2px solid currentColor;border-left:2px solid currentColor;transform:translateY(-2px) rotate(-45deg)}
+[aria-pressed=true] .tag{background:#ffeadb;color:#8b3819}
+[aria-pressed=true] .tag:before{height:0;border-left:none;transform:none}
+.result{background:#103f30;color:white;border-radius:16px;padding:26px 28px;position:relative;isolation:isolate;min-width:0}
+.result h2{font-size:1.42rem}
+.fruit{position:absolute;top:0;right:10px;width:119px;color:var(--lime);z-index:-1;pointer-events:none}
+#stats{font-size:.91rem;color:#dcf592;margin:5px 0 17px}
+#preview{font-size:1.13rem;line-height:1.55;min-height:80px;background:#082f24;color:#f5ffe1;padding:14px 17px;border:1px solid #41705c;border-radius:9px;scrollbar-color:#a9c9af transparent}
+.result :focus-visible{outline-color:white}
+label{gap:10px;cursor:pointer}
+#approve{margin:16px 0;font-size:.96rem}
+input[type=checkbox]{appearance:none;width:20px;height:20px;flex-shrink:0;border:1.5px solid currentColor;border-radius:5px;margin:0;cursor:pointer;display:grid;place-items:center}
+input:checked{background:var(--lime);border-color:var(--lime)}
+input:checked:after{content:"";width:10px;height:5px;transform:translateY(-1px) rotate(-45deg);border-left:2px solid #17351e;border-bottom:2px solid #17351e}
+#copy,#export{width:100%}
+#copy{color:#15331e;background:var(--lime);border:none;padding:12px;font-size:1rem}
+#copy:enabled:hover{background:#eaff9a}
+#copy:disabled{background:#bad49b;color:#334a2d}
+#feedback:not(:empty){margin-top:12px;color:#fff0cb}
+.queue{padding:19px 25px 20px;margin-top:18px}
+.queue h2{font-size:1.06rem}
+#list{margin:10px 0 12px;max-height:200px}
+.item{grid-template-columns:24px 1fr auto;gap:7px;font-size:.92rem;padding:9px 10px;border-radius:7px;border:none;min-height:39px}
+.item bdi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item[aria-current=true]{background:#eef5d8}
+.itemState{font-weight:500;font-size:.85rem;color:#4f6352}
+.item[data-status=blocked] .itemState,#problem,#inputError{color:#963c17}
+.item[data-status=checked] .itemState{font-weight:bold;color:#205f39}
+#export{font-size:.9rem}
+#problem,#status:not(:empty),.empty{margin:12px 0 18px;padding:14px 17px;border-radius:9px;background:#fff0dd;overflow-wrap:anywhere}
+#status:not(:empty),.empty{background:#e3eed3}
+footer{gap:8px;margin:20px 0 30px;line-height:1.55}
+dialog{width:min(540px,92%);padding:28px;color:inherit}
+dialog::backdrop{background:#09291e85}
+dialog label,dialog p:not(:empty){margin:14px 0}
+dialog .actions{justify-content:flex-end;margin-top:18px}
+textarea{width:100%;border-radius:9px;border:1px solid #899f89;padding:12px;resize:vertical;min-height:120px;caret-color:#145236}
+textarea::placeholder{color:#617365}
+ol{list-style:none;counter-reset:step;padding:0}
+li{position:relative;padding-left:40px;counter-increment:step;margin:18px 0}
+li:before{content:counter(step);position:absolute;left:0;top:-2px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--lime);font-weight:700}
+code{display:block;padding:8px 10px;background:#f1f4ea;margin-top:6px;overflow-wrap:anywhere;font:.96rem/1.55 var(--mono)}
+@media(max-width:1000px){
+ .paper,.result,.queue{padding:19px}
+ .layout{gap:15px}
+ .field{gap:6px;grid-template-columns:23px minmax(0,1fr) minmax(0,.9fr) 85px}
+ .fruit{width:94px;right:4px}
+}
+@media(max-width:850px){
+ .offline .layout{display:block}
+ .side{margin-top:16px}
+ .bar{flex-wrap:wrap;gap:8px;padding:12px 0}
+ .heading{margin:18px 0}
+ h1{font-size:1.6rem}
+ .heading .actions{margin-left:0;flex-wrap:wrap}
+}
+@media(max-width:560px){
+ .offline #install{order:3}
+ .field{grid-template-columns:22px minmax(0,1fr) 84px}
+ .value{grid-column:2}
+ .tag{grid-column:3;grid-row:1/3}
+ .heading{gap:9px}
+}
+.popup{width:800px;font-size:14px;min-height:502px}
+.popup .bar,.popup main{width:95%}
+.popup .bar{min-height:58px;padding:8px 0}
+.popup .brand img{width:33px;height:33px}
+.popup .heading{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden;margin:0}
+.popup main{padding-top:10px}
+.popup .layout{grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);gap:12px}
+.popup .side{margin:0}
+.popup .paper,.popup .result{padding:14px 16px}
+.popup .field{padding:4px 3px;min-height:38px;grid-template-columns:18px minmax(0,1fr) minmax(0,.86fr) 76px;gap:6px}
+.popup #fields{max-height:190px}
+.popup .hint{margin:1px 0 9px}
+.popup #original{margin:8px 0 10px;padding:10px 12px;max-height:95px;line-height:1.45}
+.popup #preview{min-height:100px;max-height:174px}
+.popup .fruit{width:87px;right:4px}
+.popup footer{margin:8px 0}
+@media(forced-colors:active){input[type=checkbox]{appearance:auto}.tag{border:1px solid}.item[aria-current=true]{outline:2px solid Highlight;outline-offset:-3px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><img src="data:image/png;base64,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" width="38" height="38" alt="">LXStripQuince</div>
+  <button class="plain desktop" id="install"><svg viewBox="0 0 24 24"><path d="M4 4h5a3 3 0 1 1 6 0h5v5a3 3 0 1 1 0 6v5h-5a3 3 0 1 0-6 0H4v-5a3 3 0 1 0 0-6Z"/></svg><span data-t="install"></span></button>
+  <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main>
+  <div class="heading">
+    <h1 data-t="title"></h1><span id="source"></span>
+    <div class="actions desktop">
+      <button id="sample" data-t="sample"></button>
+      <button id="add" class="strong"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg><span id="addLabel"></span></button>
+    </div>
+  </div>
+  <p id="status" role="status"></p>
+  <div class="layout">
+    <section class="paper" aria-labelledby="originalTitle">
+      <div class="line"><h2 id="originalTitle" data-t="original"></h2><span id="position"></span></div>
+      <div class="url" id="original" dir="ltr"></div>
+      <div id="problem" role="alert" hidden></div>
+      <div id="decisions">
+        <div class="line"><h2 data-t="parameters"></h2>
+          <button id="reset" class="plain"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg><span data-t="reset"></span></button>
+        </div>
+        <p class="hint" data-t="instruction"></p>
+        <div id="fields"></div>
+      </div>
+    </section>
+    <div class="side">
+      <section class="result" aria-labelledby="resultTitle">
+        <svg class="fruit" aria-hidden="true" viewBox="0 0 180 130">
+          <g fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M124 12C82 1 86 39 59 53S21 108 64 120C91 128 111 105 120 82S175 30 124 12Z" fill="#214f35"/>
+          <path d="M125 15C91 8 87 45 70 56S39 96 64 112Q90 124 113 81C121 65 158 35 125 15Z" fill="#b8db60" stroke="#b8db60"/>
+          <path d="M121 23Q109 18 96 40Q86 56 74 64Q44 88 70 105Q87 114 106 78C114 62 146 36 121 23Z" stroke="#214f35"/>
+          <path d="M119 10Q136 15 144 0M132 16Q166 9 169 45Q141 47 132 16Z" fill="#568449"/>
+          <path d="M132 16L169 45M48 21Q60 44 87 40Q79 17 48 21ZM48 21L87 40M42 51Q24 45 13 60Q34 68 42 51Z"/>
+          <path d="M87 79Q90 55 103 62Q115 70 87 79ZM81 75Q62 71 73 64Q84 60 81 75Z" fill="#214f35" stroke="#214f35"/>
+          </g>
+        </svg>
+        <h2 id="resultTitle" data-t="preview"></h2>
+        <div id="stats" aria-live="polite"></div>
+        <div id="preview" dir="ltr" class="url" tabindex="0"></div>
+        <label id="approve"><input id="confirm" type="checkbox"><span data-t="approve"></span></label>
+        <button id="copy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16V5q0-2 2-2h9"/></svg><span id="copyLabel" aria-live="polite"></span></button>
+        <p id="feedback" role="status"></p>
+      </section>
+      <section class="queue desktop" aria-labelledby="queueTitle">
+        <div class="line"><h2 id="queueTitle" data-t="queue"></h2><span id="count"></span></div>
+        <div id="list"></div>
+        <button id="export"><svg viewBox="0 0 24 24"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg><span data-t="export"></span></button>
+      </section>
+    </div>
+  </div>
+  <footer><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 6 8 11 8-5 8-11V5ZM9 11l2 2 4-4"/></svg><span data-t="warning"></span></footer>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <h2 id="editorTitle" data-t="editor"></h2>
+  <label for="input" data-t="entryHint"></label>
+  <textarea id="input" rows="7" dir="ltr" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="https://example.org/story?id=8&amp;utm_source=letter"></textarea>
+  <p id="inputError" role="alert"></p>
+  <label id="replaceLine"><input id="replace" type="checkbox"><span data-t="replace"></span></label>
+  <div class="actions"><button id="cancel" data-t="cancel"></button><button id="review" class="strong" data-t="review"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle" data-t="install"></h2>
+  <ol>
+    <li><span data-t="unzip"></span><code>LXStripQuince-Extension.zip</code></li>
+    <li><span data-t="manage"></span><code>chrome://extensions/<br>edge://extensions/</code></li>
+    <li data-t="load"></li>
+    <li data-t="click"></li>
+  </ol>
+  <button id="close" class="strong" data-t="close"></button>
+</dialog>
+<script>
+'use strict';
+const Quince = (() => {
+  const suggested = new Set([
+    'utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id',
+    'utm_source_platform','utm_creative_format','utm_marketing_tactic',
+    'gclid','dclid','fbclid','msclkid','twclid','ttclid','mc_cid','mc_eid'
+  ]);
+  // Inspect names on a separate, bounded copy. Never serialize the parsed URL.
+  function sensitive(raw) {
+    let scan = raw;
+    for (let depth = 0; depth < 4; depth++) {
+      if (/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u.test(scan)) return true;
+      if (/https?:\/\/[^/?#]*@/i.test(scan)) return true;
+      if (/(?:\/|^)(?:oauth2?|authorize|authorization|auth|sso|magic[-_]?link|sign[-_]?in|reset[-_]?password|password[-_]?reset|signed|temporary|temp[-_]?download|token|verify[-_]?email)(?:[\/?#=;]|$)/i.test(scan)) return true;
+      if (/\/(?:download|dl)(?:[/?#]|$)/i.test(scan) && /[?&](?:e|s|t|st|tk|ts|ttl|temp|time|valid|download_auth)=/i.test(scan)) return true;
+      for (const chunk of scan.split(/[?&#;/]/)) {
+        const name = chunk.split('=', 1)[0].toLowerCase().replace(/[^a-z0-9]/g, '');
+        if (/token|signature|credential|password|passcode|secret|session|ticket|authorization|temporary|signedurl|apikey|accesskey|privatekey|xamz|xgoog|keypairid|securitykey|downloadkey|tempurl|tempdownload|downloadexpires|authkey|authcode|authuser|authenticity|expiresat|expirytime|expiration|verificationcode|downloadsig|downloadsign|tempkey|tempfile/.test(name) ||
+          /^(?:sig|sign|xsign|cfchltk|signed|hmac|hash|jwt|key|auth|authz|oauth|bearer|code|state|nonce|sid|sso|samlrequest|samlresponse|expires?|expiry|exp|validuntil|policy|awsaccesskeyid|pwd|passwd|otp|sas|sharedaccesssignature|csrf|xsrf|clientid|redirecturi|responsetype|downloadid|dlkey|validto)$/.test(name)) return true;
+      }
+      const next = scan.replace(/%([0-9a-f]{2})/gi, (_,hex) => String.fromCharCode(parseInt(hex,16)));
+      if (next === scan) return false;
+      scan = next;
+    }
+    return true;
+  }
+  function inspect(raw) {
+    if (typeof raw !== 'string' || !/^https?:\/\/[^/?#]/i.test(raw)) return {error:'invalid'};
+    if (raw.length > 8192) return {error:'long'};
+    if (/[\s\\\u0000-\u001f\u007f<>"\u200b-\u200f\u202a-\u202e\u2066-\u2069]|%(?![a-f\d]{2})/iu.test(raw)) return {error:'invalid'};
+    let url;
+    try { url = new URL(raw); } catch { return {error:'invalid'}; }
+    if (url.username || url.password || sensitive(raw)) return {error:'protected'};
+    const h = raw.indexOf('#');
+    const fragment = h < 0 ? '' : raw.slice(h);
+    const head = h < 0 ? raw : raw.slice(0,h);
+    const q = head.indexOf('?');
+    const fields = q < 0 ? [] : head.slice(q+1).split('&');
+    if (fields.length > 256) return {error:'many'};
+    const parts = fields.map(field => {
+      const at = field.indexOf('=');
+      const name = at < 0 ? field : field.slice(0,at);
+      const value = at < 0 ? null : field.slice(at+1);
+      let match = false;
+      try { match = suggested.has(decodeURIComponent(name).toLowerCase()); } catch { /* opaque name */ }
+      return {field,name,value,match,remove:match};
+    });
+    return {raw,host:url.host,base:q < 0 ? head : head.slice(0,q),fragment,parts,confirmed:false};
+  }
+  function preview(row) {
+    if (row.error) return '';
+    const parts = row.parts.filter(p=>!p.remove);
+    return row.base + (parts.length ? '?' + parts.map(p=>p.field).join('&') : '') + row.fragment;
+  }
+  function choose(row,index,remove) {
+    row.parts[index].remove = Boolean(remove);
+    row.confirmed = false;
+  }
+  function approve(row,checked) {
+    if (!row.error) row.confirmed = checked === true;
+  }
+  function approvedText(rows) {
+    return rows.filter(r=>!r.error && r.confirmed).map(preview).join('\n');
+  }
+  function batch(text) {
+    if (typeof text !== 'string' || text.length > 410000) return {error:'limit'};
+    const lines = text.split(/\r\n?|\n/).filter(line=>line.trim());
+    if (!lines.length) return {error:'empty'};
+    if (lines.length > 50) return {error:'limit'};
+    return {rows:lines.map(inspect)};
+  }
+  return {inspect, preview, choose, approve, approvedText, batch};
+})();
+if (typeof module !== 'undefined') module.exports = Quince;
+</script>
+<script>
+'use strict';
+const words = {
+  "en": {
+    "title": "Review share links",
+    "install": "Install extension",
+    "sample": "Load examples",
+    "next": "Next example",
+    "examples": "Examples",
+    "personal": "Your links",
+    "current": "Current tab",
+    "paste": "Paste links",
+    "edit": "Edit links",
+    "original": "Original link",
+    "position": "{a} of {b}",
+    "parameters": "Parameters",
+    "reset": "Reset choices",
+    "instruction": "Common trackers are marked for removal. Click a row to change it.",
+    "preview": "Share preview",
+    "approve": "I’ve checked this link",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "copying": "Copying…",
+    "failed": "Copy blocked. The preview is selected. Press Ctrl+C or ⌘C.",
+    "queue": "Link list",
+    "count": "{a} of {b} checked",
+    "export": "Export checked links (.txt)",
+    "done": "TXT export requested for {a} checked link(s).",
+    "warning": "Processed locally. Removing parameters can break links and does not guarantee anonymity.",
+    "editor": "Paste links to review",
+    "entryHint": "One HTTP or HTTPS link per line, up to 50. Avoid private links.",
+    "replace": "Replace the current list and discard its choices",
+    "cancel": "Cancel",
+    "review": "Review links",
+    "unzip": "Extract this archive to a folder you can keep.",
+    "manage": "Open the extensions page in your desktop browser.",
+    "load": "Enable Developer mode. Choose Load unpacked and select the folder containing manifest.json.",
+    "click": "Open a regular web page. Choose LXStripQuince from Extensions in the toolbar, review the preview and confirm before copying.",
+    "close": "Got it",
+    "keep": "Keep",
+    "remove": "Remove",
+    "label": "{a}. {b} · {c} · Toggle removal",
+    "unnamed": "No name",
+    "missing": "No equals sign",
+    "blank": "Empty value",
+    "none": "No query parameters. Check the address before copying.",
+    "summary": "{a} to remove · {b} to keep",
+    "checked": "Checked",
+    "pending": "Review",
+    "blocked": "Blocked",
+    "unavailable": "No link to copy",
+    "protected": "This looks like a private, signed or temporary link. Sharing is blocked. Use a public link instead.",
+    "restricted": "This page is unavailable. Open a regular HTTP or HTTPS page and click the toolbar icon again.",
+    "invalid": "Invalid address. Use a complete HTTP or HTTPS link without spaces or broken escapes.",
+    "long": "This address exceeds 8,192 characters. Use a shorter public link.",
+    "many": "More than 256 fields. Choose a simpler link.",
+    "empty": "Paste at least one link to continue.",
+    "limit": "Use up to 50 links and 410,000 characters per batch.",
+    "loading": "Reading current address…",
+    "replaceNotice": "Confirm replacement before continuing.",
+    "examplesNotice": "Load examples and discard the current list and its choices?",
+    "attention": "Line {a}",
+    "suggestion": "Common tracker",
+    "exportFailed": "Export failed. Copy checked links individually."
+  },
+  "zh-CN": {
+    "title": "分享链接核对",
+    "install": "安装扩展",
+    "sample": "载入示例",
+    "next": "下条示例",
+    "examples": "示例",
+    "personal": "我的链接",
+    "current": "当前标签页",
+    "paste": "粘贴链接",
+    "edit": "编辑链接",
+    "original": "原始链接",
+    "position": "第 {a} 条，共 {b} 条",
+    "parameters": "查询参数",
+    "reset": "恢复建议",
+    "instruction": "已标记常见追踪参数。点击任一行即可切换保留或移除。",
+    "preview": "分享预览",
+    "approve": "我已核对这条链接",
+    "copy": "复制链接",
+    "copied": "已复制链接",
+    "copying": "正在复制…",
+    "failed": "复制受阻，已选中预览内容。请按 Ctrl+C 或 ⌘C。",
+    "queue": "链接列表",
+    "count": "已核对 {a} / {b}",
+    "export": "导出已核对链接 (.txt)",
+    "done": "已请求导出 TXT，共 {a} 条已核对链接。",
+    "warning": "仅在本机处理。移除参数可能导致链接失效，也无法保证匿名。",
+    "editor": "粘贴待核对的链接",
+    "entryHint": "每行一条 HTTP 或 HTTPS 链接，最多 50 条。请勿粘贴私密链接。",
+    "replace": "替换当前列表，放弃原有选择",
+    "cancel": "取消",
+    "review": "开始核对",
+    "unzip": "将压缩包解压到一个可长期保留的文件夹。",
+    "manage": "在桌面浏览器地址栏输入对应的扩展管理地址。",
+    "load": "开启开发者模式，点击“加载已解压的扩展程序”，选择含 manifest.json 的文件夹。",
+    "click": "打开普通网页，从工具栏的扩展菜单选择 LXStripQuince，核对预览并确认后复制。",
+    "close": "知道了",
+    "keep": "保留",
+    "remove": "移除",
+    "label": "第 {a} 项，{b}，{c}，切换移除状态",
+    "unnamed": "无名称",
+    "missing": "无等号",
+    "blank": "空值",
+    "none": "没有查询参数。请核对地址后再复制。",
+    "summary": "拟移除 {a} 项 · 保留 {b} 项",
+    "checked": "已核对",
+    "pending": "待核对",
+    "blocked": "已阻止",
+    "unavailable": "没有可复制的链接",
+    "protected": "疑似带凭据、签名或时效限制的链接，已阻止分享。请改用公开链接。",
+    "restricted": "无法读取此页面。请打开普通 HTTP 或 HTTPS 网页，再点工具栏图标。",
+    "invalid": "地址无效。请使用完整的 HTTP 或 HTTPS 链接，检查空格和转义符。",
+    "long": "地址超过 8192 个字符，请使用较短的公开链接。",
+    "many": "参数超过 256 项，请改用更简单的链接。",
+    "empty": "请至少粘贴一条链接。",
+    "limit": "每批最多 50 条链接，总计不超过 410000 个字符。",
+    "loading": "正在读取当前地址…",
+    "replaceNotice": "请先确认替换原有列表。",
+    "examplesNotice": "载入示例会放弃当前列表和选择，是否继续？",
+    "attention": "第 {a} 条",
+    "suggestion": "常见追踪参数",
+    "exportFailed": "导出失败。请逐条复制已核对的链接。"
+  }
+};
+</script>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const popup = document.documentElement.classList.contains('popup');
+  const key = 'LXStripQuince.language';
+  const examples = [
+    'https://fieldnotes.example/journal/citrus?issue=28&utm_source=letter&utm_medium=email&lang=en&utm_campaign=orchard#harvest',
+    'https://atlas.example/trails?q=lime+grove&tag=walk&tag=fruit&fbclid=spring&map=%2fnorth',
+    'https://archive.example/prints/54?size=A4&ref=studio&gclid=demo&edition=#details'
+  ].join('\n');
+  let lang = 'en', sample = !popup, rows = [], index = 0, input = '';
+  let feedback = '', notice = '', copying = false;
+  try { if (localStorage.getItem(key) === 'zh-CN') lang = 'zh-CN'; } catch {}
+  const t = (name,a,b,c) => words[lang][name].replace(/\{([abc])\}/g, (_,k)=>({a,b,c})[k]);
+  const row = () => rows[index];
+  const node = (tag,txt,cls) => {
+    const element = document.createElement(tag);
+    element.textContent = txt;
+    if (cls) element.className = cls;
+    return element;
+  };
+  const say = (id,name,...args) => { $(id).textContent = name ? t(name,...args) : ''; };
+  function language(value, save) {
+    lang = value === 'zh-CN' ? value : 'en';
+    document.documentElement.lang = lang;
+    document.title = 'LXStripQuince · ' + t('title');
+    if (save) { try { localStorage.setItem(key,lang); } catch {} }
+    for (const el of document.querySelectorAll('[data-t]')) el.textContent = t(el.dataset.t);
+    $('en').setAttribute('aria-pressed',lang==='en');
+    $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+    render();
+  }
+  function drawFields(r) {
+    const fields = $('fields');
+    const scroll = fields.scrollTop;
+    const focus = document.activeElement.dataset.field;
+    fields.replaceChildren();
+    if (!r.parts.length) fields.append(node('p',t('none'),'empty'));
+    r.parts.forEach((part,i)=>{
+      const button = node('button','', 'field');
+      button.dataset.field = i;
+      button.setAttribute('aria-pressed',part.remove);
+      const name = part.name || t('unnamed');
+      const value = part.value === null ? t('missing') : part.value || t('blank');
+      const state = t(part.remove?'remove':'keep');
+      button.setAttribute('aria-label', t('label',i+1,name+' · '+value,state)+(part.match?' · '+t('suggestion'):''));
+      const number = node('span',String(i+1).padStart(2,'0'),'num');
+      const k = node('bdi',name,'name');
+      const v = node('bdi',value,part.value?'value':'value muted');
+      const tag = node('span',state,'tag');
+      button.append(number,k,v,tag);
+      button.onclick = () => {
+        Quince.choose(r,i,!part.remove);
+        feedback = notice = '';
+        render();
+      };
+      fields.append(button);
+    });
+    if (focus !== undefined) fields.children[focus]?.focus({preventScroll:true});
+    fields.scrollTop = scroll;
+  }
+  function drawQueue() {
+    const count = rows.filter(r=>r.confirmed).length;
+    say('count','count',count,rows.length);
+    $('export').disabled = !count;
+    const list=$('list'), scroll=list.scrollTop;
+    const focused = document.activeElement.dataset.index;
+    list.replaceChildren();
+    rows.forEach((r,i)=>{
+      const item = node('button','','item');
+      const status = r.error?'blocked':r.confirmed?'checked':'pending';
+      item.dataset.index = i;
+      item.dataset.status = status;
+      item.setAttribute('aria-current',i===index?'true':'false');
+      item.append(node('span',String(i+1).padStart(2,'0'),'num'),
+        node('bdi',r.host||t('attention',i+1)),node('span',t(status),'itemState'));
+      item.onclick = () => {
+        index=i;
+        $('fields').scrollTop=0;
+        feedback=notice='';
+        render();
+      };
+      list.append(item);
+    });
+    if (focused !== undefined) list.children[focused]?.focus({preventScroll:true});
+    list.scrollTop=scroll;
+    say('status',notice,count);
+  }
+  function render() {
+    say('source',popup?'current':sample?'examples':'personal');
+    say('addLabel',sample?'paste':'edit');
+    say('sample',sample?'next':'sample');
+    if (!rows.length) {
+      $('decisions').hidden = true;
+      say('status','loading');
+      $('copy').disabled=$('confirm').disabled=true;
+      return;
+    }
+    const r = row();
+    const blocked = !!r.error;
+    $('original').hidden = $('decisions').hidden = blocked;
+    $('problem').hidden = !blocked;
+    $('original').replaceChildren();
+    if (blocked) $('fields').replaceChildren();
+    say('position',popup?'current':'position',index+1,rows.length);
+    say('problem',r.error);
+    if (!blocked) {
+      const original = $('original');
+      original.append(r.base);
+      r.parts.forEach((part,i)=>{
+        original.append(i?'&':'?');
+        original.append(part.remove?node('mark',part.field):part.field);
+      });
+      original.append(r.fragment);
+      $('reset').disabled=r.parts.every(p=>p.match===p.remove);
+      drawFields(r);
+      const removed = r.parts.filter(p=>p.remove).length;
+      say('stats','summary',removed,r.parts.length-removed);
+    } else {
+      $('stats').textContent='';
+    }
+    $('preview').textContent = blocked?t('unavailable'):Quince.preview(r);
+    $('confirm').checked=!!r.confirmed;
+    $('confirm').disabled=blocked;
+    $('copy').disabled=!r.confirmed || copying;
+    say('copyLabel',copying?'copying':feedback==='copied'?'copied':'copy');
+    say('feedback',feedback==='failed'?feedback:'');
+    if (!popup) drawQueue();
+    else say('status','');
+  }
+  function useBatch(text,demo) {
+    const parsed = Quince.batch(text);
+    if (parsed.error) { say('inputError',parsed.error); return; }
+    sample=demo;
+    input=demo?'':text;
+    rows=parsed.rows;
+    index=0;
+    feedback=notice='';
+    $('editor').close();
+    $('input').value='';
+    $('list').scrollTop=$('fields').scrollTop=0;
+    render();
+  }
+  $('en').onclick = ()=>language('en',true);
+  $('zh').onclick = ()=>language('zh-CN',true);
+  window.addEventListener('storage',e=>{ if (e.key===key || e.key===null) language(e.newValue,false); });
+  $('reset').onclick=()=>{
+    const r=row();
+    r.parts.forEach((p,i)=>Quince.choose(r,i,p.match));
+    feedback=notice='';
+    render();
+    $('fields').querySelector('button')?.focus();
+  };
+  $('confirm').onchange=()=>{
+    Quince.approve(row(),$('confirm').checked);
+    feedback=notice='';
+    render();
+  };
+  $('copy').onclick=async()=>{
+    const r=row();
+    if (!r.confirmed || copying) return;
+    const value=Quince.approvedText([r]);
+    copying=true;
+    feedback=notice='';
+    render();
+    try {
+      await navigator.clipboard.writeText(value);
+      if (r===row() && r.confirmed && value===Quince.preview(r)) feedback='copied';
+    } catch {
+      if (r===row() && r.confirmed && value===Quince.preview(r)) {
+        feedback='failed';
+        $('preview').focus();
+      }
+    } finally {
+      copying=false;
+      render();
+      if (feedback==='failed') window.getSelection().selectAllChildren($('preview'));
+      if (feedback==='copied') $('copy').focus({preventScroll:true});
+    }
+  };
+  $('add').onclick=()=>{
+    $('input').value=input;
+    $('replace').checked=false;
+    $('replaceLine').hidden=sample;
+    say('inputError','');
+    $('editor').showModal();
+    $('input').focus();
+  };
+  $('review').onclick=()=>{
+    if (!sample && !$('replace').checked) { say('inputError','replaceNotice'); return; }
+    useBatch($('input').value,false);
+  };
+  $('cancel').onclick=()=>$('editor').close();
+  $('editor').onclose=()=>{ $('input').value=''; };
+  $('sample').onclick=()=>{
+    if (sample) $('list').children[(index+1)%rows.length].click();
+    else if (window.confirm(t('examplesNotice'))) useBatch(examples,true);
+  };
+  $('install').onclick=()=>$('guide').showModal();
+  $('close').onclick=()=>$('guide').close();
+  $('export').onclick=()=>{
+    const text=Quince.approvedText(rows);
+    if (!text) return;
+    try {
+      const url=URL.createObjectURL(new Blob([text+'\n'],{type:'text/plain;charset=utf-8'}));
+      const link=document.createElement('a');
+      link.href=url;
+      link.download='LXStripQuince.txt';
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      notice='done';
+    } catch { notice='exportFailed'; }
+    drawQueue();
+  };
+  async function start() {
+    language(lang,false);
+    if (!popup) { useBatch(examples,true); return; }
+    try {
+      const [tab]=await chrome.tabs.query({active:true,currentWindow:true});
+      const address=tab?.url;
+      if (!/^https?:\/\//i.test(address) || tab.pendingUrl ||
+          /^(?:chromewebstore\.google\.com|chrome\.google\.com\/webstore|microsoftedge\.microsoft\.com\/addons)(?:\/|$)/i.test(address.split('://')[1])) {
+        rows=[{error:'restricted'}];
+      } else rows=[Quince.inspect(address)];
+    } catch { rows=[{error:'restricted'}]; }
+    render();
+  }
+  start();
+})();
+</script>
+</body></html>

@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXSpaceBluebell</title>
+<style>*{box-sizing:border-box}
+:root{font:15px/1.48 "Segoe UI","Microsoft YaHei",Arial,sans-serif;color:#20243e;background:#f6f6fa;--ink:#383884;--text:#585e74;--rule:#dedfea;--light:#f1f1fc;--tea:#fff5e3;--brown:#805017;--mono:Consolas,"SFMono-Regular",monospace}
+body,h1,h2,p{margin:0}
+[hidden],body:not(.extension) .online,body.extension .offline{display:none!important}
+.wrap{width:min(1320px,92%);margin:auto}
+header{border-bottom:1px solid var(--rule);background:#fff}
+.bar,.brand,button,.intro,.summary,.counts,.title,.columns strong,.local,footer,.end,.keys,.keys span,.languages,.tabs{display:flex;align-items:center;gap:10px}
+.bar{min-height:73px;padding:12px 0;gap:22px;flex-wrap:wrap}
+.brand{font-size:20px;letter-spacing:-.7px;margin-right:auto;color:#26265e}
+button{justify-content:center;background:white;border:1px solid #c5c7da;border-radius:8px;color:var(--ink);cursor:pointer;line-height:1.3;font-family:inherit;font-weight:600;font-size:14px;min-height:40px;padding:9px 16px}
+button:hover,.choice:hover{background:#f0f0fb;border-color:#898aca}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.62;cursor:default}
+button.primary{background:#404195;color:white;border-color:#393983}
+button.primary:hover{background:#30307d}
+button.quiet,.languages button,.tabs button{border:0;background:transparent}
+button.quiet:hover{background:#ecedf8}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.languages,.tabs{background:#efeff6;border-radius:9px;padding:4px;gap:2px}
+.languages button,.tabs button{min-height:29px;font-size:13px;color:#535971;border-radius:6px;padding:6px 13px}
+.languages [aria-pressed=true],.tabs [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #20243e25}
+:focus-visible{outline:3px solid #2165ba;outline-offset:3px}
+.intro{padding:30px 0 26px;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:31px;line-height:1.24;font-weight:650;letter-spacing:-1px}
+.intro p,.help{color:var(--text);margin-top:6px}
+.desk{display:grid;grid-template-columns:252px minmax(0,1fr);gap:30px;align-items:start;padding-bottom:32px}
+aside,.sheet,.summary{background:white;border:1px solid var(--rule);border-radius:13px;box-shadow:0 3px 8px #28285805}
+aside{padding:18px}
+aside button{width:100%;min-height:43px}
+#sample{margin:4px 0 10px;font-weight:500}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+legend,.display label{font-size:15px;font-weight:650}
+legend{padding:16px 0 12px;border-top:1px solid var(--rule);width:100%}
+.extension legend{border:0;padding-top:2px}
+.choice{display:flex;align-items:start;gap:10px;cursor:pointer;padding:11px 9px;border:1px solid transparent;border-radius:8px;margin-bottom:4px}
+.choice:has(:checked){background:#f1f1ff;border-color:#b6b6e7;color:#333478}
+input[type=radio]{accent-color:var(--ink);margin:3px 0 0;width:16px;height:16px;flex:none;cursor:pointer}
+.choice b{font-size:14px;font-weight:600}
+small{display:block;margin-top:3px;font-size:13px;color:var(--text);line-height:1.43}
+.display{margin:13px 0 18px;padding-top:17px;border-top:1px solid var(--rule)}
+.display label{display:flex;gap:4px;align-items:center;justify-content:space-between;cursor:pointer}
+#marks{position:relative;appearance:none;width:36px;height:20px;background:#777b90;border-radius:15px;margin:0;cursor:pointer}
+#marks:before{content:"";position:absolute;inset:3px auto 3px 3px;aspect-ratio:1;border-radius:50%;background:white}
+#marks:checked{background:#44469c}
+#marks:checked:before{left:auto;right:3px}
+.keys{gap:18px;font-size:13px;color:var(--text);margin-top:12px}
+.keys span{gap:6px}
+i{background:#f1f1fc;border-radius:4px;width:24px;text-align:center;font:700 17px/22px var(--mono);color:var(--ink)}
+.warning{display:flex;align-items:start;gap:8px;font-size:13px;background:#fff7e9;color:#704515;border-radius:8px;padding:13px 12px}
+.warning svg{margin-top:1px;width:16px;height:16px}
+.warning p{margin-top:4px}
+.summary,footer{justify-content:space-between;flex-wrap:wrap}
+.summary{padding:11px 17px 11px 22px;gap:7px;margin-bottom:16px}
+.counts{gap:0;flex-wrap:wrap}
+.counts>span{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:#494f68;font-weight:500}
+.counts>span+span{margin-left:20px;padding-left:20px;border-left:1px solid var(--rule)}
+.counts b{font-size:23px;color:#2b304b;line-height:1.15;font-weight:650}
+#nSpace{color:#46479d}
+#expand{padding:8px 10px}
+.sheet{overflow:hidden}
+.title{padding:13px 19px;min-height:54px;border-bottom:1px solid var(--rule);color:var(--ink)}
+h2{font-size:20px;letter-spacing:-.3px}
+.title h2{font:600 15px/1.4 var(--mono);overflow-wrap:anywhere;color:#2b2e4c}
+#badge{display:inline-block;color:#515581;background:#eeeef8;padding:2px 9px;border-radius:5px;font-size:12px;font-weight:600;white-space:nowrap}
+.columns,.line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.columns strong{font-size:14px;padding:9px 19px;color:#774d1c;background:#fff6e6}
+.columns strong+strong{color:var(--ink);background:#eeeefd}
+.columns em{font:700 18px var(--mono);width:18px;text-align:center}
+.hunk{font:13px/1.45 var(--mono);padding:7px 20px;background:#f6f6fa;color:#565a78;white-space:pre-wrap;overflow-wrap:anywhere;border-block:1px solid #e8e8f0}
+.line>div{display:flex;align-items:baseline;min-height:35px;line-height:23px;padding:6px 12px 6px 0;gap:9px}
+.line>div+div,.columns strong+strong{border-left:1px solid var(--rule)}
+.line .num{display:inline-block;flex:none;text-align:right;font:13px/1.4 var(--mono);width:var(--gutter,43px);color:#62677b;user-select:none}
+code{font:15px/23px var(--mono);tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;unicode-bidi:isolate}
+.sign{font:600 15px var(--mono);width:12px;flex:none}
+.line.same code{color:#4f556c}
+.line:not(.same):not(.space)>div:first-child{background:#fff5e5;color:#6b4212}
+.line:not(.same):not(.space)>div+div{background:#eeeeff;color:#302e77}
+.line>div.blank{background:repeating-linear-gradient(-45deg,#f5f5f9 0 4px,#ebebf3 4px 5px)!important}
+.line.space{background:#f6f7ff}
+mark{background:#f8dda9;color:inherit;border-radius:3px;box-shadow:0 0 0 1px #f8dda9}
+.line>div+div mark{background:#d7d6ff;box-shadow:0 0 0 1px #d7d6ff}
+.mark{color:#565aa7;user-select:text}
+.mark.tail{background:#dcdcff;color:#33367f;border-radius:3px}
+.noLF,.single{font:600 12px/1.3 "Segoe UI","Microsoft YaHei",sans-serif;align-self:center;margin-left:auto}
+.fold,.refold{width:100%;border-radius:0;font-size:13px;gap:9px;font-weight:600}
+.fold{color:#494995;min-height:34px;background:#fcfcff;padding:6px 15px;border:0}
+.fold:before,.fold:after{content:"";flex:1;border-top:1px dashed #b4b5d8}
+.fold:hover{background:#eeeefe}
+.fold i{line-height:18px;background:#e5e5fb}
+.refold{min-height:27px;padding:3px;background:#eeeefd;border:0}
+footer{border-top:1px solid var(--rule);padding:12px 19px;color:var(--text);font-size:13px}
+.local{gap:6px}
+.local svg{width:15px;height:15px}
+.help{font-size:13px;line-height:1.55;margin-top:13px}
+dialog{width:min(92%,560px);padding:25px;border:1px solid var(--rule);border-radius:16px;color:inherit;box-shadow:0 15px 60px #20204429}
+#editor{width:min(92%,800px)}
+#editor .languages{width:fit-content;float:right;margin-bottom:8px}
+#editor .tabs{clear:both}
+dialog::backdrop{background:#17173c55}
+dialog p{margin:12px 0}
+.end{margin-top:21px;justify-content:flex-end;flex-wrap:wrap}
+.tabs{margin:18px 0;max-width:fit-content}
+textarea{display:block;width:100%;height:min(29vh,265px);padding:13px;font:14px/1.6 var(--mono);background:#fcfcff;resize:vertical;border:1px solid #adafc7;border-radius:7px;margin:8px 0}
+#pairBox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#error,#expired{color:#932c1e;background:#fff1e7;padding:10px;border-radius:6px}
+ol{list-style:none;padding:0;counter-reset:guide}
+li{display:flex;align-items:center;gap:12px;margin-top:14px;overflow-wrap:anywhere;counter-increment:guide}
+li:before{content:counter(guide);color:var(--ink);font-weight:600}
+li svg{width:40px;height:40px;padding:8px;border-radius:8px;background:var(--light);color:var(--ink)}
+@media(max-width:1130px){
+ .wrap{width:95%}.desk{gap:16px;grid-template-columns:222px minmax(0,1fr)}aside{padding:13px}
+ .counts>span+span{padding-left:10px;margin-left:10px}.summary{padding:9px 12px}
+ .counts>span{font-size:13px;gap:5px}.counts b{font-size:19px}
+}
+@media(max-width:870px){
+ .desk{grid-template-columns:minmax(0,1fr)}
+ .intro{padding:18px 0}
+ aside{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+ aside button{width:auto}#sample{margin:0}
+ fieldset{display:flex;flex-wrap:wrap;flex:1 0 100%}.choice{flex:1;min-width:115px}
+ legend{padding:6px 0}.display{flex:1;min-width:192px;margin:0;border:0;padding:0}.warning{flex:1;min-width:192px}
+ .bar{gap:8px}#pairBox{grid-template-columns:1fr}
+ .line>div{gap:4px;padding-right:5px}.line .num{width:var(--gutter,29px)}code{font-size:13px}.single{display:none}
+}
+@media(forced-colors:active){#marks{appearance:auto}.choice:has(:checked),button[aria-pressed=true]{outline:1px solid Highlight}}
+</style>
+</head>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<body>
+<header><div class="bar wrap">
+  <strong class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEQUlEQVRogdWa7U8TSRzH93yjL079Y0yYKSDFgBFfoBxqjAmniNEY4wsTNeBDaeiM1fqAGi6kiFLkfECCUvHkEnvmDhRtPGtVjCZqo63oCx4C6HG9toHfZRZqgG53l+3stmzyfbWzM9/PzG9/MzuzgpDkMputSzCmPyFEmxEifRjTQYwpGKTBqTaJy2SylTAvgvrLugghsh1j+slAw6CgEEK0nHmTtW42W3/EmLgzwDBIi3StWHFiuaT57GzHUoSIP/0mqawQos+YV4mwoXfSbQ6rHwn3rHAymWhF+k3R+WrrzGyTES9sbg4RpS6USFDMTgjZSnkbKSw8Dfv33wCH43eoq7sPNtsd2LPnV8jNtUuW/3lDDTy9egQmvJWi/r5yGMpKbYrtZGXR9QJC5DIv4+XlTdDd/Q7C4QmIxSBBIyNhuHnTB8XF578/s6XEBuMPqgCeVM7SPz2VsHm9IkSTgDF9lfLQ59qhvd0H0WiiaSl9+xaFjRvrxWfvNxxJMB/XHw1HFdomLwSE6HAq5vPyToDX+0GV8ZnascMlPj/oSez9uNg9hfYHBYzJpFbzJhOFu3f75m2eaffuFrGO/q5DSQHYPYURmBRS6f2qqnZN5plqaz1iHa0nLUkBrjksih6EVHo/EBjSDPD27QBkZx+DwlUUArcTR+G9+xAU5BP9ACoqXJrNx+V0/iXWtcpMocFaDf7rh0U5qy2Qn6fOh2aACxd6UgaIRgGamh7CypXHNYexZgCtL6+U+vvHYNu2S8YCaEmdasIJGwUQDI7MMtDR4Yeamk5RPl9I0qRcGbfbbxwAyx5zlwvMVPx+Z+cLSQC5Ml7vB+MASkrq5mVOTZlgcMQ4gL17r3IHCIcnNGUjgVcKnWmupeUxhEKjCWIztxzkzp3NxgD4/Z9kAdRICsDp7NYfgMW/1LKZB0AgMKQ/gMvVKxnf5855RDi1unfvtWQ9bImiG8Dq1adhdPQ/rhNYbI4YmG4AbW1PdTUfm14fzWcUVAPs2nUZIpFJ3QFiMYC+vs+Qk2PnB7B27Vn48uWrIeZj02ps7OEDkJ/vkEybeisSmYQDB9pSB9i37zo0Nz9Ki+rr/1QMpZS+iTNBQroN4EwBYPtDpaW/qFbGAZSVNap+QYeH/+UJQDRvbM0UWwqPjUVUAfT2BjgBELaxRYZ49UZr6xNVAAcPKqdHrEIIkQG2N/qSF0BBwSlxw0rOPFuF8moPY/qcjYCLY4WwZs0Z8HjeJBgfH4+Jsyv7nubVFkL0osDOYXkCxLVpUz3Y7V3iAYfF0gFFRbXc28CYFsePmEJ6QOgphOjHoqLzi8VzMnaIvPAAjpXNOmbFmN5eOObJLUGAHyQOuumzBWDex/4oSPqrAaNLt0mcVOS3rCzrMtn/JabDaSs7h82cXqcfp2J+TtjIXewNZ+ewCJFLbLJjs56BYTIw1Sa9iJBt3fdsI3H9D3U6wmsiG0FpAAAAAElFTkSuQmCC" width="37" height="37" alt="">LXSpaceBluebell</strong>
+  <button id="install" class="quiet offline"><svg viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 1 1 5 0h5v6a3 3 0 1 0 0 5v5h-6a3 3 0 1 0-5 0H4z"/></svg><span data-zh="安装扩展">Install extension</span></button>
+  <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+  <div class="intro"><div><h1 data-zh="空白变更审阅">Whitespace review</h1>
+    <p class="offline" data-zh="折起只涉及空白的改动，逐行检查其余差异。">Fold whitespace-only edits and inspect the remaining changes line by line.</p>
+    <p class="online" data-zh="仅包含已识别的网页差异。原网页保持不变，页面更新后请重新扫描。">Read-only snapshot of recognized changes. Scan again after the page updates.</p>
+  </div>
+  <button id="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-zh="导出报告">Export report</span></button></div>
+  <p id="expired" role="alert" hidden data-zh="快照已失效。返回原网页，点击工具栏中的扩展重新扫描。">Snapshot expired. Return to the original page and scan again from the toolbar.</p>
+  <div class="desk" id="desk">
+    <aside>
+      <button id="edit" class="primary offline"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg><span data-zh="新建对比">New comparison</span></button>
+      <button class="quiet offline" id="sample"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M5 9a8 8 0 1 1 0 7"/></svg><span data-zh="重新载入示例">Reload sample</span></button>
+      <fieldset><legend data-zh="空白筛选规则">Whitespace rule</legend>
+        <label class="choice"><input name="rule" type="radio" id="end" checked><span><b data-zh="仅行尾">Trailing only</b><small data-zh="忽略行末空格与制表符">Ignore spaces and tabs at line ends</small></span></label>
+        <label class="choice"><input name="rule" type="radio" id="edges"><span><b data-zh="行首和行尾">Both ends</b><small data-zh="同时忽略缩进变化">Also ignore indentation</small></span></label>
+        <label class="choice"><input name="rule" type="radio" id="all"><span><b data-zh="全部水平空白">All horizontal</b><small data-zh="含行内间距，保留词界">Include inner spacing, keeping word boundaries</small></span></label>
+      </fieldset>
+      <div class="display">
+      <label for="marks"><span data-zh="显示空白符">Show whitespace</span><input type="checkbox" role="switch" id="marks" checked></label>
+      <div class="keys"><span><i>·</i> <span data-zh="空格">Space</span></span><span><i>→</i> <span data-zh="制表符">Tab</span></span></div>
+      </div>
+      <div class="warning"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20zM12 10v4m0 3v.2"/></svg><div><strong data-zh="请复查空白">Review with care</strong><p data-zh="Python 缩进、字符串和 Markdown 行尾空格可能影响含义。">Python indentation, strings and Markdown line breaks can depend on whitespace.</p></div></div>
+    </aside>
+    <section id="results" aria-labelledby="source">
+      <div class="summary"><div class="counts" role="status">
+        <span><b id="nChange"></b> <span data-zh="待复核">To review</span></span>
+        <span><b id="nSpace"></b> <span data-zh="仅空白">Whitespace only</span></span>
+        <span><b id="nSingle"></b> <span data-zh="未配对">Unpaired</span></span>
+      </div><button id="expand" class="quiet"></button></div>
+      <div class="sheet">
+        <div class="title"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h5"/></svg><h2 id="source"></h2><span id="badge"></span></div>
+        <div class="columns"><strong><em>−</em><span data-zh="修改前">Before</span></strong><strong><em>+</em><span data-zh="修改后">After</span></strong></div>
+        <div id="rows"></div>
+        <footer><span id="detail"></span><span class="local"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-zh="仅在本机处理">Processed locally</span></span></footer>
+      </div>
+      <p class="help" data-zh="点击虚线行可复查原始内容。报告包含所有对照行和原始空白。">Select a dashed row to inspect it. The JSON report includes every line and its original whitespace.</p>
+    </section>
+  </div>
+</main>
+<dialog id="editor" aria-labelledby="inputTitle">
+  <h2 id="inputTitle" data-zh="新建对比">New comparison</h2>
+  <div class="tabs"><button id="diffMode" data-zh="统一差异">Unified diff</button><button id="pairMode" data-zh="两段文本">Two texts</button></div>
+  <div id="patchBox"><label for="diff" data-zh="粘贴包含 @@ 行号的统一差异，或选择 UTF-8 文件。">Paste a unified diff with @@ line ranges or choose a UTF-8 file.</label><textarea id="diff" spellcheck="false" placeholder="@@ -1 +1 @@&#10;-total = 1&#10;+total = 2"></textarea><button class="file" data-for="load" data-zh="选择文件">Choose file</button><input hidden type="file" id="load" data-for="diff"></div>
+  <div id="pairBox" hidden><div><label for="old" data-zh="修改前">Before</label><textarea id="old" spellcheck="false"></textarea><button class="file" data-for="fileA" data-zh="选择原文">Open before</button><input type="file" hidden id="fileA" data-for="old"></div>
+  <div><label for="next" data-zh="修改后">After</label><textarea id="next" spellcheck="false"></textarea><button class="file" data-for="fileB" data-zh="选择新文本">Open after</button><input type="file" hidden id="fileB" data-for="next"></div></div>
+  <p class="help" data-zh="每份输入最多 1,600 行、240,000 个字符，每行最多 6,000 个字符。关闭窗口会丢失未导出的内容。">Up to 1,600 lines and 240,000 characters per input, 6,000 per line. Closing the tab discards this session.</p>
+  <p id="error" role="alert" hidden></p>
+  <div class="end"><button id="dismiss" data-zh="取消">Cancel</button><button id="run" class="primary" data-zh="对比">Compare</button></div>
+</dialog>
+<dialog id="replace" aria-labelledby="replaceTitle"><h2 id="replaceTitle" data-zh="替换当前对比？">Replace this comparison?</h2>
+<p data-zh="未导出的结果将被替换，输入草稿仍保留在“新建对比”中。">This replaces the unsaved result. Your draft stays under New comparison.</p>
+<div class="end"><button id="cancelReplace" data-zh="返回">Go back</button><button id="confirm" class="primary" data-zh="替换">Replace</button></div></dialog>
+<dialog id="guide" aria-labelledby="installTitle"><h2 id="installTitle" data-zh="使用浏览器扩展">Use the extension</h2>
+<ol>
+<li><svg viewBox="0 0 24 24"><path d="M2 6h8l2 2h10v12H2zM12 12v5m-2-2 2 2 2-2"/></svg><span data-zh="解压 LXSpaceBluebell-Extension.zip。保留含 manifest.json 的文件夹。">Extract LXSpaceBluebell-Extension.zip. Keep the folder containing manifest.json.</span></li>
+<li><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><circle cx="16" cy="12" r="3"/></svg><span data-zh="打开 chrome://extensions 或 edge://extensions，开启开发者模式。">Open chrome://extensions or edge://extensions and enable Developer mode.</span></li>
+<li><svg viewBox="0 0 24 24"><path d="M4 12v8h16v-8M12 16V3m-5 5 5-5 5 5"/></svg><span data-zh="点“加载已解压的扩展程序”，选择刚才的文件夹。">Choose Load unpacked and select the extracted folder.</span></li>
+<li><svg viewBox="0 0 24 24"><path d="M2 4h20v16H2zM2 9h20m-5-3h1M7 14h3m3 0h4m-2-2v4"/></svg><span data-zh="在含统一差异的网页上点击工具栏中的 LXSpaceBluebell，再点“审阅当前页”。新标签页会显示只读快照。">On a web diff, click LXSpaceBluebell in the toolbar, then Review this page. A read-only snapshot opens in a new tab.</span></li></ol>
+<div class="end"><button class="primary" id="done" data-zh="知道了">Done</button></div></dialog>
+<script>'use strict';
+const Bluebell = (() => {
+  const limit = 240000;
+  const maxLines = 1600;
+  const modes = ['end','edges','all'];
+  function fail(code = 'invalid') { throw new Error(code); }
+  function lines(input) {
+    if (typeof input !== 'string' || /\0|\r(?!\n)/.test(input)) fail();
+    if (input.length > limit) fail('limit');
+    const parts = input.replace(/\r\n/g,'\n').split('\n');
+    if (parts.at(-1) === '') parts.pop();
+    if (parts.length > maxLines || parts.some(x => x.length > 6000)) fail('limit');
+    return parts;
+  }
+
+  // A horizontal gap between two identifier characters is a token boundary.
+  // Keep that boundary even in the most permissive view.
+  function key(text) {
+    const words = text.match(/[\p{L}\p{M}\p{N}\p{Pc}$]+/gu) || [];
+    return JSON.stringify([text.replace(/[ \t]+/g,''), words]);
+  }
+
+  // Weighted LCS inside one contiguous change run. No anchor spans context.
+  function align(old, next) {
+    const a = old.map(x => key(x.text)), b = next.map(x => key(x.text));
+    const width = next.length + 1;
+    const dp = new Uint16Array((old.length + 1) * width);
+    function score(i,j) {
+      if (a[i] !== b[j]) return 0;
+      return old[i].text === next[j].text ? 2 : 1;
+    }
+    for (let i=old.length-1; i>=0; i--) {
+      for (let j=next.length-1; j>=0; j--) {
+        const p=i*width+j;
+        dp[p]=Math.max(dp[p+1],dp[p+width],score(i,j)+dp[p+width+1]);
+      }
+    }
+    const result=[];
+    let left=0, right=0;
+    function gap(endA,endB) {
+      while (left<endA || right<endB) {
+        result.push({before:left<endA ? old[left++] : null, after:right<endB ? next[right++] : null});
+      }
+    }
+    let i=0,j=0;
+    while (i<old.length && j<next.length) {
+      const p=i*width+j;
+      if (score(i,j) && dp[p]===score(i,j)+dp[p+width+1]) {
+        gap(i,j);
+        result.push({before:old[i++],after:next[j++]});
+        left=i;
+        right=j;
+      } else if (dp[p+width]>=dp[p+1]) i++;
+      else j++;
+    }
+    gap(old.length,next.length);
+    return result;
+  }
+
+  function compare(old,next) {
+    if (!old && !next) fail('empty');
+    function side(s) {
+      const list=lines(s);
+      return list.map((text,i)=>({text,line:i+1,noLF:i===list.length-1 && !s.endsWith('\n')}));
+    }
+    return [{file:'', header:'', rows:align(side(old),side(next))}];
+  }
+
+  function parse(input) {
+    const src=lines(input), groups=[];
+    let file='', at=0, pending=false, pendingGit=false;
+    while (at<src.length) {
+      const header=src[at++];
+      if (header.startsWith('--- ') && src[at]?.startsWith('+++ ')) {
+        if (pending) fail();
+        const name=src[at++].slice(4).split('\t')[0];
+        file=(name==='/dev/null'? header.slice(4).split('\t')[0] : name).replace(/^[ab]\//,'');
+        pending=true;
+        continue;
+      }
+      if (header.startsWith('diff --git ')) {
+        if (pending || pendingGit) fail();
+        pendingGit=true;
+        file='';
+        continue;
+      }
+      if (/^(index |new file mode |deleted file mode |old mode |new mode |similarity index |rename (from|to) )/.test(header)) continue;
+      if (!header) continue;
+      const match=/^@@ -(\d{1,9})(?:,(\d{1,6}))? \+(\d{1,9})(?:,(\d{1,6}))? @@(?: .*)?$/.exec(header);
+      if (!match) fail();
+      pending=pendingGit=false;
+      let a=Number(match[1]), b=Number(match[3]);
+      let countA=Number(match[2] ?? 1), countB=Number(match[4] ?? 1);
+      if ((!countA && !countB) || (countA && !a) || (countB && !b)) fail();
+      const rows=[];
+      let old=[], next=[];
+      function flush() {
+        if (old.length || next.length) rows.push(...align(old,next));
+        old=[];
+        next=[];
+      }
+      while (countA || countB) {
+        const raw=src[at++];
+        if (!raw || !' +-'.includes(raw[0])) fail();
+        const sign=raw[0], text=raw.slice(1);
+        const noLF=src[at]==='\\ No newline at end of file';
+        if (noLF) at++;
+        if (sign!=='+' && --countA<0 || sign!=='-' && --countB<0) fail();
+        if (noLF && ((sign!=='+' && countA) || (sign!=='-' && countB))) fail();
+        if (sign===' ') {
+          flush();
+          rows.push({before:{line:a++,text,noLF},after:{line:b++,text,noLF}});
+        } else if (sign==='-') {
+          if (next.length) flush();
+          old.push({line:a++,text,noLF});
+        } else next.push({line:b++,text,noLF});
+      }
+      flush();
+      groups.push({file,header,rows});
+    }
+    if (!groups.length || pending || pendingGit) fail();
+    return groups;
+  }
+
+  function classify({before:a,after:b}, mode) {
+    if (!a || !b) return a ? 'remove' : 'add';
+    if (a.noLF!==b.noLF) return 'change';
+    if (a.text===b.text) return 'same';
+    function normalize(s) {
+      if (mode==='all') return key(s);
+      const end=s.replace(/[ \t]+$/,'');
+      return mode==='edges' ? end.replace(/^[ \t]+/,'') : end;
+    }
+    return normalize(a.text)===normalize(b.text) ? 'space' : 'change';
+  }
+  function review(doc, mode='end') {
+    if (!modes.includes(mode)) fail();
+    const counts={space:0,change:0,unpaired:0,same:0};
+    const groups=doc.map(g=>({...g,rows:g.rows.map(row=>{
+      const kind=classify(row,mode);
+      counts[kind==='add'||kind==='remove'?'unpaired':kind]++;
+      return {...row,kind};
+    })}));
+    return {mode,counts,groups};
+  }
+  return {parse,compare,review,limit,maxLines};
+})();
+if (typeof module!=='undefined') module.exports=Bluebell;
+</script>
+<script>'use strict';
+const language = (() => {
+  const key = 'LXSpaceBluebell.lang';
+  let value = 'en';
+  try { if (localStorage.getItem(key)==='zh-CN') value='zh-CN'; } catch {}
+  const pick=(en,zh)=>value==='en' ? en : zh;
+  function apply() {
+    document.documentElement.lang=value;
+    for (const el of document.querySelectorAll('[data-zh]')) {
+      if (!el.dataset.en) el.dataset.en=el.textContent;
+      el.textContent=pick(el.dataset.en,el.dataset.zh);
+    }
+    document.querySelector('#en').setAttribute('aria-pressed',value==='en');
+    document.querySelector('#zh').setAttribute('aria-pressed',value==='zh-CN');
+  }
+  function bind(onChange) {
+    apply();
+    for (const id of ['en','zh']) document.getElementById(id).onclick=()=>{
+      value=id==='en'?'en':'zh-CN';
+      try {localStorage.setItem(key,value)} catch {}
+      apply();
+      onChange();
+    };
+  }
+  return {bind,pick};
+})();
+</script>
+<script>'use strict';
+(() => {
+  const $=id=>document.getElementById(id);
+  const t=language.pick;
+  const standalone=location.protocol!=='chrome-extension:';
+  const sample=[
+    '--- a/src/forecast.js','+++ b/src/forecast.js','@@ -18,10 +18,11 @@',
+    ' export function forecast(data) {',
+    '-  const hours = 12;','+  const hours = 24;',
+    '-  const unit = "mm";  ','+  const unit = "mm";',
+    '   const rain = data.rain;',
+    '-  const limit = 0.4;','+  const limit = 0.6;',
+    '+  const wind = data.wind;',
+    '-  const wet = rain > limit;\t','+  const wet = rain > limit;',
+    '-  if (wet) {','+\tif (wet) {',
+    '-    return alert(rain);','+    return alert(rain, wind);',
+    '   }',' }'
+  ].join('\n');
+  const messages={
+    empty:['Paste a diff or enter at least one text.','请粘贴差异或输入至少一段文本。'],
+    invalid:['Use a complete unified diff with @@ ranges and matching line counts, or switch to Two texts.','请提供带 @@ 范围且行数吻合的完整统一差异，或改用“两段文本”。'],
+    limit:['Input too large. Split the input at a hunk boundary or use shorter lines.','输入过大。请按区块拆分，或缩短单行。'],
+    file:['Cannot read this as UTF-8 text. Choose a different file.','无法按 UTF-8 文本读取，请选择其他文件。'],
+    busy:['Reading…','读取中…']
+  };
+  let source='',doc=[],mode='end',pair=false,dirty=false,error='',busy=false;
+  let report,opened=new Set(),pending;
+  function make(tag,cls,text) {
+    const el=document.createElement(tag);
+    if(cls) el.className=cls;
+    if(text!==undefined) el.textContent=text;
+    return el;
+  }
+  function showError(code='') {
+    error=code;
+    $('error').hidden=!code;
+    $('error').textContent=code?t(...(messages[code] || messages.invalid)):'';
+  }
+  function setMode(isPair) {
+    pair=isPair;
+    $('patchBox').hidden=pair;
+    $('pairBox').hidden=!pair;
+    $('pairMode').setAttribute('aria-pressed',pair);
+    $('diffMode').setAttribute('aria-pressed',!pair);
+    showError();
+  }
+  // Highlight the interval outside a shared prefix and suffix without splitting surrogate pairs.
+  function difference(a,b) {
+    const x=Array.from(a),y=Array.from(b);
+    let i=0,j=0;
+    while(i<x.length && x[i]===y[i]) i++;
+    while(j<Math.min(x.length,y.length)-i && x.at(-1-j)===y.at(-1-j)) j++;
+    return [x.slice(0,i).join(''),x.slice(i,x.length-j).join(''),x.slice(x.length-j).join('')];
+  }
+  function lineCell(item,kind,isNew,other) {
+    if (!item) return make('div','blank');
+    const cell=make('div');
+    const code=make('code');
+    const sign=kind==='same'?'':isNew?'+':'−';
+    cell.append(make('span','num',item.line),make('span','sign',sign),code);
+    const parts=kind==='change'?difference(item.text,other.text):[item.text];
+    parts.forEach((part,index)=>{
+      if(!part) return;
+      const container=index===1?make('mark'):code;
+      if (container!==code) code.append(container);
+      if (!$('marks').checked || kind==='same') {
+        container.textContent=part;
+        return;
+      }
+      const pieces=part.split(/([ \t]+)/);
+      // Bound the number of nodes on rows with many short words.
+      const visible=s=>s.replaceAll(' ','·').replaceAll('\t','→');
+      if(pieces.length>64) {container.textContent=visible(part);return}
+      pieces.forEach((s,i)=>{
+        if (!s) return;
+        const tail=i===pieces.length-2 && !pieces.at(-1) && !parts.slice(index+1).join('');
+        container.append(i%2===0?s:make('span',tail?'mark tail':'mark',visible(s)));
+      });
+    });
+    if (item.noLF) cell.append(make('span','noLF',t('No final LF','末尾无换行')));
+    if (kind==='add'||kind==='remove') cell.append(make('span','single',t('Unpaired','未配对')));
+    return cell;
+  }
+  function render(focus) {
+    if (!doc.length) return;
+    report=Bluebell.review(doc,mode);
+    const {space,change,unpaired,same}=report.counts;
+    const page=source==='page';
+    $('nChange').textContent=change;
+    $('nSpace').textContent=space;
+    $('nSingle').textContent=unpaired;
+    const files=new Set(doc.map(g=>g.file).filter(Boolean));
+    const title=source==='pair'?t('Text comparison','文本对比'):files.size===1 && doc.every(g=>g.file)?
+      doc[0].file:page?t('Page changes','网页变更'):t('Unified diff','统一差异');
+    $('source').textContent=title;
+    $('badge').textContent=source==='sample'?t('Sample','示例'):page?t('Page snapshot','网页快照'):t('Your input','你的输入');
+    $('expand').disabled=!space;
+    const all=space>0 && opened.size===space;
+    $('expand').textContent=all?t('Fold all','全部折起'):t('Expand all','全部展开');
+    $('detail').textContent=!(space+change+unpaired)?t('No differences','没有差异'):t((space-opened.size)+' folded · '+same+' unchanged',
+      '已折起 '+(space-opened.size)+' 行 · 未变 '+same+' 行');
+    const frag=document.createDocumentFragment();
+    let serial=0;
+    let maxDigits=2;
+    let groupNumber=0;
+    for(const group of report.groups) {
+      groupNumber++;
+      const desc=[group.file!==title && group.file,group.header].filter(Boolean);
+      if(desc.length || page) frag.append(make('div','hunk',desc.join('   ') || t('Web rows · Relative line numbers','网页标记行 · 相对行号')+'  #'+groupNumber));
+      for(const row of group.rows) {
+        const {before,after,kind}=row;
+        const index=serial++;
+        const open=opened.has(index);
+        maxDigits=Math.max(maxDigits,String(before?.line||0).length,String(after?.line||0).length);
+        if (kind==='space') {
+          const item=make('button',open?'refold':'fold');
+          item.id='fold-'+index;
+          item.setAttribute('aria-expanded',open);
+          const nums=before.line===after.line?before.line:before.line+' → '+after.line;
+          const label=open?t('Fold line ','折起行 '):t('Whitespace only · Line ','仅空白 · 行 ');
+          const dots=make('i','',open?'−':'⋯');
+          dots.setAttribute('aria-hidden','true');
+          item.append(dots,make('span','',label+nums));
+          item.onclick=()=>{
+            if (open) opened.delete(index); else opened.add(index);
+            render(item.id);
+          };
+          frag.append(item);
+          if (!open) continue;
+        }
+        const line=make('div','line '+kind);
+        line.append(lineCell(before,kind,false,after),lineCell(after,kind,true,before));
+        frag.append(line);
+      }
+    }
+    $('rows').style.setProperty('--gutter',(maxDigits+2.4)+'ch');
+    $('rows').replaceChildren(frag);
+    if (focus) $(focus)?.focus({preventScroll:true});
+  }
+  function load(data,kind) {
+    opened.clear();
+    doc=data;
+    source=kind;
+    dirty=kind!=='sample';
+    render();
+  }
+  function replace(fn) {
+    if (!dirty) return fn();
+    pending=fn;
+    $('replace').showModal();
+  }
+  $('confirm').onclick=()=>{ $('replace').close(); pending(); };
+  $('cancelReplace').onclick=()=>$('replace').close();
+  $('expand').onclick=()=>{
+    const collapse=opened.size===report.counts.space;
+    opened.clear();
+    if (!collapse) report.groups.flatMap(g=>g.rows).forEach((r,i)=>{if(r.kind==='space')opened.add(i)});
+    render();
+  };
+  for (const id of ['end','edges','all']) $(id).onchange=()=>{
+    mode=id; opened.clear(); render();
+  };
+  $('marks').onchange=()=>render();
+  $('save').onclick=()=>{
+    const data={tool:'LXSpaceBluebell',version:'0.1.0',source,...report};
+    const anchor=make('a');
+    anchor.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+    anchor.download='LXSpaceBluebell-report.json';
+    anchor.click();
+    setTimeout(()=>URL.revokeObjectURL(anchor.href),30000);
+    dirty=false;
+  };
+  function refresh() { render();showError(error); }
+  language.bind(refresh);
+  if (!standalone) {
+    document.body.classList.add('extension');
+    const ticket=location.hash.slice(1);
+    history.replaceState(null,'',location.pathname);
+    $('desk').hidden=$('save').hidden=true;
+    (async()=>{
+      try {
+        if(!ticket) throw Error();
+        const data=await chrome.runtime.sendMessage({ticket});
+        if (!Array.isArray(data) || !data.length) throw Error();
+        load(data,'page');
+        $('desk').hidden=$('save').hidden=false;
+        await chrome.runtime.sendMessage({ready:ticket});
+      } catch {
+        if (!doc.length) $('expired').hidden=false;
+      }
+    })();
+    return;
+  }
+  $('install').onclick=()=>$('guide').showModal();
+  $('done').onclick=()=>$('guide').close();
+  const languages=document.querySelector('.languages');
+  $('editor').onclose=()=>document.querySelector('.bar').append(languages);
+  $('edit').onclick=()=>{
+    $('editor').prepend(languages);
+    $('editor').showModal();
+    $(pair?'old':'diff').focus();
+  };
+  $('dismiss').onclick=()=>$('editor').close();
+  $('sample').onclick=()=>replace(()=>{
+    mode='end';$('end').checked=true;$('marks').checked=true;
+    load(Bluebell.parse(sample),'sample');
+  });
+  $('pairMode').onclick=()=>setMode(true);
+  $('diffMode').onclick=()=>setMode(false);
+  for(const button of document.querySelectorAll('.file')) {
+    const chooser=$(button.dataset.for),dest=$(chooser.dataset.for);
+    button.onclick=()=>chooser.click();
+    chooser.onchange=async()=>{
+      const file=chooser.files[0];
+      if (!file || busy) return;
+      chooser.value='';
+      busy=true;
+      showError('busy');
+      const controls=$('editor').querySelectorAll('button,textarea');
+      for (const el of controls) el.disabled=true;
+      try {
+        if(file.size>Bluebell.limit*4) throw Error('limit');
+        const s=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+        if (s.length>Bluebell.limit) throw Error('limit');
+        if (s.includes('\0')) throw Error('file');
+        if (!dest.value || window.confirm(t('Replace the draft in this field?', '替换此处的输入草稿？'))) dest.value=s;
+        showError();
+      } catch (err) { showError(err.message==='limit'?'limit':'file'); }
+      finally {
+        busy=false;
+        for (const el of controls) el.disabled=false;
+        button.focus();
+      }
+    };
+  }
+  $('run').onclick=()=>{
+    try {
+      if(!pair && !$('diff').value.trim()) throw Error('empty');
+      const data=pair?Bluebell.compare($('old').value,$('next').value):Bluebell.parse($('diff').value);
+      showError();
+      replace(()=>{load(data,pair?'pair':'diff');$('editor').close()});
+    } catch (err) {showError(err.message)}
+  };
+  setMode(false);
+  load(Bluebell.parse(sample),'sample');
+})();
+</script>
+</body></html>

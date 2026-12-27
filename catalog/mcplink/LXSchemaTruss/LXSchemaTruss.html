@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>LXSchemaTruss</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNSIgZmlsbD0iIzEwMjYzYiIvPgogIDxwYXRoIGQ9Ik05IDQ0IDIyIDE3bDE3IDI3IDE1LTI3TTkgNDRoNDUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzYyZDlmNyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMjIgMTdoMTciIHN0cm9rZT0iIzYyZDlmNyIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNNTQgMzR2MTciIHN0cm9rZT0iI2ZmYmQ1NSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI1NCIgY3k9IjE3IiByPSI2LjUiIGZpbGw9IiNmZmJkNTUiLz4KPC9zdmc+">
+<style>:root{
+ color-scheme:dark;--bg:#09111c;--surface:#101c2b;--raised:#152437;--field:#0a1421;
+ --line:#2a3a4d;--dim:#a3b6cb;--ink:#eef5ff;--cyan:#67d7f6;--green:#69dfbe;--amber:#ffbd58;
+ --red:#ff9395;--purple:#c7adff;--mono:Consolas,"SFMono-Regular",monospace;
+ font:15px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+ background:var(--bg);color:var(--ink);scrollbar-color:#526880 var(--bg);caret-color:var(--cyan);
+}
+*{box-sizing:border-box}
+::selection{color:#071423;background:var(--cyan)}
+body,h1,h2,h3,p{margin:0}
+h1{font-size:30px;line-height:1.2;letter-spacing:-.025em;font-weight:650}
+h2,h3{font-size:17px;font-weight:620;line-height:1.4}
+h2,.flex,.actions,.identity,.head,.local,.languages,.legend,.legend>span,.pair,.badge{display:flex;align-items:center;gap:10px}
+h2 i{color:var(--cyan)}
+i,i svg{display:block;flex:none;width:18px;height:18px}
+i svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+p,.small,footer{color:var(--dim);font-size:14px}
+button,input,textarea,select{font:inherit;color:inherit;background:var(--field);border:1px solid #506783;border-radius:7px;min-width:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px;cursor:pointer;font-size:14px;min-height:39px;font-weight:550;background:var(--raised);border-color:#3c516a;transition:background .13s,transform .13s}
+button:hover:not(:disabled){background:#253b53;color:white}
+button:active:not(:disabled){transform:scale(.975)}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--cyan);border-color:var(--cyan);color:#081924;font-weight:660}
+button.primary:hover:not(:disabled){background:#a2eaff;color:#09121e}
+button.plain{background:transparent;border-color:transparent;color:#c2d3e7}
+button.mini{font-size:13px;min-height:30px;padding:3px 6px;color:var(--dim)}
+.mini i,.mini svg,.local i,.local svg{width:16px;height:16px}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.grow{flex:1}
+.wrap{width:min(94%,1480px);margin:auto}
+header{background:#0d1826;border-bottom:1px solid #203347}
+.head{min-height:66px;gap:18px;flex-wrap:wrap}
+.identity svg{width:40px;height:40px}
+.identity strong{font-size:19px;letter-spacing:-.02em}
+.local{gap:6px;color:var(--green);font-size:13px;border-left:1px solid #334359;padding-left:18px}
+.languages{padding:3px;gap:2px;background:#08131f;border-radius:8px;border:1px solid var(--line)}
+.languages button{padding:4px 12px;min-height:30px;background:transparent;color:var(--dim);font-size:13px;border:none;border-radius:5px}
+.languages [aria-pressed=true]{background:#25394f;color:white}
+.lead{padding:26px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.lead p{margin-top:6px;font-size:15px}
+.lead .flex{flex-wrap:wrap;gap:14px}
+#origin{color:#bfdaed;font-size:12px;background:#1a2d42;padding:3px 9px;border-radius:5px;border:1px solid #38536d;font-weight:550}
+#origin.custom{background:#14352f;color:var(--green);border-color:#2b675b}
+.actions{flex-wrap:wrap}
+.surface{border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) clamp(330px,28vw,416px)}
+.split>*{min-width:0}
+.controls,.detailsPane{border-left:1px solid var(--line);padding:20px 24px}
+.graph{padding:20px 24px}
+#graphValue{font-size:13px;color:var(--dim)}
+#graphValue strong{margin-left:10px;font:600 17px var(--mono);color:var(--ink)}
+#chart{display:grid;grid-template-columns:178px minmax(0,1fr) 85px;align-items:stretch;margin:8px 0 12px;font-size:14px}
+.axis{grid-column:2;position:relative;height:30px;border-bottom:1px solid #42536a}
+.axis span,.quota{position:absolute;white-space:nowrap;font:12px var(--mono);color:var(--dim);top:6px;transform:translateX(-50%)}
+.axis .quota{width:max-content;max-width:100%;white-space:normal;overflow-wrap:anywhere;background:#392e20;color:var(--amber);z-index:1;border-radius:4px;font-weight:bold;padding:3px 6px;top:1px}
+.src{grid-column:1;display:flex;align-items:center;gap:5px;min-height:37px;padding-right:12px}
+.src span{overflow-wrap:anywhere;font-weight:550}
+.pair{gap:0;flex:none;margin-right:4px}
+.pair button{width:25px;height:28px;min-height:0;padding:0;border:0;background:none;color:#c2d5e8}
+.pair i,.pair svg{width:16px;height:16px}
+.dot{display:inline-block;width:8px;height:8px;background:var(--source);border-radius:2px;flex:none;margin-right:4px}
+.track{position:relative;align-self:stretch;background:linear-gradient(90deg,#304157 1px,transparent 1px) 0/25% 100%;border-right:1px solid #304157}
+.track:before{position:absolute;content:"";top:50%;height:1px;background:#1c2f43;width:100%}
+.track .bar{display:block;min-width:1px;position:absolute;height:17px;top:calc(50% - 8px);background:var(--source);border-right:2px solid var(--surface);border-radius:3px}
+.track .stripe,.key.stripe{background:repeating-linear-gradient(125deg,#f6b34f 0 3px,#8a5a22 3px 6px)}
+.track em{position:absolute;top:0;bottom:0;border-left:2px dashed var(--amber);z-index:1}
+.bytes{text-align:right;align-self:center;font:14px var(--mono)}
+.legend{flex-wrap:wrap;gap:8px 20px;font-size:13px;color:var(--dim)}
+.legend>span{gap:7px}
+.legend>span:last-child{margin-left:auto}
+.key{width:18px;height:10px;border-radius:2px;background:var(--cyan)}
+.fields,.editGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+label,.num,.fields label{display:block;min-width:0}
+.fields label{color:#bfcee1;font-size:13px}
+.num{position:relative;margin-top:6px}
+input,select,textarea{padding:9px 11px}
+.num input{width:100%;font:16px var(--mono);color:var(--ink);padding-right:47px;appearance:textfield}
+input::-webkit-inner-spin-button{appearance:none}
+input::placeholder{color:var(--dim)}
+.num b{font:13px var(--mono);color:var(--dim);position:absolute;right:10px;top:10px;pointer-events:none}
+#outcome{margin:16px 0 10px;padding-top:14px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#outcome .flex{justify-content:space-between;flex-wrap:wrap;gap:3px;font-size:15px}
+#outcome p{font-size:13px;margin-top:6px}
+#outcome code{color:var(--ink);font-family:var(--mono)}
+.small{font-size:13px;line-height:1.5}
+.bottom{margin-top:18px}
+.rowhead{margin:20px 22px 12px;justify-content:space-between;flex-wrap:wrap}
+#count{color:var(--dim);font-size:14px;white-space:pre}
+#filters{padding:0 22px;gap:0 16px;flex-wrap:wrap}
+#filters button{border:none;color:#b7c8db;font-size:14px;background:none;border-radius:0;border-bottom:2px solid transparent;padding:5px 0 10px;gap:7px}
+#filters [aria-pressed=true]{border-bottom-color:var(--cyan);color:var(--cyan)}
+#filters button:hover{color:white;background:none}
+#filters button span{font:13px var(--mono);background:#1f3046;border-radius:5px;min-width:19px;padding:2px 5px}
+#filters [aria-pressed=true] span{background:#173c4d}
+.tablebox{overflow:auto;border-top:1px solid var(--line);border-radius:0 0 0 12px;max-height:510px}
+table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:14px;text-align:left;min-width:690px}
+td button{scroll-margin-top:48px}th,td{border-bottom:1px solid #243449;padding:10px 8px;overflow-wrap:anywhere}
+th{position:sticky;z-index:1;top:0;padding:9px 8px;background:#172639;color:#b2c4d8;font-weight:550;font-size:13px}
+th:first-child,td:first-child{width:17%;padding-left:22px}
+th:nth-child(4){width:19%}
+th:last-child,td:last-child{width:13%;text-align:right;padding-right:22px}
+td:last-child{font:14px var(--mono)}
+td code{font:14px var(--mono)}td button{min-height:26px;text-align:left;background:none;border:none;padding:0;justify-content:flex-start;font:14px var(--mono);max-width:100%;overflow-wrap:anywhere;color:#deecfa}
+td button:hover:not(:disabled){background:none;color:var(--cyan);text-decoration:underline}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#192b40}
+tbody tr.active{background:#173247}
+tr.active td:first-child{box-shadow:inset 3px 0 var(--cyan)}
+tr.active button{color:#91e6fb}
+.badge{width:fit-content;gap:5px;font-size:12px;border-radius:5px;font-weight:600;padding:3px 7px;background:#203349;color:#b8cbe2}
+.badge i,.badge svg{height:14px;width:14px}
+.same{background:#123832;color:var(--green)}
+.missing{background:#422331;color:var(--red)}
+.added{background:#173653;color:#9bd5ff}
+.changed{background:#322948;color:var(--purple)}
+.good{color:var(--green)}
+.warn{color:var(--amber)}
+.err,#problem{color:var(--red)}
+#empty{padding:35px 22px}
+.detailsPane h2{padding-bottom:16px;border-bottom:1px solid var(--line)}
+#inspector{overflow-wrap:anywhere}
+#inspector h3{font:600 18px var(--mono);margin:16px 0 8px}
+#inspector .flex{flex-wrap:wrap;color:var(--dim);font-size:14px}
+#inspector p{margin:9px 0}
+dl{margin:15px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dt,.changeTitle{font-size:13px;color:var(--dim);margin-bottom:3px}
+dd{margin:0;font:15px var(--mono)}
+.diff,pre{background:var(--field);padding:11px;font:13px/1.55 var(--mono);border-radius:6px;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.diff span{display:block}
+.diff .err{margin-top:4px}
+summary{cursor:pointer;color:var(--cyan);font-size:14px;padding:6px 0}
+pre{max-height:280px;overflow:auto}
+footer{padding:15px 0 24px;text-align:center;font-size:13px}
+#notice:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#234458;color:#fff;padding:11px 20px;border-radius:8px;z-index:3}
+dialog{max-width:min(92vw,970px);width:100%;max-height:92vh;overflow:auto;padding:25px;border:1px solid #425a71;background:#101e30;color:var(--ink);border-radius:14px}
+dialog::backdrop{background:#020913c9}
+dialog h2{font-size:22px}
+dialog p{margin:14px 0}
+dialog .flex{flex-wrap:wrap}
+.inputs{margin-top:18px}
+.inputs select,.inputs input{flex:1 1 160px;min-width:110px}
+.editGrid .flex{justify-content:space-between}
+.editGrid button{font-size:13px;padding:5px 9px;min-height:32px}
+.editGrid textarea{width:100%;height:32vh;min-height:120px;margin-top:8px;resize:vertical;font:14px/1.5 var(--mono)}
+#guide{max-width:min(92vw,640px)}
+#guide h3{margin-top:18px}
+#guide p{margin-top:5px;font-size:15px}
+@media(max-width:1180px){
+ .wrap{width:96%}
+ .graph,.controls,.detailsPane{padding:17px}
+ #chart{grid-template-columns:152px minmax(0,1fr) 77px}
+ #filters{gap:0 11px;padding:0 16px}
+ .rowhead{margin-left:16px;margin-right:16px}
+ .split{grid-template-columns:minmax(0,1fr) 315px}
+ .legend>span:last-child{margin-left:0}
+ .lead{padding:20px 0}
+}
+@media(max-width:1060px){
+ .bottom{display:block}
+ .detailsPane{border-left:0;border-top:1px solid var(--line)}
+ dl{grid-template-columns:repeat(4,1fr)}
+ .lead p{font-size:14px}
+ .actions{gap:5px}
+ .actions button{padding:8px 10px}
+}
+@media(max-width:895px){
+ .split{display:block}
+ .controls{border-left:0;border-top:1px solid var(--line)}
+ .head{gap:8px;padding:9px 0}
+ .local{display:none}
+ .actions button{padding:8px 13px}
+ .wrap{width:94%}
+}
+@media(max-width:670px){
+ .editGrid{grid-template-columns:1fr}
+ #chart{grid-template-columns:126px minmax(0,1fr) 65px;font-size:13px}
+ #graphValue{font-size:0}
+ .graph,.controls,.detailsPane{padding:12px}
+ .legend{font-size:12px}
+ .src{gap:2px}
+ .pair button{width:24px}
+ .pair{margin:0}
+ .src .dot{display:none}
+ .axis span:not(.quota){display:none}.axis{height:44px}.quota{line-height:15px}
+ dl{grid-template-columns:1fr 1fr}
+ #filters{gap:6px 13px}
+ .actions{gap:6px}
+ .actions button{font-size:13px;padding:8px}
+ .actions button i{display:none}
+ dialog{padding:15px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active:not(:disabled){transform:none}}</style>
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div class="identity"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#10263b"/>
+  <path d="M9 44 22 17l17 27 15-27M9 44h45" fill="none" stroke="#62d9f7" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M22 17h17" stroke="#62d9f7" stroke-width="6" stroke-linecap="round"/>
+  <path d="M54 34v17" stroke="#ffbd55" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="54" cy="17" r="6.5" fill="#ffbd55"/>
+</svg><strong>LXSchemaTruss</strong></div>
+    <span class="local"><i data-icon="shield"></i><span data-t="local"></span></span>
+    <div class="grow"></div>
+    <button id="help" class="plain"><i data-icon="help"></i><span data-t="guide"></span></button>
+    <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="lead">
+    <div>
+      <div class="flex"><h1 data-t="title"></h1><span id="origin"></span></div>
+      <p data-t="intro"></p>
+    </div>
+    <div class="actions">
+      <button id="sample" class="plain"><i data-icon="sample"></i><span data-t="sample"></span></button>
+      <button id="export"><i data-icon="download"></i><span data-t="export"></span></button>
+      <button id="edit" class="primary"><i data-icon="folder"></i><span data-t="edit"></span></button>
+    </div>
+  </div>
+  <section class="surface split top" aria-labelledby="waterfall">
+    <div class="graph">
+      <div class="flex">
+        <h2 id="waterfall"><i data-icon="chart"></i><span data-t="waterfall"></span></h2>
+        <span class="grow"></span><span id="graphValue"></span>
+      </div>
+      <div id="chart"></div>
+      <div class="legend"><span><b class="key"></b><span data-t="within"></span></span><span><b class="key stripe"></b><span data-t="beyond"></span></span><span data-t="reorder"></span></div>
+    </div>
+    <div class="controls">
+      <div class="flex"><h2><i data-icon="sliders"></i><span data-t="simulation"></span></h2><span class="grow"></span><button id="reset" class="plain mini"><i data-icon="undo"></i><span data-t="reset"></span></button></div>
+      <div class="fields">
+        <label><span data-t="budget"></span><span class="num"><input id="budget" type="number" min="0" max="1000000000"><b>B</b></span></label>
+        <label><span data-t="keep"></span><span class="num"><input id="keep" type="number" min="0" max="1048576"><b data-t="chars"></b></span></label>
+      </div>
+      <div id="outcome" role="status"></div>
+      <p class="small" data-t="model"></p>
+    </div>
+  </section>
+  <section class="surface split bottom" aria-labelledby="comparison">
+    <div class="inventory">
+      <div class="flex rowhead"><h2 id="comparison"><i data-icon="compare"></i><span data-t="compare"></span></h2><span id="count"></span></div>
+      <div id="filters" class="flex"></div>
+      <div class="tablebox" tabindex="0" role="region" id="tableRegion">
+        <table aria-labelledby="comparison">
+          <thead><tr><th data-t="source"></th><th data-t="reported"></th><th data-t="visible"></th><th data-t="status"></th><th data-t="end"></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" hidden></p>
+      </div>
+    </div>
+    <div class="detailsPane">
+      <h2><i data-icon="lens"></i><span data-t="inspector"></span></h2>
+      <div id="inspector"></div>
+    </div>
+  </section>
+  <footer data-t="footer"></footer>
+  <div id="notice" role="status"></div>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <div class="flex"><h2 id="editorTitle" data-t="edit"></h2><span class="grow"></span><button id="blank"><i data-icon="new"></i><span data-t="blank"></span></button></div>
+  <p data-t="hint"></p>
+  <div class="flex inputs">
+    <select id="sourcePicker"></select><input type="text" id="sourceName" maxlength="128">
+    <button id="add" data-t="add"></button><button id="remove" data-t="remove"></button>
+  </div>
+  <div class="editGrid">
+    <div><div class="flex"><label for="reported" data-t="reported"></label><button id="pickA" data-t="open"></button><input type="file" id="readA" accept=".json,.txt,application/json" hidden></div>
+    <textarea id="reported" spellcheck="false"></textarea></div>
+    <div><div class="flex"><label for="visible" data-t="visible"></label><button id="pickB" data-t="open"></button><input type="file" id="readB" accept=".json,.txt,application/json" hidden></div>
+    <textarea id="visible" spellcheck="false"></textarea></div>
+  </div>
+  <p id="problem" role="alert"></p>
+  <div class="flex"><span class="small grow" data-t="limit"></span><button id="cancel" data-t="cancel"></button><button class="primary" id="apply" data-t="apply"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="how"><h2 id="how" data-t="guide"></h2><div id="guideText"></div><button class="primary" id="close" data-t="close"></button></dialog>
+<script>
+'use strict';
+const Truss = (() => {
+  const MAX = 1048576;
+  const encoder = new TextEncoder();
+  const bytes = value => encoder.encode(JSON.stringify(value)).length;
+  const object = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  const text = x => typeof x === 'string' && x.length <= 128 && x.trim() && !/[\u0000-\u001f]/.test(x);
+  const only = (x,keys) => object(x) && Object.keys(x).every(k=>keys.includes(k));
+  const num = (n,limit) => Number.isSafeInteger(n) && n>=0 && n<=limit;
+  const messages = {
+    json:['Invalid JSON. Check quotes and commas.','JSON 格式错误。请检查引号和逗号。'],
+    size:['Use at most 1 MiB, 48 levels and 2,000 entries per side.','请控制在 1 MiB、48 层以内，每侧最多 2,000 项。'],
+    shape:['Provide 1–32 uniquely named sources with reported and visible lists.','请提供 1 至 32 个名称唯一的来源，各含上报和可见清单。'],
+    list:['Use an array, tools or result.tools. Reported entries must be objects.','请使用数组、tools 或 result.tools。上报项必须是对象。'],
+    page:['More pages remain. Combine all pages into one array first.','清单还有下一页。请先将所有页合并为一个数组。'],
+    tool:['Check names (1–128 characters), description strings and schema objects.','请检查名称（1 至 128 个字符）、字符串描述和模式对象。'],
+    settings:['Use whole numbers for budget (0–1000000000) and keep (0–1048576 or null).','字节上限须为 0 至 1000000000 的整数，保留长度为 0 至 1048576 的整数或 null。'],
+    order:['List each source name exactly once in order.','请在 order 中列出全部来源名，每个恰好一次。'],
+    number:['Use finite numbers within safe integer precision.','请使用有限数，整数须在安全精度以内。']
+  };
+  function check(ok,code,at='') {
+    if (!ok) throw Object.assign(new Error(code),{code,at});
+  }
+  function explain(err,lang) {
+    const msg = Object.hasOwn(messages, err.code) ? messages[err.code] : messages.json;
+    return (err.at ? err.at+' · ' : '') + msg[lang==='zh-CN'?1:0];
+  }
+  function depth(x,d=0) {
+    check(d<=48,'size');
+    if (typeof x==='number') check(Number.isFinite(x) && (!Number.isInteger(x)||Number.isSafeInteger(x)),'number');
+    if (x && typeof x==='object') for (const v of Object.values(x)) depth(v,d+1);
+  }
+  function parse(s) {
+    check(typeof s==='string' && encoder.encode(s).length<=MAX,'size');
+    let data;
+    try { data=JSON.parse(s.replace(/^\uFEFF/,'')); } catch { check(false,'json'); }
+    depth(data);
+    return data;
+  }
+  const shortName=Symbol();
+  function list(data,visible,at) {
+    const page = object(data) && Object.hasOwn(data,'result') ? data.result : data;
+    check(!object(page) || page.nextCursor==null,'page',at);
+    const entries=Array.isArray(page)?page:page?.tools;
+    check(Array.isArray(entries),'list',at);
+    return entries.map((entry,i)=>{
+      const row=at+'['+i+']';
+      if (visible && typeof entry==='string') {
+        check(text(entry),'tool',row);
+        return {name:entry, [shortName]:true};
+      }
+      check(object(entry),'list',row);
+      check(text(entry.name) && (!('description' in entry)||typeof entry.description==='string')
+        && ['inputSchema','outputSchema'].every(k=>!(k in entry)||object(entry[k])),'tool',row);
+      return entry;
+    });
+  }
+
+  // Structural, not semantic, equality. Cap the list of paths, never the change flag.
+  function changes(a,b) {
+    const paths=[];
+    function walk(x,y,path) {
+      if (paths.length>=13 || x===y) return;
+      if ((object(x)&&object(y)) || (Array.isArray(x)&&Array.isArray(y))) {
+        const keys = new Set([...Object.keys(x),...Object.keys(y)]);
+        for (const key of keys) {
+          const next=path+'/'+key.replaceAll('~','~0').replaceAll('/','~1');
+          if (Object.hasOwn(x,key)&&Object.hasOwn(y,key)) walk(x[key],y[key],next);
+          else paths.push(next);
+          if (paths.length>=13) break;
+        }
+      } else paths.push(path);
+    }
+    for(const k of ['inputSchema','outputSchema']) walk(a[k],b[k],'/'+k);
+    return paths;
+  }
+  function audit(data) {
+    depth(data);
+    check(only(data,['sources','budget','keep','order']) && Array.isArray(data.sources)
+      && data.sources.length>=1 && data.sources.length<=32,'shape');
+    check(bytes(data)<=MAX,'size');
+    const {sources,budget=64000,keep=null}=data;
+    check(num(budget,1e9) && (keep===null||num(keep,MAX)),'settings');
+    const index=new Map(), owners=new Map();
+    let countA=0,countB=0;
+    sources.forEach((s,i)=>{
+      const at='sources['+i+']';
+      check(only(s,['name','reported','visible']) && text(s.name) && !index.has(s.name),'shape',at);
+      const a=list(s.reported,false,at+'.reported'), b=list(s.visible,true,at+'.visible');
+      countA+=a.length;
+      countB+=b.length;
+      check(countA<=2000 && countB<=2000,'size');
+      const groups=new Map(), pairs=[];
+      for (const [side,items] of [['a',a],['b',b]]) {
+        items.forEach((t,j)=>{
+          if (!owners.has(t.name)) owners.set(t.name,new Set());
+          owners.get(t.name).add(s.name);
+          if (!groups.has(t.name)) groups.set(t.name,{a:0,b:0,items:[]});
+          const group=groups.get(t.name);
+          const slot=group[side]++;
+          if (!group.items[slot]) {
+            group.items[slot]={name:t.name,occurrence:slot+1};
+            pairs.push(group.items[slot]);
+          }
+          Object.assign(group.items[slot],{[side]:t,[side+'Index']:j});
+        });
+      }
+      index.set(s.name,{a,b,pairs,groups});
+    });
+    const {order=[...index.keys()]}=data;
+    check(Array.isArray(order)&&order.length===index.size&&new Set(order).size===index.size
+      && order.every(k=>index.has(k)),'order');
+    const summary={reported:countA,visible:countB,missing:0,added:0,changed:0,unknown:0,same:0,
+      sharedNames:[...owners.values()].filter(o=>o.size>1).length,duplicateGroups:0,
+      bytes:0,simBytes:0,fit:0,over:0};
+    const rows=[], totals=[];
+    let firstOver=null;
+    for (const source of order) {
+      const {a,b,pairs,groups}=index.get(source);
+      const total={source,reported:a.length,visible:b.length,bytes:0,simBytes:0,
+        start:summary.simBytes,missing:0,over:0};
+      for (const pair of pairs) {
+        const {name,occurrence,a:left,b:right}=pair;
+        const group=groups.get(name);
+        const duplicate=group.a>1 || group.b>1;
+        if (duplicate && occurrence===1) summary.duplicateGroups++;
+        const comparable=left?.inputSchema && right?.inputSchema;
+        const paths=comparable?changes(left,right):[];
+        const status=!left?'added':!right?'missing':!comparable?'unknown':paths.length?'changed':'same';
+        summary[status]++;
+        if(status==='missing') total.missing++;
+        const row={source,name,occurrence,duplicate,shared:owners.get(name).size>1,status,
+          reportedIndex:pair.aIndex??null,visibleIndex:pair.bIndex??null,
+          descriptionChanged:left&&right&&'description' in right?left.description!==right.description:null,
+          changes:paths.slice(0,12),moreChanges:paths.length>12,
+          bytes:null,visibleBytes:right?(right[shortName]?null:bytes(right)):null,
+          simBytes:null,start:null,end:null,fits:null};
+        if (left) {
+          row.bytes=bytes(left);
+          row.simBytes=keep!==null && typeof left.description==='string'
+            ? bytes({...left,description:Array.from(left.description).slice(0,keep).join('')}) : row.bytes;
+          summary.bytes+=row.bytes;
+          total.bytes+=row.bytes;
+          total.simBytes+=row.simBytes;
+          row.start=summary.simBytes;
+          row.end=summary.simBytes+=row.simBytes;
+          row.fits=row.end<=budget;
+          if (row.fits) summary.fit++;
+          else {
+            total.over++;
+            summary.over++;
+            if (!firstOver) firstOver={source,name,occurrence,end:row.end};
+          }
+        }
+        rows.push(row);
+      }
+      totals.push({...total,end:summary.simBytes});
+    }
+    return {method:'compact-json-utf8-prefix-v1',budget,keep,order,summary,sources:totals,rows,firstOver,cause:null};
+  }
+  return {MAX,parse,audit,explain,object,bytes,list};
+})();
+if (typeof module!=='undefined') module.exports=Truss;
+const messages={"en":{"local":"Offline","guide":"Quick guide","title":"MCP tool visibility","intro":"Compare server inventories with the tools your assistant can see.","example":"Sample data","custom":"Your data","sample":"Load sample","export":"Export report","edit":"Edit inventories","waterfall":"Byte waterfall","total":"Simulated","within":"Within limit","beyond":"Over limit","reorder":"Use the arrows to change source order.","simulation":"Simulation","reset":"Reset","budget":"Byte limit","keep":"Keep description","chars":"chars","full":"All","fits":"{n} of {m} tools fit","over":"{n} B over","left":"{n} B free","first":"First over limit","none":"All reported tools fit.","model":"Simulated in order using UTF-8 bytes. Actual client limits and reasons for missing tools are unknown.","compare":"Tool comparison","inspector":"Tool details","footer":"Only your language preference is saved. Export the report before closing this window.","source":"Source","reported":"Server reported","visible":"Assistant visible","status":"Comparison","end":"End byte","count":"{a} reported  /  {b} visible","all":"All","missing":"Missing","changed":"Changed","added":"Added","names":"Repeated names","unknown":"Unverified","same":"Same schema","empty":"No tools here. Edit inventories or load the sample.","noMatch":"No matches. Select All to see the full inventory.","up":"Move {s} up","down":"Move {s} down","boundary":"Limit","original":"Original","sim":"Simulated","position":"Byte range","description":"Description","schema":"Schema changes","noSchema":"A name is present, but one or both input schemas are missing.","missingHelp":"Reported by this server and absent from the visible snapshot. Check the source name and snapshot completeness.","addedHelp":"Only in the visible snapshot. This entry consumes no simulated server bytes.","sameHelp":"The supplied input and output schemas match structurally.","duplicate":"Repeated within this source. Paired by occurrence {n}, so identity is uncertain.","shared":"Also named in another source. Compared separately.","descriptionDiff":"The visible description differs.","extra":"Showing the first 12 changes.","notSet":"Absent","raw":"View supplied definitions","sourceTotal":"Source total","check":"Review {s} · {n}","blank":"Start empty","hint":"Use one source per server. Paste a tools/list response or a JSON array on each side. The visible side also accepts names like [\"read\",\"list\"].","picker":"Select source","name":"Source name","add":"Add source","remove":"Remove","open":"Open JSON","limit":"Up to 1 MiB combined · 32 sources · 2,000 entries per side","cancel":"Cancel","apply":"Compare tools","close":"Close","replace":"Replace the current data? Any unsaved edits will be lost.","discard":"Discard the draft and keep the previous comparison?","delete":"Remove this source from the draft?","fileError":"Cannot read the file. Choose UTF-8 JSON up to 1 MiB.","busy":"Reading file…","done":"Report prepared. Check your downloads.","loaded":"Comparison updated.","failed":"Unable to export. Check browser download settings.","invalid":"Check the limits. The chart shows the last valid settings.","help1":"Start with your snapshots","body1":"Choose Edit inventories, then Start empty. Name a server and paste the complete server and assistant lists. Merge all pages first. Use [] for a known empty list. Add each additional source, then choose Compare tools.","help2":"Interpret a row","body2":"Select a server or assistant tool to inspect it. Names are case-sensitive. Repeated names within a source pair in occurrence order. Only inputSchema and outputSchema are compared structurally. Object key order is ignored, array order matters. Names alone leave schemas unverified.","help3":"Try a limit","body3":"We sum each compact JSON tool definition in UTF-8, excluding list wrappers. A definition fits if its cumulative end is at or below the limit. Arrows change source order. Keep description limits top-level description text by Unicode code points. Blank keeps all. No data is rewritten.","help4":"Take results with you","body4":"Export report saves all rows as JSON, including names and changed paths. Review it before sharing. This page does not contact servers or retain snapshots."},"zh-CN":{"local":"离线运行","guide":"使用指南","title":"MCP 工具可见性体检","intro":"对照服务器上报清单，找出助手看不到的工具。","example":"示例数据","custom":"自备数据","sample":"载入示例","export":"导出报告","edit":"编辑清单","waterfall":"字节瀑布图","total":"模拟合计","within":"上限以内","beyond":"超过上限","reorder":"用箭头调整来源顺序。","simulation":"容量模拟","reset":"还原","budget":"字节上限","keep":"保留描述长度","chars":"码点","full":"全部","fits":"可容纳 {n} / {m} 个工具","over":"超出 {n} B","left":"剩余 {n} B","first":"首个越界项","none":"全部上报工具均在上限内。","model":"按顺序累加 UTF-8 字节。实际客户端上限和工具缺失原因未知。","compare":"清单对照","inspector":"工具详情","footer":"本机仅保存语言偏好。请在关闭窗口前导出报告。","source":"来源","reported":"服务器上报","visible":"助手可见","status":"核对结果","end":"累计字节","count":"上报 {a} 项  /  可见 {b} 项","all":"全部","missing":"缺失","changed":"模式变化","added":"新增","names":"重名","unknown":"无法比较","same":"模式相同","empty":"当前无工具。请编辑清单或载入示例。","noMatch":"没有匹配记录。选择“全部”查看完整清单。","up":"上移 {s}","down":"下移 {s}","boundary":"上限","original":"原始大小","sim":"模拟大小","position":"字节区间","description":"描述","schema":"模式变化","noSchema":"已匹配名称，但至少一侧缺少输入模式。","missingHelp":"服务器已上报，助手快照中未见。请检查来源名称和清单完整性。","addedHelp":"仅在助手快照中出现，不占模拟的服务器字节。","sameHelp":"已提供的输入与输出模式结构一致。","duplicate":"来源内重名。按第 {n} 次出现配对，身份存疑。","shared":"其他来源也有同名项，已分开核对。","descriptionDiff":"可见清单中的描述有变化。","extra":"仅列出前 12 处变化。","notSet":"未提供","raw":"查看原始定义","sourceTotal":"来源合计","check":"检查 {s} · {n}","blank":"从空白开始","hint":"每台服务器添加一个来源。两侧均可粘贴 tools/list 响应或 JSON 数组，可见侧也接受 [\"read\",\"list\"] 这样的名称数组。","picker":"选择来源","name":"来源名称","add":"添加来源","remove":"移除来源","open":"选择文件","limit":"合计至多 1 MiB · 32 个来源 · 每侧 2,000 项","cancel":"取消","apply":"开始核对","close":"关闭","replace":"确定替换当前数据吗？未保存的编辑将丢失。","discard":"放弃草稿并保留原有对照结果吗？","delete":"确定从草稿中移除此来源吗？","fileError":"无法读取文件。请选择不超过 1 MiB 的 UTF-8 JSON 文件。","busy":"正在读取文件…","done":"报告已生成，请查看浏览器下载列表。","loaded":"已更新对照结果。","failed":"无法导出。请检查浏览器下载设置。","invalid":"请检查上限。图中仍显示上次有效设置。","help1":"导入自己的快照","body1":"选择“编辑清单”和“从空白开始”。填写服务器名称，粘贴合并所有分页后的服务器及助手清单。确认清单为空时填 []。逐一添加其他来源，再点“开始核对”。","help2":"解读一行","body2":"点选服务器或助手的工具名查看详情。名称区分大小写，同来源重名按出现顺序配对。仅对比 inputSchema 和 outputSchema 结构，忽略对象键顺序，保留数组顺序。只有名称时无法比较模式。","help3":"试算容量","body3":"将各工具定义压紧序列化后累加 UTF-8 字节，不计外层清单。累计末端不超过上限即视为容纳。箭头调整来源顺序。描述长度按 Unicode 码点裁剪顶层 description，留空则全部保留。原始输入保持不变。","help4":"带走结果","body4":"导出报告将全部行保存为 JSON，含名称及变化路径。分享前请复查。页面不连接服务器，也不留存快照。"}};
+(() => {
+  const $=id=>document.getElementById(id);
+  const key='LXSchemaTruss.lang';
+  let lang='en';
+  try { if(localStorage.getItem(key)==='zh-CN') lang='zh-CN'; } catch {}
+  const t=(id,args={})=>messages[lang][id].replace(/\{(\w+)\}/g,(_,k)=>args[k]);
+  const fmt=n=>n.toLocaleString('en-US');
+  const b=n=>fmt(n)+' B';
+  const icons={
+    shield:'M12 3 4 6v5q0 6 8 10 8-4 8-10V6z M8 12l3 3 5-6',
+    help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 5 2l-2 2v1 M12 17h.01',
+    sample:'M9 3h6M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3 M8 14h8',
+    download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    folder:'M3 8V5h6l3 3h8v3M3 8v11h16l3-8H6l-3 8',
+    chart:'M3 4v16h18M6 7h5v2H6zM11 11h5v2h-5zM16 15h5v2h-5z',
+    sliders:'M3 7h5m4 0h9M3 17h10m4 0h4M8 4v6h4V4zM13 14v6h4v-6z',
+    undo:'M4 4v6h6M4 10a8 8 0 1 1 2 8',
+    compare:'M3 4h18v16H3zM3 9h18m-9 0v11M3 14h18',
+    lens:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6M7 10h6',
+    up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',new:'M5 3h10l4 4v14H5zM9 13h6m-3-3v6',
+    changed:'M3 8h17l-4-4M21 16H4l4 4',added:'M12 5v14M5 12h14',
+    missing:'M4 12h16',same:'M4 12l5 5L20 6',unknown:'M9 8a3.5 3.5 0 1 1 5.5 3L12 13v1M12 18h.01'
+  };
+  function node(tag,cls='',value) {
+    const n=document.createElement(tag);
+    if(cls) n.className=cls;
+    if(value!==undefined) n.textContent=value;
+    return n;
+  }
+  function icon(id,i=node('i')) {
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+    svg.setAttribute('viewBox','0 0 24 24');
+    path.setAttribute('d',icons[id]);
+    i.setAttribute('aria-hidden','true');
+    svg.append(path);i.append(svg);
+    return i;
+  }
+  document.querySelectorAll('[data-icon]').forEach(i=>icon(i.dataset.icon,i));
+  const colors=['#62d4f5','#7c9ff8','#57d6bc','#b79af5','#f09bac'];
+  function example() {
+    const groups=[
+      ['Archive',['find_notes','read_note','list_tags','export_bundle']],
+      ['Atlas',['lookup_place','trace_route','list_layers','get_bounds']],
+      ['Ledger',['list_entries','group_totals','export_bundle']],
+      ['Studio',['list_assets','render_tile','inspect_color','save_preset']]
+    ];
+    const descriptions=[
+      'Find matching notes by a phrase in their title or body and return short extracts in date order.',
+      'Read the selected note with its metadata and a list of links to related records.',
+      'List tags in the chosen collection and show how often each tag occurs.',
+      'Prepare a bundle containing the selected records and an index of their original identifiers.',
+      'Resolve a place name into a set of candidate locations with coordinates and region names.',
+      'Calculate the route between two locations and return ordered segments with distances.',
+      'Show all available map layers with a short description of the data each layer contains.',
+      'Return the bounding rectangle for a geographic feature in decimal degrees.',
+      'Retrieve entries for the selected month and include the associated category labels.',
+      'Summarize amounts by category and show the number of entries in each group.',
+      'Create a structured extract of the ledger entries selected for review.',
+      'List assets in a collection and include the dimensions and format of each item.',
+      'Render a preview tile at the requested resolution using the specified color profile.',
+      'Read a color sample from the chosen location on a canvas and return the color channels.',
+      'Save the current working settings under a new preset name for later reuse.'
+    ];
+    const params=['query','note_id','collection','selection','place','origin','map_id','feature','month','category','batch','collection','asset','point','preset'];
+    let id=0;
+    return groups.map(([name,names])=>{
+      const reported=names.map(name=>{
+        const k=params[id];
+        return {name,description:descriptions[id++],inputSchema:{type:'object',properties:{
+          [k]:{type:'string'},limit:{type:'integer',minimum:1,maximum:100}},required:[k]}};
+      });
+      const visible=JSON.parse(JSON.stringify(reported.filter(x=>!['list_tags','trace_route','render_tile','save_preset'].includes(x.name))));
+      if(name==='Archive') visible[1].inputSchema.properties.note_id.type='integer';
+      if(name==='Atlas') visible[1]=visible[1].name;
+      if(name==='Ledger') visible.push({name:'read_summary',inputSchema:{type:'object'}});
+      if(name==='Studio') visible[1].inputSchema.properties.limit.maximum=50;
+      return {name,reported:{tools:reported},visible};
+    });
+  }
+  let sources,order,report,sample,selected,filter,base,timer,error=null;
+  const rows=()=>report.rows;
+  const records=new Map();
+  function notify(id) {
+    clearTimeout(timer);
+    $('notice').textContent=t(id);
+    timer=setTimeout(()=>$('notice').textContent='',2700);
+  }
+  function setData(next,isSample) {
+    sources=next;sample=isSample;
+    records.clear();
+    sources.forEach((s,i)=>records.set(s.name,{
+      color:colors[i%colors.length],reported:Truss.list(s.reported,false),visible:Truss.list(s.visible,true)
+    }));
+    base=isSample?3200:64000;
+    order=sources.map(s=>s.name);filter='all';selected=null;
+    $('budget').value=base;$('keep').value='';
+    $('tableRegion').scrollTop=0;
+    calculate();
+  }
+  function calculate(){
+    const cap=$('budget'), length=$('keep');
+    const valid=cap.value!=='' && cap.validity.valid && length.validity.valid;
+    $('export').disabled=!valid;
+    if(!valid){
+      $('outcome').replaceChildren(node('p','err',t('invalid')));
+      return;
+    }
+    report=Truss.audit({sources,order,budget:+cap.value,keep:length.value===''?null:+length.value});
+    render();
+  }
+  function render(){
+    $('origin').textContent=t(sample?'example':'custom');
+    $('origin').className=sample?'':'custom';
+    draw();
+    const {summary:s,budget,firstOver}=report;
+    const result=node('div','flex');
+    result.append(node('strong','',t('fits',{n:s.fit,m:s.reported})),
+      node('span',firstOver?'warn':'good',t(firstOver?'over':'left',{n:fmt(Math.abs(s.simBytes-budget))})));
+    const note=node('p','',t(firstOver?'first':'none'));
+    if(firstOver) note.append('  ',node('code','',firstOver.source+' / '+firstOver.name));
+    $('outcome').replaceChildren(result,note);
+    $('count').textContent=t('count',{a:s.reported,b:s.visible});
+    compare();
+  }
+  function draw() {
+    const chart=$('chart'), {budget,summary}=report;
+    chart.replaceChildren();
+    $('graphValue').replaceChildren(t('total'),node('strong','',b(summary.simBytes)));
+    const max=Math.max(1,budget,summary.simBytes);
+    const pct=num=>100*num/max;
+    const axis=node('div','axis');
+    const cut=pct(budget);
+    for(let j=0;max>=4 && j<=4;j++){
+      if(Math.abs(j*25-cut)<17 || (max>=1000000 && j%2)) continue;
+      const tick=node('span','',fmt(Math.round(max*j/4)));
+      tick.style.left=j*25+'%';
+      if(j===0) tick.style.transform='none';
+      if(j===4) tick.style.transform='translateX(-100%)';
+      axis.append(tick);
+    }
+    const pin=node('span','quota',t('boundary')+' '+b(budget));
+    pin.style.left=cut+'%';
+    pin.style.transform='translateX(-'+cut+'%)';
+    axis.append(pin);chart.append(axis);
+    const bySource=new Map(order.map(n=>[n,[]]));
+    for(const row of rows()) if(row.bytes!==null) bySource.get(row.source).push(row);
+    report.sources.forEach((s,i)=>{
+      const name=s.source, left=node('div','src'), track=node('div','track'), pair=node('div','pair');
+      left.style.setProperty('--source',records.get(name).color);
+      track.style.setProperty('--source',records.get(name).color);
+      for(const [dir,shift] of [['up',-1],['down',1]]) {
+        const btn=node('button'), j=i+shift;
+        btn.disabled=j<0 || j>=order.length || $('export').disabled;
+        btn.title=t(dir,{s:name});
+        btn.setAttribute('aria-label',btn.title);
+        btn.dataset[dir]=i;
+        btn.append(icon(dir));
+        btn.onclick=()=>{
+          if($('export').disabled)return;
+          [order[i],order[j]]=[order[j],order[i]];
+          calculate();
+          const newDir=j===0?'down':j===order.length-1?'up':dir;
+          document.querySelector('[data-'+newDir+'="'+j+'"]').focus({preventScroll:true});
+        };
+        pair.append(btn);
+      }
+      left.append(pair,node('b','dot'),node('span','',name));
+      function bar(lo,hi,cls,title) {
+        if(hi<=lo)return;
+        const segment=node('span','bar '+cls);
+        segment.title=title;
+        segment.style.left=pct(lo)+'%';
+        segment.style.width=pct(hi-lo)+'%';
+        track.append(segment);
+      }
+      for(const r of bySource.get(name)){
+        const title=r.name+' · '+b(r.simBytes)+' · '+fmt(r.start+1)+'–'+b(r.end);
+        bar(r.start,Math.min(budget,r.end),'',title);
+        bar(Math.max(r.start,budget),r.end,'stripe',title);
+      }
+      const line=node('em');
+      line.style.left=cut+'%';track.append(line);
+      const value=node('div','bytes',b(s.simBytes));
+      value.title=t('original')+' '+b(s.bytes)+' · '+fmt(s.start)+'–'+b(s.end);
+      chart.append(left,track,value);
+    });
+  }
+  function badge(status){
+    const tag=node('span','badge '+status,t(status));
+    tag.prepend(icon(status));return tag;
+  }
+  function matches(row,kind) {
+    return kind==='all'||(kind==='names'?(row.shared||row.duplicate):row.status===kind);
+  }
+  function compare(){
+    const options=['all','missing','changed','added','names','unknown'];
+    const filters=options.map(kind=>{
+      const btn=node('button','',t(kind));
+      btn.dataset.filter=kind;
+      btn.setAttribute('aria-pressed',filter===kind);
+      btn.append(node('span','',rows().filter(r=>matches(r,kind)).length));
+      btn.onclick=()=>{
+        filter=kind;selected=null;
+        $('tableRegion').scrollTop=0;
+        compare();
+        document.querySelector('[data-filter="'+kind+'"]').focus({preventScroll:true});
+      };
+      return btn;
+    });
+    $('filters').replaceChildren(...filters);
+    const view=rows().filter(r=>matches(r,filter));
+    const match=view.find(r=>selected&&r.source===selected.source&&r.name===selected.name&&r.occurrence===selected.occurrence);
+    selected=match||view.find(r=>r.status==='changed')||view[0];
+    $('empty').hidden=!!view.length;
+    $('empty').textContent=t(rows().length?'noMatch':'empty');
+    const body=document.createDocumentFragment();
+    for(const r of view){
+      const tr=node('tr',r===selected?'active':'');
+      const src=node('td');
+      src.style.setProperty('--source',records.get(r.source).color);
+      src.append(node('b','dot'),r.source);
+      tr.append(src);
+      for (const side of ['reported','visible']) {
+        const td=node('td');
+        if(r[side+'Index']===null) td.append('—');
+        else if(side==='reported'||r.reportedIndex===null){
+          const btn=node('button','',r.name+(r.duplicate?' #'+r.occurrence:''));
+          btn.setAttribute('aria-label',t('check',{s:r.source,n:btn.textContent}));
+          btn.setAttribute('aria-pressed',r===selected);
+          td.append(btn);
+        } else td.append(node('code','',r.name));
+        tr.append(td);
+      }
+      const state=node('td');state.append(badge(r.status));
+      tr.append(state,node('td',r.fits===false?'warn':'',r.end===null?'—':fmt(r.end)));
+      tr.onclick=()=>{
+        const old=$('rows').querySelector('.active');
+        old?.classList.remove('active');
+        old?.querySelector('button').setAttribute('aria-pressed','false');
+        selected=r;tr.classList.add('active');tr.querySelector('button').setAttribute('aria-pressed','true');
+        inspect();
+      };
+      body.append(tr);
+    }
+    $('rows').replaceChildren(body);
+    inspect();
+  }
+  function valueAt(obj,path) {
+    const val=path.slice(1).split('/').reduce((o,k)=>{
+      k=k.replaceAll('~1','/').replaceAll('~0','~');
+      return o!=null && Object.hasOwn(o,k)?o[k]:undefined;
+    },obj);
+    return val===undefined?t('notSet'):JSON.stringify(val);
+  }
+  function inspect(){
+    const el=$('inspector'), r=selected;
+    el.replaceChildren();
+    if(!r){el.append(node('p','',t(rows().length?'noMatch':'empty')));return;}
+    const rec=records.get(r.source);
+    const a=rec.reported[r.reportedIndex], v=rec.visible[r.visibleIndex];
+    const summary=node('div','flex');
+    summary.append(badge(r.status),r.source);
+    const dl=node('dl');
+    const total=report.sources.find(s=>s.source===r.source);
+    for(const [key,value] of [['original',r.bytes===null?'—':b(r.bytes)],['sim',r.simBytes===null?'—':b(r.simBytes)],
+      ['position',r.fits===null?'—':fmt(r.start+1)+'–'+fmt(r.end)],['sourceTotal',b(total.simBytes)]]){
+      const entry=node('div');
+      entry.append(node('dt','',t(key)),node('dd',key==='position'&&r.fits===false?'warn':'',value));
+      dl.append(entry);
+    }
+    el.append(node('h3','',r.name),summary,dl);
+    if(r.duplicate)el.append(node('p','warn',t('duplicate',{n:r.occurrence})));
+    if(r.shared)el.append(node('p','warn',t('shared')));
+    if(r.descriptionChanged)el.append(node('p','',t('descriptionDiff')));
+    if(r.changes.length){
+      el.append(node('div','changeTitle',t('schema')));
+      for(const path of r.changes){
+        const diff=node('div','diff',path);
+        diff.append(node('span','err','− '+valueAt(a,path)),node('span','good','+ '+valueAt(v,path)));
+        el.append(diff);
+      }
+      if(r.moreChanges)el.append(node('p','',t('extra')));
+    } else el.append(node('p','',t(r.status==='unknown'?'noSchema':r.status+'Help')));
+    const details=node('details');
+    details.append(node('summary','',t('raw')));
+    for(const [side,item] of [['reported',a],['visible',v]]) if(item){
+      details.append(node('p','',t(side)),node('pre','',JSON.stringify(side==='visible'&&r.visibleBytes===null?item.name:item,null,2)));
+    }
+    el.append(details);
+  }
+let draft=[],current=0,dirty=false;
+  const inputIds=['sourceName','reported','visible'];
+  const fresh=()=>({name:'',reported:'[]',visible:'[]'});
+  function sync(){
+    const d=draft[current];
+    d.name=$('sourceName').value;
+    d.reported=$('reported').value;
+    d.visible=$('visible').value;
+    $('sourcePicker').options[current].text=(current+1)+' · '+(d.name||t('source'));
+    dirty=true;
+    $('problem').textContent='';
+  }
+  function show(index) {
+    current=index;
+    const d=draft[index];
+    $('sourcePicker').replaceChildren(...draft.map((item,i)=>new Option((i+1)+' · '+(item.name||t('source')),i)));
+    $('sourcePicker').selectedIndex=index;
+    $('sourceName').value=d.name;
+    $('reported').value=d.reported;
+    $('visible').value=d.visible;
+    $('remove').disabled=draft.length===1;
+    $('add').disabled=draft.length>=32;
+    $('problem').textContent='';
+  }
+  $('edit').onclick=()=>{
+    const format=value=>{
+      const pretty=JSON.stringify(value,null,2);
+      return new TextEncoder().encode(pretty).length<=Truss.MAX ? pretty : JSON.stringify(value);
+    };
+    draft=sources.map(s=>({name:s.name,reported:format(s.reported),visible:format(s.visible)}));
+    dirty=false;show(0);$('editor').showModal();
+  };
+  for(const id of inputIds) $(id).oninput=sync;
+  $('sourcePicker').onchange=e=>show(+e.target.value);
+  $('blank').onclick=()=>{
+    if((dirty||!sample)&&!confirm(t('replace')))return;
+    draft=[fresh()];dirty=true;show(0);$('sourceName').focus();
+  };
+  $('add').onclick=()=>{
+    draft.push(fresh());dirty=true;show(draft.length-1);$('sourceName').focus();
+  };
+  $('remove').onclick=()=>{
+    if(!confirm(t('delete')))return;
+    draft.splice(current,1);dirty=true;show(Math.min(current,draft.length-1));
+  };
+  function discard() {
+    if(dirty&&!confirm(t('discard')))return;
+    $('editor').close();
+  }
+  $('cancel').onclick=discard;
+  $('editor').oncancel=e=>{e.preventDefault();discard();};
+  function busy(state){
+    $('editor').setAttribute('aria-busy',state);
+    $('editor').querySelectorAll('button,select,textarea,input').forEach(n=>n.disabled=state);
+    if(!state){
+      $('remove').disabled=draft.length===1;
+      $('add').disabled=draft.length>=32;
+    }
+  }
+  for(const [code,id] of [['A','reported'],['B','visible']]){
+    const file=$('read'+code);
+    $('pick'+code).onclick=()=>file.click();
+    file.onchange=async()=>{
+      const f=file.files[0];if(!f)return;
+      file.value='';
+      if($(id).value.trim() && $(id).value.trim()!=='[]' && !confirm(t('replace')))return;
+      $('problem').textContent=t('busy');
+      busy(true);
+      try {
+        if(f.size>Truss.MAX)throw new Error();
+        const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+        $(id).value=text;
+        sync();
+      }catch{$('problem').textContent=t('fileError');}
+      finally{busy(false);$(id).focus();}
+    };
+  }
+  $('apply').onclick=()=>{
+    let at=0,field='sourceName';
+    try{
+      const names=new Set();
+      const next=draft.map((d,i)=>{
+        at=i;field='sourceName';
+        if(!d.name.trim()||names.has(d.name))throw {code:'shape'};
+        names.add(d.name);
+        const result={name:d.name};
+        for(const side of ['reported','visible']){
+          field=side;
+          result[side]=Truss.parse(d[side]);
+          Truss.list(result[side],side==='visible',side);
+        }
+        return result;
+      });
+      // Reserve space for the largest valid settings before replacing the current session.
+      Truss.audit({sources:next,order:next.map(s=>s.name),budget:1e9,keep:Truss.MAX});
+      if(dirty)setData(next,false);
+      $('editor').close();notify('loaded');
+    }catch(e){
+      const idx=e.at?.match(/^sources\[(\d+)\]/);
+      if(idx){at=+idx[1];field='sourceName';}
+      show(at);
+      $('problem').textContent=(at+1)+' · '+t(field==='sourceName'?'name':field)+' · '+Truss.explain(e,lang);
+      $(field).focus();
+    }
+  };
+  $('sample').onclick=()=>{
+    if(!sample&&!confirm(t('replace')))return;
+    setData(example(),true);
+  };
+  $('reset').onclick=()=>{
+    order=sources.map(s=>s.name);
+    $('budget').value=base;$('keep').value='';calculate();
+  };
+  $('budget').oninput=$('keep').oninput=calculate;
+  $('help').onclick=()=>$('guide').showModal();
+  $('close').onclick=()=>$('guide').close();
+  $('export').onclick=()=>{
+    try{
+      const legend={};
+      for(const k of ['missing','added','changed','same','unknown','model','body2','body3'])legend[k]=t(k);
+      const blob=new Blob([JSON.stringify({app:'LXSchemaTruss',version:'0.1.0',lang,sample,legend,report},null,2)+'\n'],{type:'application/json'});
+      const link=node('a');link.download='LXSchemaTruss-report.json';link.href=URL.createObjectURL(blob);
+      link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      notify('done');
+    }catch{notify('failed');}
+  };
+  function translate(){
+    document.documentElement.lang=lang;
+    document.title='LXSchemaTruss · '+t('title');
+    document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
+    $('en').setAttribute('aria-pressed',lang==='en');
+    $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+    $('keep').placeholder=t('full');$('sourceName').placeholder=t('name');
+    $('sourcePicker').setAttribute('aria-label',t('picker'));
+    $('sourceName').setAttribute('aria-label',t('name'));
+    $('tableRegion').setAttribute('aria-label',t('reported')+' / '+t('visible'));
+    $('guideText').replaceChildren();
+    for(let i=1;i<=4;i++)$('guideText').append(node('h3','',t('help'+i)),node('p','',t('body'+i)));
+    $('notice').textContent='';
+    if(report){
+      const box=$('tableRegion'), top=box.scrollTop, left=box.scrollLeft;
+      const expanded=$('inspector').querySelector('details')?.open;
+      render();
+      if($('export').disabled)$('outcome').replaceChildren(node('p','err',t('invalid')));
+      if(expanded)$('inspector').querySelector('details').open=true;
+      box.scrollTop=top;box.scrollLeft=left;
+    }
+  }
+  for(const [id,value] of [['en','en'],['zh','zh-CN']])$(id).onclick=()=>{
+    lang=value;
+    try{localStorage.setItem(key,lang);}catch{}
+    translate();
+  };
+  translate();setData(example(),true);
+})();
+</script>
+</body>
+</html>

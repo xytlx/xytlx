@@ -1,0 +1,580 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXDiscussVervain</title>
+<style>*{box-sizing:border-box}
+[hidden],.symbols{display:none!important}
+:root{color-scheme:dark;--bg:#101421;--surface:#1b2034;--line:#333a51;--light:#f1f3ff;--muted:#adb7ce;--gold:#ffc368;--mint:#71deca;background:var(--bg);color:var(--light);font:15px/1.5 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;scrollbar-color:#606886 var(--bg);caret-color:var(--mint)}
+body,h1,h2,p{margin:0}
+body{container-type:inline-size}
+button,textarea{font:inherit}
+button{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:10px 16px;line-height:1.4;min-height:36px;border:1px solid #424b67;border-radius:8px;background:#232a41;font-size:14px;font-weight:600;cursor:pointer;color:var(--light)}
+button:hover{background:#343e5d}
+button:disabled{opacity:.57;cursor:default}
+.quiet,.language button,.toolbar button{border-color:transparent;background:transparent;color:var(--muted);padding:7px 10px}
+.quiet:hover,.language button:hover,.toolbar button:hover{background:#2a314a;color:white}
+.gold{background:var(--gold);color:#261c10;border-color:transparent}
+.gold:hover{background:#ffda98}
+:focus-visible,.change:focus{outline:3px solid var(--mint);outline-offset:2px}
+::selection{color:var(--bg);background:#acece4}
+.wrap{width:min(1192px,92%);margin:auto}
+header{border-bottom:1px solid #2a3045;background:#161b2c}
+.top,.brand,.local,.language,.lead,.actions,.progress>div,.toolbar,.meta,.note,.modalTitle,.end,li,.foot{display:flex;align-items:center}
+.top{min-height:76px;gap:20px;flex-wrap:wrap;padding:12px 0}
+.brand{gap:11px;letter-spacing:-.55px;font-size:21px;font-weight:680}
+.brand svg{width:40px;height:40px}
+.local{gap:7px;color:var(--muted);font-size:13px;padding-left:20px;border-left:1px solid #40465d}
+.local .ico{width:15px;color:var(--mint)}
+.ico{display:inline-block;height:18px;width:18px;stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;flex-shrink:0}
+#install{margin-left:auto}
+.language{border:1px solid #383f57;border-radius:10px;padding:3px;background:#101421}
+.language button{font-size:13px;padding:6px 12px;min-height:31px;border-radius:6px}
+.language [aria-pressed=true]{background:#343d58;color:white}
+.lead{justify-content:space-between;padding:34px 0 28px;gap:24px}
+h1{font-size:32px;font-weight:650;line-height:1.23;letter-spacing:-.9px}
+.lead p{color:var(--muted);margin-top:7px}
+.actions{gap:12px;flex-shrink:0;flex-wrap:wrap}
+.desk{display:grid;grid-template-columns:304px minmax(0,1fr);align-items:start;gap:24px;padding-bottom:40px}
+aside{display:grid;gap:18px;min-width:0}
+.pair,.progress,.board{background:var(--surface);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.sky{height:143px;position:relative;padding:19px 22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;isolation:isolate}
+.sky svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.badge{padding:4px 9px;background:#181f35e8;color:#e0e7ff;font-size:12px;font-weight:600;border-radius:6px;border:1px solid #596589}
+h2{font-size:19px;line-height:1.3;letter-spacing:-.25px;font-weight:630}
+.sky h2{font-size:21px}
+.sources{margin:12px 22px 21px}
+.source{display:grid;position:relative;gap:4px;padding-left:31px}
+.source+.source{margin-top:24px}
+.source:first-child:after{position:absolute;content:"";width:2px;left:6px;top:23px;height:calc(100% - 2px);background:#44506c}
+.source:before{content:"";position:absolute;top:5px;left:0;border:2px solid var(--muted);border-radius:50%;height:10px;width:10px}
+.source+.source:before{border-color:var(--mint);background:var(--mint);box-shadow:inset 0 0 0 2px var(--surface)}
+.source span,small{font-size:13px;color:var(--muted)}
+.source+.source span,.progress b{color:var(--mint)}
+.source b{font-size:17px;font-weight:600}
+.foot{border-top:1px solid var(--line);padding:9px 18px;justify-content:center}
+.progress{padding:20px 22px}
+.progress>div{justify-content:space-between;gap:6px}
+.progress h2{font-size:16px}
+.progress b{font-size:14px}
+progress{display:block;margin:15px 0 11px;width:100%;height:7px;appearance:none}
+progress::-webkit-progress-bar{background:#383f59;border-radius:6px}
+progress::-webkit-progress-value{background:var(--mint);border-radius:6px}
+.progress p,.note{font-size:13px;color:var(--muted)}
+.toolbar{gap:14px;padding:0 20px;border-bottom:1px solid var(--line);min-height:62px}
+.toolbar button{border-radius:0;padding:18px 6px;gap:8px;border:0;border-bottom:2px solid transparent}
+.toolbar [aria-pressed=true]{color:var(--light);border-bottom-color:var(--gold)}
+.toolbar em{font-style:normal;font-size:12px;min-width:23px;padding:2px 6px;border-radius:6px;background:#303751;color:#cbd3e8}
+.toolbar [aria-pressed=true] em{background:#493a2b;color:var(--gold)}
+#next{color:var(--gold);border:0;border-radius:7px;margin-left:auto;padding:8px 10px}
+.change{position:relative;padding:18px 140px 19px 28px;border-bottom:1px solid var(--line);--tone:var(--muted);overflow-wrap:anywhere}
+.change.new{--tone:var(--gold)}
+.change.edited{--tone:var(--mint)}
+.change:before{position:absolute;content:"";left:0;top:15px;bottom:15px;width:4px;border-radius:0 4px 4px 0;background:var(--tone)}
+.change:focus{outline-offset:-3px;background:#242d46}
+.meta{gap:13px;font-size:13px;color:var(--muted);flex-wrap:wrap;margin-bottom:8px}
+.meta strong{display:flex;gap:4px;align-items:center;color:var(--tone);font-size:13px;font-weight:600}
+.meta .ico{width:15px;height:15px;stroke-width:2.3}
+.meta small{font-family:Consolas,monospace;font-size:13px}
+.meta time{border-left:1px solid #48516c;padding-left:13px;line-height:1.1}
+.change p{font-size:16px;line-height:1.5;white-space:pre-wrap}
+.change del{display:block;color:var(--muted);font-size:14px;margin-bottom:4px;text-decoration-color:#949db6;white-space:pre-wrap}
+.mark{position:absolute;right:19px;top:50%;transform:translateY(-50%);font-size:13px;font-weight:500;gap:6px}
+.mark[aria-pressed=true]{color:var(--mint)}
+.mark .ico{width:16px}
+.reviewed{background:#171d2e}
+.reviewed:before{background:#59627c}
+.board .note,.empty{padding:17px 24px}
+.note{gap:9px;align-items:flex-start}
+.empty{color:var(--muted);min-height:155px;border-bottom:1px solid var(--line)}
+#notice:not(:empty){position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#303b56;color:white;border-radius:10px;padding:10px 18px}
+dialog{border:1px solid #495471;background:var(--surface);border-radius:16px;width:min(840px,94%);color:var(--light);padding:26px;overflow:auto;max-height:94vh;overflow-wrap:anywhere}
+dialog::backdrop{background:#080b16bf}
+.modalTitle,.end{justify-content:space-between}
+.modalTitle{flex-wrap:wrap;gap:8px}.modalTitle .language{margin-left:auto}.modalTitle h2{font-size:23px}
+dialog p{color:#c4cce0;margin:12px 0 19px}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+label{font-weight:600}
+textarea{display:block;background:#101522;color:#edf0ff;border:1px solid #56617c;border-radius:9px;padding:13px;resize:vertical;width:100%;height:218px;margin:9px 0 10px;font:14px/1.6 Consolas,monospace}
+textarea::placeholder{color:#a4aec6}
+#problem{color:#ffc199;margin:9px 0}
+#warning{width:min(430px,92%)}
+#guide{width:min(580px,94%)}
+ol{padding:0;margin:0}
+li{border-top:1px solid var(--line);gap:18px;padding:15px 0}
+li .ico{color:var(--gold);width:24px;height:24px}
+li p{font-size:14px;margin:5px 0 0}
+@container (max-width:1050px){.desk{grid-template-columns:255px minmax(0,1fr);gap:16px}.lead p{max-width:430px}.wrap{width:94%}.toolbar{gap:8px;padding:0 12px}.change{padding-left:20px}.local{display:none}.sky h2{font-size:18px}.mark{right:12px}}
+@container (max-width:870px){.lead{align-items:start;flex-direction:column;gap:17px;padding:22px 0}.desk{display:flex;flex-direction:column}aside,.board{width:100%}aside{display:block}.sky{height:auto;min-height:80px;gap:8px}.sources{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.source+.source{margin:0}.source:first-child:after{display:none}.progress{margin-top:12px;padding:12px 20px}.top{gap:10px}.toolbar{flex-wrap:wrap}.toolbar button{padding:12px 5px}.foot{padding:3px}.inputs{grid-template-columns:1fr}.actions{gap:8px}.end{flex-wrap:wrap;gap:9px}.change{padding-right:16px}.mark{position:static;transform:none;padding-left:0;margin-top:5px}#install{margin:0}.language{margin-left:auto}}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:open .16s ease-out}@keyframes open{from{opacity:.3;transform:translateY(8px)}}}
+</style>
+</head>
+<body hidden>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="i-compare" viewBox="0 0 24 24"><path d="M3 7h17l-4-4M21 17H4l4 4"/></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 4H4v6a3 3 0 1 1 0 5v5h6a3 3 0 1 1 5 0h5v-6a3 3 0 1 0 0-5V4h-6a2.5 2.5 0 1 0-5 0Z"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20l5-1L21 7l-4-4L5 15zM14 6l4 4"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12 12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 5v6h6m-6 0A8 8 0 1 1 5 17"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></symbol>
+</defs>
+</svg>
+<header>
+<div class="wrap top"><div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect x="1" y="1" width="126" height="126" rx="32" fill="#252b45"/>
+<path d="M28 18H88Q99 18 99 29V47H50Q36 47 36 61V72L17 87V29Q17 18 28 18Z" fill="#ffbf5b"/>
+<path d="M55 56H100Q111 56 111 67V112L94 99H55Q45 99 45 89V67Q45 56 55 56Z" fill="#71e0cd"/>
+<path d="M60 78H95" fill="none" stroke="#20263b" stroke-linecap="round" stroke-width="9"/>
+</svg>
+LXDiscussVervain</div>
+<span class="local"><i data-icon="lock"></i><span data-t="local"></span></span>
+<button id="install" class="quiet"><i data-icon="plug"></i><span data-t="install"></span></button>
+<div class="language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div>
+</header>
+<main class="wrap">
+<div class="lead">
+<div><h1 data-t="title"></h1><p data-t="intro"></p></div>
+<div class="actions"><button id="export"><i data-icon="download"></i><span data-t="export"></span></button>
+<button id="edit" class="gold"><i data-icon="compare"></i><span data-t="edit"></span></button></div>
+</div>
+<div class="desk">
+<aside>
+<section class="pair">
+<div class="sky">
+<svg aria-hidden="true" viewBox="0 0 360 144" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0.2" y2="1"><stop stop-color="#222944"/><stop offset=".56" stop-color="#394777"/><stop offset="1" stop-color="#7a616d"/></linearGradient>
+<linearGradient id="trail"><stop stop-color="#b6a9eb" stop-opacity="0"/><stop offset="1" stop-color="#ffdb90"/></linearGradient>
+<radialGradient id="flare"><stop stop-color="#ffce74" stop-opacity=".55"/><stop offset="1" stop-color="#ffca8a" stop-opacity="0"/></radialGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h360v144H0z"/>
+<g id="stars" fill="#ecf1ff"></g>
+<path fill="url(#trail)" d="M103 86 257 40l-1-2ZM225 61 364 18l-3-2ZM163 34 252 5l-2-.5Z"/>
+<circle cx="257" cy="39" r="19" fill="url(#flare)"/>
+<path fill="#ffe9a0" d="m257 31 1.4 6.6L265 39l-6.6 1.4L257 47l-1.4-6.6L249 39l6.6-1.4Z"/>
+<path fill="#303856" d="m0 98 39-23 43 20 27-12 24 12 57-24 31 12 37-19 43 17 19-8 40 26v45H0Z"/>
+<path fill="#242b45" d="m0 101 56-17 39 8 29-4 56 19 45-16 21 2 42-12 72-28v91H0Z"/>
+<path fill="#1b2034" d="m0 72 36 9 62 25 51-8 45 13 45-7 37-16 17 4 67-20v72H0Z"/>
+</svg>
+<span class="badge" id="source"></span>
+<h2 id="topic"></h2>
+</div>
+<div class="sources">
+<div class="source"><span data-t="base"></span><b id="aTime"></b><small id="aCount"></small></div>
+<div class="source"><span data-t="now"></span><b id="bTime"></b><small id="bCount"></small></div>
+</div>
+<div class="foot"><button class="quiet" id="sample"><i data-icon="refresh"></i><span data-t="sample"></span></button></div>
+</section>
+<section class="progress">
+<div><h2 data-t="progress"></h2><b id="score"></b></div>
+<progress id="bar" aria-labelledby="score"></progress>
+<p id="numbers"></p>
+</section>
+</aside>
+<section class="board">
+<div class="toolbar">
+<button id="known"></button><button id="unknown"></button>
+<button id="next" class="quiet"><span data-t="next"></span><i data-icon="down"></i></button>
+</div>
+<div id="timeline"></div>
+<div class="note"><i data-icon="info"></i><span data-t="note"></span></div>
+</section>
+</div>
+<div id="notice" role="status"></div>
+</main>
+<dialog id="editor" aria-labelledby="editTitle">
+<div class="modalTitle"><h2 id="editTitle" data-t="editor"></h2><button class="quiet" data-close><i data-icon="close"></i></button></div>
+<p data-t="format"></p>
+<div class="inputs">
+<div><label for="before" data-t="base"></label><textarea id="before" spellcheck="false"></textarea>
+<input type="file" id="leftFile" accept=".txt,.json" hidden><button id="leftOpen"><i data-icon="upload"></i><span data-t="load"></span></button></div>
+<div><label for="after" data-t="now"></label><textarea id="after" spellcheck="false"></textarea>
+<input type="file" id="rightFile" accept=".txt,.json" hidden><button id="rightOpen"><i data-icon="upload"></i><span data-t="load"></span></button></div>
+</div>
+<p class="note" data-t="limits"></p><div id="problem" role="alert"></div>
+<div class="end"><button id="reset" data-t="reset"></button><button class="gold" id="compare"><i data-icon="compare"></i><span data-t="compare"></span></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="modalTitle"><h2 id="guideTitle" data-t="install"></h2><button class="quiet" data-close><i data-icon="close"></i></button></div>
+<p data-t="guideIntro"></p>
+<ol>
+<li><i data-icon="download"></i><div><b data-t="step1"></b><p>LXDiscussVervain-Extension.zip → manifest.json</p></div></li>
+<li><i data-icon="plug"></i><div><b data-t="step2"></b><p>chrome://extensions &nbsp; · &nbsp; edge://extensions</p></div></li>
+<li><i data-icon="upload"></i><div><b data-t="step3"></b><p data-t="step3hint"></p></div></li>
+<li><i data-icon="compare"></i><div><b data-t="step4"></b><p data-t="step4hint"></p></div></li>
+</ol>
+<p class="note" data-t="privacy"></p></dialog>
+<dialog id="warning" aria-labelledby="question"><p id="question"></p><div class="end"><button id="decline" data-t="cancel"></button><button class="gold" id="approve" data-t="ok"></button></div></dialog>
+<script>'use strict';
+const Review = (() => {
+  const language = value => value === 'zh-CN' ? value : 'en';
+  function parse(input) {
+    if (typeof input !== 'string' || new TextEncoder().encode(input).length > 1048576) throw Error('size');
+    const source = input.trim();
+    if (!source) throw Error('empty');
+    let rows;
+    if (/^[\[{]/.test(source)) {
+      try { rows = JSON.parse(source); } catch { throw Error('json'); }
+      if (!Array.isArray(rows)) throw Error('json');
+    } else {
+      rows = source.split(/\r?\n/).filter(line => line.trim()).map((line,i) => {
+        const split = line.indexOf('|');
+        if (split < 0) throw Error('format ' + (i+1));
+        return {id:line.slice(0,split).trim(),text:line.slice(split+1).trim()};
+      });
+    }
+    if (rows.length > 500) throw Error('limit');
+    return rows.map((r,i) => {
+      const {id='',text,time=''} = r ?? {};
+      if ((typeof id !== 'string' && !Number.isSafeInteger(id)) || String(id).length > 100 ||
+        typeof text !== 'string' || !text.trim() || text.length > 8192 ||
+        typeof time !== 'string' || time.length > 64) throw Error('format ' + (i+1));
+      return {id:String(id).trim(), text, time, mark:text.trim().replace(/\s+/gu,' ')};
+    });
+  }
+
+  function index(rows) {
+    const byID = new Map();
+    for (const r of rows) {
+      if (r.id) byID.set(r.id, byID.has(r.id) ? null : r);
+    }
+    return byID;
+  }
+
+  // Preserve page order for navigation. A repeated key on either side cannot anchor an edit.
+  function compare(before, after, seen=[]) {
+    const a=index(before), b=index(after);
+    const read = new Map(seen.map(r=>[r.id,r.mark]));
+    const changes = after.map(row => {
+      const old = a.get(row.id);
+      let kind;
+      if (!b.get(row.id) || !row.mark || old === null || (old && !old.mark)) kind='uncertain';
+      else if (!old) kind='new';
+      else kind=old.mark === row.mark ? 'same' : 'edited';
+      return {kind,old:old || null,row,seen:read.get(row.id) === row.mark};
+    });
+    for (const old of before) {
+      if (old.id && b.has(old.id)) continue;
+      const kind=a.get(old.id)?.mark ? 'absent' : 'uncertain';
+      changes.push({kind,old,row:null,seen:false});
+    }
+    return changes;
+  }
+
+  function clean(rows) {
+    return Array.from(index(rows), ([id,item]) => ({id,mark:item?.mark || null}));
+  }
+  function save(state,rows,at) {
+    const next={items:clean(rows),at,seen:[]};
+    if (state) {
+      const {items,at,seen}=state;
+      next.previous={items,at,seen};
+    }
+    return next;
+  }
+  function undo(state) { return state?.previous || null; }
+  function toggle(state,change) {
+    const {id,mark}=change.row;
+    const seen=state.seen.filter(r=>r.id!==id);
+    if (!state.seen.some(r=>r.id===id && r.mark===mark)) seen.push({id,mark});
+    return {...state,seen:seen.slice(-500)};
+  }
+  return {language,parse,compare,clean,save,undo,toggle};
+})();
+if (typeof module === 'object') module.exports=Review;
+
+'use strict';
+const strings={
+  local:['Offline workspace','离线工作区'],install:['Install extension','安装扩展'],
+  title:['Discussion changes','讨论更新对照'],intro:['Compare two snapshots and pick up where you left off.','对照两次访问的快照，接着读上次没看过的回复。'],
+  export:['Export JSON','导出 JSON'],edit:['Open snapshots','打开快照'],next:['Next unseen','下一条未读'],
+  sample:['Reload example','重新载入示例'],examples:['Sample discussion','示例讨论'],own:['Your snapshots','个人快照'],
+  topic:['Meteor watch plans','流星观测计划'],input:['Local comparison','本地对照'],
+  base:['Baseline','基线快照'],now:['Latest visit','本次快照'],progress:['Review progress','阅读进度'],
+  numbers:['{0} new · {1} edited · {2} unchanged','新增 {0} 条 · 编辑 {1} 条 · 未变 {2} 条'],
+  note:['A reply may be folded, paginated or unloaded. Absence alone does not confirm deletion.','折叠、分页或虚拟列表都可能让回复暂时不可见。不能据此判定已删除。'],
+  known:['New & edited','新增与编辑'],unknown:['Uncertain','待确认'],new:['New','新增'],edited:['Edited','已编辑'],same:['Unchanged','未变'],
+  absent:['Not visible this time','本次未见'],uncertain:['Missing or duplicate ID','标识缺失或重复'],noid:['No ID','无标识'],
+  read:['Mark seen','标为已读'],seen:['Seen','已读'],done:['All changes reviewed','已读完所有更新'],
+  empty:['No new or edited replies. Check the uncertain group for gaps.','没有新增或已编辑的回复。可查看待确认分组。'],
+  clear:['No missing or ambiguous replies.','没有缺失或匹配不明的回复。'],
+  editor:['Compare snapshots','对照快照'],format:['Paste two sanitized lists or open local TXT / JSON files. Use one ID | text per line or a JSON array like [{"id":"24","text":"East ridge","time":"18:00"}]. Use [] for an empty visit.','请粘贴两份脱敏列表或打开本机 TXT / JSON。每行填写 标识 | 正文，或使用 JSON 数组，例如 [{"id":"24","text":"东山脊","time":"18:00"}]。空快照填 []。'],
+  limits:['Up to 500 replies and 1 MiB per side. Keep IDs stable. Inputs stay in this tab. Exports contain both versions of the text.','每侧限 500 条、1 MiB。两次使用相同标识。输入仅留在本标签页，导出包含两版正文。'],
+  load:['Open file','打开文件'],compare:['Compare','开始对照'],reset:['Clear inputs','清空输入'],close:['Close','关闭'],
+  cancel:['Cancel','取消'],ok:['Continue','继续'],replace:['Replace the current input? This cannot be undone.','替换当前输入？此操作不可撤销。'],
+  reload:['Discard your inputs and review marks and return to the sample? Export first if needed.','放弃输入和已读标记，返回示例？如有需要请先导出。'],
+  wipe:['Clear both drafts? Your current results will remain until you compare again.','清空两份草稿？重新对照前保留当前结果。'],
+  lose:['Replace the current results and review marks? Export first if needed.','替换当前结果和已读标记？如有需要请先导出。'],
+  json:['Use a valid JSON array.','请填写有效的 JSON 数组。'],size:['Use a file or list up to 1 MiB.','请使用不超过 1 MiB 的文件或列表。'],
+  formatError:['Check item {0}. Use ID | text. Limit IDs to 100 characters, times to 64 and text to 8,192.','请检查第 {0} 项。格式为 标识 | 正文。标识限 100 字符，时间限 64，正文限 8192。'],
+  limit:['Use at most 500 replies.','请使用不超过 500 条回复的快照。'],emptyError:['Enter a list or [] for an empty visit.','请填写列表，空快照用 []。'],
+  file:['Could not read this file. Try a UTF-8 TXT or JSON file.','读取失败。请尝试 UTF-8 的 TXT 或 JSON 文件。'],
+  reading:['Reading a local file…','正在读取本地文件…'],waiting:['Comparing…','正在对照…'],count:['{0} replies','{0} 条回复'],
+  from:['Aug 12, 2026 · 18:00','2026 年 8 月 12 日 18:00'],to:['Aug 12, 2026 · 21:30','2026 年 8 月 12 日 21:30'],
+  localA:['Earlier list','较早的列表'],localB:['Later list','较新的列表'],
+  download:['Download requested with original text from both snapshots.','已请求下载，包含两份快照的原始文本。'],
+  error:['Download failed. Allow downloads and try again.','下载失败，请允许下载后重试。'],
+  help:['JSON includes both snapshots, raw text and review marks.','JSON 包含两次快照、原始正文和已读标记。'],
+  pref:['Language changed for this session only.','语言切换只对本次会话生效。'],
+  guideIntro:['This file works independently. To jump to real replies, install the separate extension in desktop Chrome or Edge.','此文件可独立使用。如需在真实网页跳转，请在桌面 Chrome 或 Edge 安装独立扩展。'],
+  step1:['1. Extract the extension ZIP to a permanent folder.','1. 将扩展压缩包解压到固定文件夹。'],
+  step2:['2. Open your browser’s extensions page.','2. 打开浏览器的扩展程序页面。'],
+  step3:['3. Enable Developer mode and choose Load unpacked.','3. 开启开发者模式，选择“加载已解压的扩展程序”。'],
+  step3hint:['Select the folder containing manifest.json and pin LXDiscussVervain.','选择含 manifest.json 的目录，固定 LXDiscussVervain。'],
+  step4:['4. Open a public HTTPS thread and click the toolbar icon.','4. 打开公开 HTTPS 讨论，点击工具栏图标。'],
+  step4hint:['Confirm it is public, check replies, then save a baseline. On another visit, check again to jump to changes.','确认页面公开，检查回复并保存基线。下次访问同一地址时重新检查，跳到有变化的位置。'],
+  privacy:['No automatic checks. Private chats are out of scope. The extension stores local fingerprints, times and read marks separately from this file.','不自动检查，不用于私聊。扩展仅在本机保存指纹、时间和已读标记，与离线文件相互独立。']
+};
+const $=id=>document.getElementById(id);
+const pref='LXDiscussVervain.lang';
+let lang='en', demo=true, data, rows, reviewing=false, cursor=-1, loaded=[], problem=null, timer, pending, working=false;
+let reviewed={seen:[]};
+try {lang=Review.language(localStorage.getItem(pref));} catch {}
+const t=(key,...values)=>strings[key][lang==='zh-CN'?1:0].replace(/\{(\d+)\}/g,(_,n)=>values[n]);
+function node(tag,value,cls) {
+  const el=document.createElement(tag);
+  if(value!==undefined) el.textContent=value;
+  if(cls) el.className=cls;
+  return el;
+}
+function icon(name){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  const use=document.createElementNS(svg.namespaceURI,'use');
+  use.setAttribute('href','#i-'+name);
+  svg.setAttribute('class','ico');svg.setAttribute('aria-hidden','true');svg.append(use);
+  return svg;
+}
+for(const title of document.querySelectorAll('.modalTitle')){
+  const choices=document.querySelector('.language').cloneNode(true);
+  for(const button of choices.children){
+    const id=button.id;
+    button.removeAttribute('id');
+    button.onclick=()=>$(id).click();
+  }
+  title.lastElementChild.before(choices);
+}
+document.querySelectorAll('[data-icon]').forEach(el=>el.replaceWith(icon(el.dataset.icon)));
+for(let i=0;i<82;i++){
+  const star=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  Object.entries({cx:(i*137)%360,cy:(i*i*17+i*37)%96,r:0.45+i%4*.18,opacity:.36+i%5*.14})
+    .forEach(([k,v])=>star.setAttribute(k,v));
+  $('stars').append(star);
+}
+function sampleData(){
+  const items=[
+    [101,'16:15','Can we see the northern sky from the ridge?','从山脊能看见北边的天空吗？'],
+    [102,'16:24','The trail is open all night.','步道整夜开放。'],
+    [103,'16:47','I can bring spare blankets.','我可以多带几条毯子。'],
+    [104,'17:01','Meet at the west gate at 9 pm.','晚上九点在西门集合。'],
+    [105,'17:26','Bring a red flashlight.','带上红光手电。'],
+    [106,'17:50','The peak is just after midnight.','高峰期在午夜刚过。'],
+    [107,'18:42','I found a clear view of the northeast sky from the upper trail.','我在上方步道找到了一个能看清东北方天空的位置。'],
+    [104,'19:05','Meet at the east gate at 9:30 pm. The west gate is closed.','改为晚上九点半在东门集合，西门关闭了。'],
+    [108,'19:28','I’ll bring a tripod and two spare camera batteries.','我会带三脚架和两块备用相机电池。'],
+    [106,'20:12','The best viewing window is between 1 and 3 am.','最佳观测时段是凌晨一点到三点。'],
+    [109,'21:06','The clouds are clearing. See you on the ridge!','云正在散开。山脊见！'],
+    ['','21:18','Is there a place to park nearby?','附近可以停车吗？']
+  ];
+  const make=list=>list.map(index=>{
+    const [id,time,en,zh]=items[index];
+    return {id:String(id),time,text:lang==='en'?en:zh,mark:String(index+1)};
+  });
+  return [make([0,1,2,3,4,5]),make([0,1,4,6,7,8,9,10,11])];
+}
+function showProblem(){
+  const [side,code,param]=problem || [];
+  $('problem').textContent=problem?(side?t(side)+' · ':'')+t(code,param):'';
+}
+function notify(key){
+  clearTimeout(timer);$('notice').textContent=t(key);
+  timer=setTimeout(()=>{$('notice').textContent='';},3500);
+}
+const changed=x=>x.kind==='new'||x.kind==='edited';
+const doubtful=x=>x.kind==='absent'||x.kind==='uncertain';
+function render(){
+  document.documentElement.lang=lang;
+  document.title='LXDiscussVervain · '+t('title');
+  $('notice').textContent='';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll('[data-close]').forEach(el=>el.setAttribute('aria-label',t('close')));
+  $('export').title=t('help');
+  $('export').setAttribute('aria-description',t('help'));
+  for(const button of document.querySelectorAll('.language button')) button.setAttribute('aria-pressed',button.lang===lang);
+  $('source').textContent=t(demo?'examples':'own');
+  $('topic').textContent=t(demo?'topic':'input');
+  if(demo) data=sampleData();
+  for(const [i,letter] of ['a','b'].entries()){
+    $(letter+'Count').textContent=t('count',data[i].length);
+    $(letter+'Time').textContent=t(demo?['from','to'][i]:['localA','localB'][i]);
+  }
+  showProblem();draw();
+}
+function draw(){
+  rows=Review.compare(...data,reviewed.seen);
+  const known=rows.filter(changed),unknown=rows.filter(doubtful);
+  const seen=known.filter(x=>x.seen).length;
+  for(const [id,n] of [['known',known.length],['unknown',unknown.length]]){
+    $(id).replaceChildren(t(id),node('em',n));
+    $(id).setAttribute('aria-pressed',reviewing===(id==='unknown'));
+  }
+  $('next').disabled=known.length===seen;
+  $('bar').max=known.length||1;$('bar').value=seen;
+  $('score').textContent=seen+' / '+known.length;
+  $('numbers').textContent=t('numbers',...['new','edited','same'].map(k=>rows.filter(x=>x.kind===k).length));
+  const list=$('timeline');list.replaceChildren();
+  const items=reviewing?unknown:known;
+  if(!items.length) list.append(node('p',t(reviewing?'clear':'empty'),'empty'));
+  for(const [i,x] of items.entries()){
+    const r=x.row || x.old;
+    const line=node('article',undefined,'change '+x.kind+(x.seen?' reviewed':''));
+    line.tabIndex=-1;
+    const meta=node('div',undefined,'meta');
+    const tag=node('strong',t(x.kind));tag.prepend(icon(reviewing?'info':x.kind==='edited'?'pencil':'plus'));
+    meta.append(tag,node('small',r.id?'#'+r.id:t('noid')));
+    if(r.time) meta.append(node('time',r.time));
+    line.append(meta);
+    if(x.kind==='edited') line.append(node('del',x.old.text));
+    line.append(node('p',r.text));
+    if(!reviewing){
+      const mark=node('button',t(x.seen?'seen':'read'),'mark quiet');
+      mark.prepend(icon(x.seen?'check':'eye'));
+      mark.setAttribute('aria-label',t(x.seen?'seen':'read')+' #'+r.id);
+      mark.setAttribute('aria-pressed',x.seen);
+      mark.onclick=()=>{
+        reviewed=Review.toggle(reviewed,x);draw();
+        document.querySelectorAll('.mark')[i].focus({preventScroll:true});
+        if($('next').disabled) notify('done');
+      };
+      line.append(mark);
+    }
+    list.append(line);
+  }
+}
+$('known').onclick=()=>{reviewing=false;draw();};
+$('unknown').onclick=()=>{reviewing=true;draw();};
+$('next').onclick=()=>{
+  reviewing=false;draw();
+  const changes=rows.filter(changed);
+  for(let n=0;n<changes.length;n++){
+    cursor=(cursor+1)%changes.length;
+    if(!changes[cursor].seen) break;
+  }
+  const line=document.querySelectorAll('.change')[cursor];
+  if(line){line.focus({preventScroll:true});line.scrollIntoView({block:'nearest'});}
+};
+for(const id of ['zh','en']) $(id).onclick=()=>{
+  lang=id==='zh'?'zh-CN':'en'; render();
+  try {localStorage.setItem(pref,lang);} catch {notify('pref');}
+};
+window.addEventListener('storage',e=>{
+  if(e.key===pref || e.key===null){lang=Review.language(e.newValue);render();}
+});
+function ask(key,fn){
+  pending=fn;$('question').textContent=t(key);$('warning').showModal();$('decline').focus();
+}
+$('decline').onclick=()=>$('warning').close();
+$('approve').onclick=()=>{$('warning').close();pending();};
+$('install').onclick=()=>$('guide').showModal();
+$('edit').onclick=()=>{$('editor').showModal();$('before').focus();};
+document.querySelectorAll('[data-close]').forEach(el=>el.onclick=()=>el.closest('dialog').close());
+function drafts(){return [$('before').value,$('after').value];}
+function clearDraft(){
+  $('before').value=$('after').value='';problem=null;showProblem();
+}
+$('reset').onclick=()=>{if(drafts().some(Boolean)) ask('wipe',clearDraft);};
+function start(isDemo,lists){
+  demo=isDemo;data=lists;reviewed={seen:[]};cursor=-1;reviewing=false;problem=null;
+  loaded=drafts();render();
+}
+$('sample').onclick=()=>{
+  const reset=()=>{clearDraft();start(true);};
+  if(!demo || drafts().some(Boolean) || reviewed.seen.length) ask('reload',reset);
+  else reset();
+};
+function workingState(active){
+  working=active;
+  $('editor').setAttribute('aria-busy',active);
+  for(const id of ['before','after','compare','reset','leftOpen','rightOpen']) $(id).disabled=active;
+}
+for(const [side,id,key] of [['left','before','base'],['right','after','now']]){
+  const file=$(side+'File');
+  $(side+'Open').onclick=()=>file.click();
+  file.onchange=async()=>{
+    const f=file.files[0];file.value='';
+    if(!f || working) return;
+    if(f.size>1048576){problem=[key,'size'];showProblem();return;}
+    workingState(true);problem=[null,'reading'];showProblem();
+    try {
+      const value=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+      problem=null;
+      const apply=()=>{$(id).value=value;};
+      if($(id).value) ask('replace',apply); else apply();
+    } catch {problem=[key,'file'];}
+    finally {workingState(false);showProblem();}
+  };
+}
+$('compare').onclick=async()=>{
+  if(working) return;
+  const values=drafts(),parsed=[];
+  workingState(true);problem=[null,'waiting'];showProblem();
+  await new Promise(resolve=>requestAnimationFrame(resolve));
+  try {
+    for(const value of values) parsed.push(Review.parse(value));
+    problem=null;
+    const commit=()=>{$('editor').close();start(false,parsed);};
+    if(!demo && loaded.every((v,i)=>v===values[i])) $('editor').close();
+    else if(!demo) ask('lose',commit);
+    else commit();
+  } catch(e){
+    const [code,n]=e.message.split(' ');
+    problem=[parsed.length?'now':'base',code==='format'?'formatError':code==='empty'?'emptyError':code,n];
+  } finally {workingState(false);showProblem();}
+};
+$('export').onclick=()=>{
+  const plain=r=>r && ({id:r.id,text:r.text,time:r.time});
+  const output={sample:demo,language:lang,changes:rows.map(x=>({
+    kind:x.kind,label:t(x.kind),seen:changed(x)?x.seen:null,baseline:plain(x.old),current:plain(x.row)
+  })),baseline:data[0].map(plain),current:data[1].map(plain)};
+  try{
+    const a=node('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(output,null,2)],{type:'application/json'}));
+    a.download='LXDiscussVervain'+(demo?'-sample':'')+'.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);notify('download');
+  } catch {notify('error');}
+};
+render();document.body.hidden=false;
+</script>
+</body></html>

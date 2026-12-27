@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXChordPansy</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#123e43;--jade:#126563;--faint:#496461;--rule:#c7d5cd;--orange:#ffc374;--paper:#fffdf7;--line:35px;--pad:26px;--margin:74px}
+body{margin:0;background:#e6eeea;color:var(--ink);font:16px/1.45 "Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{width:min(1240px,92%);margin-inline:auto}
+header{background:#f7faf6;border-bottom:1px solid #bfd0c7}
+.nav,.heading,.files,.top,.summary,.history,.cut,footer,button,[data-icon]{display:flex;align-items:center;gap:10px}
+button{cursor:pointer;justify-content:center;color:var(--ink);font:600 15px/1.35 "Segoe UI","Microsoft YaHei",sans-serif;
+  min-height:40px;padding:8px 15px;background:#fcfdf9;border:1px solid #aabeb5;border-radius:7px}
+button:hover{background:#dcece5;border-color:var(--jade)}
+button:focus-visible{outline:3px solid #ba5714;outline-offset:3px}
+button:active{transform:translateY(1px)}
+svg{width:19px;height:19px;flex-shrink:0}
+.nav{min-height:76px;gap:13px;flex-wrap:wrap;padding:12px 0}
+.logo svg{width:42px;height:42px;display:block}
+strong{font-size:22px;letter-spacing:-.8px}
+.kind{font-size:14px;border-left:1px solid #b5c7bd;padding-left:16px;margin-left:4px;color:var(--faint)}
+#guide{background:transparent;border:1px solid transparent;margin-left:auto}
+#guide:hover{border-color:var(--rule);background:#e8efe9}
+.switch{display:flex;background:#e4ece7;border-radius:8px;padding:4px;gap:3px}
+.switch button{border:0;background:transparent;font-size:14px;min-height:32px;padding:6px 12px;border-radius:5px}
+.switch button[aria-pressed=true],#save,#replace,#close{background:var(--ink);color:white}
+#save:hover,#replace:hover,#close:hover{background:var(--jade)}
+.heading,.top,.summary,footer{justify-content:space-between}
+.heading{margin:31px 0 23px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font:normal 46px/1.14 Georgia,"Microsoft YaHei",serif;letter-spacing:-1.2px}
+:lang(zh-CN) h1{font-size:38px;font-weight:600;letter-spacing:1px}
+.files{flex-wrap:wrap}
+#clear{background:transparent;border-color:transparent}
+#clear:hover{border-color:#aabeb5}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 346px;gap:18px 22px}
+.page,aside,.cut,dialog{border-radius:13px;border:1px solid #bdcdc4;box-shadow:0 3px 6px #153c3310}
+.page{background:var(--paper);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.top{height:62px;padding:0 23px}
+h2{font-size:18px;font-weight:630;line-height:1.4}
+#size,.summary,footer{font-size:14px;color:#44615f}
+.rule{height:12px;border-top:1px solid var(--rule);margin:0 24px;
+background:repeating-linear-gradient(to right,#adc2b8 0 1px,transparent 1px 12px) no-repeat top left/100% 5px,
+repeating-linear-gradient(to right,#8aa499 0 1px,transparent 1px 60px) no-repeat top left/100% 10px}
+.surface{position:relative;overflow:hidden;min-height:422px;flex:1}
+#draft,#ruling{margin:0;border:0;position:absolute;inset:0;width:100%;height:100%;
+  padding:17px var(--pad) 26px var(--margin);font:18px/var(--line) Consolas,"Microsoft YaHei",monospace;
+  tab-size:4;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;letter-spacing:0}
+#draft{outline:none;resize:none;background:transparent;color:#1e383c;caret-color:#a24012}
+#draft:focus-visible{box-shadow:inset 0 0 0 2px #347871}
+#draft::placeholder{color:#61726d}
+#caret{position:absolute;z-index:1;width:2px;height:22px;background:#a24012;pointer-events:none}
+#draft::selection{background:#f7cd8a;color:#142e34}
+#ruling{pointer-events:none;color:transparent}
+#ruling div{position:relative;min-height:var(--line);background:repeating-linear-gradient(transparent 0 calc(var(--line) - 1px),#e9ece4 calc(var(--line) - 1px) var(--line))}
+#ruling div:before{content:attr(data-num);position:absolute;left:calc(7px - var(--margin));top:0;width:calc(var(--margin) - 29px);
+ text-align:right;color:#657772;font-size:14px}
+#ruling .current{background:#e0efea;box-shadow:12px 0 #e0efea,-12px 0 #e0efea,-16px 0 #247470}
+#ruling .current:before{color:var(--jade);font-weight:bold}
+.summary{border-top:1px solid var(--rule);min-height:51px;padding:9px 23px;flex-wrap:wrap}
+#point{font-family:Consolas,"Microsoft YaHei",monospace;font-size:15px}
+#notice{color:#275854}
+aside{display:flex;flex-direction:column;background:var(--ink);border-color:var(--ink);color:#f2faf5;min-width:0;padding:0 20px}
+aside .top{padding:0}
+aside button{border:1px solid transparent;background:transparent;color:#f6fbf6}
+aside button:hover{background:#265159;border-color:#69918c}
+aside button:focus-visible{outline-color:white}
+#collapse{color:#cee5de;font-size:14px;min-height:32px;padding:4px 7px}
+#commands{background:var(--orange);width:100%;color:#213f40;font-size:16px;min-height:44px}
+#commands:hover{background:#ffda9f}
+#hint{font-size:14px;line-height:21px;color:#c9e1da;margin-top:9px}
+h3{font-size:13px;letter-spacing:1.6px;text-transform:uppercase;color:#adcfc9;margin:16px 0 3px;
+display:flex;align-items:center;gap:14px}
+h3:after{content:"";height:1px;background:#426267;flex:1}
+#moves button,#edits button{width:100%;display:flex;justify-content:space-between;font-weight:500;
+  min-height:37px;padding:4px 3px}
+kbd{min-width:33px;font:600 15px/23px Consolas,monospace;color:#143e41;background:#f3f5ed;
+  border-radius:5px;box-shadow:0 2px #91b0ac}
+.history{font-size:14px;margin-top:auto;min-height:52px;padding:10px 0;color:#ffda9d}
+#last{border-top:1px solid #426267;padding-top:12px;width:100%}
+.cut{background:#f7faf6;grid-column:1/-1;gap:22px;padding:14px 22px;min-height:74px}
+.cut h2{font-size:16px;white-space:nowrap}
+#snippet{flex:1;white-space:pre;overflow:hidden;text-overflow:ellipsis;padding-left:22px;border-left:1px solid #b8cdc4;
+  font:16px/1.5 Consolas,"Microsoft YaHei",monospace}
+#snippet.blank{color:#536766;font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;white-space:normal}
+#bring{min-height:36px;padding:6px 12px}
+footer{margin:18px 0 24px;flex-wrap:wrap}
+dialog{color:var(--ink);padding:28px;max-width:min(520px,90vw);background:var(--paper);box-shadow:0 24px 80px #173b3840}
+dialog::backdrop{background:#1738368c}
+dialog h2{font-size:23px}
+dialog p,li{margin:16px 0}
+ol{list-style:none;counter-reset:step;padding:0}
+li{position:relative;padding-left:46px;counter-increment:step}
+li[data-icon] svg{align-self:flex-start;margin-top:5px;width:25px;height:25px}
+li:before{content:counter(step);position:absolute;left:0;top:2px;border-radius:6px;background:#e3eee7;
+ text-align:center;font-weight:bold;width:30px;line-height:30px}
+dialog button{margin-left:auto}
+dialog .files{justify-content:flex-end}
+dialog .files button{margin:0}
+.layout.fold{grid-template-columns:1fr}
+.fold aside{grid-row:1;flex-direction:row;gap:30px;flex-wrap:wrap}
+.fold .top{gap:14px}
+.fold .history{margin:auto 0 auto auto}
+.fold #last{border:0;padding:0}
+@media(max-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 296px;gap:14px}.wrap{width:95%}
+#draft,#ruling{font-size:16px}:root{--margin:58px;--pad:17px}.kind{display:none}.heading{margin:23px 0 18px}}
+@media(max-width:870px){.layout{grid-template-columns:minmax(0,1fr)}.surface{min-height:330px}
+.wrap{width:92%}.heading{gap:16px}.nav{gap:6px}#guide{padding:6px}.cut{flex-wrap:wrap;gap:12px}
+#snippet{min-width:100%;order:3;padding:0;border:none}#bring{margin-left:auto}
+#moves,#edits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+.fold aside{gap:0}}
+@media(max-width:660px){.nav .switch{order:1}.nav #guide{order:2;margin:0}.nav{justify-content:space-between}
+.files{gap:4px}.files button{padding:7px 9px}h1{font-size:38px}#moves,#edits{column-gap:8px}
+#moves button,#edits button{font-size:14px}.top{padding:0 12px}aside .top{padding:0}
+#draft,#ruling{font-size:15px}:root{--line:30px}.summary{padding:9px 14px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <div class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect x="3" y="3" width="122" height="122" rx="29" fill="#10494e"/>
+<path d="M25 36h78v14H25zM25 61h40v14H25zM25 86h40v12H25z" fill="#fff8e7"/>
+<path d="M77 59h30v8H96v25h11v8H77v-8h10V67H77z" fill="#ffbe69"/>
+</svg>
+</div><strong>LXChordPansy</strong>
+  <span class="kind" data-t="offline"></span>
+  <button id="guide" data-icon="window"><span data-t="install"></span></button>
+  <div class="switch"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <h1 data-t="desk"></h1>
+    <div class="files">
+      <button id="clear" data-icon="new"><span data-t="clear"></span></button>
+      <button id="open" data-icon="folder"><span data-t="open"></span></button>
+      <input id="file" type="file" accept=".txt,text/plain" hidden>
+      <button id="sample" data-icon="book"><span data-t="sample"></span></button>
+      <button id="save" data-icon="down"><span data-t="save"></span></button>
+    </div>
+  </div>
+  <div class="layout">
+    <section class="page" aria-labelledby="document">
+      <div class="top">
+        <h2 id="document" data-icon="sheet"></h2>
+        <span id="size"></span>
+      </div>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="surface">
+        <div id="ruling" aria-hidden="true"></div>
+        <i id="caret" hidden aria-hidden="true"></i>
+        <textarea id="draft" aria-labelledby="document" autocomplete="off" autocapitalize="off" spellcheck="false" autocorrect="off"></textarea>
+      </div>
+      <div class="summary">
+        <span id="point"></span><span id="notice" role="status"></span>
+      </div>
+    </section>
+    <aside aria-labelledby="tools">
+      <div class="top"><h2 id="tools" data-icon="keyboard"><span data-t="tools"></span></h2>
+      <button id="collapse" aria-controls="rack"></button></div>
+      <div id="rack">
+        <button id="commands" aria-describedby="hint"></button>
+        <p id="hint"></p>
+        <h3 data-t="move"></h3>
+        <div id="moves"></div>
+        <h3 data-t="edit"></h3>
+        <div id="edits"></div>
+      </div>
+      <div class="history"><span data-icon="undo" id="last"></span></div>
+    </aside>
+    <section class="cut" aria-labelledby="fragment">
+      <h2 id="fragment" data-icon="cut"><span data-t="piece"></span></h2>
+      <div id="snippet"></div>
+      <button id="bring" data-icon="restore"><span data-t="y"></span></button>
+    </section>
+  </div>
+  <footer><span data-icon="lock" data-t="privacy"></span><span data-t="remind"></span></footer>
+</main>
+<dialog id="instructions" aria-labelledby="setup">
+  <h2 id="setup" data-t="install"></h2>
+  <ol><li data-icon="folder"><span data-t="step1"></span></li>
+  <li data-icon="window"><span data-t="step2"></span></li>
+  <li data-icon="keyboard"><span data-t="step3"></span></li></ol>
+  <p data-t="allow"></p><button id="close" data-t="close"></button>
+</dialog>
+<dialog id="confirm" aria-labelledby="replaceTitle">
+  <h2 id="replaceTitle" data-t="replaceTitle"></h2>
+  <p data-t="warning"></p><div class="files"><button id="cancel" autofocus data-t="cancel"></button>
+  <button id="replace" data-t="replace"></button></div>
+</dialog>
+<script>// The same pure operations power the desk and the isolated field toolbar.
+(() => {
+  'use strict';
+  const words = new Intl.Segmenter('zh', {granularity:'word'});
+  const units = new Intl.Segmenter('zh', {granularity:'grapheme'});
+  function step(text, p, sign) {
+    const parts = words.segment(text);
+    while (true) {
+      const part = parts.containing(sign < 0 ? p-1 : p);
+      if (!part) return p;
+      p = sign < 0 ? part.index : part.index + part.segment.length;
+      if (!/^[^\S\n]+$/u.test(part.segment)) return p;
+    }
+  }
+  function edit(state, key) {
+    let {text, start, end, clip} = state;
+    const eol = p => {
+      const next = text.indexOf('\n',p);
+      return next < 0 ? text.length : next;
+    };
+    const pos = state.backward ? start : end;
+    if ('abef'.includes(key)) {
+      const p = key === 'a' ? text.slice(0,pos).lastIndexOf('\n')+1 :
+        key === 'e' ? eol(pos) : key === 'b' ? step(text,start,-1) : step(text,end,1);
+      return {...state,start:p,end:p};
+    }
+    if (key === 'y' && !clip) return state;
+    // A range supplied by a site can even start in the middle of a surrogate pair.
+    const chars = units.segment(text);
+    const left = chars.containing(start);
+    const right = chars.containing(end-1);
+    if (start !== end) {
+      start = left.index;
+      end = right.index + right.segment.length;
+    } else {
+      if (left && left.index < start) {
+        start = left.index;
+        end = key === 'y' ? start : start + left.segment.length;
+      }
+      if (key === 'k') end = text[start] === '\n' ? start+1 : eol(start);
+      if (key === 'w' && start === end) start = step(text,start,-1);
+    }
+    if (start === end && key !== 'y') return state;
+    const insertion = key === 'y' ? clip : '';
+    const p = start + insertion.length;
+    return {text:text.slice(0,start)+insertion+text.slice(end),start:p,end:p,
+      clip:key === 'y' ? clip : text.slice(start,end)};
+  }
+  const api = {edit, count:text=>Array.from(units.segment(text), () => 1).length};
+  if (typeof module !== 'undefined') module.exports = api;
+  else globalThis.lxChord = api;
+})();
+
+(() => {
+  'use strict';
+  const pairs = {
+    a:['Line start','行首'], e:['Line end','行尾'], b:['Previous word','前一个词'], f:['Next word','后一个词'],
+    k:['Cut to end','剪到行末'], w:['Cut word','向前剪词'], y:['Restore','还原片段'], u:['Undo','撤销'],
+    typing:['Text edit','改写文本'], last:['Undo available','可撤销'], empty:['No edits yet','暂无修改'],
+    noClip:['Cut some text first.','请先剪下一段文本。'], noUndo:['No earlier edits.','没有可撤销的修改。'],
+    edge:['At the text boundary.','已到文本边界。'], limit:['Too long for this field.','超过输入框长度限制。'],
+    changed:['Page changed the text. History cleared.','网页更改了内容，历史已清除。'],
+    blocked:['The page declined the edit.','网页拒绝了这次修改。'],
+    ime:['Finish composing first.','请先完成输入法组词。'], ready:['Ready','就绪'],
+    commands:['Command keys','命令键'], exit:['Exit','退出'], collapse:['Collapse','收起'], expand:['Expand','展开'],
+    resume:['Esc to type','Esc 返回打字'], active:['Press a letter below','按下方字母操作'],
+    line:['Line','行'], column:['Col','列'], fragment:['Cut saved in this field','片段仅在本框保留'],
+    lang:['Language','语言'], done:['Undone','已撤销'], selected:['Cut selection','剪下选区'],
+    local:['Only this field','仅当前框'], unavailable:['Language applies until closed.','本次切换仅在关闭前有效。']
+  };
+  globalThis.lxWords = (locale,more={})=>Object.fromEntries(Object.entries({...pairs,...more})
+    .map(([k,v])=>[k,v[locale==='zh-CN'?1:0]]));
+})();
+
+(() => {
+  'use strict';
+  const {edit} = globalThis.lxChord;
+  globalThis.lxChord.attach = function attach(field, allowed, report, signal) {
+    const history = [];
+    let clip = '', expected = field.value, composing = false, pending, group;
+    function read() {
+      return {text:field.value, start:field.selectionStart, end:field.selectionEnd,
+        backward:field.selectionDirection==='backward', clip};
+    }
+    function reset() {
+      history.length = 0;
+      expected = pending = group = null;
+      clip = '';
+    }
+    signal.addEventListener('abort',reset,{once:true});
+    function align() {
+      if (expected !== field.value) {
+        reset();
+        expected = field.value;
+      }
+    }
+    function notify(message) {
+      report({message, clip, last:history.at(-1)?.key, hasClip:Boolean(clip), composing});
+    }
+    function remember(snapshot,key) {
+      history.push({snapshot,key});
+      if(history.length>32) history.shift();
+    }
+    const on = (type,fn) => field.addEventListener(type,fn,{signal});
+    on('compositionstart',()=>{
+      if(!allowed()) return;
+      composing = true;
+      group = null;
+      notify('ime');
+    });
+    on('compositionend',()=>{
+      composing = false;
+      group = null;
+      if(allowed()) notify('ready');
+    });
+    on('beforeinput',event=>{
+      if(!event.isTrusted || !allowed()) return;
+      align();
+      pending = read();
+    });
+    on('input',event=>{
+      if(!allowed()) return;
+      if(!event.isTrusted) {
+        if(field.value!==expected){align();notify('changed')}
+        return;
+      }
+      const prev = pending;
+      pending = null;
+      if(prev && prev.text===expected && field.value!==prev.text) {
+        const type = event.inputType;
+        const merge = group && group.type===type &&
+          (composing || (prev.start===prev.end && prev.start===group.pos &&
+          performance.now()-group.time<1400 && ['insertText','deleteContentBackward','deleteContentForward'].includes(type)));
+        if(!merge) remember(prev,'typing');
+        group = {type, pos:field.selectionEnd,time:performance.now()};
+      } else if(!prev && field.value!==expected) reset();
+      expected = field.value;
+      notify(composing ? 'ime' : 'typing');
+    });
+    function act(key) {
+      if(signal.aborted || !allowed() || composing) return;
+      align();
+      group = null;
+      const prev = read();
+      const undo = key==='u';
+      const next = undo ? history.at(-1)?.snapshot : edit(prev,key);
+      if(!next || next===prev) return notify(key==='y'?'noClip':undo?'noUndo':'edge');
+      if(next.text!==prev.text) {
+        if(field.maxLength>=0 && next.text.length>field.maxLength && next.text.length>prev.text.length)
+          return notify('limit');
+        const type = undo?'historyUndo':key==='y'?'insertReplacementText':'deleteByCut';
+        const ev = cancelable=>new InputEvent(cancelable?'beforeinput':'input',
+          {bubbles:true,composed:true,cancelable,inputType:type,data:null});
+        if(!field.dispatchEvent(ev(true))) return notify('blocked');
+        if(signal.aborted || !allowed()) return;
+        if(field.value!==prev.text) {align();return notify('changed')}
+        if(undo) history.pop();
+        else remember(prev,key);
+        clip = next.clip;
+        expected = next.text;
+        field.value = expected;
+        field.setSelectionRange(next.start,next.end,next.backward?'backward':'forward');
+        field.dispatchEvent(ev(false));
+        if(signal.aborted || !allowed()) return;
+        if(field.value!==next.text) {align();return notify('changed')}
+      } else {
+        field.setSelectionRange(next.start,next.end);
+      }
+      notify(key);
+    }
+    return {act,reset, busy:()=>composing, refresh:()=>notify('ready')};
+  };
+  // Only an explicitly focused control may interpret plain letters.
+  globalThis.lxChord.commands = (event, act, leave)=>{
+    if(!event.isTrusted || event.isComposing || event.keyCode===229 || event.ctrlKey ||
+       event.metaKey || event.altKey || event.shiftKey || event.defaultPrevented) return;
+    const key = event.key.toLowerCase();
+    if(key!=='escape' && !/^[abefkwyu]$/.test(key)) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if(key==='escape') leave();
+    else if(!event.repeat || 'abef'.includes(key)) act(key);
+  };
+})();
+
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const field=$('draft');
+  const strings={
+    offline:['Offline editor','离线编辑器'], install:['Set up extension','安装扩展'],desk:['Writing desk','写作台'],
+    open:['Open .txt','打开 .txt'], loading:['Reading text…','正在读取文件…'],
+    badFile:['Choose a UTF-8 .txt file up to 256 KiB.','请选择不超过 256 KiB 的 UTF-8 .txt 文件。'],
+    imported:['File loaded. The original stays unchanged.','文件已读入，原件保持不变。'],
+    clear:['New draft','新建草稿'],sample:['Load sample','载入示例'],save:['Export .txt','导出 .txt'],
+    example:['Sample draft','示例草稿'],own:['Your draft','我的草稿'],tools:['Keyboard controls','键盘操作'],
+    move:['Navigate','移动光标'],edit:['Edit','编辑文本'], piece:['Cut fragment','暂存片段'],
+    emptyPiece:['Cut a word or a line to keep it here.','向前剪词或剪至行末，片段会出现在这里。'],
+    privacy:['Local only. No draft is saved automatically.','仅在本机编辑，不会自动保存草稿。'],
+    remind:['Export before closing this window.','关闭窗口前请先导出。'],
+    point:['Line {n}  ·  Column {m}','第 {n} 行  ·  第 {m} 列'],
+    count:['{n} characters  /  {m} lines','{n} 字符  /  {m} 行'],
+    title:['Type or paste your text here…','在这里输入或粘贴文本…'],
+    intro:['Click an action or enable letter keys.','直接点击下方操作，或先启用命令键。'],
+    explain:['Use the letters below. Esc returns to typing.','按下方字母操作。Esc 返回打字。'],
+    on:['Enable command keys','启用命令键'],off:['Back to typing  ·  Esc','返回打字  ·  Esc'],
+    typingHint:['Click the page to type.','点击稿纸即可打字。'],
+    nothing:['Enter text before exporting.','请先输入要导出的文本。'],
+    saved:['Download requested. Check your downloads.','已请求下载，请查看下载记录。'],
+    failed:['Download failed. Select and copy the text instead.','下载失败。请全选并手动复制文本。'],
+    replaceTitle:['Replace this draft?','要替换当前草稿吗？'],
+    warning:['This clears the text, cut fragment and undo history. Cancel to export a copy first.','当前文本、暂存片段与撤销记录都会被清除。可以取消并先导出副本。'],
+    replace:['Replace draft','替换草稿'], cancel:['Cancel','取消'], close:['Got it','知道了'],
+    step1:['Unzip LXChordPansy-Extension.zip. Keep the folder with manifest.json in place.','解压 LXChordPansy-Extension.zip，保留含 manifest.json 的文件夹。'],
+    step2:['Open chrome://extensions or edge://extensions. Enable Developer mode, click Load unpacked and select that folder.','打开 chrome://extensions 或 edge://extensions，开启开发者模式，选择“加载已解压的扩展程序”，选中该文件夹。'],
+    step3:['Click a plain text field on a regular web page. Open LXChordPansy from the toolbar and enable command keys. Press Esc to type, then Esc again to exit.','在普通网页点击文本框，从工具栏打开 LXChordPansy 并启用命令键。按 Esc 打字，再按 Esc 退出。'],
+    allow:['Only use non-sensitive text. The extension works in the selected field. This offline desk edits its own draft.','请只编辑非敏感文本。扩展作用于选中的网页输入框。离线写作台只编辑本页草稿。'],
+    loaded:['Sample loaded','示例已载入'], fresh:['New draft ready','已新建草稿'],
+    editing:['Editing locally','正在本机编辑'], newLine:['Line break','换行符']
+  };
+  const samples={
+    en:`Notes from the night train
+
+The last train leaves at 8:40.
+I take the window seat and open my notebook.
+Beyond the glass, the harbor lights drift east.
+
+Things to remember
+01   The soft click of the carriage door
+02   A paper cup, still warm at midnight
+03   The first blue hills before dawn`,
+    'zh-CN':`夜行列车手记
+
+末班车在八点四十分开出。
+我坐在靠窗的位置，翻开随身的笔记本。
+玻璃窗外，港口的灯火缓缓向东移去。
+
+想要记下的细节
+01   车厢门轻轻合上的咔哒声
+02   午夜依然温热的纸杯
+03   黎明前，远处刚显出轮廓的青山`
+  };
+  const shapes={
+    folder:'M3 6h7l2 2h9v12H3zM3 11h18',
+    window:'M3 4h18v16H3zM3 9h18M8 9v11',
+    new:'M5 3h10l4 4v14H5zM12 10v7M8.5 13.5h7',
+    book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+    down:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    sheet:'M5 3h14v18H5zM9 8h6M9 12h6M9 16h3',
+    keyboard:'M2 5h20v14H2zM6 9h.6m3 0h.6m3 0h.6m3 0h.6M6 12h.6m3 0h.6m3 0h.6m3 0h.6M8 15h8',
+    undo:'M4 5v6h6M4 11a8 8 0 1 1 2 8',
+    restore:'M4 6h10a6 6 0 0 1 0 12H5m5-5-5 5 5 5',
+    cut:'M9 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 8l13 12M8 16 21 4',
+    lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3'
+  };
+  function icon(el,id){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    for(const [k,v] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',
+      'stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'})) svg.setAttribute(k,v);
+    path.setAttribute('d',shapes[id]);svg.append(path);el.prepend(svg);
+  }
+  const pref='LXChordPansy.language';
+  let lang='en', temp=false;
+  try{if(localStorage.getItem(pref)==='zh-CN')lang='zh-CN'}catch{temp=true}
+  let armed=false;
+  let t=lxWords(lang,strings),sample='', example=true, state={}, change, currentRow, cache, lineData, count;
+  const session=lxChord.attach(field,()=>true,s=>{
+    state=s;
+    if(s.last) example=false;
+    render();
+  },new AbortController().signal);
+  const fill=(text,n,m)=>text.replace('{n}',n).replace('{m}',m);
+  function layout(){
+    const v=field.value, ruler=$('ruling');
+    const pos=field.selectionDirection==='backward'?field.selectionStart:field.selectionEnd;
+    if(v!==cache){
+      cache=v;
+      lineData=v.split('\n');
+      count=lxChord.count(v);
+      const rows=document.createDocumentFragment();
+      // Very large files keep a status readout without thousands of mirror nodes.
+      if(lineData.length<=2000 && v.length<=160000){
+        lineData.forEach((text,i)=>{
+          const line=document.createElement('div');
+          line.textContent=text || '\u200b';
+          line.dataset.num=String(i+1).padStart(2,'0');
+          rows.append(line);
+        });
+      }
+      ruler.replaceChildren(rows);
+    }
+    ruler.style.width=field.clientWidth+'px';
+    ruler.style.transform='translateY('+(-field.scrollTop)+'px)';
+    const lead=v.slice(0,pos);
+    const row=lead.split('\n').length;
+    const col=lxChord.count(lead.slice(lead.lastIndexOf('\n')+1))+1;
+    currentRow?.classList.remove('current');
+    currentRow=ruler.children[row-1];
+    currentRow?.classList.add('current');
+    const cursor=$('caret');
+    cursor.hidden=!currentRow || field.selectionStart!==field.selectionEnd || document.activeElement===field;
+    if(!cursor.hidden){
+      const range=document.createRange();
+      range.setStart(currentRow.firstChild,lead.length-lead.lastIndexOf('\n')-1);
+      range.collapse(true);
+      const rect=range.getBoundingClientRect(), area=field.getBoundingClientRect();
+      cursor.style.left=(rect.left-area.left)+'px';
+      cursor.style.top=(rect.top-area.top+(rect.height-22)/2)+'px';
+    }
+    $('point').textContent=fill(t.point,row,col);
+    $('size').textContent=fill(t.count,count,lineData.length);
+    for(const b of document.querySelectorAll('[data-op=k],[data-op=w]'))
+      b.firstChild.textContent=field.selectionStart===field.selectionEnd?t[b.dataset.op]:t.selected;
+  }
+  function setMode(){
+    const active=armed;
+    $('commands').textContent=active?t.off:t.on;
+    $('commands').setAttribute('aria-pressed',String(active));
+    $('hint').textContent=active?t.explain:t.intro;
+  }
+  function render(){
+    $('document').textContent=example?t.example:t.own;
+    icon($('document'),'sheet');
+    const clip=state.hasClip?state.clip:'';
+    $('snippet').classList.toggle('blank',!clip);
+    $('snippet').textContent=clip?clip.replaceAll('\n',' ↵ '):t.emptyPiece;
+    $('last').textContent=state.last?t.last+' · '+t[state.last]:t.empty;
+    icon($('last'),'undo');
+    $('collapse').textContent=$('rack').hidden?t.expand:t.collapse;
+    $('collapse').setAttribute('aria-expanded',String(!$('rack').hidden));
+    $('notice').textContent=t[state.message==='u'?'done':state.message==='typing'?'editing':state.message]||t.typingHint;
+    setMode();layout();
+  }
+  function translate(){
+    document.documentElement.lang=lang;
+    t=lxWords(lang,strings);
+    document.title='LXChordPansy · '+t.desk;
+    for(const el of document.querySelectorAll('[data-t]')) el.textContent=t[el.dataset.t];
+    for(const el of document.querySelectorAll('[data-icon]')){
+      if(el.id==='document'||el.id==='last'||el.querySelector('svg'))continue;
+      icon(el,el.dataset.icon);
+    }
+    for(const k of ['en','zh']) $(k).setAttribute('aria-pressed',String(lang.startsWith(k)));
+    field.placeholder=t.title;
+    render();
+    if(temp)$('notice').textContent=t.unavailable;
+  }
+  function load(asExample, imported){
+    session.reset();
+    example=asExample;
+    sample=asExample?samples[lang]:'';
+    field.value=imported??sample;
+    const at=sample.indexOf('\n\n')+1;
+    field.setSelectionRange(at?at+1:0,at?at+1:0);
+    field.scrollTop=0;
+    state={message:imported!==undefined?'imported':asExample?'loaded':'fresh'};
+    render();
+  }
+  function replace(asExample, imported){
+    if((field.value && (!example || field.value!==sample)) || state.hasClip || state.last){
+      change=[asExample,imported];
+      $('confirm').showModal();
+    }else load(asExample,imported);
+  }
+  for(const k of 'aebfkwyu'){
+    const btn=document.createElement('button');
+    const label=document.createElement('span');
+    label.dataset.t=k;
+    btn.dataset.op=k;
+    const key=document.createElement('kbd');
+    key.textContent=k.toUpperCase();
+    btn.append(label,key);
+    btn.onclick=()=>session.act(k);
+    $('aebf'.includes(k)?'moves':'edits').append(btn);
+  }
+  for(const k of ['en','zh']) $(k).onclick=()=>{
+    lang=k==='zh'?'zh-CN':'en';
+    try{localStorage.setItem(pref,lang)}catch{temp=true}
+    translate();
+  };
+  window.addEventListener('storage',e=>{
+    if(e.key===pref){lang=e.newValue==='zh-CN'?'zh-CN':'en';translate()}
+  });
+  $('guide').onclick=()=>$('instructions').showModal();
+  $('close').onclick=()=>$('instructions').close();
+  $('sample').onclick=()=>replace(true);
+  $('clear').onclick=()=>replace(false);
+  $('open').onclick=()=>$('file').click();
+  $('file').onchange=async()=>{
+    const file=$('file').files[0];
+    if(!file)return;
+    $('file').value='';
+    $('open').disabled=true;
+    state.message='loading';render();
+    try{
+      if(file.size>262144 || !/\.txt$/i.test(file.name))throw Error();
+      const source=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+      if(source.includes('\0'))throw Error();
+      state.message='ready';render();
+      replace(false,source);
+    }catch{state.message='badFile';render()}
+    finally{$('open').disabled=false}
+  };
+  $('cancel').onclick=()=>$('confirm').close();
+  $('confirm').onclose=()=>{change=undefined};
+  $('replace').onclick=()=>{load(...change);$('confirm').close()};
+  $('bring').onclick=()=>session.act('y');
+  $('collapse').onclick=()=>{
+    $('rack').hidden=!$('rack').hidden;
+    document.querySelector('.layout').classList.toggle('fold',$('rack').hidden);
+    render();
+  };
+  const cmd=$('commands');
+  cmd.onmousedown=e=>e.preventDefault();
+  cmd.onclick=()=>{
+    if(armed) field.focus();
+    else{armed=true;cmd.focus();setMode();layout()}
+  };
+  cmd.onblur=()=>{armed=false;setMode()};
+  cmd.onkeydown=e=>{if(armed) lxChord.commands(e,session.act,()=>field.focus())};
+  field.addEventListener('blur',layout);
+  field.addEventListener('focus',layout);
+  field.addEventListener('selectionchange',layout);
+  field.addEventListener('scroll',layout);
+  new ResizeObserver(layout).observe(field);
+  $('save').onclick=()=>{
+    if(!field.value){state.message='nothing';render();return}
+    try{
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([field.value],{type:'text/plain;charset=utf-8'}));
+      link.download='LXChordPansy.txt';
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),15000);
+      state.message='saved';
+    }catch{state.message='failed'}
+    render();
+  };
+  load(true);state.message='typingHint';translate();
+})();
+</script>
+</body></html>

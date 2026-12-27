@@ -1,0 +1,774 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXModelStarwort</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0iIzA3M2YzYyIvPgogIDxwYXRoIGQ9Ik0zMSA2UTM0IDIzIDQyIDIzTDU0IDE4UTQxIDMyIDU0IDQ1TDQxIDQxUTM0IDQxIDMxIDU4UTI4IDQxIDIxIDQxTDkgNDZRMjIgMzIgOSAxOEwyMSAyM1EyOCAyMyAzMSA2IiBmaWxsPSIjYmNmMTkwIi8+CiAgPHBhdGggZD0iTTMxIDE5IDM2IDMyIDMxIDQ1IDI2IDMyWiIgZmlsbD0iIzA3M2YzYyIvPgogIDxjaXJjbGUgY3g9IjUxIiBjeT0iMTIiIHI9IjQiIGZpbGw9IiNmZmJmNzQiLz4KPC9zdmc+">
+<style>* { box-sizing:border-box }
+:root {
+  --ink:#183c37; --muted:#526962; --line:#d7e0d7; --green:#126651;
+  --paper:#fffef8; --bg:#f3f4eb; --sea:#083e3a; --lime:#c9f798; --mint:#65dccc;
+  --sand:#ffca82; --red:#aa3925;
+  font:15px/1.4 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color:var(--ink); background:var(--bg); font-variant-numeric:tabular-nums;
+  scrollbar-color:#8ca8a1 var(--bg); caret-color:var(--green)
+}
+::selection { background:#bee7be; color:#11382e }
+body,h1,h2,h3,p { margin:0 }
+[hidden] { display:none!important }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+button,input,select { font:inherit; color:inherit; min-width:0 }
+button,summary,select,input[type=range] { cursor:pointer }
+button {
+  display:inline-flex; align-items:center; gap:7px; justify-content:center; min-height:38px;
+  padding:7px 14px; background:var(--paper); border:1px solid #b5c7bf;
+  border-radius:8px; font-weight:600; font-size:14px
+}
+button:disabled { cursor:default; opacity:.55 }
+button:hover:not(:disabled),summary:hover { background:#e8f1e4 }
+button.primary { color:white; border-color:var(--green); background:var(--green) }
+button.primary:hover:not(:disabled) { background:#084a3e }
+button.plain { border-color:transparent; background:transparent; padding-inline:9px }
+:focus-visible { outline:3px solid #117486; outline-offset:3px }
+svg:not([xmlns]) { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linejoin:round; stroke-linecap:round; flex:none }
+.wrap { width:min(1340px,93%); margin:auto }
+header { background:var(--paper); border-bottom:1px solid var(--line) }
+.top,.row,.tools,.topactions,.brand,.buttons,.languages,#offline,h2,h3 { display:flex; align-items:center; gap:10px }
+.top,.row,.tools { justify-content:space-between }
+.top { min-height:70px }
+.brand { font-size:20px; font-weight:700; letter-spacing:-.035em }
+.brand svg { width:37px; height:37px }
+.topactions { gap:20px }
+#offline { font-size:14px; gap:5px; color:var(--muted) }
+.languages { padding:3px; gap:0; background:#edf0e7; border-radius:9px }
+.languages button { border:0; background:transparent; min-height:31px; padding:5px 12px; font-size:13px; border-radius:6px }
+.languages [aria-pressed=true] { background:#fff; box-shadow:0 1px 4px #253c3426; color:var(--green) }
+.tools { padding:23px 0 20px; flex-wrap:wrap }
+h1 { font-size:30px; letter-spacing:-.035em; line-height:1.25 }
+h2 { font-size:19px; letter-spacing:-.015em; font-weight:650 }
+h3 { font-size:15px; gap:7px; margin:0 0 11px; padding-top:16px; border-top:1px solid var(--line) }
+h3 svg,h2 svg { color:var(--green) }
+.buttons { gap:8px; flex-wrap:wrap }
+.workspace { display:grid; grid-template-columns:minmax(0,2fr) minmax(380px,1fr); gap:24px; align-items:start }
+.panel,.meter { background:var(--paper); border-radius:16px; border:1px solid var(--line) }
+.meter { overflow:hidden }
+#view { min-width:0 }
+#reading {
+  color:#f3ffed; background:var(--sea); padding:22px 30px 24px;
+  --pale:#bddbd2; overflow-wrap:anywhere
+}
+.titleline strong { font-size:19px; letter-spacing:-.01em }
+.titleline small { color:var(--pale); font-size:13px; font-weight:500; margin-left:9px }
+.badge {
+  width:fit-content; display:inline-flex; gap:5px; align-items:center; padding:5px 10px; border-radius:20px;
+  font-size:13px; font-weight:600; color:#135c41; background:#def3da; white-space:nowrap
+}
+.badge svg { width:15px; height:15px; stroke-width:2.4 }
+.badge.uncertain,.badge.edge { color:#804805; background:#ffebbc }
+.badge.over { color:#9a311c; background:#ffe2d6 }
+#reading .badge.within { background:var(--lime); color:#164333 }
+.metrics { display:grid; grid-template-columns:1fr 1fr; margin:20px 0 24px; align-items:stretch }
+.metrics>div { padding-right:16px; min-width:0 }
+.metrics>div+div { border-left:1px solid #396661; padding:0 0 0 32px }
+.metrics span,.capacity,.legend span { color:var(--pale); font-weight:500; font-size:14px }
+.metrics .band { font-size:13px }
+.big { font-size:clamp(32px,3.3vw,48px); line-height:1.15; font-weight:600; letter-spacing:-.035em; color:var(--lime); padding:2px 0 5px }
+.big small { font-size:.48em; letter-spacing:0; font-weight:500 }
+.maximum .big { color:white }
+.lost { color:#ffb69e }
+.capacity { margin-bottom:10px; gap:4px; flex-wrap:wrap }
+.capacity b { margin-left:6px; color:white; font-weight:600 }
+.pool+.pool { margin-top:22px; padding-top:18px; border-top:1px solid #50736d }
+.bar { position:relative; display:flex; height:32px; overflow:hidden; border-radius:6px; background:#2f5c55 }
+.weight { background:var(--lime) }
+.cache { background:var(--mint) }
+.fixed { background:var(--sand) }
+.reserve { background:repeating-linear-gradient(125deg,#7ca29b 0 3px,#416f68 3px 6px) }
+.free { background:#2b5b55 }
+.bar i { box-shadow:inset -2px 0 var(--sea) }
+.bar .gap { position:absolute; right:0; bottom:0; height:35%; min-width:3px; border-top:1px solid #083e3a; border-left:2px solid white; background:repeating-linear-gradient(125deg,#ff9d7f 0 4px,#ca5b40 4px 8px) }
+.ticks {
+  position:relative; display:flex; justify-content:space-between; padding-top:11px;
+  color:var(--pale); font-size:12px; column-gap:4px
+}
+.ticks:before { content:""; position:absolute; inset:2px 0 auto; height:5px; background:repeating-linear-gradient(to right,#86afa7 0 1px,transparent 1px 1.5625%) }
+.ticks span { flex:1; text-align:center; min-width:0; overflow-wrap:anywhere }
+.ticks span:first-child,.ticks span:last-child { flex:.5; text-align:left }
+.ticks span:last-child { text-align:right }
+.legend { display:grid; grid-template-columns:repeat(5,1fr); gap:9px; margin-top:15px }
+.legend span { display:flex; align-items:center; gap:7px; font-size:13px }
+.legend i { width:10px; height:10px; border-radius:2px; flex:none }
+.left i { border:1px solid #b6d9d1 }
+.lost i { background:#ff997b }
+.legend b { display:block; font-size:18px; margin-top:3px; font-weight:600 }
+.legend small { font-size:14px; font-weight:400 }
+#adjust { display:grid; grid-template-columns:1fr 28%; padding:20px 30px 15px; gap:36px; align-items:center; font-weight:600 }
+.scope,.parallel,.field { min-width:0 }
+.scope .field { width:145px }
+.scope .control { height:34px }
+#range { width:100%; display:block; margin:9px 0 3px; appearance:none; background:transparent; height:20px }
+#range::-webkit-slider-runnable-track { height:6px; border-radius:4px; background:linear-gradient(to right,var(--green) var(--pos),#dce3d9 var(--pos)) }
+#range::-webkit-slider-thumb { appearance:none; width:18px; height:18px; border-radius:50%; background:var(--paper); border:4px solid var(--green); margin-top:-6px }
+.ends { font-size:12px; color:var(--muted); font-weight:500 }
+.step { margin-top:10px; display:flex; align-items:center; border:1px solid #9cb1a9; border-radius:8px; background:#fff }
+.step button { min-width:42px; padding:5px; border:0; background:transparent }
+.step input { width:100%; text-align:center; border:0; padding:6px; background:transparent }
+summary { display:flex; align-items:center; justify-content:center; gap:6px; padding:11px; border-top:1px solid var(--line); color:var(--green); font-size:14px; font-weight:600 }
+summary:focus-visible { outline-offset:-4px }
+details[open] summary svg:last-child { transform:rotate(180deg) }
+#equation { padding:2px 30px 20px; overflow-wrap:anywhere }
+#equation p,dialog p { margin-top:10px }
+.cases { margin-top:20px; padding-bottom:6px }
+.topcase { padding:14px 22px }
+#new { color:var(--green); min-height:33px; padding:6px 10px }
+.item {
+  display:grid; grid-template-columns:1.4fr 1fr .72fr 122px; width:100%; text-align:left; justify-items:start;
+  padding:10px 22px; border-radius:0; gap:15px; font-weight:400; border:0; border-top:1px solid var(--line)
+}
+.item[aria-pressed=true] { background:#e9f2df }
+.item:focus-visible { outline-offset:-4px }
+.ident { display:flex; align-items:center; gap:12px; min-width:0; overflow-wrap:anywhere }
+.ident b { font-size:15px; font-weight:600 }
+.ident small { display:block; font-size:12px; padding-top:2px; color:var(--muted) }
+.mark { width:15px; height:15px; border-radius:50%; border:1px solid #729386; flex:none }
+[aria-pressed=true] .mark { border:4px solid var(--green); background:white }
+.usage { width:100%; display:flex; align-items:center; gap:10px; color:var(--muted); font-size:13px; overflow-wrap:anywhere }
+.mini { flex:1; background:#d7e2d8; border-radius:5px; overflow:hidden }
+.mini i { display:block; height:7px; background:#338264 }
+.mini.uncertain i,.mini.edge i { background:#d69330 }
+.mini.over i { background:#cb6044 }
+.item>.badge,.balance { justify-self:end }
+.balance { text-align:right; overflow-wrap:anywhere; font-weight:600 }
+.red,#issue,.pending { color:var(--red) }
+.pending { grid-column:2/-1; justify-self:end }
+aside { min-width:0; padding:20px 23px 24px }
+aside .row { flex-wrap:wrap; gap:4px; margin-bottom:17px }
+aside .buttons { gap:2px }
+aside button.plain { min-height:32px; padding:4px 6px; color:var(--green); font-size:13px }
+#remove { color:var(--muted) }
+#remove:hover { color:var(--red); background:#ffe5dd }
+#inputs { display:grid; gap:15px }
+.grid { display:grid; gap:12px; align-items:end; min-width:0 }
+.g2 { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.g3 { grid-template-columns:repeat(3,minmax(0,1fr)) }
+#inputs>.grid:nth-child(2) { grid-template-columns:1.8fr 1fr }
+#inputs h3 { margin:3px 0 -5px }
+.field { display:grid; gap:6px; font-size:13px; font-weight:600; color:var(--muted) }
+.control,select {
+  display:flex; align-items:center; background:#fff; border:1px solid #a4b5ac; height:41px; border-radius:8px;
+  width:100%; font-weight:500; color:var(--ink); font-size:15px
+}
+.control input { background:transparent; width:100%; height:100%; border:none; padding:0 10px; border-radius:7px }
+.control small { padding-right:10px; color:var(--muted); font-size:12px; flex:none }
+select { padding:0 8px }
+input[aria-invalid=true] { outline:2px solid #be5b3b; outline-offset:-1px; background:#fff4ed }
+input[aria-invalid=true]:focus { outline:3px solid #a2381b; outline-offset:2px }
+.stress { border-top:1px solid var(--line); padding-top:15px; display:grid; grid-template-columns:1fr 1.55fr; gap:16px; align-items:center }
+.stress p,#inputs p,#issue,footer { font-size:13px; line-height:1.55 }
+#inputs p,footer { color:var(--muted) }
+#issue:empty,#notice:empty { display:none }
+#notice { margin-bottom:16px; padding:12px 18px; background:#e1ecdb; border-radius:8px }
+.empty { display:grid; justify-items:center; align-content:center; gap:12px; min-height:235px; text-align:center }
+.empty svg { width:36px; height:36px; color:var(--lime) }
+.empty p { max-width:46ch }
+footer { padding:18px 0 28px }
+dialog { border:0; border-radius:16px; color:var(--ink); padding:28px; background:var(--paper); max-width:min(580px,90vw); line-height:1.55; overflow-wrap:anywhere }
+dialog::backdrop { background:#062b2877 }
+dialog .buttons { justify-content:end; margin-top:22px }
+@media(min-width:1150px) {
+  aside { padding:22px 26px 26px }
+  #inputs { gap:18px }
+}
+@media(max-width:1149px) {
+  .wrap { width:95% }
+  .workspace { grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr); gap:16px }
+  .item { grid-template-columns:1.6fr .8fr 115px; gap:9px; padding-inline:16px }
+  .usage { display:none }
+  .grid { gap:8px }
+  aside { padding:16px }
+  #reading,#adjust { padding-inline:19px }
+  .legend b { font-size:16px }
+  .legend small { font-size:12px }
+  #adjust { gap:16px; grid-template-columns:1fr 31% }
+  .scope .field { width:117px }
+  .metrics>div+div { padding-left:18px }
+}
+@media(max-width:929px) {
+  .workspace { grid-template-columns:1fr }
+  .top,.tools { flex-wrap:wrap; gap:12px; padding-block:12px }
+  .topactions { gap:6px }
+  #offline { display:none }
+  .workspace>* { min-width:0 }
+}
+@media(max-width:650px) {
+  .legend { grid-template-columns:repeat(3,1fr) }
+  .metrics,#adjust { grid-template-columns:1fr; gap:12px }
+  .metrics>div+div { border:none; padding:0 }
+  .item { grid-template-columns:1fr 1fr }
+  .item>.titleline small { color:var(--pale); font-size:13px; font-weight:500; margin-left:9px }
+.badge { grid-column:2 }
+  .buttons { gap:3px }
+  .item .ident { grid-row:span 2 }
+  h1 { font-size:26px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  button { transition:background-color .12s }
+}
+@media(forced-colors:active) {
+  .bar i,.legend i,.mini i { border:1px solid CanvasText }
+  [aria-pressed=true] { outline:2px solid Highlight }
+}</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#073f3c"/>
+  <path d="M31 6Q34 23 42 23L54 18Q41 32 54 45L41 41Q34 41 31 58Q28 41 21 41L9 46Q22 32 9 18L21 23Q28 23 31 6" fill="#bcf190"/>
+  <path d="M31 19 36 32 31 45 26 32Z" fill="#073f3c"/>
+  <circle cx="51" cy="12" r="4" fill="#ffbf74"/>
+</svg> LXModelStarwort</div>
+<div class="topactions"><span id="offline"></span><button id="help" class="plain"></button>
+<div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div></div>
+</div></header>
+<main class="wrap">
+<div class="tools">
+<h1></h1>
+<div class="buttons"><button id="example" class="plain"></button><button id="import"></button><button id="export" class="primary"></button></div>
+</div>
+<input type="file" id="file" hidden accept="application/json,.json">
+<div role="status" id="notice"></div>
+<div class="workspace">
+<section id="view">
+<div class="meter">
+<div id="reading" aria-live="polite" aria-atomic="true"></div>
+<div id="adjust"></div>
+<details id="formula"><summary id="math"></summary><div id="equation"></div></details>
+</div>
+<section class="cases panel"><div class="row topcase"><h2 id="listTitle"></h2><button id="new"></button></div><div id="list"></div></section>
+</section>
+<aside class="panel">
+<div class="row"><h2 id="editTitle"></h2><div class="buttons"><button id="duplicate" class="plain"></button><button id="remove" class="plain"></button></div></div>
+<div id="inputs"></div>
+</aside>
+</div>
+<footer></footer>
+</main>
+<dialog aria-labelledby="dialogTitle"><h2 id="dialogTitle"></h2><div id="detail"></div><div class="buttons"><button id="cancel"></button><button id="confirm" class="primary"></button></div></dialog>
+<script>
+'use strict';
+const Starwort = (() => {
+  const MAX = 2147483647;
+  const units = {GiB:1073741824,GB:1000000000};
+  const num = (minimum,maximum,integer=false) => ({type:integer?'integer':'number',minimum,maximum});
+  const obj = properties => ({type:'object',properties,required:Object.keys(properties),additionalProperties:false});
+  const bytes = num(1,Number.MAX_SAFE_INTEGER,true);
+  const tokens = num(1,MAX,true);
+  const sessions = num(1,4096,true);
+  const amount = num(0,1000000);
+  const pool = {budget:num(1e-12,1000000),fixed:amount,reserve:amount};
+  const cpu = obj({...pool,weightPercent:num(0,100),cachePercent:num(0,100)});
+  const common = {
+    name:{type:'string',minLength:1,maxLength:64,pattern:'^(?!.*[\\u0000-\\u001f\\u007f])(?=.*\\S).+$'},
+    unit:{type:'string',enum:['GiB','GB']},...pool,
+    weights:{oneOf:[obj({bytes}),obj({size:num(1e-12,1000000)}),
+      obj({parameters:bytes,bits:num(0.01,128)})]},
+    cache:{oneOf:[obj({bytesPerToken:num(1e-12,Number.MAX_SAFE_INTEGER)}),
+      obj({measuredBytes:bytes,tokens,sessions})]},
+    context:tokens,sessions,uncertainty:num(0,99)
+  };
+  function schema(lang) {
+    const zh = lang==='zh-CN';
+    const item = {oneOf:[
+      obj({...common,mode:{type:'string',enum:['cpu','gpu','unified']}}),
+      obj({...common,mode:{type:'string',enum:['split']},cpu})
+    ],description:zh ?
+      'budget 为可用空间，fixed 为固定开销，reserve 为安全预留，三者和 size 均使用 unit。split 主池为 GPU，cpu 中分别给出权重和缓存百分比，其余归 GPU。uncertainty 是权重与缓存的上下浮动百分比。context 为每路词元数。parameters 填实际个数，bits 为有效位宽。measuredBytes 是全部实测会话的缓存总字节。' :
+      'budget is free capacity, fixed is overhead, reserve is protected. These and size use unit. In split mode the main pool is GPU. Set CPU shares (%) of weights and cache separately, remainder on GPU. uncertainty is ± percent of weights and cache. context is tokens per session. parameters is a count, bits is effective bits per parameter. measuredBytes is total cache bytes across the measured sessions.'};
+    return obj({cases:{type:'array',items:item,minItems:1,maxItems:32}});
+  }
+
+  // Validate only known schema branches, never traverse arbitrary properties.
+  function check(v,s,path,zh) {
+    const fail = (en,cn) => {throw new RangeError(path+' — '+(zh?cn:en))};
+    if (s.oneOf) {
+      const option=s.oneOf.find(branch=>matchesShape(v,branch) &&
+        (!branch.properties.mode || branch.properties.mode.enum.includes(v.mode)));
+      if(!option) fail('Check the mode and required fields. Use one input method only.',
+        '请检查模式和必填项，每项仅选一种输入方式。');
+      return check(v,option,path,zh);
+    }
+    if(s.type==='object') {
+      if(!matchesShape(v,s)) fail('Check required fields and remove extras.','请补全必填项，移除多余字段。');
+      for(const key of s.required) check(v[key],s.properties[key],path+'.'+key,zh);
+    } else if(s.type==='array') {
+      if(!Array.isArray(v)||v.length<s.minItems||v.length>s.maxItems) fail('Use 1–32 cases.','需要 1 至 32 个方案。');
+      for(let i=0;i<v.length;i++) check(v[i],s.items,path+'['+i+']',zh);
+    } else if(s.type==='string') {
+      if(typeof v!=='string'||(s.enum?!s.enum.includes(v):
+        !v.trim()||[...v].length>s.maxLength||/[\u0000-\u001f\u007f\u2028\u2029]/.test(v)))
+        fail(s.enum?s.enum.join(' / '):'Enter a single-line name (1–64 characters).',
+          s.enum?s.enum.join(' / '):'请输入单行名称（1 至 64 个字符）。');
+    } else if(!Number.isFinite(v)||v<s.minimum||v>s.maximum||
+       (s.type==='integer'&&!Number.isSafeInteger(v))) {
+      const limits=s.minimum+' – '+s.maximum;
+      fail((s.type==='integer'?'Integer ':'Number ')+limits,(s.type==='integer'?'整数 ':'数值 ')+limits);
+    }
+  }
+  function matchesShape(v,s) {
+    return v!==null && typeof v==='object' && !Array.isArray(v) &&
+      Object.keys(v).length===s.required.length && s.required.every(k=>Object.hasOwn(v,k));
+  }
+
+  // Exact rational arithmetic on the decimal representation of accepted JS numbers.
+  // The only downward rounding is the final per-session token limit.
+  function q(value) {
+    const [m,e='0']=String(value).split('e');
+    const places=(m.split('.')[1]||'').length-Number(e);
+    return [BigInt(m.replace('.',''))*10n**BigInt(Math.max(0,-places)),
+      10n**BigInt(Math.max(0,places))];
+  }
+  const add=([a,b],[c,d])=>[a*d+c*b,b*d];
+  const sub=([a,b],[c,d])=>[a*d-c*b,b*d];
+  const mul=([a,b],[c,d])=>[a*c,b*d];
+  const div=([a,b],[c,d])=>[a*d,b*c];
+  function number([n,d]) {
+    // Handle long decimal denominators without overflowing the intermediate Number.
+    const a=String(n<0n?-n:n), b=String(d);
+    if(a.length<300 && b.length<300) return Number(n)/Number(d);
+    return (n<0n?-1:1)*Number(a.slice(0,16))/Number(b.slice(0,16))*
+      10**(Math.max(0,a.length-16)-Math.max(0,b.length-16));
+  }
+  function limit(room,rate) {
+    if(room[0]<0n) return 0;
+    if(rate[0]===0n) return MAX;
+    const [n,d]=div(room,rate);
+    return Number(n/d>BigInt(MAX)?BigInt(MAX):n/d);
+  }
+  function evaluate(c) {
+    const w=c.weights,k=c.cache,unit=q(units[c.unit]);
+    const weights=w.bytes!==undefined?q(w.bytes):w.size!==undefined?mul(q(w.size),unit):
+      div(mul(q(w.parameters),q(w.bits)),q(8));
+    const cache=k.bytesPerToken!==undefined?q(k.bytesPerToken):
+      div(q(k.measuredBytes),mul(q(k.tokens),q(k.sessions)));
+    const rate=mul(cache,q(c.sessions)), delta=div(q(c.uncertainty),q(100));
+    function calculate(pool,p,ws,ks) {
+      const budget=mul(q(p.budget),unit), fixed=mul(q(p.fixed),unit), reserve=mul(q(p.reserve),unit);
+      function at(scale) {
+        const weight=mul(mul(weights,ws),scale), perToken=mul(mul(rate,ks),scale);
+        const kv=mul(perToken,q(c.context)),used=add(add(weight,kv),fixed),planned=add(used,reserve);
+        const remaining=number(sub(budget,planned));
+        const room=sub(sub(sub(budget,reserve),fixed),weight);
+        return {weightBytes:number(weight),cacheBytes:number(kv),usedBytes:number(used),
+          plannedBytes:number(planned),remainingBytes:remaining,shortfallBytes:Math.max(0,-remaining),
+          maxContext:limit(room,perToken)};
+      }
+      return {pool,budgetBytes:number(budget),fixedBytes:number(fixed),reserveBytes:number(reserve),
+        nominal:at(q(1)),low:at(sub(q(1),delta)),high:at(add(q(1),delta))};
+    }
+    const pools=[];
+    if(c.mode==='split') {
+      const ws=div(q(c.cpu.weightPercent),q(100)),ks=div(q(c.cpu.cachePercent),q(100));
+      pools.push(calculate('gpu',c,sub(q(1),ws),sub(q(1),ks)),calculate('cpu',c.cpu,ws,ks));
+    } else pools.push(calculate(c.mode,c,q(1),q(1)));
+    const min=(level,key)=>Math.min(...pools.map(p=>p[level][key]));
+    const remainingBytes=min('nominal','remainingBytes');
+    const remainingLowBytes=min('high','remainingBytes'), remainingHighBytes=min('low','remainingBytes');
+    const status=remainingHighBytes<0?'over':remainingLowBytes<0?'uncertain':
+      remainingBytes===0?'edge':'within';
+    return {name:c.name,mode:c.mode,unit:c.unit,context:c.context,sessions:c.sessions,
+      weightBytes:number(weights),bytesPerToken:number(cache),pools,
+      limitingPool:pools.find(p=>p.nominal.remainingBytes===remainingBytes).pool,
+      status,remainingBytes,remainingLowBytes,remainingHighBytes,
+      maxContext:min('nominal','maxContext'),maxContextLow:min('high','maxContext'),
+      maxContextHigh:min('low','maxContext')};
+  }
+  function compare(input,lang='en') {
+    check(input,schema(lang),'input',lang==='zh-CN');
+    return {results:input.cases.map(evaluate),assumptions:lang==='zh-CN'?[
+      '权重只计一次。每路缓存随上下文线性增长，各路等长，不共享缓存。1 GiB = 1073741824 B，1 GB = 1000000000 B。',
+      '浮动比例同时作用于权重和缓存。固定开销与预留不变。余量取各池最小值，最大上下文按每路向下取整，上限 2147483647。',
+      '仅为预算估算，不探测设备。未计入的峰值、分配策略和模型上限可能改变结果。'
+    ]:[
+      'Weights are shared once. Cache grows linearly across equal, independent sessions. 1 GiB = 1073741824 B and 1 GB = 1000000000 B.',
+      'Uncertainty scales weights and cache together. Fixed costs and reserve stay constant. Margins use the smallest pool balance. Per-session limits round down and cap at 2147483647.',
+      'Budget estimate only. No device probing. Unspecified peaks, allocation policies and model limits can change outcomes.'
+    ]};
+  }
+  return {compare,schema,units,MAX};
+})();
+if(typeof module!=='undefined') module.exports=Starwort;
+'use strict';
+(() => {
+  const $=id=>document.getElementById(id);
+  const key='LXModelStarwort.lang';
+  let lang='en';
+  try {if(localStorage.getItem(key)==='zh-CN') lang='zh-CN'} catch {}
+  const t=(en,cn)=>lang==='en'?en:cn;
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const paths={
+    lock:'M6 10h12v10H6z M8 10V7a4 4 0 0 1 8 0v3 M12 14v2',
+    help:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4 3c-1 .5-1 1-1 2 M12 17v.2',
+    add:'M12 5v14M5 12h14',minus:'M5 12h14',
+    copy:'M8 8h12v13H8z M4 16H3V3h12v1',
+    trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+    up:'M12 16V3M6 9l6-6 6 6M4 15v5h16v-5',
+    down:'M12 3v13M6 10l6 6 6-6M4 15v5h16v-5',
+    sample:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+    tune:'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h5m4 0h9M8 4h4v4H8zM14 10h4v4h-4zM8 16h4v4H8z',
+    formula:'M19 4H5l8 8-8 8h14',
+    chip:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3',
+    layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+    stack:'M3 4h18v6H3zM3 14h18v6H3zM7 7h1m-1 10h1',
+    within:'M4 12l5 5L20 6',edge:'M4 9h16M4 15h16',
+    uncertain:'M12 4v10M12 19v1',over:'M6 6l12 12M18 6 6 18',
+    arrow:'M7 10l5 5 5-5'
+  };
+  const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}"/></svg>`;
+  const label=(k,v)=>icon(k)+'<span>'+v+'</span>';
+  const modeNames=()=>({gpu:t('Dedicated GPU','独显'),cpu:t('CPU only','仅 CPU'),unified:t('Unified memory','统一内存'),split:t('GPU + CPU split','GPU 与 CPU 拆分')});
+  const poolName=k=>({gpu:t('GPU memory','显存'),cpu:t('CPU memory','系统内存'),unified:t('Unified memory','统一内存')})[k];
+  function blank() {
+    return {name:'',unit:'GiB',mode:'gpu',weightKind:'size',cacheKind:'rate',source:'manual'};
+  }
+  function unpack(c,source='import') {
+    const {weights:w,cache:k,cpu,...rest}=c;
+    return {...rest,source,weightKind:'bytes' in w?'bytes':'size' in w?'size':'params',
+      weightBytes:w.bytes,size:w.size,parameters:w.parameters,bits:w.bits,
+      cacheKind:'bytesPerToken' in k?'rate':'measured',bytesPerToken:k.bytesPerToken,
+      measuredBytes:k.measuredBytes,tokens:k.tokens,measuredSessions:k.sessions,
+      cpuBudget:cpu?.budget,cpuFixed:cpu?.fixed,cpuReserve:cpu?.reserve,
+      weightPercent:cpu?.weightPercent,cachePercent:cpu?.cachePercent};
+  }
+  function examples() {
+    const base={mode:'gpu',unit:'GiB',budget:16,fixed:1,reserve:1.5,
+      cache:{bytesPerToken:196608},context:8192,sessions:2,uncertainty:5};
+    return [
+      {...base,name:'Cedar 8B · Q6',weights:{size:6.25}},
+      {...base,name:'Willow 14B · Q6',weights:{parameters:14000000000,bits:6.5},uncertainty:8},
+      {...base,name:'Spruce 24B · Q5',weights:{bytes:16106127360},cache:{bytesPerToken:262144}}
+    ].map(c=>unpack(c,'example'));
+  }
+  let drafts=examples(), index=0,dirty=false,busy=false;
+  const d=()=>drafts[index];
+  const read=v=>typeof v==='number'?v:/^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(v??'')?Number(v):NaN;
+  function pack(c) {
+    const n=k=>read(c[k]);
+    const p={name:c.name,unit:c.unit,mode:c.mode,budget:n('budget'),fixed:n('fixed'),reserve:n('reserve'),
+      context:n('context'),sessions:n('sessions'),uncertainty:n('uncertainty'),
+      weights:c.weightKind==='params'?{parameters:n('parameters'),bits:n('bits')}:
+        c.weightKind==='bytes'?{bytes:n('weightBytes')}:{size:n('size')},
+      cache:c.cacheKind==='rate'?{bytesPerToken:n('bytesPerToken')}:
+        {measuredBytes:n('measuredBytes'),tokens:n('tokens'),sessions:n('measuredSessions')}};
+    if(c.mode==='split') p.cpu={budget:n('cpuBudget'),fixed:n('cpuFixed'),reserve:n('cpuReserve'),
+      weightPercent:n('weightPercent'),cachePercent:n('cachePercent')};
+    return p;
+  }
+  const format=n=>n.toLocaleString('en-US',{maximumFractionDigits:3});
+  function amount(n,unit) {
+    const v=Math.abs(n)/Starwort.units[unit];
+    return v>0&&v<0.01?'<0.01':v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  }
+  const signed=(n,u)=>(n<0?'−':n>0?'+':'')+esc(amount(n,u));
+  const status=k=>`<span class="badge ${k}">${icon(k)}${({
+    within:t('Within budget','预算内'),over:t('Over budget','超出预算'),
+    uncertain:t('At risk','可能超限'),edge:t('At limit','恰好用尽')})[k]}</span>`;
+  const fields=()=>({
+    name:t('Scenario name','方案名称'),mode:t('Memory type','内存类型'),unit:t('Unit','单位'),
+    budget:t('Available','可用空间'),fixed:t('Fixed cost','固定开销'),reserve:t('Reserve','安全预留'),
+    context:t('Context per session','每路上下文'),sessions:t('Parallel sessions','并发路数'),
+    weightKind:t('Model weights','模型权重'),size:t('Weight size','权重大小'),weightBytes:t('Weight bytes','权重字节数'),
+    parameters:t('Parameters','参数总数'),bits:t('Effective bits','有效位宽'),
+    cacheKind:t('KV cache','KV 缓存'),bytesPerToken:t('Bytes per token','每词元字节数'),
+    measuredBytes:t('Cache bytes','缓存总字节'),tokens:t('Tokens / session','每路词元数'),
+    measuredSessions:t('Sessions','实测路数'),uncertainty:t('Uncertainty','浮动比例'),
+    cpuBudget:t('Available','可用空间'),cpuFixed:t('Fixed cost','固定开销'),cpuReserve:t('Reserve','安全预留'),
+    weightPercent:t('Weights on CPU','CPU 权重占比'),cachePercent:t('Cache on CPU','CPU 缓存占比')
+  });
+  function field(k,suffix='',hidden=false){
+    return `<label class="field"><span${hidden?' class="sr"':''}>${fields()[k]}</span><span class="control">
+      <input id="${k}" data-key="${k}" value="${esc(d()[k]??'')}" autocomplete="off" ${k==='name'?'maxlength="128"':'inputmode="decimal" maxlength="28"'}>${suffix?`<small>${suffix}</small>`:''}</span></label>`;
+  }
+  function select(k,options,hidden=false){
+    return `<label class="field"><span${hidden?' class="sr"':''}>${fields()[k]}</span>
+      <select id="${k}" data-key="${k}">${Object.entries(options).map(([v,name])=>
+        `<option value="${v}" ${d()[k]===v?'selected':''}>${name}</option>`).join('')}</select></label>`;
+  }
+  const grid=(...items)=>`<div class="grid g${items.length}">${items.join('')}</div>`;
+  const caption=(k,title)=>`<h3>${label(k,title)}</h3>`;
+  function editor(){
+    const c=d(), split=c.mode==='split';
+    const w=select('weightKind',{size:t('Known size','已知大小'),bytes:t('Exact bytes','实际字节'),params:t('Parameters × bits','参数量 × 位宽')},true);
+    const k=select('cacheKind',{rate:t('Per token','按词元'),measured:t('Measured total','实测总量')},true);
+    $('inputs').innerHTML=field('name')+
+      grid(select('mode',modeNames()),select('unit',{GiB:'GiB',GB:'GB'}))+
+      caption('chip',(split?poolName('gpu'):poolName(c.mode))+' · '+c.unit)+
+      grid(field('budget'),field('fixed'),field('reserve'))+
+      (split?caption('chip',poolName('cpu')+' · '+c.unit)+
+        grid(field('cpuBudget'),field('cpuFixed'),field('cpuReserve'))+
+        grid(field('weightPercent','%'),field('cachePercent','%'))+
+        `<p>${t('Remaining shares go to the GPU.','剩余比例分配给 GPU。')}</p>`:'')+
+      caption('layers',fields().weightKind)+
+      (c.weightKind==='params'?w+grid(field('parameters'),field('bits')):
+       grid(w,c.weightKind==='bytes'?field('weightBytes','B',true):field('size',c.unit,true)))+
+      caption('stack',fields().cacheKind)+
+      (c.cacheKind==='rate'?grid(k,field('bytesPerToken',t('B/token','B/词元'),true)):
+        k+field('measuredBytes','B')+grid(field('tokens'),field('measuredSessions')))+
+      `<div class="stress">${field('uncertainty','± %')}<p>${t('Vary weights and cache together. Use 0 for a fixed estimate.','权重与缓存同步浮动。填 0 可按固定值试算。')}</p></div>
+       <div id="issue" role="status"></div>`;
+    $('adjust').innerHTML=`<div class="scope">
+      <div class="row"><label for="range">${fields().context}</label>${field('context',t('tokens','词元'),true)}</div>
+      <input type="range" id="range" min="1" max="32768" step="1">
+      <div class="row ends" aria-hidden="true"><span>1</span><span id="end"></span></div></div>
+      <div class="parallel"><label for="sessions">${fields().sessions}</label>
+      <div class="step"><button id="less" aria-label="${t('One fewer session','减少一路')}">${icon('minus')}</button>
+      <input data-key="sessions" id="sessions" value="${esc(c.sessions??'')}" maxlength="10" inputmode="numeric" autocomplete="off">
+      <button id="more" aria-label="${t('One more session','增加一路')}">${icon('add')}</button></div></div>`;
+    $('range').oninput=e=>{$('context').value=e.target.value; edit($('context'),true)};
+    for(const [id,inc] of [['less',-1],['more',1]]) $(id).onclick=()=>{
+      const n=read(c.sessions);
+      $('sessions').value=Number.isInteger(n)?Math.min(4096,Math.max(1,n+inc)):1;
+      edit($('sessions'));
+    };
+  }
+  function meter(p,u) {
+    const a=p.nominal,cap=p.budgetBytes,span=Math.max(cap,a.plannedBytes);
+    const segments=[
+      ['weight',t('Weights','权重'),a.weightBytes],
+      ['cache',t('KV cache','KV 缓存'),a.cacheBytes],
+      ['fixed',t('Fixed','固定开销'),p.fixedBytes],
+      ['reserve',t('Reserve','安全预留'),p.reserveBytes],
+      ['free',t('Free','空余'),Math.max(0,a.remainingBytes)]
+    ];
+    const blocks=segments.map(([k,title,n])=>`<i class="${k}" style="width:${100*n/span}%" title="${title} · ${format(n)} B"></i>`).join('');
+    const gap=a.remainingBytes<0;
+    const legend=segments.slice(0,4).map(([k,title,n])=>`<div><span><i class="${k}"></i>${title}</span><b>${esc(amount(n,u))} <small>${u}</small></b></div>`).join('');
+    const marks=Array.from({length:5},(_,i)=>`<span>${format(span/Starwort.units[u]*i/4)}</span>`).join('');
+    return `<div class="pool">
+      <div class="row capacity"><span>${poolName(p.pool)}</span><span>${t('Planned','计划占用')} <b>${esc(amount(a.plannedBytes,u))} / ${esc(amount(cap,u))} ${u}</b></span></div>
+      <div class="bar" aria-hidden="true">${blocks}${gap?`<i class="gap" style="width:${100*a.shortfallBytes/span}%"></i>`:''}</div>
+      <div class="ticks" aria-hidden="true">${marks}</div>
+      <div class="legend">${legend}<div class="${gap?'lost':'left'}"><span><i></i>${gap?t('Over by','超量'):t('Free','空余')}</span><b>${esc(amount(a.remainingBytes,u))} <small>${u}</small></b></div></div>
+    </div>`;
+  }
+  function equation(c,r) {
+    const w=c.weights,k=c.cache,u=c.unit;
+    const weight=w.parameters?`${format(w.parameters)} × ${w.bits} ÷ 8`:w.size?`${w.size} × ${format(Starwort.units[u])}`:format(w.bytes);
+    const rate=k.measuredBytes?`${format(k.measuredBytes)} ÷ (${format(k.tokens)} × ${k.sessions})`:k.bytesPerToken;
+    return `<p>${t('Weights','权重')} = ${weight} = ${format(r.weightBytes)} B</p>
+      <p>${t('KV cache','KV 缓存')} = (${rate}) × ${format(c.context)} × ${c.sessions} ≈ ${format(r.bytesPerToken*c.context*c.sessions)} B</p>`+
+      r.pools.map(p=>`<p>${poolName(p.pool)} · ${t('Available − weights − cache − fixed − reserve','可用 − 权重 − 缓存 − 固定 − 预留')}<br>${[p.budgetBytes,p.nominal.weightBytes,p.nominal.cacheBytes,p.fixedBytes,p.reserveBytes].map(v=>format(v/Starwort.units[u])).join(' − ')} ≈ ${format(p.nominal.remainingBytes/Starwort.units[u])} ${u}</p>`).join('')+
+      `<p>${t('Maximum per session = floor((available − weights − fixed − reserve) ÷ (cache bytes per token × sessions)). The tightest pool sets the limit.','每路上限 = 向下取整（（可用 − 权重 − 固定 − 预留）÷（每词元缓存 × 并发路数））。取所有内存池中最低上限。')}</p>
+        <p>±${c.uncertainty}% · ${t('Context limit range','上下文上限范围')} ${format(r.maxContextLow)} – ${format(r.maxContextHigh)} ${t('tokens','词元')}</p>`;
+  }
+  function reading(c,r) {
+    const u=c.unit,negative=r.remainingBytes<0;
+    return `<div class="row titleline"><strong>${esc(c.name)} <small>${d().source==='example'?t('Example','示例'):d().source==='edited'?t('Edited example','已改示例'):''}</small></strong>${status(r.status)}</div>
+      <div class="metrics"><div><span>${negative?t('Shortfall','缺口'):t('Headroom','剩余空间')}</span>
+        <div class="big ${negative?'lost':''}">${esc(amount(r.remainingBytes,u))} <small>${u}</small></div>
+        <span class="band">±${c.uncertainty}% · ${signed(r.remainingLowBytes,u)} … ${signed(r.remainingHighBytes,u)} ${u}</span></div>
+        <div class="maximum"><span>${t('Max context / session','每路最大上下文')}</span>
+        <div class="big">${format(r.maxContext)} <small>${t('tokens','词元')}</small></div>
+        <span class="band">${t('Conservative limit','保守上限')} · ${format(r.maxContextLow)}</span></div>
+      </div>${r.pools.map(p=>meter(p,u)).join('')}`;
+  }
+  function row(c,r,i) {
+    let usage='',text='',state='';
+    if(r) {
+      const p=r.pools.find(p=>p.pool===r.limitingPool);
+      const ratio=p.nominal.plannedBytes/p.budgetBytes;
+      usage=`<span class="usage"><span class="mini ${r.status}"><i style="width:${Math.min(100,ratio*100)}%"></i></span>
+        <span>${format(Math.round(ratio*100))}%</span></span>`;
+      text=signed(r.remainingBytes,c.unit)+' '+c.unit;
+      state=status(r.status);
+    }
+    const source=c.source==='example'?t('Example','示例'):c.source==='edited'?t('Edited example','已改示例'):
+      c.source==='import'?t('Imported','导入'):t('Manual','自填');
+    return `<button class="item" data-row="${i}" aria-pressed="${i===index}">
+      <span class="ident"><span class="mark"></span><span><b>${esc(c.name||t('New scenario','新方案'))}</b><small>${source} · ${modeNames()[c.mode]}${r?' · '+format(r.context)+' × '+r.sessions:''}</small></span></span>
+      ${r?usage+`<b class="balance ${r.remainingBytes<0?'red':''}">${text}</b>${state}`:`<span class="pending">${t('Check inputs','请检查输入')}</span>`}</button>`;
+  }
+  function refresh(){
+    const c=d();
+    const context=read(c.context);
+    const slider=$('range');
+    slider.max=c.rangeMax||(Number.isInteger(context)&&context>32768?Math.min(Starwort.MAX,2**Math.ceil(Math.log2(context))):32768);
+    slider.value=Number.isFinite(context)?context:1;
+    slider.style.setProperty('--pos',100*slider.value/slider.max+'%');
+    $('end').textContent=format(+slider.max);
+    $('less').disabled=read(c.sessions)===1;
+    $('more').disabled=read(c.sessions)===4096;
+    let problem='';
+    const results=drafts.map((item,i)=>{
+      try{return Starwort.compare({cases:[pack(item)]},lang).results[0]}
+      catch(e){if(i===index) problem=e.message;return null}
+    });
+    const r=results[index];
+    $('list').innerHTML=drafts.map((item,i)=>row(item,results[i],i)).join('');
+    $('export').disabled=results.includes(null)||busy;
+    $('duplicate').disabled=$('new').disabled=drafts.length>=32;
+    const path=problem.split(' — ')[0].replace(/^input\.cases\[0\]\.?/,'');
+    const id=({'weights.bytes':'weightBytes','cache.sessions':'measuredSessions','cpu.budget':'cpuBudget',
+      'cpu.fixed':'cpuFixed','cpu.reserve':'cpuReserve'})[path]||path.split('.').pop();
+    const invalid=Array.from(document.querySelectorAll('[data-key]')).filter(el=>{
+      const bad=el.id===id||!el.value.trim();
+      if(bad) el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');
+      return bad;
+    });
+    const empty=invalid.some(el=>!el.value.trim());
+    const feedback=empty?t('Fill every highlighted field. Enter 0 for no fixed cost, reserve or uncertainty.','请补全标记的项目。无固定开销、预留或浮动时填 0。'):
+      fields()[id]+' · '+problem.split(' — ').pop();
+    $('issue').textContent=r?(results.includes(null)?t('Complete the other scenarios before exporting.','请补全其余方案再导出。'):''):feedback;
+    $('reading').innerHTML=r?reading(c,r):
+      `<div class="empty">${icon('tune')}<h2>${t('Complete this scenario','补全当前方案')}</h2><p>${esc(feedback)}</p></div>`;
+    $('formula').hidden=!r;
+    $('equation').innerHTML=r?equation(pack(c),r):'';
+    $('remove').disabled=drafts.length===1&&!dirty&&c.source==='manual';
+  }
+  function render(){
+    document.documentElement.lang=lang;
+    const title=t('Memory planner','本地模型内存试算');
+    document.title='LXModelStarwort · '+title;
+    document.querySelector('h1').textContent=title;
+    $('offline').innerHTML=label('lock',t('Offline','离线'));
+    $('help').innerHTML=label('help',t('Guide','指南'));
+    for(const b of ['en','zh']) $(b).setAttribute('aria-pressed',String(lang.startsWith(b)));
+    $('example').innerHTML=label('sample',t('Load example','载入示例'));
+    $('import').innerHTML=label('up',t('Import','导入'));
+    $('export').innerHTML=label('down',t('Export JSON','导出 JSON'));
+    $('math').innerHTML=icon('formula')+t('Show calculations','查看算式')+icon('arrow');
+    $('listTitle').textContent=t('Scenarios','候选方案')+'  ('+drafts.length+')';
+    $('editTitle').innerHTML=label('tune',t('Scenario inputs','方案参数'));
+    $('new').innerHTML=label('add',t('New scenario','新建方案'));
+    $('duplicate').innerHTML=label('copy',t('Duplicate','复制方案'));
+    $('remove').innerHTML=icon('trash');
+    $('remove').title=t('Remove scenario','移除方案');
+    $('remove').setAttribute('aria-label',$('remove').title);
+    document.querySelector('footer').textContent=t(
+      'Estimates only. No hardware scan or model loading. Export your work before closing.',
+      '仅供估算。不会检测设备或加载模型。关闭前请导出方案。');
+    editor();refresh();
+  }
+  function edit(el,fromSlider=false) {
+    if(el.id==='context')d().rangeMax=fromSlider?Number($('range').max):0;
+    d()[el.dataset.key]=el.value;
+    if(d().source==='example') d().source='edited';
+    $('notice').textContent='';
+    dirty=true;
+    if(el.tagName==='SELECT') {const id=el.id;editor();$(id).focus({preventScroll:true})}
+    refresh();
+  }
+  document.addEventListener('input',e=>{if(e.target.dataset.key)edit(e.target)});
+  $('list').onclick=e=>{
+    const target=e.target.closest('[data-row]');
+    if(!target)return;
+    index=Number(target.dataset.row);render();
+    document.querySelector('[data-row="'+index+'"]').focus({preventScroll:true});
+  };
+  const dialog=document.querySelector('dialog');
+  function ask(title,body,action,yes){
+    $('dialogTitle').textContent=title;
+    $('detail').innerHTML=body;
+    $('cancel').hidden=!action;
+    $('cancel').textContent=t('Cancel','取消');
+    $('cancel').onclick=()=>dialog.close();
+    $('confirm').textContent=yes||t('Close','关闭');
+    $('confirm').onclick=()=>{dialog.close();if(action) action()};
+    dialog.showModal();
+  }
+  $('help').onclick=()=>ask(t('Plan a run','试算一次运行'),t(
+    '<p>Change context or parallel sessions to try the built-in examples. Use New scenario for your own values. Duplicate a scenario to compare a change.</p><p>Choose GiB (1,073,741,824 bytes) or GB (1,000,000,000 bytes). Changing units reinterprets the numbers. Enter currently available space, fixed runtime cost and a reserve to keep free. Use 0 only for costs you intend to exclude.</p><p>Choose a single pool or a split. For a split enter both budgets and the CPU percentages of weights and KV separately. The rest goes to the GPU. The displayed balance and comparison bar use the pool with the least space left.</p><p>Enter total weight size, exact bytes or full parameter count and effective bits. Use cache bytes per token, or a measured cache-only total across equal sessions. It scales linearly without sharing. Weights count once.</p><p>Uncertainty varies weights and cache together. The conservative token limit uses the highest cost. At risk means the range crosses the budget. Max context is per session, capped at 2,147,483,647. Model limits and allocation spikes still apply.</p><p>Export saves inputs, assumptions and results. Import reloads inputs only. Up to 32 scenarios. Only your language choice is remembered.</p>',
+    '<p>调整上下文或并发路数即可试用示例。点“新建方案”填写自己的数值，点“复制方案”可对照一项改动。</p><p>1 GiB 为 1,073,741,824 字节，1 GB 为 1,000,000,000 字节。切换单位会按新单位解读原数值。请填当前可用空间、运行时固定开销和安全预留。确定不计入的项目才填 0。</p><p>独显、仅 CPU 和统一内存都使用单个内存池。拆分时分别填写两个池的预算，以及 CPU 承担的权重和缓存百分比，余下归 GPU。主余量和比较条取剩余空间最少的池。</p><p>权重可填大小、实际字节或完整参数个数与有效位宽。缓存可填每词元字节，或填写等长并发时单独测得的缓存总量并换算。各路缓存按线性累加，权重只计一次。</p><p>权重与缓存同步浮动，保守上限按最高开销计算。“可能超限”表示浮动区间跨过预算。每路最多计算到 2,147,483,647 个词元。模型限制和分配峰值仍会影响实际运行。</p><p>导出文件包含输入、假设和结果。导入只取输入并重新计算。最多 32 个方案。仅记住语言偏好。</p>'));
+  for(const id of ['en','zh']) $(id).onclick=()=>{
+    lang=id==='en'?'en':'zh-CN';
+    $('notice').textContent='';
+    try{localStorage.setItem(key,lang)}catch{
+      $('notice').textContent=t('Language changed for this session only.','语言切换仅本次有效。');
+    }
+    render();
+  };
+  function add(c){
+    if(drafts.length>=32)return;
+    index=drafts.push(c)-1;dirty=true;
+    $('notice').textContent='';render();$('name').focus();$('name').select();
+  }
+  $('new').onclick=()=>{
+    if(!dirty&&drafts.every(c=>c.source==='example'))drafts=[];
+    add(blank());
+  };
+  $('duplicate').onclick=()=>add({...d(),name:[...d().name].slice(0,60).join('')+' (2)'});
+  $('remove').onclick=()=>ask(t('Remove this scenario?','移除当前方案？'),
+    `<p>${esc(d().name)} · ${t('Unexported values will be lost.','未导出的内容将丢失。')}</p>`,()=>{
+      drafts.splice(index,1);
+      if(!drafts.length)drafts.push(blank());
+      index=Math.min(index,drafts.length-1);dirty=true;
+      $('notice').textContent='';render();
+    },t('Remove','移除'));
+  function replace(items,imported) {
+    const apply=()=>{
+      drafts=items;index=0;dirty=imported;
+      $('notice').textContent=imported?t('Imported and recalculated.','已导入并重新计算。'):'';
+      render();
+    };
+    if(dirty||imported)ask(t('Replace all scenarios?','替换全部方案？'),
+      `<p>${t('Cancel and export first to keep your work.','若需保留原有工作，请取消并先导出。')}</p>`,
+      apply,t('Replace','替换'));
+    else apply();
+  }
+  $('example').onclick=()=>replace(examples(),false);
+  $('import').onclick=()=>$('file').click();
+  $('file').onchange=async()=>{
+    const file=$('file').files[0];
+    if(!file||busy)return;
+    $('file').value='';busy=true;$('import').disabled=true;
+    $('notice').textContent=t('Reading inputs…','正在读取输入…');
+    try{
+      if(file.size>524288)throw Error();
+      const data=JSON.parse(await file.text());
+      Starwort.compare({cases:data.cases},lang);
+      const items=data.cases.map((c,i)=>unpack(c,['example','edited'].includes(data.sources?.[i])?data.sources[i]:'import'));
+      $('notice').textContent='';
+      replace(items,true);
+    }catch {
+      $('notice').textContent=t('Import failed. Choose a valid exported JSON or a cases batch up to 512 KiB. Existing inputs are unchanged.',
+        '导入失败。请选择不超过 512 KiB 的有效导出文件或包含 cases 的 JSON。原输入已保留。');
+    }finally{busy=false;$('import').disabled=false;refresh()}
+  };
+  $('export').onclick=()=>{
+    const batch={cases:drafts.map(pack)};
+    const report={...batch,sources:drafts.map(c=>c.source),...Starwort.compare(batch,lang)};
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+    a.download='LXModelStarwort.json';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    $('notice').textContent=t('Export requested. Check your downloads for LXModelStarwort.json.','已发起导出。请在下载目录查看 LXModelStarwort.json。');
+  };
+  render();
+})();
+</script>
+</body>
+</html>

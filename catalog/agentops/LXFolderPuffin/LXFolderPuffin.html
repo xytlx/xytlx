@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>LXFolderPuffin</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22128%22%20height%3D%22128%22%20viewBox%3D%220%200%20128%20128%22%3E%0A%20%3Crect%20width%3D%22128%22%20height%3D%22128%22%20rx%3D%2227%22%20fill%3D%22%23153f36%22%2F%3E%0A%20%3Cpath%20fill%3D%22%23f0bd73%22%20d%3D%22M15%2033q0-8%208-8h30l12%2013h40q8%200%208%208v49H15z%22%2F%3E%0A%20%3Cpath%20fill%3D%22%23fff9e8%22%20stroke%3D%22%23153f36%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22%20d%3D%22M14%2049q30-4%2050%2010%2021-14%2050-10v50q-31-3-50%209-19-12-50-9z%22%2F%3E%0A%20%3Cpath%20fill%3D%22none%22%20stroke%3D%22%23153f36%22%20stroke-width%3D%226%22%20d%3D%22M64%2060v47M28%2066q13-1%2024%205M28%2079q13-1%2024%205%22%2F%3E%0A%20%3Cpath%20fill%3D%22%23b4612b%22%20d%3D%22M82%2051l15-2v34l-8-5-7%207z%22%2F%3E%0A%3C%2Fsvg%3E%0A"><style>:root{--pine:#153f36;--tone:#2a594b;--ink:#203e36;--dim:#53685e;--line:#c4cdc2;--paper:#fffef9;--light:#e9f0e8;--amber:#f0c789;--serif:Georgia,"Songti SC",SimSun,serif;--sans:"Segoe UI","Microsoft YaHei",sans-serif;font:15px/1.45 var(--sans);background:#f3f3eb;color:var(--ink);caret-color:#1b6954}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#b5c4b7 transparent}
+::selection{background:#eed09d;color:#1c382d}
+body,h1,h2,p,pre{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{padding:0 15px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #a9b9ae;border-radius:7px;background:var(--paper);font-size:14px;font-weight:600;cursor:pointer;transition:background-color .15s ease;line-height:1.3}
+button:hover:not(:disabled){background:#e3ece4}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid #a2460a;outline-offset:1px}
+.i{width:18px;height:18px;flex:none;pointer-events:none}
+button.primary{background:var(--pine);color:white;border-color:var(--pine)}
+button.primary:hover:not(:disabled){background:#286451}
+button.soft{background:var(--light);border-color:#ccdbcb}
+button.soft:hover:not(:disabled){background:#d1e3d4}
+button.mini,button.text{background:transparent;border:0;padding:0 9px;color:var(--tone)}
+button.mini{width:34px;min-height:34px;padding:0;flex:none}
+.wrap{width:min(94%,1560px);margin:auto}
+.skip{position:absolute;top:-200px;background:var(--paper);color:var(--pine);padding:12px;z-index:2}
+.skip:focus{top:8px}
+header{background:var(--pine);color:#fffef5}
+.bar,.brand,nav,.switch,.toolbar,.tools,.headline,.panelHead,h2,.actions,.filter,.filter label,.rowAction,.folderRow,.repoRow,.arrows,footer,footer>span,.modalHead,.bottom,.rule{display:flex;align-items:center}
+.bar,.toolbar,.panelHead,.modalHead,footer{justify-content:space-between}
+.bar{min-height:70px;gap:12px}
+.brand{font:600 24px var(--serif);letter-spacing:-.025em;gap:9px}
+.brand>svg{width:45px;height:45px;margin-left:-4px}
+nav{gap:4px}
+nav button{color:inherit;border:0;background:transparent;font-weight:500}
+nav button:hover:not(:disabled):not([aria-pressed=true]){background:#315b50}
+header :focus-visible{outline-color:#ffd898}
+.switch{gap:2px;padding:3px;background:#e9eee7;border-radius:7px}
+.switch button{border:0;background:transparent;padding:0 13px;min-height:30px;font-size:13px;border-radius:5px;font-weight:600}
+.switch button[aria-pressed=true]{background:#fffef9;color:#153f36;box-shadow:0 1px 3px #14372c25}
+nav .switch{margin-left:17px;background:#31594f}
+nav .switch button:hover:not([aria-pressed=true]){background:#44695d}
+.toolbar{gap:16px;padding:25px 0}
+.headline{gap:17px}
+h1{font:normal 36px/1.2 var(--serif);letter-spacing:-.03em}
+:lang(zh-CN) h1{font-weight:600;letter-spacing:.03em}
+.tag{border-radius:4px;line-height:24px;padding:0 9px;background:#dceade;color:#2e5344;font-weight:600;font-size:12px}
+.demo{background:#f9e8c5;color:#784710}
+.tools{gap:10px}
+#undo{margin-right:4px}
+.layout{display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:22px;height:calc(100dvh - 210px);min-height:535px}
+.drawer,.preview{min-height:0;min-width:0;display:flex;flex-direction:column;background:var(--paper);border-radius:12px;border:1px solid var(--line);overflow:hidden}
+.panelHead{min-height:67px;border-bottom:1px solid var(--line);padding:12px 21px;gap:8px}
+.panelHead h2{font-size:18px;gap:10px;letter-spacing:-.01em}
+.actions{gap:10px}
+.actions>button{min-height:36px;font-size:13px}
+.actions .i{width:17px;height:17px}
+.filter{padding:15px 19px 10px;gap:10px}
+.filter label{border:1px solid var(--line);padding:0 10px;border-radius:6px;flex:1;background:#fbfbf6;gap:8px;color:var(--dim);min-width:0}
+.filter input{min-width:0;flex:1;height:37px;background:none;border:none;font-size:14px;color:var(--ink)}
+::placeholder{opacity:1;color:#60716a}
+#tree,#result{flex:1;overflow:auto;overscroll-behavior:contain;min-height:0}
+#tree:focus-visible,#result:focus-visible{outline-offset:-4px}
+#tree{padding:0 14px 14px}
+.rowAction{min-height:40px;min-width:0;flex:1;justify-content:flex-start;text-align:left;border:none;background:none;gap:10px;padding:4px 8px;overflow-wrap:anywhere}
+.rowAction:disabled{opacity:1}
+.folderRow,.repoRow{padding:1px 4px 1px 0;border-radius:6px;gap:1px}
+.folderRow{background:#eaf0e7;margin:5px 0;font-weight:600}
+.folderRow .rowAction{font-size:15px}
+.folderRow .i.folder{fill:#cdded0;stroke:#305e4c;width:20px;height:20px}
+.folderRow small{font:12px var(--sans);font-variant-numeric:tabular-nums;color:#466058;padding:1px 6px;border:1px solid #bccdc1;border-radius:5px}
+.nested{border-left:1px solid #d6ddd0;margin-left:17px;padding-left:11px}
+.nested .nested{margin-left:10px}
+.branch .branch .folderRow{background:#f5f6f0}
+.repoRow{border-bottom:1px solid #edeee7;border-radius:0}
+.repoRow:hover{background:#f5f7f2}
+.repoRow .rowAction{font-weight:500;min-height:39px}
+.repoName{flex:1;min-width:0}
+.repoRow .i{color:#62796b}
+.language{display:flex;align-items:center;font-size:12px;gap:6px;color:#50635b;overflow-wrap:anywhere;max-width:32%}
+.language:before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--dot)}
+.arrows{gap:1px;margin-left:6px}
+.arrows .mini,.folderRow .mini{width:28px;min-height:30px}
+.arrows .i,.folderRow .mini .i{width:16px;height:16px}
+.hint{padding:13px 20px;border-top:1px solid #dce0d6;font-size:13px;color:var(--dim)}
+.empty{padding:28px;color:var(--dim)}
+pre{padding:27px;color:#184c3f;font:15px/1.8 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{min-height:49px;font-size:13px;color:#415f51;gap:12px}
+footer>span{gap:6px}
+footer .i{width:15px;height:15px}
+dialog{width:min(560px,94%);max-height:90dvh;border:0;border-radius:13px;padding:26px;color:var(--ink);background:var(--paper);box-shadow:0 14px 55px #0c372849;overflow-wrap:anywhere}
+dialog::backdrop{background:#112e26a1}
+.modalHead{margin-bottom:18px;gap:12px}
+.modalHead h2{font:normal 25px var(--serif)}
+dialog p{margin:12px 0;font-size:14px;color:#40594e;line-height:1.5}
+dialog label{display:block;font-size:14px;font-weight:600;margin:14px 0}
+dialog :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;min-width:0;padding:9px;margin-top:6px;background:#fff;border:1px solid #95aa9e;border-radius:6px;font-weight:400}
+dialog textarea{resize:vertical;font-family:Consolas,monospace}
+dialog .check{display:flex;align-items:flex-start;gap:10px;font-weight:400}
+input[type=checkbox]{accent-color:var(--pine);margin:2px 0;min-width:17px;width:17px;height:17px}
+.bottom{justify-content:flex-end;gap:12px;margin-top:18px}
+.danger{color:#973421;margin-right:auto;border-color:#c69388}
+#error{color:#9b331a;font-weight:600}
+.rule{border-top:1px solid var(--line);gap:4px;font-size:14px;padding:5px 0}
+.rule span{margin-right:auto}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields label{margin-bottom:0}
+.choice{width:100%;text-align:left;justify-content:flex-start;gap:18px;padding:16px;margin-top:10px}
+.choice small{display:block;font-size:13px;color:var(--dim);font-weight:400;margin-top:5px}
+@media(max-width:1150px){
+ .wrap{width:96%}.layout{gap:14px;grid-template-columns:minmax(0,46fr) minmax(0,54fr)}
+ .panelHead{padding:10px 14px}.panelHead h2{font-size:16px}.panelHead .actions{gap:5px}
+ h1{font-size:31px}.tools{gap:6px}#tree{padding:0 9px 10px}.nested{padding-left:4px;margin-left:10px}
+}
+@media(max-width:930px){
+ .layout{height:auto;grid-template-columns:minmax(0,1fr)}.drawer,.preview{height:75vh;min-height:480px}
+ .bar,.toolbar,nav,.tools,.headline,.panelHead,.actions{flex-wrap:wrap}
+ .bar{padding:10px 0;gap:6px}.toolbar{padding:16px 0}.tools button{padding:0 10px}
+ nav{gap:2px}nav button{padding:0 8px}nav .switch{margin-left:4px}
+ footer{flex-wrap:wrap;padding:12px 0}
+ .language{max-width:25%}.rowAction{gap:5px}.nested .nested{margin-left:4px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style><style id="bookStyle"></style></head><body><div id="root"></div><dialog id="modal" aria-labelledby="dialogTitle"></dialog><script>
+'use strict'
+const licenseNotice="MIT License\n\nCopyright (c) 2026 xytlx\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE."
+const Directory = (() => {
+  const errors={
+    format:['Check the JSON, CSV headers or GitHub links.','请检查 JSON、CSV 表头或 GitHub 链接。'],
+    name:['Use owner/repo or a GitHub repository URL without extra paths.','请用 owner/repo 或不含额外路径的 GitHub 仓库网址。'],
+    limit:['Limit: 1,000 rows, 200 folders and 100 rules. Check field lengths.','最多 1,000 行、200 个文件夹和 100 条规则。请检查字段长度。'],
+    folder:['Use unique sibling names, 1–60 characters each. No slashes or cycles. Maximum depth is six.','同层名称需唯一，长度 1–60 个字符，不含斜杠。禁止循环，最多六层。'],
+    rule:['Check the rule field, match text and destination.','请检查规则字段、匹配文字和目标文件夹。'],
+    project:['Invalid project. Check folder references and public visibility.','项目无效，请检查文件夹引用和公开状态。'],
+    title:['Use a title of 1–80 characters.','标题请使用 1–80 个字符。']
+  }
+  const tr=(lang,en,zh)=>lang==='zh-CN'?zh:en
+  const message=(err,lang)=>(errors[err?.code]||errors.format)[lang==='zh-CN'?1:0]
+  function check(ok,code='format'){if(!ok)throw Object.assign(new Error(code),{code})}
+  const obj=v=>v && typeof v==='object' && !Array.isArray(v)
+  const key=v=>v.normalize('NFKC').toLowerCase()
+  function clean(v,n,why='limit'){
+    check(typeof v==='string' && v.length<=n && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(v),why)
+    return v.replace(/[\r\n\t\u2028\u2029]+/g,' ').trim()
+  }
+  const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+  const md=v=>v.replace(/(?!\.(?:\s|$))[^\p{L}\p{N} ,，。！？-]/gu,c=>'&#'+c.codePointAt(0)+';')
+  function identity(s){
+    const m=typeof s==='string' && /^(?:https:\/\/github\.com\/)?([a-z0-9](?:[a-z0-9-]{0,37}[a-z0-9])?)\/([a-z0-9_.-]{1,100})\/?$/i.exec(s.trim())
+    check(m && !m[1].includes('--') && !/^\.\.?$/.test(m[2]),'name')
+    return m[1]+'/'+m[2]
+  }
+  function fullName(r){
+    const claims=[r.full_name,r.nameWithOwner,r.html_url].filter(v=>v!=null)
+    if(!claims.length && r.url)claims.push(r.url)
+    if(!claims.length && r.name){
+      const owner=r.owner?.login||r.owner
+      check(typeof owner==='string' && typeof r.name==='string','name')
+      claims.push(owner+'/'+r.name)
+    }
+    check(claims.length,'name')
+    const first=identity(claims[0])
+    check(claims.every(v=>key(identity(v))===key(first)),'name')
+    return first
+  }
+  function declared(r){
+    const flag=k=>k.toLowerCase().replaceAll('_','')
+    const fields=Object.keys(r).filter(k=>['visibility','private','isprivate','public'].includes(flag(k)))
+    return fields.length && fields.every(k=>{
+      const value=r[k]
+      if(flag(k)==='visibility')return typeof value==='string' && value.trim().toLowerCase()==='public'
+      const yes=flag(k)==='public'
+      return value===yes || (typeof value==='string' && value.trim().toLowerCase()===String(yes))
+    })
+  }
+  function record(r,full_name){
+    let tags=r.topics??[]
+    if(typeof tags==='string')tags=tags.split(/[|,;]/).filter(Boolean)
+    check(Array.isArray(tags) && tags.length<=30,'limit')
+    return {full_name,visibility:'public',language:clean(r.language??r.primaryLanguage?.name??'',60),
+      description:clean(r.description??'',500),topics:tags.map(t=>clean(t,60)).filter(Boolean)}
+  }
+  // Four states: start/normal field, quoted field, just after closing quote, end of record.
+  function csv(text){
+    const rows=[]
+    let row=[],cell='',quoted=false,end=false
+    for(let i=0;i<=text.length;i++){
+      const c=i===text.length?'\n':text[i]
+      if(quoted){
+        if(c!=='"')cell+=c
+        else if(text[i+1]==='"'){cell+='"';i++}
+        else{quoted=false;end=true}
+      }else if(c===','||c==='\n'||c==='\r'){
+        row.push(cell.trim());cell='';end=false
+        check(row.length<=100,'limit')
+        if(c!==','){
+          if(row.some(Boolean))rows.push(row)
+          row=[]
+          if(c==='\r' && text[i+1]==='\n')i++
+          check(rows.length<=1001,'limit')
+        }
+      }else{
+        check(!end)
+        if(c==='"'){check(!cell);quoted=true}
+        else cell+=c
+      }
+    }
+    check(!quoted && rows.length>=2)
+    const headers=rows.shift().map(h=>({isprivate:'isPrivate',namewithowner:'nameWithOwner'})[h.toLowerCase()]||h.toLowerCase())
+    check(headers.every(h=>typeof h==='string' && /^[a-z_][a-z0-9_]*$/i.test(h)) && new Set(headers).size===headers.length)
+    return rows.map(row=>{
+      check(row.length===headers.length)
+      return Object.fromEntries(headers.map((k,i)=>[k,row[i]]))
+    })
+  }
+  function parse(inventory,confirmLinks){
+    check(typeof inventory==='string' && inventory.length<=2000000,'limit')
+    const s=inventory.trim()
+    let list
+    if(/^[\[{]/.test(s)){
+      const data=JSON.parse(s)
+      list=Array.isArray(data)?data:data.repositories||[data]
+    }else if(s.includes(','))list=csv(s)
+    else list=s.split(/\r?\n/).filter(Boolean).map(full_name=>({full_name,public:confirmLinks===true}))
+    check(Array.isArray(list) && list.length)
+    check(list.length<=1000,'limit')
+    const rows=new Map(),denied=new Set()
+    for(const r of list){
+      check(obj(r))
+      const name=fullName(r),id=key(name)
+      if(!declared(r))denied.add(id)
+      else rows.set(id,record(r,name))
+    }
+    for(const id of denied)rows.delete(id)
+    return {rows,denied,skipped:list.length-rows.size}
+  }
+  const validId=id=>typeof id==='string' && /^f[1-9][0-9]{0,5}$/.test(id)
+  function validateRule(r){
+    check(obj(r) && ['name','language','topic'].includes(r.field) && typeof r.folder==='string','rule')
+    const value=clean(r.value,100,'rule')
+    check(value,'rule')
+    return {field:r.field,value,folder:r.folder}
+  }
+  function restore(p){
+    check(obj(p) && p.version===1 && [p.repos,p.folders,p.rules].every(Array.isArray),'project')
+    check(p.repos.length<=1000 && p.folders.length<=200 && p.rules.length<=100,'limit')
+    const title=clean(p.title,80,'title')
+    check(title,'title')
+    const map=new Map(),siblings=new Set(),seen=new Set()
+    const folders=p.folders.map(f=>{
+      check(obj(f) && validId(f.id) && !map.has(f.id) && (f.parent===''||validId(f.parent)),'folder')
+      const name=clean(f.name,60,'folder'), tag=f.parent+'/'+key(name)
+      check(name && !/[/\\]/.test(key(name)) && !siblings.has(tag),'folder')
+      map.set(f.id,f.parent);siblings.add(tag)
+      return {id:f.id,parent:f.parent,name}
+    })
+    for(let id of map.keys()){
+      let d=0
+      while(id){check(map.has(id) && ++d<=6,'folder');id=map.get(id)}
+    }
+    const rules=p.rules.map(r=>{
+      const rule=validateRule(r)
+      check(map.has(rule.folder),'rule')
+      return rule
+    })
+    const repos=p.repos.map(r=>{
+      check(obj(r) && declared(r),'project')
+      const item=record(r,fullName(r)),id=key(item.full_name)
+      check(!seen.has(id),'project');seen.add(id)
+      if(Object.hasOwn(r,'manual')){
+        check(r.manual==='' || map.has(r.manual),'project')
+        item.manual=r.manual
+      }
+      return item
+    })
+    const project={version:1,title,folders,rules,repos}
+    if(p.defaultTitle===true)project.defaultTitle=true
+    if(p.sample===true)project.sample=true
+    check(JSON.stringify(project).length<=1900000,'limit')
+    return project
+  }
+  function blank(title='Repositories'){return {version:1,title,folders:[],rules:[],repos:[]}}
+  function merge(p,inventory,confirmLinks=false){
+    const {rows,denied,skipped}=parse(inventory,confirmLinks)
+    const repos=[]
+    for(const r of p.repos){
+      const id=key(r.full_name)
+      if(denied.has(id))continue
+      repos.push({...r,...rows.get(id)})
+      rows.delete(id)
+    }
+    return {project:restore({...p,repos:repos.concat([...rows.values()])}),skipped}
+  }
+  function nextId(p){
+    let i=1
+    while(p.folders.some(f=>f.id==='f'+i))i++
+    return 'f'+i
+  }
+  function create(options){
+    check(obj(options) && Object.keys(options).every(k=>['inventory','rules','title','confirmLinks'].includes(k)))
+    const {inventory,title,rules=[],confirmLinks=false}=options
+    check(Array.isArray(rules) && rules.length<=100 && typeof confirmLinks==='boolean','rule')
+    const p=blank(title)
+    for(const item of rules){
+      const rule=validateRule(item)
+      check(rule.folder.length<=365 && Object.keys(item).every(k=>['field','folder','value'].includes(k)),'rule')
+      let parent=''
+      for(const part of rule.folder.split('/')){
+        const name=part.trim()
+        let f=p.folders.find(v=>v.parent===parent && key(v.name)===key(name))
+        if(!f){
+          check(p.folders.length<200,'limit')
+          f={id:nextId(p),name,parent}
+          p.folders.push(f)
+        }
+        parent=f.id
+      }
+      p.rules.push({...rule,folder:parent})
+    }
+    return merge(p,inventory,confirmLinks)
+  }
+  function location(p,r){
+    if('manual' in r)return r.manual
+    const found=p.rules.find(rule=>{
+      const v=key(rule.value)
+      if(rule.field==='topic')return r.topics.some(t=>key(t)===v)
+      if(rule.field==='language')return key(r.language)===v
+      return key(r.full_name.split('/')[1]).includes(v)
+    })
+    return found?.folder||''
+  }
+  function shift(list,item,offset,filter=()=>true){
+    const peers=list.filter(filter),other=peers[peers.indexOf(item)+offset]
+    if(!other)return false
+    const i=list.indexOf(item),j=list.indexOf(other)
+    ;[list[i],list[j]]=[list[j],list[i]]
+    return true
+  }
+  function groups(p){
+    const g=new Map([['',[]],...p.folders.map(f=>[f.id,[]])])
+    for(const r of p.repos)g.get(location(p,r)).push(r)
+    return g
+  }
+  function output(p,lang){
+    const g=groups(p),lines=['# '+md(p.title),'']
+    function section(label,rows,depth){
+      lines.push('#'.repeat(Math.min(depth+1,6))+' '+md(label),'')
+      for(const r of rows){
+        lines.push('- ['+r.full_name+'](https://github.com/'+r.full_name+')'+(r.description?' — '+md(r.description):''))
+      }
+      if(rows.length)lines.push('')
+    }
+    const names=rows=>rows.map(r=>r.full_name)
+    function walk(parent,depth,parentLabel=''){
+      const result=[]
+      for(const f of p.folders.filter(f=>f.parent===parent)){
+        const start=lines.length,rows=g.get(f.id)
+        section(depth===6?parentLabel+' / '+f.name:f.name,rows,depth)
+        const children=walk(f.id,depth+1,f.name)
+        if(rows.length||children.length)result.push({name:f.name,repos:names(rows),children})
+        else lines.length=start
+      }
+      return result
+    }
+    const tree=walk('',1),left=g.get('')
+    if(left.length)section(tr(lang,'Unclassified','未归类'),left,1)
+    return {tree,unclassified:names(left),markdown:lines.join('\n')}
+  }
+  function build(options,lang){
+    const {project,skipped}=create(options)
+    return {...output(project,lang),skipped}
+  }
+  const bookCSS=
+    '.book{color:#173e35;background:#fffef9;overflow-wrap:anywhere;line-height:1.5;font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}'+
+    '.cover{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #235144;gap:10px;min-height:132px;padding-top:8px;background:#f8f6ec}'+
+    '.cover>div{padding:18px 0 18px 5%;min-width:0}.cover svg{width:40%;align-self:flex-end;flex:none}.cover h1,.cover h2{font:normal 38px/1.1 Georgia,"Songti SC",SimSun,serif;letter-spacing:-.025em;margin:0 0 11px}'+
+    '.cover p{font-size:13px;margin:0;color:#425f54}.chapters{padding:0 5% 28px}.chapter{margin:24px 0 12px}.chapter .chapter{margin:17px 0 10px 2%;border-left:1px solid #bccbc0;padding-left:3%}'+
+    '.chapter h2,.chapter h3,.chapter h4,.chapter h5,.chapter h6{font:normal 25px/1.25 Georgia,"Songti SC",SimSun,serif;margin:0 0 5px;padding-bottom:9px;border-bottom:1px solid #b5c6b9;display:flex;align-items:center;gap:12px}'+
+    '.chapter .chapter :is(h3,h4,h5,h6){font:600 16px/1.3 "Segoe UI","Microsoft YaHei",sans-serif;color:#2e584b}.chapter small{margin-left:auto;font:14px Georgia,serif;color:#52675e}'+
+    '.entry{padding:12px 0;border-bottom:1px solid #e4e6dc}.entry p{margin:3px 0 0;color:#4b6159;font-size:14px}.entry a{font-weight:600;color:#125845;text-underline-offset:4px;text-decoration:none}.entry a:hover,.entry a:focus{text-decoration:underline}.entry a span{color:#577063;font-weight:400}.entry a b{font-size:16px}.entry a i{font-style:normal;margin-left:7px}.entry em{float:right;font-size:12px;color:#435d53;font-style:normal;margin:4px 0 5px 9px}.entry em:before{display:inline-block;width:8px;height:8px;content:"";border-radius:50%;background:var(--dot);margin-right:6px}'
+  function coast(){
+    // A two-ink coastal woodcut. Strata and water lines stay sharp at any zoom.
+    let lines=''
+    for(let i=0;i<16;i++){
+      const x=6+((i*41)%80),y=109+i*2.8
+      lines+='<path d="M'+x+' '+y+'h'+(13+(i*23%44))+'m7 0h'+(18+i%6*7)+'m9 0h30"/>'
+    }
+    for(let i=0;i<10;i++)lines+='<path stroke="#8ea89a" d="M'+(113+i*6)+' '+(151-i*3)+'l43 -22 28 -3 60 -14 43 6"/>'
+    return '<svg viewBox="0 0 300 150" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+
+      '<circle cx="146" cy="57" r="35" fill="#ecb66e"/><path fill="#cad8c8" d="M4 102l42-15 14 1 28-13 20-2 19-11 22 8 24 2 40 25L300 60v46H4Z"/>'+
+      '<path fill="#87a496" d="M29 106l40-7 38-16 25 1 41-16 17 4 46-12 42 19 22-3v31Z"/>'+
+      '<path fill="#426c5b" d="M96 106l30-10 30-1 43-19 30-1 39-15 32-6v52Z"/>'+
+      '<g stroke="#1b4a40" stroke-width="2" fill="#fffbed"><path d="M177 92l7-46h12l6 44z"/><path fill="#1b4a40" d="M180 36l10-8 10 8zm-1 9h22v3h-22zM190 28v-6"/><path d="M184 36v9h12v-9zm6 0v9m1 12v6m1 7v5"/></g>'+
+      '<path fill="#163f35" d="M78 150l38-14 18-14 25-5 9-21 15-10 35-4 24-8 16-18 42-19v113Z"/>'+
+      '<g fill="none" stroke="#668e80" stroke-width="1.2">'+lines+
+      '<path stroke="#184437" stroke-width="2.4" d="M49 53q7-1 12 4 3-7 12-8m-1-13q6-1 10 3 4-6 11-6M25 70q5-1 9 3 4-6 9-6"/></g>'+
+      '<path fill="#143e33" d="M241 81l10-28 9 21zm16-13 11-43 10 35zm15-9 8-30 10 25zm10-6 14-48 8 37zm-55 28 7-19 7 18z"/></svg>'
+  }
+  function color(lang){
+    const palette={JavaScript:'#c99825',Python:'#4079ad',TypeScript:'#327e9e',Rust:'#ac5941',Go:'#359693',Swift:'#c65737',HTML:'#cc7144',CSS:'#80669d'}
+    return Object.hasOwn(palette,lang)?palette[lang]:'#727b74'
+  }
+  function book(p,lang,preview=false){
+    const g=groups(p)
+    function entry(r){
+      const [owner,name]=r.full_name.split('/')
+      return '<div class="entry">'+(r.language?'<em style="--dot:'+color(r.language)+'">'+esc(r.language)+'</em>':'')+
+        '<a target="_blank" rel="noopener noreferrer" href="https://github.com/'+r.full_name+'"><span>'+owner+'/</span><b>'+name+'</b><i aria-hidden="true">↗</i></a>'+
+        (r.description?'<p>'+esc(r.description)+'</p>':'')+'</div>'
+    }
+    function chapter(f,level){
+      const rows=g.get(f.id),subs=f.id?p.folders.filter(v=>v.parent===f.id).map(v=>chapter(v,level+1)):[]
+      const count=rows.length+subs.reduce((n,v)=>n+v.count,0)
+      const h='h'+Math.min(6,level)
+      const html=count?'<section class="chapter"><'+h+'>'+esc(f.name)+'<small>'+count+'</small></'+h+'>'+rows.map(entry).join('')+subs.map(s=>s.html).join('')+'</section>':''
+      return {html,count}
+    }
+    const heading=preview?'h2':'h1'
+    const roots=p.folders.filter(f=>!f.parent).concat({id:'',name:tr(lang,'Unclassified','未归类')})
+    return '<div class="cover"><div><'+heading+'>'+esc(p.title)+'</'+heading+'><p><span id="total">'+p.repos.length+'</span>'+tr(lang,' public repositories',' 个公开仓库')+'</p></div>'+coast()+'</div>'+
+      '<div class="chapters">'+roots.map(f=>chapter(f,preview?3:2).html).join('')+'</div>'
+  }
+  function page(p,lang='en'){
+    lang=lang==='zh-CN'?lang:'en'
+    const search=tr(lang,'Search repositories and folders','搜索仓库和文件夹')
+    return '<!doctype html><!-- '+licenseNotice+' --><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(p.title)+'</title><style>'+
+      bookCSS+'body{margin:0;background:#edeee6}main{max-width:880px;margin:auto;min-height:100vh}label{display:block;padding:24px 5% 0}input{font:inherit;padding:10px 14px;width:100%;box-sizing:border-box;border:1px solid #788e83;border-radius:5px;margin-top:6px}#none{padding:0 5%}</style></head><body><main class="book">'+
+      book(p,lang).replace('<div class="chapters">','<label>'+search+'<input type="search" id="query"></label><p id="none" role="status" hidden>'+tr(lang,'No matches','没有匹配结果')+'</p><div class="chapters">')+
+      '</main><script>document.getElementById("query").oninput=function(){const q=this.value.trim().toLowerCase();let n=0;for(const el of document.querySelectorAll(".entry")){let s=el.textContent;for(let c=el.parentElement;c.classList.contains("chapter");c=c.parentElement)s+=" "+c.firstElementChild.firstChild.textContent;el.hidden=!s.toLowerCase().includes(q);if(!el.hidden)n++}for(const c of document.querySelectorAll(".chapter")){const count=c.querySelectorAll(".entry:not([hidden])").length;c.hidden=!count;c.firstElementChild.querySelector("small").textContent=count}document.getElementById("none").hidden=n>0;document.getElementById("total").textContent=n}<\/script></body></html>'
+  }
+  return {create,merge,restore,blank,build,shift,output,page,book,bookCSS,esc,color,groups,location,nextId,message}
+})()
+if(typeof module!=='undefined')module.exports=Directory
+
+const messages={
+  "en": {
+    "app": "Repository directory",
+    "help": "Help",
+    "example": "Load sample",
+    "sample": "Sample data",
+    "mine": "My project",
+    "import": "Import",
+    "save": "Save project",
+    "export": "Export",
+    "undo": "Undo last edit",
+    "folders": "Folders",
+    "add": "New folder",
+    "rules": "Rules",
+    "search": "Find a repository or folder",
+    "collapse": "Collapse all",
+    "expand": "Expand all",
+    "view": "Public preview",
+    "proof": "Page",
+    "md": "Markdown",
+    "editTitle": "Edit directory title",
+    "left": "Unclassified",
+    "offline": "Offline",
+    "hint": "Select a repository to move it. Use Alt + ↑ / ↓ to reorder.",
+    "empty": "Import a public inventory to get started.",
+    "nomatch": "No matches. Try a shorter search.",
+    "up": "Move up",
+    "down": "Move down",
+    "edit": "Edit folder",
+    "name": "Name contains",
+    "language": "Language is",
+    "topic": "Topic is",
+    "move": "Move repository",
+    "manual": "Manual placement",
+    "dest": "Destination",
+    "auto": "Follow rules",
+    "cancel": "Cancel",
+    "close": "Close",
+    "apply": "Apply",
+    "folderName": "Folder name",
+    "parent": "Parent folder",
+    "root": "Top level",
+    "delete": "Remove",
+    "deleteFolder": "Move child folders up and release affected repositories to the remaining rules? This also removes rules for this folder.",
+    "removeRepo": "Remove this repository from the local project?",
+    "title": "Directory title",
+    "titleDefault": "Repositories",
+    "importTitle": "Import repositories or a project",
+    "intro": "Paste JSON, CSV or one GitHub link per line. You can also open a saved project.",
+    "file": "Choose a local file",
+    "data": "Inventory or project text",
+    "privacy": "Only explicitly public rows qualify. Private, unknown and conflicting rows are excluded. A merge also removes their earlier entries.",
+    "confirm": "I verified that every plain link is public. Applies to plain links only.",
+    "merge": "Merge into this project and keep manual placements",
+    "replace": "Replace this project? Save a copy first to keep your current work.",
+    "projectMerge": "Open a saved project with merge turned off.",
+    "busy": "Reading the file…",
+    "readError": "Could not read this file. Choose a UTF-8 file up to 8 MB.",
+    "imported": "{n} public repositories in the project. {s} rows excluded or merged.",
+    "ruleHelp": "The first match wins. Ignore case. Manual placements take priority. Add a rule before applying.",
+    "field": "Condition",
+    "match": "Match text",
+    "ruleAdd": "Add rule",
+    "needFolder": "Create a folder first, then return here to add rules.",
+    "unfinished": "Add the pending rule or clear its match text.",
+    "ready": "Changes applied",
+    "undone": "Last change undone",
+    "saving": "Download requested. Check your browser downloads.",
+    "exportTitle": "Export the public directory",
+    "warnSample": "You are exporting the sample. Import your own list for a personal directory.",
+    "warn": "Review names, folder labels and descriptions before sharing. The public files omit empty folders and rules.",
+    "markdownHelp": "Linked directory for a profile README",
+    "htmlHelp": "Standalone page with offline search",
+    "downloadPage": "Searchable HTML",
+    "how": "How to build a directory",
+    "step1": "Import a JSON list or CSV with full_name and visibility set to public, or private set to false. A plain URL needs your explicit confirmation. Nothing is checked online.",
+    "step2": "Create folders, choose their parents, then add rules for topics, name fragments or languages. Select a repository for a manual override. Use the arrows or Alt + ↑ / ↓ to sort siblings.",
+    "step3": "Save the project JSON before closing. To continue, import it again. Export Markdown or a searchable page and publish it yourself. Only your language preference is stored here.",
+    "limits": "Up to 1,000 rows, 200 folders, six levels and 100 rules. UTF-8 inputs up to 2 million characters. Imported names and descriptions keep their original language.",
+    "notice": "Save your project before closing.",
+    "demoNote": "Import your own list to replace the sample.",
+    "skip": "Skip to preview",
+    "expandItem": "Expand or collapse",
+    "editRule": "Edit rule",
+    "update": "Update rule",
+    "unsaved": "Unsaved changes"
+  },
+  "zh-CN": {
+    "app": "仓库目录",
+    "help": "帮助",
+    "example": "载入示例",
+    "sample": "示例数据",
+    "mine": "我的项目",
+    "import": "导入",
+    "save": "保存项目",
+    "export": "导出",
+    "undo": "撤销上一步",
+    "folders": "文件夹",
+    "add": "新建文件夹",
+    "rules": "分类规则",
+    "search": "查找仓库或文件夹",
+    "collapse": "全部折叠",
+    "expand": "全部展开",
+    "view": "公开预览",
+    "proof": "网页",
+    "md": "Markdown",
+    "editTitle": "修改目录标题",
+    "left": "未归类",
+    "offline": "离线运行",
+    "hint": "选择仓库可移动，按 Alt + ↑ / ↓ 调整顺序。",
+    "empty": "请先导入公开仓库清单。",
+    "nomatch": "未找到结果，请缩短搜索词。",
+    "up": "上移",
+    "down": "下移",
+    "edit": "编辑文件夹",
+    "name": "名称包含",
+    "language": "语言为",
+    "topic": "主题为",
+    "move": "移动仓库",
+    "manual": "手动指定",
+    "dest": "目标文件夹",
+    "auto": "跟随规则",
+    "cancel": "取消",
+    "close": "关闭",
+    "apply": "应用",
+    "folderName": "文件夹名称",
+    "parent": "上级文件夹",
+    "root": "顶层",
+    "delete": "移除",
+    "deleteFolder": "将子文件夹移到上一级，并让受影响的仓库重新按其余规则分类？该文件夹的规则也将移除。",
+    "removeRepo": "从本地项目中移除这个仓库？",
+    "title": "目录标题",
+    "titleDefault": "仓库目录",
+    "importTitle": "导入仓库或项目",
+    "intro": "粘贴 JSON、CSV 或每行一个 GitHub 链接，也可打开已保存的项目。",
+    "file": "选择本地文件",
+    "data": "清单或项目文本",
+    "privacy": "只收录明确公开的仓库。私有、状态未知或信息冲突的记录会被排除，合并时也会移除相应的旧记录。",
+    "confirm": "我已核实每个裸链接均公开。仅对裸链接有效。",
+    "merge": "合并到当前项目并保留手动归类",
+    "replace": "替换当前项目？如需保留工作，请先保存副本。",
+    "projectMerge": "打开已保存的项目时请取消合并。",
+    "busy": "正在读取文件…",
+    "readError": "无法读取，请选用不超过 8 MB 的 UTF-8 文件。",
+    "imported": "项目共 {n} 个公开仓库，排除或合并了 {s} 行。",
+    "ruleHelp": "忽略大小写，按顺序使用第一条匹配的规则。手动指定优先。先添加规则，再应用。",
+    "field": "条件",
+    "match": "匹配文字",
+    "ruleAdd": "添加规则",
+    "needFolder": "请先创建文件夹，再来添加规则。",
+    "unfinished": "请先添加这条规则，或清空匹配文字。",
+    "ready": "更改已生效",
+    "undone": "已撤销上一步",
+    "saving": "下载已请求，请查看浏览器下载列表。",
+    "exportTitle": "导出公开目录",
+    "warnSample": "正在导出示例。如需个人目录，请先导入自己的清单。",
+    "warn": "分享前请检查名称、文件夹和描述。公开文件不含空文件夹及分类规则。",
+    "markdownHelp": "可贴入个人主页的链接目录",
+    "htmlHelp": "支持离线搜索的独立网页",
+    "downloadPage": "可搜索网页",
+    "how": "如何制作目录",
+    "step1": "导入含 full_name 的 JSON 列表或 CSV，并将 visibility 标为 public 或将 private 标为 false。裸链接需另行确认。程序不会联网核实。",
+    "step2": "新建文件夹并选择上级，按主题、名称片段或语言添加规则。选择仓库可手动指定位置。用箭头或 Alt + ↑ / ↓ 调整同级顺序。",
+    "step3": "关闭前将项目保存为 JSON，下次导入即可继续。导出 Markdown 或可搜索网页后自行发布。这里只记住语言偏好。",
+    "limits": "最多 1,000 行、200 个文件夹、六层、100 条规则。UTF-8 输入上限 200 万字符。导入的名称与描述保留原文。",
+    "notice": "关闭前请保存项目。",
+    "demoNote": "导入自己的清单即可替换示例。",
+    "skip": "跳到预览",
+    "expandItem": "展开或折叠",
+    "editRule": "编辑规则",
+    "update": "更新规则",
+    "unsaved": "尚未保存"
+  }
+}
+
+const logo="<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"128\" height=\"128\" viewBox=\"0 0 128 128\">\n <rect width=\"128\" height=\"128\" rx=\"27\" fill=\"#153f36\"/>\n <path fill=\"#f0bd73\" d=\"M15 33q0-8 8-8h30l12 13h40q8 0 8 8v49H15z\"/>\n <path fill=\"#fff9e8\" stroke=\"#153f36\" stroke-width=\"5\" stroke-linejoin=\"round\" d=\"M14 49q30-4 50 10 21-14 50-10v50q-31-3-50 9-19-12-50-9z\"/>\n <path fill=\"none\" stroke=\"#153f36\" stroke-width=\"6\" d=\"M64 60v47M28 66q13-1 24 5M28 79q13-1 24 5\"/>\n <path fill=\"#b4612b\" d=\"M82 51l15-2v34l-8-5-7 7z\"/>\n</svg>\n"
+const D=Directory,E=D.esc,$=id=>document.getElementById(id)
+const storeKey='LXFolderPuffin.lang'
+let lang='en'
+try{if(localStorage.getItem(storeKey)==='zh-CN')lang='zh-CN'}catch{}
+const t=k=>messages[lang][k]
+const paths={
+  plus:'M12 5v14M5 12h14',up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',
+  help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9 9a3 3 0 1 1 5 2.2Q12 12 12 14m0 3h.01',
+  folder:'M2.5 6q0-2 2-2h5l2.5 3h7.5q2 0 2 2v9q0 2-2 2h-15q-2 0-2-2z',
+  repo:'M5 18V5a2 2 0 0 1 2-2h12v18H7a2.5 2.5 0 1 1 0-5h12M9 7h6M9 10h4',
+  save:'M4 4h13l3 3v13H4ZM8 4v6h8V4M8 20v-6h8v6',
+  import:'M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6',
+  export:'M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5',
+  search:'M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M16 16l5 5',
+  rules:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zm6 10h4v4h-4z',
+  edit:'M14 6l4 4M4 20l5-1L21 7l-4-4L5 15Z',
+  undo:'M8 5L3 10l5 5m-5-5h12a5 5 0 0 1 0 10h-3',
+  eye:'M2 12q10-15 20 0-10 15-20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  x:'M6 6l12 12M18 6 6 18',collapse:'M7 3l5 5 5-5M7 21l5-5 5 5',
+  expand:'M7 9l5-5 5 5M7 15l5 5 5-5',sample:'M4 4h12v13H4ZM8 17v3h12V8h-4',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2',
+  inbox:'M3 13l4-9h10l4 9v7H3Zm0 0h6l1 3h4l1-3h6',
+  pin:'M9 3h6l-1 6 4 5H6l4-5zM12 14v7',move:'M4 12h16m-6-6 6 6-6 6'
+}
+const icon=id=>'<svg class="i '+id+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[id]+'"/></svg>'
+const button=(id,label,symbol,cls='',attrs='')=>'<button type="button" '+(id?'id="'+id+'"':'')+' class="'+cls+'" '+attrs+'>'+(symbol?icon(symbol):'')+label+'</button>'
+const mini=(id,label,symbol,attrs='')=>button(id,'',symbol,'mini','title="'+E(label)+'" aria-label="'+E(label)+'" '+attrs)
+const option=(value,label,selected)=>'<option value="'+E(value)+'" '+(selected?'selected':'')+'>'+E(label)+'</option>'
+function sample(){
+  const data=[
+    ['tidal-atlas','Python','Map coastal observations and tidal ranges.','maps'],
+    ['contour-kit','TypeScript','Draw elevation contours from terrain grids.','maps'],
+    ['current-trails','Rust','Trace ocean currents across a vector field.','maps'],
+    ['shelf-tiles','Go','Build tiled maps for offline fieldwork.','tiles'],
+    ['buoy-reader','Python','Collect hourly readings from weather buoys.','data'],
+    ['salt-parser','Go','Normalize salinity logs and sensor tables.','data'],
+    ['tide-clock','JavaScript','A compact daily tide chart.','web'],
+    ['drift-notes','HTML','A field journal for shore surveys.','web'],
+    ['wind-rose','Python','Plot wind directions by season.','wind'],
+    ['survey-notes','Markdown','Checklists for coastal transects.','notes']
+  ]
+  const inventory=JSON.stringify(data.map(([name,language,description,tag])=>({full_name:'bayfolio/'+name,visibility:'public',description,language,topics:[tag]})))
+  const rules=[['topic','maps','Mapping'],['topic','tiles','Mapping/Tile servers'],['topic','data','Data tools'],['name','wind','Data tools'],['topic','web','Web projects']].map(([field,value,folder])=>({field,value,folder}))
+  return {...D.create({inventory,rules,title:'Coastal Atlas'}).project,sample:true}
+}
+let p=sample(),demo=true,dirty=false,history=[],closed=new Set(),query='',markdown=false,notice='',summary=null
+const dialog=$('modal')
+$('bookStyle').textContent=D.bookCSS
+function publicProject(){return p.defaultTitle?{...p,title:t('titleDefault')}:p}
+function status(){
+  $('status').textContent=notice?t(notice):summary?t('imported').replace('{n}',p.repos.length).replace('{s}',summary.skipped):t(demo?'demoNote':'notice')
+  $('state').textContent=t(dirty?'unsaved':'offline')
+}
+function render(){
+  const oldTop=$('tree')?.scrollTop||0,oldProof=$('result')?.scrollTop||0
+  document.documentElement.lang=lang
+  document.title='LXFolderPuffin · '+t('app')
+  $('root').innerHTML='<a class="skip" href="#result">'+t('skip')+'</a>'+
+    '<header><div class="wrap bar"><div class="brand">'+logo+'LXFolderPuffin</div><nav>'+
+    button('example',t('example'),'sample')+button('help',t('help'),'help')+
+    '<div class="switch">'+button('en','English','','','lang="en" aria-pressed="'+(lang==='en')+'"')+
+    button('zh','简体中文','','','lang="zh-CN" aria-pressed="'+(lang==='zh-CN')+'"')+'</div></nav></div></header>'+
+    '<main class="wrap"><div class="toolbar"><div class="headline"><h1>'+t('app')+'</h1><span class="tag '+(demo?'demo':'')+'">'+t(demo?'sample':'mine')+'</span></div>'+
+    '<div class="tools">'+mini('undo',t('undo'),'undo',history.length?'':'disabled')+button('import',t('import'),'import','primary')+
+    button('save',t('save'),'save')+button('export',t('export'),'export','',p.repos.length?'':'disabled')+'</div></div>'+
+    '<div class="layout"><section class="drawer"><div class="panelHead"><h2>'+t('folders')+'</h2><div class="actions">'+
+    button('rules',t('rules'),'rules','text')+button('add',t('add'),'plus','soft')+'</div></div>'+
+    '<div class="filter"><label>'+icon('search')+'<input id="search" type="search" aria-label="'+t('search')+'" placeholder="'+t('search')+'" value="'+E(query)+'"></label><span id="toggle"></span></div>'+
+    '<div id="tree" tabindex="0" role="region" aria-label="'+t('folders')+'"></div><div class="hint">'+t('hint')+'</div></section>'+
+    '<section class="preview"><div class="panelHead"><h2>'+icon('eye')+t('view')+'</h2><div class="actions">'+mini('editTitle',t('editTitle'),'edit')+
+    '<div class="switch">'+button('proof',t('proof'),'','','aria-pressed="'+!markdown+'"')+button('md',t('md'),'','','aria-pressed="'+markdown+'"')+'</div></div></div>'+
+    '<div id="result" tabindex="0" role="region" aria-label="'+t('view')+'"></div></section></div></main>'+
+    '<footer class="wrap"><span role="status" id="status"></span><span>'+icon('lock')+'<span id="state"></span></span></footer>'
+  drawTree()
+  $('tree').scrollTop=oldTop
+  $('result').innerHTML=markdown?'<pre>'+E(D.output(publicProject(),lang).markdown)+'</pre>':'<div class="book">'+D.book(publicProject(),lang,true)+'</div>'
+  $('result').scrollTop=oldProof
+  status()
+  $('search').oninput=e=>{query=e.target.value;drawTree()}
+}
+function drawTree(){
+  const groups=D.groups(p),q=query.trim().toLowerCase()
+  const all=closed.size===p.folders.length+1
+  $('toggle').innerHTML=mini('collapse',t(all?'expand':'collapse'),all?'expand':'collapse',q?'disabled':'')
+  function arrows(kind,id,name){
+    return '<span class="arrows">'+[-1,1].map(n=>{
+      const d=n<0?'up':'down'
+      return mini('',t(d)+' · '+name,d,'data-step="'+n+'" data-'+kind+'-id="'+id+'"')
+    }).join('')+'</span>'
+  }
+  function repo(r){
+    const id=r.full_name
+    return '<div class="repoRow"><button type="button" class="rowAction" data-repo="'+id+'" title="'+t('move')+' · '+id+'">'+icon('repo')+
+      '<span class="repoName">'+(demo?id.split('/')[1]:id)+'</span>'+('manual'in r?'<span aria-label="'+t('manual')+'" role="img">'+icon('pin')+'</span>':'')+
+      (r.language?'<span class="language" style="--dot:'+D.color(r.language)+'">'+E(r.language)+'</span>':'')+
+      '</button>'+arrows('repo',id,id)+'</div>'
+  }
+  function folder(f,show=false){
+    const match=show||f.name.toLowerCase().includes(q)
+    const subs=f.id?p.folders.filter(v=>v.parent===f.id).map(v=>folder(v,match)):[]
+    const rows=groups.get(f.id).filter(r=>match||[r.full_name,r.language,r.description,...r.topics].join(' ').toLowerCase().includes(q))
+    const count=rows.length+subs.reduce((n,s)=>s.count+n,0)
+    if(q&&!count&&!match)return {html:'',count:0}
+    const open=!!q||!closed.has(f.id)
+    const controls=f.id?mini('',t('edit')+' · '+f.name,'edit','data-edit="'+f.id+'"')+arrows('folder',f.id,f.name):''
+    return {count,html:'<div class="branch"><div class="folderRow"><button type="button" class="rowAction" data-folder="'+f.id+'" aria-expanded="'+open+'" '+(q?'disabled':'')+'>'+
+      icon(open?'down':'right')+icon(f.id?'folder':'inbox')+'<span>'+E(f.name)+'</span><small>'+count+'</small></button>'+controls+'</div>'+
+      (open?'<div class="nested">'+rows.map(repo).join('')+subs.map(s=>s.html).join('')+'</div>':'')+'</div>'}
+  }
+  const roots=p.folders.filter(f=>!f.parent)
+  if(p.repos.length||roots.length)roots.push({id:'',name:t('left')})
+  $('tree').innerHTML=roots.map(f=>folder(f).html).join('')||'<p class="empty">'+t(q?'nomatch':'empty')+'</p>'
+}
+function remember(){
+  history.push({p,demo,dirty,closed:new Set(closed)})
+  if(history.length>15)history.shift()
+}
+function commit(next,options={}){
+  const safe=D.restore(next)
+  remember()
+  if(options.fresh){closed.clear();query='';demo=safe.sample===true}
+  if(options.open!==undefined)closed.delete(options.open)
+  p=safe;dirty=!options.reset
+  summary=options.summary||null;notice=summary||options.reset?'':'ready'
+  if(dialog.open)dialog.close()
+  render()
+}
+const copy=()=>structuredClone(p)
+function pathsFor(project){
+  const list=[]
+  function walk(parent,prefix){
+    for(const f of project.folders.filter(x=>x.parent===parent)){
+      const path=prefix+f.name
+      list.push({...f,path});walk(f.id,path+' / ')
+    }
+  }
+  walk('','')
+  return list
+}
+function places(id,chosen,top,skip,automatic=false){
+  return '<select id="'+id+'">'+(automatic?option('auto',t('auto'),chosen===undefined):'')+
+    (top?option('',t(top),chosen===''):'')+pathsFor(p).filter(f=>f.id!==skip).map(f=>option(f.id,f.path,chosen===f.id)).join('')+'</select>'
+}
+function fail(message){$('error').textContent=message;$('error').scrollIntoView({block:'nearest'})}
+function modal(title,content,submit,remove){
+  dialog.innerHTML='<form novalidate><div class="modalHead"><h2 id="dialogTitle">'+t(title)+'</h2>'+mini('close',t('close'),'x')+'</div>'+
+    content+'<p role="alert" id="error"></p><div class="bottom">'+(remove?button('remove',t('delete'),'','danger'):'')+
+    button('cancel',t(submit?'cancel':'close'))+(submit?'<button class="primary" id="apply" type="submit">'+t('apply')+'</button>':'')+'</div></form>'
+  $('close').onclick=$('cancel').onclick=()=>dialog.close()
+  if(remove)$('remove').onclick=()=>{try{remove()}catch(e){fail(D.message(e,lang))}}
+  dialog.querySelector('form').onsubmit=e=>{
+    e.preventDefault()
+    if(submit)try{submit()}catch(err){fail(D.message(err,lang))}
+  }
+  dialog.showModal()
+}
+const input=(id,label,value='',max=60)=>'<label>'+t(label)+'<input autocomplete="off" id="'+id+'" value="'+E(value)+'" maxlength="'+max+'"></label>'
+const paragraph=key=>'<p>'+t(key)+'</p>'
+function editFolder(id){
+  const f=p.folders.find(v=>v.id===id)
+  modal(f?'edit':'add',input('folderName','folderName',f?.name||'')+'<label>'+t('parent')+places('parent',f?.parent||'','root',id)+'</label>',()=>{
+    const q=copy(),item={name:$('folderName').value,parent:$('parent').value,id:id||D.nextId(p)}
+    if(f)Object.assign(q.folders.find(x=>x.id===id),item)
+    else q.folders.push(item)
+    commit(q,{open:item.parent})
+  },f?()=>{
+    if(!confirm(t('deleteFolder')))return
+    const q=copy()
+    q.folders=q.folders.filter(v=>v.id!==id)
+    for(const child of q.folders)if(child.parent===id)child.parent=f.parent
+    for(const r of q.repos)if(r.manual===id)delete r.manual
+    q.rules=q.rules.filter(r=>r.folder!==id)
+    commit(q)
+  }:null)
+  $('folderName').focus()
+}
+function move(id){
+  const row=p.repos.find(r=>r.full_name===id)
+  modal('move','<p><strong>'+id+'</strong></p><p>'+E([row.language,...row.topics].filter(Boolean).join(' · '))+'</p><label>'+t('dest')+places('dest',row.manual,'left',null,true)+'</label>',()=>{
+    const q=copy(),r=q.repos.find(r=>r.full_name===id)
+    if($('dest').value==='auto')delete r.manual
+    else r.manual=$('dest').value
+    commit(q,{open:D.location(q,r)})
+  },()=>{if(confirm(t('removeRepo')))commit({...p,repos:p.repos.filter(r=>r!==row)})})
+  $('dest').focus()
+}
+function importPanel(){
+  modal('import',paragraph('intro')+'<label>'+t('file')+'<input type="file" id="file" accept=".json,.csv,.txt"></label>'+
+    '<label>'+t('data')+'<textarea spellcheck="false" id="data" rows="6" placeholder="full_name,visibility,language&#10;bayfolio/tidal-atlas,public,Python"></textarea></label>'+
+    '<label class="check"><input type="checkbox" id="confirmLinks">'+t('confirm')+'</label>'+
+    (!demo?'<label class="check"><input type="checkbox" id="merge">'+t('merge')+'</label>':'')+paragraph('privacy'),()=>{
+    const value=$('data').value.trim(),merge=!!$('merge')?.checked
+    const obj=value.startsWith('{')?JSON.parse(value):null
+    const projectFile=obj && ('version' in obj || 'repos' in obj || 'folders' in obj)
+    if(merge && projectFile)return fail(t('projectMerge'))
+    const result=projectFile?{project:D.restore(obj),skipped:0}:D.merge(merge?p:{...D.blank(),defaultTitle:true},value,$('confirmLinks').checked)
+    if(!merge && (dirty||!demo) && !confirm(t('replace')))return
+    commit(result.project,{fresh:!merge,summary:{skipped:result.skipped}})
+  })
+  const file=$('file'),data=$('data'),apply=$('apply')
+  file.onchange=async()=>{
+    const f=file.files[0]
+    if(!f)return
+    if(data.value && !confirm(t('replace'))){file.value='';return}
+    apply.disabled=data.disabled=file.disabled=true
+    $('confirmLinks').checked=false
+    $('error').textContent=t('busy')
+    try{
+      if(f.size>8000000)throw new Error()
+      const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())
+      if(file.isConnected){data.value=text;$('error').textContent=''}
+    }catch{if(file.isConnected)fail(t('readError'))}
+    finally{apply.disabled=data.disabled=file.disabled=false}
+  }
+  data.oninput=()=>{$('confirmLinks').checked=false}
+  data.focus()
+}
+function rules(){
+  if(!p.folders.length){modal('rules',paragraph('needFolder'));return}
+  const q=copy(),names=new Map(pathsFor(q).map(f=>[f.id,f.path]))
+  let editing=null
+  modal('rules',paragraph('ruleHelp')+'<div id="ruleList"></div><div class="fields"><label>'+t('field')+
+    '<select id="field">'+['topic','language','name'].map(k=>option(k,t(k))).join('')+'</select></label>'+input('match','match','',100)+'</div>'+
+    '<label>'+t('dest')+places('target')+'</label>'+button('ruleAdd',t('ruleAdd'),'plus','soft'),()=>{
+      if($('match').value.trim()||editing)return fail(t('unfinished'))
+      commit(q)
+    })
+  function list(){
+    $('ruleList').innerHTML=q.rules.map((r,i)=>'<div class="rule"><span>'+E(t(r.field)+' “'+r.value+'” → '+names.get(r.folder))+'</span>'+
+      ['up','down','editRule','delete'].map((k,j)=>mini('',t(k),['up','down','edit','x'][j],'data-rule="'+i+'" data-op="'+k+'"')).join('')+'</div>').join('')
+  }
+  function reset(){
+    $('match').value='';editing=null;$('ruleAdd').textContent=t('ruleAdd');$('error').textContent='';list()
+  }
+  $('ruleList').onclick=e=>{
+    const b=e.target.closest('button')
+    if(!b)return
+    const r=q.rules[Number(b.dataset.rule)],op=b.dataset.op
+    if(op==='editRule'){
+      editing=r;$('field').value=r.field;$('target').value=r.folder;$('match').value=r.value;$('match').focus()
+      $('ruleAdd').textContent=t('update')
+    }else if(op==='delete'){
+      q.rules.splice(q.rules.indexOf(r),1)
+      if(editing===r)reset()
+    }else D.shift(q.rules,r,op==='up'?-1:1)
+    list()
+  }
+  $('ruleAdd').onclick=()=>{
+    const rule={field:$('field').value,value:$('match').value.trim(),folder:$('target').value}
+    if(!rule.value||(!editing&&q.rules.length>=100))return fail(D.message({code:rule.value?'limit':'rule'},lang))
+    if(editing)Object.assign(editing,rule)
+    else q.rules.push(rule)
+    reset()
+  }
+  list()
+}
+function download(name,content,type){
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([content],{type:type+';charset=utf-8'}))
+  link.download=name;link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+  if(dialog.open)dialog.close()
+  notice='saving';status()
+}
+function exportPanel(){
+  modal('exportTitle',(demo?paragraph('warnSample'):'')+paragraph('warn')+
+    button('downloadMd','<span>README.md<small>'+t('markdownHelp')+'</small></span>','export','choice')+
+    button('downloadPage','<span>'+t('downloadPage')+'<small>'+t('htmlHelp')+'</small></span>','export','choice'))
+  $('downloadMd').onclick=()=>download('README.md',D.output(publicProject(),lang).markdown,'text/markdown')
+  $('downloadPage').onclick=()=>download('index.html',D.page(publicProject(),lang),'text/html')
+}
+function step(kind,id,offset){
+  const q=copy(),list=kind==='repo'?q.repos:q.folders
+  const r=list.find(v=>(v.full_name||v.id)===id)
+  const same=kind==='repo'?v=>D.location(q,v)===D.location(q,r):v=>v.parent===r.parent
+  if(D.shift(list,r,offset,same)){
+    commit(q)
+    document.querySelector('[data-'+kind+'="'+id+'"]')?.focus()
+  }
+}
+function language(next,persist){
+  lang=next==='zh-CN'?'zh-CN':'en'
+  if(persist)try{localStorage.setItem(storeKey,lang)}catch{}
+  render()
+  if(persist)$(lang==='en'?'en':'zh').focus({preventScroll:true})
+}
+const actions={
+  en:()=>language('en',true),zh:()=>language('zh-CN',true),
+  example:()=>{if((!dirty&&demo)||confirm(t('replace')))commit(sample(),{fresh:true,demo:true,reset:true})},
+  help:()=>modal('how',['step1','step2','step3','limits'].map(paragraph).join('')),
+  import:importPanel,export:exportPanel,add:()=>editFolder(),rules,
+  save:()=>{download('LXFolderPuffin.json',JSON.stringify(p),'application/json');dirty=false;status()},
+  editTitle:()=>{
+    modal('editTitle',input('title','title',publicProject().title,80),()=>commit({...p,title:$('title').value,defaultTitle:false}))
+    $('title').focus()
+  },
+  proof:()=>{markdown=false;render();$('result').scrollTop=0;$('proof').focus()},
+  md:()=>{markdown=true;render();$('result').scrollTop=0;$('md').focus()},
+  undo:()=>{
+    if(!history.length)return
+    const prev=history.pop()
+    p=prev.p;demo=prev.demo;dirty=prev.dirty;closed=prev.closed;query='';notice='undone';summary=null;render()
+  },
+  collapse:()=>{closed=closed.size===p.folders.length+1?new Set():new Set(['',...p.folders.map(f=>f.id)]);drawTree();$('collapse').focus()}
+}
+$('root').addEventListener('click',e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  const d=b.dataset
+  if(b.id && Object.hasOwn(actions,b.id))actions[b.id]()
+  else if(d.edit)editFolder(d.edit)
+  else if(d.step)step(d.repoId?'repo':'folder',d.repoId||d.folderId,Number(d.step))
+  else if(d.repo)move(d.repo)
+  else if('folder' in d){
+    if(closed.has(d.folder))closed.delete(d.folder)
+    else closed.add(d.folder)
+    drawTree()
+    document.querySelector('[data-folder="'+d.folder+'"]').focus({preventScroll:true})
+  }
+})
+$('root').addEventListener('keydown',e=>{
+  if(!e.altKey || !['ArrowUp','ArrowDown'].includes(e.key))return
+  const d=e.target.dataset
+  if(d.repo||d.folder){e.preventDefault();step(d.repo?'repo':'folder',d.repo||d.folder,e.key==='ArrowUp'?-1:1)}
+})
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}})
+render()
+
+</script></body></html>

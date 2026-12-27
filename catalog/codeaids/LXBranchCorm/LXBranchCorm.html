@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXBranchCorm · Worktree planner</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101316;--surface:#191d21;--panel:#20252a;--stroke:#353b41;--ink:#f4f3ef;--sub:#afb9c2;--warm:#ffac71;--gold:#ffda89;--good:#80dfbc;--bad:#ff9e91;--mono:Consolas,"SFMono-Regular",monospace}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif}
+[hidden]{display:none!important}::selection{background:#945026;color:white}
+h1,h2,h3,p{margin:0}h1{color:#c5ccd3;font-size:16px;border-left:1px solid #484c52;padding-left:21px;font-weight:450}
+h2{font-size:18px;font-weight:600;letter-spacing:-.015em}
+h3,.legend{font-size:12px;text-transform:uppercase;letter-spacing:.095em;color:var(--sub);font-weight:600}
+button,input,textarea,select{font:inherit;color:inherit;border-radius:7px;border:1px solid #48515a}
+button{font-size:14px;min-height:36px;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:#282e34;padding:6px 13px;font-weight:550;line-height:1.25}
+button:hover{background:#36404a;border-color:#7d8891}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:default}
+button.quiet{background:transparent;border-color:transparent;color:#cfdae2}
+button.quiet:hover{background:#32383e;color:white}
+button.primary{color:#26190f;background:var(--warm);border-color:var(--warm);font-weight:650}
+button.primary:hover{background:#ffc296}
+:focus-visible,.skip:focus{outline:3px solid var(--gold);outline-offset:2px}
+.skip{background:#222;color:white;position:absolute;top:-5em;padding:12px;z-index:3}.skip:focus{top:4px}
+svg{width:18px;height:18px;flex:none;display:block}
+header,.line,.tools,.brand,.bar,.repo,.segment,.foot,#summary,h2{display:flex;align-items:center}
+header,.line,.bar,.tools,.repo{flex-wrap:wrap}
+header{padding:14px 3.3%;gap:20px;background:#171a1e;border-bottom:1px solid var(--stroke)}
+.brand{font-size:21px;letter-spacing:-.04em;gap:11px;font-weight:670}
+.brand svg{width:35px;height:35px}
+.tools{gap:10px;margin-left:auto}
+.segment{gap:3px;padding:3px;background:#101316;border:1px solid var(--stroke);border-radius:8px;max-width:100%;flex-wrap:wrap}
+.segment button{min-height:30px;padding:5px 12px;color:var(--sub);background:none;border:none;font-size:13px;border-radius:5px}
+.segment button:hover{color:white}
+.segment button[aria-pressed=true]{color:#fff;background:#373d44}
+main{width:93.4%;max-width:1580px;margin:0 auto 30px}
+.bar{gap:12px;padding:23px 0}
+.repo{gap:12px;min-width:0}
+.repo svg{color:var(--warm);width:24px;height:24px}
+.repo h2{font-size:24px;font-weight:620;letter-spacing:-.025em;overflow-wrap:anywhere;display:block}
+#source{font-size:13px;border-radius:5px;background:#3a3126;color:#ffcd98;border:1px solid #66503a;padding:3px 9px}
+#source.personal{background:#21352e;border-color:#3d6155;color:var(--good)}
+.workbench{display:grid;grid-template-columns:clamp(258px,22vw,340px) minmax(0,1fr);gap:18px;align-items:stretch}
+aside,.desk>section{background:var(--surface);border:1px solid var(--stroke);border-radius:13px;min-width:0}
+.desk{display:flex;flex-direction:column;gap:16px;min-width:0}
+.line{gap:10px;min-height:36px}
+.number{color:#bfcad2;font:14px var(--mono);background:#2a3036;border-radius:5px;padding:4px 7px}
+aside{padding:20px 15px;display:flex;flex-direction:column}
+aside .line{padding:0 6px;margin-bottom:14px}
+#add{margin-left:auto;color:var(--warm);border-color:#665041;background:#302922}
+#add:hover{background:#503726}
+#tasks{max-height:450px;overflow-y:auto;padding:4px}
+#tasks button{width:100%;display:grid;grid-template-columns:26px 1fr 21px;text-align:left;padding:16px 12px;gap:9px;margin-bottom:7px;border:1px solid transparent;background:transparent;border-radius:9px}
+#tasks button:hover{background:#242a30}
+#tasks button[aria-pressed=true]{background:#362b24;border-color:#a26740}
+#tasks button[aria-pressed=true] .seq{color:var(--warm)}
+.seq{font:14px var(--mono);color:var(--sub)}
+.taskName{font-size:16px;font-weight:600;line-height:1.35;min-width:0;overflow-wrap:anywhere}
+.taskName small{display:block;color:#b7c3cc;font:14px/1.4 var(--mono);margin-top:5px}
+.info{padding:21px 8px 0;border-top:1px solid var(--stroke);margin-top:15px}
+.info p{font-size:14px;color:var(--sub);margin:8px 0 15px}
+.info h3{margin:27px 0 12px}
+.info button{width:100%}
+#trees{max-height:260px;overflow:auto}
+.tree{display:flex;align-items:flex-start;gap:10px;margin:0 0 15px;font:15px/1.4 var(--mono);overflow-wrap:anywhere}
+.tree svg{color:#aabac4;margin-top:2px}
+.tree small{display:block;font-size:13px;color:var(--sub);margin-top:3px}
+.graph{overflow:hidden}
+.graph .line{padding:18px 23px;border-bottom:1px solid var(--stroke)}
+#summary{font-size:14px;margin-left:auto;gap:17px}
+#summary span,.foot,h2{gap:8px}
+#summary span{display:inline-flex;align-items:center;gap:6px}
+.ok{color:var(--good)}.bad,#problem{color:var(--bad)}
+.muted{color:var(--sub)}
+.canvas{background-color:#14181b;background-image:radial-gradient(#30363a 0.8px,transparent 1px);background-size:17px 17px;padding:17px 20px 18px}
+#map{max-height:330px;overflow:auto;padding:4px}
+.lanes{display:grid;grid-template-columns:24% 34% 42%;align-items:center}
+.legend{padding:0 18px 6px}
+.legend span:last-child{padding-left:3px}
+.route{width:100%;text-align:left;display:grid;gap:0;min-height:55px;border:1px solid transparent;padding:7px 13px;background:transparent;font:15px/1.4 var(--mono);color:#e2e7eb}
+.route:hover{background:#23292e}
+.route[aria-pressed=true]{background:#392e25a8;border-color:#72533b}
+.route>span{display:flex;align-items:center;min-width:0;gap:10px;overflow-wrap:anywhere}
+.route .rail{height:32px;flex:1;min-width:26px;margin-right:8px;color:#df935e}
+.rail svg{width:100%;height:100%}
+.route[aria-pressed=true] .rail{color:var(--warm)}
+.route .segmentName{font-weight:600;color:#ffc194}
+.route .folder{color:var(--gold);gap:10px}
+.folder svg{width:22px;height:22px}
+.route .bad,.route .bad .rail{color:var(--bad)}
+.route .symbol{margin-left:auto}
+#editor,.terminal{padding:17px 23px 21px}
+#editor .segment,.terminal .segment{margin-left:auto}
+#editor .segment [aria-pressed=true]{background:#4a3527;color:#ffbc88}
+#remove{color:#c7bdb9}
+#remove:hover{color:var(--bad)}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 18px;margin-top:15px}
+.target,#reuseLabel{grid-column:span 2}
+label{font-size:14px;color:#c2cbd2;display:block;font-weight:500;min-width:0}
+input,textarea,select{display:block;width:100%;background:#111519;border-color:#49535d;color:#f5f5f4;min-height:40px;padding:8px 12px;font:15px/1.4 var(--mono);margin-top:6px}
+input#name{font-family:inherit}
+::placeholder{color:#97a2ad;opacity:1}
+textarea{resize:vertical}
+.terminal{flex-grow:1}
+.terminal h2 svg{color:var(--warm);width:21px;height:21px}
+#cmd,#problems{font:15px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;padding:15px 17px;margin-top:14px;border-radius:8px;background:#0e1215;color:#f5d1b2}
+#cmd:empty{display:none}
+#cmd strong{color:var(--good);font-weight:500}
+#cmd table{width:100%;border-collapse:collapse}#cmd td,#cmd th{border-bottom:1px solid var(--stroke);text-align:left;padding:3px 6px}
+#cmd th{width:23%;color:var(--sub);font-weight:400}
+#problems{color:#ffb9ac;background:#382321;font:14px/1.6 "Segoe UI",system-ui,sans-serif}
+.foot{margin-top:13px;font-size:13px;color:var(--sub)}
+.foot svg{width:15px;height:15px}
+dialog{width:min(92vw,640px);max-height:92vh;border:1px solid #535d65;border-radius:16px;padding:25px;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:#06090cc9}
+dialog .line{justify-content:space-between}
+dialog label,dialog p,dialog li{margin:16px 0}
+dialog p,dialog li{color:#c5ced6;line-height:1.6}
+dialog code{display:block;color:var(--warm);font:14px/1.6 var(--mono);user-select:all;overflow-wrap:anywhere}
+#notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 22px;font-size:15px;background:#f6e5d2;color:#261d14;border-radius:9px;max-width:85vw;z-index:5}
+@media(max-width:1150px){
+ main{width:96%}header{padding:12px 2%}
+ .workbench,.desk{gap:12px}
+ .canvas{padding:14px 8px}.route{font-size:14px;padding:7px 8px}.route>span{gap:5px}.route .rail{margin-right:4px}
+ #editor,.terminal,.graph .line{padding:15px}
+ .fields{gap:12px}aside{padding:15px 10px}
+ .segment button{padding:5px 8px}
+}
+@media(max-width:915px){
+ .workbench{display:block}aside{margin-bottom:12px}.info{margin:6px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 6px 0}
+ .info h3,#trees{display:none}.info button{width:auto;margin-left:auto}.info p{margin:0}
+ #tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#tasks button{padding:10px;grid-template-columns:1fr 20px}.seq{display:none}
+ aside .line{margin-bottom:5px}
+}
+@media(max-width:660px){
+ .fields,#tasks{grid-template-columns:minmax(0,1fr)}.target,#reuseLabel{grid-column:auto}
+ .legend{display:none}.route{display:flex;flex-wrap:wrap;gap:8px}.route .rail{width:36px}
+ .route .folder{width:100%}.bar .tools,header .tools{margin:0;gap:5px}
+ .line{gap:6px}#editor .segment,.terminal .segment{margin:0}header{gap:10px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#editor" data-t="jump"></a>
+<header>
+ <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="15" fill="#ffab6e"/>
+<path fill="none" stroke="#211910" stroke-width="6" stroke-linecap="round" d="M19 16v31m0-6c0-15 26-3 26-21"/>
+<circle cx="19" cy="16" r="6" fill="#211910"/><circle cx="45" cy="18" r="7" fill="#211910"/>
+<path fill="#211910" d="M11 42h12l4 4h25v8H11z"/>
+</svg>
+</span>LXBranchCorm</div>
+ <h1 data-t="title"></h1>
+ <div class="tools">
+  <button id="help" class="quiet" data-icon="help" data-t="guide"></button>
+  <div class="segment"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+ </div>
+</header>
+<main>
+ <section class="bar">
+  <div class="repo"><span data-icon="repo"></span><h2 id="repo"></h2><span id="source"></span></div>
+  <div class="tools">
+   <button id="sample" class="quiet" data-icon="reset" data-t="sample"></button>
+   <button id="start" data-icon="plus" data-t="start"></button>
+   <button id="save" class="primary" data-icon="save" data-t="save"></button>
+  </div>
+ </section>
+ <div class="workbench">
+  <aside>
+   <div class="line"><h2 data-t="tasks"></h2><span class="number" id="count"></span><button id="add" data-icon="plus" data-t="add"></button></div>
+   <div id="tasks"></div>
+   <section class="info">
+    <h2 data-t="inventory"></h2>
+    <p id="stats"></p>
+    <button id="inventory" data-icon="edit" data-t="edit"></button>
+    <h3 data-t="used"></h3>
+    <div id="trees"></div>
+   </section>
+  </aside>
+  <div class="desk">
+   <section class="graph">
+    <div class="line"><h2 data-t="map"></h2><div id="summary" role="status"></div></div>
+    <div class="canvas">
+     <div class="lanes legend"><span data-t="from"></span><span data-t="to"></span><span data-t="destination"></span></div>
+     <div id="map"></div>
+    </div>
+   </section>
+   <section id="editor" tabindex="-1">
+    <div class="line">
+     <h2 data-t="details"></h2><span class="number" id="index"></span>
+     <div class="segment"><button id="new" data-t="create"></button><button id="reuse" data-t="reuse"></button></div>
+     <button class="quiet" id="remove" data-icon="trash" data-t="remove"></button>
+    </div>
+    <div class="fields">
+     <label><span data-t="task"></span><input id="name" maxlength="100"></label>
+     <label id="baseLabel"><span data-t="base"></span><select id="base"></select></label>
+     <label id="newLabel"><span data-t="branch"></span><input id="branch" maxlength="240" placeholder="feat/search"></label>
+     <label id="reuseLabel"><span data-t="existing"></span><select id="existing"></select></label>
+     <label class="target"><span data-t="root"></span><input id="root" maxlength="1024" placeholder="D:/Worktrees"></label>
+     <label><span data-t="folder"></span><input id="folder" maxlength="255" placeholder="search"></label>
+    </div>
+   </section>
+   <section class="terminal">
+    <div class="line">
+     <h2 data-icon="terminal" data-t="review"></h2>
+     <div class="segment"><button id="ps">PowerShell</button><button id="posix">POSIX</button><button id="argv" data-t="arguments"></button></div>
+     <button id="copy" data-icon="copy" data-t="copy"></button>
+    </div>
+    <div id="problems" role="alert" hidden></div>
+    <div id="cmd" tabindex="0"></div>
+    <div class="foot" data-icon="lock" data-t="note"></div>
+   </section>
+  </div>
+ </div>
+</main>
+<dialog id="input" aria-labelledby="inputTitle">
+ <div class="line"><h2 id="inputTitle"></h2><button id="cancel" data-t="cancel"></button></div>
+ <p data-t="paste"></p>
+ <label><span data-t="list"></span><code>git branch --format="%(refname:lstrip=2)"</code><textarea id="branches" rows="3" placeholder="main&#10;dev"></textarea></label>
+ <label><span data-t="worktrees"></span><code>git worktree list --porcelain</code><textarea id="worktrees" rows="5"></textarea></label>
+ <label><span data-t="occupied"></span><textarea id="occupied" rows="2" placeholder="D:/Worktrees/reserved"></textarea></label>
+ <p role="alert" id="problem" hidden></p><button id="apply" class="primary" data-t="apply"></button>
+</dialog>
+<dialog id="guide" aria-labelledby="helpTitle">
+ <div class="line"><h2 data-t="guide" id="helpTitle"></h2><button id="close" data-t="close"></button></div>
+ <ol><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li><li data-t="step4"></li></ol>
+</dialog>
+<div id="notice" role="status" hidden></div>
+<script>'use strict'
+// This module is also inlined into the standalone page. Keep it free of I/O.
+const BranchCorm = (() => {
+  const str = maxLength => ({type:'string',maxLength})
+  const list = (items,maxItems,minItems=0) => ({type:'array',items,maxItems,minItems})
+  const record = (properties,required) => ({type:'object',properties,required,additionalProperties:false})
+  const task = record({
+    name:str(100),mode:{type:'string',enum:['new','reuse']},base:str(240),
+    branch:str(240),root:str(1024),folder:str(255)
+  },['name','mode','branch','root','folder'])
+  const schema = record({
+    branches:list(str(240),2000,1),worktrees:str(262144),
+    occupied:list(str(1024),1000),tasks:list(task,100,1)
+  },['branches','worktrees','tasks'])
+
+  function valid(s,v){
+    if(s.type==='object') return v!==null && typeof v==='object' && !Array.isArray(v) &&
+      s.required.every(k=>Object.hasOwn(v,k)) &&
+      Object.keys(v).every(k=>Object.hasOwn(s.properties,k)&&valid(s.properties[k],v[k]))
+    if(s.type==='array') return Array.isArray(v)&&v.length>=s.minItems&&v.length<=s.maxItems&&v.every(x=>valid(s.items,x))
+    return typeof v==='string' && (s.enum?s.enum.includes(v):v.length<=s.maxLength)
+  }
+  const messages = {
+    shape:['Check the input fields and limits. Supply local branches and 1–100 tasks.','请核对字段和长度，提供本地分支和 1 至 100 项任务。'],
+    branches:['Use unique local branch names, one per line. Check spelling, case and punctuation.','请每行输入一个不同的本地分支短名，检查大小写和标点。'],
+    inventory:['Invalid worktree list. Paste complete git worktree list --porcelain output.','工作树清单无效，请完整粘贴 git worktree list --porcelain 的输出。'],
+    known:['Check the absolute paths in the occupied list.','请检查已占用目录清单中的绝对路径。'],
+    name:['Enter a short task name without shell syntax.','请填写不含命令语法的简短任务名。'],
+    root:['Use an absolute drive path or /path without traversal or shell syntax.','请填写盘符绝对路径或 /路径，去除越界段或命令语法。'],
+    folder:['Use one valid folder name, without separators or shell syntax.','请填写单层有效目录名，去除路径分隔符和命令语法。'],
+    ref:['Enter a valid local branch short name.','请填写有效的本地分支短名。'],
+    base:['Select an exact base from the local branch list.','请选择清单中大小写一致的基线分支。'],
+    mode:['Remove the base when reusing a branch.','复用分支时请移除基线。'],
+    missing:['This branch is missing. Check the case or choose New.','找不到该分支，请核对大小写或选择新建。'],
+    exists:['Branch name overlaps an existing ref. Rename it or choose Reuse.','分支名与已有引用冲突，请改名或选择复用。'],
+    busy:['Branch already checked out. Choose a free branch.','分支已被工作树使用，请选择空闲分支。'],
+    duplicate:['Branch overlaps another task.','分支与其他任务冲突。'],
+    directory:['Folder overlaps another task.','目录与其他任务重叠。'],
+    worktree:['Path overlaps an existing worktree.','路径与已有工作树重叠。'],
+    occupied:['Path overlaps a reserved directory.','路径与已占用目录重叠。']
+  }
+  const fold = s=>s.normalize('NFC').toUpperCase().toLowerCase()
+  const overlaps = (a,b)=>a===b || a.startsWith(b.endsWith('/')?b:b+'/') || b.startsWith(a.endsWith('/')?a:a+'/')
+  const literal = s=>s.length>0 && s===s.trim() && /^[\p{L}\p{M}\p{N} _.'+@=-]+$/u.test(s)
+  const component = s=>literal(s) && !s.endsWith('.') && !/^\.git$/i.test(s) &&
+    !/^(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³]) *(?:\.|$)/i.test(s) && new TextEncoder().encode(s).length<=255
+  const ref = s=>s.length<=240 && !s.startsWith('-') && !s.includes('..') && !s.includes(' ') &&
+    !/^(@|head|refs\/.*|[a-f0-9]{40}|[a-f0-9]{64})$/i.test(s) &&
+    s.split('/').every(x=>component(x)&&!x.startsWith('.')&&!/\.lock$/i.test(x))
+  function absolute(raw){
+    if(raw.length>1024) return null
+    const win=/^[A-Za-z]:[\\/]/.test(raw)
+    if(!win&&!raw.startsWith('/')) return null
+    const path=win?raw.replaceAll('\\','/'):raw
+    const prefix=win?path.slice(0,3):'/'
+    if(path===prefix) return path
+    const tail=path.slice(prefix.length).replace(/\/$/,'')
+    return tail.split('/').every(component)?prefix+tail:null
+  }
+  function parseTrees(text,fail){
+    const reject=()=>fail('inventory')
+    const clean=text.replaceAll('\r\n','\n').replace(/\n+$/,'')
+    if(!clean||/[\r\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(clean.replaceAll('\n',''))) reject()
+    const blocks=clean.split('\n\n'),seen=new Set()
+    if(blocks.length>1000) reject()
+    return blocks.map(block=>{
+      const lines=block.split('\n')
+      if(!lines[0].startsWith('worktree ')) reject()
+      const path=absolute(lines[0].slice(9))
+      if(!path||seen.has(fold(path))) reject()
+      seen.add(fold(path))
+      let branch=null, state, start
+      if(lines[1]==='bare'){ state='bare'; start=2 }
+      else {
+        if(!/^HEAD (?:[\da-f]{40}|[\da-f]{64})$/i.test(lines[1])) reject()
+        if(/^HEAD 0+$/.test(lines[1]))reject()
+        state=lines[2]
+        if(state?.startsWith('branch refs/heads/')){
+          branch=state.slice(18)
+          if(!ref(branch)) reject()
+          state='branch'
+        } else if(state!=='detached') reject()
+        start=3
+      }
+      const flags=[]
+      for(const line of lines.slice(start)){
+        const k=line.split(' ',1)[0]
+        if(!['locked','prunable'].includes(k)||flags.includes(k)) reject()
+        flags.push(k)
+      }
+      return {path,branch,state,flags}
+    })
+  }
+  function plan(input,lang='en'){
+    const message=key=>messages[key][lang==='zh-CN'?1:0]
+    function fail(key){ throw new Error(message(key)) }
+    if(!valid(schema,input)) fail('shape')
+    const {tasks,branches,worktrees,occupied=[]}=input
+    const known=new Set(branches.map(fold))
+    if(known.size!==branches.length||!branches.every(ref)) fail('branches')
+    const trees=parseTrees(worktrees,fail)
+    const used=trees.filter(t=>t.branch)
+    const paths=trees.map(t=>fold(t.path))
+    const reserved=occupied.map(p=>{const v=absolute(p);if(!v)fail('known');return fold(v)})
+    const inventory=new Map(branches.map(s=>[fold(s),s]))
+    const checked=new Set()
+    for(const tree of used){
+      const k=fold(tree.branch)
+      if((inventory.has(k)&&inventory.get(k)!==tree.branch)||checked.has(k))fail('inventory')
+      checked.add(k)
+      known.add(k)
+    }
+    for(const k of known){
+      for(let pos=k.indexOf('/');pos>=0;pos=k.indexOf('/',pos+1)){
+        if(known.has(k.slice(0,pos)))fail('branches')
+      }
+    }
+    const rows=tasks.map(t=>({...t,issues:[]}))
+    const add=(row,code,detail='')=>row.issues.push({code,message:message(code),detail})
+    const location=[],refs=[]
+    rows.forEach((row,i)=>{
+      const {name,root,folder,mode,base,branch}=row
+      if(!literal(name))add(row,'name')
+      const dir=absolute(root)
+      if(!dir)add(row,'root')
+      if(!component(folder))add(row,'folder')
+      else if(dir){
+        row.path=dir.replace(/\/$/,'')+'/'+folder
+        location[i]=fold(row.path)
+        const w=paths.findIndex(p=>overlaps(location[i],p))
+        if(w>=0)add(row,'worktree',trees[w].path)
+        const d=reserved.findIndex(p=>overlaps(location[i],p))
+        if(d>=0)add(row,'occupied',occupied[d])
+      }
+      if(!ref(branch)) add(row,'ref')
+      else {
+        refs[i]=fold(branch)
+        const busy=used.find(t=>fold(t.branch)===refs[i])
+        if(mode==='new'){
+          const match=[...known].find(k=>overlaps(refs[i],k))
+          if(busy)add(row,'busy',busy.path)
+          else if(match)add(row,'exists',branches.find(b=>fold(b)===match)||used.find(t=>fold(t.branch)===match).branch)
+        } else if(!branches.includes(branch)) add(row,'missing')
+        else if(busy)add(row,'busy',busy.path)
+      }
+      if(mode==='new'&&!branches.includes(base)) add(row,'base')
+      if(mode==='reuse'&&base!==undefined)add(row,'mode')
+      function check(values,code){
+        if(!values[i])return
+        for(let j=0;j<i;j++){
+          if(!values[j]||!overlaps(values[i],values[j]))continue
+          if(!row.issues.some(x=>x.code===code))add(row,code,'#'+(j+1))
+          if(!rows[j].issues.some(x=>x.code===code))add(rows[j],code,'#'+(i+1))
+        }
+      }
+      check(refs,'duplicate')
+      check(location,'directory')
+    })
+    let ready=0
+    for(const r of rows){
+      if(r.issues.length)continue
+      ready++
+      const args=r.mode==='new'?['-b',r.branch,r.path,'refs/heads/'+r.base]:[r.path,r.branch]
+      r.argv=['git','worktree','add',...args]
+      const render=quote=>'git worktree add '+args.map(s=>"'"+s.replaceAll("'",quote)+"'").join(' ')
+      r.powershell=render("''")
+      r.posix=render("'\\''")
+    }
+    return {ok:ready===rows.length,ready,blocked:rows.length-ready,trees,rows}
+  }
+  return {plan,schema}
+})()
+if(typeof module==='object') module.exports=BranchCorm
+
+'use strict'
+const $=id=>document.getElementById(id)
+const words={
+ title:['Worktree planner','工作树规划'],
+ jump:['Skip to task details','跳至任务详情'],
+ sample:['Load sample','载入示例'],demo:['Sample data','示例数据'],personal:['Your inventory','自备清单'],
+ start:['New plan','新建计划'],save:['Export plan','导出计划'],guide:['Quick guide','操作指南'],
+ tasks:['Tasks','任务'],add:['Add task','添加任务'],inventory:['Repository','仓库清单'],edit:['Edit inventory','编辑清单'],
+ used:['Existing worktrees','已有工作树'],map:['Worktree map','工作树布局'],from:['Base','基线'],to:['Branch','目标分支'],destination:['Destination','目标目录'],
+ details:['Task details','任务详情'],create:['New branch','新建分支'],reuse:['Reuse branch','复用分支'],remove:['Remove','移除'],
+ task:['Task name','任务名称'],base:['Base branch','基线分支'],branch:['New branch name','新分支名'],
+ existing:['Existing branch','已有分支'],root:['Target root','目标根目录'],folder:['Folder name','目录名'],
+ review:['Command review','命令复核'],arguments:['Arguments','参数表'],copy:['Copy','复制'],
+ note:['Preview only. Check the disk and repository before running any command.','仅供预览。执行命令前请自行核对磁盘和仓库状态。'],
+ cancel:['Cancel','取消'],close:['Close','关闭'],apply:['Use inventory','应用清单'],
+ paste:['Run these read-only commands in your repository. Paste the full outputs below. Nothing is scanned or run here.','在仓库内自行运行以下只读命令，完整粘贴结果。本页不会扫描磁盘或执行命令。'],
+ list:['Local branches · one short name per line','本地分支 · 每行一个短名'],
+ worktrees:['Existing worktrees · keep blank lines between records','已有工作树 · 记录间保留空行'],
+ occupied:['Other occupied paths · optional, one absolute path per line','其他已占用路径 · 可选，每行一个绝对路径'],
+ step1:['The starting plan is a sample. Choose New plan, paste both Git outputs and add any occupied paths. Only supplied paths can be checked.','初始计划为示例。点击“新建计划”，粘贴两份 Git 输出，补充已占用的路径。只能检查已提供的路径。'],
+ step2:['Name each task. Pick a local base and a new branch, or reuse a free local branch. Enter an absolute root such as F:/Build or /Volumes/SSD and one folder name.','为任务命名。选择本地基线和新分支，或复用空闲的本地分支。输入 F:/Build 或 /Volumes/SSD 这样的绝对根目录和单层目录名。'],
+ step3:['Select any task to inspect its command. Resolve conflicts in the editor. Paths and names use conservative, case-insensitive checks. Shell syntax, network paths and traversal are blocked.','选择任务查看命令，在编辑区修复冲突。路径和名称按不区分大小写的保守规则比对，拦截命令语法、网络路径和越界路径。'],
+ step4:['Export a JSON plan with your inventory, issues and both shell formats. Blocked rows have no command. Keep this file private. Reloading clears edits. Only the language choice is remembered.','导出 JSON，包含清单、冲突和两种命令格式。冲突项不生成命令。请妥善保管导出文件，刷新页面会丢失编辑内容。仅语言偏好会保存在本机。'],
+ ready:['ready','项可复核'],blocked:['blocked','项冲突'],branches:['local branches','个本地分支'],trees:['worktrees','个工作树'],
+ discard:['Replace the current edits? Export first if you need to keep them.','确定替换当前修改？如需保留，请先导出。'],
+ deleteTask:['Remove this task from the plan? No files will be changed.','从计划移除此任务？磁盘文件不会变化。'],
+ blank:['Untitled task','未命名任务'],choose:['Select branch','请选择分支'],unset:['Not set','未设置'],
+ detached:['Detached HEAD','分离 HEAD'],bare:['Bare repository','裸仓库'],
+ checking:['Checking inventory…','正在检查清单…'],copied:['Copied to clipboard.','已复制到剪贴板。'],
+ manual:['Use Ctrl+C or ⌘C to copy the selection.','请按 Ctrl+C 或 ⌘C 复制选中内容。'],
+ exported:['JSON download requested. Check your downloads.','已请求下载 JSON，请查看下载记录。'],
+ snapshot:['User-supplied snapshot only. Check paths before use.','仅按所提供的清单预检，使用前请复核路径。'],
+ command:['Command','命令'],option:['Option','选项'],target:['Destination','目标目录'],sourceRef:['Start point','起点'],
+ pasteError:['Paste a single line that fits this field.','请粘贴单行内容，长度不能超出该字段上限。'],
+ cap:['A plan can contain up to 100 tasks.','每份计划最多 100 项任务。']
+}
+const key='LXBranchCorm.language'
+let lang='en'
+try{if(localStorage.getItem(key)==='zh-CN')lang='zh-CN'}catch{}
+const t=k=>words[k][lang==='zh-CN'?1:0]
+const paths={
+ help:'M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20M9 9a3 3 0 1 1 5 2.2c-1 .8-2 1-2 2.8M12 17v.1',
+ repo:'M5 20V5q0-2 2-2h12v15H7a2 2 0 0 0 0 4h12M9 7h6M9 11h3',
+ plus:'M5 12h14M12 5v14',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+ save:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+ edit:'m4 16 12-12 4 4-12 12H4zM14 6l4 4',
+ trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+ terminal:'m4 5 7 7-7 7M12 19h8',
+ copy:'M8 8h12v13H8zM4 16V3h11',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3',
+ ok:'M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20m-4-10 3 3 5-6',
+ bad:'M12 3 2 21h20zM12 10v4m0 3v.1',
+ branch:'M6 8v8m0 0c0-5 12-1 12-8M6 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6m12 0a3 3 0 1 1 0-6 3 3 0 0 1 0 6M6 22a3 3 0 1 1 0-6 3 3 0 0 1 0 6',
+ folder:'M2 6q0-2 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2zM3 10h18'
+}
+function el(tag,cls,text){
+ const n=document.createElement(tag)
+ if(cls)n.className=cls
+ if(text!==undefined)n.textContent=text
+ return n
+}
+function icon(name){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ const path=document.createElementNS(svg.namespaceURI,'path')
+ for(const [k,v] of Object.entries({viewBox:'0 0 24 24','aria-hidden':'true',fill:name==='folder'?'#725229':'none',stroke:'currentColor','stroke-linejoin':'round','stroke-linecap':'round','stroke-width':1.8}))svg.setAttribute(k,v)
+ path.setAttribute('d',paths[name])
+ svg.append(path)
+ return svg
+}
+function rail(curve){
+ const wrapper=el('span','rail'),svg=icon('branch')
+ svg.setAttribute('viewBox','0 0 100 32')
+ svg.setAttribute('preserveAspectRatio','none')
+ const route=svg.firstChild
+ route.setAttribute('d',curve?'M1 25H22C43 25 40 7 62 7H97M1 25H70':'M2 16H96')
+ if(!curve)route.setAttribute('stroke-dasharray','4 5')
+ route.setAttribute('vector-effect','non-scaling-stroke')
+ wrapper.append(svg)
+ return wrapper
+}
+function sample(){
+ return {branches:['main','develop','release/2.4','fix/session','docs/api'],
+  worktrees:'worktree C:/Projects/Atlas\nHEAD '+'a'.repeat(40)+'\nbranch refs/heads/main\n\nworktree D:/Atlas/session\nHEAD '+'b'.repeat(40)+'\nbranch refs/heads/fix/session\n',
+  occupied:[],tasks:[
+   {name:'Search filters',mode:'new',base:'develop',branch:'feat/filters',root:'D:/Worktrees',folder:'atlas-filters'},
+   {name:'Contrast audit',mode:'new',base:'main',branch:'fix/contrast',root:'F:/Reviews',folder:'contrast'},
+   {name:'API reference',mode:'reuse',branch:'docs/api',root:'D:/Worktrees',folder:'api-docs'}
+  ]}
+}
+let input=sample(),demo=true,dirty=false,index=0,shell='ps',plan,starting=false,timer
+const press=(node,v)=>node.setAttribute('aria-pressed',String(v))
+const num=i=>String(i+1).padStart(2,'0')
+function notice(text){
+ clearTimeout(timer)
+ $('notice').textContent=text
+ $('notice').hidden=false
+ timer=setTimeout(()=>$('notice').hidden=true,3500)
+}
+function language(next){
+ lang=next==='zh-CN'?next:'en'
+ document.documentElement.lang=lang
+ document.title='LXBranchCorm · '+t('title')
+ press($('en'),lang==='en')
+ press($('zh'),lang==='zh-CN')
+ document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t))
+ document.querySelectorAll('[data-icon]').forEach(n=>n.replaceChildren(icon(n.dataset.icon),n.textContent))
+ $('notice').hidden=true
+ render(true)
+}
+function options(id,selected){
+ const s=$(id)
+ s.replaceChildren(new Option(t('choose'),''))
+ if(selected&&!input.branches.includes(selected))s.add(new Option(selected,selected))
+ for(const b of input.branches)s.add(new Option(b,b))
+ s.value=selected||''
+}
+function editor(){
+ const r=input.tasks[index],fresh=r.mode==='new'
+ $('index').textContent=num(index)
+ for(const k of ['name','root','folder','branch'])$(k).value=r[k]
+ options('base',r.base)
+ options('existing',fresh?'':r.branch)
+ $('baseLabel').hidden=$('newLabel').hidden=!fresh
+ $('reuseLabel').hidden=fresh
+ press($('new'),fresh)
+ press($('reuse'),!fresh)
+ $('remove').disabled=input.tasks.length===1
+}
+function review(){
+ const r=plan.rows[index]
+ for(const k of ['ps','posix','argv'])press($(k),k===shell)
+ const problem=$('problems'),cmd=$('cmd')
+ problem.hidden=!!r.argv
+ problem.replaceChildren(...r.issues.map(x=>el('div','',x.message+(x.detail?'  '+x.detail:''))))
+ cmd.replaceChildren()
+ $('copy').disabled=!r.argv
+ if(!r.argv)return
+ if(shell==='argv'){
+   const table=el('table')
+   const keys=r.mode==='new'?['command','option','branch','target','sourceRef']:['command','target','existing']
+   const values=[r.argv.slice(0,3).join(' '),...r.argv.slice(3)]
+   keys.forEach((key,i)=>{
+     const row=table.insertRow(),head=el('th','',t(key))
+     head.scope='row'
+     row.append(head,el('td','',values[i]))
+   })
+   cmd.append(table)
+ }else{
+   const text=shell==='ps'?r.powershell:r.posix
+   cmd.append(el('strong','','git worktree add'),text.slice(16))
+ }
+}
+function render(full=false){
+ plan=BranchCorm.plan(input,lang)
+ if(full)editor()
+ $('repo').textContent=plan.trees[0].path.split('/').filter(Boolean).pop()||'/'
+ $('source').textContent=t(demo?'demo':'personal')
+ $('source').className=demo?'':'personal'
+ $('stats').textContent=input.branches.length+' '+t('branches')+'  ·  '+plan.trees.length+' '+t('trees')
+ $('count').textContent=plan.rows.length
+ $('trees').replaceChildren(...plan.trees.map(tree=>{
+   const row=el('div','tree'),content=el('div','',tree.branch||t(tree.state))
+   content.append(el('small','',tree.path))
+   row.append(icon('branch'),content)
+   return row
+ }))
+ const good=el('span','ok',plan.ready+' '+t('ready')),bad=el('span',plan.blocked?'bad':'muted',plan.blocked+' '+t('blocked'))
+ good.prepend(icon('ok'));bad.prepend(icon('bad'))
+ $('summary').replaceChildren(good,bad)
+ for(const k of ['tasks','map'])$(k).replaceChildren()
+ plan.rows.forEach((r,i)=>{
+   const button=el('button'),name=el('span','taskName',r.name||t('blank'))
+   name.append(el('small','',r.branch||t('unset')))
+   const status=()=>{const n=el('span','symbol '+(r.argv?'ok':'bad'));n.append(icon(r.argv?'ok':'bad'));return n}
+   button.append(el('span','seq',num(i)),name,status())
+   const route=el('button','lanes route'),a=el('span'),b=el('span','segmentName'),c=el('span','folder')
+   a.append(r.mode==='new'?r.base||t('unset'):t('reuse'),rail(r.mode==='new'))
+   b.append(icon('branch'),r.branch||t('unset'),rail(false))
+   c.append(icon('folder'),r.path||t('unset'),status())
+   route.append(a,b,c)
+   for(const [host,n] of [['tasks',button],['map',route]]){
+     press(n,i===index)
+     const parts=host==='tasks'?[num(i),r.name||t('blank'),r.branch||t('unset')]:[a.textContent,r.branch||t('unset'),r.path||t('unset')]
+     n.setAttribute('aria-label',[...parts,t(r.argv?'ready':'blocked')].join(' · '))
+     n.onclick=()=>{
+       index=i
+       render(true)
+       $(host).children[i].focus({preventScroll:true})
+       for(const id of ['map','tasks']){
+         const parent=$(id),child=parent.children[i]
+         const rect=child.getBoundingClientRect(),bounds=parent.getBoundingClientRect()
+         if(rect.top<bounds.top||rect.bottom>bounds.bottom)parent.scrollTop+=rect.top-bounds.top-5
+       }
+     }
+     $(host).append(n)
+   }
+ })
+ review()
+}
+for(const id of ['en','zh'])$(id).onclick=()=>{
+ language(id==='en'?'en':'zh-CN')
+ try{localStorage.setItem(key,lang)}catch{}
+}
+window.addEventListener('storage',e=>{if(e.key===key)language(e.newValue)})
+for(const k of ['name','branch','base','existing','folder','root'])$(k).oninput=()=>{
+ input.tasks[index][k==='existing'?'branch':k]=$(k).value
+ dirty=true
+ render()
+}
+// Single-line controls silently strip newlines and truncate pastes by default.
+for(const field of document.querySelectorAll('.fields input')){
+ field.addEventListener('paste',event=>{
+   const text=event.clipboardData.getData('text/plain')
+   const length=field.value.length-(field.selectionEnd-field.selectionStart)+text.length
+   if(/[\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(text)||length>field.maxLength){
+     event.preventDefault()
+     notice(t('pasteError'))
+   }
+ })
+}
+const drafts=new WeakMap()
+for(const mode of ['new','reuse'])$(mode).onclick=()=>{
+ const r=input.tasks[index]
+ if(r.mode===mode)return
+ const cache=drafts.get(r)||{}
+ cache[r.mode]={branch:r.branch,base:r.base}
+ drafts.set(r,cache)
+ r.mode=mode
+ r.branch=cache[mode]?.branch||''
+ if(mode==='new')r.base=cache.new?.base||input.branches[0]
+ else delete r.base
+ dirty=true
+ render(true)
+}
+for(const k of ['ps','posix','argv'])$(k).onclick=()=>{shell=k;review()}
+function empty(branch,root=''){
+ return {name:'',branch:'',mode:'new',base:branch,folder:'',root}
+}
+$('add').onclick=()=>{
+ if(input.tasks.length>=100)return notice(t('cap'))
+ const task=input.tasks[index]
+ input.tasks.push(empty(task.base||input.branches[0],task.root))
+ index=input.tasks.length-1
+ dirty=true
+ render(true)
+ for(const id of ['map','tasks'])$(id).scrollTop=$(id).scrollHeight
+ $('name').focus()
+}
+$('remove').onclick=()=>{
+ if(input.tasks.length<2||!confirm(t('deleteTask')))return
+ input.tasks.splice(index,1)
+ index=Math.min(index,input.tasks.length-1)
+ dirty=true
+ render(true)
+ $('name').focus()
+}
+$('sample').onclick=()=>{
+ if(dirty&&!confirm(t('discard')))return
+ input=sample();index=0;demo=true;dirty=false;shell='ps'
+ render(true)
+}
+$('help').onclick=()=>$('guide').showModal()
+$('close').onclick=()=>$('guide').close()
+$('cancel').onclick=()=>$('input').close()
+for(const id of ['start','inventory'])$(id).onclick=()=>{
+ starting=id==='start'
+ if(starting&&dirty&&!confirm(t('discard')))return
+ $('inputTitle').textContent=t(starting?'start':'edit')
+ $('problem').hidden=true
+ for(const k of ['branches','worktrees','occupied'])$(k).value=starting?'':k==='worktrees'?input[k]:input[k].join('\n')
+ $('input').showModal()
+ $('branches').focus()
+}
+const lines=id=>$(id).value.split('\n').filter(s=>s!=='')
+$('apply').onclick=async()=>{
+ const button=$('apply')
+ button.disabled=true
+ button.textContent=t('checking')
+ await new Promise(requestAnimationFrame)
+ try{
+   const branches=lines('branches')
+   const next={branches,occupied:lines('occupied'),worktrees:$('worktrees').value,tasks:starting?[empty(branches[0])]:input.tasks}
+   BranchCorm.plan(next,lang)
+   if(!$('input').open)return
+   if(starting){index=0;demo=false}
+   else if(demo&&JSON.stringify([input.worktrees,input.branches,input.occupied])!==JSON.stringify([next.worktrees,next.branches,next.occupied]))demo=false
+   dirty=true;input=next
+   $('input').close()
+   render(true)
+   if(starting)$('name').focus()
+ }catch(error){
+   $('problem').textContent=error.message
+   $('problem').hidden=false
+ }finally{button.disabled=false;button.textContent=t('apply')}
+}
+$('copy').onclick=async()=>{
+ const r=plan.rows[index]
+ if(!r.argv)return
+ const value=shell==='ps'?r.powershell:shell==='posix'?r.posix:JSON.stringify(r.argv)
+ try{await navigator.clipboard.writeText(value);notice(t('copied'))}
+ catch{
+   const range=document.createRange()
+   range.selectNodeContents($('cmd'))
+   const selection=getSelection()
+   selection.removeAllRanges();selection.addRange(range)
+   notice(t('manual'))
+ }
+}
+$('save').onclick=()=>{
+ const file={language:lang,sample:demo,note:t('snapshot'),input,plan}
+ const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)+'\n'],{type:'application/json'}))
+ const a=el('a')
+ a.download='LXBranchCorm-plan.json';a.href=url;a.click()
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+ notice(t('exported'))
+}
+language(lang)
+</script>
+</body></html>

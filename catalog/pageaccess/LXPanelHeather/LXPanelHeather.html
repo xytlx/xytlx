@@ -1,0 +1,613 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXPanelHeather</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#202829;--quiet:#536061;--line:#c9d0d0;--base:#edf0f1;--gold:#ffda36;--focus:#006f69;color:var(--ink);background:var(--base);font:16px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+body,p,h1,h2,h3,h4,ol,pre{margin:0}
+body{padding-bottom:16px}
+::selection{background:#ffe467;color:#222}
+[hidden]{display:none!important}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;line-height:1.35;min-height:40px;padding:8px 15px;border:1px solid #b4bdbe;border-radius:8px;background:#fff}
+button:hover{background:#f8fbfa;border-color:#647070}
+button:active{background:#e3e9e8}
+button:disabled{opacity:.55;cursor:progress}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+button svg,.current svg,#help svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1300px,92%);margin:auto}
+.row,.tools,nav,.langs,.current,#bindings,#bindings>div{display:flex;align-items:center}
+.row{gap:12px}
+header{background:#fafbfb;border-bottom:1px solid var(--line)}
+header .row{min-height:77px}
+.brand svg{display:block;width:39px;height:39px}
+header strong{font-size:20px;letter-spacing:-.55px}
+.sub{margin-left:6px;padding-left:18px;border-left:1px solid var(--line);font-size:14px;color:var(--quiet)}
+nav{margin-left:auto;gap:20px}
+.langs{background:#e4e9e9;border-radius:9px;padding:3px}
+.langs button,.quiet{background:none;border:0}
+.langs button{min-height:32px;padding:5px 13px;border-radius:6px;font-size:13px}
+.langs button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #19201e2b}
+.quiet:hover,.langs button:hover{background:#d9dfdf}
+.intro{justify-content:space-between;gap:20px;margin:32px 0 24px}
+h1{font-size:clamp(28px,2.6vw,38px);line-height:1.2;letter-spacing:-.035em;font-weight:680}
+p{color:var(--quiet);margin-top:8px}
+.tools{gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.primary{background:var(--ink);border-color:transparent;color:white}
+.primary:hover{background:#384646}
+.console{background:#d9dedf;padding:14px 14px 0;border-radius:16px;border:1px solid #c1caca;box-shadow:inset 0 1px 0 #fff}
+.lanes{display:grid;grid-template-columns:23fr 44fr 33fr;gap:14px}
+section{min-width:0;border-radius:9px;background:white;box-shadow:0 1px 4px #0a161924;position:relative}
+section.chosen{outline:3px solid var(--gold);box-shadow:0 0 0 4px #8c782d}
+section h2 button{width:100%;border:none;border-radius:9px 9px 0 0;border-bottom:1px solid #dae1e0;background:#f9fafa;min-height:56px;justify-content:flex-start;font-size:16px;letter-spacing:-.01em;gap:11px;text-align:left}
+section h2 button:hover{background:#edf2f1}
+section h2 b{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:5px;background:var(--gold);font-weight:750;font-size:15px}
+.chosen h2 button{background:#fff9db}
+.chosen h2 b{color:var(--gold);background:var(--ink)}
+section h2 svg{margin-left:auto;color:var(--quiet);flex:none}
+.pane{height:clamp(300px,calc(100vh - 516px),540px);overflow:auto;overscroll-behavior:contain;scrollbar-color:#8c9a9b #f2f5f5;scrollbar-width:thin;border-radius:0 0 9px 9px}
+.pane:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+#stops{list-style:none;padding:4px 20px}
+#stops li{display:flex;align-items:center;position:relative;min-height:49px;gap:13px;font-size:15px;font-weight:520;line-height:1.3}
+#stops li:before{content:"";display:block;width:9px;height:9px;border-radius:50%;border:2px solid #637f79;background:white;flex:none;z-index:1}
+#stops li:first-child:before,#stops li:last-child:before{background:#296856;border-color:#296856}
+#stops li:not(:last-child):after{content:"";position:absolute;top:50%;left:6px;height:100%;border-left:1px dashed #93aaa6}
+#stops small{margin-left:auto;color:#596668;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scene svg{display:block;width:100%;height:auto}
+.story{padding:20px 25px 30px}
+.story h3{font-size:26px;line-height:1.22;letter-spacing:-.03em}
+.story h4{font-size:20px;line-height:1.4;margin-top:24px}
+.story p{font-size:16px;line-height:1.68;color:#394948;margin-top:12px}
+#custom{font:15px/1.6 Consolas,monospace;tab-size:4;padding:19px;white-space:pre}
+table{font-size:14px;border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;width:max-content;min-width:100%}
+td,th{padding:0 18px;height:43px;text-align:right;white-space:nowrap;border-bottom:1px solid #e6eaea}
+th{position:sticky;top:0;background:#edf2f2;color:#455153;font-size:13px;font-weight:600;z-index:1}
+td:first-child,th:first-child{text-align:left;width:62px;padding-left:20px}
+td:nth-child(2){min-width:89px}
+td:nth-child(3){width:180px}
+td:nth-child(n+7){min-width:101px}
+.more:after{content:"";position:absolute;bottom:0;top:57px;right:0;width:18px;border-radius:0 0 9px;background:linear-gradient(90deg,transparent,#788b8d24);pointer-events:none}
+td i{display:inline-block;width:72px;height:8px;background:#dce6e4;border-radius:2px;vertical-align:middle;margin-left:12px}
+td i:after{content:"";display:block;width:var(--width);height:100%;background:#377367;border-radius:2px}
+tr:hover td{background:#f0f7f6}
+.status{margin:14px -15px -1px;background:#232b2d;border-radius:0 0 16px 16px;color:white;padding:10px 18px;min-height:56px;font-size:14px;gap:20px}
+.current{gap:10px;font-weight:600;color:#ffdf4d}
+#meter{padding-left:20px;border-left:1px solid #616c6d;white-space:pre-wrap;color:#ecf2f2;font-variant-numeric:tabular-nums}
+#leave{margin-left:auto;padding:4px 7px;background:none;border:none;color:white;font-weight:500;min-height:32px}
+#leave:hover{background:#414c4f}
+#leave:focus-visible{outline-color:var(--gold)}
+kbd{padding:2px 7px;min-width:27px;text-align:center;border:1px solid #aeb8ba;border-bottom-width:2px;line-height:1.5;border-radius:5px;background:#fafcfc;font:600 13px/1.5 "Segoe UI",sans-serif;color:var(--ink)}
+#leave kbd{background:#354043;border-color:#8b9899;color:white;border-bottom-width:1px;padding:1px 7px}
+.keys{padding:0 2px;margin-top:22px}
+.keys .row{justify-content:space-between}
+h2{font-size:19px;letter-spacing:-.02em}
+#save{padding-right:8px}
+#bindings{justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-top:12px;padding-top:17px;border-top:1px solid var(--line)}
+#bindings>div{gap:4px;color:#414d4e;font-size:14px}
+#bindings span{margin-left:6px}
+#note{font-size:14px;min-height:21px;margin-top:14px}
+dialog{border:none;border-radius:16px;padding:26px;color:var(--ink);width:min(526px,92%);max-height:92vh}
+dialog::backdrop{background:#16212680}
+dialog h2{font-size:23px}
+dialog .tools{margin-top:21px}
+label{display:block;font-weight:600;margin:14px 0 5px}
+textarea{display:block;border:1px solid #778888;border-radius:6px;width:100%;resize:vertical;padding:11px;margin-bottom:12px;caret-color:#10645d}
+#error{color:#a82b0a;font-size:14px;min-height:21px}
+#help ol{padding:0;list-style:none}
+#help li{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid var(--line)}
+#help svg{width:38px;height:38px;flex:none;background:#fff2b2;border-radius:6px;padding:7px}
+#help li p{margin-top:4px;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:1120px){
+ .wrap{width:95%}.intro{margin-top:24px}.intro p{font-size:14px}
+ #stops{padding-inline:12px}#stops li{gap:7px;font-size:14px}#stops small{font-size:12px}
+ .tools button{padding-inline:10px}.lanes{grid-template-columns:25fr 42fr 33fr}
+ nav{gap:6px}#bindings{justify-content:flex-start}
+}
+@media(max-width:900px){
+ .sub{display:none}.intro,.status,header .row{flex-wrap:wrap}
+ .lanes{grid-template-columns:1fr}.pane{height:285px}
+ header .row{padding:11px 0}nav{flex-wrap:wrap;margin-left:0}
+ #meter{border:0;padding-left:0}
+ .status{position:sticky;bottom:0;z-index:2}
+ .tools{justify-content:flex-start}.keys .row{flex-wrap:wrap}
+ section{scroll-margin:10px 0 70px}.intro{gap:13px}
+}
+@media(forced-colors:active){section.chosen{outline:4px solid Highlight}}</style>
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <div class="brand" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect x="2" y="2" width="124" height="124" rx="26" fill="#202628"/>
+<path d="M39 25H23v78h16m50 0h16V25H89" fill="none" stroke="#e7eded" stroke-width="9" stroke-linejoin="round"/>
+<path d="M43 52l21-23 21 23H70v24h15L64 99 43 76h15V52z" fill="#ffda36"/>
+</svg></div><strong>LXPanelHeather</strong>
+    <span class="sub" data-t="offline"></span>
+    <nav>
+      <button id="setup" class="quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.5h1m2 0h1M12 12v5m-2.5-2.5h5"/></svg><span data-t="setup"></span></button>
+      <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro row">
+    <div><h1 data-t="title"></h1><p id="guide" data-t="guide"></p></div>
+    <div class="tools">
+      <button id="sample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg><span data-t="sample"></span></button>
+      <button id="paste" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span data-t="paste"></span></button>
+    </div>
+  </div>
+  <div class="console">
+    <div class="lanes">
+      <section>
+        <h2><button id="pick1" aria-controls="pane1"><b>1</b><span data-t="index"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-4-4 4 4 4-4M8 7l4-4 4 4"/></svg></button></h2>
+        <div class="pane" role="region" id="pane1" aria-labelledby="pick1" tabindex="0"><ol id="stops"></ol></div>
+      </section>
+      <section class="chosen">
+        <h2><button id="pick2" aria-controls="pane2"><b>2</b><span id="reader"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-4-4 4 4 4-4M8 7l4-4 4 4"/></svg></button></h2>
+        <div class="pane" role="region" id="pane2" aria-labelledby="pick2" tabindex="0">
+          <article id="article">
+            <div class="scene" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 212" width="600" height="212">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a5ced0"/><stop offset=".61" stop-color="#ffe7b2"/></linearGradient>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#d8e0bc"/><stop offset="1" stop-color="#5baca7"/></linearGradient>
+  <path id="fir" d="M0 0l-4 14 2-1-5 13 4-2-7 15 6-2-8 17H-1v5h2v-5h11L4 37l6 2-7-15 4 2-5-13 2 1z"/>
+  <g id="grove"><use href="#fir"/><use href="#fir" transform="translate(12 12) scale(.81)"/><use href="#fir" transform="translate(24 -8) scale(1.23)"/><use href="#fir" transform="translate(41 9) scale(.88)"/><use href="#fir" transform="translate(50 18) scale(.67)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h600v212H0z"/>
+<circle cx="443" cy="59" r="35" fill="#ffe478"/>
+<path fill="#fff4d4" opacity=".8" d="M0 42l81-4 19 4h65l-55 4H0zm366 9h76l39 4H349zm50 30 78-7 106 4v4H416zM189 23h100l-51 3z"/>
+<path fill="#8eaba9" d="M0 98l47-21 24 6 42-25 32 14 46 14 52-34 55 16 56-18 21 15 46 24 32-8 35 6 47-26 65 29v80H0z"/>
+<path fill="#547a7e" d="M0 72l72 34 37-3 74-43 27 9 45-32 11 1 12-11 29 29 11 1 33 29 11-4 17 10 43 14 45 32H0z"/>
+<path fill="#284e5a" d="M278 27l29 29 11 1 33 29-18-6-27-17-4 1 16 17-27-17 5 14-17-22-11 14 12-26zM183 60l45 27-24-3 9 16-23-22-26 5zM259 43l-35 60-30 19 47-27z"/>
+<path fill="#fff9e4" d="M186 88l69-51 11 1 12-11 29 29 11 1 21 19-29-15-8 1-16-13-8-13-8 15-20 11 8-17-31 28 1-9zM133 90l50-30 21 9-20-2-8 9 2-8z"/>
+<path fill="#356669" d="M0 83l41 4 89 28 31-6 86 28 82-29 66-7 73 9 39-21 45-4 48-18v100H0z"/>
+<path fill="#244f53" d="M0 89l55 17 25 10 49 3 54 18 94 8 58-13 74-11 85-12 106-28v90H0z"/>
+<path fill="url(#water)" d="M0 151h600v61H0z"/>
+<path fill="#e9e0ad" d="M385 152h102l-33 3 48 3h-95l31 3-70 4h116l-35 3 19 3h-76l36-5-83-1 45-5 24-3-19-1z"/>
+<path fill="#153a3e" d="M0 118l68 15 56 5 58 13 50 5-68 2-38 4 48 7 61 13 62 30H0zm600-8-68 16-45 19-73 10 100-1 42 11-57 22-32 25h133z"/>
+<g fill="#244f53"><use href="#grove" transform="translate(159 126) scale(.46)"/><use href="#grove" transform="translate(115 109) scale(.72)"/><use href="#grove" transform="translate(468 125) scale(.45)"/><use href="#grove" transform="translate(511 97) scale(.8)"/></g>
+<g fill="#153a3e"><use href="#grove" transform="translate(14 60) scale(1.75)"/><use href="#grove" transform="translate(91 116) scale(.8)"/><use href="#grove" transform="translate(545 76) scale(1.7)"/></g>
+<path fill="#0e2c30" d="M0 160l107 29 40 2 57 21H0zm600 12-76 21-89 19h165z"/>
+<g fill="#0e2c30"><use href="#grove" transform="translate(0 95) scale(1.94)"/><use href="#grove" transform="translate(89 152) scale(.95)"/><use href="#grove" transform="translate(521 149) scale(1.2)"/><use href="#fir" transform="translate(585 45) scale(3)"/></g>
+<path d="M231 164h47m27 9h36m-68 14h78m44 12h22m-47-21h60m-173-21h71" stroke="#dce8c8" stroke-width="1.6"/>
+<path d="M117 40l6 3 6-4m9-6 5 2 5-4m-12 17 5 2 4-3" fill="none" stroke="#2d4f53" stroke-width="1.5"/>
+</svg></div>
+            <div class="story"><h3 data-t="ridge"></h3><p data-t="story1"></p><p data-t="story2"></p><h4 data-t="lake"></h4><p data-t="story3"></p><p data-t="story4"></p><h4 data-t="light"></h4><p data-t="story5"></p><p data-t="story6"></p></div>
+          </article>
+          <pre id="custom" hidden></pre>
+        </div>
+      </section>
+      <section>
+        <h2><button id="pick3" aria-controls="pane3"><b>3</b><span data-t="log"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18m-4-4 4 4 4-4M8 7l4-4 4 4M3 12h18M7 8l-4 4 4 4m10-8 4 4-4 4"/></svg></button></h2>
+        <div class="pane" role="region" id="pane3" aria-labelledby="pick3" tabindex="0">
+          <table><thead><tr><th data-t="point"></th><th data-t="distance"></th><th data-t="height"></th><th data-t="time"></th><th data-t="temp"></th><th data-t="wind"></th><th data-t="humidity"></th><th data-t="pressure"></th><th data-t="view"></th><th data-t="cloud"></th></tr></thead><tbody id="records"></tbody></table>
+        </div>
+      </section>
+    </div>
+    <div class="status row">
+      <div class="current"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/><circle cx="12" cy="12" r="3"/></svg><span id="current" role="status"></span></div>
+      <span id="meter"></span>
+      <button id="leave"><kbd>Esc</kbd><span data-t="leave"></span></button>
+    </div>
+  </div>
+  <div class="keys">
+    <div class="row"><h2 data-t="keys"></h2>
+      <button id="save" class="quiet"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-t="save"></span></button></div>
+    <div id="bindings">
+      <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><span data-t="select"></span></div>
+      <div><kbd>Tab</kbd><span data-t="next"></span></div>
+      <div><kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd><span data-t="move"></span></div>
+      <div><kbd>PgUp</kbd><kbd>PgDn</kbd><span data-t="page"></span></div>
+      <div><kbd>Home</kbd><kbd>End</kbd><span data-t="edges"></span></div>
+    </div>
+  </div>
+  <p id="note" role="status"></p>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+  <h2 id="editorTitle" data-t="edit"></h2><p data-t="editHelp"></p>
+  <label for="input" data-t="text"></label><textarea id="input" autofocus rows="9" spellcheck="false"></textarea>
+  <input type="file" id="file" hidden accept=".txt,.md,.log,.csv,text/plain">
+  <button id="choose" data-t="file"></button><p id="error" role="alert"></p>
+  <div class="tools"><button data-close data-t="cancel"></button><button id="apply" class="primary" data-t="apply"></button></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle" data-t="confirm"></h2><p data-t="warning"></p>
+  <div class="tools"><button data-close autofocus data-t="cancel"></button><button id="restore" class="primary" data-t="restore"></button></div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+  <h2 id="helpTitle" data-t="setup"></h2><p data-t="purpose"></p>
+  <ol>
+    <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 6h8l2 3h10v11H2zM12 1v6m-2-2 2 2 2-2"/></svg><div><b data-t="unzip"></b><p>LXPanelHeather-Extension.zip</p></div></li>
+    <li><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><circle cx="15" cy="12" r="3"/></svg><div><b data-t="enable"></b><p>chrome://extensions &nbsp; / &nbsp; edge://extensions</p></div></li>
+    <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10V5h18v5M12 21V10m-4 4 4-4 4 4"/></svg><div><b data-t="load"></b><p data-t="folder"></p></div></li>
+    <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v17l5-5 4 6 3-2-4-6h7z"/></svg><div><b data-t="start"></b><p data-t="switch"></p></div></li>
+  </ol>
+  <div class="tools"><button data-close class="primary" data-t="done"></button></div>
+</dialog>
+<script>(() => {
+  'use strict';
+  const movement=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','PageDown','PageUp','Home','End'];
+  const language=value=>value==='zh-CN'?'zh-CN':'en';
+  const range=(mode,size,view)=>['auto','scroll','overlay'].includes(mode)&&view>0?Math.max(0,size-view):0;
+  function command(e){
+    if(e.isComposing||e.keyCode===229||e.altKey||e.metaKey||e.ctrlKey)return null;
+    if(e.key==='Tab')return e.shiftKey?'previous':'next';
+    if(e.shiftKey)return null;
+    if(e.key==='Escape')return 'exit';
+    if(e.key==='r'||e.key==='R')return 'rescan';
+    if(/^[1-9]$/.test(e.key))return Number(e.key);
+    return movement.includes(e.key)?e.key:null;
+  }
+  function dimensions(el){
+    const s=getComputedStyle(el);
+    const w=el.clientWidth,h=el.clientHeight;
+    return {w,h,x:range(s.overflowX,el.scrollWidth,w),y:range(s.overflowY,el.scrollHeight,h),
+      rtl:s.direction==='rtl',left:el.scrollLeft,top:el.scrollTop};
+  }
+  function move({x,y,left,top,w,h,rtl},key){
+    const sign=rtl?-1:1;
+    const clamp=(value,max)=>Math.max(0,Math.min(max,value));
+    if(key==='ArrowUp')top-=48;
+    if(key==='ArrowDown')top+=48;
+    if(key==='ArrowLeft')left-=48;
+    if(key==='ArrowRight')left+=48;
+    const page=key==='PageDown'?1:key==='PageUp'?-1:0;
+    if(y){
+      top+=page*Math.max(1,Math.round(h*.9));
+      if(key==='Home')top=0;
+      if(key==='End')top=y;
+    }else{
+      left+=sign*page*Math.max(1,Math.round(w*.9));
+      if(key==='Home')left=0;
+      if(key==='End')left=sign*x;
+    }
+    return [sign*clamp(sign*left,x)||0,clamp(top,y)];
+  }
+  function scroll(el,key){
+    const d=dimensions(el);
+    const [left,top]=move(d,key);
+    el.scrollTo({left:d.x?left:d.left,top:d.y?top:d.top,behavior:'instant'});
+  }
+  function meter(el,zh){
+    const d=dimensions(el);
+    const value=(n)=>Math.max(0,Math.round(n));
+    const x=d.rtl?d.x+d.left:d.left;
+    const parts=[];
+    if(d.x)parts.push('← '+value(x)+'   '+value(d.x-x)+' →');
+    if(d.y)parts.push('↑ '+value(d.top)+'   '+value(d.y-d.top)+' ↓');
+    return parts.length?(zh?'剩余 ':'Remaining ')+parts.join('   ·   ')+' px':(zh?'内容已全部显示':'All content fits');
+  }
+  const api={language,range,command,move,dimensions,scroll,meter};
+  if(typeof module!=='undefined'&&module.exports)module.exports=api;
+  else globalThis.LXPanelCore=api;
+})();</script>
+<script id="messages" type="application/json">{
+  "en": {
+    "offline": "Offline practice",
+    "title": "Keyboard scroll practice",
+    "guide": "Press 1, 2 or 3 to pick a panel. Use the arrow keys to scroll it.",
+    "setup": "Extension setup",
+    "sample": "Reset example",
+    "paste": "Use your text",
+    "index": "Route stops",
+    "reader": "Trail notes",
+    "custom": "Your text",
+    "log": "Elevation log",
+    "point": "Point",
+    "distance": "Distance",
+    "height": "Elevation",
+    "time": "Time",
+    "temp": "Temperature",
+    "wind": "Wind", "humidity":"Humidity", "cloud":"Cloud cover", "pressure":"Pressure","view":"Visibility",
+    "ridge": "North Ridge Traverse",
+    "story1": "The first light reached the snow before it reached the lake. From the wooden bridge, the ridge looked close enough to touch. The path to it took most of the morning.",
+    "story2": "Above the pines, the trail split around a field of dark boulders. We took the western branch and stopped at a narrow saddle to listen to the wind.",
+    "lake": "Beyond the tree line",
+    "story3": "A pair of ravens rode the air above the pass. Each time a wing tilted, a feather caught the sun. Below us the lake narrowed to a silver thread between two spurs.",
+    "story4": "At the lookout we opened our notebooks. The view had changed since the last survey. A ribbon of water crossed the gravel where a snowbank had stood in May.",
+    "light": "The long way back",
+    "story5": "The descent followed a dry creek to a stand of birch. Every few minutes the wind flipped the leaves over and turned the whole hillside white.",
+    "story6": "Just before dusk we found the old bridge again. Its shadow stretched across the water and met the reflection of the ridge we had crossed.",
+    "stops": "Lake Gate|Pine Bend|Old Bridge|Birch Grove|Rock Garden|West Saddle|North Ridge|High Pass|Raven Point|East Spur|Stone Arch|Moss Creek|Silver Bay|Cedar Bank|Ferry Cove|Lookout|South Fork|Meadow|Reed Pond|Lake Gate",
+    "leave": "Exit",
+    "keys": "Keyboard shortcuts",
+    "save": "Save key guide",
+    "select": "Select panel",
+    "next": "Next panel",
+    "move": "Scroll",
+    "page": "Page up / down",
+    "edges": "Start / end",
+    "edit": "Practice with your text",
+    "editHelp": "Paste text or open a UTF-8 file up to 256 KiB. Panel 2 keeps long lines so you can scroll sideways. Your text stays in this window.",
+    "text": "Plain text",
+    "file": "Open a text file",
+    "apply": "Use in panel 2",
+    "cancel": "Cancel",
+    "confirm": "Restore the example?",
+    "warning": "This removes your text from panel 2 and returns all three panels to the top. Your original file will stay unchanged.",
+    "restore": "Restore example",
+    "empty": "Add some text before continuing.",
+    "size": "Choose a shorter text or a file up to 256 KiB.",
+    "invalid": "Unable to read this file. Try a plain UTF-8 text file.",
+    "busy": "Reading your file…",
+    "reset": "The example is back at the start.",
+    "saved": "Key guide prepared as a text file. Check your browser’s downloads.",
+    "idle": "Press 1, 2 or 3 to resume.",
+    "prev": "Previous panel",
+    "again": "Scan again in the extension",
+    "purpose": "This practice page works on its own. To control panels on other pages, load the extension in Chrome or Edge.",
+    "unzip": "Extract the extension ZIP to a permanent folder.",
+    "enable": "Open the extensions page and enable Developer mode.",
+    "load": "Choose Load unpacked.",
+    "folder": "Select the folder containing manifest.json. Keep the folder in place.",
+    "start": "On a regular web page, open LXPanelHeather in the toolbar and choose Scan this page.",
+    "switch": "Use 1–9 or Tab to switch. Press R to rescan or Esc to exit. Internal pages and editors are excluded.",
+    "done": "Got it"
+  },
+  "zh-CN": {
+    "offline": "离线练习",
+    "title": "滚动区域键盘练习",
+    "guide": "按 1、2 或 3 选中一个区域，再用方向键单独滚动。",
+    "setup": "扩展安装",
+    "sample": "重置示例",
+    "paste": "使用自己的文本",
+    "index": "沿途站点",
+    "reader": "路线笔记",
+    "custom": "你的文本",
+    "log": "海拔记录",
+    "point": "站点",
+    "distance": "里程",
+    "height": "海拔",
+    "time": "时间",
+    "temp": "气温",
+    "wind": "风速", "humidity":"湿度", "cloud":"云量", "pressure":"气压","view":"能见度",
+    "ridge": "穿越北岭",
+    "story1": "山巅的积雪先亮了起来，晨光稍后才落到湖面。从木桥上望去，山脊近得仿佛伸手可及。沿着蜿蜒的小路走到那里，却花了大半个上午。",
+    "story2": "松林上方，一片深色的巨石把小径分成了两支。我们沿西侧的小路而行，在狭窄的鞍部停下来听风。",
+    "lake": "林线之上",
+    "story3": "两只渡鸦乘风掠过山口。每当翅膀稍稍倾斜，羽毛就会闪过一线阳光。俯视群山，湖面在两道山脊之间收成一条银线。",
+    "story4": "到了观景台，我们摊开了记录本。眼前的景象和上回考察时已经不同，五月的雪堆消失了，一道细流横穿碎石坡。",
+    "light": "沿湖归途",
+    "story5": "下山的路沿干涸的溪沟通往一片桦树林。风不时掀起树叶，露出浅色的叶背，整个山坡跟着泛白。",
+    "story6": "黄昏前我们又看见了那座旧木桥。桥的影子横过水面，与刚刚翻越的那道山脊的倒影相接。",
+    "stops": "湖畔入口|松林湾|旧木桥|白桦林|石阵|西鞍部|北岭|高山口|渡鸦峰|东支脊|石拱门|苔溪|银湾|杉木岸|渡口湾|观景台|南岔口|草甸|芦苇塘|湖畔入口",
+    "leave": "退出",
+    "keys": "按键速查",
+    "save": "导出按键速查",
+    "select": "选择区域",
+    "next": "切换到下一区域",
+    "move": "滚动",
+    "page": "翻页",
+    "edges": "开头与末尾",
+    "edit": "使用自己的文本练习",
+    "editHelp": "粘贴文字或选择不超过 256 KiB 的 UTF-8 文件。第 2 区保留长行，方便横向滚动。文本只留在本窗口。",
+    "text": "纯文本",
+    "file": "选择文本文件",
+    "apply": "放入第 2 区",
+    "cancel": "取消",
+    "confirm": "恢复内置示例？",
+    "warning": "这会移除第 2 区中的个人文本，并让三个区域回到开头。原文件保持不变。",
+    "restore": "恢复示例",
+    "empty": "请先输入一些文字。",
+    "size": "请缩短文本或选择不超过 256 KiB 的文件。",
+    "invalid": "无法读取此文件。请改用 UTF-8 纯文本文件。",
+    "busy": "正在读取文件…",
+    "reset": "示例已回到开头。",
+    "saved": "已生成按键速查文本，请查看浏览器下载记录。",
+    "idle": "按 1、2 或 3 继续练习。",
+    "prev": "切换到上一区域",
+    "again": "在扩展中重新扫描",
+    "purpose": "此离线页面可以独立练习。如需控制其他网页，请在 Chrome 或 Edge 中加载扩展。",
+    "unzip": "把扩展压缩包解压到固定文件夹。",
+    "enable": "打开扩展管理页，开启开发者模式。",
+    "load": "选择“加载已解压的扩展程序”。",
+    "folder": "选中直接包含 manifest.json 的文件夹，安装后保留该文件夹。",
+    "start": "在普通网页上，从工具栏打开 LXPanelHeather，选择“扫描当前网页”。",
+    "switch": "用 1–9 或 Tab 切换。按 R 重扫，按 Esc 退出。浏览器内部页与编辑区不参与扫描。",
+    "done": "知道了"
+  }
+}</script>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const dict=JSON.parse($('messages').textContent);
+const core=LXPanelCore, pref='lxph.language';
+const panes=[1,2,3].map(n=>$('pane'+n));
+const heights=[842,918,1064,1210,1386,1490,1675,1792,1688,1520,1417,1260,1118,1080,978,1030,939,877,856,842];
+const limit=256*1024;
+let lang='en',selected=2,engaged=false,custom=false,note='',error='',request=0;
+const t=key=>dict[lang][key];
+const pad=n=>String(n).padStart(2,'0');
+const names=()=>[t('index'),t(custom?'custom':'reader'),t('log')];
+function show(key){
+  note=key;
+  $('note').textContent=key?t(key):'';
+}
+function issue(key){
+  error=key;
+  $('error').textContent=key?t(key):'';
+}
+function fillRecords(){
+  heights.forEach((height,i)=>{
+    const row=$('records').insertRow();
+    const time=i*19+385;
+    const distance=(i*.8).toFixed(1)+' km';
+    const fields=[pad(i+1),distance,height+' m',pad(Math.floor(time/60))+':'+pad(time%60),
+      (19-Math.round(height/190))+' °C',(5+i*3%12)+' km/h',
+      (56+i*7%23)+' %',Math.round(1013*Math.exp(-height/8500))+' hPa',(13+i*2%11)+' km',(24+i*5%36)+' %'];
+    fields.forEach(val=>row.insertCell().textContent=val);
+    const bar=document.createElement('i');
+    bar.style.setProperty('--width',Math.round((height-500)/13)+'%');
+    row.cells[2].append(bar);
+    const li=document.createElement('li');
+    li.append(document.createElement('span'),document.createElement('small'));
+    li.lastChild.textContent=distance;
+    $('stops').append(li);
+  });
+}
+function draw(){
+  const last=panes[2];
+  last.parentElement.classList.toggle('more',last.scrollLeft+last.clientWidth<last.scrollWidth-1);
+  const label=selected?selected+'  ·  '+names()[selected-1]:t('idle');
+  if($('current').textContent!==label)$('current').textContent=label;
+  $('meter').hidden=!selected;
+  $('leave').hidden=!selected;
+  if(selected)$('meter').textContent=core.meter(panes[selected-1],lang==='zh-CN');
+  panes.forEach((el,i)=>{
+    el.parentElement.classList.toggle('chosen',selected===i+1);
+    $('pick'+(i+1)).setAttribute('aria-pressed',selected===i+1);
+  });
+}
+function translate(value,save=false){
+  const offsets=panes.map(el=>[el.scrollLeft,el.scrollTop]);
+  lang=core.language(value);
+  document.documentElement.lang=lang;
+  document.title='LXPanelHeather · '+t('title');
+  for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
+  $('reader').textContent=t(custom?'custom':'reader');
+  $('en').setAttribute('aria-pressed',lang==='en');
+  $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+  t('stops').split('|').forEach((label,i)=>$('stops').children[i].firstChild.textContent=label);
+  if(save)try{localStorage.setItem(pref,lang);}catch{}
+  show(note);issue(error);
+  panes.forEach((el,i)=>el.scrollTo(...offsets[i]));
+  draw();
+  if(save&&engaged&&selected)panes[selected-1].focus({preventScroll:true});
+}
+function select(n,focus=true){
+  selected=n;
+  engaged=true;
+  const pane=panes[n-1];
+  if(focus){
+    pane.focus({preventScroll:true});
+    const rect=pane.parentElement.getBoundingClientRect();
+    if(rect.top<0||rect.bottom>innerHeight)pane.parentElement.scrollIntoView({block:'nearest'});
+  }
+  draw();
+}
+function leave(){
+  const last=selected;
+  engaged=false;selected=0;
+  draw();
+  if(last)$('pick'+last).focus({preventScroll:true});
+}
+function useText(value){
+  custom=value!==null;
+  $('article').hidden=custom;
+  $('custom').hidden=!custom;
+  $('custom').textContent=value??'';
+  $('reader').textContent=t(custom?'custom':'reader');
+  panes[1].scrollTo(0,0);
+  select(2);
+}
+function reset(){
+  for(const el of panes)el.scrollTo(0,0);
+  $('input').value='';
+  useText(null);
+  show('reset');
+}
+function download(){
+  const rows=[['1–9','select'],['Tab','next'],['Shift + Tab','prev'],['← ↑ ↓ →','move'],['PgUp / PgDn','page'],['Home / End','edges'],['R','again'],['Esc','leave']];
+  const body='LXPanelHeather · '+t('keys')+'\n\n'+rows.map(([keys,k])=>keys+'    '+t(k)).join('\n')+'\n\n'+t('switch')+'\n';
+  const url=URL.createObjectURL(new Blob([body],{type:'text/plain;charset=utf-8'}));
+  const link=document.createElement('a');
+  link.href=url;link.download='LXPanelHeather-'+lang+'.txt';link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+  show('saved');
+}
+panes.forEach((el,i)=>{
+  $('pick'+(i+1)).addEventListener('click',()=>select(i+1));
+  el.addEventListener('focus',()=>{
+    if(!engaged){selected=i+1;draw();}
+  });
+  el.addEventListener('click',()=>select(i+1));
+  el.addEventListener('scroll',draw,{passive:true});
+});
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||e.defaultPrevented||e.target.closest('textarea,input,[contenteditable]'))return;
+  const cmd=core.command(e);
+  if(!cmd||cmd==='rescan')return;
+  if(typeof cmd==='number'){
+    if(cmd<=3){e.preventDefault();select(cmd);}
+    return;
+  }
+  if(!selected||!panes.includes(document.activeElement)&&document.activeElement!==document.body)return;
+  if(!engaged&&['next','previous'].includes(cmd))return;
+  e.preventDefault();
+  if(cmd==='exit'){leave();return;}
+  if(cmd==='next'||cmd==='previous'){select((selected+(cmd==='next'?0:1))%3+1);return;}
+  if(!engaged)select(selected);
+  core.scroll(panes[selected-1],cmd);
+  draw();
+});
+$('leave').addEventListener('click',leave);
+$('en').addEventListener('click',()=>translate('en',true));
+$('zh').addEventListener('click',()=>translate('zh-CN',true));
+window.addEventListener('storage',e=>{if(e.key===pref)translate(e.newValue);});
+$('setup').addEventListener('click',()=>$('help').showModal());
+$('save').addEventListener('click',download);
+$('paste').addEventListener('click',()=>{
+  issue('');$('input').value=custom?$('custom').textContent:'';
+  $('editor').showModal();
+});
+$('apply').addEventListener('click',()=>{
+  const value=$('input').value;
+  if(!value.trim()){issue('empty');return;}
+  if(new Blob([value]).size>limit){issue('size');return;}
+  $('editor').close();useText(value);show('');
+});
+$('choose').addEventListener('click',()=>$('file').click());
+function loading(value){
+  for(const id of ['input','apply','choose'])$(id).disabled=value;
+}
+$('editor').addEventListener('close',()=>{request++;loading(false);});
+$('file').addEventListener('change',async()=>{
+  const file=$('file').files[0];
+  if(!file)return;
+  $('file').value='';
+  if(file.size>limit){issue('size');return;}
+  const ticket=++request;
+  loading(true);issue('busy');
+  try{
+    const value=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    if(ticket!==request)return;
+    if(value.includes('\0')){issue('invalid');return;}
+    if(!value.trim()){issue('empty');return;}
+    $('input').value=value;issue('');
+  }catch{if(ticket===request)issue('invalid');}
+  finally{if(ticket===request)loading(false);}
+});
+$('sample').addEventListener('click',()=>custom?$('confirm').showModal():reset());
+$('restore').addEventListener('click',()=>{$('confirm').close();reset();});
+for(const button of document.querySelectorAll('[data-close]'))button.addEventListener('click',()=>button.closest('dialog').close());
+fillRecords();
+try{lang=core.language(localStorage.getItem(pref));}catch{}
+translate(lang);
+window.addEventListener('resize',draw);</script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXSpaceBluebell</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="bar wrap">
+  <strong class="brand"><img src="48.png" width="37" height="37" alt="">LXSpaceBluebell</strong>
+  <button id="install" class="quiet offline"><svg viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 1 1 5 0h5v6a3 3 0 1 0 0 5v5h-6a3 3 0 1 0-5 0H4z"/></svg><span data-zh="安装扩展">Install extension</span></button>
+  <div class="languages"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+  <div class="intro"><div><h1 data-zh="空白变更审阅">Whitespace review</h1>
+    <p class="offline" data-zh="折起只涉及空白的改动，逐行检查其余差异。">Fold whitespace-only edits and inspect the remaining changes line by line.</p>
+    <p class="online" data-zh="仅包含已识别的网页差异。原网页保持不变，页面更新后请重新扫描。">Read-only snapshot of recognized changes. Scan again after the page updates.</p>
+  </div>
+  <button id="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-zh="导出报告">Export report</span></button></div>
+  <p id="expired" role="alert" hidden data-zh="快照已失效。返回原网页，点击工具栏中的扩展重新扫描。">Snapshot expired. Return to the original page and scan again from the toolbar.</p>
+  <div class="desk" id="desk">
+    <aside>
+      <button id="edit" class="primary offline"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg><span data-zh="新建对比">New comparison</span></button>
+      <button class="quiet offline" id="sample"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M5 9a8 8 0 1 1 0 7"/></svg><span data-zh="重新载入示例">Reload sample</span></button>
+      <fieldset><legend data-zh="空白筛选规则">Whitespace rule</legend>
+        <label class="choice"><input name="rule" type="radio" id="end" checked><span><b data-zh="仅行尾">Trailing only</b><small data-zh="忽略行末空格与制表符">Ignore spaces and tabs at line ends</small></span></label>
+        <label class="choice"><input name="rule" type="radio" id="edges"><span><b data-zh="行首和行尾">Both ends</b><small data-zh="同时忽略缩进变化">Also ignore indentation</small></span></label>
+        <label class="choice"><input name="rule" type="radio" id="all"><span><b data-zh="全部水平空白">All horizontal</b><small data-zh="含行内间距，保留词界">Include inner spacing, keeping word boundaries</small></span></label>
+      </fieldset>
+      <div class="display">
+      <label for="marks"><span data-zh="显示空白符">Show whitespace</span><input type="checkbox" role="switch" id="marks" checked></label>
+      <div class="keys"><span><i>·</i> <span data-zh="空格">Space</span></span><span><i>→</i> <span data-zh="制表符">Tab</span></span></div>
+      </div>
+      <div class="warning"><svg viewBox="0 0 24 24"><path d="M12 3 2 21h20zM12 10v4m0 3v.2"/></svg><div><strong data-zh="请复查空白">Review with care</strong><p data-zh="Python 缩进、字符串和 Markdown 行尾空格可能影响含义。">Python indentation, strings and Markdown line breaks can depend on whitespace.</p></div></div>
+    </aside>
+    <section id="results" aria-labelledby="source">
+      <div class="summary"><div class="counts" role="status">
+        <span><b id="nChange"></b> <span data-zh="待复核">To review</span></span>
+        <span><b id="nSpace"></b> <span data-zh="仅空白">Whitespace only</span></span>
+        <span><b id="nSingle"></b> <span data-zh="未配对">Unpaired</span></span>
+      </div><button id="expand" class="quiet"></button></div>
+      <div class="sheet">
+        <div class="title"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8 13h8m-8 4h5"/></svg><h2 id="source"></h2><span id="badge"></span></div>
+        <div class="columns"><strong><em>−</em><span data-zh="修改前">Before</span></strong><strong><em>+</em><span data-zh="修改后">After</span></strong></div>
+        <div id="rows"></div>
+        <footer><span id="detail"></span><span class="local"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-zh="仅在本机处理">Processed locally</span></span></footer>
+      </div>
+      <p class="help" data-zh="点击虚线行可复查原始内容。报告包含所有对照行和原始空白。">Select a dashed row to inspect it. The JSON report includes every line and its original whitespace.</p>
+    </section>
+  </div>
+</main>
+<dialog id="editor" aria-labelledby="inputTitle">
+  <h2 id="inputTitle" data-zh="新建对比">New comparison</h2>
+  <div class="tabs"><button id="diffMode" data-zh="统一差异">Unified diff</button><button id="pairMode" data-zh="两段文本">Two texts</button></div>
+  <div id="patchBox"><label for="diff" data-zh="粘贴包含 @@ 行号的统一差异，或选择 UTF-8 文件。">Paste a unified diff with @@ line ranges or choose a UTF-8 file.</label><textarea id="diff" spellcheck="false" placeholder="@@ -1 +1 @@&#10;-total = 1&#10;+total = 2"></textarea><button class="file" data-for="load" data-zh="选择文件">Choose file</button><input hidden type="file" id="load" data-for="diff"></div>
+  <div id="pairBox" hidden><div><label for="old" data-zh="修改前">Before</label><textarea id="old" spellcheck="false"></textarea><button class="file" data-for="fileA" data-zh="选择原文">Open before</button><input type="file" hidden id="fileA" data-for="old"></div>
+  <div><label for="next" data-zh="修改后">After</label><textarea id="next" spellcheck="false"></textarea><button class="file" data-for="fileB" data-zh="选择新文本">Open after</button><input type="file" hidden id="fileB" data-for="next"></div></div>
+  <p class="help" data-zh="每份输入最多 1,600 行、240,000 个字符，每行最多 6,000 个字符。关闭窗口会丢失未导出的内容。">Up to 1,600 lines and 240,000 characters per input, 6,000 per line. Closing the tab discards this session.</p>
+  <p id="error" role="alert" hidden></p>
+  <div class="end"><button id="dismiss" data-zh="取消">Cancel</button><button id="run" class="primary" data-zh="对比">Compare</button></div>
+</dialog>
+<dialog id="replace" aria-labelledby="replaceTitle"><h2 id="replaceTitle" data-zh="替换当前对比？">Replace this comparison?</h2>
+<p data-zh="未导出的结果将被替换，输入草稿仍保留在“新建对比”中。">This replaces the unsaved result. Your draft stays under New comparison.</p>
+<div class="end"><button id="cancelReplace" data-zh="返回">Go back</button><button id="confirm" class="primary" data-zh="替换">Replace</button></div></dialog>
+<dialog id="guide" aria-labelledby="installTitle"><h2 id="installTitle" data-zh="使用浏览器扩展">Use the extension</h2>
+<ol>
+<li><svg viewBox="0 0 24 24"><path d="M2 6h8l2 2h10v12H2zM12 12v5m-2-2 2 2 2-2"/></svg><span data-zh="解压 LXSpaceBluebell-Extension.zip。保留含 manifest.json 的文件夹。">Extract LXSpaceBluebell-Extension.zip. Keep the folder containing manifest.json.</span></li>
+<li><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="6"/><circle cx="16" cy="12" r="3"/></svg><span data-zh="打开 chrome://extensions 或 edge://extensions，开启开发者模式。">Open chrome://extensions or edge://extensions and enable Developer mode.</span></li>
+<li><svg viewBox="0 0 24 24"><path d="M4 12v8h16v-8M12 16V3m-5 5 5-5 5 5"/></svg><span data-zh="点“加载已解压的扩展程序”，选择刚才的文件夹。">Choose Load unpacked and select the extracted folder.</span></li>
+<li><svg viewBox="0 0 24 24"><path d="M2 4h20v16H2zM2 9h20m-5-3h1M7 14h3m3 0h4m-2-2v4"/></svg><span data-zh="在含统一差异的网页上点击工具栏中的 LXSpaceBluebell，再点“审阅当前页”。新标签页会显示只读快照。">On a web diff, click LXSpaceBluebell in the toolbar, then Review this page. A read-only snapshot opens in a new tab.</span></li></ol>
+<div class="end"><button class="primary" id="done" data-zh="知道了">Done</button></div></dialog>
+<script src="core.js"></script>
+<script src="language.js"></script>
+<script src="review.js"></script>
+</body></html>

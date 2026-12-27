@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXPactLinden · MCP result inspector</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0iIzQwMjA0MiIvPgogIDxnIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI1Ij4KICAgIDxwYXRoIHN0cm9rZT0iI2Y5ZGY4MCIgZD0iTTEyIDIzaDhjOSAwIDEwIDE3IDE5IDE3aDExIi8+CiAgICA8cGF0aCBzdHJva2U9IiNmZmZhZjYiIGQ9Ik0xMiA0MGg4YzkgMCAxMC0xNyAxOS0xN2gxMSIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSI0OSIgY3k9IjIzIiByPSI2IiBmaWxsPSIjZmZmYWY2Ii8+CiAgPGNpcmNsZSBjeD0iMTUiIGN5PSIyMyIgcj0iNSIgZmlsbD0iI2Y5ZGY4MCIvPgogIDxjaXJjbGUgY3g9IjQ5IiBjeT0iNDAiIHI9IjUiIGZpbGw9IiNmOWRmODAiLz4KICA8Y2lyY2xlIGN4PSIxNSIgY3k9IjQwIiByPSI2IiBmaWxsPSIjZmZmYWY2Ii8+Cjwvc3ZnPg==">
+<style>:root{color-scheme:light;--berry:#402042;--ink:#311c36;--muted:#675b6d;--line:#ded7df;--paper:#fffefd;--mustard:#f4da82;--mono:Consolas,"SFMono-Regular","Liberation Mono",monospace;font:15px/1.5 "Segoe UI Variable","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f6f4f6;scrollbar-color:#b9aabd transparent}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,pre{margin:0}
+body{container-type:inline-size}
+::selection{background:#f8dc86;color:#311c36}
+button,textarea{font:inherit;color:inherit}
+button,.secure,label,h2,.flag,#hint,.status{display:inline-flex;align-items:center;gap:8px}
+button{background:none;font-size:14px;font-weight:600;min-height:40px;line-height:1.25;justify-content:center;border:1px solid transparent;border-radius:8px;padding:9px 14px;cursor:pointer;transition:background .15s ease-out,transform .15s ease-out}
+button:hover{background:#f3edf4}
+button:disabled{opacity:.57;cursor:default}
+button:active:enabled{transform:scale(.98)}
+:focus-visible{outline:3px solid #9146a2;outline-offset:3px}
+button svg,.secure svg,label svg,h2 svg,.flag svg,#hint svg{width:18px;height:18px;flex-shrink:0}
+[data-icon]{display:inline-flex;align-items:center}
+.wrap{width:92%;max-width:1336px;margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,.brand,.extra,.langs,.intro,.tools,.panelhead,.run,.switch,.action,.under,#summary,.partHead,.partLabel,.draftNote{display:flex;align-items:center}
+.bar,.intro,.run,.action,.under,#summary,.partHead,.right .panelhead{justify-content:space-between}
+.bar{min-height:75px;gap:12px;flex-wrap:wrap;padding:12px 0}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.75px;gap:12px}
+.brand span,.brand svg{width:39px;height:39px}
+.extra{gap:15px;flex-wrap:wrap}
+.secure,#help,#clear,#back{font-size:14px;color:var(--muted)}
+.secure svg{width:16px;color:#336453}
+#help{padding-inline:8px}
+.langs,.switch{padding:3px;background:#f2eef3;border:1px solid #e4dee6;border-radius:10px;gap:2px}
+.langs button,.switch button{min-height:32px;padding:7px 13px;font-size:13px;color:#65526a;border-radius:7px}
+.langs button:hover,.switch button:hover{background:#e8dfeb}
+.langs [aria-pressed=true],.langs [aria-pressed=true]:hover{background:white;border-color:#d9cfdc;color:var(--berry)}
+.switch [aria-pressed=true],.switch [aria-pressed=true]:hover,.primary{color:white;background:var(--berry)}
+.primary:hover{background:#5b305e}
+.outline{background:var(--paper);border-color:#c9bccd}
+.outline:hover{border-color:#744d79}
+.accent{background:var(--mustard);border-color:#d4b053;color:#3f2a23}
+.accent:enabled:hover{background:#f5cf54}
+.intro{margin:26px 0 22px;gap:18px;flex-wrap:wrap}
+h1{font-size:34px;font-weight:650;line-height:1.22;letter-spacing:-1.05px}
+.intro p{color:var(--muted);font-size:16px;margin-top:6px}
+.tools{gap:10px;flex-wrap:wrap}
+.tools button{min-height:42px}
+#workspace{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:20px;--height:clamp(600px,calc(100vh - 254px),850px)}
+.panel{background:var(--paper);border:1px solid #d0c5d2;border-radius:15px;display:flex;flex-direction:column;height:var(--height);overflow:hidden;min-width:0}
+.panelhead{gap:12px;min-height:74px;border-bottom:1px solid var(--line);padding:12px 22px;flex-wrap:wrap}
+h2{font-size:18px;line-height:1.35;letter-spacing:-.3px;font-weight:650;gap:10px}
+h2 svg,h2 label svg{width:21px;height:21px;color:#774f78}
+label{cursor:text;gap:10px}
+#origin{font-size:12px;line-height:1.4;font-weight:650;border-radius:5px;background:#ede6f0;padding:3px 8px}
+#origin.sample{background:#fbefbd;color:#674812}
+#clear{margin-left:auto;padding-inline:6px}
+.editor{display:flex;flex:1;min-height:0;background:#fcfafc;position:relative}
+.editor:focus-within{box-shadow:inset 0 0 0 2px #8b5392}
+#numbers,#syntax,#source,#copyText,.part pre,.partLabel code,#size{font:14px/1.62 var(--mono);tab-size:2;font-variant-ligatures:none}
+#numbers{width:50px;flex-shrink:0;border-right:1px solid #ebe5ec;white-space:pre;text-align:right;padding:20px 13px 20px 0;color:#776a7a;overflow:hidden;user-select:none}
+.layer{position:relative;flex:1;min-width:0}
+#source,#syntax{position:absolute;inset:0;padding:20px;width:100%;height:100%;margin:0;border:0;resize:none;white-space:pre;overflow:auto;outline:0;background:transparent;direction:ltr}
+#source{caret-color:var(--berry)}
+#source::placeholder{color:var(--muted)}
+#syntax{pointer-events:none;scrollbar-width:none}
+.layer.lit #source:not(:focus){color:transparent}
+.layer:focus-within #syntax{visibility:hidden}
+.key{color:#713483}.str{color:#12614f}.num{color:#98431f}
+.run,.action{min-height:88px;padding:16px 22px;gap:15px;border-top:1px solid var(--line);flex-wrap:wrap}
+#size{font-size:13px;line-height:1.5;color:var(--muted)}
+.run .primary,.action button{min-height:43px;padding-inline:18px;flex-shrink:0}
+#check{gap:14px}
+#result,#draft{display:flex;flex-direction:column;flex:1;min-height:0}
+#summary{padding:14px 23px;gap:12px;background:var(--berry);color:#fff9ff;min-height:93px}
+h3{font-size:22px;line-height:1.28;font-weight:600;letter-spacing:-.4px}
+#totals{font-size:14px;color:#e7d9e9;margin-top:3px}
+#tracks{width:43%;max-width:256px}
+#tracks svg{display:block;width:100%;height:auto}
+#segments{flex:1;overflow:auto;padding:3px 24px;min-height:0}
+#segments:focus-visible,#copyText:focus-visible{outline-offset:-4px}
+.segment{padding:11px 0 11px 30px;position:relative}
+.segment:not(:last-child){border-bottom:1px solid #efe9ef}
+.segment:before{content:"";position:absolute;left:6px;width:1px;background:#d6c6db;top:0;bottom:0}
+.segment:first-child:before{top:22px}
+.segment:last-child:before{bottom:auto;height:22px}
+.segment:only-child:before{display:none}
+.partHead{gap:10px;flex-wrap:wrap}
+.partLabel{gap:10px;flex-wrap:wrap;line-height:1.4}
+.partLabel code{color:#5c3463;font-weight:bold;font-size:14px}
+.partLabel small{font-size:13px;color:var(--muted)}
+.point{position:absolute;left:0;width:13px;height:13px;top:16px;border:2px solid #a498a9;border-radius:100%;background:#fff}
+.kept .point{background:#754879;border-color:#754879;box-shadow:inset 0 0 0 2px #fff}
+.flag{font-weight:600;font-size:13px;gap:5px;color:#69596d}
+.flag svg{width:16px;height:16px}
+.kept .flag{color:#21634e}
+.part p,.part pre{margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.part pre{font-size:14px;line-height:1.42}
+.part p{font-size:15px;line-height:1.45}
+.part .aside{font-size:14px;color:var(--muted)}
+.note{display:inline-block;color:#78471f;background:#fdf1d6;margin:3px 5px 0 0;padding:2px 7px;font-size:13px;border-radius:4px;font-weight:600}
+.action{background:#fdfbf6}
+.action>div{flex:1;min-width:170px}
+.action strong,.draftNote strong{font-weight:650;font-size:15px}
+.action p,.draftNote p{font-size:14px;color:var(--muted);margin-top:2px}
+.draftNote{display:block;padding:14px 23px;background:#fff6d4;border-bottom:1px solid #e8d992}
+#copyText{flex:1;overflow:auto;padding:17px 23px;white-space:pre-wrap;overflow-wrap:anywhere}
+#draft .action{justify-content:flex-end;background:var(--paper)}
+#empty{margin:auto;text-align:center;padding:28px;max-width:470px}
+#empty svg{width:38px;color:#724d75;margin-bottom:15px}
+#empty p{margin-top:12px;color:var(--muted)}
+#empty #failure{color:#9e3121}
+.under{padding:15px 2px 16px;color:var(--muted);font-size:13px;gap:12px;flex-wrap:wrap}
+#hint svg{width:16px}
+#status{color:#4f3256;font-weight:600}
+dialog{border:1px solid var(--line);border-radius:16px;max-width:min(540px,92%);padding:28px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#26122c66}
+dialog p{margin:15px 0}
+:lang(zh-CN):is(h1,h2,h3){letter-spacing:0}
+@container (max-width:1150px){
+ .wrap{width:94%}.panelhead,.action,.run{padding-inline:15px}
+ .switch button{padding-inline:8px}
+ #workspace{gap:14px}
+ #segments{padding-inline:16px}
+ #numbers{width:38px;padding-right:7px}
+ #source,#syntax{padding-inline:12px}
+ #numbers,#source,#syntax{font-size:13px}
+ .run .primary,.action button{padding-inline:12px}
+}
+@container (max-width:920px){
+ #workspace{grid-template-columns:1fr;--height:660px}
+ .left{height:460px}.extra{gap:5px}.secure{display:none}
+ .intro{margin:22px 0}h1{font-size:28px}
+}
+@container (max-width:560px){
+ .panelhead{gap:6px}.right .panelhead{align-items:flex-start;flex-direction:column}
+ #draft .panelhead{align-items:center;flex-direction:row}
+ #tracks{display:none}.switch{flex-wrap:wrap}
+ .editor #numbers{display:none}
+ #workspace{--height:760px}
+ .action{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+@media (forced-colors:active){.layer.lit #source:not(:focus){color:CanvasText}#syntax{display:none}button[aria-pressed=true]{border:2px solid Highlight}}</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#402042"/>
+  <g fill="none" stroke-linecap="round" stroke-width="5">
+    <path stroke="#f9df80" d="M12 23h8c9 0 10 17 19 17h11"/>
+    <path stroke="#fffaf6" d="M12 40h8c9 0 10-17 19-17h11"/>
+  </g>
+  <circle cx="49" cy="23" r="6" fill="#fffaf6"/>
+  <circle cx="15" cy="23" r="5" fill="#f9df80"/>
+  <circle cx="49" cy="40" r="5" fill="#f9df80"/>
+  <circle cx="15" cy="40" r="6" fill="#fffaf6"/>
+</svg></span>LXPactLinden</div>
+  <div class="extra"><span class="secure" data-icon="lock" data-t="offline"></span>
+    <button id="help" data-icon="help" data-t="help"></button>
+    <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1 data-t="title"></h1><p data-t="sub"></p></div>
+    <div class="tools">
+      <button id="sample" class="outline" data-t="sample" data-icon="sample"></button>
+      <button id="open" class="outline" data-t="open" data-icon="open"></button>
+      <input id="file" type="file" accept=".json,.txt,application/json,text/plain" hidden>
+    </div>
+  </div>
+  <div id="workspace">
+    <section class="panel left">
+      <div class="panelhead">
+        <h2><label for="source" data-t="source" data-icon="code"></label></h2>
+        <span id="origin"></span>
+        <button id="clear" data-t="clear" data-icon="clear"></button>
+      </div>
+      <div class="editor">
+        <div aria-hidden="true" id="numbers"></div>
+        <div class="layer">
+          <pre id="syntax" aria-hidden="true"></pre>
+          <textarea id="source" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="hint"></textarea>
+        </div>
+      </div>
+      <div class="run"><span id="size"></span><button class="primary" id="check"><span data-t="check"></span><span data-icon="arrow"></span></button></div>
+    </section>
+    <section class="panel right" id="right" aria-labelledby="heading">
+      <div id="client" class="panelhead">
+        <h2 id="heading" data-t="client" data-icon="eye"></h2>
+        <div class="switch" role="group" aria-labelledby="heading">
+          <button id="text" data-t="text"></button>
+          <button id="structured" data-t="structured"></button>
+          <button id="both" data-t="both"></button>
+        </div>
+      </div>
+      <div id="result">
+        <div id="summary"><div><h3 id="count"></h3><p id="totals"></p></div><div id="tracks" aria-hidden="true"></div></div>
+        <div id="segments" tabindex="0"></div>
+        <div class="action"><div><strong id="advice"></strong><p id="why"></p></div><button id="make" class="accent" data-icon="plus" data-t="make"></button></div>
+      </div>
+      <div id="empty" hidden><span data-icon="code"></span><h3 id="start"></h3><p id="guide"></p><p role="alert" id="failure" hidden></p></div>
+      <div id="draft" hidden>
+        <div class="panelhead"><h2 data-t="draft" data-icon="doc"></h2><button id="back" data-icon="back" data-t="back"></button></div>
+        <div class="draftNote"><strong id="added"></strong><p data-t="removed"></p></div>
+        <pre id="copyText" tabindex="0"></pre>
+        <div class="action"><button id="copy" class="outline" data-t="copy" data-icon="copy"></button><button id="save" class="primary" data-icon="save" data-t="save"></button></div>
+      </div>
+    </section>
+  </div>
+  <div class="under"><span id="hint" data-t="hint" data-icon="info"></span><span role="status" id="status"></span></div>
+</main>
+<dialog aria-labelledby="helpTitle">
+  <h2 id="helpTitle" data-t="helpTitle"></h2>
+  <p data-t="helpA"></p><p data-t="helpB"></p><p data-t="helpC"></p><p data-t="helpD"></p>
+  <button id="close" class="primary" data-t="close"></button>
+</dialog>
+<script>
+'use strict'
+
+// The HTML build embeds this same module. Only the public projection leaves it.
+const Linden = (() => {
+  const LIMIT = 262144
+  const encoder = new TextEncoder()
+  const size = s => encoder.encode(s).length
+  const object = v => v !== null && typeof v === 'object' && !Array.isArray(v)
+  const own = Object.hasOwn
+  function fail(code) { throw new Error(code) }
+
+  // Compare decimal values across JSON.parse/stringify, including exponents.
+  function decimal(token) {
+    let [mantissa, power = '0'] = token.toLowerCase().split('e')
+    const [whole, fraction = ''] = mantissa.replace('-', '').split('.')
+    const digits = (whole + fraction).replace(/^0+/, '')
+    if (!digits) return '0'
+    const head = digits.replace(/0+$/, '')
+    return (mantissa.startsWith('-') ? '-' : '') + head + 'e' +
+      (Number(power) - fraction.length + digits.length - head.length)
+  }
+
+  function parse(raw, limit = LIMIT, depth = 48) {
+    if (typeof raw !== 'string' || raw.length > limit || size(raw) > limit) fail('size')
+    let value
+    try { value = JSON.parse(raw) } catch { fail('json') }
+    // The grammar is already valid. Scan source tokens to catch data loss
+    // that would be invisible after parsing, e.g. escaped duplicate keys.
+    const levels = []
+    for (const match of raw.matchAll(/"(?:[^"\\]|\\.)*"|[{}[\]]|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g)) {
+      const token = match[0]
+      if (token === '{' || token === '[') {
+        if (levels.length >= depth) fail('depth')
+        levels.push(token === '{' ? new Set() : null)
+      } else if (token === '}' || token === ']') levels.pop()
+      else if (token[0] === '"') {
+        const keys = levels.at(-1)
+        if (keys && /^\s*:/.test(raw.slice(match.index + token.length))) {
+          const key = JSON.parse(token)
+          if (keys.has(key)) fail('duplicate')
+          keys.add(key)
+        }
+      } else {
+        const n = Number(token)
+        if (!Number.isFinite(n) || (Number.isInteger(n) && !Number.isSafeInteger(n)) ||
+            decimal(token) !== decimal(String(n))) fail('number')
+      }
+    }
+    return value
+  }
+
+  function privateField(value) {
+    return value !== null && typeof value === 'object' &&
+      (own(value, '_meta') || Object.values(value).some(privateField))
+  }
+
+  function equal(a, b) {
+    if (a === b) return true
+    if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object' ||
+        Array.isArray(a) !== Array.isArray(b)) return false
+    const keys = Object.keys(a)
+    return keys.length === Object.keys(b).length &&
+      keys.every(k => own(b,k) && equal(a[k],b[k]))
+  }
+
+  function inspect(raw) {
+    const input = parse(raw)
+    if (!object(input)) fail('shape')
+    if (own(input, 'error')) fail('rpc')
+    const envelope = own(input,'jsonrpc') || own(input,'result')
+    if (envelope && (input.jsonrpc !== '2.0' || !object(input.result) || own(input,'method') ||
+        !(typeof input.id === 'string' || Number.isSafeInteger(input.id)))) fail('rpc')
+    const r = envelope ? input.result : input
+    const hasObject = own(r,'structuredContent')
+    const missingContent = !own(r,'content')
+    if (missingContent && !hasObject) fail('shape')
+    if ((!missingContent && !Array.isArray(r.content)) ||
+        (hasObject && !object(r.structuredContent)) ||
+        (own(r,'isError') && typeof r.isError !== 'boolean')) fail('shape')
+    const content = r.content || []
+    if (content.length > 300) fail('blocks')
+    const withheld = hasObject && privateField(r.structuredContent)
+    const data = withheld ? undefined : r.structuredContent
+    const structuredBytes = data ? size(JSON.stringify(data)) : 0
+    const seen = new Map()
+    const matches = []
+    const texts = []
+    let textBytes = 0
+    const blocks = content.map((b,index) => {
+      if (!object(b) || typeof b.type !== 'string' || !b.type.trim()) fail('block')
+      if (b.type !== 'text') {
+        const kind = ['image','audio','resource','resource_link'].includes(b.type) ? b.type : 'other'
+        return {index,kind,bytes:size(JSON.stringify(b))}
+      }
+      if (typeof b.text !== 'string') fail('block')
+      const text = b.text
+      const entry = {index,kind:'text',text,bytes:size(text),empty:!text.trim()}
+      if (seen.has(text)) entry.duplicateOf = seen.get(text)
+      else seen.set(text,index)
+      textBytes += entry.bytes
+      texts.push(index)
+      if (data && text.trimStart().startsWith('{')) {
+        let candidate
+        try { candidate = parse(text) } catch { /* literal prose stays literal */ }
+        if (candidate && equal(candidate,data)) matches.push(index)
+      }
+      return entry
+    })
+    const all = blocks.map(b => b.index)
+    if (hasObject) all.push('structuredContent')
+    function view(text, structured) {
+      const kept = text ? texts.slice() : []
+      if (structured && data) kept.push('structuredContent')
+      const visible = new Set(kept)
+      return {kept,lost:all.filter(i => !visible.has(i)),
+        bytes:(text ? textBytes : 0) + (structured ? structuredBytes : 0)}
+    }
+    return {
+      envelope, ...(envelope ? {id:input.id} : {}),
+      ...(own(r,'isError') ? {isError:r.isError} : {}),
+      sourceBytes:size(raw), textBytes, structuredBytes,
+      missingContent, missingText:!blocks.some(b => b.kind === 'text' && !b.empty),
+      nonText:blocks.length - texts.length,
+      hasMetadata:own(input,'_meta') || own(r,'_meta') || content.some(b => own(b,'_meta')),
+      fallback:withheld ? 'withheld' : !data ? 'absent' : matches.length ? 'present' : 'missing',
+      matches,blocks, ...(data ? {structuredContent:data} : {}),
+      views:{text:view(true,false),structured:view(false,true),both:view(true,true)}
+    }
+  }
+
+  function draft(raw) {
+    const report = inspect(raw)
+    if (report.fallback === 'withheld') fail('private')
+    const content = report.blocks.filter(b => b.kind === 'text')
+      .map(b => ({type:'text',text:b.text}))
+    const result = {content}
+    if (report.structuredContent) {
+      result.structuredContent = report.structuredContent
+      if (!report.matches.length) content.push({type:'text',text:JSON.stringify(result.structuredContent)})
+    } else if (report.missingText) fail('empty')
+    if (own(report,'isError')) result.isError = report.isError
+    const out = report.envelope ? {jsonrpc:'2.0',id:report.id,result} : result
+    if (content.length > 300 || size(JSON.stringify(out)) > LIMIT) fail('growth')
+    return out
+  }
+  return {inspect,draft,parse,size,object,LIMIT}
+})()
+if (typeof module !== 'undefined') module.exports = Linden
+const messages={
+  "en": {
+    "offline": "Offline",
+    "help": "Help",
+    "title": "MCP result inspector",
+    "sub": "See which parts of a tool result reach each client.",
+    "sample": "Load sample",
+    "open": "Open JSON",
+    "source": "Source JSON",
+    "example": "Sample",
+    "own": "Your input",
+    "local": "Local file",
+    "clear": "Clear",
+    "check": "Check result",
+    "client": "Client view",
+    "text": "Text only",
+    "structured": "Structured only",
+    "both": "Both",
+    "make": "Create draft",
+    "draft": "Compatibility draft",
+    "back": "Back to check",
+    "copy": "Copy JSON",
+    "save": "Save JSON",
+    "hint": "One tool result or JSON-RPC response · 256 KiB max · Ctrl / ⌘ + Enter to check",
+    "helpTitle": "Check a tool result",
+    "helpA": "Replace the sample with a CallToolResult or open a UTF-8 JSON file. Choose Check result. The page stays offline and remembers only your language.",
+    "helpB": "Choose a client view to see the retained text blocks and structured object. Sizes use UTF-8 text and compact JSON. Media and resources are counted but never opened. These views simulate filters, not a particular host.",
+    "helpC": "A draft keeps the original text in order and appends the object as a JSON string if no block already represents it. Object key order is ignored. This helps text-only clients. A structured-only client can still miss prose. No schema validation or history repair.",
+    "helpD": "A draft omits non-text blocks, annotations, metadata and extensions. Nested _meta in the object prevents export. Text, object fields and response IDs may contain secrets. Review them before sharing.",
+    "close": "Got it",
+    "placeholder": "Paste one tool result here…",
+    "confirm": "Replace your current input and discard its preview? Save any draft you need first.",
+    "visible": "Visible",
+    "lost": "Omitted",
+    "never": "Outside both channels",
+    "media": "Non-text payload hidden",
+    "blank": "Empty text",
+    "repeat": "Repeats block {n}",
+    "mirror": "Matches JSON",
+    "obj": "Structured content",
+    "noObj": "No structured object",
+    "noText": "No readable text",
+    "noList": "Missing content array",
+    "toolError": "Tool returned an error",
+    "meta": "Metadata excluded",
+    "missing": "JSON fallback missing",
+    "missingWhy": "Append the object as text for text-only clients.",
+    "present": "JSON fallback found",
+    "presentWhy": "A matching block already exists. No duplicate will be added.",
+    "absent": "Text has no structured copy",
+    "absentWhy": "No object to append. The draft keeps text only.",
+    "withheld": "Structured content withheld",
+    "added": "Added one JSON text block",
+    "unchanged": "No fallback added",
+    "removed": "Text and object only. Review the copy before sharing.",
+    "count": "{n} of {total} parts visible",
+    "totals": "{bytes} visible  ·  {lost} omitted",
+    "lines": "{n} lines",
+    "fields": "{n} fields",
+    "blocksLabel": "Text",
+    "jsonLabel": "Object",
+    "opaque": "Object unavailable",
+    "invalid": "Check the source",
+    "edit": "Ready to check",
+    "empty": "Start with a tool result",
+    "editWhy": "Choose Check result to refresh all three views.",
+    "emptyWhy": "Paste JSON, open a file or load the sample.",
+    "busy": "Checking…",
+    "checked": "Check complete",
+    "copied": "JSON copied",
+    "manual": "Select the preview and press Ctrl / ⌘ + C.",
+    "saved": "JSON download started",
+    "fileError": "Could not read this file. Choose a UTF-8 JSON file.",
+    "session": "Language set for this session only",
+    "changed": "Input changed. Open the file again to replace it.",
+    "omitted": "Hidden in this view",
+    "image": "Image",
+    "audio": "Audio",
+    "resource": "Resource",
+    "resource_link": "Resource link",
+    "other": "Other block",
+    "duplicates": "{n} matching JSON blocks",
+    "textGap": "Prose is not included in this view.",
+    "none": "Nothing to copy",
+    "savedName": "LXPactLinden-draft.json",
+    "replaced": "Input replaced"
+  },
+  "zh-CN": {
+    "offline": "离线运行",
+    "help": "帮助",
+    "title": "MCP 双通道结果检查",
+    "sub": "切换客户端视图，逐段查看工具结果中保留和遗漏的内容。",
+    "sample": "载入示例",
+    "open": "打开 JSON",
+    "source": "原始 JSON",
+    "example": "示例",
+    "own": "自行输入",
+    "local": "本地文件",
+    "clear": "清空",
+    "check": "检查结果",
+    "client": "客户端视图",
+    "text": "仅文本",
+    "structured": "仅结构化",
+    "both": "双通道",
+    "make": "生成草稿",
+    "draft": "兼容草稿",
+    "back": "返回检查",
+    "copy": "复制 JSON",
+    "save": "保存 JSON",
+    "hint": "单条工具结果或 JSON-RPC 响应 · 限 256 KiB · Ctrl / ⌘ + Enter 检查",
+    "helpTitle": "检查工具结果",
+    "helpA": "把示例替换为 CallToolResult，或打开 UTF-8 JSON 文件，然后选择“检查结果”。页面全程离线，只记住语言。",
+    "helpB": "切换视图查看保留的文本块和结构化对象。大小按 UTF-8 文本和紧凑 JSON 计算。媒体与资源只计数，不打开。视图模拟筛选方式，不能预测具体宿主的行为。",
+    "helpC": "草稿按顺序保留原文。若没有文本块完整表示结构化对象，将追加其 JSON 字符串，比较时忽略对象键序。这有助于仅文本客户端，仅结构化客户端仍可能遗漏正文。不校验输出架构，也不修复会话历史。",
+    "helpD": "草稿会排除非文本块、注解、元数据和扩展。结构化对象内含 _meta 时禁止导出。原文、对象字段和响应 ID 仍可能含有敏感信息，分享前请检查。",
+    "close": "知道了",
+    "placeholder": "请在这里粘贴一条工具结果…",
+    "confirm": "是否替换当前输入并放弃预览？如需保留草稿，请先保存。",
+    "visible": "可见",
+    "lost": "遗漏",
+    "never": "不属于两个通道",
+    "media": "已隐藏非文本载荷",
+    "blank": "空白文本",
+    "repeat": "与第 {n} 块重复",
+    "mirror": "与 JSON 等价",
+    "obj": "结构化内容",
+    "noObj": "缺少结构化对象",
+    "noText": "缺少可读文本",
+    "noList": "缺少 content 数组",
+    "toolError": "工具返回了错误",
+    "meta": "已排除元数据",
+    "missing": "缺少 JSON 文本后备",
+    "missingWhy": "为仅文本客户端追加序列化的 JSON。",
+    "present": "已有 JSON 文本后备",
+    "presentWhy": "已有等价文本块，不会重复追加。",
+    "absent": "正文没有结构化副本",
+    "absentWhy": "没有可追加的对象，草稿将只保留文本。",
+    "withheld": "结构化内容已隐藏",
+    "added": "已追加一个 JSON 文本块",
+    "unchanged": "未追加后备",
+    "removed": "仅保留正文和对象，分享前请核对副本。",
+    "count": "共 {total} 项，可见 {n} 项",
+    "totals": "可见内容 {bytes}  ·  遗漏 {lost} 项",
+    "lines": "{n} 行",
+    "fields": "{n} 个字段",
+    "blocksLabel": "文本",
+    "jsonLabel": "对象",
+    "opaque": "对象不可用",
+    "invalid": "请检查原始记录",
+    "edit": "等待检查",
+    "empty": "请先添加工具结果",
+    "editWhy": "点击“检查结果”刷新三种视图。",
+    "emptyWhy": "粘贴 JSON、打开文件或载入示例。",
+    "busy": "检查中…",
+    "checked": "检查完成",
+    "copied": "已复制 JSON",
+    "manual": "请选择预览并按 Ctrl / ⌘ + C。",
+    "saved": "已开始下载 JSON",
+    "fileError": "无法读取该文件，请选择 UTF-8 JSON 文件。",
+    "session": "当前语言仅在本次打开时有效",
+    "changed": "输入已改变，如需替换请重新打开文件。",
+    "omitted": "此视图不显示",
+    "image": "图片",
+    "audio": "音频",
+    "resource": "资源",
+    "resource_link": "资源链接",
+    "other": "其他类型",
+    "duplicates": "有 {n} 个等价 JSON 块",
+    "textGap": "此视图不包含正文。",
+    "none": "没有可复制的内容",
+    "savedName": "LXPactLinden-draft.json",
+    "replaced": "已替换输入"
+  }
+}
+const errors={
+  "en": {
+    "size": "Use one UTF-8 record up to 256 KiB.",
+    "json": "Invalid JSON. Check quotes, commas and matching brackets.",
+    "depth": "Reduce nesting to 48 levels.",
+    "duplicate": "Duplicate JSON key. Keep only one occurrence of each key.",
+    "number": "A number would lose precision. Use a string for exact values.",
+    "shape": "Expected a tool result with a content array or a structuredContent object. Check isError is boolean.",
+    "rpc": "Use a JSON-RPC 2.0 success envelope with id and result. Protocol errors have no tool result.",
+    "blocks": "Use at most 300 content blocks.",
+    "block": "Check each block has a type, and text blocks contain a text string.",
+    "private": "Nested _meta found. Review the source before making a public copy.",
+    "empty": "No usable text or structured object to export.",
+    "growth": "Adding the fallback would exceed 300 blocks or 256 KiB. Reduce the source first.",
+    "utf": "Save the file as UTF-8.",
+    "usage": "Invalid arguments. Run node main.cjs --help.",
+    "unexpected": "Could not process this input. Check the result format."
+  },
+  "zh-CN": {
+    "size": "请输入单条 UTF-8 记录，最大 256 KiB。",
+    "json": "JSON 格式有误，请检查引号、逗号和括号是否配对。",
+    "depth": "请将嵌套深度降至 48 层以内。",
+    "duplicate": "JSON 键重复，请为每个键只保留一个值。",
+    "number": "数字可能丢失精度，请将精确值改用字符串表示。",
+    "shape": "需要带 content 数组或 structuredContent 对象的工具结果。请检查 isError 是否为布尔值。",
+    "rpc": "请提供含 id 和 result 的 JSON-RPC 2.0 成功响应。协议错误没有工具结果。",
+    "blocks": "内容块不能超过 300 个。",
+    "block": "请检查每个块是否有 type，且文本块的 text 必须是字符串。",
+    "private": "结构化数据内含 _meta，请先检查原始记录，暂不生成公开副本。",
+    "empty": "没有可导出的有效文本或结构化对象。",
+    "growth": "追加后备会超过 300 个块或 256 KiB，请先缩小原始记录。",
+    "utf": "请将文件保存为 UTF-8。",
+    "usage": "参数有误，请运行 node main.cjs --help。",
+    "unexpected": "无法处理此输入，请检查结果格式。"
+  }
+}
+'use strict'
+const $ = id => document.getElementById(id)
+const pref = 'LXPactLinden.lang'
+let language = 'en'
+try { if (localStorage.getItem(pref)==='zh-CN') language='zh-CN' } catch {}
+const t=(key,vars={})=>messages[language][key].replace(/\{(\w+)\}/g,(_,k)=>vars[k])
+const err=code=>errors[language][code] || errors[language].unexpected
+const el=(tag,cls,value)=>{
+  const e=document.createElement(tag)
+  if (cls) e.className=cls
+  if (value !== undefined) e.textContent=value
+  return e
+}
+const icons={
+  lock:'M6 10V7a6 6 0 0 1 12 0v3 M4 10h16v11H4z M12 14v3',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 4 3l-1 1v1 M12 17h.01',
+  info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v6 M12 7h.01',
+  sample:'M5 3h14v18H5z M9 8h6 M9 12h6 M9 16h3',
+  open:'M3 18V5h7l2 3h9v3 M3 19l3-8h16l-3 8z',
+  code:'M7 6l-5 6 5 6 M17 6l5 6-5 6 M14 4l-4 16',
+  clear:'M4 6h16 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7 M14 10v7',
+  eye:'M2 12Q12-4 22 12 12 28 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  arrow:'M3 12h18 M15 6l6 6-6 6',plus:'M12 4v16 M4 12h16',
+  doc:'M5 2h9l5 5v15H5z M14 2v6h5 M9 12h6 M9 16h4',
+  back:'M21 12H3 M9 6l-6 6 6 6',
+  copy:'M9 8h12v13H9z M5 16H3V3h12v2',
+  save:'M12 3v12 M7 10l5 5 5-5 M3 15v6h18v-6',
+  yes:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M7 12l3 3 7-7',
+  no:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M8 12h8'
+}
+function icon(key) {
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  const p=document.createElementNS(s.namespaceURI,'path')
+  for(const [name,value] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',
+    'stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'})) s.setAttribute(name,value)
+  p.setAttribute('d',icons[key])
+  s.append(p)
+  return s
+}
+const sample = [
+  '{','  "content": [','    { "type": "text",',
+  '      "text": "The west trail is closed for repairs." },',
+  '    { "type": "resource_link",','      "name": "Trail map",',
+  '      "uri": "map://park/west" },',
+  '    { "type": "text",','      "text": "Use the footbridge near Gate 4." }','  ],',
+  '  "structuredContent": {','    "route": "Linden Loop",','    "distanceKm": 4.8,','    "status": "detour"','  }','}'
+].join('\n')
+const source=$('source')
+let origin='example',view='text',report=null,copy=null,warning='',notice='',busy=false,revision=0
+const bytes=n=>n+' B'
+function colorize(node,raw) {
+  node.replaceChildren()
+  if(raw.length>32000) { node.textContent=raw; return }
+  const fragment=document.createDocumentFragment()
+  let last=0
+  for (const match of raw.matchAll(/"(?:[^"\\]|\\.)*"|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|true|false|null/g)) {
+    const tok=match[0],end=match.index+tok.length
+    fragment.append(raw.slice(last,match.index))
+    const cls=tok[0]==='"' ? (/^\s*:/.test(raw.slice(end))?'key':'str'):'num'
+    fragment.append(el('span',cls,tok))
+    last=end
+  }
+  fragment.append(raw.slice(last))
+  node.append(fragment)
+}
+function syncScroll() {
+  $('numbers').scrollTop=source.scrollTop
+  $('syntax').scrollTop=source.scrollTop
+  $('syntax').scrollLeft=source.scrollLeft
+}
+function editor() {
+  const raw=source.value
+  const n=raw.length<=Linden.LIMIT ? raw.split('\n').length : 0
+  $('numbers').textContent=n<4000 ? Array.from({length:n},(_,i)=>i+1).join('\n') : ''
+  $('size').textContent=n ? bytes(Linden.size(raw))+'  ·  '+t('lines',{n}) : '> 256 KiB'
+  $('origin').textContent=t(origin)
+  $('origin').className=origin==='example'?'sample':''
+  $('clear').disabled=!raw
+  $('syntax').parentElement.classList.toggle('lit',!!report && raw.length<=32000)
+  if (report && raw.length<=32000) colorize($('syntax'),raw)
+  else $('syntax').replaceChildren()
+  syncScroll()
+}
+function tracks() {
+  // All coordinates are constants. Labels are local UI strings.
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  svg.setAttribute('viewBox','0 0 245 64')
+  for(const [i,key] of ['blocksLabel','jsonLabel'].entries()) {
+    const actual=i ? !!report.structuredContent : report.blocks.some(b=>b.kind==='text')
+    const visible=actual && view!==(i?'text':'structured')
+    const row=i?48:16, end=i?16:48
+    const draw=(tag,attrs)=>{
+      const part=document.createElementNS(svg.namespaceURI,tag)
+      for(const [k,v] of Object.entries(attrs)) part.setAttribute(k,v)
+      svg.append(part)
+      return part
+    }
+    const color=visible ? '#f5d980' : '#b59abb'
+    draw('text',{x:58,y:row+5,'text-anchor':'end',fill:visible?'#fff2bc':'#eaddec','font-size':14}).textContent=t(key)
+    draw('path',{d:'M 75 '+row+' H 115 C 155 '+row+' 149 '+end+' 189 '+end+' H 229',
+      stroke:color,'stroke-width':2.5,fill:'none','stroke-dasharray':visible?'none':'5 5'})
+    for(const [x,y] of [[75,row],[229,end]]) draw('circle',{cx:x,cy:y,r:5.5,fill:visible?color:'#402042',stroke:color,'stroke-width':2})
+    if(!visible) draw('path',{d:'M226 '+end+'h6',stroke:color,'stroke-width':1.6})
+  }
+  $('tracks').replaceChildren(svg)
+}
+function highlightNotes(parent,arr) {
+  if(!arr.length) return
+  const box=el('div')
+  for(const item of arr) box.append(el('span','note',item))
+  parent.append(box)
+}
+function showReport() {
+  const r=report,m=r.views[view]
+  $('count').textContent=t('count',{n:m.kept.length,total:m.kept.length+m.lost.length})
+  $('totals').textContent=t('totals',{bytes:bytes(m.bytes),lost:m.lost.length})
+  tracks()
+  const root=$('segments')
+  root.replaceChildren()
+  const flags=[]
+  if (r.isError) flags.push(t('toolError'))
+  if (r.missingContent) flags.push(t('noList'))
+  if (r.missingText) flags.push(t('noText'))
+  if (r.fallback==='absent') flags.push(t('noObj'))
+  if (r.hasMetadata) flags.push(t('meta'))
+  if (r.matches.length>1) flags.push(t('duplicates',{n:r.matches.length}))
+  highlightNotes(root,flags)
+  function segment(idx,label,detail) {
+    const keep=m.kept.includes(idx)
+    const outer=el('div','segment'+(keep?' kept':''))
+    const head=el('div','partHead')
+    const title=el('div','partLabel')
+    title.append(el('span','point'),el('code','',label),el('small','',detail))
+    const flag=el('span','flag',t(keep?'visible':'lost'))
+    flag.prepend(icon(keep?'yes':'no'))
+    head.append(title,flag)
+    const body=el('div','part')
+    outer.append(head,body)
+    root.append(outer)
+    return {body,keep}
+  }
+  for (const b of r.blocks) {
+    const isText=b.kind==='text'
+    const {body,keep}=segment(b.index,'content['+b.index+']',t(isText?'blocksLabel':b.kind)+' · '+bytes(b.bytes))
+    if (isText && keep) body.append(el('p','',b.text))
+    else body.append(el('p','aside',t(isText?'omitted':'media')))
+    const notes=[]
+    if (b.empty) notes.push(t('blank'))
+    if (b.duplicateOf!==undefined) notes.push(t('repeat',{n:b.duplicateOf+1}))
+    if (r.matches.includes(b.index)) notes.push(t('mirror'))
+    highlightNotes(body,notes)
+  }
+  if(r.fallback!=='absent') {
+    const data=r.structuredContent
+    const detail=data?t('fields',{n:Object.keys(data).length})+' · '+bytes(r.structuredBytes):t('opaque')
+    const {body,keep}=segment('structuredContent','structuredContent',detail)
+    if (keep) {
+      const node=el('pre')
+      colorize(node,JSON.stringify(data,null,2))
+      body.append(node)
+    } else body.append(el('p','aside',data ? t('omitted') : err('private')))
+  }
+  const empty=r.fallback==='absent'&&r.missingText
+  $('advice').textContent=t(empty?'none':r.fallback)
+  $('why').textContent=empty?err('empty'):r.fallback==='withheld'?err('private'):
+    view==='structured'&&!r.missingText?t('textGap'):t(r.fallback+'Why')
+  $('make').disabled=empty || r.fallback==='withheld'
+}
+function setNotice(key) {
+  notice=key
+  $('status').textContent=key ? (messages[language][key] || err(key)) : ''
+}
+function render() {
+  document.documentElement.lang=language
+  document.title='LXPactLinden · '+t('title')
+  for (const node of document.querySelectorAll('[data-t]')) node.textContent=t(node.dataset.t)
+  for (const node of document.querySelectorAll('[data-icon]')) {
+    if(!node.querySelector('svg')) node.prepend(icon(node.dataset.icon))
+  }
+  source.placeholder=t('placeholder')
+  $('en').setAttribute('aria-pressed',language==='en')
+  $('zh').setAttribute('aria-pressed',language==='zh-CN')
+  for(const k of ['text','structured','both']) $(k).setAttribute('aria-pressed',k===view)
+  editor()
+  $('client').hidden=!!copy
+  $('draft').hidden=!copy
+  $('right').setAttribute('aria-label',t(copy?'draft':'client'))
+  $('right').removeAttribute('aria-labelledby')
+  $('result').hidden=!report || !!copy || busy
+  $('empty').hidden=!!report && !busy
+  $('check').disabled=busy
+  $('right').setAttribute('aria-busy',String(busy))
+  if(copy) {
+    $('added').textContent=t(report.fallback==='missing'?'added':'unchanged')
+    colorize($('copyText'),copy)
+  } else {
+    $('copyText').replaceChildren()
+    if(report && !busy) showReport()
+    else {
+      $('segments').replaceChildren()
+      $('start').textContent=t(busy?'busy':warning?'invalid':source.value?'edit':'empty')
+      $('guide').textContent=busy || warning ? '' : t(source.value?'editWhy':'emptyWhy')
+      $('failure').hidden=!warning
+      $('failure').textContent=warning?err(warning):''
+    }
+  }
+  setNotice(notice)
+}
+function localize(lang) {
+  const offsets=['segments','copyText'].map(id=>$(id).scrollTop)
+  language=lang
+  try { localStorage.setItem(pref,lang) } catch {notice='session'}
+  render()
+  ;['segments','copyText'].forEach((id,i)=>$(id).scrollTop=offsets[i])
+}
+function invalidate() {
+  revision++
+  report=null
+  copy=null
+  warning=''
+  notice=''
+  busy=false
+}
+function check(announce=true) {
+  invalidate()
+  const version=revision
+  function finish() {
+    if(version!==revision) return
+    busy=false
+    try { report=Linden.inspect(source.value); notice=announce?'checked':'' }
+    catch (e) { warning=e.message }
+    render()
+    $('segments').scrollTop=0
+  }
+  if (!announce) return finish()
+  busy=true
+  render()
+  requestAnimationFrame(()=>requestAnimationFrame(finish))
+}
+function confirmChange() {
+  return !source.value || origin==='example' || confirm(t('confirm'))
+}
+function replace(value,kind,announce=true) {
+  invalidate()
+  source.value=value
+  origin=kind
+  source.scrollTop=source.scrollLeft=0
+  if(value) check(announce)
+  else { render(); source.focus() }
+}
+$('en').onclick=()=>localize('en')
+$('zh').onclick=()=>localize('zh-CN')
+$('open').onclick=()=>$('file').click()
+$('file').onchange=async e=>{
+  const file=e.target.files[0]
+  e.target.value=''
+  if(!file) return
+  if(file.size>Linden.LIMIT) return setNotice('size')
+  const rev=revision
+  let value
+  try { value=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()) }
+  catch { return setNotice('fileError') }
+  if(rev!==revision) return setNotice('changed')
+  if(!value.trim()) return setNotice('json')
+  if(confirmChange()) replace(value,'local')
+}
+$('help').onclick=()=>document.querySelector('dialog').showModal()
+$('close').onclick=()=>document.querySelector('dialog').close()
+$('sample').onclick=()=>{if(confirmChange()) replace(sample,'example')}
+$('clear').onclick=()=>{if(confirmChange()) replace('','own')}
+$('check').onclick=()=>check()
+source.addEventListener('input',()=>{invalidate(); origin='own'; render()})
+source.addEventListener('scroll',syncScroll)
+source.addEventListener('keydown',e=>{
+  if ((e.ctrlKey||e.metaKey)&&e.key==='Enter') {e.preventDefault();check()}
+})
+for (const k of ['text','structured','both']) $(k).onclick=()=>{
+  view=k
+  render()
+  $('segments').scrollTop=0
+}
+$('make').onclick=()=>{
+  if (!report) return
+  try {
+    const value=Linden.draft(source.value)
+    copy=JSON.stringify(value,null,2).replace(
+      /\{\n +("type": "text",)\n +("text": "(?:[^"\\]|\\.)*")\n +\}/g,
+      (full,head,body)=>body.length>56 ? full : '{ '+head+' '+body+' }')
+    if(Linden.size(copy)>Linden.LIMIT) copy=JSON.stringify(value)
+    notice=''
+    render()
+    $('copyText').scrollTop=0
+    $('back').focus({preventScroll:true})
+  } catch(e) { $('why').textContent=err(e.message); setNotice(e.message) }
+}
+$('back').onclick=()=>{
+  copy=null
+  notice=''
+  render()
+  $('make').focus({preventScroll:true})
+}
+$('save').onclick=()=>{
+  if (!copy) return
+  const url=URL.createObjectURL(new Blob([copy],{type:'application/json'}))
+  const link=el('a')
+  link.href=url
+  link.download=t('savedName')
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+  setNotice('saved')
+}
+$('copy').onclick=async()=>{
+  if(!copy) return
+  const current=copy
+  try {
+    await navigator.clipboard.writeText(current)
+    if(current===copy) setNotice('copied')
+  } catch {
+    if(current!==copy) return
+    const range=document.createRange()
+    range.selectNodeContents($('copyText'))
+    const sel=getSelection()
+    sel.removeAllRanges()
+    sel.addRange(range)
+    setNotice('manual')
+  }
+}
+replace(sample,'example',false)
+</script>
+</body>
+</html>

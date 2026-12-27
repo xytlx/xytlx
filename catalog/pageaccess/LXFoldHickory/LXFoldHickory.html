@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>LXFoldHickory</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#19312f;--mute:#526864;--line:#d7e1dd;--teal:#116358;--wash:#e7f3ed;--paper:#fffefa;--ui:"Segoe UI","Microsoft YaHei",sans-serif;font:15px/1.55 var(--ui);color:var(--ink);background:#eef2ef}
+body{margin:0}
+.skip{position:absolute;left:-9999px;top:7px}
+.skip:focus{left:10px;padding:9px 16px;background:white;z-index:5;color:#154b43}
+#thread{scroll-margin-top:82px}
+.code button[aria-expanded=true] svg:last-child{transform:rotate(90deg)}
+button,input,textarea{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;border:1px solid transparent;font-weight:600;background:none;padding:8px 12px;border-radius:8px;min-height:36px;font-size:14px;line-height:1.35}
+button:hover,button[aria-pressed=true]{background:var(--wash);color:#0b574c}
+button.primary{background:var(--teal);color:white}
+button.primary:hover{background:#0b4d45}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #b6561d;outline-offset:2px}
+svg.i{width:18px;height:18px;flex:none;vertical-align:middle}
+header{display:flex;align-items:center;gap:20px;padding:0 max(3vw,calc((100vw - 1220px)/2));height:74px;background:var(--paper);border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.6px;display:flex;align-items:center;gap:11px;margin-right:auto}
+.brand span,.brand svg{width:38px;height:38px}
+.lang{display:flex;border:1px solid #ccd9d3;padding:3px;border-radius:10px}
+.lang button{font-size:13px;padding:5px 12px;min-height:30px;border-radius:6px}
+main{width:min(94%,1220px);margin:30px auto 50px;display:grid;grid-template-columns:clamp(258px,23vw,296px) minmax(0,1fr);gap:30px;align-items:start}
+aside{position:sticky;top:18px;max-height:calc(100vh - 48px);overflow:auto;padding:4px 9px 12px 4px;scrollbar-width:thin}
+.tools>button{width:100%;font-size:15px;min-height:44px}
+#sample{margin:6px 0 0;color:var(--teal);font-weight:600;font-size:14px}
+.rules,nav{border-top:1px solid #cbd8d1;margin-top:17px;padding:22px 3px 0}
+h2{margin:0 0 15px;font-size:17px;display:flex;gap:10px;align-items:center;letter-spacing:-.2px}
+h2 svg{color:var(--teal)}
+.rules label{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:11px 0;font-size:14px;font-weight:500}
+input{background:white;border:1px solid #b4c8bf;border-radius:7px;padding:5px 6px 5px 12px;width:78px;font-weight:600;font-variant-numeric:tabular-nums}
+.sub,nav p{font-size:13px;color:var(--mute);margin:0}
+#apply{width:100%;margin:16px 0 6px;border:1px solid #8cb9ac;background:#deeee7;color:#105749;min-height:41px}
+#apply:hover{background:#c3e5da}
+nav h2{margin-bottom:4px}
+#outline{margin-top:13px}
+#outline button{display:flex;justify-content:start;width:100%;font-size:13px;font-weight:500;gap:10px;min-height:32px;padding:5px 8px;color:#425b57}
+#outline button:hover,#outline button.selected{color:#0b554d;background:#dce8e2}
+#outline b{font:12px Consolas,monospace;color:#516965}
+#outline span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#outline i{border:solid #9db6b5;border-width:0 0 1px 1px;height:13px;width:11px;align-self:start;flex:none}
+.paper{border-radius:16px;background:var(--paper);box-shadow:0 5px 22px #233b3010;min-height:520px}
+.banner{padding:30px 4.8% 26px;position:relative;background:linear-gradient(105deg,#f7f5e8,#edf5ec);border-radius:16px 16px 0 0;isolation:isolate;overflow:hidden}
+.scenery{position:absolute;right:0;bottom:0;z-index:-1;width:51%;max-width:480px}
+.scenery svg{width:100%;display:block}
+#kind{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1.8px;color:var(--teal)}
+#kind:before{content:"";width:19px;border-top:2px solid #c28242}
+h1{font:600 clamp(29px,3vw,42px)/1.2 Georgia,"Microsoft YaHei",serif;margin:8px 0 9px;letter-spacing:-.03em;color:#173e35;max-width:68%;overflow-wrap:anywhere}
+#summary{display:flex;gap:10px;font-size:14px;color:#445d56;flex-wrap:wrap}
+#summary span+span:before{content:"·";margin-right:10px}
+.bar{display:flex;gap:6px;align-items:center;position:sticky;top:0;z-index:2;padding:11px 4%;background:var(--paper);border-block:1px solid var(--line);flex-wrap:wrap}
+.bar button{font-size:13px}
+#status{color:var(--teal);font-size:14px;font-weight:600;margin-right:auto;display:flex;gap:8px;align-items:center}
+#save,#choose{border-color:#bccdc5}
+#thread{padding:8px 5% 42px}
+.post{position:relative;padding:23px 0 0 51px;scroll-margin:90px 0}
+#thread>.post+.post{margin-top:22px;border-top:1px solid var(--line)}
+.author{display:flex;align-items:center;gap:10px;font-weight:650;font-size:16px;min-height:26px;overflow-wrap:anywhere}
+.number{color:#596e6a;font:12px Consolas,monospace;margin-left:auto;white-space:nowrap}
+.avatar{position:absolute;left:0;top:19px;display:grid;place-items:center;border-radius:50%;width:36px;height:36px;background:var(--shade);color:var(--tone);font:700 13px var(--ui)}
+.post p{margin:5px 0 0;color:#334947;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap;font-size:16px}
+.branch{position:relative}
+.branch:before{content:"";position:absolute;top:0;left:-34px;bottom:14px;width:2px;background:#d1dfdf;border-radius:2px}
+.branch>.post:before{content:"";position:absolute;top:26px;left:-33px;width:26px;height:12px;border:solid #d1dfdf;border-width:0 0 2px 2px;border-radius:0 0 0 9px}
+.tag{font-size:13px;color:#116155;border:1px solid #b9dacf;background:#eaf6f0;padding:4px 10px;min-height:30px;margin-top:10px;border-radius:7px;gap:6px}
+.tag:hover{background:#cbece0}
+.tag svg{width:15px;height:15px}
+.tag[aria-expanded=true] svg{transform:rotate(90deg)}
+.code{margin-top:15px;font-size:13px}
+.code button{overflow-wrap:anywhere;max-width:100%;flex-wrap:wrap;background:#e6efef;color:#254b4d;min-height:34px;font:600 13px var(--ui)}
+.code button[aria-expanded=true]{width:100%;justify-content:start;border-radius:10px 10px 0 0;color:#dcefe8;background:#284440;border:0;padding:10px 17px}
+.code strong{margin-left:auto;font-weight:500}
+.code pre{color:#e5efeb;background:#1b302f;margin:0;border-radius:0 0 10px 10px;padding:13px 0 16px;overflow:auto;font:14px/1.55 Consolas,monospace;tab-size:2}
+.code pre.plain{padding-inline:18px}
+.code pre span{padding-right:12px}
+.code pre span:before{content:attr(data-ln);color:#9cb8b3;margin-right:18px;width:36px;text-align:right;display:inline-block;user-select:none}
+.code pre em{color:#ffca83;font-style:normal}
+.code pre b{color:#8edbce;font-weight:400}
+.post:focus{outline:2px solid #4a887d;outline-offset:5px;border-radius:5px}
+dialog{max-width:min(560px,92vw);background:var(--paper);color:inherit;border:0;border-radius:16px;padding:28px;box-shadow:0 12px 80px #102d2b33}
+dialog::backdrop{background:#10262265}
+dialog h2{font-size:23px}
+textarea{width:100%;height:200px;padding:12px;border-radius:7px;border:1px solid #81978e;display:block;margin:6px 0 15px;resize:vertical;font:14px/1.5 Consolas,monospace}
+#problem{color:#a13619}
+#filename{overflow-wrap:anywhere}
+.actions{display:flex;justify-content:end;gap:12px;margin-top:18px}
+ol{padding-inline-start:24px}
+li{padding:9px 0 9px 5px}
+li span{display:flex;align-items:baseline;gap:12px}
+li svg{color:var(--teal);align-self:start;margin-top:4px}
+li code{font-size:13px}
+li code:first-of-type{margin-left:30px}
+[data-deep]>.branch>.post{padding-left:12px}
+[data-deep]>.branch>.post>.author .avatar,[data-deep]>.branch:before,[data-deep]>.branch>.post:before{display:none}
+@media(max-width:1080px){main{gap:18px}.scenery{width:41%}#thread{padding-inline:4%}.post{padding-left:42px}.branch:before{left:-25px}.branch>.post:before{left:-24px;width:19px}}
+@media(max-width:840px){header{height:auto;padding-block:10px;gap:8px;flex-wrap:wrap}main{display:block;margin-top:12px}aside{position:static;max-height:none;padding:5px 4px 14px}.tools>button{width:auto}.rules{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;margin-top:8px}.rules h2{display:none}.rules label{margin:0}#apply{width:auto;margin:0}.rules input{width:68px}nav{padding-top:8px;margin-top:10px}nav h2,nav p{display:inline;margin-right:8px}nav h2 svg{margin-right:6px}#outline{display:flex;overflow:auto;padding:4px;margin-top:4px}#outline button{flex:none;width:auto;max-width:190px;padding-left:9px!important}#outline i{display:none}.post{padding-left:28px}.avatar{width:25px;height:25px;top:24px;font-size:10px}.branch:before{left:-16px}.branch>.post:before{left:-15px;width:11px}.bar{padding:7px;gap:0}.bar button{padding-inline:7px}.scenery{width:36%}h1{max-width:95%}#summary{max-width:70%;gap:4px}.code pre{font-size:13px}.code pre span:before{width:22px;margin-right:9px}}</style>
+</head>
+<body>
+<a class="skip" href="#thread" data-t="skip"></a>
+<header>
+ <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="31" fill="#115750"/>
+<path d="M27 28v54q0 17 17 17h32M28 51q0 14 14 14h12" stroke="#fffdf2" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M51 47Q53 19 100 20q1 35-33 36l20-23-29 19Z" fill="#a9e2ce"/>
+<path d="M64 76Q73 55 108 60q-6 29-30 27l16-16-24 11Z" fill="#f7c470"/>
+</svg></span>LXFoldHickory</div>
+ <button id="guide" data-icon="puzzle" data-t="install"></button>
+ <div class="lang"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</header>
+<main>
+ <aside>
+  <div class="tools">
+   <button id="open" class="primary" data-icon="import" data-t="open"></button>
+   <button id="sample" data-t="sample" data-icon="file"></button>
+   <div class="rules">
+    <h2 data-t="rules" data-icon="rules"></h2>
+    <label><span data-t="depth"></span><input id="depth" type="number" min="0" max="20" value="2" required></label>
+    <label><span data-t="lines"></span><input id="lines" type="number" min="0" max="10000" value="10" required></label>
+    <div class="sub" data-t="off"></div>
+    <button id="apply" data-icon="fold" data-t="apply"></button>
+   </div>
+  </div>
+  <nav><h2 data-icon="tree" data-t="index"></h2><p data-t="jump"></p><div id="outline"></div></nav>
+ </aside>
+ <section class="paper">
+  <div class="banner">
+   <div class="scenery" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 156" preserveAspectRatio="xMaxYMax meet">
+ <defs>
+  <path id="pine" d="M0 0l-5 13 3-1-7 11 5-2-8 12 6-2-10 12 12-3-1 7h10l-1-7 12 3-10-12 6 2-8-12 5 2-7-11 3 1z"/>
+  <g id="grove"><use href="#pine" transform="translate(7 20) scale(.59)"/><use href="#pine" x="20"/><use href="#pine" transform="translate(36 14) scale(.77)"/><use href="#pine" transform="translate(52 9) scale(.87)"/><use href="#pine" transform="translate(65 22) scale(.62)"/></g>
+ </defs>
+ <circle cx="290" cy="56" r="34" fill="#edb76b"/>
+ <path fill="#cdded6" d="M0 155L121 96l14 2 35-20 16 4 44-37 8 1 6-5 41 34 24-7 13 3 53-39 39 24 36-6v106Z"/>
+ <path fill="#f6f8ee" d="M194 77l36-32 8 1 6-5 30 25-25-13-5 8-7-6-10 8 1-8zM346 54l29-22 32 20-30-11-2 7-7-5z"/>
+ <path fill="#a1c2b6" d="M26 156l102-44 34 3 53-24 19 4 50-15 29 8 60-25 26 1 51-29v121Z"/>
+ <path fill="#6f9f91" d="M68 156l100-38 37 5 27-10 18 1 30-7 57-4 42-21 13 1 58-29v102Z"/>
+ <g fill="#467e74"><use href="#grove" transform="translate(310 88) scale(.57)"/><use href="#grove" transform="translate(353 66) scale(.7)"/><use href="#grove" transform="translate(401 35) scale(.88)"/>
+ <path d="M141 156l125-26 81-22 57-24 46-19v91Z"/></g>
+ <path fill="#225b55" d="M215 156l124-24 96-35 15-1v60Z"/>
+ <g fill="#225b55"><use href="#grove" transform="translate(379 57) scale(1.28)"/><use href="#grove" transform="translate(330 92) scale(.92)"/><use href="#grove" transform="translate(278 117) scale(.6)"/></g>
+ <path fill="none" stroke="#416b62" stroke-width="1.8" stroke-linecap="round" d="M126 62q8-2 12 4 4-7 12-8m8-15q6 0 9 4 3-5 9-6m-5 21q4-1 7 3 2-4 7-5"/>
+</svg></div>
+   <div id="kind"></div>
+   <h1></h1>
+   <div id="summary"></div>
+  </div>
+  <div class="bar"><div role="status" id="status"></div>
+   <button id="restore" data-icon="undo" data-t="restore"></button>
+   <button id="save" data-icon="save" data-t="save"></button>
+  </div>
+  <div id="thread" tabindex="-1"></div>
+ </section>
+</main>
+<dialog id="input" aria-labelledby="input-heading"><h2 id="input-heading" data-t="inputTitle"></h2>
+ <p id="hint" data-t="format"></p>
+ <label for="source" data-t="source"></label>
+ <textarea id="source" aria-describedby="hint" spellcheck="false"></textarea>
+ <input type="file" id="file" accept=".txt,.md,.json" hidden>
+ <button id="choose" data-icon="file" data-t="file"></button>
+ <span id="filename"></span>
+ <p role="alert" id="problem"></p>
+ <div class="actions"><button data-t="cancel" data-close></button><button class="primary" data-t="read" id="read"></button></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirm-heading"><h2 id="confirm-heading" data-t="warning"></h2><p data-t="danger"></p>
+ <div class="actions"><button data-t="cancel" data-close></button><button id="replace" class="primary" data-t="replace"></button></div>
+</dialog>
+<dialog id="setup" aria-labelledby="setup-heading"><h2 id="setup-heading" data-t="install"></h2>
+ <p data-t="intro"></p>
+ <ol>
+  <li><span data-icon="file" data-t="one"></span></li>
+  <li><span data-icon="puzzle" data-t="two"></span><code>chrome://extensions</code> · <code>edge://extensions</code></li>
+  <li><span data-icon="rules" data-t="three"></span></li>
+  <li><span data-icon="fold" data-t="four"></span></li>
+ </ol>
+ <p data-t="limits"></p>
+ <div class="actions"><button class="primary" data-t="done" data-close></button></div>
+</dialog>
+<script>'use strict'
+const Hickory = (() => {
+  const language = v => v === 'zh-CN' ? v : 'en'
+  const format = 'LXFoldHickory/1'
+  const valid = (n,max) => Number.isInteger(n) && n >= 0 && n <= max
+  function parse(source) {
+    if (typeof source !== 'string' || source.length > 500000 || source.includes('\0')) throw Error('size')
+    const input = source.split(/\r\n?|\n/)
+    const nodes = [], stack = []
+    for (let i=0;i<input.length;i++) {
+      const row = input[i]
+      if (!row.trim()) continue
+      const indent = row.match(/^[ \t]*/)[0].replaceAll('\t','  ').length
+      const level = indent / 2
+      if (!valid(level,19) || level > stack.length) throw Error('indent')
+      if (nodes.length >= 1500) throw Error('size')
+      const line = row.trimStart()
+      const fence = /^(~~~|```)\s*([\w.+#-]{0,24})\s*$/.exec(line)
+      const id = nodes.length
+      if (fence) {
+        const code = []
+        while (++i<input.length && input[i].trim() !== fence[1]) code.push(input[i])
+        if (i===input.length) throw Error('fence')
+        const parent = stack[level] ?? stack[level-1] ?? -1
+        nodes.push({id,parent,kind:'code',name:fence[2],text:code.join('\n'),lines:code.length})
+      } else {
+        stack.length = level
+        const value = line.replace(/^[-*] +/,'')
+        const match = /^([^:：]{1,45})[:：]\s*(.*)$/.exec(value)
+        const node = {id,kind:'post',name:match?.[1] || '',text:match?.[2] ?? value,
+          parent:stack.at(-1) ?? -1,depth:level+1,count:0}
+        for (const prev of stack) nodes[prev].count++
+        nodes.push(node)
+        stack.push(id)
+      }
+    }
+    if (!nodes.length) throw Error('empty')
+    return {source,nodes,closed:[],depth:2,lines:10}
+  }
+  function fold(nodes,depth,lines) {
+    return nodes.filter(n=>n.kind==='code' ? lines && n.lines>=lines :
+      depth && n.count && n.depth>=depth).map(n=>n.id)
+  }
+  function reveal(nodes,closed,id) {
+    const set = new Set(closed)
+    for(let at=nodes[id].parent;at!==-1;at=nodes[at].parent) set.delete(at)
+    return [...set]
+  }
+  function save(view,closed,depth,lines) {
+    return JSON.stringify({format,source:view.source,closed,depth,lines})
+  }
+  function load(text) {
+    let data
+    try { data = JSON.parse(text) } catch { throw Error('invalid') }
+    if (data?.format !== format || !valid(data.depth,20) || !valid(data.lines,10000)
+      || !Array.isArray(data.closed) || data.closed.length>1500) throw Error('invalid')
+    const view = parse(data.source)
+    if (data.closed.some(i=>!valid(i,view.nodes.length-1) ||
+      (!view.nodes[i].count && view.nodes[i].kind!=='code'))) throw Error('invalid')
+    return {...view,closed:[...new Set(data.closed)],depth:data.depth,lines:data.lines}
+  }
+  return {language,parse,fold,reveal,save,load}
+})()
+if (typeof module !== 'undefined') module.exports = Hickory</script>
+<script>'use strict'
+const words = {
+  skip:['Skip to discussion','跳至讨论'],
+  install:['Install extension','安装扩展'],open:['Open discussion','打开讨论'],sample:['Load sample','载入示例'],
+  rules:['Folding rules','折叠规则'],depth:['Levels to keep','保留层数'],lines:['Minimum code lines','代码最少行数'],
+  off:['Set either value to 0 to skip it.','设置为 0 可停用对应规则。'],apply:['Apply folds','按规则折叠'],
+  index:['Thread outline','讨论目录'],jump:['Pick a post to open just its path.','选择帖子，只展开它的上级。'],
+  restore:['Expand all','全部展开'],save:['Save view','保存视图'],
+  inputTitle:['Open a discussion','打开一段讨论'],source:['Text or saved view','文本或已保存的视图'],
+  format:['One post per line. Use two spaces or one tab per reply level. Put ~~~ on separate lines around code. Choose a UTF-8 file up to 4 MB or paste below.','每行一条帖子，每级回复缩进两个空格或一个制表符。代码上下各用单独一行 ~~~ 包住。选择不超过 4 MB 的 UTF-8 文件，或直接粘贴。'],
+  file:['Choose file','选择文件'],cancel:['Cancel','取消'],read:['Read discussion','开始阅读'],
+  warning:['Replace your current discussion?','替换当前讨论？'],danger:['You will lose the current view. Cancel to save it first.','当前视图将丢失。可以先取消，再保存视图。'],replace:['Replace','替换'],
+  intro:['The reader works offline. For a live page, load the separate extension once in Chrome or Edge.','阅读器可独立离线使用。要折叠实际网页，请在 Chrome 或 Edge 中安装独立扩展。'],
+  one:['Extract LXFoldHickory-Extension.zip into a folder you will keep.','将 LXFoldHickory-Extension.zip 解压到固定文件夹。'],
+  two:['Open your browser’s extensions page.','在浏览器地址栏输入对应的扩展管理地址。'],
+  three:['Turn on Developer mode. Choose Load unpacked and select the folder containing manifest.json.','开启开发者模式，选择“加载已解压的扩展程序”，选中含 manifest.json 的文件夹。'],
+  four:['On a discussion page, click LXFoldHickory in the toolbar, then Start folding. Use Restore page to remove the controls.','在讨论页点击工具栏中的 LXFoldHickory，再选“开始折叠”。点击“还原页面”可移除控件。'],
+  limits:['Only loaded, nested replies and preformatted code on ordinary web pages are eligible. Your browser may block protected pages.','仅识别普通网页中已载入的嵌套回复和预格式化代码。浏览器可能限制受保护的页面。'],
+  done:['Done','知道了'],example:['Sample discussion','示例讨论'],own:['Local discussion','本地讨论'],
+  title:['Offline trail maps','离线步道地图'],untitled:['My discussion','我的讨论'],post:['Post','帖子'],code:['Code','代码'],
+  posts:['{a} posts','{a} 条帖子'],blocks:['{a} code blocks','{a} 个代码块'],levels:['{a} levels','{a} 层'],
+  folded:['{a} folded','已折叠 {a} 处'],expanded:['All expanded','已全部展开'],
+  replies:['{a} replies','{a} 条回复'],reply:['1 reply','1 条回复'],line:['1 line','1 行'],rows:['{a} lines','{a} 行'],
+  show:['Expand','展开'],hide:['Fold','折叠'],saved:['Download started · includes full text','已开始下载，包含完整原文'],
+  invalid:['Invalid view. Choose a saved JSON view or paste plain text.','视图无效。请选择已保存的 JSON 视图或粘贴纯文本。'],
+  empty:['Paste a discussion or choose a file.','请粘贴讨论或选择文件。'],fence:['Close each code block with the same fence on its own line.','请另起一行，用相同标记结束代码。'],
+  indent:['Check indentation. Use two spaces per level, up to 20 levels.','请检查缩进，每层两个空格，最多 20 层。'],
+  size:['Use plain text up to 500,000 characters and 1,500 posts or code blocks.','请使用不超过 50 万字符、合计不超过 1500 条帖子和代码块的纯文本。'],
+  failed:['Cannot open this file. Choose a UTF-8 text file up to 4 MB.','无法打开文件。请选择不超过 4 MB 的 UTF-8 文本。'],
+  busy:['Reading file…','正在读取文件…'],numbers:['Use whole levels (0–20) and lines (0–10000).','层数需为 0 至 20 的整数，行数需为 0 至 10000 的整数。'],
+  saveTip:['Download a JSON view including the complete text and folds','下载包含完整原文和折叠状态的 JSON 视图'],
+  editHint:['Ada: Ready?\n  Leo: Yes!','小林：准备好了吗？\n  小周：好了！']
+}
+const examples = [
+  'Mara Chen: Can we keep the trail map available when hikers lose signal? I’d like to cache just the route they picked.',
+  '~~~js',
+  'function collectTiles(route, zoom) {',
+  '  const tiles = new Set()',
+  '  for (const point of route) {',
+  '    tiles.add(tileAt(point, zoom))',
+  '  }',
+  '  return [...tiles]',
+  '}',
+  '~~~',
+  '  Ellis Park: This works for the main path. What about a short detour around a closed bridge?',
+  '    Mara Chen: Add a one-tile buffer around each bend.',
+  '      Ellis Park: I’ll check the east loop with that buffer.',
+  '    Nora Liu: The ridge trail needs a wider margin near the junction.',
+  '  Noah Reed: We should show the download size before saving the route.',
+  '    Ana Kim: A count of unique tiles gives us a good estimate.',
+  '    Noah Reed: Let’s include a quick example.',
+  '    ~~~js','const route = selectRoute()','const sizes = []','for (const zoom of [11, 12, 13]) {','  const tiles = collectTiles(route, zoom)','  for (const tile of tiles) {','    sizes.push(sizeOf(tile))','  }','}','const total = sizes.reduce((a, b) => a + b, 0)','display(total)','~~~',
+  '  Nora Liu: Has anyone tried switching to airplane mode mid-route?',
+  '    Ana Kim: The path stayed visible on my last walk.',
+  'Evan Hart: One more thing. Keep a clear way to remove stored routes after the trip.',
+  '  Mara Chen: Agreed. I’ll add that to the map settings.'
+]
+const chinesePosts = [
+ '陈遥：徒步途中失去信号，能否继续查看步道地图？我想只缓存用户选中的路线。',
+ '  林青：主路没问题。如果桥梁封闭，需要短暂绕行呢？',
+ '    陈遥：在每个弯道周围多缓存一圈瓦片。',
+ '      林青：我会用东环线测试这个范围。',
+ '    刘宁：山脊步道的岔口需要范围更宽一些。',
+ '  何远：保存路线之前，应该先显示下载大小。',
+ '    金安：统计去重后的瓦片数就能估算。',
+ '    何远：加个简短的示例吧。',
+ '  刘宁：有人试过在途中切换到飞行模式吗？',
+ '    金安：我上次徒步时试过，路线仍然清晰可见。',
+ '顾航：旅行结束后还要能方便地清除已保存的路线。',
+ '  陈遥：同意，我会在地图设置里加上。'
+]
+function demo(zh) {
+  let i=0
+  return examples.map(s=>zh && /^ *[A-Z][a-z]+ [A-Z][a-z]+:/.test(s) ? chinesePosts[i++] : s).join('\n')
+}</script>
+<script>'use strict'
+const $ = s=>document.querySelector(s)
+const paths = {
+  puzzle:'M4 4h6a3 3 0 1 1 5 0h5v6a3 3 0 1 0 0 5v5h-6a3 3 0 1 0-5 0H4v-6a3 3 0 1 0 0-5z',
+  file:'M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4',
+  import:'M3 18v2h18v-2M12 16V3m-5 5 5-5 5 5',
+  rules:'M3 7h4m4 0h10M3 17h10m4 0h4M7 4h4v6H7zM13 14h4v6h-4z',
+  tree:'M4 3v14q0 2 2 2h4M4 6h6M12 3h8v6h-8zM12 16h8v6h-8z',
+  fold:'M5 3l7 6 7-6M5 21l7-6 7 6M4 12h16',
+  undo:'M9 5L4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3',
+  save:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  arrow:'M8 5l7 7-7 7', code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16'
+}
+function icon(key) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg')
+  for(const [attr,value] of Object.entries({class:'i',viewBox:'0 0 24 24',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round',fill:'none','aria-hidden':'true'})) svg.setAttribute(attr,value)
+  const path = document.createElementNS(svg.namespaceURI,'path')
+  path.setAttribute('d',paths[key])
+  svg.append(path)
+  return svg
+}
+function make(tag,cls,text){
+  const el=document.createElement(tag)
+  if(cls) el.className=cls
+  if(text!==undefined) el.textContent=text
+  return el
+}
+let lang = 'en', sample = true, selected = 0, waiting, fileSource=null
+try { lang = Hickory.language(localStorage.getItem('lx-fold-lang')) } catch {}
+const zh = ()=>lang==='zh-CN'
+const t = (k,v)=>words[k][+zh()].replace('{a}',v)
+let view = Hickory.parse(demo(zh())), closed = new Set(Hickory.fold(view.nodes,2,10))
+function changeLanguage(next,persist){
+  const top = window.scrollY
+  lang=Hickory.language(next)
+  if(persist) try { localStorage.setItem('lx-fold-lang',lang) } catch {}
+  document.documentElement.lang=lang
+  for(const el of document.querySelectorAll('[data-t]')){
+    el.textContent=t(el.dataset.t)
+    if(el.dataset.icon) el.prepend(icon(el.dataset.icon))
+  }
+  $('#save').title=t('saveTip')
+  $('#source').placeholder=t('editHint')
+  $('#en').setAttribute('aria-pressed',!zh())
+  $('#zh').setAttribute('aria-pressed',zh())
+  if(sample) view=Hickory.parse(demo(zh()))
+  render()
+  window.scrollTo(0,top)
+}
+const shades=[['#d3e9df','#15594f'],['#f7e3bd','#744819'],['#dce4f5','#38557e'],['#f6ddd1','#7e3f31'],['#e3e2ef','#52497e']]
+const postNumber = id=>String(view.nodes[id].position).padStart(2,'0')
+const postName = n=>n.name || t('post')+' '+postNumber(n.id)
+function drawCode(n,el){
+  const area=make('pre')
+  area.tabIndex=0
+  area.id='code-'+n.id
+  if(n.lines>500 || n.text.length>25000){
+    area.textContent=n.text
+    area.className='plain'
+  } else for(const [i,row] of n.text.split('\n').entries()){
+    if(i) area.append('\n')
+    const line=make('span')
+    line.dataset.ln=i+1
+    for(const bit of row.split(/(\b(?:function|const|let|of|return|for|new|if|Set|while)\b|\b\w+(?=\())/g)){
+      if(/^(function|const|let|of|return|for|new|if|Set|while)$/.test(bit)) line.append(make('em','',bit))
+      else if(/^\w+$/.test(bit)) line.append(make('b','',bit))
+      else line.append(bit)
+    }
+    area.append(line)
+  }
+  const button=make('button')
+  button.append(icon('code'),n.name || t('code'),make('strong','',t(n.lines===1?'line':'rows',n.lines)),icon('arrow'))
+  bind(n,button,area)
+  el.append(button,area)
+}
+function bind(n,button,container){
+  button.setAttribute('aria-controls',container.id)
+  button.dataset.toggle=n.id
+  button.onclick=()=>{
+    if(closed.has(n.id)) closed.delete(n.id)
+    else closed.add(n.id)
+    update()
+  }
+}
+function update(){
+  for(const b of document.querySelectorAll('[data-toggle]')){
+    const id=Number(b.dataset.toggle), n=view.nodes[id]
+    const folded=closed.has(id)
+    document.getElementById(b.getAttribute('aria-controls')).hidden=folded
+    b.setAttribute('aria-expanded',!folded)
+    b.setAttribute('aria-label',t(folded?'show':'hide')+' · '+(n.kind==='code'?t('code'):postName(n))+' · '+b.textContent)
+  }
+  $('#status').replaceChildren(icon('fold'),closed.size?t('folded',closed.size):t('expanded'))
+}
+function render(){
+  const posts=view.nodes.filter(n=>n.kind==='post')
+  posts.forEach((post,i)=>post.position=i+1)
+  const outline=$('#outline'), scroll=outline.scrollLeft, y=$('aside').scrollTop
+  const thread=$('#thread')
+  $('#kind').textContent=t(sample?'example':'own')
+  $('h1').textContent=t(sample?'title':'untitled')
+  $('#summary').replaceChildren(...[t('posts',posts.length),t('blocks',view.nodes.length-posts.length),t('levels',Math.max(0,...posts.map(n=>n.depth)))].map(s=>make('span','',s)))
+  thread.replaceChildren()
+  outline.replaceChildren()
+  const groups=[], colors=new Map()
+  for(const n of view.nodes){
+    const parent=n.parent<0?thread:groups[n.parent]
+    if(n.kind==='code'){
+      const block=make('div','code')
+      drawCode(n,block)
+      if(n.parent===-1) parent.append(block)
+      else parent.before(block)
+      continue
+    }
+    const name=postName(n)
+    const link=make('button',selected===n.id?'selected':'')
+    link.dataset.id=n.id
+    link.style.paddingLeft=(8+Math.min(n.depth-1,7)*14)+'px'
+    if(n.depth>1) link.append(make('i'))
+    link.append(make('b','',postNumber(n.id)),make('span','',name))
+    link.title=n.text.slice(0,160)
+    link.onclick=()=>{
+      selected=n.id
+      closed=new Set(Hickory.reveal(view.nodes,closed,n.id))
+      for(const a of outline.children) a.classList.toggle('selected',a===link)
+      update()
+      item.focus({preventScroll:true})
+      item.scrollIntoView({block:'center'})
+    }
+    outline.append(link)
+    const item=make('article','post')
+    item.id='post-'+n.id
+    if(n.depth>=4) item.dataset.deep=''
+    item.tabIndex=-1
+    const author=make('div','author')
+    const initials=name.trim().split(/\s+/).length>1?name.trim().split(/\s+/).slice(0,2).map(s=>s[0]).join(''):name.slice(0,2)
+    const avatar=make('span','avatar',initials.toUpperCase())
+    avatar.setAttribute('aria-hidden','true')
+    if(!colors.has(name)) colors.set(name,shades[colors.size%shades.length])
+    const [shade,tone]=colors.get(name)
+    avatar.style.setProperty('--shade',shade)
+    avatar.style.setProperty('--tone',tone)
+    author.append(avatar,name,make('span','number','#'+postNumber(n.id)))
+    item.append(author,make('p','',n.text))
+    const group=make('div','branch')
+    group.id='branch-'+n.id
+    groups[n.id]=group
+    if(n.count){
+      const button=make('button','tag')
+      button.append(icon('arrow'),t(n.count===1?'reply':'replies',n.count))
+      bind(n,button,group)
+      item.append(button)
+    }
+    item.append(group)
+    parent.append(item)
+  }
+  update()
+  outline.scrollLeft=scroll
+  $('aside').scrollTop=y
+}
+function guard(action){
+  if(sample) return action()
+  waiting=action
+  $('#confirm').showModal()
+}
+function load(next,isSample){
+  sample=isSample
+  selected=0
+  view=next
+  $('#depth').value=next.depth
+  $('#lines').value=next.lines
+  closed=new Set(sample?Hickory.fold(next.nodes,2,10):next.closed)
+  $('#input').close()
+  render()
+  window.scrollTo(0,0)
+}
+function rules(){
+  if(!['#depth','#lines'].every(id=>$(id).validity.valid)){
+    $('#status').textContent=t('numbers')
+    return null
+  }
+  return [$('#depth').valueAsNumber,$('#lines').valueAsNumber]
+}
+$('#apply').onclick=()=>{
+  const values=rules()
+  if(!values) return
+  closed=new Set(Hickory.fold(view.nodes,...values))
+  update()
+}
+$('#restore').onclick=()=>{closed.clear();update()}
+$('#open').onclick=()=>{ $('#problem').textContent=''; $('#input').showModal(); $('#source').focus() }
+$('#guide').onclick=()=>$('#setup').showModal()
+$('#choose').onclick=()=>$('#file').click()
+$('#replace').onclick=()=>{$('#confirm').close();waiting()}
+for(const el of document.querySelectorAll('[data-close]')) el.onclick=()=>el.closest('dialog').close()
+$('#sample').onclick=()=>guard(()=>load(Hickory.parse(demo(zh())),true))
+$('#file').onchange=async()=>{
+  const file=$('#file').files[0]
+  if(!file) return
+  $('#file').value=''
+  $('#problem').textContent=t('busy')
+  for(const k of ['read','choose','source']) $('#'+k).disabled=true
+  try{
+    if(file.size>4000000) throw Error('size')
+    const data=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+    $('#filename').textContent=file.name
+    fileSource=data
+    $('#source').value=data
+    $('#problem').textContent=''
+  }catch{ $('#problem').textContent=t('failed') }
+  finally{ for(const k of ['read','choose','source']) $('#'+k).disabled=false }
+}
+$('#source').oninput=()=>{ fileSource=null; $('#filename').textContent='';$('#problem').textContent='' }
+$('#read').onclick=()=>{
+  try{
+    const text=fileSource ?? $('#source').value
+    const next=text.trimStart().startsWith('{')?Hickory.load(text):Hickory.parse(text)
+    guard(()=>load(next,false))
+  }catch(e){ $('#problem').textContent=t(words[e.message]?e.message:'invalid') }
+}
+$('#save').onclick=()=>{
+  const values=rules()
+  if(!values) return
+  const blob=new Blob([Hickory.save(view,[...closed],...values)],{type:'application/json'})
+  const a=make('a')
+  a.href=URL.createObjectURL(blob)
+  a.download='LXFoldHickory-view.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  $('#status').textContent=t('saved')
+}
+$('#en').onclick=()=>changeLanguage('en',true)
+$('#zh').onclick=()=>changeLanguage('zh-CN',true)
+window.addEventListener('storage',e=>{if(e.key==='lx-fold-lang') changeLanguage(e.newValue,false)})
+changeLanguage(lang,false)</script>
+</body></html>

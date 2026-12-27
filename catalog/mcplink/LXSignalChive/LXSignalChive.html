@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXSignalChive · MCP Handshake Inspector</title>
+<style>:root{--ink:#102f43;--slate:#4b6472;--edge:#d2dee0;--lime:#c5f568;--sea:#006d63;--blue:#28568d;--bad:#af351f;--mono:Consolas,"SFMono-Regular","Microsoft YaHei",monospace;font:15px "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#f1f5f4}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{container-type:inline-size}
+[hidden]{display:none!important}
+::selection{background:#caef97;color:#122d39}
+button,select,textarea{font:inherit;color:inherit;background:none;border:none}
+button,select{cursor:pointer;font-weight:600;font-size:14px}
+button,h2,.brand,.langs,.local,.picker,.toolbar,.controls,header,.hint,.actors strong,.legend,.legend>span,.summary>div,.topline{display:flex;align-items:center;gap:8px}
+button{justify-content:center;padding:0 12px;min-height:38px;border-radius:8px;transition:box-shadow .14s}
+button:hover{background:#e7efef}
+:focus-visible{outline:3px solid #117fbe;outline-offset:2px}
+button:disabled{opacity:.46;cursor:default}
+i{display:inline-flex;flex:none}
+i svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.spacer{flex:1}
+header{background:white;min-height:76px;padding:12px clamp(18px,3.1vw,64px);border-bottom:1px solid var(--edge);gap:18px;flex-wrap:wrap}
+.brand{font-weight:720;font-size:22px;letter-spacing:-.7px;gap:11px}
+.brand svg,.brand>span{display:block;width:39px;height:39px}
+h1{font-size:16px;color:#506474;font-weight:500;border-left:1px solid #c6d1d5;padding:2px 0 2px 18px}
+.local{font-size:14px;color:#28655a;font-weight:600}
+.langs{border-radius:9px;background:#edf2f3;gap:2px;padding:3px}
+.langs button{transition:none;min-height:32px;font-size:13px}
+.langs button[aria-pressed=true]{background:var(--ink);color:white;border-radius:6px}
+main{max-width:1760px;margin:auto;padding:clamp(16px,2vw,34px) clamp(18px,3.1vw,64px);display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);gap:22px;min-height:756px;height:calc(100dvh - 76px)}
+.panel{min-width:0;border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.toolbar{min-height:76px;padding:14px 24px;flex-wrap:wrap}
+h2{font-size:21px;letter-spacing:-.5px;font-weight:650;gap:12px}
+h2 i svg{width:23px;height:23px}
+.input{background:#102c40;color:#f5f9fc;--muted:#b6cad6;scrollbar-color:#608098 #0b2334}
+.input :focus-visible{outline-color:var(--lime);outline-offset:-3px}
+.input button:hover,.select:hover{background:#2c4b5d}
+.input h2 i{color:var(--lime)}
+#open,.select,#edit{border:1px solid #4b6576}
+#clear,#close{width:36px;padding:0}
+#clear{color:var(--muted)}
+.picker{padding:0 23px 17px;gap:10px;flex-wrap:wrap}
+.select{flex:1;position:relative;min-width:165px;display:flex;align-items:center;border-radius:8px;background:#1a394e}
+.select i{position:absolute;left:12px;pointer-events:none;color:#aac5d3}
+.select i:last-child{left:auto;right:10px}
+select{width:100%;padding:0 30px 0 40px;appearance:none;height:40px;text-overflow:ellipsis;border-radius:7px}
+option{color:var(--ink);background:white}
+.work{position:relative;flex:1;min-height:0;background:#0b2335;border-block:1px solid #294456}
+#source,#rows{position:absolute;inset:0;width:100%;height:100%;resize:none;overflow:auto;padding:15px 0}
+#source,.code,pre{font:14px/1.6 var(--mono);white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere}
+#source{color:#e8f2f7;padding:20px;caret-color:var(--lime)}
+#source::placeholder{color:#acc2cd}
+.code{display:grid;grid-template-columns:32px 26px minmax(0,1fr);width:100%;border-radius:0;align-items:start;text-align:left;padding:11px 20px 11px 9px;color:#dceaf1;gap:7px;border-left:3px solid transparent}
+.code .num{color:#96afc0;text-align:right;margin-right:4px;font-size:13px}
+.code .key,.code .value{display:inline-block;max-width:100%;vertical-align:top}.code .key{color:#99cdfa}
+.code .value{color:#b4e4d8}
+.code .atom{color:#ffcc9d}
+.code strong{color:#c5f568}
+.code[data-from=S] strong{color:#87e2ff}
+.code.current{background:#1b3a4c;border-color:var(--lime)}
+.code.fault{background:#412f37;border-color:#ff9678}
+.code.fault .num{color:#ffb19c}
+.bottom{padding:16px 23px 23px}
+.hint{color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:14px}
+.hint i svg{width:15px;height:15px}
+#feedback:not(:empty){font-size:14px;margin-bottom:11px;color:#ffd5a6}
+#run{background:var(--lime);font-size:16px;font-weight:700;height:49px;width:100%;color:#123242;gap:10px}
+#run:hover{background:#d5ff8b}
+#run:focus-visible{outline-color:var(--ink)}
+#run i svg{width:20px;height:20px}
+kbd{margin-left:5px;font:12px var(--mono);border:1px solid #82a949;padding:2px 6px;border-radius:5px}
+.result{background:white;border:1px solid var(--edge)}
+.result .toolbar{border-bottom:1px solid var(--edge);gap:14px}
+.controls{gap:1px;flex-wrap:wrap}
+.controls button{width:34px;min-height:34px;padding:0}
+#play{background:#e6eeef}
+#export,#details,#jump{border:1px solid #bbcdcf;background:white}
+#export:hover,#details:hover,#jump:hover{background:#ecf4f1}
+.chart{background-color:#f9fbfa;background-image:radial-gradient(#dbe5e6 1px,transparent 1px);background-size:18px 18px;flex:1;display:flex;flex-direction:column;min-height:0;--rail:16%;container-type:inline-size}
+.actors{padding-top:25px;display:grid;grid-template-columns:32% 36% 32%;justify-items:center;align-items:center}
+.actors strong{background:white;border:1px solid #b8d2d1;color:#075f59;padding:10px 17px;border-radius:8px;font-size:15px;gap:9px}
+.actors strong:last-child{color:var(--blue);border-color:#b3cde2}
+.actors i svg{width:20px;height:20px}
+#counter{font:13px var(--mono);color:var(--slate);text-align:center}
+#trace{overflow:auto;flex:1;display:flex;flex-direction:column;padding:0 0 1px;scrollbar-width:thin;scrollbar-color:#86a9ad transparent}
+.event{flex:1 0 78px;position:relative;display:block;min-height:78px;width:100%;padding:0;border-radius:0;font:14px var(--mono);--signal:var(--sea)}
+.event:focus-visible,.code:focus-visible{outline-offset:-4px}
+.event::before,.event::after{content:"";position:absolute;top:0;bottom:0;left:var(--rail);border-left:1px dashed #89aaa9}
+.event::after{left:calc(100% - var(--rail));border-color:#92aabd}
+.event[data-from=S]{--signal:var(--blue)}
+.event:hover,.event[aria-pressed=true]{background:#e5f4ee}
+.event.fault{--signal:var(--bad);background:#fff0ea}
+.event.warn{--signal:#835507;background:#fff7da}
+.seq,.stamp{position:absolute;top:50%;transform:translateY(-50%);color:#516978;font-size:13px;left:0;width:var(--rail);text-align:center}
+.stamp{left:auto;right:0;display:flex;justify-content:center;align-items:center;color:var(--signal)}
+.stamp i{padding:3px;border-radius:50%;background:#d9ece7;color:#0d6b56}
+.fault .stamp i{background:#b63822;color:white}
+.warn .stamp i{background:#81570b;color:white}
+.fault .seq{color:var(--bad);font-weight:bold}
+
+.wire{display:block;position:absolute;top:56%;height:0;left:var(--rail);right:var(--rail);border-top:2px solid var(--signal);z-index:1}
+.wire::before,.wire::after{position:absolute;content:"";top:-6px}
+.wire::before{left:-5px;width:10px;height:10px;border-radius:50%;background:var(--signal)}
+.wire::after{right:-1px;top:-7px;border-left:12px solid var(--signal);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.event[data-from=S] .wire{transform:scaleX(-1)}
+.event.notice .wire{border-top-style:dashed}
+.event.other .wire{display:none}
+.event.other .msg{top:27%}
+.msg,.sub{position:absolute;left:17%;right:17%;top:calc(56% - 27px);color:var(--signal);font-weight:bold;font-size:15px}
+.sub{top:calc(56% + 9px);color:var(--slate);font-size:13px;font-weight:400}
+.fault .sub{color:var(--bad)}
+.legend{justify-content:center;padding:18px 10px;gap:24px;flex-wrap:wrap;font-size:13px;color:var(--slate)}
+.legend b{width:21px;border-top:2px solid var(--sea)}
+.legend>span:nth-child(2) b{border-color:var(--blue)}
+.legend>span:nth-child(3) b{border-top-style:dashed}
+.summary{padding:21px 26px 24px;border-top:1px solid var(--edge);min-height:151px}
+.summary>div{align-items:flex-start;gap:15px}
+.summary .symbol{background:#d9f1e5;color:#195a4d;display:flex;padding:10px;border-radius:11px}
+.summary[data-state=error] .symbol{background:#ffe7df;color:var(--bad)}
+.summary[data-state=warning] .symbol,.summary[data-state=incomplete] .symbol{background:#fff0c8;color:#795012}
+.symbol svg{width:24px;height:24px}
+.summary article{flex:1;min-width:0}
+.topline{font-size:13px;color:var(--sea);font-weight:650;flex-wrap:wrap}
+.summary[data-state=error] .topline{color:var(--bad)}
+.summary[data-state=warning] .topline,.summary[data-state=incomplete] .topline{color:#78500c}
+h3{font-size:20px;line-height:1.28;letter-spacing:-.35px;margin:4px 0 7px}
+p{color:var(--slate);font-size:15px;line-height:1.5}
+.summary button{align-self:center;flex:none}
+dialog{border:0;color:var(--ink);width:min(510px,95%);padding:0;height:100%;max-height:100%;margin:0 0 0 auto;box-shadow:-16px 0 48px #00000024}
+dialog::backdrop{background:#071f356b}
+dialog[open]{animation:enter .22s cubic-bezier(.23,1,.32,1)}
+@keyframes enter{from{transform:translateX(64px)}}
+dialog .toolbar{border-bottom:1px solid var(--edge)}
+#body{padding:26px}
+#body h3{margin-bottom:14px}
+#body h4{margin:24px 0 8px;font-size:15px}
+#body p{margin-bottom:14px}
+#body button{margin-top:14px;border:1px solid #bbcdcf}
+#body pre{background:#102c40;color:#ebf6f6;padding:18px;border-radius:9px}
+#body .finding{padding:18px 0;border-bottom:1px solid var(--edge)}
+#body .finding:first-child{padding-top:0}
+.line{color:var(--bad);font-weight:650;margin-bottom:10px}
+@container (max-width:1170px){
+  main{gap:14px;padding:18px;grid-template-columns:minmax(0,41fr) minmax(0,59fr)}
+  header{gap:10px;padding:12px 18px}
+  .toolbar,.summary{padding:14px 16px}
+  h2{font-size:19px}
+  .picker{padding:0 16px 14px}
+  .bottom{padding:14px 16px}
+  .code{font-size:13px;padding-right:13px;grid-template-columns:22px 21px minmax(0,1fr)}
+  .summary>div{flex-wrap:wrap;gap:10px}
+  .summary article{min-width:68%}
+  .summary button{margin-left:auto}
+  .event{min-height:73px;flex-basis:73px}
+}
+@container (max-width:930px){
+  header{gap:8px 12px}
+  h1{order:5;flex-basis:100%;border:0;padding:2px 0}
+  main{height:auto;grid-template-columns:minmax(0,1fr);padding:14px}
+  .input{min-height:620px}
+  .result{height:780px}
+  .local{display:none}
+}
+@container (max-width:530px){
+  .actors strong{font-size:14px;padding:9px}
+  .legend{gap:10px}
+  .msg{font-size:13px;left:15%;right:15%;overflow-wrap:anywhere}
+  .sub{font-size:12px}
+  .stamp i svg{width:14px;height:14px}
+  .event{min-height:86px;flex-basis:86px}
+  .actors{padding-top:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="16" fill="#102F43"/>
+<path d="M12 17h22V9l17 12-17 12v-8H12z" fill="#C6F45C"/>
+<path d="M52 47H30v8L13 43l17-12v8h22z" fill="#85E6D8"/>
+</svg></span>LXSignalChive</div>
+  <h1 data-text="app"></h1>
+  <div class="spacer"></div>
+  <span class="local"><i data-icon="shield"></i><span data-text="local"></span></span>
+  <button id="help"><i data-icon="help"></i><span data-text="help"></span></button>
+  <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</header>
+<main>
+  <section class="panel input" aria-labelledby="titleInput">
+    <div class="toolbar">
+      <h2 id="titleInput"><i data-icon="terminal"></i><span data-text="source"></span></h2>
+      <div class="spacer"></div>
+      <input type="file" accept=".txt,.log,.jsonl,.ndjson,text/plain" id="file" hidden>
+      <button id="open"><i data-icon="folder"></i><span data-text="open"></span></button>
+      <button id="clear" data-label="clear"><i data-icon="trash"></i></button>
+    </div>
+    <div class="picker">
+      <div class="select"><i data-icon="layers"></i><select id="sample" data-label="examples"></select><i data-icon="down"></i></div>
+      <button id="edit"><i data-icon="edit"></i><span data-text="edit"></span></button>
+    </div>
+    <div class="work">
+      <div id="rows"></div>
+      <textarea id="source" data-label="source" autocomplete="off" autocapitalize="off" spellcheck="false" hidden></textarea>
+    </div>
+    <div class="bottom">
+      <div id="feedback" role="status"></div>
+      <div class="hint"><i data-icon="lock"></i><span data-text="safe"></span></div>
+      <button id="run"><i data-icon="scan"></i><span data-text="run"></span><kbd>Ctrl ↵</kbd></button>
+    </div>
+  </section>
+  <section class="panel result" aria-labelledby="titleTrace">
+    <div class="toolbar">
+      <h2 id="titleTrace" data-text="trace"></h2>
+      <div class="spacer"></div>
+      <div class="controls">
+        <button id="previous" data-label="previous"><i data-icon="left"></i></button>
+        <button id="play" data-label="play"><i data-icon="play"></i></button>
+        <button id="next" data-label="next"><i data-icon="right"></i></button>
+      </div>
+      <button id="export"><i data-icon="export"></i><span data-text="export"></span></button>
+    </div>
+    <div class="chart">
+      <div class="actors">
+        <strong><i data-icon="client"></i><span data-text="client"></span></strong>
+        <span id="counter"></span>
+        <strong><i data-icon="server"></i><span data-text="server"></span></strong>
+      </div>
+      <div id="trace"></div>
+      <div class="legend"><span><b></b><span data-text="request"></span></span><span><b></b><span data-text="response"></span></span><span><b></b><span data-text="notification"></span></span></div>
+    </div>
+    <div class="summary" id="summary" aria-live="polite"></div>
+  </section>
+</main>
+<dialog id="drawer" aria-labelledby="caption">
+  <div class="toolbar"><h2 id="caption"></h2><div class="spacer"></div><button id="close" data-label="close"><i data-icon="close"></i></button></div>
+  <div id="body"></div>
+</dialog>
+<script>'use strict';
+// Only the event vocabulary, physical positions and diagnostic constants cross the reporting boundary.
+const Chive = (() => {
+  const versions = ['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
+  const bytes = value => new TextEncoder().encode(value).length;
+  const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const validId = x => typeof x === 'string' || Number.isSafeInteger(x);
+  const info = x => object(x) && typeof x.name === 'string' && typeof x.version === 'string';
+  const request = 'C> {"jsonrpc":"2.0","id":7,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"Orbit","version":"1.0"}}}';
+  const result = 'S> {"jsonrpc":"2.0","id":7,"result":{"protocolVersion":"2025-11-25","capabilities":{"tools":{}},"serverInfo":{"name":"Delta","version":"1.2"}}}';
+  const notice = 'C> {"jsonrpc":"2.0","method":"notifications/initialized"}';
+  const list = 'C> {"jsonrpc":"2.0","id":8,"method":"tools/list"}';
+  const reply = 'S> {"jsonrpc":"2.0","id":8,"result":{"tools":[]}}';
+  const success = [request,result,notice,list,reply];
+  const fixtures = {
+    bad: [request,'C> {"jsonrpc":"2.0","id":9,"method":"ping"}',
+      'S> {"jsonrpc":"2.0","id":9,"result":{}}', result.replace(':7,',':"7",')].join('\n'),
+    version: success.map((s,i)=>i===1?s.replace('2025-11-25','2025-06-18'):s).join('\n'),
+    good: success.join('\n'),
+    log: [request,'S> Starting tool service…',result,notice,list,reply].join('\n'),
+    early: [request,result,list,notice,reply].join('\n'),
+    partial: [request,'stderr: Loading tools…'].join('\n')
+  };
+  const pair = request + '\n' + result;
+  const rules = {
+    order:['Out-of-order start','初始化顺序异常','Place initialize before the response, ready signal and tool requests. Check the capture order.','初始化请求应早于响应、就绪通知和工具请求。请核对采集顺序。',pair+'\n'+notice],
+    direction:['Direction missing','方向缺失','Prefix each frame with C> or S>. Keep stderr separate.','每行以 C> 或 S> 标记方向，单独标记 stderr。',request],
+    stdout:['Log on stdout','标准输出混入日志','Send server logs to stderr. Reserve stdout for MCP messages.','服务端日志应写入 stderr，stdout 只发送 MCP 消息。','stderr: Loading tools…\n'+result],
+    rpc:['Invalid JSON-RPC frame','JSON-RPC 消息格式错误','Use one JSON-RPC 2.0 object. A response needs exactly one result or error.','每行使用一个 JSON-RPC 2.0 对象，响应只能包含 result 或 error 之一。',pair],
+    json:['Invalid JSON','JSON 无法解析','Keep each complete message on one physical line. Check commas and quotes.','每个完整消息独占一行。检查逗号和引号。',request],
+    id_type:['Request ID type mismatch','请求 ID 类型不匹配','Echo the request ID with its original type. A number and a quoted string are different IDs.','响应必须保留请求 ID 的类型。数字和带引号的字符串属于不同 ID。',pair],
+    id_value:['Response ID mismatch','响应 ID 值不匹配','Reply with the ID of the outstanding request. Check for missing frames.','使用对应请求的原始 ID 响应，核对是否漏掉了消息。',pair],
+    bad_id:['Invalid request ID','请求 ID 无效','Use a string or a safe integer. Omit the ID only on notifications.','使用字符串或安全整数。只有通知能省略 ID。',request],
+    duplicate_init:['Repeated initialize','重复初始化','Send one initialize request per session. Split separate launches.','每个会话只发送一次 initialize。请拆分多次启动的记录。',pair],
+    duplicate_ready:['Repeated ready signal','重复就绪通知','Send one initialized notification after the response.','响应后只发送一次 initialized 通知。',notice],
+    duplicate_reply:['Repeated response','重复响应','Return exactly one response to each request.','每个请求只能有一条响应。',pair],
+    reused:['Request ID reused','请求 ID 被复用','Choose a new ID for every request from the same side.','同一方每次请求都应使用新 ID。',request+'\n'+list],
+    side:['Wrong direction','方向错误','Verify which side sent this message. The client starts initialization.','核对发送方。初始化由客户端发起。',pair],
+    early_ready:['Premature ready signal','就绪通知过早','Wait for a valid initialize result before notifying the server.','收到有效的初始化结果后再通知服务端。',result+'\n'+notice],
+    early_call:['Request before ready','就绪前发起请求','Wait for the initialize result, then send notifications/initialized before calling tools.','先等待初始化响应，再发出 notifications/initialized，之后再使用工具。',result+'\n'+notice+'\n'+list],
+    notification:['Notification has an ID','通知带有 ID','Remove the ID. Notifications do not expect responses.','去掉 ID。通知无需响应。',notice],
+    version:['Invalid protocol version','协议版本格式无效','Supply protocolVersion as a dated revision (YYYY-MM-DD).','用 YYYY-MM-DD 格式填写 protocolVersion。',pair],
+    unsupported:['Unrecognized version','版本不在支持范围内','This revision is outside the local reference set. Verify both peers before continuing.','该版本超出本地校验范围。请核对双方实际支持的版本。',pair],
+    fallback:['Version changed','协商版本有变','A server may propose a different revision. Verify that the client accepts it.','服务端可以提出另一个版本。请核对客户端是否支持。',pair],
+    info:['Peer information incomplete','端点信息不完整','Provide name and version strings in clientInfo or serverInfo.','在 clientInfo 或 serverInfo 中提供字符串 name 和 version。',pair],
+    capabilities:['Invalid capabilities','能力声明格式错误','Use objects for known capabilities and booleans for their change flags.','用对象声明各项已知能力。变更通知开关应为布尔值。',result],
+    no_tools:['Tools not advertised','服务端未声明工具能力','Only request tools if the server advertises tools in its initialize result.','仅在服务端初始化响应声明 tools 后请求工具。',result],
+    list_result:['Invalid tool list','工具列表格式无效','Return an array under result.tools. It may be empty.','在 result.tools 中返回数组，允许为空。',reply],
+    rejected:['Request rejected','请求被拒绝','Inspect the matching error locally. Correct the request before retrying.','在本地检查对应错误。修正请求后再试。',pair],
+    missing_init:['No initialize request','缺少初始化请求','Include the start of a single session with both directions marked.','补充同一会话从开始处起的双向记录。',request],
+    orphan:['No matching request','缺少对应请求','Check for omitted request lines or an incorrect direction.','检查是否漏掉请求行或标错方向。',pair],
+    missing_reply:['No initialize response','未见初始化响应','Include the server reply. This excerpt alone cannot explain a disconnect.','请补充服务端响应。仅凭此片段无法判断断开原因。',result],
+    missing_ready:['No ready signal','未见就绪通知','Capture the client notification that follows a successful response.','补充初始化成功后由客户端发出的就绪通知。',notice],
+    missing_list:['No tools/list response','未见工具列表响应','Include the reply for the first tools/list request.','请补充第一个 tools/list 请求的响应。',reply]
+  };
+  const limits = {
+    empty:['Paste a directed transcript first.','请先粘贴带方向的记录。'],
+    size:['Use at most 256 KiB, 500 lines and 64 KiB per line.','最多 256 KiB、500 行，每行不超过 64 KiB。']
+  };
+  function analyze(text,lang='en'){
+    const z = lang==='zh-CN' ? 1 : 0;
+    if(typeof text!=='string'||!text.trim()) throw new RangeError(limits.empty[z]);
+    if(text.length>262144||bytes(text)>262144) throw new RangeError(limits.size[z]);
+    const lines=text.replace(/\r\n?/g,'\n').split('\n');
+    if(lines.at(-1)==='') lines.pop();
+    if(lines.length>500||lines.some(line=>bytes(line)>65536)) throw new RangeError(limits.size[z]);
+    const events=[],findings=[];
+    const seen={C:new Map(),S:new Map()};
+    let init,answer,ready,discovery,tools=false,offer,selected;
+    function add(ev,code,level='error',related){
+      const r=rules[code];
+      findings.push({line:ev.line,level,code,title:r[z],advice:r[2+z],example:r[4],...(related?{related:related.line}:{})});
+    }
+    // Known optional capabilities have object shape. Leave vendor extensions alone.
+    function validCaps(caps,client){
+      const known=client?{roots:['listChanged'],sampling:[],elicitation:[],experimental:[],tasks:[]}:
+        {tools:['listChanged'],prompts:['listChanged'],resources:['subscribe','listChanged'],logging:[],completions:[],experimental:[],tasks:[]};
+      return object(caps)&&Object.entries(known).every(([name,flags])=>
+        !(name in caps)||(object(caps[name])&&flags.every(k=>!(k in caps[name])||typeof caps[name][k]==='boolean')));
+    }
+    function negotiate(ev,params,client){
+      const v=params?.protocolVersion;
+      if(typeof v!=='string'||!/^\d{4}-\d\d-\d\d$/.test(v)) add(ev,'version');
+      else if(!versions.includes(v)) add(ev,'unsupported','warning');
+      else {
+        ev.version=v;
+        if(client) offer=v;
+        else {
+          selected=v;
+          if(offer && v!==offer) add(ev,'fallback','warning',init);
+        }
+      }
+      const caps=params?.capabilities;
+      if(!validCaps(caps,client)) add(ev,'capabilities');
+      else if(!client) tools=ev.tools=object(caps.tools);
+      if(!info(params?.[client?'clientInfo':'serverInfo'])) add(ev,'info');
+    }
+    function correlate(ev,msg){
+      const entries=seen[ev.from==='C'?'S':'C'];
+      const ticket=entries.get(msg.id);
+      if(!ticket){
+        const waiting=[...entries.values()].filter(t=>!t.done);
+        const same=waiting.find(t=>String(t.id)===String(msg.id));
+        if(same) return add(ev,'id_type','error',same.ev);
+        if(seen[ev.from].has(msg.id)) return add(ev,'side','error',seen[ev.from].get(msg.id).ev);
+        if(waiting.length) return add(ev,'id_value','error',waiting.length===1?waiting[0].ev:undefined);
+        return add(ev,'orphan','incomplete');
+      }
+      ev.related=ticket.ev.line;
+      ev.kind=ticket.ev.kind+'Reply';
+      if(ticket.done) return add(ev,'duplicate_reply','error',ticket.done);
+      ticket.done=ev;
+      if(msg.error){
+        if(ticket.ev===init||ticket.ev===discovery) add(ev,'rejected','error',ticket.ev);
+        else ev.operationError=true;
+        return;
+      }
+      if(ticket.ev===init){
+        answer=ev;
+        negotiate(ev,msg.result,false);
+      }else if(ticket.ev===discovery && !Array.isArray(msg.result.tools)) add(ev,'list_result');
+    }
+    function accept(raw,index){
+      if(!raw.trim()) return;
+      const match=raw.trim().match(/^(C>|S>|client:|server:|stdin:|stdout:|stderr:|->|<-)\s*(.*)$/i);
+      const from=!match?'?':/^(c>|client:|stdin:|->)$/i.test(match[1])?'C':/^stderr:$/i.test(match[1])?'E':'S';
+      const ev={line:index+1,from,kind:from==='E'?'stderr':'unknown'};
+      events.push(ev);
+      if(!match) return add(ev,'direction','incomplete');
+      if(from==='E') return;
+      let msg;
+      try {msg=JSON.parse(match[2]);}
+      catch{
+        if(from==='S'&&!/^[{[]/.test(match[2])){ev.kind='log';return add(ev,'stdout');}
+        return add(ev,'json');
+      }
+      if(!object(msg)||msg.jsonrpc!=='2.0') return add(ev,'rpc');
+      const hasId='id' in msg;
+      if(hasId && !validId(msg.id)) return add(ev,'bad_id');
+      if(hasId) ev.idType=typeof msg.id;
+      if(!('method' in msg)){
+        ev.kind='response';
+        if(!hasId||('error' in msg)===('result' in msg)||'params' in msg||
+          ('error' in msg?(!Number.isInteger(msg.error?.code)||typeof msg.error.message!=='string'):!object(msg.result))) return add(ev,'rpc');
+        return correlate(ev,msg);
+      }
+      const m=msg.method;
+      if(typeof m!=='string'||!m||'result' in msg||'error' in msg||('params' in msg&&!object(msg.params))) return add(ev,'rpc');
+      ev.kind=m==='initialize'?'init':m==='notifications/initialized'?'ready':m==='tools/list'?'list':
+        m==='ping'?'ping':m==='tools/call'?'call':hasId?'other':'notice';
+      if(['init','ready','list','call'].includes(ev.kind)&&from!=='C') return add(ev,'side');
+      if(m.startsWith('notifications/')&&hasId) return add(ev,'notification');
+      if(ev.kind==='ready'){
+        if(ready) return add(ev,'duplicate_ready','error',ready);
+        if(!answer) return add(ev,init?'early_ready':'missing_init',init?'error':'incomplete',init);
+        ready=ev;
+        return;
+      }
+      if(!hasId){
+        if(!['notice','other'].includes(ev.kind)) add(ev,'bad_id');
+        return;
+      }
+      if(ev.kind==='init'&&init) return add(ev,'duplicate_init','error',init);
+      if(seen[from].has(msg.id)) return add(ev,'reused','error',seen[from].get(msg.id).ev);
+      seen[from].set(msg.id,{id:msg.id,ev});
+      if(ev.kind==='init'){
+        init=ev;
+        return negotiate(ev,msg.params,true);
+      }
+      if(ev.kind==='ping') return;
+      if(!ready){
+        if(!init) add(ev,'missing_init','incomplete');
+        else add(ev,'early_call',['call','list'].includes(ev.kind)?'error':'warning',init);
+      }
+      if(ev.kind==='list'||ev.kind==='call'){
+        if(answer&&!tools) add(ev,'no_tools','error',answer);
+        if(ev.kind==='list'&&!discovery) discovery=ev;
+      }
+    }
+    lines.forEach(accept);
+    // A leading fragment is inconclusive until the same transcript supplies a later start.
+    if(init) for(let i=0;i<findings.length;i++){
+      const f=findings[i];
+      if(f.line<init.line&&['orphan','missing_init'].includes(f.code)){
+        const r=rules.order;
+        findings[i]={line:f.line,code:'order',level:'error',title:r[z],advice:r[2+z],example:r[4],related:init.line};
+      }
+    }
+    if(!findings.some(f=>f.level==='error')){
+      if(!init&&!findings.length) add(events[0],'missing_init','incomplete');
+      if(init&&!answer) add(init,'missing_reply','incomplete');
+      else if(answer&&!ready) add(answer,'missing_ready','incomplete');
+      else if(discovery&&![...seen.C.values()].find(t=>t.ev===discovery)?.done) add(discovery,'missing_list','incomplete');
+    }
+    const first=['error','incomplete','warning'].map(level=>findings.find(f=>f.level===level)).find(Boolean)||null;
+    const report={status:first?.level||'ok',frames:events.length,requested:offer,negotiated:selected,
+      tools:answer?tools:undefined,first,findings,steps:events};
+    return {events,report};
+  }
+  return {analyze,versions,fixtures,object,validId,info,limits,rules};
+})();
+if(typeof module!=='undefined') module.exports=Chive;</script>
+<script>'use strict';
+(()=>{
+const $=id=>document.getElementById(id);
+const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n};
+const art={
+  shield:'M12 3 4 6v5q0 7 8 10 8-3 8-10V6ZM8 12l3 3 5-6',
+  help:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.1',
+  terminal:'M4 5l7 7-7 7m9 0h8',folder:'M3 18V5h7l2 3h8v3M3 19l3-8h16l-3 8Z',
+  trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  edit:'M4 16 17 3l4 4L8 20l-5 1Zm10-10 4 4',layers:'m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5',
+  down:'m6 9 6 6 6-6',left:'m15 5-7 7 7 7',right:'m9 5 7 7-7 7',play:'M7 4v16l12-8Z',pause:'M8 5v14m8-14v14',
+  lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
+  scan:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5m2-3h4l2-4 3 8 2-4h3',
+  export:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  client:'M3 4h18v13H3ZM8 21h8m-4-4v4',server:'M3 4h18v6H3ZM3 14h18v6H3ZM7 7h.1M7 17h.1',
+  close:'m6 6 12 12M6 18 18 6',check:'M5 12l5 5 9-10',alert:'M12 6v8m0 4h.1',
+  error:'M12 3 2 20h20ZM12 9v5m0 3h.1',ok:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l3 3 5-6'
+};
+function icon(key){
+  const box=el('i');
+  box.setAttribute('aria-hidden','true');
+  // The path is always from the fixed artwork set above.
+  box.innerHTML='<svg viewBox="0 0 24 24"><path d="'+art[key]+'"/></svg>';
+  return box;
+}
+document.querySelectorAll('[data-icon]').forEach(n=>n.replaceWith(icon(n.dataset.icon)));
+const messages={
+ app:['MCP Handshake Inspector','MCP 启动握手诊断'],local:['Local only','仅在本机'],help:['Format guide','格式指南'],
+ source:['Transcript','通信记录'],open:['Open file','打开文件'],clear:['Clear transcript','清空记录'],
+ edit:['Paste / edit','粘贴或编辑'],safe:['Use redacted data only. Reports exclude the transcript.','仅使用脱敏数据。导出报告不含记录原文。'],
+ examples:['Choose an example','选择示例'],bad:['Example · ID mismatch','示例 · ID 不匹配'],good:['Example · Successful startup','示例 · 正常启动'],
+ early:['Example · Early request','示例 · 过早请求'],log:['Example · Log on stdout','示例 · 日志混入标准输出'],partial:['Example · Missing reply','示例 · 缺少响应'],
+ mine:['Your transcript','自有记录'],run:['Analyze transcript','分析记录'],busy:['Analyzing…','正在分析…'],trace:['Handshake trace','握手时序'],
+ previous:['Previous message','上一条消息'],next:['Next message','下一条消息'],play:['Replay from start','从头回放'],pause:['Pause replay','暂停回放'],
+ export:['Export JSON','导出 JSON'],client:['Client','客户端'],server:['Server','服务端'],request:['Request','请求'],response:['Response','响应'],notification:['Notification','通知'],
+ close:['Close','关闭'],ok:['Passed','通过'],error:['First error','首个错误'],warning:['Warning','警告'],incomplete:['Insufficient evidence','证据不足'],
+ pass:['Handshake complete','握手完成'],valid:['The client sent its ready signal. No startup mismatch detected.','客户端已发出就绪通知，未发现启动握手不匹配。'],
+ details:['View fix','查看建议'],review:['Review','查看详情'],line:['Line {n}','第 {n} 行'],related:['Compare with','对照'],fix:['Suggested correction','修正建议'],
+ example:['Synthetic example','合成示例'],jump:['Go to line {n}','跳到第 {n} 行'],opfail:['Operation failed','操作失败'],against:['Matched to','对应'],id:['ID','ID'],number:['number','数字'],string:['string','字符串'],
+ replace:['Replace your current transcript? Unsaved text will be lost.','要替换当前记录吗？未保存的内容将丢失。'],
+ empty:['Paste or open a transcript','请粘贴或打开记录'],draft:['Changes are ready to analyze','记录已修改，请重新分析'],guide:['Use C> for client messages and S> for server messages, one per line.','每行一条消息，客户端以 C> 开头，服务端以 S> 开头。'],
+ placeholder:['Paste redacted lines here…','请在这里粘贴脱敏记录…'],fileError:['Cannot read this file. Choose a UTF-8 text file.','无法读取文件，请选择 UTF-8 文本文件。'],
+ format:['One startup per transcript','每份记录只放一次启动'],directions:['C> or stdin: goes to the server. S> or stdout: comes from the server. Label separate logs stderr:. Blank lines keep their numbers.','C> 或 stdin: 表示发往服务端，S> 或 stdout: 表示来自服务端。独立日志用 stderr: 标注。空行保留行号。'],
+ privacy:['Remove secrets before opening a file or pasting. Only the language choice is saved locally. The JSON report contains diagnostics and synthetic examples.','打开文件或粘贴前请移除秘密信息。本地仅保存语言偏好。JSON 报告仅含诊断与合成示例。'],
+ steps:['Choose an example or paste your own text. Analyze, then select any arrow to find its source. Use replay to follow messages in order.','选择示例或粘贴自己的文本。分析后单击任一箭头定位原文，也可按顺序回放。'],
+ limits:['UTF-8 · 256 KiB total · 500 lines · 64 KiB per line','UTF-8 · 总计 256 KiB · 500 行 · 每行 64 KiB'],
+ other:['Other request','其他请求'],unknown:['Unknown frame','未知消息'],stderr:['Separate log','独立日志'],logText:['Plain text','普通文本'],
+ tools:['Tools available','已声明工具'],absent:['No tools advertised','未声明工具'],version:['Example · Version change','示例 · 协商版本变更'],negotiated:['Negotiated version','协商版本'],
+ pending:['Analyze to update the trace.','点击分析即可更新时序。'],loaded:['Transcript loaded','已载入记录'],ready:['Ready','就绪'],
+ from:['From','来自'],issue:['Error','错误'],notice:['Notice','通知'],unmarked:['Direction unknown','未知方向']
+};
+const key='LXSignalChive.lang',source=$('source'),sample=$('sample'),rows=$('rows'),trace=$('trace');
+let lang='en',sampleId='bad',result,index=0,timer=0,feedback='',reading=false;
+try{if(localStorage.getItem(key)==='zh-CN')lang='zh-CN'}catch{}
+const t=k=>messages[k][lang==='en'?0:1];
+const line=n=>t('line').replace('{n}',n);
+function label(node,text){node.setAttribute('aria-label',text);node.title=text}
+function options(){
+  sample.replaceChildren();
+  for(const k of ['mine',...Object.keys(Chive.fixtures)]){
+    const option=new Option(t(k),k);
+    option.disabled=k==='mine';
+    sample.add(option);
+  }
+  sample.value=sampleId;
+}
+function translate(){
+  document.documentElement.lang=lang;
+  document.title='LXSignalChive · '+t('app');
+  document.querySelectorAll('[data-text]').forEach(n=>n.textContent=t(n.dataset.text));
+  document.querySelectorAll('[data-label]').forEach(n=>label(n,t(n.dataset.label)));
+  $('en').setAttribute('aria-pressed',lang==='en');
+  $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+  source.placeholder=t('placeholder');
+  options();say(feedback);
+}
+function say(k){feedback=k;$('feedback').textContent=k?t(k):''}
+function codeLine(raw,e,idx,issue){
+  const row=el('button','code'+(issue?.level==='error'?' fault':''));
+  row.dataset.from=e.from;
+  const value=el('span');
+  const prefix=raw.match(/^\s*(C>|S>|->|<-)\s*/i)?.[0]||'';
+  row.append(el('span','num',String(e.line).padStart(2,'0')),el('strong','',prefix.trim()),value);
+  const content=raw.slice(prefix.length);
+  if(content.length>2048) value.textContent=content;
+  else for(const token of content.split(/("(?:[^"\\]|\\.)*"\s*:?|\b(?:true|false|null|\d+)\b)/g)){
+    if(!token)continue;
+    if(token[0]==='"')value.append(el('span',token.endsWith(':')?'key':'value',token));
+    else if(/^(?:true|false|null|\d+)$/.test(token))value.append(el('span','atom',token));
+    else value.append(token);
+  }
+  row.onclick=()=>select(idx,true);
+  return row;
+}
+function eventRow(e,idx,issue){
+  const labels={init:'initialize',initReply:'initialize · '+t('response'),ready:'notifications/initialized',list:'tools/list',
+    listReply:'tools/list · '+t('response'),call:'tools/call',callReply:'tools/call · '+t('response'),ping:'ping',pingReply:'ping · '+t('response'),
+    other:t('other'),response:t('response'),notice:t('notification'),stderr:'stderr',log:'stdout',unknown:t('unknown')};
+  const name=labels[e.kind]||t('response');
+  const extra=[];
+  if(e.idType)extra.push('ID · '+t(e.idType));
+  if(e.version)extra.push(e.version);
+  if(e.tools!==undefined)extra.push(t(e.tools?'tools':'absent'));
+  if(e.related&&!e.version)extra.push(t('against')+' L'+e.related);
+  if(e.operationError)extra.push(t('opfail'));
+  if(e.kind==='ready')extra.push(t('ready'));
+  if(e.kind==='log'||e.kind==='stderr')extra.push(t('logText'));
+  if(issue?.related&&!e.related)extra.push(t('related')+' L'+issue.related);
+  const sub=extra.join('   /   ');
+  const row=el('button','event');
+  row.dataset.line=e.line;row.dataset.from=e.from;
+  if(e.kind==='ready'||e.kind==='notice')row.classList.add('notice');
+  if(['E','?'].includes(e.from))row.classList.add('other');
+  if(issue)row.classList.add(issue.level==='error'?'fault':'warn');
+  if(e.operationError)row.classList.add('warn');
+  const stamp=el('span','stamp');
+  stamp.append(icon(issue||e.operationError?'alert':'check'));
+  row.append(el('span','seq','L'+String(e.line).padStart(2,'0')),el('span','msg',name),el('span','wire'),el('span','sub',sub),stamp);
+  const who={C:t('client'),S:t('server'),E:'stderr','?':t('unmarked')};
+  label(row,[line(e.line),who[e.from],name,sub,issue?.title].filter(Boolean).join(' · '));
+  row.onclick=()=>select(idx,true);
+  return row;
+}
+function controls(){
+  const n=result?.events.length||0;
+  $('counter').textContent=n?String(index+1).padStart(2,'0')+' / '+String(n).padStart(2,'0'):'—';
+  $('previous').disabled=!n||index===0;
+  $('next').disabled=!n||index>=n-1;
+  $('play').disabled=n<2;
+  $('export').disabled=!n;
+  $('play').replaceChildren(icon(timer?'pause':'play'));
+  label($('play'),t(timer?'pause':'play'));
+}
+function stop(){clearInterval(timer);timer=0;controls()}
+function reveal(parent,child){
+  const a=parent.getBoundingClientRect(),b=child.getBoundingClientRect();
+  const scale=a.height/parent.offsetHeight||1;
+  if(b.top<a.top||b.bottom>a.bottom)parent.scrollTop+=(b.top-a.top-Math.max(0,(a.height-b.height)/2))/scale;
+}
+function select(k,manual=false){
+  if(manual) stop();
+  index=k;
+  for(let i=0;i<trace.children.length;i++){
+    trace.children[i].setAttribute('aria-pressed',i===k);
+    rows.children[i].classList.toggle('current',i===k);
+  }
+  if(result){
+    reveal(trace,trace.children[k]);reveal(rows,rows.children[k]);
+  }
+  controls();
+}
+
+function summary(){
+  const report=result?.report,first=report?.first,state=report?.status||'empty';
+  const panel=$('summary'),wrap=el('div'),article=el('article'),symbol=el('span','symbol');
+  panel.dataset.state=state;
+  symbol.append(icon(state==='ok'?'ok':report?'error':'edit'));
+  wrap.append(symbol,article);
+  if(report)article.append(el('div','topline',t(state)+(first?'  ·  '+line(first.line):'')));
+  article.append(el('h3','',first?.title||t(report?'pass':source.value.trim()?'draft':'empty')),
+    el('p','',first?.advice||t(report?'valid':'guide')));
+  if(report){
+    const detail=el('button','',t(state==='error'?'details':'review'));
+    detail.id='details';detail.append(icon('right'));detail.onclick=()=>drawer(false);wrap.append(detail);
+  }
+  panel.replaceChildren(wrap);
+}
+function render(keep=false){
+  const pos=[rows.scrollTop,trace.scrollTop,source.scrollTop];
+  rows.replaceChildren();trace.replaceChildren();
+  if(result){
+    const lines=source.value.split('\n');
+    const found=new Map();
+    for(const f of result.report.findings) if(!found.has(f.line)||f.level==='error')found.set(f.line,f);
+    result.events.forEach((e,i)=>{
+      const problem=found.get(e.line);
+      rows.append(codeLine(lines[e.line-1],e,i,problem));
+      trace.append(eventRow(e,i,problem));
+    });
+  }
+  summary();
+  if(result)select(index);
+  else controls();
+  if(keep)[rows.scrollTop,trace.scrollTop,source.scrollTop]=pos;
+}
+function drawer(help){
+  stop();
+  const body=$('body');
+  body.replaceChildren();
+  $('caption').textContent=t(help?'help':'review');
+  if(help){
+    body.append(el('h3','',t('format')),el('p','',t('steps')),el('p','',t('directions')),el('h4','',t('example')),
+      el('pre','',Chive.fixtures.good),el('p','',t('limits')),el('p','',t('privacy')));
+  }else{
+    const r=result.report;
+    if(!r.first)body.append(el('h3','',t('pass')),el('p','',t('valid')),el('h4','',t('negotiated')),el('p','',r.negotiated+' · '+t(r.tools?'tools':'absent')));
+    for(const f of r.first?[r.first,...r.findings.filter(item=>item!==r.first)]:[]){
+      const area=el('section','finding');
+      area.append(el('div','line',t(f.level==='error'&&f!==r.first?'issue':f.level)+' · '+line(f.line)),
+        el('h3','',f.title),el('p','',f.advice));
+      if(f.related)area.append(el('p','',t('related')+' '+line(f.related)));
+      area.append(el('h4','',t('example')),el('pre','',f.example));
+      const jump=el('button','',t('jump').replace('{n}',f.line));
+      jump.onclick=()=>{
+        $('drawer').close();
+        select(result.events.findIndex(e=>e.line===f.line),true);
+        trace.children[index].focus();
+      };
+      area.append(jump);body.append(area);
+    }
+    body.append(el('h4','',t('export')),el('p','',t('safe')));
+  }
+  $('drawer').showModal();$('drawer').scrollTop=0;
+}
+function run(){
+  stop();say('');
+  try{
+    result=Chive.analyze(source.value,lang);
+    index=result.report.first?result.events.findIndex(e=>e.line===result.report.first.line):result.events.length-1;
+    source.hidden=true;rows.hidden=false;
+  }catch{
+    result=null;source.hidden=false;rows.hidden=true;
+    if(source.value.trim())say('limits');
+    source.focus();
+  }
+  render();
+}
+function edit(){
+  stop();source.hidden=false;rows.hidden=true;
+  source.focus();
+  if(sampleId!=='mine')source.select();
+}
+function replaceable(){return sampleId!=='mine'||!source.value||confirm(t('replace'))}
+function userInput(){
+  stop();result=null;index=0;sampleId='mine';sample.value='mine';say('');render();
+}
+source.oninput=userInput;
+$('edit').onclick=edit;
+$('clear').onclick=()=>{if(replaceable()){source.value='';userInput();edit()}};
+$('run').onclick=()=>{
+  if(reading)return;
+  $('run').disabled=true;say('busy');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{run();$('run').disabled=false}));
+};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async event=>{
+  const file=event.target.files[0];event.target.value='';
+  if(!file||reading)return;
+  if(file.size>262144)return say('limits');
+  reading=true;say('busy');
+  try{
+    const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    if(!text.trim()||text.includes('\0'))return say('fileError');
+    if(!replaceable()) return say('');
+    source.value=text;userInput();run();
+  }catch{say('fileError')}
+  finally{reading=false}
+};
+sample.onchange=()=>{
+  if(!replaceable()){sample.value=sampleId;return}
+  sampleId=sample.value;source.value=Chive.fixtures[sampleId];run();
+};
+$('previous').onclick=()=>select(index-1,true);
+$('next').onclick=()=>select(index+1,true);
+$('play').onclick=()=>{
+  if(timer)return stop();
+  select(0);
+  timer=setInterval(()=>{
+    select(index+1);
+    if(index===result.events.length-1)stop();
+  },1100);
+  controls();
+};
+$('export').onclick=()=>{
+  const blob=new Blob([JSON.stringify(result.report,null,2)+'\n'],{type:'application/json'});
+  const a=el('a');a.href=URL.createObjectURL(blob);a.download='LXSignalChive-report.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+$('help').onclick=()=>drawer(true);
+$('close').onclick=()=>$('drawer').close();
+function switchTo(next){
+  lang=next;
+  try{localStorage.setItem(key,lang)}catch{}
+  translate();
+  if(result)result=Chive.analyze(source.value,lang);
+  render(true);
+}
+$('en').onclick=()=>switchTo('en');$('zh').onclick=()=>switchTo('zh-CN');
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('drawer').open){e.preventDefault();$('run').click()}
+});
+source.value=Chive.fixtures.bad;translate();run();
+})();</script>
+</body>
+</html>

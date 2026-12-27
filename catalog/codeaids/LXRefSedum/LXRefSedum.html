@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LXRefSedum</title>
+<style>*{box-sizing:border-box}
+:root{--paper:#fffdf8;--ink:#302a23;--tea:#80502a;--mute:#706457;--rule:#d9cdbb;--teal:#08645c;--mint:#d6eee7;--code:Consolas,"Liberation Mono",monospace;--lh:26px;--rail:54px;color:var(--ink);font:15px/1.45 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;background:#f3eee4;scrollbar-color:#c3b59f transparent}
+body,h1,h2,p{margin:0}
+body{padding-bottom:16px}
+::selection{background:#b1e2d8;color:#122c27}
+button{font:inherit;font-weight:600;font-size:14px;border:1px solid #bfb3a2;border-radius:8px;background:var(--paper);display:inline-flex;justify-content:center;gap:8px;align-items:center;min-height:40px;padding:8px 15px;cursor:pointer;color:var(--ink);transition:background .15s}
+button[aria-pressed]{transition:none}
+button:hover:enabled{background:#eae1d2}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #0c8177;outline-offset:2px}
+button.primary{color:white;background:var(--teal);border-color:var(--teal);padding:9px 22px}
+button.primary:hover:enabled{background:#064e47}
+button.quiet{border-color:transparent;background:none;padding-inline:10px}
+svg{display:block;flex:none}
+[hidden]{display:none!important}
+.wrap{width:94%;max-width:1480px;margin:auto}
+header{background:#35291f;color:#fffaf0;border-bottom:3px solid #ba854b}
+.top,.tools,.brand,.language,.bar,.edge,footer,#traceHead,.route, [data-i]{display:flex;align-items:center}
+.top{min-height:76px;gap:22px;flex-wrap:wrap;padding:10px 0}
+.brand{gap:11px}
+.brand svg{width:41px;height:41px}
+h1{font:600 27px/1.1 Georgia,serif;letter-spacing:-.025em}
+.subtitle{border-left:1px solid #796454;padding-left:22px;color:#eadbc5;font-size:15px}
+.right{margin-left:auto}
+.tools{gap:10px;flex-wrap:wrap}
+header .tools{gap:20px}
+header button{color:#fff8eb}
+header button.quiet:hover:enabled,header .language button:hover:enabled{background:#5c4a39}
+.language{border:1px solid #816d5b;padding:3px;border-radius:9px}
+.language button{padding:5px 13px;min-height:30px;border:0;background:none;font-weight:500;font-size:13px}
+.language button[aria-pressed=true],.language button[aria-pressed=true]:hover:enabled{background:#f9e8c8;color:#3b2a19}
+header button:focus-visible{outline-color:#f6c389}
+.toolbar{padding:22px 0 20px}
+.toolbar .right{gap:10px}
+.spread{display:grid;grid-template-columns:minmax(0,1fr) 62px minmax(0,1fr);position:relative}
+.pane,#inspect,dialog{border:1px solid #cebea6;border-radius:13px;background:var(--paper);overflow:hidden}
+.pane{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:clamp(430px,calc(100vh - 345px),750px);min-width:0}
+.source{grid-column:1}
+.result{grid-column:3}
+.bar{height:54px;border-bottom:1px solid var(--rule);gap:13px;padding:0 19px;background:#fcf7ed}
+.bar i{align-self:flex-start;background:#a36130;width:15px;height:29px;clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);flex:none}
+.result i{background:var(--teal)}
+h2{font-size:17px;line-height:1.3;font-weight:650;flex:none}
+#filename,.meta,.edge,footer,#kind{font-size:13px;font-variant-numeric:tabular-nums;color:var(--mute)}
+#filename{max-width:42%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;color:#77411a;background:#f3e1c7;border-radius:4px;padding:2px 8px;font-weight:600}
+#copy{font-size:13px;min-height:32px;color:var(--teal)}
+#editor,#output{position:relative;min-height:0;background:linear-gradient(to right,#faf6ee var(--rail),var(--rule) var(--rail),var(--rule) calc(var(--rail) + 1px),transparent calc(var(--rail) + 1px))}
+#editor{overflow:hidden}
+#output{overflow:auto;padding:14px 0}
+#numbers,#paint,#input{position:absolute;inset:0;overflow:hidden;margin:0;border:0;padding:0}
+#numbers{width:var(--rail);pointer-events:none}
+#paint,#input{left:calc(var(--rail) + 1px);width:calc(100% - var(--rail) - 1px)}
+#nums,#marks,#input,.row{font:15px/var(--lh) var(--code);font-variant-ligatures:none;white-space:pre;letter-spacing:normal}
+#marks{min-width:100%;width:max-content}
+#nums,#marks{padding-top:14px}
+#marks div,#nums div{height:var(--lh)}
+#marks div{padding:0 16px}
+#input{background:transparent;color:transparent;caret-color:#2b241f;resize:none;overflow:auto;padding:14px 16px;outline-offset:-3px}
+#input:focus-visible{outline-width:2px}
+#input::selection{background:rgba(5,130,116,.21);color:transparent}
+#input::placeholder{color:#706457}
+#nums div,.number{font-size:13px;text-align:right;color:#615749;padding-right:15px}
+#nums div.sel,#marks .sel,.row[aria-pressed=true]{background:var(--mint);color:#084940}
+#nums div.ref,#marks .ref{background:#faebcf;color:#734017}
+#nums div.bad,#marks .bad{background:#fae2d9;color:#8c231a}
+#marks b,.row b{color:#75491d;font-weight:600}
+#marks em{font-style:normal;font-weight:700;color:var(--teal)}
+#marks .comment{color:var(--mute)}
+.row{background:transparent;min-width:100%;width:max-content;border:0;border-radius:0;display:flex;justify-content:flex-start;min-height:0;padding:0;gap:0;text-align:left;color:#302b25}
+.row:focus-visible{outline-offset:-2px;outline-width:2px}
+.row:hover:enabled{background:#f5efdf}
+.row[aria-pressed=true]{box-shadow:inset 4px 0 var(--teal)}
+.number{width:var(--rail);flex:none}
+.row .text{padding:0 20px 0 17px}
+.tag{margin:0 17px 0 auto;display:flex;align-items:center;gap:7px;color:var(--teal);font:600 12px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;padding:0 7px;border-radius:5px;background:#e4f1eb}
+.tag.mask{background:#f6e5c7;color:#784417}
+.row[aria-pressed=true] .tag{background:var(--teal);color:white}
+.edge{height:45px;border-top:1px solid var(--rule);padding:0 17px;white-space:pre;background:#fcf9f1}
+.filters{gap:6px;padding:5px 12px;white-space:normal}
+.filters button{border:0;background:transparent;font-size:13px;min-height:30px;font-weight:550;color:#62594e;padding:4px 11px;border-radius:6px}
+.filters button[aria-pressed=true]{color:#fff;background:#534338}
+#wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;fill:var(--teal)}
+#wire path{fill:none;stroke:var(--teal);stroke-width:2.3}
+#inspect{margin-top:17px;padding:16px 21px 14px;border-left:5px solid var(--teal)}
+#traceHead{gap:14px;flex-wrap:wrap}
+#originTitle{gap:8px;color:var(--teal);font-size:15px}
+#field,#adopted,.entry code{font:600 16px/1.4 var(--code);overflow-wrap:anywhere;white-space:pre-wrap}
+#field{padding-left:15px;border-left:1px solid var(--rule)}
+#adopted{color:#77401b}
+#kind{color:var(--tea);font-weight:600}
+#trace{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px 20px;margin-top:12px;font-size:14px}
+.route{flex-wrap:wrap;gap:5px 10px}
+.route button,.entry button{color:var(--teal);background:#edf5ef;padding:5px 11px;border:1px solid #afcdc2;min-height:32px;font-size:13px;border-radius:6px}
+.route span{font-size:13px;color:var(--mute)}
+.arrow{color:var(--teal)}
+details{flex:1 1 220px;text-align:right}
+summary{color:#77401b;cursor:pointer;display:inline-list-item;min-height:32px;padding:6px 1px;font-weight:600;list-style-position:inside}
+.entry{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--rule)}
+.entry code{font-size:14px}
+footer{padding:14px 2px 0;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer span{gap:7px}
+#status{color:#514b43}
+#status:empty{display:none}
+#output .hint{margin:75px auto;max-width:65%;color:var(--mute);white-space:normal;text-align:center}
+#error{background:#fae3d2;color:#7a2d13;margin-bottom:12px;padding:12px 16px;border-radius:8px}
+dialog{color:var(--ink);max-width:min(530px,90%);max-height:85vh;overflow:auto;padding:28px}
+dialog::backdrop{background:#1b15116b}
+dialog p{margin:14px 0}
+dialog button{margin-left:auto}
+@media(max-width:1100px){.wrap{width:96%}.spread{grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr)}.toolbar,.toolbar .right{gap:6px}button,button.primary{padding-inline:10px}.bar{padding:0 13px;gap:9px}.edge{padding-inline:10px}.filters button{padding-inline:8px}}
+@media(max-width:900px){.spread{display:block}.pane{height:430px;margin-bottom:14px}#wire,.subtitle{display:none}.toolbar .right{margin-left:0}.top{gap:10px}}
+@container (width < 880px){.spread{display:block}.pane{height:430px;margin-bottom:14px}#wire{display:none}.toolbar .right{margin-left:0}}
+main{container-type:inline-size}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+@media(forced-colors:active){#input{color:CanvasText;background:Canvas}#marks{visibility:hidden}button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-3px}}</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <rect width="96" height="96" rx="22" fill="#11574f"/>
+  <path d="M26 13h44v71L48 70 26 84Z" fill="#ffde99"/>
+  <path d="M38 30v14q0 8 8 8h13M38 39h20" stroke="#11574f" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <circle cx="58" cy="39" r="5" fill="#11574f"/>
+  <circle cx="58" cy="52" r="5" fill="#11574f"/>
+</svg></span><h1>LXRefSedum</h1></div>
+  <span class="subtitle" data-t="subtitle"></span>
+  <div class="right tools"><button id="help" class="quiet" data-i="help" data-t="guide"></button>
+    <div class="language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="tools toolbar">
+    <input id="file" type="file" accept=".yaml,.yml,.txt" hidden>
+    <button id="open" data-i="open" data-t="open"></button>
+    <button id="sample" class="quiet" data-i="sample" data-t="sample"></button>
+    <button id="clear" class="quiet" data-i="clear" data-t="clear"></button>
+    <div class="right tools">
+      <button id="expand" class="primary" data-i="expand" data-t="expand"></button>
+      <button id="save" data-i="save" data-t="save"></button>
+      <button id="report" data-i="table" data-t="report"></button>
+    </div>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <div class="spread">
+    <section class="pane source" aria-labelledby="sourceLabel">
+      <div class="bar"><i></i><h2 id="sourceLabel" data-t="input"></h2><span id="filename"></span><span id="lines" class="right meta"></span></div>
+      <div id="editor">
+        <div id="paint" aria-hidden="true"><div id="marks"></div></div>
+        <div id="numbers" aria-hidden="true"><div id="nums"></div></div>
+        <textarea id="input" aria-labelledby="sourceLabel" wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      </div>
+      <div class="edge"><span id="facts"></span><span id="cursor" class="right"></span></div>
+    </section>
+    <svg id="wire" aria-hidden="true"><path/><circle r="4"/><circle r="4"/></svg>
+    <section class="pane result" aria-labelledby="resultLabel">
+      <div class="bar"><i></i><h2 id="resultLabel" data-t="output"></h2><span id="resultCount" class="meta"></span><button class="quiet right" id="copy" data-i="copy" data-t="copy"></button></div>
+      <div id="output"></div>
+      <div class="edge filters"><button id="all"></button><button id="inherited"></button><button id="overrides"></button></div>
+    </section>
+  </div>
+  <section id="inspect" aria-labelledby="originTitle">
+    <div id="traceHead"><h2 id="originTitle" data-i="trace" data-t="origin"></h2><strong id="field"></strong><code id="adopted"></code><span class="right" id="kind"></span></div>
+    <div id="trace"></div>
+  </section>
+  <footer><span data-t="privacy" data-i="lock"></span><span id="status" role="status"></span><span data-t="keys"></span></footer>
+</main>
+<dialog aria-labelledby="guideTitle"><h2 id="guideTitle" data-t="guide"></h2><p data-t="intro"></p><p data-t="rules"></p><p data-t="limits"></p><p data-t="export"></p><form method="dialog"><button data-t="close" class="primary"></button></form></dialog>
+<script>'use strict';
+
+// The two entry points use this same bounded, single-document reader.
+const RefSedum = (() => {
+  const MAX = 65536;
+  const enc = new TextEncoder();
+  const bytes = s => enc.encode(s).length;
+  const messages = {
+    empty:['Paste a block mapping or list to begin.','请先粘贴块式映射或列表。'],
+    type:['Provide YAML as text.','请提供 YAML 文本。'],
+    size:['Use a UTF-8 document up to 64 KiB.','请使用不超过 64 KiB 的 UTF-8 文档。'],
+    indent:['Check the block alignment. Indent with spaces.','请用空格缩进并检查块对齐。'],
+    quote:['Check quotes and escapes. Use JSON escapes in double quotes.','请检查引号，双引号内使用 JSON 转义。'],
+    unsupported:['Unsupported syntax. Use one block document and single-line values without tags.','语法超出范围。请使用单个块式文档和无标签的单行值。'],
+    key:['Use a string key followed by a colon and a space. Quote numeric keys.','键需为字符串，冒号后留空格。数字键请加引号。'],
+    duplicateAnchor:['This anchor name is already defined. Rename one definition.','锚点重名，请修改其中一个名称。'],
+    duplicateKey:['Repeated key in this mapping. Keep one entry per key.','同一映射中键重复，请每个键只保留一项。'],
+    alias:['Use a single alias or a valid anchor name.','请使用单独的别名或有效的锚点名称。'],
+    unknown:['Unknown alias. Define its anchor above this line.','找不到别名对应的锚点，请先在上方定义。'],
+    cycle:['Recursive reference. Remove the link back to its own anchor.','引用形成循环，请移除指回自身的别名。'],
+    merge:['Merge a mapping alias or a list of mapping aliases.','请用映射别名或映射别名列表进行合并。'],
+    depth:['Reduce nesting to 32 levels.','请将嵌套深度减少到 32 层以内。'],
+    limit:['Expansion or trace limit reached. Split the input or reduce reuse.','展开或追踪超限，请拆分文档或减少重复引用。']
+  };
+  function fail(code,line) {
+    throw Object.assign(new Error(messages[code][0]),{code,line});
+  }
+  function diagnostic(e,lang) {
+    const code = Object.hasOwn(messages,e.code) ? e.code : 'unsupported';
+    return {code,line:e.line || 1,message:messages[code][lang==='zh-CN'?1:0]};
+  }
+  const sequence = s => /^-(?: |$)/.test(s);
+  const pointer = (parent,k) => parent+'/'+String(k).replace(/~/g,'~0').replace(/\//g,'~1');
+  const quoted = s => s.startsWith('"') || s.startsWith("'");
+  const stringToken = s => JSON.stringify(s).replace(/[\u0085\u2028\u2029\u007f-\u009f\ufeff]/g,
+    c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+  function unquote(s,line) {
+    if (/^'(?:[^']|'')*'$/.test(s)) return s.slice(1,-1).replace(/''/g,"'");
+    if (s[0]==='"') {
+      try {
+        const v=JSON.parse(s);
+        if (typeof v==='string' && !/[\ud800-\udfff]/u.test(v)) return v;
+      } catch {}
+    }
+    fail('quote',line);
+  }
+  // Detect a key separator only outside a quoted token. A # in a URL is data.
+  function scan(s,line) {
+    let q='', split=-1, start=true;
+    for(let i=0;i<s.length;i++){
+      const c=s[i];
+      if(q){
+        if(q==='"' && c==='\\') i++;
+        else if(c===q){
+          if(q==="'" && s[i+1]==="'") i++;
+          else q='';
+        }
+      } else if(c==='#' && (i===0 || s[i-1]===' ')){
+        s=s.slice(0,i); break;
+      } else if(c===':' && (!s[i+1] || s[i+1]===' ')){
+        if(split>=0) fail('unsupported',line);
+        split=i; start=true;
+      } else if(start && c!==' '){
+        if(c==='"'||c==="'") q=c;
+        if(c==='&') {while(i+1<s.length && s[i+1]!==' ') i++;}
+        else if(c!=='-'||s[i+1]!==' ') start=false;
+      }
+    }
+    if(q) fail('quote',line);
+    return {s:s.replace(/ +$/,''), split};
+  }
+  function lex(input) {
+    if(typeof input!=='string') fail('type',1);
+    if(input.length>MAX || bytes(input)>MAX) fail('size',1);
+    const lines=input.replace(/^\ufeff/,'').split(/\r\n?|\n/);
+    const tokens=[];
+    let opened=false,ended=false;
+    for(let i=0;i<lines.length;i++){
+      const raw=lines[i], line=i+1;
+      if(raw.includes('\t')) fail('indent',line);
+      if(/[\x00-\x1f\x7f-\x9f\u2028\u2029\ufeff\ud800-\udfff]/u.test(raw)) fail('unsupported',line);
+      const indent=raw.match(/^ */)[0].length;
+      const {s,split}=scan(raw.slice(indent),line);
+      if(!s) continue;
+      if(ended) fail('unsupported',line);
+      if(!indent && s==='---' && !tokens.length && !opened){opened=true;continue;}
+      if(!indent && s==='...' && tokens.length){ended=true;continue;}
+      if(/^(?:%|---(?: |$)|\.\.\.(?: |$))/.test(s)) fail('unsupported',line);
+      if(tokens.length>=2048) fail('limit',line);
+      if(sequence(s) && split>=0){
+        const offset=s.match(/^- +/)[0].length;
+        tokens.push({indent,s:'-',line,split:-1});
+        tokens.push({indent:indent+offset,s:s.slice(offset),line,split:split-offset});
+      } else tokens.push({indent,s,split,line});
+    }
+    if(!tokens.length) fail('empty',1);
+    return tokens;
+  }
+  function scalar(s,line) {
+    if(quoted(s)) return stringToken(unquote(s,line));
+    if(!s || /^(?:~|null|Null|NULL)$/.test(s)) return 'null';
+    if(/^(?:true|True|TRUE|false|False|FALSE)$/.test(s)) return s.toLowerCase();
+    if(/^[+-]?(?:(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?)$/.test(s) ||
+      /^0(?:o[0-7]+|x[0-9a-fA-F]+)$/.test(s)) return s;
+    if(s==='{}'||s==='[]') return s;
+    if(/^(?:[!%|>{}\[\],@&*#\x60]|[-?:](?: |$)|[+-]?\.(?:inf|nan)$)/i.test(s) ||
+       /:(?: |$)/.test(s) || s.trim()!==s) fail('unsupported',line);
+    return stringToken(s);
+  }
+  function keyToken(k) {
+    return /^[\p{L}_][\p{L}0-9_.-]*$/u.test(k) &&
+      !/^(?:y|n|on|off|yes|no|true|false|null)$/i.test(k) ? k : stringToken(k);
+  }
+  const link=(to,hop)=>({to,hop,line:hop.line});
+  function expand(input) {
+    const tokens=lex(input), anchors=new Map();
+    let index=0, work=0, aliases=0, merges=0;
+    function charge(line,n=1) {
+      work+=n;
+      if(work>16000) fail('limit',line);
+    }
+    function alias(s,line) {
+      if(!/^\*[a-zA-Z0-9_.-]{1,80}$/.test(s)) fail('alias',line);
+      const name=s.slice(1);
+      if(!anchors.has(name)) fail('unknown',line);
+      if(!anchors.get(name)) fail('cycle',line);
+      aliases++;
+      return link(anchors.get(name),{kind:'alias',line,anchor:name,anchorLine:anchors.get(name).line});
+    }
+    function value(s,t,level,merge=false){
+      const {line,indent}=t;
+      let name;
+      if(s.startsWith('&')){
+        const match=/^&([a-zA-Z0-9_.-]{1,80})(?: +|$)/.exec(s);
+        if(!match || merge) fail('alias',line);
+        name=match[1];
+        if(anchors.has(name)) fail('duplicateAnchor',line);
+        anchors.set(name,null);
+        s=s.slice(match[0].length);
+        if(/^[&*]/.test(s)) fail('alias',line);
+      }
+      let item;
+      const flatList=!sequence(t.s) && tokens[index]?.indent===indent && sequence(tokens[index].s);
+      if(!s && flatList) item=block(indent,level+1,line,true);
+      else if(!s && tokens[index]?.indent>indent) item=block(tokens[index].indent,level+1,line);
+      else if(s.startsWith('*')) item=alias(s,line);
+      else if(merge && s.startsWith('[') && s.endsWith(']')){
+        const list=s.slice(1,-1).split(',').map(x=>alias(x.trim(),line));
+        item={list,line};
+      } else item={val:scalar(s,line),line};
+      if(name) anchors.set(name,item);
+      return item;
+    }
+    function block(indent,level,line,flatList=false){
+      const first=tokens[index], isList=sequence(first.s);
+      if(level>32) fail('depth',first.line);
+      const list=[], explicit=new Map(), sources=[], order=new Set(), used=new Set();
+      while(index<tokens.length && tokens[index].indent>=indent){
+        if(flatList && tokens[index].indent===indent && !sequence(tokens[index].s)) break;
+        const t=tokens[index++];
+        if(t.indent!==indent || sequence(t.s)!==isList) fail('indent',t.line);
+        if(isList){
+          list.push(value(t.s.slice(1).trimStart(),t,level));
+          continue;
+        }
+        if(t.split<=0) fail('key',t.line);
+        const raw=t.s.slice(0,t.split).trimEnd(), merge=raw==='<<';
+        const k=quoted(raw)?unquote(raw,t.line):raw;
+        if(!k || k.length>256 || (!quoted(raw) && scalar(raw,t.line)[0]!=='"')) fail('key',t.line);
+        if(used.has(k)) fail('duplicateKey',t.line);
+        used.add(k);
+        const item=value(t.s.slice(t.split+1).trimStart(),t,level,merge);
+        if(!merge) { explicit.set(k,item);order.add(k);continue; }
+        merges++;
+        for(const ref of item.list || [item]){
+          if(ref.to?.val==='{}') continue;
+          if(!ref.to?.map) fail('merge',ref.line);
+          const hop={...ref.hop,kind:'merge'};
+          sources.push({map:ref.to.map,hop});
+          charge(ref.line,ref.to.map.size);
+          for(const key of ref.to.map.keys()) order.add(key);
+        }
+      }
+      if(isList) return {line,list};
+      const choices=new Map([...order].map(k=>[k,explicit.has(k)?[explicit.get(k)]:[]]));
+      for(const src of sources){
+        for(const [k,v] of src.map) choices.get(k).push(link(v,src.hop));
+      }
+      const map=new Map();
+      for(const [k,[winner,...others]] of choices){
+        map.set(k,others.length?{to:winner,others,line:winner.line}:winner);
+      }
+      return map.size?{line,map}:{line,val:'{}'};
+    }
+    if(tokens[0].indent!==0) fail('indent',tokens[0].line);
+    const root=block(0,0,1);
+    if(index!==tokens.length) fail('indent',tokens[index].line);
+    // Charge masked branches too. Prefix paths and links belong to the use site,
+    // while the definition line is retained by the target node.
+    const rows=[],out=[];
+    let rendered=0,report=0;
+    function visit(node,path,prefix,depth,via,hidden=null){
+      if(depth>32) fail('depth',node.line);
+      const alternatives=[];
+      while(node.to){
+        charge(node.line);
+        if(node.others) alternatives.push({others:node.others,via});
+        if(node.hop) via=via.concat(node.hop);
+        if(via.length>32) fail('depth',node.line);
+        node=node.to;
+      }
+      charge(node.line);
+      const entry={path,sourceLine:node.line,value:node.val??null,via};
+      report+=JSON.stringify(entry).length+60;
+      if(report>1000000) fail('limit',node.line);
+      if(hidden) hidden.push(entry);
+      else {
+        const text='  '.repeat(depth-1)+prefix+(node.val===undefined?'':' '+node.val);
+        rendered+=bytes(text)+1;
+        if(rendered>MAX || rows.length>=2048) fail('limit',node.line);
+        out.push(text);
+        rows.push(entry);
+        entry.outputLine=rows.length;
+        entry.shadowed=[];
+      }
+      for(let i=alternatives.length-1;i>=0;i--){
+        const alt=alternatives[i];
+        for(const other of alt.others) visit(other,path,prefix,depth,alt.via,hidden||entry.shadowed);
+      }
+      children(node,path,depth,via,hidden);
+    }
+    function children(n,path,depth,via,hidden){
+      if(n.map) for(const [k,v] of n.map) visit(v,pointer(path,k),keyToken(k)+':',depth+1,via,hidden);
+      if(n.list) n.list.forEach((v,i)=>visit(v,pointer(path,i),'-',depth+1,via,hidden));
+    }
+    children(root,'',0,[],null);
+    return {yaml:out.join('\n')+'\n',rows,stats:{anchors:anchors.size,aliases,merges,
+      inherited:rows.filter(r=>r.via.length).length,overrides:rows.filter(r=>r.shadowed.length).length}};
+  }
+  return {expand,diagnostic,MAX};
+})();
+if(typeof module!=='undefined') module.exports=RefSedum;</script>
+<script>'use strict';
+(() => {
+const words={
+  "en": {
+    "subtitle": "YAML anchor inspector",
+    "guide": "Quick guide",
+    "open": "Open YAML",
+    "sample": "Load sample",
+    "clear": "Clear",
+    "expand": "Expand YAML",
+    "save": "Save YAML",
+    "report": "Trace JSON",
+    "copy": "Copy",
+    "input": "Source YAML",
+    "output": "Expanded YAML",
+    "origin": "Field origin",
+    "privacy": "Offline · No uploads",
+    "keys": "Ctrl + Enter to expand",
+    "intro": "Open a UTF-8 file or replace the sample in the left pane. Select Expand YAML, then choose any output row. Use ↑ and ↓ to follow nearby fields. Click a line number in the trace to locate the definition or reference.",
+    "rules": "Use block maps and lists, string keys and single-line values. Give each &anchor a unique name. An alias can only refer back. For <<: [*a, *b], the first source wins. Explicit fields always win and replace whole nested values.",
+    "limits": "One document up to 64 KiB. Use spaces. Tags, directives, block scalars and general flow collections are unsupported. Split large expansions. Verify the result in your target reader.",
+    "export": "Save YAML exports all rows, without comments or references. Trace JSON includes paths, source lines and masked values. Review both files before sharing. Only your explicit language choice is stored.",
+    "close": "Close",
+    "confirm": "Replace your current input? Save a copy first if you need it.",
+    "demo": "Sample",
+    "custom": "Your text",
+    "lines": "Lines {n}",
+    "facts": "Anchors {a}   ·   Aliases {b}   ·   Merges {m}",
+    "cursor": "Ln {l}, Col {c}",
+    "all": "All lines",
+    "inherited": "Inherited",
+    "overrides": "Overrides",
+    "line": "Line {n}",
+    "short": "L{n}",
+    "ready": "Select an expanded line to trace its origin.",
+    "empty": "Open a YAML file or load the sample.",
+    "placeholder": "Paste block YAML here…",
+    "edited": "Input changed. Expand to refresh the result.",
+    "busy": "Expanding…",
+    "error": "Line {n} · {msg}",
+    "fix": "Correct the source and expand again.",
+    "invalid": "Choose a UTF-8 text file up to 64 KiB. Your input is unchanged.",
+    "none": "No matching lines. Select All lines.",
+    "traceHint": "The source path will appear here.",
+    "direct": "Explicit value",
+    "merge": "Merge",
+    "alias": "Alias",
+    "definition": "Defined",
+    "final": "Output",
+    "hidden": "Masked values ({n})",
+    "container": "Collection",
+    "copied": "Expanded YAML copied.",
+    "manual": "Clipboard unavailable. Use Save YAML.",
+    "download": "Download requested. Check your browser’s downloads.",
+    "changed": "Overrides earlier values",
+    "editing": "UTF-8   ·   64 KiB max",
+    "goto": "Locate source line {n}",
+    "savedLine": "Source line {n}",
+    "restricted": "Storage unavailable. Language applies to this tab."
+  },
+  "zh-CN": {
+    "subtitle": "YAML 锚点校对台",
+    "guide": "使用指南",
+    "open": "打开 YAML",
+    "sample": "载入示例",
+    "clear": "清空",
+    "expand": "展开 YAML",
+    "save": "保存 YAML",
+    "report": "导出来源表",
+    "copy": "复制",
+    "input": "原始配置",
+    "output": "展开稿",
+    "origin": "字段来源",
+    "privacy": "离线运行 · 不上传内容",
+    "keys": "按 Ctrl + Enter 展开",
+    "intro": "打开 UTF-8 文件或直接替换左侧示例，点击“展开 YAML”。选择任意结果行，用上下方向键查看相邻字段。点击来源路径中的行号可定位定义或引用。",
+    "rules": "使用块式映射和列表、字符串键与单行值。每个 &锚点 名称须唯一，别名只能指向上方。<<: [*a, *b] 优先取第一项。显式字段始终优先，嵌套值按整项替换。",
+    "limits": "单文档最多 64 KiB，使用空格缩进。不支持标签、指令、块标量和一般流式集合。展开过大时请拆分，再用目标读取器核验结果。",
+    "export": "保存 YAML 会导出全部结果，不保留注释或引用。来源表 JSON 含字段路径、来源行和被遮盖的值，分享前请检查两个文件。只在本机保存手动选择的语言。",
+    "close": "关闭",
+    "confirm": "要替换当前输入吗？如需保留，请先自行备份原文。",
+    "demo": "示例",
+    "custom": "自填内容",
+    "lines": "{n} 行",
+    "facts": "{a} 个锚点   ·   {b} 个别名   ·   {m} 处合并",
+    "cursor": "第 {l} 行，第 {c} 列",
+    "all": "全部行",
+    "inherited": "继承",
+    "overrides": "有覆盖",
+    "line": "第 {n} 行",
+    "short": "第 {n} 行",
+    "ready": "选择展开稿中的行，查看字段来源。",
+    "empty": "请打开 YAML 文件或载入示例。",
+    "placeholder": "在这里粘贴块式 YAML…",
+    "edited": "原文已更改，请重新展开。",
+    "busy": "正在展开…",
+    "error": "第 {n} 行 · {msg}",
+    "fix": "请修正原文后重新展开。",
+    "invalid": "请选择不超过 64 KiB 的 UTF-8 文本文件。当前输入未变。",
+    "none": "没有匹配行，请选择“全部行”。",
+    "traceHint": "此处将显示字段的来源路径。",
+    "direct": "显式值",
+    "merge": "合并",
+    "alias": "别名",
+    "definition": "定义",
+    "final": "结果",
+    "hidden": "被遮盖的值（{n}）",
+    "container": "集合",
+    "copied": "展开稿已复制。",
+    "manual": "无法访问剪贴板。请使用“保存 YAML”。",
+    "download": "已请求下载，请查看浏览器的下载记录。",
+    "changed": "覆盖了其他值",
+    "editing": "UTF-8   ·   上限 64 KiB",
+    "goto": "定位原文第 {n} 行",
+    "savedLine": "原文第 {n} 行",
+    "restricted": "本机存储不可用，语言仅在当前页面生效。"
+  }
+};
+const $=id=>document.getElementById(id);
+const input=$('input'), output=$('output'), trace=$('trace');
+const sample='defaults: &base\n  region: us-west\n  timeout: 30\n  retries: 3\n  secure: true\n\npreview: &preview\n  timeout: 12\n  cache: false\n\nservice:\n  <<: [*preview, *base]\n  retries: 5\n  name: catalog';
+const paths={
+  help:'M9 9a3 3 0 1 1 5 2.2C12.5 12.4 12 13 12 14m0 3h.01M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0',
+  open:'M3 19V5h7l2 3h8v3M3 19h16l3-8H6z',
+  sample:'M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8',
+  clear:'M3 14 14 3l7 7-11 11H9zM8 9l7 7m-6 5h12',
+  expand:'M4 5h5v5M4 10l5-5m6 9v5h5m-5 0 5-5M4 19 19 4m-6 0h6v6',
+  save:'M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5',
+  table:'M4 4h16v16H4zM4 10h16M4 15h16M10 10v10',
+  copy:'M8 8h12v13H8zM15 5V3H4v13h1',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3',
+  trace:'M5 3h14v18l-7-5-7 5zM9 8h6M9 11h4',
+  arrow:'M3 12h17m-5-5 5 5-5 5',
+  stack:'M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5'
+};
+function icon(id,size=18){
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path');
+  for(const [key,val] of Object.entries({width:size,height:size,viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.8,'stroke-linejoin':'round','stroke-linecap':'round','aria-hidden':'true'})) svg.setAttribute(key,val);
+  path.setAttribute('d',paths[id]); svg.append(path);return svg;
+}
+function make(tag,text='',cls=''){
+  const el=document.createElement(tag);el.className=cls;el.textContent=text;return el;
+}
+const storageKey='LXRefSedum.lang';
+let lang='en';
+try{if(localStorage.getItem(storageKey)==='zh-CN') lang='zh-CN';}catch{}
+const tr=(k,params={})=>words[lang][k].replace(/\{(\w+)\}/g,(_,n)=>params[n]);
+const numbered=(n,key='line')=>tr(key,{n});
+let result=null, selection=null, filter='all', mode='empty', dirty=false, fileName='', issue=null;
+let revision=0, mark=0, detailOpen=false, rowElements=[], lineData=[], status='';
+function notify(key){status=key;$('status').textContent=key?tr(key):'';}
+function pressed(el,on){el.setAttribute('aria-pressed',String(on));}
+function translate(){
+  document.documentElement.lang=lang;
+  document.title='LXRefSedum · '+tr('subtitle');
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    el.textContent=tr(el.dataset.t);
+    if(el.dataset.i) el.prepend(icon(el.dataset.i,el.closest('footer')?15:18));
+  });
+  pressed($('en'),lang==='en');pressed($('zh'),lang==='zh-CN');
+  input.placeholder=tr('placeholder');
+  notify(status);render();
+}
+function choose(value){
+  lang=value;translate();
+  try{localStorage.setItem(storageKey,lang);}catch{notify('restricted');}
+}
+$('en').onclick=()=>choose('en');$('zh').onclick=()=>choose('zh-CN');
+addEventListener('storage',event=>{
+  if(event.key===storageKey||event.key===null){lang=event.newValue==='zh-CN'?'zh-CN':'en';translate();}
+});
+function cursor(){
+  const before=input.value.slice(0,input.selectionStart);
+  $('cursor').textContent=tr('cursor',{l:before.split('\n').length,c:before.length-before.lastIndexOf('\n')});
+}
+function code(el,text,isSource=false){
+  if(text.trimStart().startsWith('#')){el.textContent=text;el.className='comment';return;}
+  const match=/^(\s*(?:- )?[^:]*:)(?= |$)/.exec(text);
+  if(match){el.append(make('b',match[1]));text=text.slice(match[1].length);}
+  if(isSource && /[&*]/.test(text)){
+    for(const part of text.split(/([&*][\w.-]+)/)) el.append(/^[&*]/.test(part)?make('em',part):part);
+  }else el.append(text);
+}
+function paint(){
+  lineData=input.value.split('\n');
+  const marks=document.createDocumentFragment(), nums=document.createDocumentFragment();
+  // Keep oversized pasted text editable without creating one element per line.
+  const plain=lineData.length>4100 || input.value.length>RefSedum.MAX;
+  input.style.color=plain?'var(--ink)':'';
+  if(!plain) lineData.forEach((s,i)=>{
+    const el=make('div');code(el,s,true);marks.append(el);nums.append(make('div',String(i+1)));
+  });
+  $('marks').replaceChildren(marks);$('nums').replaceChildren(nums);
+  sync();cursor();
+}
+function sync(){
+  $('nums').style.transform='translateY('+(-input.scrollTop)+'px)';
+  $('marks').style.transform='translate('+(-input.scrollLeft)+'px,'+(-input.scrollTop)+'px)';
+  wire();
+}
+function wire(){
+  const wire=$('wire'),row=output.querySelector('[aria-pressed=true]');
+  const src=$('nums').children[mark-1];
+  wire.style.visibility='hidden';
+  if(!src||!row||!result) return;
+  const box=wire.getBoundingClientRect(),left=input.getBoundingClientRect(),right=output.getBoundingClientRect();
+  const a=src.getBoundingClientRect(),b=row.getBoundingClientRect();
+  const x=left.right-box.left+1,y=(a.top+a.bottom)/2-box.top;
+  const u=right.left-box.left-1,v=(b.top+b.bottom)/2-box.top;
+  if(u<=x || a.top<left.top-1||a.bottom>left.bottom+1||b.top<right.top-1||b.bottom>right.bottom+1)return;
+  const mid=(x+u)/2;
+  wire.children[0].setAttribute('d','M'+x+' '+y+' C'+mid+' '+y+', '+mid+' '+v+', '+u+' '+v);
+  [[x,y],[u,v]].forEach(([cx,cy],i)=>{
+    wire.children[i+1].setAttribute('cx',cx);wire.children[i+1].setAttribute('cy',cy);
+  });
+  wire.style.visibility='visible';
+}
+function highlight(){
+  for(const el of [$('nums'),$('marks')]){
+    el.querySelectorAll('.ref,.sel,.bad').forEach(d=>d.classList.remove('ref','sel','bad'));
+    if(result) selection?.via.forEach(h=>el.children[h.line-1]?.classList.add('ref'));
+    if(mark) el.children[mark-1]?.classList.add(issue?'bad':'sel');
+  }
+}
+function locate(n){
+  mark=n;highlight();
+  const top=14+26*(n-1);
+  if(top<input.scrollTop || top+26>input.scrollTop+input.clientHeight)
+    input.scrollTop=Math.max(0,top-input.clientHeight/2);
+  sync();
+}
+function jump(n,text){
+  const btn=make('button',text||numbered(n));
+  btn.title=numbered(n,'goto');btn.onclick=()=>locate(n);
+  return btn;
+}
+function inspect(){
+  trace.replaceChildren();
+  const r=selection;
+  $('field').textContent=r?.path||'';
+  $('adopted').textContent=r?.value??'';
+  $('kind').textContent=r?tr(r.shadowed.length?'changed':r.via.length?'inherited':'direct'):'';
+  if(!r){trace.textContent=tr('traceHint');return;}
+  const route=make('div','','route');
+  route.append(make('span',tr('definition')),jump(r.sourceLine));
+  for(const h of [...r.via].reverse()){
+    route.append(icon('arrow'),jump(h.line,tr(h.kind)+'  *'+h.anchor+'  ·  '+numbered(h.line,'short')));
+  }
+  route.append(icon('arrow'),make('span',tr('final')+'  '+numbered(r.outputLine,'short')));
+  trace.append(route);
+  if(r.shadowed.length){
+    const details=make('details');
+    details.open=detailOpen;
+    details.ontoggle=()=>{if(details.isConnected) detailOpen=details.open;};
+    details.append(make('summary',tr('hidden',{n:r.shadowed.length})));
+    for(const s of r.shadowed){
+      const e=make('div','','entry');
+      if(s.path!==r.path) e.append(make('code',s.path));
+      e.append(make('code',s.value??tr('container')),jump(s.sourceLine));
+      for(const h of [...s.via].reverse()) e.append(jump(h.line,'*'+h.anchor+' · '+numbered(h.line,'short')));
+      details.append(e);
+    }
+    trace.append(details);
+  }
+}
+function select(r,focus=false){
+  selection=r;detailOpen=false;
+  rowElements.forEach(({btn,item})=>{
+    pressed(btn,item===r);
+    btn.tabIndex=item===r?0:-1;
+    if(item===r && focus) btn.focus();
+  });
+  inspect();locate(r.sourceLine);
+}
+function rows(){
+  const prev=[output.scrollTop,output.scrollLeft];
+  const fragment=document.createDocumentFragment();
+  rowElements=[];
+  const lines=result?.yaml.split('\n');
+  const visible=result?.rows.filter(r=>filter==='all'||(filter==='inherited'?r.via.length:r.shadowed.length))||[];
+  if(!visible.includes(selection)){
+    selection=visible.find(r=>r.shadowed.length && r.via.length)||visible.find(r=>r.via.length)||visible[0]||null;
+    detailOpen=false;
+    mark=selection?.sourceLine||issue?.line||0;
+  }
+  for(const item of visible){
+    const btn=make('button','','row'),n=item.outputLine;
+    btn.dataset.path=item.path;
+    pressed(btn,item===selection);
+    btn.tabIndex=item===selection?0:-1;
+    btn.append(make('span',String(n),'number'));
+    const span=make('span','','text');
+    code(span,lines[n-1]);btn.append(span);
+    if(item.via.length || item.shadowed.length){
+      const tag=make('span',numbered(item.sourceLine,'short'),'tag');
+      if(item.shadowed.length){tag.prepend(icon('stack',14));tag.classList.add('mask');}
+      btn.append(tag);
+    }
+    btn.title=item.path+' · '+numbered(item.sourceLine,'savedLine');
+    btn.setAttribute('aria-label',numbered(n)+' · '+btn.title+' · '+(item.value??tr('container'))+(item.shadowed.length?' · '+tr('changed'):''));
+    btn.onclick=()=>select(item);
+    const i=rowElements.length;
+    btn.onkeydown=e=>{
+      if(['ArrowDown','ArrowUp'].includes(e.key)){
+        e.preventDefault();
+        const next=visible[i+(e.key==='ArrowDown'?1:-1)];
+        if(next) select(next,true);
+      }
+    };
+    fragment.append(btn);rowElements.push({btn,item});
+  }
+  if(!visible.length) fragment.append(make('p',tr(result?'none':mode),'hint'));
+  output.replaceChildren(fragment);
+  output.scrollTop=prev[0];output.scrollLeft=prev[1];
+  inspect();highlight();wire();
+}
+function render(){
+  $('filename').textContent=fileName||(dirty?tr('custom'):input.value?tr('demo'):'');
+  $('filename').hidden=!input.value;
+  $('lines').textContent=numbered(input.value?lineData.length:0,'lines');
+  $('resultCount').textContent=result?numbered(result.rows.length,'lines'):'';
+  $('error').hidden=!issue;
+  $('error').textContent=issue?(issue.line?tr('error',{n:issue.line,msg:RefSedum.diagnostic(issue,lang).message}):tr('invalid')):'';
+  $('facts').textContent=result?tr('facts',{a:result.stats.anchors,b:result.stats.aliases,m:result.stats.merges}):tr('editing');
+  for(const id of ['save','copy','report']) $(id).disabled=!result;
+  $('expand').disabled=mode==='busy';
+  output.setAttribute('aria-busy',String(mode==='busy'));
+  for(const id of ['all','inherited','overrides']){
+    const b=$(id);pressed(b,filter===id);
+    b.textContent=tr(id)+(result?'  '+(id==='all'?result.rows.length:result.stats[id]):'');
+    b.disabled=!result;
+  }
+  cursor();rows();
+}
+function reset(){
+  revision++;result=null;selection=null;issue=null;detailOpen=false;mark=0;filter='all';
+}
+function expand(){
+  reset();const current=revision;
+  mode='busy';notify('busy');render();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    if(revision!==current) return;
+    try{result=RefSedum.expand(input.value);mode='ready';}
+    catch(e){issue=RefSedum.diagnostic(e,lang);mode='fix';}
+    notify(mode);render();
+    if(selection){
+      const el=output.querySelector('[aria-pressed=true]');
+      if(el && el.offsetTop+el.offsetHeight>output.clientHeight) output.scrollTop=el.offsetTop-output.clientHeight/2;
+      locate(selection.sourceLine);
+    }else if(issue) locate(issue.line);
+  }));
+}
+function load(text,name='',own=false){
+  reset();input.value=text;input.scrollTop=input.scrollLeft=0;dirty=own;fileName=name;
+  paint();
+  if(text) expand();
+  else {mode='empty';notify('');render();}
+}
+const safe=()=>!input.value || !dirty || confirm(tr('confirm'));
+$('clear').onclick=()=>{if(safe()){load('');input.focus();}};
+$('sample').onclick=()=>{if(safe())load(sample);};
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async event=>{
+  const file=event.target.files[0];event.target.value='';
+  if(!file) return;
+  const current=revision;
+  try{
+    if(file.size>RefSedum.MAX) throw new Error();
+    const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    if(revision===current && safe()) load(text,file.name,true);
+  }catch{
+    if(revision===current){issue={};render();}
+  }
+};
+input.oninput=()=>{
+  reset();dirty=true;fileName='';paint();
+  mode=input.value?'edited':'empty';notify('');render();
+};
+input.onkeyup=input.onclick=input.onselect=cursor;
+input.onscroll=sync;output.onscroll=wire;
+new ResizeObserver(wire).observe(output);
+$('expand').onclick=expand;
+document.addEventListener('keydown',e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!document.querySelector('dialog').open){
+    e.preventDefault();expand();
+  }
+});
+for(const id of ['all','inherited','overrides']) $(id).onclick=()=>{
+  filter=id;output.scrollTop=0;render();
+  if(selection) locate(selection.sourceLine);
+};
+$('help').onclick=()=>document.querySelector('dialog').showModal();
+$('copy').onclick=async()=>{
+  const current=revision;
+  try{await navigator.clipboard.writeText(result.yaml);if(current===revision)notify('copied');}
+  catch{if(current===revision)notify('manual');}
+};
+function save(json){
+  if(!result) return;
+  const data=json?JSON.stringify({rows:result.rows,stats:result.stats},null,2)+'\n':result.yaml;
+  const a=make('a');a.href=URL.createObjectURL(new Blob([data],{type:json?'application/json':'text/yaml'}));
+  a.download=json?'origins.json':'expanded.yaml';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);notify('download');
+}
+$('save').onclick=()=>save(false);$('report').onclick=()=>save(true);
+translate();load(sample);
+})();</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+'use strict'
+const words = {
+  skip:['Skip to discussion','跳至讨论'],
+  install:['Install extension','安装扩展'],open:['Open discussion','打开讨论'],sample:['Load sample','载入示例'],
+  rules:['Folding rules','折叠规则'],depth:['Levels to keep','保留层数'],lines:['Minimum code lines','代码最少行数'],
+  off:['Set either value to 0 to skip it.','设置为 0 可停用对应规则。'],apply:['Apply folds','按规则折叠'],
+  index:['Thread outline','讨论目录'],jump:['Pick a post to open just its path.','选择帖子，只展开它的上级。'],
+  restore:['Expand all','全部展开'],save:['Save view','保存视图'],
+  inputTitle:['Open a discussion','打开一段讨论'],source:['Text or saved view','文本或已保存的视图'],
+  format:['One post per line. Use two spaces or one tab per reply level. Put ~~~ on separate lines around code. Choose a UTF-8 file up to 4 MB or paste below.','每行一条帖子，每级回复缩进两个空格或一个制表符。代码上下各用单独一行 ~~~ 包住。选择不超过 4 MB 的 UTF-8 文件，或直接粘贴。'],
+  file:['Choose file','选择文件'],cancel:['Cancel','取消'],read:['Read discussion','开始阅读'],
+  warning:['Replace your current discussion?','替换当前讨论？'],danger:['You will lose the current view. Cancel to save it first.','当前视图将丢失。可以先取消，再保存视图。'],replace:['Replace','替换'],
+  intro:['The reader works offline. For a live page, load the separate extension once in Chrome or Edge.','阅读器可独立离线使用。要折叠实际网页，请在 Chrome 或 Edge 中安装独立扩展。'],
+  one:['Extract LXFoldHickory-Extension.zip into a folder you will keep.','将 LXFoldHickory-Extension.zip 解压到固定文件夹。'],
+  two:['Open your browser’s extensions page.','在浏览器地址栏输入对应的扩展管理地址。'],
+  three:['Turn on Developer mode. Choose Load unpacked and select the folder containing manifest.json.','开启开发者模式，选择“加载已解压的扩展程序”，选中含 manifest.json 的文件夹。'],
+  four:['On a discussion page, click LXFoldHickory in the toolbar, then Start folding. Use Restore page to remove the controls.','在讨论页点击工具栏中的 LXFoldHickory，再选“开始折叠”。点击“还原页面”可移除控件。'],
+  limits:['Only loaded, nested replies and preformatted code on ordinary web pages are eligible. Your browser may block protected pages.','仅识别普通网页中已载入的嵌套回复和预格式化代码。浏览器可能限制受保护的页面。'],
+  done:['Done','知道了'],example:['Sample discussion','示例讨论'],own:['Local discussion','本地讨论'],
+  title:['Offline trail maps','离线步道地图'],untitled:['My discussion','我的讨论'],post:['Post','帖子'],code:['Code','代码'],
+  posts:['{a} posts','{a} 条帖子'],blocks:['{a} code blocks','{a} 个代码块'],levels:['{a} levels','{a} 层'],
+  folded:['{a} folded','已折叠 {a} 处'],expanded:['All expanded','已全部展开'],
+  replies:['{a} replies','{a} 条回复'],reply:['1 reply','1 条回复'],line:['1 line','1 行'],rows:['{a} lines','{a} 行'],
+  show:['Expand','展开'],hide:['Fold','折叠'],saved:['Download started · includes full text','已开始下载，包含完整原文'],
+  invalid:['Invalid view. Choose a saved JSON view or paste plain text.','视图无效。请选择已保存的 JSON 视图或粘贴纯文本。'],
+  empty:['Paste a discussion or choose a file.','请粘贴讨论或选择文件。'],fence:['Close each code block with the same fence on its own line.','请另起一行，用相同标记结束代码。'],
+  indent:['Check indentation. Use two spaces per level, up to 20 levels.','请检查缩进，每层两个空格，最多 20 层。'],
+  size:['Use plain text up to 500,000 characters and 1,500 posts or code blocks.','请使用不超过 50 万字符、合计不超过 1500 条帖子和代码块的纯文本。'],
+  failed:['Cannot open this file. Choose a UTF-8 text file up to 4 MB.','无法打开文件。请选择不超过 4 MB 的 UTF-8 文本。'],
+  busy:['Reading file…','正在读取文件…'],numbers:['Use whole levels (0–20) and lines (0–10000).','层数需为 0 至 20 的整数，行数需为 0 至 10000 的整数。'],
+  saveTip:['Download a JSON view including the complete text and folds','下载包含完整原文和折叠状态的 JSON 视图'],
+  editHint:['Ada: Ready?\n  Leo: Yes!','小林：准备好了吗？\n  小周：好了！']
+}
+const examples = [
+  'Mara Chen: Can we keep the trail map available when hikers lose signal? I’d like to cache just the route they picked.',
+  '~~~js',
+  'function collectTiles(route, zoom) {',
+  '  const tiles = new Set()',
+  '  for (const point of route) {',
+  '    tiles.add(tileAt(point, zoom))',
+  '  }',
+  '  return [...tiles]',
+  '}',
+  '~~~',
+  '  Ellis Park: This works for the main path. What about a short detour around a closed bridge?',
+  '    Mara Chen: Add a one-tile buffer around each bend.',
+  '      Ellis Park: I’ll check the east loop with that buffer.',
+  '    Nora Liu: The ridge trail needs a wider margin near the junction.',
+  '  Noah Reed: We should show the download size before saving the route.',
+  '    Ana Kim: A count of unique tiles gives us a good estimate.',
+  '    Noah Reed: Let’s include a quick example.',
+  '    ~~~js','const route = selectRoute()','const sizes = []','for (const zoom of [11, 12, 13]) {','  const tiles = collectTiles(route, zoom)','  for (const tile of tiles) {','    sizes.push(sizeOf(tile))','  }','}','const total = sizes.reduce((a, b) => a + b, 0)','display(total)','~~~',
+  '  Nora Liu: Has anyone tried switching to airplane mode mid-route?',
+  '    Ana Kim: The path stayed visible on my last walk.',
+  'Evan Hart: One more thing. Keep a clear way to remove stored routes after the trip.',
+  '  Mara Chen: Agreed. I’ll add that to the map settings.'
+]
+const chinesePosts = [
+ '陈遥：徒步途中失去信号，能否继续查看步道地图？我想只缓存用户选中的路线。',
+ '  林青：主路没问题。如果桥梁封闭，需要短暂绕行呢？',
+ '    陈遥：在每个弯道周围多缓存一圈瓦片。',
+ '      林青：我会用东环线测试这个范围。',
+ '    刘宁：山脊步道的岔口需要范围更宽一些。',
+ '  何远：保存路线之前，应该先显示下载大小。',
+ '    金安：统计去重后的瓦片数就能估算。',
+ '    何远：加个简短的示例吧。',
+ '  刘宁：有人试过在途中切换到飞行模式吗？',
+ '    金安：我上次徒步时试过，路线仍然清晰可见。',
+ '顾航：旅行结束后还要能方便地清除已保存的路线。',
+ '  陈遥：同意，我会在地图设置里加上。'
+]
+function demo(zh) {
+  let i=0
+  return examples.map(s=>zh && /^ *[A-Z][a-z]+ [A-Z][a-z]+:/.test(s) ? chinesePosts[i++] : s).join('\n')
+}

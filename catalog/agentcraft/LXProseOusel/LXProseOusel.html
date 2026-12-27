@@ -1,0 +1,1099 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXProseOusel</title>
+<style>:root{
+  --ink:#183c32;--pine:#185640;--mute:#5a665c;--gold:#f5d56d;--wash:#f2f1e8;
+  --line:#d9dace;--paper:#fffef8;--sage:#e4eee5;--rust:#904627;
+  --serif:Georgia,"Times New Roman","Songti SC","SimSun",serif;
+  --sans:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font:15px/1.5 var(--sans);color:var(--ink);background:var(--wash);
+  scrollbar-color:#a3afa0 transparent;scrollbar-width:thin;caret-color:var(--pine)
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+::selection{background:var(--gold);color:var(--ink)}
+button,textarea,input{font:inherit;color:inherit}
+button,[data-icon]{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button{border:1px solid transparent;border-radius:7px;background:none;cursor:pointer;min-height:40px;padding:8px 13px;font-size:14px;font-weight:600;line-height:1.4}
+button:hover{background:#e2e8da}button:active{background:#d3decf}
+button:disabled{color:#71786e;cursor:default;background:none;opacity:.8}
+:focus-visible{outline:3px solid #966100;outline-offset:2px}
+button.solid{background:var(--pine);color:#fffef5;border-color:var(--pine);padding-inline:20px}
+button.solid:hover{background:#0b4432}
+button.outline{border-color:#adb7a9;background:var(--paper)}
+button.outline:hover{border-color:var(--pine);background:var(--sage)}
+svg{display:block} .ico{width:18px;height:18px;flex:none}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.grow{flex:1}
+.wrap{width:min(1312px,93%);margin:auto;container-type:inline-size}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+header>.wrap{padding:16px 0;gap:12px}
+.brand{gap:11px}.brand svg{width:41px;height:41px}
+h1,h2,.pair{font-family:var(--serif)}
+h1{font-size:26px;line-height:1.12;letter-spacing:-.035em}
+h2{font-weight:500;font-size:30px;line-height:1.2;letter-spacing:-.025em}
+h3{font-weight:600;font-size:17px}
+:lang(zh-CN) h2{font-family:var(--sans);font-weight:600;font-size:24px}
+#subtitle{font-size:14px;border-left:1px solid var(--line);padding-left:17px;margin-left:5px;color:var(--mute)}
+#ruleCount{font-size:12px;padding:1px 6px;border-radius:4px;background:var(--sage)}
+.languages{padding:3px;background:var(--wash);border-radius:8px;gap:2px}
+.languages button{min-height:33px;padding:4px 12px;font-size:13px}
+.languages [aria-pressed=true]{background:var(--ink);color:white}
+.bar{padding:23px 0;gap:10px}
+.desk{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(342px,1fr);gap:24px;margin-bottom:26px}
+.sheet,aside{min-width:0;border:1px solid #d4d5c8;border-radius:13px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column;height:clamp(666px,calc(100vh - 190px),1040px)}
+.controls{padding:0 24px;border-bottom:1px solid var(--line);gap:20px}
+.controls button{border-radius:0;min-height:59px;padding:8px 4px;border-width:0 0 3px;border-color:transparent;color:var(--mute)}
+.controls button:hover{background:transparent;color:var(--pine)}
+.controls [aria-pressed=true]{border-color:var(--pine);color:var(--pine)}
+#scroll{flex:1;min-height:0;padding:clamp(28px,3.6cqw,60px) clamp(36px,4.6cqw,68px) 26px;overflow:auto;position:relative}
+#scroll:focus-visible,#list button:focus-visible,#rulesList button:focus-visible{outline-offset:-3px}
+#folio{font-size:13px;color:var(--mute);gap:14px;margin-bottom:15px}
+#source{overflow-wrap:anywhere;background:#f8edbe;padding:4px 10px;border-radius:5px;color:#705212;font-weight:600}
+#paper{white-space:pre-wrap;overflow-wrap:anywhere;color:#26382e;font:clamp(19px,1.67cqw,22px)/1.82 var(--serif);tab-size:4}
+#paper .line{position:relative;min-height:1.15em}
+.line:before{content:attr(data-line);position:absolute;right:calc(100% + 16px);font:12px/1.5 var(--sans);top:.94em;color:#737669;font-variant-numeric:tabular-nums}
+.line.blank{line-height:1.15}
+.line.blank:before{content:none}
+#paper .opening{font:normal clamp(30px,3.15cqw,43px)/1.15 var(--serif);letter-spacing:-.032em;color:var(--ink);padding:4px 0 18px;border-bottom:1px solid var(--line);min-height:74px;display:flex;align-items:center}
+#paper .opening:before{display:none}
+#paper.cleanSample::first-line{font-size:1.35em;font-weight:600;color:var(--ink)}
+.opening>svg{width:29%;margin-top:-52px;margin-bottom:-13px;margin-left:auto;flex:none}
+#paper .hit{display:inline;white-space:inherit;overflow-wrap:anywhere;padding:0;border:0;border-radius:2px;font:inherit;min-height:0;color:#203b2d;background:linear-gradient(transparent 12%,#fff0ae 12%);text-decoration:underline 1.5px #996816;text-underline-offset:4px}
+#paper .hit:hover{background:var(--gold)}
+#paper .accepted{background:#dcebdd;text-decoration:underline double 1px var(--pine)}
+#paper .skipped{background:#ecece6;text-decoration:underline dotted 2px var(--mute)}
+#paper .hit[aria-current=true]{background:var(--gold);outline:1px solid #b1872b;outline-offset:2px}
+#paper .hit:focus-visible{outline:3px solid #89551a;outline-offset:2px}
+#legend{border-top:1px solid var(--line);padding:16px 26px;color:var(--mute);font-size:13px;gap:20px}
+#legend>span{display:flex;align-items:center;gap:7px}
+#legend .ico{width:15px}
+#legend .pending:before,#legend .accepted:before,#legend .skipped:before{content:"";display:inline-block;width:16px;height:10px;background:#fae8a0;border-bottom:2px solid #926620}
+#legend .accepted:before{background:#dcebdd;border-bottom:3px double var(--pine)}
+#legend .skipped:before{background:#edece6;border-bottom:2px dotted var(--mute)}
+#inspector{padding:25px 26px 24px;border-bottom:1px solid var(--line);overflow:auto;flex-shrink:0;max-height:66%}
+#progress,#total,.location,.loc{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+#meter{display:flex;gap:4px;height:5px;margin:16px 0 14px;background:var(--wash);border-radius:4px;overflow:hidden}
+#meter span{background:var(--pine)}
+.location{gap:4px}.location button,#closeRules{width:34px;min-height:34px;padding:0;border:1px solid var(--line)}
+.pair{font-size:clamp(24px,2.2cqw,31px);gap:14px;line-height:1.25;margin:13px 0 24px;overflow-wrap:anywhere}
+.pair del{color:var(--rust);text-decoration-thickness:1.5px}
+.pair ins{color:var(--pine);text-decoration:underline 2px;text-underline-offset:5px}
+.pair i{color:var(--mute)}.pair .ico{width:24px;height:24px}
+.decisions button{flex:1;min-height:44px}.decisions #accept{flex:1.45}
+#summary,#cleanNote,dialog p{color:var(--mute);margin:10px 0 16px}
+#complete,#clear{padding-top:8px}
+.listHead{padding:18px 26px 12px}
+#list{overflow:auto;min-height:0;flex:1;padding:0 14px 12px}
+#list button,#rulesList button{width:100%;display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;text-align:left;padding:12px;font-weight:400;min-height:47px}
+#list button[aria-current=true],#rulesList [aria-pressed=true]{background:#e5eee3;font-weight:600}
+#list button[aria-current=true] .loc{color:#365d48}
+.choice{display:flex;align-items:center;gap:9px;min-width:0}
+.choice span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.choice svg{width:16px;color:var(--mute)}.choice span:last-child{color:var(--pine)}
+#dictionary{width:100%;border-radius:0;border:0;border-top:1px solid var(--line);padding:17px 26px;justify-content:start}
+#dictionary i{margin-left:auto}
+dialog{color:var(--ink);background:var(--paper);width:min(610px,94%);max-height:95%;border:0;border-radius:14px;padding:30px;overflow-wrap:anywhere}
+dialog::backdrop{background:#122f294d}
+dialog h2{margin:0 0 12px}
+#drawer{margin:0 0 0 auto;max-height:100%;height:100%;width:min(524px,100%);max-width:100%;border-radius:0;padding:32px}
+#drawer h2{margin:0}
+dialog .languages{width:fit-content;margin:0 0 14px auto}
+dialog .languages button{min-height:30px}
+#drawer p{font-size:14px}
+.tools button{font-size:13px;padding:7px 10px}
+#reset,#delete{color:#873e23}
+.section{margin:20px 0 8px}
+#rulesList{border-block:1px solid var(--line);max-height:28vh;overflow:auto;padding:6px 0;margin-bottom:18px}
+#rulesList button{grid-template-columns:minmax(0,1fr) 18px;padding:8px 12px;min-height:42px}
+#rulesList .choice span{flex:1}
+label{font-weight:600;font-size:14px}
+input:not([type=checkbox]),textarea{display:block;width:100%;min-width:0;border:1px solid #8d998b;border-radius:6px;padding:10px 12px;background:white;margin-top:6px;font:16px/1.5 var(--sans);resize:vertical}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fields label{min-width:0}
+.options{margin:14px 0;gap:16px}.options label{display:flex;align-items:center;gap:8px;min-height:32px}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--pine);margin:0}
+.actions{margin-top:18px;justify-content:flex-end}
+ol{padding-left:24px}li{margin-bottom:12px}
+.alert{color:#752712;background:#fbe3d6;padding:12px 16px;border-radius:6px;margin:12px 0}
+#status:not(:empty){position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:12px 18px;border-radius:6px;pointer-events:none}
+@media(max-width:1050px){#subtitle{display:none}.desk{gap:16px}.controls{gap:12px;padding:0 16px}#legend{gap:12px;padding:14px 16px}}
+@container(max-width:835px){
+  .desk{grid-template-columns:minmax(0,1fr)}
+  .sheet{height:auto;max-height:74vh;min-height:365px}
+  aside{height:auto;max-height:none}
+  #inspector{max-height:none}
+  #list{max-height:300px}
+  .bar{padding:14px 0;gap:5px}.bar button{padding-inline:10px}
+  .controls{gap:8px}.controls button{min-height:44px}
+  #scroll{padding:24px 26px 24px 40px}
+  #legend{gap:8px}
+  #paper .opening>svg{margin-top:-12px}
+  #subtitle{display:none}
+}
+@container(max-width:510px){.controls .ico,.bar .ico{display:none}.bar .grow,.controls .grow{display:none}.controls button{font-size:13px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background-color .13s ease-out}}</style>
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <div class="brand row"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="27" fill="#123f36"/>
+<path fill="#fbf4d9" d="M14 84 42 49C50 38 50 20 70 19Q89 18 91 40C92 64 78 82 52 80L31 85 43 72Z"/>
+<path fill="#f3be46" d="m90 31 23 10-22 3M20 92h72l19 8-19 8H20z"/>
+<path fill="#123f36" d="M33 74Q59 38 76 52 68 69 33 74M88 92h5v16h-5z"/>
+<circle cx="77" cy="33" r="4" fill="#123f36"/>
+</svg></span><h1>LXProseOusel</h1></div>
+    <span id="subtitle" data-t="subtitle"></span>
+    <div class="grow"></div>
+    <button id="glossary" data-icon="book"><span data-t="glossary"></span><b id="ruleCount"></b></button>
+    <button id="help" data-icon="help" data-t="help"></button>
+    <div class="languages row"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="bar row">
+    <button class="outline" id="new" data-icon="plus" data-t="new"></button>
+    <button id="open" data-icon="folder" data-t="open"></button>
+    <button id="sample" data-icon="sample" data-t="sample"></button>
+    <div class="grow"></div>
+    <button id="undo" data-icon="undo" data-t="undo"></button>
+    <button id="export" class="solid" data-icon="down" data-t="export"></button>
+    <input type="file" id="draftFile" hidden accept=".txt,.md,.markdown">
+  </div>
+  <div id="error" class="alert" role="alert" hidden></div>
+  <div class="desk">
+    <section class="sheet">
+      <div class="row controls">
+        <button id="review" data-t="review" data-icon="pen"></button>
+        <button id="preview" data-t="preview" data-icon="doc"></button>
+        <div class="grow"></div>
+        <button id="edit" data-icon="edit" data-t="edit"></button>
+        <button id="copy" data-icon="copy" data-t="copy" hidden></button>
+      </div>
+      <div id="scroll" tabindex="0" role="region" data-label="draft">
+        <div id="folio" class="row">
+          <span id="source"></span><span id="size"></span>
+        </div>
+        <div id="paper"></div>
+      </div>
+      <div id="legend" class="row">
+        <span class="pending" data-t="pending"></span>
+        <span class="accepted" data-t="accepted"></span>
+        <span class="skipped" data-t="skipped"></span>
+        <div class="grow"></div><span data-t="local" data-icon="lock"></span>
+      </div>
+    </section>
+    <aside>
+      <div id="inspector">
+        <div class="row">
+          <h2 data-t="changes"></h2><div class="grow"></div>
+          <span id="progress"></span>
+        </div>
+        <div id="meter"></div>
+        <div id="selection">
+          <div class="row location">
+            <span id="position"></span><div class="grow"></div>
+            <button id="prev" data-icon="left" data-label="prev"></button>
+            <button id="next" data-icon="right" data-label="next"></button>
+          </div>
+          <div class="pair row"><del id="before"></del><i data-icon="arrow"></i><ins id="after"></ins></div>
+          <div class="row decisions">
+            <button id="accept" data-t="accept" data-icon="check" class="solid"></button>
+            <button id="skip" data-icon="skip" class="outline" data-t="skip"></button>
+          </div>
+        </div>
+        <div id="complete" hidden><h3 data-t="complete"></h3><p id="summary"></p><button class="solid" id="see" data-t="preview" data-icon="doc"></button></div>
+        <div id="clear" hidden><h3 data-t="clear"></h3><p data-t="cleanNote"></p><button id="manage" class="outline" data-icon="book" data-t="glossary"></button></div>
+      </div>
+      <div class="listHead row"><h3 data-t="marks"></h3><div class="grow"></div><span id="total"></span></div>
+      <div id="list"></div>
+      <button id="dictionary" data-icon="book"><span id="dictLabel"></span><i data-icon="right"></i></button>
+    </aside>
+  </div>
+</main>
+<div id="status" role="status"></div>
+
+<dialog id="editor" aria-labelledby="draftLabel">
+  <h2 id="draftLabel" data-t="draft"></h2>
+  <label for="draftText" data-t="draftHint"></label>
+  <textarea id="draftText" rows="13" spellcheck="false" autofocus></textarea>
+  <div class="alert" id="draftError" role="alert" hidden></div>
+  <div class="row actions"><button data-close data-t="cancel"></button><button class="solid" id="analyze" data-t="analyze"></button></div>
+</dialog>
+<dialog id="drawer" aria-labelledby="glossLabel">
+  <div class="row"><h2 id="glossLabel" data-t="glossary"></h2><div class="grow"></div><button id="closeRules" data-close data-label="close" data-icon="close"></button></div>
+  <p data-t="ruleHint"></p>
+  <div class="row tools">
+    <button id="importRules" data-icon="folder" data-t="importRules" class="outline"></button>
+    <button id="exportRules" data-icon="down" data-t="exportRules" class="outline"></button>
+    <button id="reset" data-t="reset"></button>
+    <input id="rulesFile" hidden type="file" accept=".json">
+  </div>
+  <div class="row section"><h3 id="ruleHeading"></h3><div class="grow"></div><button id="addRule" data-icon="plus" data-t="addRule"></button></div>
+  <div id="rulesList"></div>
+  <div class="fields">
+    <label><span data-t="from"></span><input id="from" autocomplete="off" spellcheck="false"></label>
+    <label><span data-t="to"></span><input id="to" autocomplete="off" spellcheck="false"></label>
+  </div>
+  <div class="row options">
+    <label><input type="checkbox" id="caseSensitive"><span data-t="case"></span></label>
+    <label><input type="checkbox" id="wholeWord"><span data-t="whole"></span></label>
+  </div>
+  <label for="exceptions" data-t="exceptions"></label>
+  <textarea id="exceptions" rows="3" spellcheck="false"></textarea>
+  <div class="alert" id="ruleError" role="alert" hidden></div>
+  <div class="row actions"><button id="delete" data-t="delete"></button><div class="grow"></div><button id="saveRule" class="solid" data-t="saveRule" data-icon="check"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="helpLabel">
+  <h2 id="helpLabel" data-t="help"></h2>
+  <ol><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li></ol>
+  <p data-t="privacy"></p>
+  <div class="row actions"><button class="solid" data-close data-t="close"></button></div>
+</dialog>
+<script>
+'use strict'
+
+// Shared with the offline page. No I/O, evaluation, or user-supplied patterns.
+const Prose = (() => {
+  const limits = {text:60000, rules:120, term:120, exceptions:12, phrase:240, matches:1000}
+  const fail = key => { throw new Error(key) }
+  const shape = (obj,keys) => obj && typeof obj==='object' && !Array.isArray(obj)
+    && Object.keys(obj).every(k=>keys.includes(k))
+  const clean = s => typeof s==='string' && !/[\0\uD800-\uDFFF]/u.test(s)
+  const literal = (s,n) => clean(s) && s.length<=n && s.trim() && !/[\r\n]/.test(s)
+
+  function normalize(rules) {
+    if (!Array.isArray(rules) || rules.length>limits.rules) fail('rules')
+    const seen = new Set()
+    return rules.map(r => {
+      if (!shape(r,['from','to','wholeWord','caseSensitive','exceptions'])) fail('rule')
+      const {from,to,wholeWord=false,caseSensitive=false,exceptions=[]} = r
+      if (!literal(from,limits.term) || !literal(to,limits.term) || from===to
+        || typeof wholeWord!=='boolean' || typeof caseSensitive!=='boolean') fail('rule')
+      if (!Array.isArray(exceptions) || exceptions.length>limits.exceptions
+        || exceptions.some(x=>!literal(x,limits.phrase))) fail('exceptions')
+      const key = JSON.stringify([caseSensitive?from:from.toLowerCase(),caseSensitive,wholeWord])
+      if (seen.has(key)) fail('duplicate')
+      seen.add(key)
+      return {from,to,wholeWord,caseSensitive,exceptions}
+    })
+  }
+
+  // Build a prefix sum so crossing a protected region also disqualifies a match.
+  function protect(s) {
+    const marks = new Int32Array(s.length+1)
+    const mark = (a,b) => { marks[a]++; marks[b]-- }
+    let fence = null, fenceStart=0, referenceNext=false
+    const ticks = []
+    for (const m of s.matchAll(/[^\r\n]*(?:\r\n|[\r\n]|$)/g)) {
+      const line = m[0], start = m.index
+      const body = line.replace(/^(?: {0,3}>[ \t]?)* {0,3}/,'')
+      if (referenceNext) mark(start,start+line.length)
+      referenceNext=/^\[[^\]\r\n]+\]:\s*$/.test(body) && !fence
+      const run = body.match(/^(`{3,}|~{3,})/)?.[0]
+      if (fence) {
+        if (run && run.startsWith(fence) && !body.slice(run.length).trim()) {
+          fence=null
+          mark(fenceStart,start+line.length)
+        }
+      } else if (run && !(run[0]==='`' && body.slice(run.length).includes('`'))) {
+        fence=run
+        fenceStart=start
+        ticks.push(null)
+      } else {
+        if (/^\[[^\]\r\n]+\]:/.test(body)) mark(start,start+line.length)
+        if (!body.trim()) ticks.push(null)
+        for (const t of line.matchAll(/`+/g)) {
+          ticks.push({pos:start+t.index,len:t[0].length})
+        }
+      }
+    }
+    if (fence) mark(fenceStart,s.length)
+    // Pair inline backticks of equal lengths within a paragraph.
+    const next = new Map()
+    for (let i=ticks.length-1;i>=0;i--) {
+      const t=ticks[i]
+      if (!t) { next.clear(); continue }
+      t.end=next.get(t.len)
+      next.set(t.len,i)
+    }
+    for (let i=0;i<ticks.length;i++) {
+      const t=ticks[i]
+      if (t?.end!==undefined) {
+        i=t.end
+        mark(t.pos,ticks[i].pos+t.len)
+      }
+    }
+    for (const m of s.matchAll(/(?:\b(?:[a-z][a-z0-9+.-]{0,30}:\/\/|www\.|mailto:)|<(?=[^<>\s]*@))[^\s<>，。！？；]+/giu))
+      mark(m.index,m.index+m[0].length)
+    // Inline destinations may contain balanced or escaped parentheses.
+    for (let i=0;i<s.length-1;i++) {
+      if (s[i]!==']' || !'(['.includes(s[i+1])) continue
+      const a=i+1, open=s[a], close=open==='('?')':']'
+      let depth=1, quote=''
+      for (i=a+1;i<s.length;i++) {
+        const c=s[i]
+        if (c==='\\') { i++; continue }
+        if (quote) { if (c===quote) quote=''; continue }
+        if (open==='(' && (c==='"' || c==="'") && /\s/.test(s[i-1])) quote=c
+        if (c===open) depth++
+        if (c===close && !--depth) break
+        if (c==='\n' && s[i+1]==='\n') break
+      }
+      mark(a,Math.min(s.length,i+1))
+    }
+    let active=0,count=0
+    for (let i=0;i<=s.length;i++) {
+      active+=marks[i]
+      marks[i]=count
+      if (active) count++
+    }
+    return marks
+  }
+
+  function pattern(value,exact) {
+    const escaped=value.replace(/[.*+?^$(){}|[\]\\]/g,'\\$&')
+    return new RegExp(escaped,exact?'gu':'giu')
+  }
+  // A change detector for accidental reuse of decisions, not authentication.
+  function revision(text,rules) {
+    let h=2166136261
+    for (const c of JSON.stringify([text,rules])) h=Math.imul(h^c.codePointAt(0),16777619)
+    return (h>>>0).toString(36)
+  }
+
+  function analyze(input) {
+    if (!shape(input,['text','rules']) || !clean(input.text) || input.text.length>limits.text) fail('draft')
+    const {text}=input, rules=normalize(input.rules)
+    const mask=protect(text), best=[], tag=revision(text,rules)
+    const word=/[\p{L}\p{M}\p{N}_]/u
+    let budget=500000
+    for (const r of rules) {
+      const {from,to,exceptions,caseSensitive,wholeWord}=r
+      const exempt=exceptions.length?new Int32Array(text.length):null
+      for (const x of exceptions) {
+        const re=pattern(x,caseSensitive)
+        let m
+        while ((m=re.exec(text))) {
+          if (--budget<0) fail('dense')
+          exempt[m.index]=Math.max(exempt[m.index],re.lastIndex)
+          re.lastIndex=m.index+(m[0].codePointAt(0)>65535?2:1)
+        }
+      }
+      if (exempt) for (let i=1;i<text.length;i++) exempt[i]=Math.max(exempt[i-1],exempt[i])
+      const re=pattern(from,caseSensitive)
+      let m
+      while ((m=re.exec(text))) {
+        if (--budget<0) fail('dense')
+        const a=m.index, b=re.lastIndex
+        re.lastIndex=a+(m[0].codePointAt(0)>65535?2:1)
+        if (m[0]===to || mask[b]!==mask[a] || exempt?.[a]>=b || best[a]?.end>=b) continue
+        if (wholeWord && (/[\p{L}\p{M}\p{N}_]$/u.test(text.slice(Math.max(0,a-2),a))
+          || word.test(text.slice(b,b+(text.codePointAt(b)>65535?2:1))))) continue
+        best[a]={start:a,end:b,from:m[0],to}
+      }
+    }
+    const matches=[]
+    let end=0,line=1,base=0
+    for (let i=0;i<best.length;i++) {
+      if (text[i]==='\n' || (text[i]==='\r' && text[i+1]!=='\n')) { line++; base=i+1 }
+      if (!best[i] || i<end) continue
+      if (matches.length>=limits.matches) fail('dense')
+      matches.push({id:tag+'-'+i,line,column:i-base+1,...best[i]})
+      end=best[i].end
+    }
+    return {matches}
+  }
+
+  function apply(text,matches,ids) {
+    if (!Array.isArray(ids) || ids.length>limits.matches) fail('choices')
+    const chosen=new Set(ids)
+    let cursor=0,out=''
+    for (const m of matches) {
+      if (!chosen.delete(m.id)) continue
+      out+=text.slice(cursor,m.start)+m.to
+      cursor=m.end
+    }
+    if (chosen.size || new Set(ids).size!==ids.length) fail('choices')
+    return {text:out+text.slice(cursor),applied:ids.length}
+  }
+
+  function revise(input) {
+    if (!shape(input,['text','rules','accept'])) fail('choices')
+    const {text,rules,accept}=input
+    return apply(text,analyze({text,rules}).matches,accept)
+  }
+  return {analyze,revise,normalize,apply,limits}
+})()
+if (typeof module!=='undefined') module.exports=Prose
+const labels={
+  "en": {
+    "subtitle": "Glossary proofreader",
+    "glossary": "Glossary",
+    "help": "Help",
+    "new": "New draft",
+    "open": "Open file",
+    "sample": "Load example",
+    "undo": "Undo",
+    "export": "Export draft",
+    "review": "Proof marks",
+    "preview": "Clean preview",
+    "edit": "Edit text",
+    "copy": "Copy text",
+    "pending": "To review",
+    "accepted": "Accepted",
+    "skipped": "Skipped",
+    "local": "On this device",
+    "changes": "Review",
+    "prev": "Previous mark",
+    "next": "Next mark",
+    "accept": "Accept",
+    "skip": "Skip",
+    "complete": "Review complete",
+    "clear": "No matches",
+    "cleanNote": "Check that the current glossary is the one you want to use.",
+    "marks": "All marks",
+    "draft": "Draft text",
+    "draftHint": "Paste or type plain text or Markdown. Checking starts a new review.",
+    "cancel": "Cancel",
+    "analyze": "Check draft",
+    "close": "Close",
+    "ruleHint": "Import a JSON array or edit one term at a time. Saving restarts the review. Export your glossary before closing the page.",
+    "importRules": "Import JSON",
+    "exportRules": "Export JSON",
+    "reset": "Clear glossary",
+    "addRule": "Add term",
+    "from": "Flag this term",
+    "to": "Preferred term",
+    "case": "Match case",
+    "whole": "Whole word",
+    "exceptions": "Exception phrases · one per line",
+    "delete": "Delete term",
+    "saveRule": "Save term",
+    "step1": "Start a new draft or open a UTF-8 text or Markdown file. The example has its own editable glossary. To start fresh, clear it in Glossary and add a term.",
+    "step2": "Click a mark, then accept or skip. Undo reverses the last decision. We check literal phrases and skip common code spans and URLs. Whole word treats letters, digits, combining marks and underscores as word characters. Leave it off for Chinese phrases.",
+    "step3": "Preview or export at any point. Only accepted wording changes. Export the glossary separately to reuse it. Limit each review to 60,000 UTF-16 units, 120 terms and 1,000 marks.",
+    "privacy": "Drafts and glossaries stay in memory until the page closes. Only your language choice is stored locally. To use MCP, see the separate adapter guide.",
+    "invalid": "Use a valid UTF-8 file up to 2 MiB. For a glossary, choose a JSON array.",
+    "empty": "Enter some text to check.",
+    "replace": "Replace the current draft and discard its decisions? Export anything you need first.",
+    "renew": "Changing the glossary clears current decisions. Continue?",
+    "discard": "Discard unsaved term edits?",
+    "wipe": "Replace this glossary and reset the review? Export a copy first if needed.",
+    "restore": "Restore both example text and glossary? Current work will be replaced.",
+    "remove": "Delete this term and restart the review?",
+    "done": "{n} of {total} reviewed",
+    "line": "Line {line} · Col {column}",
+    "short": "Line {line}",
+    "sampleName": "Example draft",
+    "untitled": "Untitled draft",
+    "characters": "{n} characters",
+    "results": "{a} accepted · {s} skipped",
+    "sampleGloss": "Example glossary",
+    "ownGloss": "Project glossary",
+    "saved": "Term saved",
+    "working": "Checking…",
+    "copied": "Revised text copied",
+    "manual": "Text selected. Press Ctrl+C or ⌘C to copy.",
+    "exported": "Download requested. Only accepted changes are included.",
+    "inSession": "Storage unavailable. Language changed for this session.",
+    "selected": "Current mark",
+    "revised": "Revised draft",
+    "untouched": "Only accepted changes appear in this preview.",
+    "cancelDraft": "Discard edits to this draft?",
+    "saveFirst": "Save the term before exporting."
+  },
+  "zh-CN": {
+    "subtitle": "助手文案术语规范器",
+    "glossary": "项目词表",
+    "help": "使用帮助",
+    "new": "新建稿件",
+    "open": "打开文件",
+    "sample": "载入示例",
+    "undo": "撤销",
+    "export": "导出修订稿",
+    "review": "校改标记",
+    "preview": "整稿预览",
+    "edit": "编辑原文",
+    "copy": "复制全文",
+    "pending": "待校改",
+    "accepted": "已接受",
+    "skipped": "已略过",
+    "local": "仅在本机处理",
+    "changes": "逐处校改",
+    "prev": "上一处",
+    "next": "下一处",
+    "accept": "接受",
+    "skip": "略过",
+    "complete": "校改完成",
+    "clear": "未发现违规用词",
+    "cleanNote": "请确认已选用所需的项目词表。",
+    "marks": "全部标记",
+    "draft": "稿件原文",
+    "draftHint": "粘贴或输入纯文本或 Markdown。检查后将重新校改。",
+    "cancel": "取消",
+    "analyze": "检查稿件",
+    "close": "关闭",
+    "ruleHint": "导入 JSON 数组或逐条编辑。保存后重新检查原稿。关闭页面前请导出词表。",
+    "importRules": "导入 JSON",
+    "exportRules": "导出 JSON",
+    "reset": "清空词表",
+    "addRule": "新增词条",
+    "from": "禁用词",
+    "to": "首选词",
+    "case": "区分大小写",
+    "whole": "整词匹配",
+    "exceptions": "例外短语 · 每行一条",
+    "delete": "删除词条",
+    "saveRule": "保存词条",
+    "step1": "新建稿件或打开 UTF-8 文本、Markdown 文件。示例自带可编辑词表。要从头建表，请打开项目词表，清空后新增词条。",
+    "step2": "点击原文标记，选择接受或略过。撤销可恢复上次决定。工具按字面匹配，跳过常见代码和网址。整词以字母、汉字、数字、组合标记和下划线为词内字符，中文短语建议关闭整词匹配。",
+    "step3": "随时预览或导出，只有已接受的改动会生效。单独导出可复用词表。每次最多 60,000 个 UTF-16 单元、120 条规则、1,000 处标记。",
+    "privacy": "稿件与词表只在本页内存中处理。关闭后不保留，仅在本机记住语言。助手接入请参阅独立适配器说明。",
+    "invalid": "请使用不超过 2 MiB 的 UTF-8 文件。词表须为 JSON 数组。",
+    "empty": "请输入需要检查的内容。",
+    "replace": "替换当前稿件并放弃已有校改？如需保留，请先导出。",
+    "renew": "更改词表将清除已有校改决定。继续吗？",
+    "discard": "放弃尚未保存的词条修改吗？",
+    "wipe": "替换当前词表并重置校改？如需保留，请先导出。",
+    "restore": "重新载入示例稿件和示例词表？当前内容会被替换。",
+    "remove": "删除此词条并重新检查稿件？",
+    "done": "已处理 {n} / {total} 处",
+    "line": "第 {line} 行 · 第 {column} 列",
+    "short": "第 {line} 行",
+    "sampleName": "示例稿件",
+    "untitled": "未命名稿件",
+    "characters": "{n} 个字符",
+    "results": "已接受 {a} 处 · 已略过 {s} 处",
+    "sampleGloss": "示例词表",
+    "ownGloss": "我的词表",
+    "saved": "词条已保存",
+    "working": "正在检查…",
+    "copied": "已复制修订稿",
+    "manual": "已选中全文，按 Ctrl+C 或 ⌘C 复制。",
+    "exported": "已请求下载，修订稿仅包含已接受的改动。",
+    "inSession": "存储不可用，本次使用期间切换语言。",
+    "selected": "当前标记",
+    "revised": "修订稿",
+    "untouched": "预览仅包含已接受的修改。",
+    "cancelDraft": "放弃这次对稿件的编辑吗？",
+    "saveFirst": "导出前请先保存词条。"
+  }
+}
+const errors={
+  "en": {
+    "draft": "Use a text draft of up to 60,000 UTF-16 units without nulls or extra fields.",
+    "rules": "Use a JSON array of up to 120 rules.",
+    "rule": "Use distinct, nonblank terms up to 120 characters on one line. Check rule fields and switches.",
+    "exceptions": "Use up to 12 nonblank exception phrases of at most 240 characters each.",
+    "duplicate": "This term already has a rule with the same settings. Edit that rule first.",
+    "dense": "Too many matches or checks. Split the draft or narrow the rules. The limit is 1,000 findings.",
+    "choices": "Send unique IDs from a fresh analysis with the same draft and rules.",
+    "parse": "Invalid UTF-8 or JSON.",
+    "size": "Input exceeds 2 MiB.",
+    "request": "Invalid request.",
+    "method": "Unknown method.",
+    "params": "Check the method parameters and tool name.",
+    "ready": "Initialize the server first.",
+    "args": "Check arguments with --help."
+  },
+  "zh-CN": {
+    "draft": "请使用不超过 60,000 个 UTF-16 单元的文本。去掉空字符和多余字段。",
+    "rules": "请提供最多 120 条规则组成的 JSON 数组。",
+    "rule": "两个词须不同，均为非空单行，最多 120 字符。请检查字段与开关。",
+    "exceptions": "例外短语最多 12 条，每条非空且不超过 240 字符。",
+    "duplicate": "已有相同匹配方式的同名词条。请编辑原词条。",
+    "dense": "命中或检查次数过多，请分段检查或缩小词表。最多显示 1,000 处。",
+    "choices": "请使用原稿和原词表重新检查，提供本次返回的编号且不要重复。",
+    "parse": "UTF-8 或 JSON 格式无效。",
+    "size": "输入超过 2 MiB。",
+    "request": "请求无效。",
+    "method": "未知方法。",
+    "params": "请检查方法参数及工具名。",
+    "ready": "请先初始化服务。",
+    "args": "请用 --help 查看参数。"
+  }
+}
+const picture=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 114" fill="none" aria-hidden="true">
+<circle cx="144" cy="52" r="45" fill="#f6da81"/>
+<g stroke="#a17d30" stroke-width=".8">
+<path d="M77 47h57m-64 4h39m44-16h52m-28-4h40M29 72h93m-70 5h37m64 1h55m-116 8h94"/>
+<path d="M46 36q6-1 10 3 0-4 8-6M68 21q6 0 9 4 2-4 9-5M96 32q3-1 6 2 2-4 6-4" stroke="#426051" stroke-width="1.6"/>
+</g>
+<g stroke="#285847" stroke-linecap="round">
+<path d="M4 100q53-3 107-8t125 8M34 105l80-4m-34 7 33-2m39-2 58 1M42 95Q39 62 25 53m24 41q2-38 18-46M34 94l-9-10m179 15q0-45 14-75m-22 72q-1-24-10-43m22 44q4-19 20-35m-34 33q-5-19-20-25"/>
+<path d="m25 53-5-8m47 3 3-6m148-18 3-10m-35 39-3-10" stroke-width="4"/>
+<path fill="#285847" d="M40 95Q29 75 9 74q21 8 31 21m5-1q-4-29-11-36 5 8 11 36m6 0q4-14 27-21-16 0-27 21m151 2q-4-44-7-59 7 19 7 59m6-2q9-24 23-35-15 8-23 35m-5-4q7-42 25-53-16 17-25 53m-13 6q-11-20-22-21 13 6 22 21"/>
+</g>
+<g stroke="#183f34" stroke-width="1.5" stroke-linejoin="round">
+<path d="m133 75-4 15-8 2m20-18-1 16-6 2m-5-2 4 2m7-2 5 2"/>
+<path d="m156 39 16 5-17 1z" fill="#c98a24"/>
+<path d="M77 86 114 58q14-10 17-20c8-18 30-9 27 7l-1 13c-3 19-19 27-44 17L87 90l4-7Z" fill="#153e34"/>
+</g>
+<path d="M130 44q10 12 26 8-3 9-6 10-11-1-20-18" fill="#fff7dc"/>
+<path d="M101 73q33-33 42-12-12 16-42 12" fill="#517660"/>
+<path d="M105 72q26-6 32-15m-26 16q22-3 28-11m-13-4 9-2" stroke="#edd692" stroke-width=".8"/>
+<circle cx="149" cy="39" r="2.4" fill="#fce8ab"/><circle cx="149" cy="39" r="1.2" fill="#12322c"/>
+</svg>`
+const $=id=>document.getElementById(id)
+const show=(id,on)=>{$(id).hidden=!on}
+const put=(id,text)=>{$(id).textContent=text}
+const bind=(id,fn)=>{$(id).onclick=fn}
+const paths={
+  book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 5 2.2Q12 12 12 14m0 3v.1',
+  plus:'M12 4v16M4 12h16',
+  folder:'M3 17V5Q3 4 4 4h5l2 3h8q2 0 2 2v2M3 19l2-8h17l-2 8Q20 20 19 20H4Z',
+  sample:'M6 3h9l4 4v4M6 3Q4 3 4 5v14q0 2 2 2h6M14 3v5h5M8 11h4M8 15h2m8-2 1.5 3.5L23 18l-3.5 1.5L18 23l-1.5-3.5L13 18l3.5-1.5Z',
+  undo:'M9 5 3 11l6 6M4 11h9q7 0 8 8',
+  down:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  pen:'M4 17 17 4l3 3L7 20l-4 1ZM14 7l3 3M12 20h9',
+  doc:'M5 3h9l5 5v13H5ZM14 3v5h5M9 12h6M9 16h6',
+  edit:'M12 5H4v15h15v-8M10 14l1-4 8-8 3 3-8 8Z',
+  copy:'M9 8h11v13H9ZM5 16H3V3h11v2',lock:'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3M12 14v3',
+  left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',arrow:'M3 12h18m-6-6 6 6-6 6',
+  check:'m4 12 5 5L20 6',skip:'m5 6 7 6-7 6m13-12v12',close:'M5 5l14 14M5 19 19 5',
+  pending:'M19 12a7 7 0 1 1-14 0 7 7 0 0 1 14 0'
+}
+function icon(key){
+  const node=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  node.setAttribute('viewBox','0 0 24 24')
+  node.setAttribute('aria-hidden','true')
+  node.setAttribute('class','ico')
+  const p=document.createElementNS(node.namespaceURI,'path')
+  for(const [k,v] of Object.entries({d:paths[key],fill:'none',stroke:'currentColor','stroke-width':1.8,
+    'stroke-linecap':'round','stroke-linejoin':'round'}))p.setAttribute(k,v)
+  node.append(p)
+  return node
+}
+function element(tag,text,cls){
+  const e=document.createElement(tag)
+  if(text!==undefined)e.textContent=text
+  if(cls)e.className=cls
+  return e
+}
+for(const e of document.querySelectorAll('[data-t][data-icon]')){
+  const span=element('span')
+  span.dataset.t=e.dataset.t
+  delete e.dataset.t
+  e.append(span)
+}
+for(const e of document.querySelectorAll('[data-icon]'))e.prepend(icon(e.dataset.icon))
+const langKey='LXProseOusel.lang'
+let lang='en'
+try{if(localStorage.getItem(langKey)==='zh-CN')lang='zh-CN'}catch{}
+function t(key,values={}){
+  const phrase=labels[lang][key] || errors[lang][key] || labels[lang].invalid
+  return phrase.replace(/\{(\w+)\}/g,(_,k)=>String(values[k]))
+}
+let timer
+function tell(key){
+  clearTimeout(timer)
+  put('status',key?t(key):'')
+  timer=setTimeout(()=>put('status',''),3500)
+}
+function error(id,key){
+  $(id).dataset.key=key||''
+  show(id,!!key)
+  put(id,key?(errors[lang][key]||t(key)):'')
+}
+function localize(){
+  document.documentElement.lang=lang
+  document.title='LXProseOusel · '+t('subtitle')
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t)
+  for(const e of document.querySelectorAll('[data-label]')){
+    e.setAttribute('aria-label',t(e.dataset.label))
+    e.title=t(e.dataset.label)
+  }
+  for(const e of document.querySelectorAll('.alert'))if(e.dataset.key)error(e.id,e.dataset.key)
+  $('en').setAttribute('aria-pressed',lang==='en')
+  $('zh').setAttribute('aria-pressed',lang==='zh-CN')
+}
+
+const sampleText=`A morning in the reed beds
+
+At dawn we made our way to the observation deck. The tide was low, and a pair of rails moved quietly through the reeds.
+
+We utilized a pocket recorder to capture the calls. In order to hear the softer notes, we waited for the wind to drop.
+
+Our team will leverage these recordings for the spring field guide. The next survey will commence in April.
+
+观察笔记：我们将对录音进行分类，并标注每只鸟的鸣叫时间。`
+const sampleRules=Prose.normalize([
+  {from:'made our way',to:'walked',wholeWord:true,exceptions:['made our way back']},
+  {from:'utilized',to:'used',wholeWord:true},
+  {from:'In order to',to:'To',caseSensitive:true,wholeWord:true},
+  {from:'leverage',to:'use',wholeWord:true},
+  {from:'commence',to:'begin',wholeWord:true},
+  {from:'进行分类',to:'分类'}
+])
+let text=sampleText,rules=sampleRules,filename='',example=true,exampleRules=true
+let marks=Prose.analyze({text,rules}).matches,decisions=[],historyStack=[],active=0,preview=false
+let dirty=false,glossDirty=false,editIndex=-1
+const approved=()=>marks.filter((m,i)=>decisions[i]==='accepted').map(m=>m.id)
+const revised=()=>Prose.apply(text,marks,approved()).text
+const state=i=>decisions[i]||'pending'
+const valid=i=>i>=0 && i<marks.length
+function resetReview(newMarks){
+  marks=newMarks
+  decisions=[]
+  historyStack=[]
+  active=marks.length?0:-1
+  preview=false
+  $('scroll').scrollTop=0
+  $('list').scrollTop=0
+  render()
+  reveal('scroll','[aria-current=true]')
+}
+function choice(m){
+  const e=element('span',undefined,'choice')
+  e.append(element('span',m.from),icon('arrow'),element('span',m.to))
+  e.title=m.from+' → '+m.to
+  return e
+}
+function markButton(m,i){
+  const btn=element('button',state(i)==='accepted'?m.to:m.from,'hit '+state(i))
+  btn.setAttribute('aria-current',active===i)
+  btn.title=m.from+' → '+m.to
+  btn.setAttribute('aria-label',btn.title+' · '+t(state(i))+' · '+t('line',m))
+  btn.onclick=()=>select(i,true)
+  return btn
+}
+function drawPaper(){
+  const paper=$('paper')
+  paper.replaceChildren()
+  paper.classList.toggle('cleanSample',example && preview)
+  if(preview){
+    paper.textContent=revised()
+    return
+  }
+  // Build safe text nodes. For long, line-dense drafts skip costly gutters.
+  const numbered=text.split(/\r\n|\n|\r/,2002).length<=2000
+  const lines=numbered?text.split(/\r\n|\n|\r/):[text]
+  let index=0,offset=0
+  const fragment=document.createDocumentFragment()
+  for(const [n,line] of lines.entries()){
+    const node=element('div',undefined,'line'+(!line?' blank':''))
+    if(numbered)node.dataset.line=n+1
+    let start=offset
+    while(index<marks.length && marks[index].start<offset+line.length){
+      const m=marks[index]
+      node.append(text.slice(start,m.start),markButton(m,index))
+      start=m.end
+      index++
+    }
+    node.append(text.slice(start,offset+line.length))
+    if(example && !n){
+      node.classList.add('opening')
+      node.insertAdjacentHTML('beforeend',picture)
+    }
+    fragment.append(node)
+    offset+=line.length
+    offset+=text.startsWith('\r\n',offset)?2:1
+  }
+  paper.append(fragment)
+}
+function drawList(){
+  const fragment=document.createDocumentFragment()
+  for(const [i,m] of marks.entries()){
+    const btn=element('button')
+    btn.setAttribute('aria-current',i===active)
+    btn.setAttribute('aria-label',t('line',m)+' · '+m.from+' → '+m.to+' · '+t(state(i)))
+    btn.append(icon(({accepted:'check',skipped:'skip'})[state(i)]||'pending'),choice(m),element('span',t('short',m),'loc'))
+    btn.onclick=()=>select(i,true)
+    fragment.append(btn)
+  }
+  $('list').replaceChildren(fragment)
+}
+function drawReview(){
+  const total=marks.length, n=decisions.filter(Boolean).length
+  put('total',total)
+  put('progress',t('done',{n,total}))
+  const bar=element('span')
+  bar.style.width=(total?100*n/total:0)+'%'
+  $('meter').replaceChildren(bar)
+  show('selection',valid(active))
+  show('clear',!total)
+  show('complete',total && !valid(active))
+  if(valid(active)){
+    const m=marks[active]
+    put('position',t('line',m)+' · '+t(state(active)))
+    put('before',m.from)
+    put('after',m.to)
+    $('prev').disabled=$('next').disabled=total===1
+  }else put('summary',t('results',{a:approved().length,s:n-approved().length}))
+  $('undo').disabled=!historyStack.length
+}
+function render(){
+  const pos=$('scroll').scrollTop, listPos=$('list').scrollTop
+  put('source',example?t('sampleName'):filename||t('untitled'))
+  put('size',t('characters',{n:[...(preview?revised():text)].length}))
+  put('ruleCount',rules.length)
+  put('dictLabel',t(exampleRules?'sampleGloss':'ownGloss')+' · '+rules.length)
+  $('review').setAttribute('aria-pressed',!preview)
+  $('preview').setAttribute('aria-pressed',preview)
+  show('copy',preview)
+  show('edit',!preview)
+  show('legend',!preview)
+  show('see',!preview)
+  drawPaper()
+  drawReview()
+  drawList()
+  $('scroll').scrollTop=pos
+  $('list').scrollTop=listPos
+}
+function reveal(parent,selector){
+  const container=$(parent), e=container.querySelector(selector)
+  if(!e)return
+  const box=container.getBoundingClientRect(), rect=e.getBoundingClientRect()
+  if(rect.top<box.top+5 || rect.bottom>box.bottom-5)
+    container.scrollTop+=rect.top-box.top-box.height/2+rect.height/2
+}
+function select(i,focus=false){
+  active=i
+  preview=false
+  render()
+  reveal('scroll','[aria-current=true]')
+  reveal('list','[aria-current=true]')
+  if(focus && valid(i))$('accept').focus()
+  if(!valid(i) && marks.length)$('see').focus()
+}
+function decide(value){
+  if(!valid(active))return
+  historyStack.push({index:active,was:decisions[active]})
+  decisions[active]=value
+  dirty=true
+  let next=marks.findIndex((_,i)=>i>active && !decisions[i])
+  if(next<0)next=marks.findIndex((_,i)=>!decisions[i])
+  select(next,true)
+}
+bind('accept',()=>decide('accepted'))
+bind('skip',()=>decide('skipped'))
+bind('undo',()=>{
+  const last=historyStack.pop()
+  if(!last)return
+  decisions[last.index]=last.was
+  dirty=true
+  select(last.index,true)
+})
+bind('prev',()=>select((active+marks.length-1)%marks.length))
+bind('next',()=>select((active+1)%marks.length))
+bind('review',()=>select(active))
+function view(){preview=true;render();$('scroll').scrollTop=0}
+bind('preview',view)
+bind('see',view)
+function changeLanguage(next,remember=true){
+  lang=next
+  tell()
+  localize()
+  render()
+  if($('drawer').open)drawRules()
+  if(remember)try{localStorage.setItem(langKey,lang)}catch{tell('inSession')}
+}
+bind('en',()=>changeLanguage('en'))
+bind('zh',()=>changeLanguage('zh-CN'))
+window.addEventListener('storage',e=>{if(e.key===langKey)changeLanguage(e.newValue==='zh-CN'?'zh-CN':'en',false)})
+const languages=document.querySelector('.languages')
+const home=languages.parentNode
+function openDialog(id){
+  const modal=$(id)
+  modal.prepend(languages)
+  modal.onclose=()=>home.append(languages)
+  modal.showModal()
+}
+bind('help',()=>openDialog('guide'))
+for(const button of document.querySelectorAll('[data-close]'))button.onclick=()=>{
+  const dialog=button.closest('dialog')
+  if(dialog.dispatchEvent(new Event('cancel',{cancelable:true})))dialog.close()
+}
+
+function download(data,name,type){
+  const a=element('a')
+  a.href=URL.createObjectURL(new Blob([data],{type}))
+  a.download=name
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+bind('export',()=>{
+  download(revised(),/\.md$/i.test(filename)?'revised.md':'revised.txt','text/plain;charset=utf-8')
+  tell('exported')
+})
+bind('copy',async()=>{
+  try{await navigator.clipboard.writeText(revised());tell('copied')}
+  catch{
+    const range=document.createRange()
+    range.selectNodeContents($('paper'))
+    const selection=window.getSelection()
+    selection.removeAllRanges()
+    selection.addRange(range)
+    tell('manual')
+  }
+})
+
+function replaceDraft(input,name){
+  if(!input.trim())throw Error('empty')
+  const checked=Prose.analyze({text:input,rules}).matches
+  if(dirty && !confirm(t('replace')))return false
+  text=input
+  filename=name
+  example=false
+  dirty=true
+  error('error')
+  resetReview(checked)
+  return true
+}
+function draftEditor(editing){
+  const original=editing?text:''
+  $('draftText').value=original
+  const initial=$('draftText').value
+  error('draftError')
+  $('editor').oncancel=e=>{
+    if($('draftText').value!==initial && !confirm(t('cancelDraft')))e.preventDefault()
+  }
+  bind('analyze',()=>{
+    const input=$('draftText').value
+    if(editing && initial===input)return $('editor').close()
+    try{
+      if(replaceDraft(input,editing?filename:''))$('editor').close()
+    }catch(e){error('draftError',e.message)}
+  })
+  openDialog('editor')
+}
+bind('new',()=>draftEditor(false))
+bind('edit',()=>draftEditor(true))
+bind('sample',()=>{
+  if((dirty||glossDirty) && !confirm(t('restore')))return
+  text=sampleText
+  rules=sampleRules
+  example=exampleRules=true
+  filename=''
+  dirty=glossDirty=false
+  error('error')
+  resetReview(Prose.analyze({text,rules}).matches)
+})
+async function readFile(field,handler,errorId){
+  const file=$(field).files[0]
+  if(!file)return
+  $(field).value=''
+  error(errorId)
+  const target=errorId==='error'?null:$('drawer')
+  const oldFocus=document.activeElement
+  try{
+    if(file.size>2097152)throw Error('size')
+    if(target)target.inert=true
+    else document.querySelector('main').inert=document.querySelector('header').inert=true
+    tell('working')
+    const content=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+    handler(content,file.name)
+  }catch(e){error(errorId,Object.hasOwn(errors[lang],e.message)||e.message==='empty'?e.message:'invalid')}
+  finally{
+    if(target)target.inert=false
+    else document.querySelector('main').inert=document.querySelector('header').inert=false
+    oldFocus.focus({preventScroll:true})
+    tell()
+  }
+}
+bind('open',()=>$('draftFile').click())
+$('draftFile').onchange=()=>readFile('draftFile',replaceDraft,'error')
+function formRule(){
+  return {from:$('from').value,to:$('to').value,caseSensitive:$('caseSensitive').checked,
+    wholeWord:$('wholeWord').checked,exceptions:$('exceptions').value.split('\n').filter(Boolean)}
+}
+let baseline=''
+const unsaved=()=>JSON.stringify(formRule())!==baseline
+function canLeave(){return !unsaved()||confirm(t('discard'))}
+function drawRules(){
+  put('ruleHeading',t(exampleRules?'sampleGloss':'ownGloss')+' · '+rules.length)
+  const fragment=document.createDocumentFragment()
+  for(const [i,r] of rules.entries()){
+    const btn=element('button')
+    btn.setAttribute('aria-pressed',editIndex===i)
+    btn.append(choice(r),icon('edit'))
+    btn.onclick=()=>{if(i!==editIndex && canLeave())loadRule(i)}
+    fragment.append(btn)
+  }
+  $('rulesList').replaceChildren(fragment)
+  reveal('rulesList','[aria-pressed=true]')
+}
+function loadRule(i){
+  const rule=rules[i]
+  editIndex=rule?i:-1
+  $('from').value=rule?.from||''
+  $('to').value=rule?.to||''
+  $('wholeWord').checked=!!rule?.wholeWord
+  $('caseSensitive').checked=!!rule?.caseSensitive
+  $('exceptions').value=rule?.exceptions.join('\n')||''
+  baseline=JSON.stringify(formRule())
+  show('delete',!!rule)
+  error('ruleError')
+  drawRules()
+}
+function glossary(){
+  openDialog('drawer')
+  loadRule(0)
+}
+for(const id of ['glossary','dictionary','manage'])bind(id,glossary)
+$('drawer').oncancel=e=>{if(!canLeave())e.preventDefault()}
+bind('addRule',()=>{if(canLeave()){loadRule(-1);$('from').focus()}})
+function updateRules(next,index,confirmation){
+  const normalized=Prose.normalize(next)
+  const checked=Prose.analyze({text,rules:normalized}).matches
+  if(confirmation && !confirm(t(confirmation)))return
+  rules=normalized
+  exampleRules=false
+  glossDirty=true
+  resetReview(checked)
+  loadRule(index)
+}
+bind('saveRule',()=>{
+  const next=rules.slice()
+  const i=editIndex<0?rules.length:editIndex
+  next[i]=formRule()
+  try{
+    updateRules(next,i,historyStack.length?'renew':null)
+    if(!unsaved())put('ruleHeading',t('saved')+' · '+rules.length)
+  }catch(e){error('ruleError',e.message)}
+})
+bind('delete',()=>updateRules(rules.filter((_,i)=>i!==editIndex),0,'remove'))
+bind('reset',()=>updateRules([],0,'wipe'))
+bind('importRules',()=>$('rulesFile').click())
+$('rulesFile').onchange=()=>readFile('rulesFile',content=>{
+  const next=JSON.parse(content)
+  updateRules(next,0,(glossDirty || historyStack.length || unsaved())?'wipe':null)
+},'ruleError')
+bind('exportRules',()=>{
+  if(unsaved()){error('ruleError','saveFirst');return}
+  download(JSON.stringify(rules,null,2)+'\n','glossary.json','application/json')
+})
+localize()
+render()
+</script>
+</body>
+</html>

@@ -1,0 +1,1038 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-57tN7Pzqd1SJICgOLhb9BBWazrZChtvlq8vEvoG1uG4='; script-src 'sha256-mIadlVatuCJJze4oV5qDSPtGi5NEktbHFPEm3DPteFg='">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="referrer" content="no-referrer">
+<title>LXRemindAlder</title>
+<style>*{box-sizing:border-box}
+:root{
+  --ink:#34251b; --dim:#705f50; --accent:#923c18; --line:#e3d9c9;
+  --paper:#fffcf6; --warm:#faead4; --green:#346051;
+  font:16px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;
+  color:var(--ink);background:#faf7ef;caret-color:var(--accent);scrollbar-color:#b29778 transparent
+}
+[hidden]{display:none!important}
+::selection{background:#ffd697;color:#352112}
+body,h1,h2,p{margin:0}
+body{padding-bottom:3rem;container-type:inline-size}
+.sprite{position:absolute}
+button,input,textarea,a{font:inherit;color:inherit}
+button,a{touch-action:manipulation}
+button,.open{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;
+  background:none;border:1px solid transparent;border-radius:8px;min-height:36px;
+  padding:6px 10px;font-size:.875rem;font-weight:600;line-height:1.35;text-decoration:none;
+}
+button:hover,.open span{min-width:0}
+.open:hover{background:#f5e7d3;color:#733215}
+button:disabled{cursor:default;color:#756c60;background:none;opacity:.75}
+button:active:not(:disabled),.open:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #006862;outline-offset:3px}
+.glyph{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1192px;width:calc(100% - 80px);margin-inline:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,.brand,.tools,.languages,.line,.actions,.stamp,.scopes,.dialogTools,.privacy{display:flex;align-items:center}
+.bar{min-height:78px;gap:16px;padding:12px 0;flex-wrap:wrap}
+.brand{font-size:1.31rem;letter-spacing:-.035em;font-weight:700;gap:11px}
+.brand svg{width:40px;height:40px}
+#mode{font-size:.82rem;color:var(--green);font-weight:600;border-left:1px solid var(--line);padding:3px 0 3px 17px}
+#mode:before{display:inline-block;content:"";width:7px;height:7px;border-radius:50%;background:#527c55;margin:0 7px 1px 0}
+.tools{margin-left:auto;gap:20px}
+.languages{background:#f3ede2;border-radius:10px;padding:3px;gap:3px}
+.languages button{font-size:.84rem;min-height:32px;padding:5px 12px;color:#655547}
+.languages [aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 4px #58260821}
+.scene{isolation:isolate;position:relative;background:#fff0cf;margin:26px 0 30px;border-radius:16px;overflow:hidden}
+.vista{position:absolute;height:100%;right:0;top:0;width:auto;z-index:-1}
+.intro{padding:26px 34px 28px;width:fit-content;max-width:64%}
+.stamp{gap:9px;color:#794216;font-size:.92rem;font-weight:600}
+h1{font:normal 3.2rem/1.15 Georgia,"Songti SC","SimSun",serif;letter-spacing:-.03em;margin:8px 0;color:#44250e}
+#due{font-variant-numeric:tabular-nums;color:#923813}
+#summary{color:#69431e;font-size:.96rem}
+.workspace{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(375px,1fr);gap:clamp(26px,4vw,64px);align-items:start}
+.list{padding:10px 0 0 3px;min-width:0}
+.line{justify-content:space-between;gap:8px;flex-wrap:wrap}
+h2{font-size:1.35rem;line-height:1.25;letter-spacing:-.025em;font-weight:650}
+.actions{gap:6px;flex-wrap:wrap}
+.actions button,#choose,#cancelEdit,#single,.dialogTools button:not(.primary){border-color:#d7c7b1;background:var(--paper);color:#654932}
+.actions button:not(:disabled):hover,#choose:hover,#cancelEdit:hover,#single:hover,.dialogTools #cancel:hover{background:#fae7ce;border-color:#c5a277}
+.actions button:disabled{border-color:var(--line);color:#6e6055;opacity:1;background:transparent}
+#sample[aria-pressed=true]{color:#813713;border-color:#c79569;background:#fbe6cb}
+.scopes{gap:24px;border-bottom:1px solid #d9cdbb;margin-top:15px}
+.scopes button{position:relative;border-radius:0;padding:11px 3px 14px;color:var(--dim);font-size:.98rem}
+.scopes button[aria-pressed=true]{color:var(--accent)}
+.scopes button[aria-pressed=true]:after{position:absolute;content:"";bottom:-2px;left:0;right:0;height:3px;background:var(--accent);border-radius:3px}
+.scopes b{font-size:.8rem;padding:2px 7px;border-radius:7px;background:#ede7db;color:#6a594b;font-variant-numeric:tabular-nums}
+.scopes [aria-pressed=true] b{background:#f8dfbf;color:#83340e}
+#demo,#warning{border-left:3px solid #b57633;padding:9px 12px;color:#754215;background:#faebd0;font-size:.875rem;margin-top:16px}
+#warning{margin:0 0 18px;color:#7d301a}
+.entry{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:14px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.entry time{min-width:0;font-size:1.16rem;font-weight:600;line-height:1.3}
+.entry time small{display:block;margin:5px 0 0;font-size:.8rem;font-weight:500}
+.entry.due time,.entry.due time small{color:var(--accent)}
+.entry.due time small{display:flex;align-items:center;gap:6px}
+.entry.due time small:before{content:"";width:6px;height:6px;background:#c95a16;border-radius:50%}
+.details{min-width:0}
+.open{color:var(--ink);gap:6px;padding:0;min-height:28px;font-size:1.02rem;max-width:100%;justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+.open span{min-width:0}
+.open:hover{background:transparent;text-decoration:underline;text-underline-offset:4px}
+.open .glyph{color:var(--accent);width:15px}
+.address{display:block;color:var(--dim);font-size:.86rem;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr}
+.rowtools{display:flex;align-items:center;gap:2px}
+.rowtools button{width:34px;min-height:36px;padding:0;color:#655243;position:relative}
+.rowtools [data-action=done],.rowtools [data-action=restore]{color:var(--green);background:#e7eee2}
+.rowtools [data-action=done]:hover,.rowtools [data-action=restore]:hover{background:#d2e6ce}
+.rowtools [data-action=remove]:hover{color:#922911;background:#f8e3d9}
+.rowtools button:is(:hover,:focus-visible):after{content:attr(aria-label);position:absolute;bottom:calc(100% + 6px);right:0;background:#352619;color:white;padding:6px 10px;border-radius:6px;white-space:nowrap;font-size:.8rem;z-index:2}
+.empty{text-align:center;padding:47px 20px 30px;color:var(--dim);max-width:410px;margin:auto}
+.empty strong{font-size:1.18rem;display:block;color:var(--ink);margin:14px 0 5px}
+.empty p{font-size:.93rem}
+.empty svg{width:124px}
+.editor{border:1px solid #dfd3c0;border-radius:16px;background:var(--paper);padding:24px 26px 17px;min-width:0}
+.editor h2{font-size:1.25rem}
+.editor .line{min-height:34px}
+#choose,#cancelEdit,#single{font-size:.81rem;min-height:32px}
+label{display:block;margin:14px 0 6px;font-size:.88rem;font-weight:600}
+textarea,input:not([type=checkbox]){font:inherit;min-width:0;width:100%;padding:9px 11px;border:1px solid #b9a58d;border-radius:8px;background:#fffefd;display:block;font-size:.94rem;line-height:1.4}
+textarea{resize:vertical;min-height:56px;overflow-wrap:anywhere}
+::placeholder{color:#746554;opacity:1}
+.schedule{display:grid;grid-template-columns:1.2fr 1fr;gap:12px}
+.schedule input{min-height:43px;font-variant-numeric:tabular-nums}
+.schedule div{min-width:0}
+.shortcuts{display:flex;gap:7px;margin-top:12px;flex-wrap:wrap}
+.shortcuts button{font-size:.81rem;min-height:33px;padding:6px 9px;background:#f4eddf;color:#62482f;flex:1 0 auto}
+.shortcuts button:hover,.shortcuts [aria-pressed=true]{background:#fae4c2;color:#78300d;border-color:#b27842}
+.privacy,small{font-size:.82rem;color:#695849}
+.privacy{gap:9px;margin:17px 0 15px;align-items:flex-start}
+.privacy.sensitive{color:#853414;font-weight:600}
+.privacy .glyph{width:16px;margin-top:1px}
+.primary{background:#963e19;color:#fff;padding:11px 18px;min-height:43px;font-size:.97rem;border-radius:9px}
+.primary:hover{background:#763011;color:#fff}
+#save{width:100%;gap:9px;min-height:46px}
+#notice{font-size:.87rem;color:var(--green);margin-top:9px;font-weight:600}
+#notice:empty{margin-top:4px}
+#notice.error{color:#98290d}
+#multiple{margin-top:12px}
+#choices{max-height:239px;overflow:auto;margin:9px 0;border-block:1px solid var(--line)}
+#choices label{margin:0;display:flex;gap:9px;align-items:flex-start;padding:8px 8px;cursor:pointer;overflow-wrap:anywhere}
+#choices label:has(input:checked){background:#fbecd3}
+#choices label + label{border-top:1px solid var(--line)}
+#choices input{width:17px;height:17px;accent-color:var(--accent);flex-shrink:0}
+#choices small{display:block;font-weight:400;margin-top:3px;word-break:break-all}
+dialog{width:min(520px,92vw);border-radius:15px;padding:28px;border:none;color:var(--ink);background:var(--paper)}
+dialog::backdrop{background:#301d1059}
+#explain{margin:18px 0;overflow-wrap:anywhere}
+#explain p{display:flex;gap:12px;margin:14px 0;align-items:flex-start}
+#explain .glyph{color:var(--accent);width:26px;height:26px}
+.dialogTools{gap:9px;justify-content:flex-end}
+@container (max-width:1140px){
+ .wrap{width:calc(100% - 48px)}
+ .vista{right:-60px}
+ .intro{background:linear-gradient(90deg,#fff0cf 65%,transparent);padding-right:84px}
+ .workspace{gap:24px}
+ .entry{grid-template-columns:88px minmax(0,1fr);gap:7px 12px;padding:13px 0}
+ .rowtools{grid-column:2;gap:9px}
+ .editor{padding:20px}
+}
+@container (max-width:920px){
+ .workspace{grid-template-columns:minmax(0,1fr)}
+ .editor{grid-row:1}
+ .vista{right:-115px}
+ .intro{max-width:95%}
+ .tools{gap:6px}
+ #mode{font-size:.78rem}
+}
+@container (max-width:690px){
+ .wrap{width:calc(100% - 36px)}
+ .tools{margin:0;flex-wrap:wrap}
+ .intro{padding:17px 20px 72px;background:linear-gradient(#fff0cf 58%,transparent 97%);max-width:100%;width:100%}
+ .vista{width:100%;top:auto;bottom:0;height:auto;right:0}
+ h1{font-size:2.3rem}
+ .stamp,#summary{font-size:.85rem}
+ .scene{margin:18px 0}
+ .bar{gap:8px}
+ .editor{padding:16px}
+ .scopes{gap:14px}
+ .scopes button{font-size:.88rem}
+ .languages button{padding-inline:7px}
+ #guide{padding-inline:5px}
+}
+@container (max-width:420px){.schedule{grid-template-columns:1fr}.scopes{gap:7px}.rowtools button:is(:hover,:focus-visible):after{right:-12px}}
+</style>
+</head>
+<body hidden>
+<svg width="0" height="0" class="sprite" aria-hidden="true"><symbol id="i-bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0114 0v4l2 3H3l2-3ZM10 20q2 2 4 0"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0M12 7v5l3 2"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16m-12 4h1m3 0h1m3 0h1m-9 3h1m3 0h1"/></symbol>
+<symbol id="i-tabs" viewBox="0 0 24 24"><path d="M3 6h14v13H3ZM7 3h14v12M3 10h14"/></symbol>
+<symbol id="i-sample" viewBox="0 0 24 24"><path d="M10 4h4m-3 0v6L4 20h16l-7-10V4M8 15h8"/></symbol>
+<symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><path d="M5 10h14v11H5ZM8 10V7a4 4 0 018 0v3M12 14v3"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 16L16 4l4 4L8 20H4ZM14 6l4 4"/></symbol>
+<symbol id="i-done" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-remove" viewBox="0 0 24 24"><path d="M3 6h18m-12 0V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+<symbol id="i-restore" viewBox="0 0 24 24"><path d="M5 4v6h6m-6 0a8 8 0 118 10"/></symbol>
+<symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"/></symbol>
+<symbol id="i-postpone" viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-16 0 8 8 0 0116 0M12 8v8M8 12h8M4 3L2 5m18-2 2 2"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M9 15l6-6m-4-2 3-3a5 5 0 017 7l-3 3m-5 3-3 3a5 5 0 01-7-7l3-3"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M5 5h14v14H5ZM5 9h14"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0M9 9q0-3 3-3t3 3q0 2-2 3t-1 2m0 3h.01"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M4 6h6l2 2h9v12H3V6ZM9 13l3 3 3-3"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol></svg>
+<header><div class="wrap bar">
+  <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect x="3" y="3" width="122" height="122" rx="28" fill="#87391e"/>
+<rect x="17" y="25" width="94" height="86" rx="14" fill="#fff3d8"/>
+<path d="M17 46V36q0-11 13-11h68q13 0 13 11v10Z" fill="#ffa735"/>
+<path d="M41 18v15m46-15v15" stroke="#fff6dc" stroke-width="10" stroke-linecap="round"/>
+<circle cx="65" cy="77" r="21" fill="#ee8426"/>
+<path d="M17 84Q39 68 66 86T111 76v22q0 13-13 13H30q-13 0-13-13Z" fill="#cc5922"/>
+<path d="M17 99Q49 102 73 86T111 77v21q0 13-13 13H30q-11 0-13-12" fill="#843817"/>
+</svg>LXRemindAlder</div>
+  <span id="mode"></span>
+  <div class="tools">
+    <button type="button" id="guide"><svg class="glyph" aria-hidden="true"><use href="#i-help"/></svg><span data-t="guide"></span></button>
+    <div class="languages"><button lang="en" id="en">English</button><button lang="zh-CN" id="zh">简体中文</button></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="scene">
+    <svg class="vista" viewBox="0 0 1000 200" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<defs>
+  <linearGradient id="sunlit" x2="0" y2="1"><stop stop-color="#ffd48c"/><stop offset=".68" stop-color="#ffeaad"/><stop offset="1" stop-color="#f0a750"/></linearGradient>
+  <linearGradient id="mist"><stop stop-color="#fff0cf"/><stop offset="0.22" stop-color="#fff0cf" stop-opacity=".93"/><stop offset=".58" stop-color="#ffeec7" stop-opacity="0"/></linearGradient>
+  <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#ffefad"/><stop offset="1" stop-color="#e69441"/></linearGradient>
+  <path id="fir" d="M0 0l-3 10 2-1-6 11 3-1-6 10 4-1-7 13 4-1-7 13 6-2-8 14 16-4v10h4V60l15 4-7-13 6 1-9-13 5 1-7-13 4 1-6-10 4 1-5-10 2 1Z"/>
+  <g id="ridge"><use href="#fir" transform="translate(0 -8) scale(0.16)"/><use href="#fir" transform="translate(4 -21) scale(0.36)"/><use href="#fir" transform="translate(8 -17) scale(0.30)"/><use href="#fir" transform="translate(12 -13) scale(0.24)"/><use href="#fir" transform="translate(16 -9) scale(0.18)"/><use href="#fir" transform="translate(20 -22) scale(0.38)"/><use href="#fir" transform="translate(24 -18) scale(0.31)"/><use href="#fir" transform="translate(28 -14) scale(0.25)"/><use href="#fir" transform="translate(32 -10) scale(0.19)"/><use href="#fir" transform="translate(36 -23) scale(0.39)"/><use href="#fir" transform="translate(40 -19) scale(0.33)"/><use href="#fir" transform="translate(44 -15) scale(0.27)"/><use href="#fir" transform="translate(48 -11) scale(0.21)"/><use href="#fir" transform="translate(52 -24) scale(0.41)"/><use href="#fir" transform="translate(56 -20) scale(0.34)"/><use href="#fir" transform="translate(60 -16) scale(0.28)"/><use href="#fir" transform="translate(64 -12) scale(0.22)"/><use href="#fir" transform="translate(68 -8) scale(0.16)"/><use href="#fir" transform="translate(72 -21) scale(0.36)"/><use href="#fir" transform="translate(76 -17) scale(0.30)"/><use href="#fir" transform="translate(80 -13) scale(0.24)"/><use href="#fir" transform="translate(84 -9) scale(0.18)"/><use href="#fir" transform="translate(88 -22) scale(0.38)"/><use href="#fir" transform="translate(92 -18) scale(0.31)"/><use href="#fir" transform="translate(96 -14) scale(0.25)"/><use href="#fir" transform="translate(100 -10) scale(0.19)"/><use href="#fir" transform="translate(104 -23) scale(0.39)"/><use href="#fir" transform="translate(108 -19) scale(0.33)"/><use href="#fir" transform="translate(112 -15) scale(0.27)"/><use href="#fir" transform="translate(116 -11) scale(0.21)"/><use href="#fir" transform="translate(120 -24) scale(0.41)"/><use href="#fir" transform="translate(124 -20) scale(0.34)"/><use href="#fir" transform="translate(128 -16) scale(0.28)"/><use href="#fir" transform="translate(132 -12) scale(0.22)"/><use href="#fir" transform="translate(136 -8) scale(0.16)"/><use href="#fir" transform="translate(140 -21) scale(0.36)"/><use href="#fir" transform="translate(144 -17) scale(0.30)"/><use href="#fir" transform="translate(148 -13) scale(0.24)"/><use href="#fir" transform="translate(152 -9) scale(0.18)"/><use href="#fir" transform="translate(156 -22) scale(0.38)"/><use href="#fir" transform="translate(160 -18) scale(0.31)"/><use href="#fir" transform="translate(164 -14) scale(0.25)"/><use href="#fir" transform="translate(168 -10) scale(0.19)"/><use href="#fir" transform="translate(172 -23) scale(0.39)"/><use href="#fir" transform="translate(176 -19) scale(0.33)"/><use href="#fir" transform="translate(180 -15) scale(0.27)"/><use href="#fir" transform="translate(184 -11) scale(0.21)"/><use href="#fir" transform="translate(188 -24) scale(0.41)"/><use href="#fir" transform="translate(192 -20) scale(0.34)"/><use href="#fir" transform="translate(196 -16) scale(0.28)"/><use href="#fir" transform="translate(200 -12) scale(0.22)"/><use href="#fir" transform="translate(204 -8) scale(0.16)"/><use href="#fir" transform="translate(208 -21) scale(0.36)"/><use href="#fir" transform="translate(212 -17) scale(0.30)"/><use href="#fir" transform="translate(216 -13) scale(0.24)"/><use href="#fir" transform="translate(220 -9) scale(0.18)"/><use href="#fir" transform="translate(224 -22) scale(0.38)"/><use href="#fir" transform="translate(228 -18) scale(0.31)"/><use href="#fir" transform="translate(232 -14) scale(0.25)"/><use href="#fir" transform="translate(236 -10) scale(0.19)"/><use href="#fir" transform="translate(240 -23) scale(0.39)"/><use href="#fir" transform="translate(244 -19) scale(0.33)"/><use href="#fir" transform="translate(248 -15) scale(0.27)"/><use href="#fir" transform="translate(252 -11) scale(0.21)"/><use href="#fir" transform="translate(256 -24) scale(0.41)"/><use href="#fir" transform="translate(260 -20) scale(0.34)"/><use href="#fir" transform="translate(264 -16) scale(0.28)"/></g>
+</defs>
+<rect width="1000" height="200" fill="url(#sunlit)"/>
+<circle cx="710" cy="99" r="85" fill="#ffe395"/>
+<circle cx="710" cy="99" r="64" fill="#ffecac"/>
+<circle cx="710" cy="99" r="50" fill="#fffae2"/>
+<path d="M311 72h182l-20-4h-35l-17-6h-26l-20 5h-45Zm452-28h172l-19-3h-36l-16-5h-27l-18 5h-45Zm-65 42h-81l13-4h52Z" fill="#fff4cc" opacity=".8"/>
+<path d="M0 97L356 30l78 45 56-13 54 31 37-8 39 14 29-2 44 20 62-16 39-17 45 5 69-32 92 7v95H0" fill="#f4b357"/>
+<path d="M200 75l99-15 87 31 37-5 59 24 35-6 64 7 81 20h94l50-30 48-2 110-51 36 10v97H200" fill="#db8138"/>
+<path d="M257 108q105-52 190-5t160 23l73 16h78l100-30 142-12v70H257" fill="#bb6029"/>
+<path d="M296 137h704v63H296z" fill="url(#lake)"/>
+<path d="M658 137h97l-61 4 52 3-72 3 52 2-44 3 51 2-32 4 42 2-75 2 29 3-15 2 42 1-25 3 56 2-93 1 74 6h-45l55 6h-89l43-5-36-2 20-2-37-2 66-5-41-3 16-4-24-2 52-4-39-3 28-4-23-1 12-3-31-2 24-3Z" fill="#fff4bc"/>
+<path d="M520 149h82m-33 9h45m-69 13h97m73-11h68m-26-9h85m-67 23h94m-259 12h56m-47 7h184" stroke="#fff1bd" stroke-width="1.5" opacity=".8"/>
+<g fill="#9c4725"><use href="#ridge" transform="translate(790 123) rotate(-8) scale(.9 1)"/>
+<path d="M756 137q32-16 116-28t128-41v84l-156-7 15-4Z"/></g>
+<g fill="#a54b21"><use href="#ridge" transform="translate(330 114) rotate(7) scale(.88 .94)"/>
+<path d="M0 61q236-14 395 63l146 13 47 12-76 3 50 2-83 14H0Z"/></g>
+<g fill="none" stroke="#763812" stroke-width="2" stroke-linecap="round"><path d="M547 45q8 0 12 6 3-8 11-10m-45 21q5 0 8 4 2-5 8-7m43 6q4-1 7 3 2-5 7-6"/></g>
+<g fill="#74361e"><use href="#ridge" transform="translate(839 157) rotate(-13) scale(.84 1.9)"/>
+<path d="M792 160l104-23 104-46v109H849l30-13 65-9-107-6 62-5Z"/>
+<use href="#fir" transform="translate(907 73) scale(0.97)"/><use href="#fir" transform="translate(953 19) scale(1.95)"/><use href="#fir" transform="translate(974 37) scale(1.7)"/><use href="#fir" transform="translate(991 1) scale(2.4)"/><use href="#fir" transform="translate(940 48) scale(1.4)"/><use href="#fir" transform="translate(882 100) scale(0.66)"/><use href="#fir" transform="translate(858 119) scale(0.52)"/></g>
+<g fill="#6c351c"><path d="M0 115l350-17 119 43 82 22 60 27 111 10H0z"/>
+<use href="#ridge" transform="translate(380 127) rotate(17) scale(.71 1.2)"/><use href="#fir" transform="translate(440 68) scale(1.5)"/><use href="#fir" transform="translate(467 87) scale(1.2)"/><use href="#fir" transform="translate(499 118) scale(.95)"/></g>
+<rect width="1000" height="200" fill="url(#mist)"/></svg>
+    <div class="intro">
+      <div class="stamp"><svg class="glyph" aria-hidden="true"><use href="#i-calendar"/></svg><time id="day"></time></div>
+      <h1><span id="due">0</span> <span id="dueLabel"></span></h1>
+      <div id="summary"></div>
+    </div>
+  </section>
+  <p id="warning" role="alert" hidden></p>
+  <div class="workspace">
+    <section class="list" aria-labelledby="listHead">
+      <div class="line">
+        <h2 id="listHead" data-t="list"></h2>
+        <div class="actions"><button type="button" id="sample"><svg class="glyph" aria-hidden="true"><use href="#i-sample"/></svg><span data-t="sample"></span></button><button type="button" id="export"><svg class="glyph" aria-hidden="true"><use href="#i-export"/></svg><span data-t="export"></span></button></div>
+      </div>
+      <div class="scopes"><button id="today"><span data-t="today"></span><b></b></button><button id="later"><span data-t="later"></span><b></b></button><button id="done"><span data-t="done"></span><b></b></button></div>
+      <p id="demo" hidden data-t="demo"></p>
+      <div id="rows"></div>
+    </section>
+    <section class="editor" aria-labelledby="editHead">
+      <div class="line">
+        <h2 id="editHead"></h2>
+        <button type="button" id="choose"><svg class="glyph" aria-hidden="true"><use href="#i-tabs"/></svg><span data-t="choose"></span></button>
+        <button id="cancelEdit" data-t="cancel" hidden></button>
+      </div>
+      <form id="form" novalidate>
+        <div id="manual">
+          <label for="url" data-t="url"></label>
+          <textarea id="url" rows="2" autocomplete="off" spellcheck="false" placeholder="https://…" dir="ltr" aria-describedby="privacy"></textarea>
+          <label for="title" data-t="title"></label>
+          <input id="title" type="text" autocomplete="off" maxlength="512" dir="auto">
+        </div>
+        <div id="multiple" hidden>
+          <div class="line"><strong id="selection"></strong><button type="button" id="single" data-t="single"></button></div>
+          <div id="choices"></div>
+          <small data-t="skipped"></small>
+        </div>
+        <div class="schedule">
+          <div><label for="date" data-t="date"></label><input type="date" id="date" max="9999-12-31"></div>
+          <div><label for="time" data-t="time"></label><input type="time" id="time" step="60"></div>
+        </div>
+        <div class="shortcuts">
+          <button type="button" data-quick="15" data-t="fifteen"></button>
+          <button type="button" data-quick="hour" data-t="hour"></button>
+          <button type="button" data-quick="tomorrow" data-t="tomorrow"></button>
+        </div>
+        <div class="privacy"><svg class="glyph" aria-hidden="true"><use href="#i-lock"/></svg><span id="privacy" data-t="privacy"></span></div>
+        <button id="save" class="primary" type="submit"><svg class="glyph" aria-hidden="true"><use href="#i-bell"/></svg><span></span></button>
+        <p id="notice" role="status"></p>
+      </form>
+    </section>
+  </div>
+</main>
+<dialog aria-labelledby="question">
+  <h2 id="question"></h2>
+  <div id="explain"></div>
+  <div class="dialogTools"><button id="cancel" autofocus></button><button id="confirm" class="primary"></button></div>
+</dialog>
+<script>'use strict';
+globalThis.Alder = (() => {
+  const language = value => value === 'zh-CN' ? value : 'en';
+  const controls = /[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/u;
+  function web(value) {
+    if (typeof value !== 'string' || value.length > 4096 || controls.test(value) ||
+        !/^https?:\/\/[^/\s\\]/i.test(value) || /[\s\\]/u.test(value)) return false;
+    try {
+      const u = new URL(value);
+      const host = u.hostname.toLowerCase().replace(/\.$/, '');
+      return Boolean(host && !u.username && !u.password && host !== 'chromewebstore.google.com'
+        && !(host === 'chrome.google.com' && /^\/webstore/i.test(u.pathname))
+        && !(host === 'microsoftedge.microsoft.com' && /^\/addons/i.test(u.pathname)));
+    } catch { return false; }
+  }
+  function capture(tab) {
+    if (!tab || tab.incognito || tab.pendingUrl || !web(tab.url)) return null;
+    const title = tab.title?.trim() || new URL(tab.url).hostname;
+    return title.length > 512 || controls.test(title) ? null : {title, url:tab.url};
+  }
+  const pad = n => String(n).padStart(2,'0');
+  function local(ms) {
+    const d = new Date(ms);
+    return [d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-') +
+      'T'+pad(d.getHours())+':'+pad(d.getMinutes());
+  }
+  function parseLocal(date,time) {
+    const raw = date+'T'+time;
+    const n = Date.parse(raw);
+    return Number.isFinite(n) && n > 0 && raw.length === 16 && local(n) === raw ? n : null;
+  }
+  function quick(key, now = Date.now()) {
+    const d = new Date(now);
+    if (key === 'tomorrow') {
+      d.setDate(d.getDate()+1);
+      return d.setHours(9,0,0,0);
+    }
+    if (key === 'hour') return now + (60-d.getMinutes())*60000 - d.getSeconds()*1000 - d.getMilliseconds();
+    return now + Number(key)*60000;
+  }
+  function create({title,url},due) {
+    return {id:crypto.randomUUID(),title,url,due,done:false};
+  }
+  function validList(list) {
+    return Array.isArray(list) && list.length <= 500 && list.every(r =>
+      r && typeof r.id === 'string' && /^[a-f0-9-]{36}$/.test(r.id) &&
+      typeof r.title === 'string' && r.title.trim() && r.title.length <= 512 && !controls.test(r.title) &&
+      web(r.url) && typeof r.done === 'boolean' && Number.isSafeInteger(r.due) &&
+      r.due > 0 && r.due < 253402300800000) && new Set(list.map(r=>r.id)).size === list.length;
+  }
+  // Compare the edited row inside the write lock. An old view must not erase a newer edit.
+  function change(list, {previous, replace, add}) {
+    const next = list.slice();
+    if (previous) {
+      const i = next.findIndex(r=>r.id === previous.id);
+      if (i < 0 || !['url','title','due','done'].every(k=>next[i][k] === previous[k])) throw Error('changed');
+      if (replace) next[i] = replace;
+      else next.splice(i,1);
+    } else next.push(...add);
+    if (next.length > 500) throw Error('limit');
+    if (!validList(next)) throw Error('invalid');
+    const keys = new Set();
+    for (const row of next) {
+      if (row.done) continue;
+      const key = row.due+' '+new URL(row.url).href;
+      if (keys.has(key)) throw Error('duplicate');
+      keys.add(key);
+    }
+    return next;
+  }
+  function group(list,now = Date.now()) {
+    const day = new Date(now);
+    const boundary = day.setHours(24,0,0,0);
+    const result = {today:[],later:[],done:[],count:0,next:null};
+    for (const r of [...list].sort((a,b)=>a.due-b.due)) {
+      if (r.done) { result.done.unshift(r); continue; }
+      result[r.due < boundary ? 'today' : 'later'].push(r);
+      if (r.due <= now) result.count++;
+      else if (result.next === null) result.next = r.due;
+    }
+    return result;
+  }
+  const stamp = ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const escapeText = text=>text.replace(/[\\;,]/g,'\\$&').replace(/\r\n|[\r\n]/g,'\\n');
+  function fold(line) {
+    const encoder = new TextEncoder();
+    let value = '', size = 0;
+    for (const ch of line) {
+      const bytes = encoder.encode(ch).length;
+      if (size+bytes > 75) { value+='\r\n '; size=1; }
+      value+=ch;
+      size+=bytes;
+    }
+    return value;
+  }
+  function calendar(list, now = Date.now()) {
+    const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LXRemindAlder//Reminders 1.0//EN'];
+    for (const r of list) {
+      if (r.done) continue;
+      const title = escapeText(r.title);
+      lines.push('BEGIN:VEVENT','UID:'+r.id+'@lxremindalder.invalid','DTSTAMP:'+stamp(now),
+        'DTSTART:'+stamp(r.due),'DURATION:PT5M','SUMMARY:'+title,'URL:'+new URL(r.url).href,
+        'DESCRIPTION:'+escapeText(r.url),'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY',
+        'DESCRIPTION:'+title,'END:VALARM','END:VEVENT');
+    }
+    return [...lines,'END:VCALENDAR'].map(fold).join('\r\n')+'\r\n';
+  }
+  return {language,web,capture,local,parseLocal,quick,create,validList,change,group,calendar};
+})();
+if (typeof module !== 'undefined') module.exports = globalThis.Alder;
+
+'use strict';
+globalThis.AlderText = {
+  "en": {
+    "offline": "Offline file",
+    "extension": "Browser extension",
+    "guide": "Extension setup",
+    "help": "How it works",
+    "pageDue": "page due",
+    "pagesDue": "pages due",
+    "emptyDue": "pages due",
+    "offlineHint": "This file checks reminders while it’s open.",
+    "extHint": "The toolbar badge counts pages due. Open each when you’re ready.",
+    "list": "Reading list",
+    "sample": "Try example",
+    "mine": "My list",
+    "export": "Export calendar",
+    "today": "Today",
+    "later": "Later",
+    "done": "Done",
+    "due": "Due",
+    "todayTime": "Today",
+    "demo": "Example list · Fictional links stay closed. Changes last until you leave.",
+    "new": "New reminder",
+    "edit": "Edit reminder",
+    "choose": "Choose tabs",
+    "cancel": "Cancel",
+    "url": "Page URL",
+    "title": "Page title",
+    "titleHint": "Optional · defaults to the site name",
+    "single": "Single page",
+    "skipped": "Private, restricted and loading pages are skipped.",
+    "date": "Date",
+    "time": "Local time",
+    "fifteen": "In 15 min",
+    "hour": "Next hour",
+    "tomorrow": "Tomorrow 09:00",
+    "privacy": "Saved locally with the full URL. Remove any private details first.",
+    "sensitive": "A URL contains a query or fragment. Check for private values before saving the full link.",
+    "batchPrivacy": "Check selected URLs for private details before saving.",
+    "save": "Set reminder",
+    "saveMany": "Set reminders · {n}",
+    "update": "Save changes",
+    "busy": "Saving…",
+    "saved": "Reminder saved.",
+    "batchSaved": "Saved {n} reminders.",
+    "selected": "Selected · {n}",
+    "restricted": "This page is restricted or unavailable. Choose a normal web page or paste a public URL.",
+    "noTabs": "No eligible tabs in this window. Paste a web address instead.",
+    "none": "Choose at least one page.",
+    "invalid": "Use a complete HTTP or HTTPS address without login credentials. Check for spaces, restricted URLs or invalid titles.",
+    "future": "Choose a valid time in the future.",
+    "limit": "The list holds 500 pages. Remove an old entry first.",
+    "duplicate": "That page already has a reminder at this time. Change the time or deselect the duplicate.",
+    "changed": "This item changed elsewhere. Cancel editing and open it again.",
+    "memory": "Storage unavailable. Changes stay in this page only. Export before leaving. Background alerts will not reflect these changes.",
+    "postpone": "Snooze 1 hour",
+    "mark": "Mark done",
+    "restore": "Restore",
+    "remove": "Delete",
+    "removed": "Reminder deleted.",
+    "completed": "Moved to Done.",
+    "restored": "Restored to the reading list.",
+    "postponed": "Moved one hour later.",
+    "confirmDelete": "Delete this reminder?",
+    "exportQ": "Export pending reminders?",
+    "exportInfo": "The .ics file includes titles, full URLs and times for {n} unfinished pages. Import it in a calendar you trust. Alerts depend on your calendar settings.",
+    "download": "Download .ics",
+    "exported": "Calendar file prepared.",
+    "empty": "No reminders for today",
+    "emptyLater": "Nothing scheduled for later",
+    "emptyDone": "No finished pages yet",
+    "emptyTip": "Paste a page URL and pick a time, or explore the example list.",
+    "emptyTipExt": "Check the page in the editor, or choose several tabs to revisit together.",
+    "laterTip": "Pages scheduled after today will appear here.",
+    "doneTip": "Mark a page done to move it here. You can restore it later.",
+    "close": "Close",
+    "step1": "Extract LXRemindAlder-Extension.zip to a folder you will keep.",
+    "step2": "Open chrome://extensions or edge://extensions and enable Developer mode.",
+    "step3": "Choose Load unpacked and select the folder containing manifest.json. Pin the extension.",
+    "step4": "Click the toolbar icon on a web page. The extension and this file keep separate lists.",
+    "usage1": "Click the toolbar icon on an ordinary page. Check its URL or choose tabs from this window. Only confirmed entries are stored.",
+    "usage2": "Set a local time. The badge counts overdue pages, including earlier days. Sleep can delay updates. Reopening the browser catches up.",
+    "usage3": "Click a title to revisit one page. Mark it done separately, snooze for an hour or edit the time. No automatic visits or notifications.",
+    "usage4": "A ! badge means the schedule could not be refreshed. Check local storage and reopen the extension.",
+    "discard": "Replace this draft?",
+    "discardText": "Your unsaved fields will be replaced. Saved reminders will stay on the list.",
+    "proceed": "Replace draft",
+    "sampleHint": "Example only · These reminders stay out of your personal list.",
+    "exampleOpen": "Example addresses are fictional. Add a real address to your own list to revisit it.",
+    "noMore": "No outstanding pages.",
+    "working": "Reading this window…",
+    "late": "Overdue",
+    "alert": "Saved locally. Badge updates can be delayed."
+  },
+  "zh-CN": {
+    "offline": "离线版",
+    "extension": "浏览器扩展",
+    "guide": "安装扩展",
+    "help": "使用说明",
+    "pageDue": "页待看",
+    "pagesDue": "页待看",
+    "emptyDue": "页待看",
+    "offlineHint": "此文件仅在打开期间检查到期时间。",
+    "extHint": "工具栏角标显示到期数。点击单条标题即可回看。",
+    "list": "待看清单",
+    "sample": "体验示例",
+    "mine": "返回我的清单",
+    "export": "导出日历",
+    "today": "今天",
+    "later": "以后",
+    "done": "已处理",
+    "due": "到期",
+    "todayTime": "今天",
+    "demo": "示例清单 · 虚构链接不会打开，关闭页面后修改将丢失。",
+    "new": "新建提醒",
+    "edit": "编辑提醒",
+    "choose": "选择标签页",
+    "cancel": "取消",
+    "url": "网页地址",
+    "title": "网页标题",
+    "titleHint": "选填，留空使用域名",
+    "single": "单个网页",
+    "skipped": "已跳过隐身页、受限页和仍在加载的页面。",
+    "date": "日期",
+    "time": "本机时间",
+    "fifteen": "15 分钟后",
+    "hour": "下个整点",
+    "tomorrow": "明早 09:00",
+    "privacy": "标题和完整网址保存在本机，请先移除隐私信息。",
+    "sensitive": "网址含查询参数或片段。保存完整链接前，请检查并移除隐私信息。",
+    "batchPrivacy": "只保存勾选的网页。请检查完整网址中的隐私信息。",
+    "save": "设置提醒",
+    "saveMany": "设置提醒 · {n}",
+    "update": "保存修改",
+    "busy": "正在保存…",
+    "saved": "已保存提醒。",
+    "batchSaved": "已保存 {n} 条提醒。",
+    "selected": "已选 {n} 页",
+    "restricted": "当前页面受限或不可用。请选择普通网页或粘贴公开网址。",
+    "noTabs": "当前窗口没有可选标签页，请粘贴网页地址。",
+    "none": "请至少选择一个网页。",
+    "invalid": "请使用完整的 HTTP 或 HTTPS 地址，去掉登录凭据，检查空格、受限网址和标题。",
+    "future": "请选择有效的未来时间。",
+    "limit": "最多保留 500 页，请先删除旧条目。",
+    "duplicate": "同一网页在此时已有提醒。请改时间或取消勾选重复项。",
+    "changed": "这条提醒已在其他页面更改。请取消编辑后重新打开。",
+    "memory": "存储不可用。修改只在本页暂存，离开前请导出。后台角标无法反映这些修改。",
+    "postpone": "延后 1 小时",
+    "mark": "标为已处理",
+    "restore": "恢复待看",
+    "remove": "删除",
+    "removed": "已删除提醒。",
+    "completed": "已移至已处理。",
+    "restored": "已恢复至待看清单。",
+    "postponed": "已延后 1 小时。",
+    "confirmDelete": "删除这条提醒？",
+    "exportQ": "导出所有待看提醒？",
+    "exportInfo": "日历文件包含 {n} 条待看提醒的标题、完整网址和时间。请仅导入可信日历，提醒方式取决于日历设置。",
+    "download": "下载 .ics",
+    "exported": "日历文件已生成。",
+    "empty": "今天暂无提醒",
+    "emptyLater": "以后暂无提醒",
+    "emptyDone": "还没有已处理的网页",
+    "emptyTip": "粘贴网址并选择时间，或先体验示例清单。",
+    "emptyTipExt": "请核对编辑区的网页，或选择多个标签页统一设置时间。",
+    "laterTip": "今天之后到期的网页会显示在这里。",
+    "doneTip": "标为已处理的网页会移到这里，之后可恢复。",
+    "close": "关闭",
+    "step1": "将 LXRemindAlder-Extension.zip 解压到长期保留的文件夹。",
+    "step2": "打开 chrome://extensions 或 edge://extensions，启用开发者模式。",
+    "step3": "选择“加载已解压的扩展程序”，选中含 manifest.json 的文件夹。将扩展固定到工具栏。",
+    "step4": "在普通网页点击工具栏图标。扩展和离线文件各自保存清单。",
+    "usage1": "在普通网页点击工具栏图标，核对网址或从当前窗口选择页面。只有确认的条目才会保存。",
+    "usage2": "按本机时间设置提醒。角标统计所有已到期网页，包括往日未处理的提醒。休眠可能延迟更新，重启浏览器会补算。",
+    "usage3": "点击标题逐条回看，另行标为已处理、延后一小时或修改时间。不会自动访问或发送系统通知。",
+    "usage4": "角标出现 ! 表示无法刷新提醒。请检查本机存储并重新打开扩展。",
+    "discard": "替换当前草稿？",
+    "discardText": "未保存的输入将被替换，已保存的提醒不受影响。",
+    "proceed": "替换草稿",
+    "sampleHint": "仅供体验，不会访问网页或添加至个人清单。",
+    "exampleOpen": "示例网址为虚构地址。请回到个人清单添加真实网址后再访问。",
+    "noMore": "没有待看网页。",
+    "working": "正在读取当前窗口…",
+    "late": "已逾期",
+    "alert": "已保存在本机。角标更新可能延迟。"
+  }
+};
+
+'use strict';
+(async function () {
+  const C = globalThis.Alder;
+  const extension = location.protocol==='chrome-extension:';
+  const $ = sel=>document.querySelector(sel);
+  const $$ = sel=>[...document.querySelectorAll(sel)];
+  const node = (tag,cls,value)=>{
+    const el = document.createElement(tag);
+    if (cls) el.className=cls;
+    if (value !== undefined) el.textContent=value;
+    return el;
+  };
+  function glyph(name) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('class','glyph');
+    svg.setAttribute('aria-hidden','true');
+    const use = document.createElementNS(svg.namespaceURI,'use');
+    use.setAttribute('href','#i-'+name);
+    svg.append(use);
+    return svg;
+  }
+
+  let lang='en', volatile=false, personal=[], examples, demo=false, busy=false;
+  let section='today', editing=null, tabs=[], multi=false, dirty=false;
+  let notice='', amount=0, failed=false, preset='', dialogAction=null;
+  const drafts = new Map();
+  const list=()=>demo ? examples : personal;
+  const t=(key,n=0)=>AlderText[lang][key].replace('{n}',String(n));
+  const show=(sel,on)=>{$(sel).hidden=!on;};
+  const pressed=(el,state)=>el.setAttribute('aria-pressed',String(state));
+  const format=(ms,options)=>new Date(ms).toLocaleDateString(lang==='en'?'en-US':'zh-CN',options);
+  function message(key='',error=false,n=0) {
+    notice=key; amount=n; failed=error;
+    const p=$('#notice');
+    p.dataset.key=key;
+    p.textContent=key?t(key,n):'';
+    p.classList.toggle('error',error);
+  }
+  function fallback() {
+    volatile=true;
+    $('#warning').textContent=t('memory');
+    show('#warning',true);
+  }
+  async function read(key) {
+    if (extension) return (await chrome.storage.local.get(key))[key];
+    const data=localStorage.getItem('alder.'+key);
+    return key==='items' && data ? JSON.parse(data) : data;
+  }
+  async function write(key,value) {
+    if (extension) await chrome.storage.local.set({[key]:value});
+    else localStorage.setItem('alder.'+key,key==='lang'?value:JSON.stringify(value));
+  }
+  async function loadList() {
+    const values=(await read('items'))??[];
+    if (!C.validList(values)) throw Error('storage');
+    return values;
+  }
+  async function mutate(operation) {
+    if (demo) { examples=C.change(examples,operation); return; }
+    if (volatile) { personal=C.change(personal,operation); return; }
+    const apply = async()=>{
+      let latest;
+      try { latest=await loadList(); }
+      catch { fallback(); latest=personal; }
+      const next=C.change(latest,operation);
+      if (!volatile) {
+        try { await write('items',next); }
+        catch { fallback(); }
+      }
+      personal=next;
+    };
+    if (navigator.locks) await navigator.locks.request('alder-records',apply);
+    else await apply();
+  }
+  async function sync(key) {
+    if (volatile) return;
+    try {
+      if (!key || key==='lang') {
+        lang=C.language(await read('lang'));
+        translate();
+      }
+      if (!key || key==='items') {
+        personal=await loadList();
+        if (!demo) render();
+      }
+    } catch { fallback(); }
+  }
+  async function switchLanguage(value) {
+    lang=C.language(value);
+    translate();
+    if (!volatile) {
+      try { await write('lang',lang); }
+      catch { fallback(); }
+    }
+  }
+
+  function setTime(ms,key='') {
+    const [date,time]=C.local(ms).split('T');
+    $('#date').value=date;
+    $('#time').value=time;
+    preset=key;
+    for (const b of $$('[data-quick]')) pressed(b,b.dataset.quick===key);
+  }
+  function selected() {
+    return $$('#choices input:checked').map(box=>tabs[Number(box.value)]);
+  }
+  function refreshForm() {
+    show('#manual',!multi);
+    show('#multiple',multi);
+    show('#choose',extension && !editing && !multi);
+    show('#cancelEdit',!!editing);
+    $('#editHead').textContent=t(editing?'edit':'new');
+    const n=selected().length;
+    $('#selection').textContent=t('selected',n);
+    $('#save span').textContent=t(busy?'busy':editing?'update':multi?'saveMany':'save',n);
+    $('#save').disabled=busy;
+    const urls=multi ? selected().map(page=>page.url) : [$('#url').value];
+    const sensitive=urls.some(url=>/[?#]/.test(url));
+    $('#privacy').textContent=t(demo?'sampleHint':sensitive?'sensitive':multi?'batchPrivacy':'privacy');
+    $('.privacy').classList.toggle('sensitive',sensitive && !demo);
+  }
+  function translate() {
+    document.documentElement.lang=lang;
+    for (const el of $$('[data-t]')) el.textContent=t(el.dataset.t);
+    pressed($('#en'),lang==='en');
+    pressed($('#zh'),lang==='zh-CN');
+    $('#mode').textContent=t(extension?'extension':'offline');
+    $('#guide span').textContent=t(extension?'help':'guide');
+    $('#title').placeholder=t('titleHint');
+    $('#summary').textContent=t(extension?'extHint':'offlineHint');
+    $('#sample span').textContent=t(demo?'mine':'sample');
+    $('#sample use').setAttribute('href',demo?'#i-back':'#i-sample');
+    $('#warning').textContent=t('memory');
+    message(notice,failed,amount);
+    refreshForm();
+    render();
+    if ($('dialog').open) paintDialog();
+  }
+  function reset() {
+    editing=null; multi=false; dirty=false; tabs=[];
+    $('#choices').replaceChildren();
+    $('#url').value='';
+    $('#title').value='';
+    setTime(C.quick('60'));
+    refreshForm();
+  }
+  function showChoices(checked) {
+    const holder=$('#choices');
+    holder.replaceChildren();
+    tabs.forEach((tab,i)=>{
+      const label=node('label');
+      const box=node('input');
+      box.type='checkbox'; box.value=String(i); box.checked=checked.includes(i);
+      const detail=node('span','',tab.title);
+      detail.dir='auto';
+      const url=node('small','',tab.url);
+      url.dir='ltr';
+      detail.append(url);
+      label.append(box,detail);
+      holder.append(label);
+    });
+    refreshForm();
+  }
+  async function chooseTabs() {
+    message('working');
+    try {
+      const candidates=await chrome.tabs.query({currentWindow:true});
+      const rows=candidates.map(C.capture).filter(Boolean);
+      if (!rows.length) { message('noTabs',true); return; }
+      tabs=rows;
+      multi=true;
+      const current=tabs.findIndex(tab=>tab.url===$('#url').value);
+      showChoices([current]);
+      message();
+      $('#choices input').focus();
+    } catch { message('noTabs',true); }
+  }
+  async function prefill(id) {
+    if (!id) return;
+    try {
+      const source=await chrome.tabs.get(Number(id));
+      const own=await chrome.tabs.getCurrent();
+      const page=source.windowId===own.windowId && C.capture(source);
+      if (!page) throw Error('restricted');
+      $('#title').value=page.title;
+      $('#url').value=page.url;
+    } catch { message('restricted',true); }
+  }
+  function buildExamples() {
+    const now=Date.now();
+    const morning=new Date(now).setHours(0,0,0,0);
+    const next=C.quick('tomorrow',now);
+    const times=[now-95*60000,now-22*60000,now+75*60000,next,next+6*3600000,next+86400000,now-7200000];
+    if (now-morning<2*3600000) {
+      times[0]=morning-5*3600000;
+      times[1]=morning-3*3600000;
+      times[2]=morning+9*3600000;
+    }
+    return [
+      ['A guide to woodland birds','field','birds'],['Sketching the morning light','studio','light'],
+      ['Trail map for Alder Lake','walks','alder-lake'],['Planning a weekend hike','walks','packing-list'],
+      ['From acorn to oak','field','seeds'],['The quiet side of the river','studio','river'],
+      ['Keeping a nature journal','field','journal']
+    ].map(([title,site,slug],i)=>({...C.create({title,url:'https://'+site+'.example/'+slug},times[i]),done:i===6}));
+  }
+  function toggleDemo() {
+    drafts.set(demo,{section,editing,dirty,preset,url:$('#url').value,title:$('#title').value,
+      date:$('#date').value,time:$('#time').value,notice,amount,failed});
+    demo=!demo;
+    examples??=buildExamples();
+    const d=drafts.get(demo);
+    reset();
+    section=d?.section||'today';
+    if (d) {
+      for (const k of ['url','title','date','time']) $('#'+k).value=d[k];
+      editing=d.editing; dirty=d.dirty; preset=d.preset;
+      for (const b of $$('[data-quick]')) pressed(b,b.dataset.quick===preset);
+      message(d.notice,d.failed,d.amount);
+    } else message();
+    translate();
+  }
+  function empty() {
+    const wrap=node('div','empty');
+    const stamp=$('.brand svg').cloneNode(true);
+    stamp.removeAttribute('height');
+    stamp.removeAttribute('width');
+    const key=section==='done'?'emptyDone':section==='later'?'emptyLater':'empty';
+    const tip=section==='done'?'doneTip':section==='later'?'laterTip':extension?'emptyTipExt':'emptyTip';
+    wrap.append(stamp,node('strong','',t(key)),node('p','',t(tip)));
+    return wrap;
+  }
+  function row(r,now) {
+    const due=!r.done && r.due<=now;
+    const container=node('article',due?'entry due':'entry');
+    container.dataset.id=r.id;
+    const when=node('time','',C.local(r.due).slice(11));
+    when.dateTime=new Date(r.due).toISOString();
+    when.title=C.local(r.due).replace('T',' ');
+    const sameDay=C.local(now).slice(0,10)===C.local(r.due).slice(0,10);
+    const date=format(r.due,{month:'short',day:'numeric',...(new Date(now).getFullYear()===new Date(r.due).getFullYear()?{}:{year:'numeric'})});
+    when.append(node('small','',due ? t('due')+(sameDay?'':' · '+date) : sameDay?t('todayTime'):date));
+    const details=node('div','details');
+    const link=node(demo?'button':'a','open');
+    link.dataset.action='open';
+    if (!demo) {
+      link.href=r.url; link.target='_blank'; link.rel='noreferrer noopener';
+    } else link.onclick=()=>message('exampleOpen');
+    link.title=r.url;
+    const title=node('span','',r.title);
+    title.dir='auto';
+    link.append(title,glyph(demo?'help':'open'));
+    const address=node('span','address',r.url.replace(/^https?:\/\//i,''));
+    address.title=r.url;
+    details.append(link,address);
+    const tools=node('div','rowtools');
+    for (const k of (r.done?['restore','remove']:['postpone','edit','remove','done'])) {
+      const b=node('button');
+      b.dataset.action=k;
+      b.setAttribute('aria-label',t(k==='done'?'mark':k));
+      b.append(glyph(k));
+      b.onclick=()=>act(k,r);
+      tools.append(b);
+    }
+    container.append(when,details,tools);
+    return container;
+  }
+  function render() {
+    const now=Date.now();
+    const grouped=C.group(list(),now);
+    $('#due').textContent=String(grouped.count);
+    $('#dueLabel').textContent=t(grouped.count===1?'pageDue':'pagesDue');
+    $('#day').textContent=format(now,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+    for (const key of ['today','later','done']) {
+      pressed($('#'+key),key===section);
+      $('#'+key+' b').textContent=String(grouped[key].length);
+    }
+    $('#export').disabled=grouped.today.length+grouped.later.length===0;
+    pressed($('#sample'),demo);
+    show('#sample',!extension);
+    show('#demo',demo);
+    const active=document.activeElement;
+    const id=active.closest('.entry')?.dataset.id;
+    const rows=grouped[section];
+    $('#rows').replaceChildren(...(rows.length?rows.map(r=>row(r,now)):[empty()]));
+    if (id) {
+      const target=$('.entry[data-id="'+id+'"] [data-action="'+active.dataset.action+'"]');
+      (target||$('#'+section)).focus({preventScroll:true});
+    }
+  }
+
+  function paintDialog() {
+    const {heading,lines,confirm,n}=dialogAction;
+    $('#question').textContent=t(heading);
+    $('#explain').replaceChildren(...lines.map(([icon,key,data])=>{
+      const p=node('p');
+      p.append(glyph(icon),node('span','',data??t(key,n)));
+      return p;
+    }));
+    $('#cancel').textContent=t(confirm?'cancel':'close');
+    show('#confirm',!!confirm);
+    if (confirm) $('#confirm').textContent=t(confirm);
+  }
+  function ask(heading,lines,confirm,action,n) {
+    dialogAction={heading,lines,confirm,action,n};
+    paintDialog();
+    $('dialog').showModal();
+  }
+  function guide() {
+    if (extension) ask('help',[['tabs','usage1'],['bell','usage2'],['open','usage3'],['clock','usage4']]);
+    else ask('guide',[['file','step1'],['tabs','step2'],['pin','step3'],['bell','step4']]);
+  }
+  function exportCalendar() {
+    const pending=list().filter(r=>!r.done);
+    if (!pending.length) return;
+    ask('exportQ',[['calendar','exportInfo']],'download',()=>{
+      const file=new Blob([C.calendar(pending)],{type:'text/calendar;charset=utf-8'});
+      const a=node('a');
+      a.href=URL.createObjectURL(file);
+      a.download=demo?'LXRemindAlder-example.ics':'LXRemindAlder.ics';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+      message('exported');
+    },pending.length);
+  }
+  function report(error) {
+    const key=['duplicate','limit','invalid','changed'].includes(error.message)?error.message:'invalid';
+    message(key,true);
+  }
+  function viewFor(r) {
+    return r.done ? 'done' : C.group([r]).today.length ? 'today':'later';
+  }
+  function edit(r) {
+    reset();
+    editing=r;
+    $('#title').value=r.title;
+    $('#url').value=r.url;
+    setTime(r.due);
+    message();
+    refreshForm();
+    $('#title').focus();
+  }
+  async function act(key,r,confirmed=false) {
+    if (busy) return;
+    if (key==='edit') {
+      if (dirty) ask('discard',[['edit','discardText']],'proceed',()=>edit(r));
+      else edit(r);
+      return;
+    }
+    if (key==='remove' && !confirmed) {
+      ask('confirmDelete',[['remove',null,r.title],['link',null,r.url]],'remove',()=>act(key,r,true));
+      return;
+    }
+    let replace;
+    if (key==='postpone') replace={...r,due:Math.max(Date.now(),r.due)+3600000};
+    if (key==='done' || key==='restore') replace={...r,done:key==='done'};
+    busy=true;
+    try {
+      await mutate({previous:r,replace});
+      if (editing?.id===r.id && !dirty) reset();
+      if (replace && key!=='done') section=viewFor(replace);
+      render();
+      message(({done:'completed',restore:'restored',remove:'removed',postpone:'postponed'})[key]);
+    } catch (error) {report(error);}
+    finally {busy=false;refreshForm();}
+  }
+  async function save(event) {
+    event.preventDefault();
+    if (busy) return;
+    const now=Date.now();
+    const due=C.parseLocal($('#date').value,$('#time').value);
+    const url=$('#url').value.trim();
+    if (!multi && !C.web(url)) {message('invalid',true); $('#url').focus(); return;}
+    const pages=multi?selected():[{url,title:$('#title').value.trim()||new URL(url).hostname}];
+    if (!pages.length) {message('none',true);return;}
+    if (!due || due<=now) {message('future',true); $('#date').focus();return;}
+    const add=pages.map(p=>C.create(p,due));
+    busy=true;
+    refreshForm();
+    try {
+      await mutate(editing?{previous:editing,replace:{...add[0],id:editing.id}}:{add});
+      section=viewFor(add[0]);
+      reset();
+      render();
+      message(add.length===1?'saved':'batchSaved',false,add.length);
+    } catch (error) {report(error);}
+    finally {busy=false; refreshForm();}
+  }
+  $('#form').onsubmit=save;
+  $('#form').oninput=event=>{
+    dirty=true;
+    if (['date','time'].includes(event.target.id)) {
+      preset='';
+      for (const b of $$('[data-quick]')) pressed(b,false);
+    }
+    if (multi || event.target.id==='url') refreshForm();
+    message();
+  };
+  for (const b of $$('[data-quick]')) b.onclick=()=>{
+    const key=b.dataset.quick;
+    const now=Date.now();
+    const target=key==='15'?Math.ceil(C.quick(key,now)/60000)*60000:C.quick(key,now);
+    setTime(target,key);
+    dirty=true;
+    message();
+  };
+  for (const k of ['today','later','done']) $('#'+k).onclick=()=>{section=k; render();};
+  $('#sample').onclick=()=>{if (!busy && !extension) toggleDemo();};
+  $('#en').onclick=()=>switchLanguage('en');
+  $('#zh').onclick=()=>switchLanguage('zh-CN');
+  $('#guide').onclick=guide;
+  $('#cancel').onclick=()=>$('dialog').close();
+  $('#confirm').onclick=()=>{$('dialog').close(); dialogAction.action();};
+  $('#export').onclick=exportCalendar;
+  $('#cancelEdit').onclick=()=>{
+    const stop=()=>{reset(); message(); $('#url').focus();};
+    if (dirty) ask('discard',[['edit','discardText']],'proceed',stop);
+    else stop();
+  };
+  $('#choose').onclick=chooseTabs;
+  $('#single').onclick=()=>{multi=false; refreshForm();message();};
+  const sourceId=extension && /^#\d+$/.test(location.hash)?location.hash.slice(1):null;
+  if (sourceId) history.replaceState(null,'',location.pathname);
+  reset();
+  await sync();
+  translate();
+  if (sourceId) { await prefill(sourceId); refreshForm(); }
+  if (extension) {
+    chrome.storage.onChanged.addListener((changes,area)=>{
+      if (area==='local') void sync(changes.items && changes.lang?null:changes.items?'items':'lang');
+    });
+  } else {
+    window.addEventListener('storage',e=>{
+      if (e.key===null || e.key.startsWith('alder.')) void sync(e.key?.slice(6));
+    });
+  }
+  // The page timer is only for an open view. The worker owns the toolbar alarm.
+  let last='';
+  function tick() {
+    const now=Date.now();
+    const key=C.local(now)+':'+C.group(list(),now).count;
+    if (last!==key) render();
+    last=key;
+  }
+  setInterval(tick,1000);
+  document.addEventListener('visibilitychange',()=>{ if (!document.hidden) tick(); });
+  document.body.hidden=false;
+})();
+</script>
+</body>
+</html>

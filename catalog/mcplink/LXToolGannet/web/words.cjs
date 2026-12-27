@@ -1,0 +1,33 @@
+'use strict';
+const words={
+ offline:['Offline','离线运行'],guide:['Guide','使用指南'],title:['Tool index','工具索引'],
+ intro:['Search MCP tools and export only the definitions you need.','检索 MCP 工具，按需导出选中的定义。'],
+ demo:['Sample catalog','示例目录'],local:['Your catalog','本地目录'],
+ query:['Search by tool, source or description','搜索工具名称、来源或描述'],
+ import:['Import JSON','导入 JSON'], sources:['Sources','来源'],health:['Catalog checks','目录检查'],
+ sample:['Load sample','加载示例'],every:['All sources','所有来源'], linked:['Pages indexed','已索引页数'],
+ shared:['Names in multiple sources','跨来源重名'],sharedHint:['Same name in other sources','其他来源也有此名称'],
+ count:['Tools','工具'],found:['Matches','匹配结果'],sort:['Catalog order','目录顺序'],alpha:['Name A–Z','按名称升序'],
+ tray:['Selection','已选工具'],nothing:['No tools selected','尚未选择工具'],
+ hint:['Use the + beside a tool to add its definition here.','点击工具旁的加号，将定义加入此处。'],
+ clear:['Clear selection','清空选择'], export:['Export selection','导出所选定义'],all:['Export full catalog','导出完整目录'],
+ connect:['Connect an assistant','接入助手'],connectHint:['Use the exported JSON with the local MCP adapter.','将导出的 JSON 交给本地 MCP 适配器。'],
+ add:['Select','选择'], remove:['Remove','移除'], noHits:['No tools match this search.','没有匹配的工具。'],
+ reset:['Clear filters','清除筛选'], empty:['The catalog is empty. Import tools or load the sample.','当前目录为空，请导入工具或加载示例。'],
+ prev:['Previous page','上一页'],next:['Next page','下一页'],copy:['Copy definition','复制定义'],copied:['Definition copied.','已复制定义。'],
+ manual:['Text selected. Use your system copy shortcut.','文本已选中，请使用系统复制快捷键。'],
+ output:['JSON download requested. Check your browser downloads.','已请求下载 JSON，请查看浏览器下载记录。'],
+ close:['Close','关闭'],cancel:['Cancel','取消'],explain:['Choose files, paste JSON, or do both. Include every page in the same import. Maximum 4 MiB in total.','可选择文件、粘贴 JSON 或同时使用两种方式。请一次导入所有关联页，总计最多 4 MiB。'],
+ file:['Choose JSON files','选择 JSON 文件'],fileN:['Files','文件数'],removeFiles:['Remove files','移除文件'],
+ fallback:['Source for pages without a source field','为缺少 source 字段的页面指定来源'],
+ paste:['Paste JSON','粘贴 JSON'], insert:['Insert example','填入示例'],
+ append:['Add to the current catalog','追加到当前目录'],load:['Import catalog','导入目录'],working:['Checking pages…','正在检查分页…'],
+ how:['Choose JSON files or paste a tools/list response. Add a source label. For multiple pages, use an array or a pages object. Omit cursor on the first page. Set each later cursor to the preceding nextCursor. Import the entire chain together.','选择 JSON 文件或粘贴 tools/list 响应，并填写来源名。多页可用数组或含 pages 的对象。首页省略 cursor，后续页的 cursor 填上一页的 nextCursor。请一次导入完整链。'],
+ usage:['Press / to search. Open a signature to inspect its JSON. Select tools across sources with +. Both exports create a new catalog file. Full export includes every source, even when filtered. Only language is remembered. Export before closing.','按 / 搜索。展开函数签名查看 JSON。点击加号可跨来源选择。两种导出均生成新的目录文件，完整导出包含被筛选隐藏的来源。仅语言偏好会保存，关闭前请导出。'],
+ stdio:['With Node.js 20 or later, unzip the adapter. Save the export as catalog.json beside main.cjs. For an MCP client, use node as the command and absolute paths for the script and file in its arguments. The adapter reads definitions and never runs them. Review sensitive data before sharing it with an assistant.','安装 Node.js 20 或更高版本后解压适配器。将导出文件另存为 catalog.json，放在 main.cjs 旁。接入 MCP 客户端时命令填 node，参数中的脚本和文件请用绝对路径。适配器仅读取定义，不执行工具。分享给助手前请检查敏感内容。'],
+ limits:['Limits per catalog: 128 sources, 1,024 pages, 10,000 tools. Up to 64 KiB per definition.','每个目录最多 128 个来源、1,024 页、10,000 个工具，单个定义最多 64 KiB。'],
+ required:['Choose at least one file or paste JSON first.','请先选择文件或粘贴 JSON。'],confirm:['Replace your current work? Export first to keep it.','要替换当前工作吗？如需保留，请先导出。'],
+ discard:['Replace the pasted text with an example?','用示例替换粘贴的内容吗？'],done:['Catalog loaded.','目录已加载。'],schema:['Full definition','完整定义'],
+ sampleMix:['Sample data will be included. Continue?','将一并保留示例数据，是否继续？'],mixed:['Includes sample data','含示例数据']
+};
+if(typeof module!=='undefined')module.exports=words;

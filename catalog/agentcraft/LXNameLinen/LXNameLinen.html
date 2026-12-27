@@ -1,0 +1,790 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LXNameLinen</title>
+<style>:root {
+  --ink:#25254d; --muted:#606278; --line:#dfdfe6; --night:#292952;
+  --coral:#f67f69; --red:#873025; --paper:#f7f6f2;
+  font:16px/1.5 "Segoe UI",system-ui,"Microsoft Yahei",sans-serif;
+  color:var(--ink);background:var(--paper);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{container-type:inline-size}
+body,h1,h2,h3,p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button,svg,.row,.local,#fiction,.brand,h2,.foot,.foot span,.bottom p,.language{display:inline-flex;align-items:center;gap:8px}
+button{
+  justify-content:center;cursor:pointer;min-height:40px;padding:8px 15px;
+  background:white;border:1px solid #cdcdd8;border-radius:8px;
+  font-size:14px;line-height:1.4;font-weight:600;
+}
+button:hover{background:#eeedf5;border-color:#9797ad}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #1264c3;outline-offset:3px}
+.night :focus-visible{outline-color:#ffc8a6}
+button.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.dark:hover{background:#403f71}
+button.plain{border-color:transparent;background:transparent;padding-inline:9px}
+button.plain:hover{background:#eae9f0}
+svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.75}
+.wrap{width:min(90%,1260px);margin-inline:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.bar,.heading,.leafbar,.bottom,.modalhead{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar{min-height:76px;padding:12px 0}
+.brand{gap:12px;font-weight:720;font-size:21px;letter-spacing:-.035em}
+.brand svg{width:38px;height:38px;stroke:none}
+.links{gap:20px}
+.local{font-size:14px;font-weight:500;color:#36665d;border-right:1px solid var(--line);padding-right:22px}
+.local svg{width:16px}
+.language{gap:1px;padding:3px;background:#f1f1f5;border-radius:9px}
+.language button{padding:6px 13px;border:0;min-height:32px;font-size:13px;background:transparent;color:#5d5f71;border-radius:6px}
+.language button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #22234f26;color:var(--ink)}
+.language button:hover{color:#000;background:#fff}
+.heading{margin:clamp(25px,4.5vh,55px) 0 25px;flex-wrap:wrap}
+.heading .row{gap:14px;flex-wrap:wrap}
+h1,h3{font:normal 42px/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.03em}
+:lang(zh-CN) h1,:lang(zh-CN) h3{font-family:"Microsoft Yahei",system-ui,sans-serif;letter-spacing:0;font-weight:650}
+:lang(zh-CN) h1{font-size:36px}
+#fiction{background:#fbe8db;color:#843d26;border-radius:6px;padding:4px 9px;font-size:13px;font-weight:600;gap:5px;margin-top:5px}
+#fiction svg{width:15px}
+#intro{font-size:15px;color:var(--muted);margin-top:9px}
+.heading .actions{gap:10px}
+.actions button{min-height:44px}
+.desk{
+  display:grid;grid-template-columns:1fr 1fr;position:relative;
+  border-radius:16px;box-shadow:0 8px 32px #23223e0c,0 2px 6px #23223e0d;
+  background:#fff;overflow:hidden;
+}
+.leaf{display:flex;flex-direction:column;min-width:0;height:clamp(434px,53vh,620px);--rule:#e5e4ec}
+.night{background:var(--night);color:#fafaff;--rule:#ffffff2e}
+.leafbar,.foot{margin:0 32px;flex-shrink:0}
+.leafbar{min-height:80px;border-bottom:1px solid var(--rule);flex-wrap:wrap;padding:12px 0;gap:8px}
+.leafbar button{min-height:36px;font-size:13.5px;padding:7px 13px}
+h2{font-size:18px;line-height:1.35;font-weight:650;letter-spacing:-.015em;gap:11px}
+h2 svg{width:21px;height:21px}
+.night h2 svg{color:#ffab99}
+#copy,#review{background:#fff4e9;border-color:transparent;color:#292649}
+#copy:hover,#review:hover{background:#ffdecb}
+.prose,.editor,.prepare{padding:22px 32px;overflow:auto;min-height:0;flex:1;scrollbar-width:thin}
+.prose{font:17.5px/1.93 "Segoe UI","Microsoft Yahei",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.prose:focus-visible{outline-offset:-5px}
+.prose .hit{
+  display:inline;vertical-align:baseline;color:#6e302b;background:#fff3ed;
+  border:1px solid #ef8b76;border-radius:5px;min-height:25px;
+  font:inherit;line-height:1.38;white-space:pre-wrap;padding:1px 4px;max-width:100%;overflow-wrap:anywhere;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;scroll-margin-block:28px;
+}
+.night .hit,code{font:600 15.5px/1.5 Consolas,"Courier New",monospace;letter-spacing:0}
+.night .hit{color:#ffdbcf;background:#463750;border-color:#bc786e;padding:2px 6px}
+.prose .hit:is(.current,:hover){background:#ffb3a2;color:#431c21;border-color:#d96c56}
+.night .hit:is(.current,:hover){background:#ffaf9e;color:#351e38;border-color:#ffc2b5}
+.prose .kept{border-style:dashed;text-decoration:underline;background:transparent;color:inherit}
+.foot{border-top:1px solid var(--rule);min-height:63px;gap:20px;flex-wrap:wrap;color:var(--muted);padding:12px 0;font-size:13px;font-weight:500}
+.foot span{gap:6px}
+.foot svg,.bottom svg{width:16px;height:16px}
+#totals{color:#e1e0f5;gap:8px;font-size:14px;white-space:pre-wrap}
+#totals svg{color:#9edbcb}
+.bridge{position:absolute;left:50%;top:calc(50% - 42px);transform:translate(-50%,-50%);display:grid;place-items:center;color:var(--ink);width:38px;height:38px;border-radius:50%;background:#fffaf1;box-shadow:0 3px 12px #1b19352e;pointer-events:none}
+.bridge svg{width:21px;height:21px}
+#inspector{grid-column:1/-1;display:flex;align-items:center;gap:22px;padding:20px 32px;border-top:1px solid var(--line);min-height:86px}
+.navigator{font-weight:600;font-size:14px;gap:14px;white-space:nowrap}
+.navigator button{padding:0;min-width:34px;min-height:34px}
+#position{font-variant-numeric:tabular-nums}
+.pair{gap:15px;min-width:0;flex:1;overflow-wrap:anywhere}
+#category{border-left:1px solid var(--line);padding-left:22px;color:var(--muted);font-size:14px;flex:none}
+#value{font-weight:600;max-height:72px;overflow:auto;white-space:pre-wrap}
+.pair svg{color:#787992}
+code{color:#8b372b;background:#fff0ea;padding:3px 7px;border-radius:5px}
+#toggle{flex:none}
+.bottom{flex-wrap:wrap;color:var(--muted);font-size:14px;gap:10px 24px;margin:22px 0 32px}
+.bottom p{align-items:flex-start}
+.bottom svg{margin-top:3px}
+#safety.warn{color:var(--red);font-weight:650}
+.editor,.prepare{display:flex;flex-direction:column}
+.editor{gap:9px;padding-block:16px}
+textarea{display:block;resize:vertical;width:100%;padding:12px 14px;background:#fff;border:1px solid #8b8da1;border-radius:7px;font-size:16px;line-height:1.55}
+textarea::placeholder{color:#66697c}
+#input{flex:1;min-height:95px}
+#terms{min-height:68px;height:78px}
+#limits{justify-content:space-between;padding:5px 0}
+label{font-size:14px;font-weight:600}
+.prepare{align-items:center;text-align:center;justify-content:center;gap:16px}
+.prepare h3{font-size:30px}
+.prepare p{color:#d7d8eb;max-width:360px}
+#review{margin:5px 0;padding:12px 20px}
+.sheet{width:64px;height:74px;border:2px solid #faf1ee;border-radius:6px;transform:rotate(6deg);margin-bottom:8px;display:grid;align-content:center;gap:9px;padding:10px;box-shadow:-7px 6px #56567f}
+.sheet i{height:4px;background:#ffc0ae;border-radius:2px}
+.sheet i:nth-child(2){width:60%;background:#eeeefe}
+.sheet i:last-child{width:80%}
+dialog{color:var(--ink);width:min(540px,90%);border:0;border-radius:16px;padding:26px 30px;box-shadow:0 18px 66px #15151540}
+dialog::backdrop{background:#14133185}
+dialog p{margin:14px 0;line-height:1.65}
+dialog h2{font-size:22px}
+dialog textarea{margin:8px 0 15px}
+.end{justify-content:flex-end;width:100%}
+#restored:not(:empty){white-space:pre-wrap;overflow-wrap:anywhere;padding:16px;background:#fff1ea;max-height:230px;overflow:auto;border-radius:8px}
+#error,#replyError{color:var(--red)}
+#error{background:#ffede6;padding:12px 16px;margin-bottom:16px;border-radius:8px}
+#status:not(:empty){position:fixed;left:50%;transform:translateX(-50%);bottom:36px;border-radius:8px;background:#184f45;color:white;font-weight:600;padding:12px 22px;box-shadow:0 4px 18px #12143528;z-index:5}
+@container (max-width:1150px){
+ .wrap{width:94%}.leafbar,.foot{margin-inline:23px}.prose,.editor,.prepare{padding-inline:23px}
+ .foot{gap:10px}.leaf{height:clamp(490px,60vh,640px)}.links{gap:10px}
+ #inspector{gap:12px;padding:20px}.pair{gap:9px}#category{padding-left:12px}
+ .heading .actions{gap:6px}.actions button{padding-inline:11px}
+}
+@container (max-width:920px){
+ .desk{grid-template-columns:100%}.bridge{display:none}.leaf{height:auto;min-height:280px}
+ .prose{max-height:440px;flex:auto}.editor{min-height:340px}.prepare{min-height:330px}
+ .bar,.links,#inspector{flex-wrap:wrap}.pair{order:-1;flex:1 0 100%;flex-wrap:wrap}
+ #inspector{justify-content:space-between}.local{border:0;padding:0}#category{border:0;padding:0}
+ .heading{margin:20px 0}h1{font-size:35px}.leafbar{min-height:64px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="15" fill="#262550"/>
+<path d="M14 12h12v28h23v12H14z" fill="#fffaf0"/>
+<path d="M31 12h19v10H31zM31 26h12v9H31z" fill="#ff8977"/>
+</svg>
+<span>LXNameLinen</span></div>
+  <div class="row links">
+    <span class="local"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 15v2"/></svg><span data-t="local"></span></span>
+    <button id="help" class="plain"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2.3c-1.6 1-2 1.5-2 3 M12 18h.01"/></svg><span data-t="guide"></span></button>
+    <div class="language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div>
+      <div class="row"><h1 id="title"></h1><span id="fiction"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 13h8"/></svg><span data-t="demo"></span></span></div>
+      <p id="intro"></p>
+    </div>
+    <div class="row actions">
+      <button id="sample" class="plain"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 5v14q6-2 10 1 4-3 10-1V5q-6-1-10 1v14"/></svg><span data-t="sample"></span></button>
+      <button id="restore"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l-6 6 6 6M3 11h11a6 6 0 0 1 6 6v2"/></svg><span data-t="restore"></span></button>
+      <button id="new" class="dark"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span data-t="new"></span></button>
+    </div>
+  </div>
+  <p id="error" role="alert" hidden></p>
+  <section class="desk" aria-labelledby="title">
+    <section class="leaf" aria-labelledby="leftTitle">
+      <div class="leafbar">
+        <h2 id="leftTitle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5z M14 2v6h5M9 12h6M9 16h4"/></svg><span data-t="orig"></span></h2>
+        <button id="edit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 16L17 3l4 4L8 20l-5 1z M14 6l4 4"/></svg><span data-t="edit"></span></button>
+        <button id="import" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h7l3 3h10v12H2z"/></svg><span data-t="open"></span></button>
+        <input id="file" type="file" hidden accept=".txt,text/plain">
+      </div>
+      <div class="prose" id="original" tabindex="0"></div>
+      <div class="editor" hidden>
+        <textarea id="input" rows="6" autocomplete="off" spellcheck="false" data-label="orig" data-ph="paste"></textarea>
+        <label for="terms" data-t="terms"></label>
+        <textarea id="terms" rows="3" autocomplete="off" spellcheck="false" data-ph="termHint"></textarea>
+      </div>
+      <div class="foot" id="stats">
+        <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2q0-5 8-5t8 5v2"/></svg><span id="nameCount"></span></span>
+        <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2z M2 6l10 8L22 6"/></svg><span id="emailCount"></span></span>
+        <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h5l2 6-3 2q1 3 5 5l2-3 6 2v5Q6 23 3 5z"/></svg><span id="phoneCount"></span></span>
+        <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h7l3 3h10v12H2z"/></svg><span id="homeCount"></span></span>
+      </div>
+      <div class="foot" id="limits" hidden><span id="size"></span><button class="plain" id="back" data-t="back"></button></div>
+    </section>
+    <div class="bridge" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></div>
+    <section class="leaf night" aria-labelledby="rightTitle">
+      <div class="leafbar">
+        <h2 id="rightTitle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5z M8.5 11.5l2.5 2.5 4.5-5"/></svg><span data-t="preview"></span></h2>
+        <button id="copy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 8h13v13H8z M16 5V3H3v13h2"/></svg><span data-t="copy"></span></button>
+      </div>
+      <div class="prose" id="masked" tabindex="0"></div>
+      <div class="prepare" hidden>
+        <div class="sheet" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3 data-t="ready"></h3>
+        <p data-t="hint"></p>
+        <button id="review"><span data-t="review"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      </div>
+      <div class="foot" id="totals"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg><span id="result"></span></div>
+    </section>
+    <div id="inspector">
+      <div class="row navigator">
+        <button id="prev" data-label="prev"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span id="position"></span>
+        <button id="next" data-label="next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="row pair"><span id="category"></span><strong id="value"></strong><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg><code id="alias"></code></div>
+      <button id="toggle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg><span></span></button>
+    </div>
+  </section>
+  <div class="bottom">
+    <p><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M12 11v6 M12 7h.01"/></svg><span id="safety"></span></p>
+    <p><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg><span data-t="temporary"></span></p>
+  </div>
+  <div id="status" role="status"></div>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="row modalhead"><h2 id="dialogTitle"></h2><button id="close" class="plain" data-label="close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <div id="guide" hidden><p data-t="how1"></p><p data-t="how2"></p><p data-t="how3"></p><p data-t="how4"></p></div>
+  <div id="question" hidden><p id="detail"></p><div class="row end"><button id="cancel" data-t="cancel"></button><button id="confirm" class="dark"></button></div></div>
+  <div id="fallback" hidden><p data-t="manual"></p><textarea id="manual" data-label="preview" readonly rows="6"></textarea></div>
+  <div id="replyArea" hidden>
+    <p data-t="localReply"></p>
+    <label for="reply" data-t="reply"></label>
+    <textarea id="reply" autocomplete="off" spellcheck="false" rows="5" data-ph="replyHint"></textarea>
+    <button class="dark" id="reveal" data-t="reveal"></button>
+    <p id="replyError" role="alert"></p>
+    <div id="restored" role="status"></div>
+  </div>
+</dialog>
+<script>
+'use strict';
+// The same module runs in the single-page tool and in Node. No I/O.
+const Linen = (() => {
+  const maxText = 50000;
+  const marker = /\[(?:NAME|EMAIL|PHONE|HOME)_\d+\]/g;
+  function check(ok, code='invalid') {
+    if (!ok) throw new Error(code);
+  }
+  function valid(text) {
+    check(typeof text === 'string' && text.length <= maxText && !text.includes('\0'));
+    check(text.trim(), 'empty');
+  }
+  function scan(input, start={}) {
+    check(input && typeof input === 'object' && !Array.isArray(input));
+    check(Object.keys(input).every(k => k === 'text' || k === 'terms'));
+    const {text,terms=[]} = input;
+    valid(text);
+    check(Array.isArray(terms) && terms.length <= 100, 'terms');
+    const spans=[];
+    function add(at, value, type) {
+      check(spans.length < 12000, 'many');
+      spans.push({at,end:at+value.length,type});
+    }
+    const email = /(?<![a-z0-9.!#$%&'*+/=?^_\x60{|}~-])[a-z0-9.!#$%&'*+/=?^_\x60{|}~-]{1,64}@[a-z0-9-]{1,63}(?:\.[a-z0-9-]{1,63})*\.[a-z]{2,63}(?![a-z0-9-])/gi;
+    for(const m of text.matchAll(email)) add(m.index,m[0],'email');
+    // Mask the home prefix, leaving relative filenames available for review.
+    // Quotes or a line containing only a path make a spaced final component clear.
+    const spaced = /(?:(?<=["'“‘])|^[ \t]*(?=[a-z]:))([a-z]:[\\/]users[\\/]|\/(?:users|home)\/)([^\r\n\\/"'“”‘’<>|:;,!?，。：；！？、()[\]{}]{1,255})(?=["'”’]|$)/gim;
+    for(const m of text.matchAll(spaced)) {
+      const value=(m[1]+m[2]).trimEnd().replace(/\.+$/,'');
+      if(value.length>m[1].length) add(m.index+m[0].length-m[1].length-m[2].length,value,'home');
+    }
+    const home = /(?:[a-z]:[\\/]users[\\/]|\/(?:users|home)\/)(?:[^\s\\/"'“”‘’<>|:;,!?，。：；！？、()[\]{}]{1,128}(?: [^\s\\/"'“”‘’<>|:;,!?，。：；！？、()[\]{}]{1,64}){1,4}(?=[\\/])|[^\s\\/"'“”‘’<>|:;,!?，。：；！？、()[\]{}]+)/gi;
+    for(const m of text.matchAll(home)) add(m.index,m[0].replace(/\.+$/,''),'home');
+    const phones=/(?<![\d+])(?:\+\d{1,3}[-. ]?)?(?:\(\d{2,5}\)[- .]?|\d{2,5}[- .])?\d{2,5}[- .]?\d{3,8}(?:[- .]\d{2,4})?(?!\d)/g;
+    for(const m of text.matchAll(phones)) {
+      const n=m[0].replace(/\D/g,'').length;
+      if(n>=7 && n<=15 && !/^\d{4}[-. ]\d{1,2}[-. ]\d{1,2}$/.test(m[0])) add(m.index,m[0],'phone');
+    }
+    for(const term of new Set(terms)) {
+      check(typeof term==='string' && term.trim() && term.length<=120 && !/[\r\n\0]/.test(term),'terms');
+      let at=-1;
+      while((at=text.indexOf(term,at+1))!==-1) add(at,term,'name');
+    }
+    // The union of intersecting spans is safer than dropping a shorter match.
+    spans.sort((a,b)=>a.at-b.at || b.end-a.end);
+    const items=[];
+    for(const s of spans) {
+      const prev=items.at(-1);
+      if(prev && prev.end>s.at) {
+        prev.end=Math.max(prev.end,s.end);
+        if(prev.type==='name') prev.type=s.type;
+      } else items.push(s);
+    }
+    check(items.length<=1000,'many');
+    const taken=new Set(text.match(marker));
+    const next={name:1,email:1,phone:1,home:1,...start};
+    const known=new Map();
+    for(const s of items) {
+      s.value=text.slice(s.at,s.end);
+      if(!known.has(s.value)) {
+        let tag;
+        do {
+          tag='['+s.type.toUpperCase()+'_'+String(next[s.type]++).padStart(2,'0')+']';
+        } while(taken.has(tag));
+        known.set(s.value,tag);
+      }
+      s.alias=known.get(s.value);
+    }
+    return {text,items,next};
+  }
+  function render(draft, keep=new Set()) {
+    const counts={name:0,email:0,phone:0,home:0};
+    let index=0, text='';
+    draft.items.forEach((s,i)=>{
+      text+=draft.text.slice(index,s.at)+(keep.has(i)?s.value:s.alias);
+      if(!keep.has(i)) counts[s.type]++;
+      index=s.end;
+    });
+    return {text:text+draft.text.slice(index),counts};
+  }
+  function restore(draft, reply, keep=new Set()) {
+    valid(reply);
+    const active=new Map();
+    draft.items.forEach((s,i)=>{if(!keep.has(i)) active.set(s.alias,s.value);});
+    let size=reply.length;
+    return reply.replace(marker,tag=>{
+      const original=active.get(tag) ?? tag;
+      size+=original.length-tag.length;
+      check(size<=200000,'many');
+      return original;
+    });
+  }
+  return {scan,render,restore,mask:input=>render(scan(input))};
+})();
+if(typeof module!=='undefined') module.exports=Linen;
+
+const messages={
+  "en": {
+    "local": "Offline only",
+    "guide": "How to use",
+    "demo": "Example",
+    "sample": "Load example",
+    "restore": "Restore reply",
+    "new": "New draft",
+    "title": "Prompt review",
+    "enter": "Prepare your draft",
+    "intro": "Select a highlight on either side to review a replacement.",
+    "editIntro": "Paste your draft, then add names or private phrases to mask.",
+    "orig": "Original draft",
+    "preview": "Masked preview",
+    "edit": "Edit draft",
+    "open": "Open .txt",
+    "copy": "Copy masked text",
+    "paste": "Paste or type a prompt here. You can also open a UTF-8 text file.",
+    "terms": "Names & private terms · one per line",
+    "termHint": "Add exact names or phrases. Matching is case-sensitive.",
+    "back": "Cancel edits",
+    "ready": "Review before sharing",
+    "hint": "Check common emails, phone numbers and home folders. Add names by hand on the left.",
+    "review": "Preview replacements",
+    "prev": "Previous match",
+    "next": "Next match",
+    "position": "{i} of {n}",
+    "keep": "Keep this occurrence",
+    "mask": "Mask this occurrence",
+    "temporary": "Mappings last only in this tab.",
+    "safety": "Check for missed details. Names and custom terms must be added manually.",
+    "kept": "Original details remain visible in {n} places. Review them before copying.",
+    "close": "Close",
+    "cancel": "Cancel",
+    "discard": "Discard this draft?",
+    "replace": "Replace your text?",
+    "lose": "This clears your input, current mappings and any reply in this tab. Keep a copy of anything you need first.",
+    "replaceInfo": "Your current input and manual terms will be replaced. You can cancel to keep them.",
+    "continue": "Continue",
+    "confirmCopy": "Copy with visible details?",
+    "visible": "You left {n} occurrences unmasked. Their original text will be on the clipboard.",
+    "copyAnyway": "Copy as previewed",
+    "copied": "Masked preview copied",
+    "manual": "Automatic copy was blocked. Press Ctrl+C or ⌘+C to copy only the selected preview.",
+    "localReply": "Only exact aliases from this preview will be restored. The result contains private details and stays here.",
+    "reply": "Assistant reply",
+    "replyHint": "Paste the reply with its placeholders intact.",
+    "reveal": "Restore in this tab",
+    "noMatch": "No matching aliases. Check the spelling and the current preview.",
+    "how1": "Choose New draft to paste text or open a UTF-8 .txt file. Add names and other private terms one per line. Exact matches also include parts of longer words.",
+    "how2": "Preview common emails, phone numbers and home prefixes. Subfolders may stay visible. Overlapping matches merge. Click a mark to keep just that occurrence. Check all remaining text before copying.",
+    "how3": "Keep this tab open to restore a reply. Changing the preview can retire its aliases. Closing or reloading clears the page data. Only the language preference is saved. Your system may retain clipboard history.",
+    "how4": "This tool can miss details. It does not detect credentials, recall text already sent or control hidden provider fields. Use MCP only with a trusted local client.",
+    "name": "Name or term",
+    "email": "Email",
+    "phone": "Phone",
+    "home": "Home folder",
+    "nameCount": "Terms {n}",
+    "emailCount": "Emails {n}",
+    "phoneCount": "Phones {n}",
+    "homeCount": "Folders {n}",
+    "summary": "{n} masked  ·  {u} unique aliases",
+    "keptCount": "{n} masked  ·  {k} kept as written",
+    "noHits": "No details matched. Edit the draft and add terms by hand.",
+    "none": "Nothing is masked. Choose an occurrence to mask.",
+    "empty": "Enter some text first.",
+    "invalid": "Use plain text without NUL characters, up to 50,000 UTF-16 units.",
+    "many": "Too many matches or the result is too long. Split the text.",
+    "badTerms": "Use at most 100 terms of up to 120 UTF-16 units each.",
+    "fileError": "Choose a UTF-8 .txt file under 200 KB with up to 50,000 UTF-16 units.",
+    "reading": "Reading file…",
+    "scanning": "Checking draft…",
+    "limited": "Language changed for this tab only.",
+    "example": "Write a short handoff note for our print studio.\n\nAsk Iris Lane to approve the cover proof. Send the final version to iris@example.test or call (202) 555-0146.\n\nThe files are in /home/iris/Print/cover.pdf. Please keep the sign-off from Iris Lane.",
+    "exampleName": "Iris Lane"
+  },
+  "zh-CN": {
+    "local": "仅在本机运行",
+    "guide": "使用说明",
+    "demo": "示例稿",
+    "sample": "载入示例",
+    "restore": "还原答复",
+    "new": "新建草稿",
+    "title": "提示词审读",
+    "enter": "准备草稿",
+    "intro": "点击任一侧的标记，核对原文与代称。",
+    "editIntro": "粘贴原文，再填写需要替换的姓名或私人词语。",
+    "orig": "原始草稿",
+    "preview": "替换稿预览",
+    "edit": "编辑草稿",
+    "open": "打开 .txt",
+    "copy": "复制替换稿",
+    "paste": "在这里粘贴或输入提示词，也可以打开 UTF-8 纯文本文件。",
+    "terms": "姓名和私人词语 · 每行一个",
+    "termHint": "填写要替换的姓名或短语，区分大小写。",
+    "back": "取消编辑",
+    "ready": "分享前先核对",
+    "hint": "程序会查找常见邮箱、电话和主目录。请在原文下方手动添加姓名。",
+    "review": "预览替换结果",
+    "prev": "上一处",
+    "next": "下一处",
+    "position": "第 {i} / {n} 处",
+    "keep": "仅此处保留原文",
+    "mask": "重新替换此处",
+    "temporary": "代称对应关系仅在当前页面有效。",
+    "safety": "请核对遗漏。姓名和自定义词语需要手动添加。",
+    "kept": "有 {n} 处保留原文，请核对后再复制。",
+    "close": "关闭",
+    "cancel": "取消",
+    "discard": "放弃当前草稿吗？",
+    "replace": "替换已有文字吗？",
+    "lose": "这会清除当前页面的输入、代称对应关系和答复。请先自行保留所需内容。",
+    "replaceInfo": "此操作会替换已有输入和手动词表。取消可保留原内容。",
+    "continue": "继续",
+    "confirmCopy": "确认复制含原文的替换稿吗？",
+    "visible": "你保留了 {n} 处原文，剪贴板内容将含有这些原始信息。",
+    "copyAnyway": "按预览复制",
+    "copied": "已复制替换稿",
+    "manual": "自动复制受限。按 Ctrl+C 或 ⌘+C 可仅复制已选中的替换稿。",
+    "localReply": "仅还原当前预览中完全匹配的代称。还原结果含私人信息，仅在这里显示。",
+    "reply": "助手答复",
+    "replyHint": "粘贴答复，请保留代称原样。",
+    "reveal": "在本页还原",
+    "noMatch": "没有对应的代称。请核对拼写和当前预览。",
+    "how1": "选择“新建草稿”，粘贴文字或打开 UTF-8 的 .txt 文件。逐行添加姓名和私人词语，长词中的相同片段也会匹配。",
+    "how2": "预览常见邮箱、电话和主目录前缀。下级目录仍可能可见。重叠匹配会合并。点选标记可单独保留该处原文，复制前请检查全文。",
+    "how3": "如需还原答复，请保持本页打开。更改预览可能使旧代称失效。关闭或刷新会清除页面数据。仅保存语言偏好，系统可能保留剪贴板历史。",
+    "how4": "识别可能遗漏。本工具不探测凭据，无法撤回已发送的文字，也无法控制服务商暗中添加的字段。仅在受信任的本机客户端中使用 MCP。",
+    "name": "姓名或词语",
+    "email": "邮箱",
+    "phone": "电话",
+    "home": "主目录",
+    "nameCount": "词条 {n}",
+    "emailCount": "邮箱 {n}",
+    "phoneCount": "电话 {n}",
+    "homeCount": "目录 {n}",
+    "summary": "已替换 {n} 处  ·  共 {u} 个代称",
+    "keptCount": "已替换 {n} 处  ·  保留原文 {k} 处",
+    "noHits": "未匹配到隐私项。请编辑草稿，手动添加词条。",
+    "none": "所有内容均为原文。请至少选择一处进行替换。",
+    "empty": "请先输入文字。",
+    "invalid": "请使用不含空字符、最多 50,000 个 UTF-16 码元的纯文本。",
+    "many": "匹配过多或结果过长，请分段处理。",
+    "badTerms": "最多填写 100 个词条，每个不超过 120 个 UTF-16 码元。",
+    "fileError": "请选择不超过 200 KB 且最多含 50,000 个 UTF-16 码元的 UTF-8 .txt 文件。",
+    "reading": "正在读取文件…",
+    "scanning": "正在检查草稿…",
+    "limited": "语言偏好仅在本页有效。",
+    "example": "请帮我给印刷工作室写一封简短的交接邮件。\n\n请林小禾确认封面样稿。终稿发到 proof@example.test，也可以拨打 010-55550123 联系。\n\n文件在 /home/proof/印刷/封面.pdf。请保留林小禾的署名。",
+    "exampleName": "林小禾"
+  }
+}
+;
+(() => {
+  const $=id=>document.getElementById(id);
+  const key='LXNameLinen.language';
+  let lang='en';
+  try {if(localStorage.getItem(key)==='zh-CN') lang='zh-CN';} catch {}
+  let draft, counters, words='', demo=true, editing=false, busy=false;
+  let current=0, keep=new Set(), notice='', timer, toast='', confirmAction, revision=0;
+  const t=(k,data={})=>messages[lang][k].replace(/\{(\w+)\}/g,(_,x)=>String(data[x]));
+  const text=(id,v)=>{$(id).textContent=v;};
+  const show=(id,v)=>{$(id).hidden=!v;};
+  const visible=(id,v)=>{document.querySelector(id).hidden=!v;};
+  const readTerms=()=> $('terms').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+  function flash(k) {
+    clearTimeout(timer);
+    toast=k;
+    text('status',k?t(k):'');
+    if(k) timer=setTimeout(()=>flash(''),2600);
+  }
+  function error(k='') {
+    notice=k;
+    show('error',!!k);
+    text('error',k?t(k):'');
+  }
+  function language(value) {
+    lang=value;
+    try {localStorage.setItem(key,value);} catch {flash('limited');}
+    localize();
+  }
+  function localize() {
+    document.documentElement.lang=lang;
+    document.title='LXNameLinen · '+t('title');
+    $('en').setAttribute('aria-pressed',lang==='en');
+    $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+    document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+    document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=t(e.dataset.ph));
+    document.querySelectorAll('[data-label]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.label)));
+    text('status',toast?t(toast):'');
+    error(notice);
+    update();
+  }
+  function update() {
+    text('title',t(editing?'enter':'title'));
+    text('intro',t(editing?'editIntro':'intro'));
+    show('fiction',demo);
+    for(const id of ['original','masked','stats','totals','copy','edit']) show(id,!editing);
+    for(const id of ['limits','import']) show(id,editing);
+    show('back',editing && !!draft);
+    visible('.editor',editing); visible('.prepare',editing);
+    const n=draft?.items.length || 0;
+    show('inspector',!editing && n);
+    $('restore').disabled=editing || n===keep.size;
+    $('copy').disabled=editing || n===keep.size;
+    const k=editing?0:keep.size;
+    text('safety',t(k?'kept':'safety',{n:k}));
+    $('safety').classList.toggle('warn',k>0);
+    if(editing || !draft) return;
+    const {counts}=Linen.render(draft);
+    for(const type of Object.keys(counts)) text(type+'Count',t(type+'Count',{n:draft.items.filter(m=>m.type===type).length}));
+    const u=new Set(draft.items.filter((m,i)=>!keep.has(i)).map(m=>m.alias)).size;
+    text('result',t(!n?'noHits':n===k?'none':k?'keptCount':'summary',{n:n-k,u,k}));
+    visible('#totals svg',!!u && !k);
+    if(n) select(current,false);
+  }
+  function draw() {
+    for(const id of ['original','masked']) {
+      const block=$(id), fragment=document.createDocumentFragment();
+      let cursor=0;
+      draft.items.forEach((item,i)=>{
+        fragment.append(draft.text.slice(cursor,item.at));
+        const btn=document.createElement('button');
+        btn.className='hit';
+        btn.dataset.index=i;
+        btn.textContent=id==='original'||keep.has(i)?item.value:item.alias;
+        btn.classList.toggle('kept',keep.has(i));
+        fragment.append(btn);
+        cursor=item.end;
+      });
+      fragment.append(draft.text.slice(cursor));
+      block.replaceChildren(fragment);
+    }
+    update();
+  }
+  function select(i,move=true) {
+    const n=draft.items.length;
+    current=(i+n)%n;
+    const m=draft.items[current];
+    text('position',t('position',{i:current+1,n}));
+    text('category',t(m.type));
+    text('value',m.value);
+    text('alias',m.alias);
+    $('alias').style.textDecoration=keep.has(current)?'line-through':'';
+    $('toggle').querySelector('span').textContent=t(keep.has(current)?'mask':'keep');
+    $('prev').disabled=$('next').disabled=n<2;
+    for(const id of ['original','masked']){
+      const block=$(id);
+      const before=block.querySelector('.current');
+      if(before) {before.classList.remove('current');before.removeAttribute('aria-current');}
+      const hit=block.querySelector('[data-index="'+current+'"]');
+      hit.classList.add('current');
+      hit.setAttribute('aria-current','true');
+      if(move) {
+        const box=block.getBoundingClientRect(), r=hit.getBoundingClientRect();
+        if(r.top<box.top+8 || r.bottom>box.bottom-8) block.scrollTop+=(r.top-box.top)-box.height/2;
+      }
+    }
+  }
+  function clearReply() {
+    $('reply').value='';
+    text('restored','');text('replyError','');
+    $('manual').value='';
+  }
+  function start(data,isDemo=false) {
+    const next=Linen.scan(data,counters);
+    draft=next; draft.demo=isDemo;
+    counters=next.next;
+    words=data.terms.join('\n');
+    current=0; keep=new Set(); demo=isDemo; editing=false; revision++;
+    clearReply(); error(); flash('');
+    $('input').value='';$('terms').value='';
+    draw();
+    $('original').scrollTop=$('masked').scrollTop=0;
+  }
+  function example() {
+    if(demo && draft && !editing && draft.text===t('example') && !keep.size && !$('reply').value) {
+      select(0); return;
+    }
+    start({text:t('example'),terms:[t('exampleName')]},true);
+  }
+  function empty() {
+    draft=undefined; words=''; keep.clear(); current=0; revision++;
+    clearReply();
+    for(const id of ['value','alias','original','masked']) text(id,'');
+    edit();
+  }
+  function count() {
+    text('size',$('input').value.length.toLocaleString(lang)+' / 50,000');
+  }
+  function edit() {
+    editing=true; demo=!!draft?.demo;
+    $('input').value=draft?.text || '';
+    $('terms').value=words;
+    count(); error(); flash('');update();
+    $('input').focus();
+  }
+  function busyState(value) {
+    busy=value;
+    for(const id of ['new','sample','review','import','back','input','terms']) $(id).disabled=value;
+    document.querySelector('.desk').setAttribute('aria-busy',value);
+  }
+  function review() {
+    if(busy) return;
+    busyState(true);flash('scanning');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      try {
+        const data={text:$('input').value,terms:readTerms()};
+        if(draft && draft.text===data.text && words===data.terms.join('\n')) cancelEdit();
+        else start(data);
+        $('original').focus({preventScroll:true});
+      } catch(e) {
+        error(e.message==='terms'?'badTerms':e.message);
+      } finally {busyState(false);flash('');}
+    }));
+  }
+  function cancelEdit() {
+    $('input').value=''; $('terms').value='';
+    editing=false; demo=draft.demo;
+    error(); update(); $('edit').focus();
+  }
+  function modal(panel,title) {
+    flash('');
+    for(const id of ['guide','question','fallback','replyArea']) show(id,panel===id);
+    text('dialogTitle',t(title));
+    $('dialog').showModal();
+  }
+  function ask(title,desc,label,action) {
+    confirmAction=action;
+    text('detail',t(desc,{n:keep.size}));
+    text('confirm',t(label));
+    modal('question',title);
+    $('cancel').focus();
+  }
+  function protect(action) {
+    if((draft && !demo) || $('input').value || $('terms').value || $('reply').value)
+      ask('discard','lose','continue',action);
+    else action();
+  }
+  async function copy() {
+    if(editing || !draft || keep.size===draft.items.length) return;
+    const result=Linen.render(draft,keep).text;
+    const rev=revision;
+    try {
+      await navigator.clipboard.writeText(result);
+      if(revision===rev && !editing) flash('copied');
+    } catch {
+      if(revision!==rev || editing || $('dialog').open) return;
+      $('manual').value=result;
+      modal('fallback','copy');
+      $('manual').focus();$('manual').select();
+    }
+  }
+  async function load(file) {
+    busyState(true);flash('reading');error();
+    try {
+      if(!/\.txt$/i.test(file.name) || file.size>200000) throw Error();
+      const value=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+      if(!value.trim() || value.length>50000 || value.includes('\0')) throw Error();
+      $('input').value=value; $('terms').value=''; demo=false; show('fiction',false);
+      count();
+    } catch {error('fileError');}
+    finally {busyState(false);flash('');$('input').focus();}
+  }
+  $('file').onchange=()=>{
+    const file=$('file').files[0]; $('file').value='';
+    if(!file) return;
+    if($('input').value || $('terms').value) ask('replace','replaceInfo','continue',()=>load(file));
+    else load(file);
+  };
+  $('import').onclick=()=>$('file').click();
+  $('input').oninput=()=>{demo=false;show('fiction',false);count();error();};
+  $('terms').oninput=()=>{demo=false;show('fiction',false);error();};
+  $('en').onclick=()=>language('en');
+  $('zh').onclick=()=>language('zh-CN');
+  $('new').onclick=()=>protect(empty);
+  $('sample').onclick=()=>protect(example);
+  $('edit').onclick=edit;
+  $('review').onclick=()=>{
+    if($('reply').value && (draft.text!==$('input').value || words!==readTerms().join('\n')))
+      ask('discard','lose','continue',review);
+    else review();
+  };
+  $('back').onclick=()=>{
+    if($('input').value!==draft.text || $('terms').value!==words)
+      ask('back','replaceInfo','continue',cancelEdit);
+    else cancelEdit();
+  };
+  $('next').onclick=()=>select(current+1);
+  $('prev').onclick=()=>select(current-1);
+  for(const id of ['original','masked']) $(id).onclick=e=>{
+    const b=e.target.closest('.hit');
+    if(b) select(Number(b.dataset.index));
+  };
+  $('toggle').onclick=()=>{
+    if(keep.has(current)) keep.delete(current); else keep.add(current);
+    revision++; flash('');
+    text('restored',''); text('replyError','');
+    draw();select(current);
+  };
+  $('copy').onclick=()=>keep.size?ask('confirmCopy','visible','copyAnyway',copy):copy();
+  $('help').onclick=()=>modal('guide','guide');
+  $('restore').onclick=()=>{modal('replyArea','restore');$('reply').focus();};
+  $('reply').oninput=()=>{text('restored','');text('replyError','');};
+  $('reveal').onclick=()=>{
+    text('restored','');text('replyError','');
+    try {
+      const raw=$('reply').value;
+      const out=Linen.restore(draft,raw,keep);
+      if(raw===out) text('replyError',t('noMatch')); else text('restored',out);
+    } catch(e) {text('replyError',t(e.message));}
+  };
+  $('close').onclick=$('cancel').onclick=()=>{$('dialog').close();confirmAction=null;};
+  $('dialog').oncancel=()=>{confirmAction=null;};
+  $('dialog').onclose=()=>{if(!$('dialog').open) $('manual').value='';};
+  $('confirm').onclick=()=>{
+    const action=confirmAction;
+    $('dialog').close();confirmAction=null;action?.();
+  };
+  window.addEventListener('pageshow',e=>{if(e.persisted) location.reload();});
+  localize();
+  example();
+})();
+
+</script>
+</body>
+</html>

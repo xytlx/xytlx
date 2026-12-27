@@ -1,0 +1,735 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html id="root" lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXPathHyssop</title>
+<style>*{box-sizing:border-box}
+:root{
+  --ink:#18332d;--pine:#11624e;--mint:#e3f3ea;--paper:#f1f5f1;--slate:#53665f;
+  --line:#d4dfd9;--amber:#8b4c14;--sand:#fff3df;--mono:Consolas,"Lucida Console",monospace;
+  background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;scrollbar-color:#90a79c var(--paper);caret-color:var(--pine)
+}
+*::selection{background:#b9e7d1;color:#153e31}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.wrap{width:min(1360px,94%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,.brand,.privacy,.line,.field,.actions,.seg,.resultLabel,.badge,.laneTitle,.switches,.step,.legend,.copy,.railName,.pair,.notice{display:flex;align-items:center}
+.bar{min-height:74px;gap:20px;flex-wrap:wrap;padding:12px 0}
+.brand{gap:12px;margin-right:auto;font-size:22px;letter-spacing:-.035em}
+.brand svg{width:39px;height:39px}
+.privacy,.field,.resultLabel,.laneTitle,.notice,.railName{gap:8px}
+.privacy,.foot,small,.legend{color:var(--slate);font-size:13px}
+i{display:inline-flex;flex:none;align-items:center;justify-content:center}
+i svg{width:18px;height:18px}
+.privacy i,.field i,.link i,.notice i{color:var(--pine)}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #879e94;background:white;border-radius:8px;min-width:0}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:7px 15px;font-size:14px;font-weight:600;line-height:1.3}
+button:hover:not(:disabled),select:hover{background:#edf6ef;border-color:var(--pine);color:#084735}
+button:disabled{opacity:.56;cursor:default}
+:focus-visible{outline:3px solid #0e7765;outline-offset:3px}
+.primary{background:var(--pine);color:white;border-color:var(--pine)}
+.primary:hover:not(:disabled){background:#084437;color:white}
+.link,.quiet,.mini{background:transparent;border-color:transparent}
+.link{color:var(--pine);padding:5px;min-height:32px}
+.quiet{padding-inline:6px}
+.seg{background:#edf2ef;border-radius:9px;padding:3px;gap:2px}
+.seg button{padding:7px 13px;min-height:32px;border:0;background:transparent;color:#435a50;font-size:13px;border-radius:7px}
+.seg [aria-pressed=true]{background:white;color:#13503f;box-shadow:0 1px 4px #17352c24}
+main.wrap{display:grid;grid-template-columns:clamp(310px,27vw,375px) minmax(0,1fr);gap:clamp(20px,2.4vw,38px);padding:28px 0;align-items:start}
+.sheet{border:1px solid var(--line);background:white;border-radius:16px;min-width:0}
+.editor{padding:20px 23px 23px}
+.line{justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1{font-size:clamp(24px,2.1vw,32px);font-weight:650;letter-spacing:-.035em;line-height:1.22}
+h2{font-size:19px;letter-spacing:-.015em;font-weight:650}
+h3{font-size:16px;font-weight:650}
+.headline{min-height:42px;margin:0 0 17px}
+.workspace,.two>*,.pair>*,.lane,.step>*,.answer,.rows{min-width:0}
+.example{position:relative;margin:15px 0 20px}
+.example i{position:absolute;top:13px;left:12px;pointer-events:none;color:var(--pine)}
+.example select{background:#eef5ef;border:1px solid #a3b7aa;padding-left:37px;color:#205a45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+label{font-size:14px;font-weight:600;display:block}
+.editor>label{margin-top:17px}
+input,textarea,select{display:block;width:100%;margin-top:7px;padding:10px 11px;font:14px/1.48 var(--mono);background:#fbfcfa}
+select{font:600 14px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;height:43px}
+textarea{resize:vertical;overflow-wrap:anywhere;word-break:break-all;min-height:60px}
+input::placeholder,textarea::placeholder{color:#586b62}
+small{display:block;margin-top:6px}
+.actions{gap:10px;margin-top:21px}
+.actions button{min-height:44px}
+.actions .primary{flex:1}
+#error{margin-top:12px;color:#982e18;font-size:14px}
+.summary{background:#173f35;color:white;border-radius:16px;padding:21px 25px 17px;overflow-wrap:anywhere}
+.pair{align-items:stretch}
+.answer{flex:1;padding-right:12px}
+.answer+.answer{border-left:1px solid #527468;padding-right:0;padding-left:25px}
+.resultLabel{color:#c1e1d4;font-weight:600;font-size:14px}
+.resultLabel small{margin:0 0 0 auto;color:inherit;font:13px var(--mono)}
+.answer strong{font:600 clamp(17px,1.45vw,22px)/1.45 var(--mono);display:block;margin:9px 0 3px;overflow-wrap:anywhere}
+.answer .miss{font:600 18px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:#ffd490}
+.answer .warning{color:#ffdeae;font-size:13px}
+.reason{display:flex;align-items:center;gap:13px;margin-top:16px;padding-top:15px;border-top:1px solid #42665a;color:#e6f2eb;font-size:14px}
+.badge{display:inline-flex;gap:6px;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:650;white-space:nowrap}
+.badge i svg,.tag i svg{width:15px;height:15px}
+.warn{background:#ffdead;color:#663608}
+.ok{background:#c6f1d6;color:#105139}
+#history{font-size:13px;color:#c1e1d4;margin-top:9px}
+.trace{margin:19px 0 15px;padding:17px 22px 16px}
+.traceTop{padding-bottom:14px}
+.tabs{display:flex;gap:20px}
+.tabs button{border:none;border-bottom:2px solid transparent;border-radius:0;padding:4px 0;min-height:32px;color:var(--slate);font-weight:600}
+.tabs button[aria-pressed=true]{border-color:var(--pine);color:var(--pine)}
+.columns,.map{display:grid;grid-template-columns:minmax(0,1fr) clamp(76px,10vw,165px) minmax(0,1fr)}
+.columns{font-weight:600;color:var(--slate);font-size:14px;padding:0 0 9px}
+.columns>div:last-child{grid-column:3}
+.laneTitle i{color:var(--pine)}
+.map{position:relative;align-items:start}
+#links{position:absolute;top:0;overflow:visible;pointer-events:none;background:radial-gradient(#dae6df 1px,transparent 1px) 0 0/10px 10px}
+.lane{display:grid;gap:6px}
+.step{gap:10px;background:#f7f9f7;padding:8px 10px;border:1px solid #e2eae4;border-radius:8px;position:relative;min-height:49px}
+.step.hit{background:#e1f3e8;border-color:#7eb99f;color:#0b4d37}
+.step.caution{background:#fff8ec;border-color:#ebd6b4}
+.num{color:var(--slate);font:13px var(--mono);flex:none}
+.dir{font:15px/1.3 var(--mono);overflow-wrap:anywhere;flex:auto}
+.hit .dir{font-weight:bold}
+.tags{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;max-width:48%;flex:none}
+.tag{display:inline-flex;align-items:center;gap:4px;color:#4f6359;font-size:12px;font-weight:600}
+.tag.match{color:#12553f}
+.tag.alert{color:#814a13}
+.mini{min-height:30px;width:30px;padding:4px;flex:none;color:#465c51;border-radius:6px}
+.step .mini{margin:-3px -5px -3px -6px}
+.mini:hover:not(:disabled){background:white}
+.legend{justify-content:space-between;gap:10px;margin-top:13px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i svg{width:24px;color:var(--pine)}
+.detail{border-top:1px solid var(--line);padding:11px 0;color:#314f44;overflow-wrap:anywhere}
+.detail p{margin:6px 0}
+.detail code{font:14px var(--mono)}
+.trial{gap:14px;border-radius:13px;border:1px solid #bbd1c3;padding:16px 19px;background:#e7f0e9}
+.trial small{margin:3px 0 0;color:#405c50}
+.switches{gap:8px;flex-wrap:wrap}
+.foot{margin:13px 2px 0;display:flex;align-items:center;gap:7px}
+.notice{min-height:190px;justify-content:center;padding:26px;text-align:center}
+dialog{color:var(--ink);width:min(520px,90%);border:0;border-radius:16px;padding:24px;box-shadow:0 12px 50px #00000029}
+dialog::backdrop{background:#122e2870}
+#content p,#content h3,#content label{margin:13px 0}
+#content label input[type=checkbox]{display:inline-block;width:auto;accent-color:var(--pine)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){#links path{animation:draw .28s ease-out}@keyframes draw{from{stroke-dasharray:0 500}to{stroke-dasharray:500 0}}}
+@media(max-width:1180px){
+  .wrap{width:96%}.editor,.trace,.summary{padding:16px}.step{gap:6px;padding-inline:7px}.dir{font-size:14px}.tags{max-width:43%}
+  .columns,.map{grid-template-columns:minmax(0,1fr) 8vw minmax(0,1fr)}.answer+.answer{padding-left:15px}
+  .step .mini{margin-left:0}.bar{gap:12px}
+}
+@media(max-width:1000px){
+  main.wrap{grid-template-columns:285px minmax(0,1fr);gap:15px}.tag i{display:none}.reason{align-items:start;flex-direction:column;gap:8px}
+  .dir{font-size:13px}.editor{padding:15px}.trace{padding:14px}.tags{max-width:39%}.privacy{display:none}
+}
+@media(max-width:890px){
+  main.wrap{grid-template-columns:minmax(0,1fr)}.editor{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .editor>*{min-width:0}.editor>label,.example,.actions,.editor small{margin:0}.editor .line,.editor .actions,#error{grid-column:1/-1}
+  .editor small{align-self:center}.bar{gap:6px}.wrap{width:94%}.brand{font-size:18px}.brand svg{width:34px;height:34px}
+}
+@media(max-width:600px){
+  .editor{display:block}.editor>label,.example,.actions{margin:12px 0}
+  .pair{display:block}.answer+.answer{border:0;padding-left:0;margin-top:12px}
+  .step{flex-wrap:wrap}.tags{max-width:100%}.num{font-size:12px}.step .mini{margin-left:auto}
+  .railName{flex-wrap:wrap}.bar{justify-content:space-between}.brand{width:100%}
+}</style>
+</head>
+<body>
+<header><div class="bar wrap">
+  <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#135646"/>
+  <path d="M17 48V16M17 39C17 24 46 40 46 23V16M46 36V48" stroke="#e8fff3" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <circle cx="17" cy="15" r="6" fill="#e8fff3"/>
+  <circle cx="46" cy="15" r="6" fill="#ffc477"/>
+  <circle cx="46" cy="48" r="6" fill="#93e2be"/>
+</svg><b>LXPathHyssop</b></div>
+  <div class="privacy"><i data-icon="shield"></i><span data-text="privacy"></span></div>
+  <button id="help" class="quiet"><i data-icon="help"></i><span data-text="help"></span></button>
+  <div class="seg"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+  <section class="sheet editor" aria-labelledby="inputTitle">
+    <div class="line"><h2 id="inputTitle" data-text="inputTitle"></h2>
+      <button id="import" class="link"><i data-icon="upload"></i><span data-text="import"></span></button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="example">
+      <i data-icon="case"></i><select id="sample" data-label="sample">
+        <option value="user" data-text="user" disabled></option>
+        <option value="posix" data-text="posix"></option>
+        <option value="windows" data-text="windows"></option>
+        <option value="session" data-text="session"></option>
+      </select>
+    </div>
+    <div class="two">
+      <label><span data-text="command"></span><input id="command" spellcheck="false" autocomplete="off" placeholder="npx"></label>
+      <label><span data-text="platform"></span><select id="platform"><option value="posix">POSIX</option><option value="windows">Windows</option></select></label>
+    </div>
+    <label id="extBox" hidden>PATHEXT<input id="ext" placeholder=".COM;.EXE;.BAT;.CMD" spellcheck="false"></label>
+    <label><span class="field"><i data-icon="terminal"></i><span data-text="terminalPath"></span></span>
+      <textarea id="terminal" rows="3" spellcheck="false"></textarea></label>
+    <label><span class="field"><i data-icon="assistant"></i><span data-text="assistantPath"></span></span>
+      <textarea id="assistant" rows="3" spellcheck="false"></textarea></label>
+    <label><span class="field"><i data-icon="file"></i><span data-text="files"></span></span>
+      <textarea id="files" rows="3" spellcheck="false"></textarea></label>
+    <small id="hint" data-text="hint"></small>
+    <div class="actions"><button class="primary" id="compare"><i data-icon="compare"></i><span data-text="compare"></span></button>
+      <button id="clear" data-text="clear"></button></div>
+    <p id="error" role="alert" hidden></p>
+  </section>
+  <section class="workspace" aria-labelledby="title">
+    <div class="line headline"><h1 id="title" data-text="title"></h1>
+      <button id="export"><i data-icon="download"></i><span data-text="export"></span></button>
+    </div>
+    <div id="result"></div>
+    <div id="status" role="status" class="sr"></div>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="line"><h2 id="modalTitle"></h2><button class="mini" id="close" data-label="close"><i data-icon="close"></i></button></div><div id="content"></div></dialog>
+<script>'use strict';
+
+// Pure lexical model. No OS APIs, shell expansion or filesystem access.
+const PathModel = (() => {
+  const defaults = '.COM;.EXE;.BAT;.CMD';
+  const fields = ['command','platform','terminal','assistant','files','trial','redact','pathext'];
+  const control = /[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u;
+  const simple = (s, n) => typeof s === 'string' && s.length <= n && !control.test(s);
+  const variable = /%[^%]+%|\$(?:[a-zA-Z_0-9{(])|^~(?:[\\/]|$)/;
+  const temp = /(?:^|[\\/])(?:tmp|temp|fnm_multishells|var[\\/]folders|run[\\/]user)(?:[\\/]|$)/i;
+
+  function splitPath(value, windows, fail) {
+    if (!simple(value,32768)) fail('Use a single PATH line up to 32,768 characters.','PATH 请用一行，最多 32,768 个字符。');
+    if (!windows) return value.split(':');
+    const list = [];
+    let quoted = false, start = 0;
+    for (let i = 0; i <= value.length; i++) {
+      if (value[i] === '"') quoted = !quoted;
+      if ((value[i] === ';' && !quoted) || i === value.length) {
+        const part = value.slice(start,i).trim();
+        if (part.includes('"') && !/^"[^"]*"$/.test(part))
+          fail('Wrap a whole Windows entry in paired quotes.','请用一对英文双引号包住整条 Windows 目录。');
+        list.push(part);
+        start = i+1;
+      }
+    }
+    return list;
+  }
+  function unquote(str, win) {
+    return win && str.startsWith('"') ? str.slice(1,-1) : str;
+  }
+  function canonical(path, win) {
+    if (variable.test(path)) return null;
+    let p = path;
+    if (win) {
+      p = p.replaceAll('\\','/').toLowerCase();
+      if (!/^(?:[a-z]:\/|\/\/[^/]+\/[^/]+)/.test(p) || /[<>:"|?*]/.test(p.replace(/^[a-z]:/,''))) return null;
+    } else if (!p.startsWith('/')) return null;
+    const parts = p.split('/').filter(x=>x && x!=='.');
+    if (parts.includes('..')) return null;
+    return (win && p.startsWith('//') ? '//' : win ? '' : '/') + parts.join('/');
+  }
+  function compare(input, lang = 'en') {
+    const t = (en, zh) => lang === 'zh-CN' ? zh : en;
+    function fail(en, zh) { throw new Error(t(en,zh)); }
+    if (!input || typeof input !== 'object' || Array.isArray(input) ||
+        Object.keys(input).some(k=>!fields.includes(k)) ||
+        !['windows','posix'].includes(input.platform) ||
+        (input.redact !== undefined && typeof input.redact !== 'boolean'))
+      fail('Check the case fields and choose windows or posix.','请检查输入字段，平台选 windows 或 posix。');
+    const {platform, command, files = [], redact = false, trial} = input;
+    const win = platform === 'windows';
+    if (!simple(command,100) || !command.trim() || command !== command.trim() ||
+        /[\\/:*?"<>|]/.test(command) || /^\.+$/.test(command) || variable.test(command))
+      fail('Enter a launcher name only (1–100 characters, no path or variables).','只填启动器文件名（1–100 个字符），不要填路径或变量。');
+    if (input.pathext !== undefined && (!win || !simple(input.pathext,256)))
+      fail('PATHEXT is Windows-only, up to 256 characters.','PATHEXT 仅用于 Windows，最多 256 个字符。');
+    const ext = win ? [...new Set((input.pathext || defaults).toLowerCase().split(';').map(x=>x.trim()))] : [];
+    if (ext.length > 16 || ext.some(x=>!/^\.[a-z0-9_-]{1,16}$/.test(x)))
+      fail('Use up to 16 extensions, for example .EXE;.CMD','最多 16 个扩展名，例如 .EXE;.CMD');
+    if (!Array.isArray(files) || files.length > 256)
+      fail('Provide a list of up to 256 full file paths.','可执行文件清单最多 256 条完整路径。');
+    const lookup = new Map();
+    let total = 0;
+    for (const [i,f] of files.entries()) {
+      if (!simple(f,1024) || (total += f.length) > 65536)
+        fail('Limit each file to 1,024 characters and the list to 65,536.','文件路径每条最多 1,024 个字符，清单共计最多 65,536 个。');
+      const key = canonical(f,win);
+      const sep = win ? /[\\/]/ : /\//;
+      if (!key || ['', '.','..'].includes(f.split(sep).at(-1)) || (win && key.startsWith('//') && key.split('/').length < 5))
+        fail('File '+(i+1)+' needs an absolute path without variables or ..','第 '+(i+1)+' 条请填绝对文件路径，去掉变量和 ..');
+      if (!lookup.has(key)) lookup.set(key, redact ? 'F'+(i+1) : f);
+    }
+    const names = win ? (command.includes('.') ? [command.toLowerCase()] : ext.map(e=>command.toLowerCase()+e)) : [command];
+    const aliases = new Map();
+    const excludedByDirectory = new Map();
+    if (win && !command.includes('.')) {
+      for (const [full,value] of lookup) {
+        const slash = full.lastIndexOf('/');
+        const base = full.slice(slash+1);
+        if (!base.includes('.') || base.slice(0,base.lastIndexOf('.')) !== command.toLowerCase() || names.includes(base)) continue;
+        const dir = full.slice(0,slash);
+        if (!excludedByDirectory.has(dir)) excludedByDirectory.set(dir,[]);
+        excludedByDirectory.get(dir).push(value);
+      }
+    }
+    function lane(path) {
+      const parts = splitPath(path, win, fail);
+      if (parts.length>128 || parts.some(x=>x.length>1024))
+        fail('Limit each PATH to 128 directories of up to 1,024 characters.','每组 PATH 最多 128 个目录，每条最多 1,024 个字符。');
+      const order = new Map();
+      let hit = null, index = null, uncertain = !files.length;
+      const rows = parts.map((raw,i)=>{
+        const dir = unquote(raw,win);
+        const key = canonical(dir,win);
+        const duplicate = key ? order.get(key) || null : null;
+        if (key && !duplicate) order.set(key,i+1);
+        const matches = key && !duplicate
+          ? names.map(n=>lookup.get(key.replace(/\/$/,'')+'/'+n)).filter(Boolean) : [];
+        const shadowed = !!(hit && matches.length);
+        if (!hit && !key) uncertain = true;
+        if (!hit && matches.length) { hit = matches[0]; index = i+1; }
+        const token = key || '?'+dir;
+        if (!aliases.has(token)) aliases.set(token, 'D'+(aliases.size+1));
+        return {rank:i+1, directory:redact ? aliases.get(token) : raw, unknown:!key,
+          temporary:temp.test(dir), duplicate, matches, shadowed,
+          excluded:duplicate ? [] : (excludedByDirectory.get(key) || [])};
+      });
+      return {rows,hit,index,uncertain,order};
+    }
+    function pair(assistantPath) {
+      const terminal = lane(input.terminal), assistant = lane(assistantPath);
+      for (const [side,other] of [[terminal,assistant],[assistant,terminal]]) {
+        for (const [key,rank] of side.order) side.rows[rank-1].peer = other.order.get(key) || null;
+        for (const r of side.rows) if (r.peer === undefined)
+          r.peer = r.duplicate ? side.rows[r.duplicate-1].peer : null;
+      }
+      delete terminal.order;
+      delete assistant.order;
+      const left = terminal.hit, right = assistant.hit;
+      const outcome = !files.length ? 'insufficient' : !left && !right ? 'neither'
+        : !left ? 'assistantOnly' : !right ? 'terminalOnly' : left === right ? 'same' : 'different';
+      const a = terminal.rows[terminal.index-1], b = assistant.rows[assistant.index-1];
+      let explanation;
+      if (!files.length) explanation = t('Supply known executable paths to identify a first match.','请提供已知可执行文件路径，才能判断首个命中。');
+      else if (!left && !right) explanation = t('Neither PATH matches a listed file. Check the name, platform and file list.','两侧均未命中清单中的文件。请核对名称、平台和文件清单。');
+      else if (left === right) explanation = t('Both searches reach the same listed launcher first.','两边首个命中的是清单中的同一启动器。');
+      else if (a && !a.peer) explanation = t('The terminal match is in a directory missing from the assistant’s resolved entries.','终端命中目录未出现在助手可解析的目录中。');
+      else if (b && !b.peer) explanation = t('The assistant match is in a directory absent from the terminal’s resolved entries.','助手命中目录未出现在终端可解析的目录中。');
+      else explanation = t('The search order is reversed. Each side reaches a different launcher first.','目录顺序颠倒，两侧优先命中了不同的启动器。');
+      const notes = [];
+      const rows = [...terminal.rows,...assistant.rows];
+      if (terminal.uncertain || assistant.uncertain)
+        notes.push(t('Evidence is incomplete. Earlier unresolved entries or missing file data may change the result.','证据不足。靠前的未解析条目或缺失的文件信息可能改变结论。'));
+      if (rows.some(r=>r.excluded.length))
+        notes.push(t('PATHEXT excludes a listed filename suffix. Check the supplied extension order.',
+          'PATHEXT 未包含清单中某个文件的扩展名，请核对扩展名列表及顺序。'));
+      if (rows.some(r=>r.temporary))
+        notes.push(t('A temporary or session directory may change between launches. Verify a stable location.','临时或会话目录可能随启动变化，请核实稳定位置。'));
+      if (rows.some(r=>r.duplicate))
+        notes.push(t('Repeated directories do not add new candidates.','重复目录不会增加新候选。'));
+      if (rows.some(r=>r.shadowed || r.matches.length>1))
+        notes.push(t('A first match hides later candidates. Check which version you intended.','首个命中遮挡了其他候选，请确认需要的版本。'));
+      if (left && left !== right)
+        notes.push(a.temporary ? t('Confirm a persistent launcher before testing a new order.','调整前请先确认可长期使用的启动器。') :
+          t('If the terminal target is intended, try its directory first in the assistant preview.','若需与终端一致，可在预演中把终端命中目录移到助手首位。'));
+      return {outcome,terminal,assistant,explanation,notes};
+    }
+    const result = {platform,command:redact ? '…' : command,redacted:redact,
+      extensions:redact ? [] : ext, candidateCount:lookup.size,
+      scope:t('Listed files only. No disk, shell or environment checks.','仅对照所给清单，未检查磁盘、命令行或环境变量。'),
+      before:pair(input.assistant)};
+    if (trial !== undefined) result.after = pair(trial);
+    return result;
+  }
+  return {compare,defaults};
+})();
+if (typeof module !== 'undefined') module.exports = PathModel;</script>
+<script>'use strict';
+(() => {
+  const $ = id=>document.getElementById(id);
+  const pref='LXPathHyssop.lang';
+  let lang='en';
+  try { if(localStorage.getItem(pref)==='zh-CN') lang='zh-CN'; } catch {}
+  const t=(en,zh)=>lang==='zh-CN'?zh:en;
+  const words={
+    privacy:['Offline only','仅本地运行'],help:['Guide','使用指南'],inputTitle:['Search inputs','查找条件'],
+    title:['Command lookup','命令查找对照'],export:['Export','导出'],import:['Import JSON','导入 JSON'],
+    sample:['Load an example','载入示例'],user:['Your inputs','自填数据'],posix:['Sample · Different order','示例 · 查找顺序不同'],
+    windows:['Sample · Missing folder','示例 · 缺少目录'],session:['Sample · Session path','示例 · 会话临时目录'],
+    command:['Command','命令名'],platform:['Platform','平台'],terminalPath:['Terminal PATH','终端 PATH'],
+    assistantPath:['Assistant PATH','助手 PATH'],files:['Known executables','已知可执行文件'],
+    hint:['One full path per line. No disk scan.','每行一个完整路径。不会扫描磁盘。'],
+    compare:['Compare paths','对照路径'],clear:['Clear','清空'],close:['Close','关闭'],
+    terminal:['Terminal','终端'],assistant:['Assistant','助手'],same:['Same launcher','同一启动器'],
+    different:['Different launchers','不同启动器'],terminalOnly:['Terminal only','仅终端命中'],
+    assistantOnly:['Assistant only','仅助手命中'],neither:['No listed match','清单内未命中'],
+    insufficient:['Need file paths','需要文件清单'],undo:['Undo step','撤销一步'],trial:['Preview','预演'],
+    unknown:['Unresolved','未解析'],duplicate:['Repeat','重复'],temporary:['Session?','疑似临时'],
+    shadowed:['Hidden','被遮挡'],hit:['First hit','首个命中'],missing:['Only here','此侧独有'],
+    uncertain:['Tentative','证据不足'],badJSON:['Choose valid UTF-8 case JSON up to 256 KiB.','请选择有效的 UTF-8 案例 JSON，最大 256 KiB。'],
+    waiting:['Reading case…','正在读取案例…'],dirty:['Inputs changed. Compare paths to update the trace.','输入已变更。请点“对照路径”更新结果。'],
+    blank:['Enter a command and two PATH values or load a sample.','填写命令名和两份 PATH，或载入示例。'],
+    warn:['Replace your current inputs and preview? Export them first if you need a copy.','要替换当前输入和预演吗？如需留存，请先取消并导出。'],
+    adjust:['Edit preview','手动预演'],move:['Move to the front of the assistant preview','移至助手预演首位']
+  };
+  const msg=key=>t(...words[key]);
+  const shapes={
+    shield:'M12 3 4 6v6q0 6 8 9 8-3 8-9V6z M8.5 12l2.5 2.5 5-5',
+    help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 4 2.8q-1 .3-1 2 M12 17h.01',
+    upload:'M12 15V3m-5 5 5-5 5 5 M4 14v6h16v-6',
+    download:'M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5',
+    case:'M3 7h7l2 2h9v11H3z M4 7V4h7l2 2h7v3',
+    terminal:'M3 4h18v16H3z M7 9l3 3-3 3m6 0h4',
+    assistant:'M3 8h18v12H3z M12 8V4m-2 0h4 M8 13v2m8-2v2 M1 12v4m22-4v4',
+    file:'M5 3h9l5 5v13H5z M14 3v6h5M9 13h6m-6 4h4',
+    compare:'M3 7h17l-4-4m5 14H4l4 4M20 7l-4 4M4 17l4-4',
+    close:'M5 5l14 14M5 19 19 5',up:'M5 5h14M12 21V9m-5 5 5-5 5 5',
+    check:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
+    hidden:'M4 4l16 16M4 9l-2 3q6 9 14 6M8 6q8-4 14 6l-2 3M10 10a3 3 0 0 0 4 4',
+    wire:'M2 18C13 18 11 6 22 6M2 6C13 6 11 18 22 18',
+    dot:'M5 5h14v14H5zM9 9h6v6H9z',
+    undo:'M9 5 3 11l6 6M3 11h11a6 6 0 0 1 6 6v2',
+    edit:'M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4',
+    info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 11v5m0-9h.01',
+    clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l3 2',
+    flag:'M5 21V4h14l-3 5 3 5H5'
+  };
+  function svg(key) {
+    return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+shapes[key]+'"/></svg>';
+  }
+  const icon=k=>'<i>'+svg(k)+'</i>';
+  document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=svg(el.dataset.icon));
+  const safe=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+  const examples={
+    posix:{platform:'posix',command:'npx',terminal:'/opt/node/bin:/usr/local/bin:/usr/bin:/bin:/opt/shims',
+      assistant:'/usr/local/bin:/opt/shims:/usr/bin:/opt/node/bin:/bin',files:['/opt/node/bin/npx','/opt/shims/npx']},
+    windows:{platform:'windows',command:'npx',terminal:'C:\\Node Tools;C:\\Apps\\bin;C:\\Tools;D:\\CLI',
+      assistant:'C:\\Tools;D:\\CLI;C:\\Apps\\bin',files:['C:\\Node Tools\\npx.cmd','C:\\Node Tools\\node.exe'],pathext:'.EXE;.CMD;.BAT'},
+    session:{platform:'posix',command:'npx',terminal:'/tmp/fnm/7/bin:/opt/node/bin:/usr/bin:/bin',
+      assistant:'$NODE_HOME/bin:/usr/bin:/bin:/usr/bin',files:['/tmp/fnm/7/bin/npx','/opt/node/bin/npx']}
+  };
+  let steps=[],current=null,mode='paths',errorCode='',invalid=null,dirty=false,privateCase=false,source='posix',loading=false;
+  const sep=()=>$('platform').value==='windows'?';':':';
+  function data() {
+    const windows=$('platform').value==='windows';
+    const c={platform:$('platform').value,command:$('command').value,
+      terminal:$('terminal').value,assistant:$('assistant').value,
+      files:$('files').value.split(/\r?\n/).filter(Boolean)};
+    if(windows) c.pathext=$('ext').value;
+    if(steps.length) c.trial=steps.at(-1).path;
+    return c;
+  }
+  function localize() {
+    $('root').lang=lang;
+    document.title='LXPathHyssop · '+msg('title');
+    document.querySelectorAll('[data-text]').forEach(el=>el.textContent=msg(el.dataset.text));
+    document.querySelectorAll('[data-label]').forEach(el=>el.setAttribute('aria-label',msg(el.dataset.label)));
+    for(const id of ['en','zh']) $(id).setAttribute('aria-pressed',String((id==='en')===(lang==='en')));
+    const win=sep()===';';
+    $('extBox').hidden=!win;
+    $('terminal').placeholder=win?'C:\\Tools;C:\\Apps':'/opt/bin:/usr/bin';
+    $('assistant').placeholder=win?'C:\\Apps':'/usr/bin';
+    $('files').placeholder=win?'C:\\Tools\\npx.cmd':'/opt/bin/npx';
+    if(errorCode) showError(errorCode,invalid);
+  }
+  function showError(code,bad=null) {
+    errorCode=code; invalid=bad;
+    let text=code?msg(code):'';
+    if(bad) {
+      try {PathModel.compare(bad.input,lang);}
+      catch(e){text=e.message;}
+    }
+    $('error').textContent=text;
+    $('error').hidden=!text;
+  }
+  function changeLanguage(to) {
+    lang=to;
+    try {localStorage.setItem(pref,lang);} catch {}
+    localize();
+    render();
+  }
+  function replaceAllowed() {
+    return (!privateCase && !steps.some(step=>step.manual)) || confirm(msg('warn'));
+  }
+  function fill(c,key) {
+    source=key;
+    $('sample').value=key;
+    for(const el of ['command','platform','terminal','assistant']) $(el).value=c[el];
+    $('files').value=(c.files||[]).join('\n');
+    $('ext').value=c.pathext||'';
+    steps=c.trial===undefined?[]:[{path:c.trial,manual:true}];
+    privateCase=key==='user'&&!!c.command;
+    current=c.command?data():null;
+    mode='paths';dirty=false;
+    showError('');
+    localize();render();
+  }
+  function changed() {
+    privateCase=true;dirty=true;source='user';$('sample').value=source;
+    showError('');localize();render();
+  }
+  function commit() {
+    const c=data();
+    if(dirty) delete c.trial;
+    try {PathModel.compare(c,lang);}
+    catch {showError('dirty',{input:c});return;}
+    if(dirty && steps.length && !confirm(t('Compare new inputs and discard the preview?','要放弃预演并对照新输入吗？'))) return;
+    if(dirty) steps=[];
+    current=c;dirty=false;
+    showError('');render();
+    $('status').textContent=t('Comparison complete. ','已完成对照。')+$('explanation').textContent;
+  }
+  const pad=n=>String(n).padStart(2,'0');
+  function answer(lane,key) {
+    const hit=lane.hit;
+    return '<div class="answer"><div class="resultLabel">'+icon(key)+msg(key)+
+      '<small>'+(lane.index?'#'+pad(lane.index):'—')+'</small></div><strong id="'+key+'Hit" class="'+(hit?'':'miss')+'">'+
+      safe(hit||msg(!current.files.length?'insufficient':'neither'))+'</strong>'+
+      (lane.uncertain?'<span class="warning">'+(current.files.length?t('Unresolved entries may change this result.','未解析条目可能改变结果。'):msg('uncertain'))+'</span>':'')+'</div>';
+  }
+  function tag(type,name,ico) {
+    return '<span class="tag '+type+'">'+(ico?icon(ico):'')+name+'</span>';
+  }
+  function row(r,lane,key) {
+    const isHit=r.rank===lane.index;
+    const flags=[];
+    if(isHit) flags.push(tag('match',msg('hit'),'check'));
+    if(r.shadowed) flags.push(tag('',msg('shadowed'),'hidden'));
+    if(r.matches.length>1) flags.push(tag('','+'+(r.matches.length-1)));
+    if(r.excluded.length) flags.push(tag('alert',t('Suffix skipped','跳过后缀')));
+    if(r.unknown) flags.push(tag('alert',msg('unknown')));
+    if(r.temporary) flags.push(tag('alert',msg('temporary'),'clock'));
+    if(r.duplicate) flags.push(tag('',msg('duplicate')+' #'+pad(r.duplicate)));
+    if(!flags.length && !r.peer) flags.push(tag('',msg('missing')));
+    const move=key==='assistant' && r.rank>1 && !r.unknown && !r.duplicate;
+    return '<div class="step '+(isHit?'hit':r.unknown||r.temporary?'caution':'')+'"><span class="num">'+pad(r.rank)+
+      '</span><span class="dir">'+safe(r.directory||t('(empty)','（空）'))+'</span>'+
+      (flags.length?'<span class="tags">'+flags.join('')+'</span>':'')+
+      (move?'<button class="mini" title="'+msg('move')+'" aria-label="'+msg('move')+' '+r.rank+'" data-move="'+r.rank+'">'+icon('up')+'</button>':'')+'</div>';
+  }
+  const columns=()=>'<div class="columns">'+['terminal','assistant'].map(key=>'<div class="laneTitle">'+icon(key)+msg(key)+'</div>').join('')+'</div>';
+  function table(pair) {
+    return columns()+'<div class="map"><div class="lane" id="left">'+pair.terminal.rows.map(r=>row(r,pair.terminal,'terminal')).join('')+
+      '</div><svg id="links" aria-hidden="true"></svg><div></div><div class="lane" id="right">'+
+      pair.assistant.rows.map(r=>row(r,pair.assistant,'assistant')).join('')+'</div></div><div class="legend"><span>'+
+      icon('wire')+t('Lines connect matching directories','连线表示两侧相同的目录')+'</span><span>'+
+      icon('up')+t('Move to first in preview','预演移到首位')+'</span></div>';
+  }
+  function findings(pair,report) {
+    let html=pair.notes.map(n=>'<p class="detail">'+n+'</p>').join('');
+    if(report.extensions.length) html+='<p class="detail">PATHEXT · '+safe(report.extensions.join(' → '))+'</p>';
+    for(const k of ['terminal','assistant']) {
+      html+='<div class="detail"><h3>'+msg(k)+'</h3>';
+      for(const r of pair[k].rows) {
+        const notes=[];
+        if(r.unknown) notes.push(t('Cannot resolve this entry without external information.','缺少外部信息，无法解析。'));
+        else if(r.duplicate) notes.push(msg('duplicate')+' #'+r.duplicate);
+        else if(!r.peer) notes.push(msg('missing'));
+        else notes.push(msg(k==='assistant'?'terminal':'assistant')+' #'+pad(r.peer));
+        if(r.temporary) notes.push(msg('temporary'));
+        if(!r.matches.length && !r.unknown && !r.duplicate) notes.push(msg(report.candidateCount?'neither':'insufficient'));
+        html+='<p><code>'+pad(r.rank)+' '+safe(r.directory)+'</code> · '+notes.join(' · ')+'</p>';
+        r.excluded.forEach(file=>html+='<p>'+t('Skipped by PATHEXT','PATHEXT 已跳过')+' · <code>'+safe(file)+'</code></p>');
+        r.matches.forEach((file,i)=>html+='<p>'+msg(i||r.shadowed?'shadowed':'hit')+' · <code>'+safe(file)+'</code></p>');
+      }
+      html+='</div>';
+    }
+    return html;
+  }
+  let activePair;
+  function wires() {
+    if(!$('links')) return;
+    const l=$('left'),r=$('right'),g=$('links');
+    const width=r.offsetLeft-l.offsetWidth;
+    const h=Math.max(l.offsetHeight,r.offsetHeight);
+    g.style.left=l.offsetWidth+'px';
+    g.setAttribute('width',width);g.setAttribute('height',h);
+    let lines='';
+    for(const item of activePair.terminal.rows) {
+      if(!item.peer||item.duplicate) continue;
+      const a=l.children[item.rank-1],b=r.children[item.peer-1];
+      const y1=a.offsetTop+a.offsetHeight/2, y2=b.offsetTop+b.offsetHeight/2;
+      const strong=item.matches.length>0;
+      const color=strong?'#248464':'#9db2a6';
+      lines+='<g fill="'+color+'"><path d="M1 '+y1+' C'+width*.49+' '+y1+' '+width*.51+' '+y2+' '+(width-1)+' '+y2+'" stroke="'+color+'" stroke-width="'+(strong?2.8:1.65)+'" fill="none"/>'+
+        '<circle cx="1" cy="'+y1+'" r="3.4"/><circle cx="'+(width-1)+'" cy="'+y2+'" r="3.4"/></g>';
+    }
+    g.innerHTML=lines;
+  }
+  const observer=new ResizeObserver(wires);
+  function render() {
+    observer.disconnect();
+    $('export').disabled=dirty||!current;
+    if(dirty||!current) {
+      $('result').innerHTML='<p class="sheet notice">'+icon('info')+msg(dirty?'dirty':'blank')+'</p>';
+      return;
+    }
+    const report=PathModel.compare(current,lang);
+    const pair=report.after||report.before;
+    activePair=pair;
+    const same=pair.outcome==='same';
+    const demo=steps.length>0;
+    const recommended=pair.terminal.hit&&!same&&!pair.terminal.rows[pair.terminal.index-1].temporary;
+    const action=recommended?'<button id="align" class="primary">'+icon('up')+t('Try terminal first','尝试终端优先')+'</button>':'';
+    const undo=demo?'<button id="undo">'+icon('undo')+msg('undo')+'</button>':'';
+    const history=demo?'<p id="history">'+t('Original assistant match','助手原始命中')+' · '+safe(report.before.assistant.hit||msg(!report.candidateCount?'insufficient':'neither'))+'</p>':'';
+    $('result').innerHTML='<div class="summary"><div class="pair">'+answer(pair.terminal,'terminal')+answer(pair.assistant,'assistant')+
+      '</div><div class="reason"><span class="badge '+(same?'ok':'warn')+'">'+icon(same?'check':'compare')+msg(pair.outcome)+'</span><p id="explanation">'+
+      pair.explanation+'</p></div>'+history+'</div><section class="sheet trace"><div class="line traceTop"><h2>'+
+      t('Search order','查找顺序')+'</h2><div class="tabs"><button id="paths" aria-pressed="'+(mode==='paths')+'">'+t('Paths','路径')+
+      '</button><button id="details" aria-pressed="'+(mode==='details')+'">'+t('Details','详细解释')+'</button></div></div>'+
+      (mode==='paths'?table(pair):findings(pair,report))+'</section>'+
+      '<section class="line trial"><div><h3>'+(demo?msg('trial')+' · '+t('Step ','第 ')+steps.length+t('',' 步'):t('Test a change','预演调整'))+
+      '</h3><small>'+t('Only the assistant preview changes.','仅变更助手预演，保留原始输入。')+'</small></div><div class="switches">'+undo+
+      '<button id="adjust">'+icon('edit')+msg('adjust')+'</button>'+action+'</div></section>'+
+      '<p class="foot">'+icon('shield')+report.scope+'</p>';
+    if($('links')) {wires();observer.observe($('left'));observer.observe($('right'));}
+  }
+function showModal(title,html) {
+    $('modalTitle').textContent=title;
+    $('content').innerHTML=html;
+    $('modal').showModal();
+  }
+  function trial(value,manual=false) {
+    const change={...current,trial:value};
+    PathModel.compare(change,lang);
+    if(steps.length>=100) throw Error(t('Undo a step before adding more.','请先撤销一步再继续。'));
+    current=change;steps.push({path:value,manual});
+    mode='paths';render();
+    $('status').textContent=msg('trial')+' '+steps.length+' '+$('explanation').textContent;
+  }
+  function moveFirst(path,rank) {
+    const rows=activePair.assistant.rows.map(r=>r.directory);
+    if(rank) rows.splice(rank-1,1);
+    try {trial([path,...rows].join(sep()));$('undo').focus({preventScroll:true});}
+    catch(e){showModal(msg('trial'),'<p>'+safe(e.message)+'</p>');}
+  }
+  function adjust() {
+    showModal(msg('adjust'),'<label>'+msg('assistantPath')+'<textarea id="draft" rows="5" spellcheck="false"></textarea></label>'+
+      '<p>'+t('Separate directories with ','目录分隔符为 ')+sep()+'</p><p id="problem" role="alert"></p><button id="apply" class="primary">'+t('Apply preview','应用预演')+'</button>');
+    $('draft').value=current.trial??current.assistant;
+    $('apply').onclick=()=>{
+      try {trial($('draft').value,true);$('modal').close();$('undo').focus({preventScroll:true});}
+      catch(e){$('problem').textContent=e.message;}
+    };
+    $('draft').focus();
+  }
+  $('result').addEventListener('click',e=>{
+    const b=e.target.closest('button');
+    if(!b) return;
+    if(b.id==='paths'||b.id==='details') {
+      mode=b.id;render();$(mode).focus({preventScroll:true});
+    } else if(b.id==='align') {
+      const lane=activePair.terminal, r=lane.rows[lane.index-1];
+      moveFirst(r.directory,r.peer);
+    } else if(b.dataset.move) {
+      const rank=Number(b.dataset.move);
+      moveFirst(activePair.assistant.rows[rank-1].directory,rank);
+    } else if(b.id==='adjust') adjust();
+    else if(b.id==='undo') {
+      steps.pop();current=data();render();
+      ($('undo')||$('adjust')).focus({preventScroll:true});
+      $('status').textContent=msg('undo')+' '+$('explanation').textContent;
+    }
+  });
+  $('help').onclick=()=>showModal(msg('help'),
+    '<h3>'+t('Start with sanitized data','准备脱敏数据')+'</h3><p>'+
+    t('Choose a sample or clear it. Enter a filename without arguments. Paste both PATH values, then list the full paths of known executables. Use consistent replacements for private names.',
+      '先试示例或清空。填不带参数的文件名、两份 PATH 和已知可执行文件完整路径。请先将私人名称统一替换。')+
+    '</p><p>'+t('Use : on POSIX and ; on Windows. Quote a Windows folder containing a semicolon. Without PATHEXT we model .COM;.EXE;.BAT;.CMD. No variables, aliases or working directories are expanded.',
+      'POSIX 用冒号，Windows 用分号。含分号的 Windows 目录需用英文双引号。未填 PATHEXT 时按 .COM;.EXE;.BAT;.CMD 模拟。不展开变量、别名或工作目录。')+
+    '</p><h3>'+t('Compare and test','对照与预演')+'</h3><p>'+
+    t('Press Ctrl + Enter or click Compare paths. Read Details for the search trace. A listed match can hide later files. A miss only refers to your list. A session label is a clue, not proof.',
+      '按 Ctrl + Enter 或点“对照路径”。详细解释列出查找过程。先命中的文件可能遮挡后续候选。未命中仅指所给清单。临时目录标签仅供排查。')+
+    '</p><p>'+t('Try terminal first moves its matching directory to the front of the assistant preview. Edit the preview or undo each step. Export a case to reopen it. Only your language preference is saved automatically.',
+      '“尝试终端优先”将终端命中目录放到助手预演首位。可以编辑预演或逐步撤销。导出案例可再次导入。只有明确选择的语言会自动保存在本机。')+'</p>');
+  $('close').onclick=()=>$('modal').close();
+  function download(name,object) {
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(object,null,2)+'\n'],{type:'application/json'}));
+    a.download='LXPathHyssop-'+name+'.json';
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+    $('modal').close();
+  }
+  $('export').onclick=()=>{
+    showModal(msg('export'),'<h3>'+t('Share a report','分享报告')+'</h3><p>'+
+      t('Replace paths with stable numbers within this report. Names and extensions are removed. Order and counts remain visible.',
+        '同一份报告内用固定编号代替路径，隐藏文件名及扩展名。顺序与数量仍可见。')+
+      '</p><label><input type="checkbox" id="mask" checked> '+t('Mask names and paths','隐藏名称和路径')+
+      '</label><button id="report" class="primary">'+icon('download')+t('Download report','下载报告')+
+      '</button><h3>'+t('Reopen later','稍后继续')+'</h3><p>'+
+      t('A case includes all original names, paths and the latest preview. Keep this file private.','案例包含原始名称、路径和最后一次预演。请妥善保管。')+
+      '</p><button id="save">'+icon('download')+t('Save unmasked case','保存未脱敏案例')+'</button>');
+    $('report').onclick=()=>download('report',PathModel.compare({...current,redact:$('mask').checked},lang));
+    $('save').onclick=()=>download('case',current);
+  };
+  $('clear').onclick=()=>{
+    if(replaceAllowed()) {
+      fill({platform:$('platform').value,terminal:'',assistant:'',command:''},'user');
+      $('command').focus();
+    }
+  };
+  $('sample').onchange=()=>{
+    if(replaceAllowed()) fill(examples[$('sample').value],$('sample').value);
+    else $('sample').value=source;
+  };
+  $('import').onclick=()=>$('file').click();
+  $('file').onchange=async()=>{
+    const file=$('file').files[0];
+    $('file').value='';
+    if(!file||loading) return;
+    loading=true;$('import').disabled=true;
+    showError('waiting');
+    let obj;
+    try {
+      if(file.size>262144) throw Error();
+      obj=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()));
+    } catch {showError('badJSON');return;}
+    finally {loading=false;$('import').disabled=false;}
+    try {PathModel.compare(obj,lang);}
+    catch {showError('badJSON',{input:obj});return;}
+    showError('');
+    if(replaceAllowed()) fill(obj,'user');
+  };
+  for(const key of ['terminal','assistant','files','command','platform','ext']) $(key).oninput=changed;
+  $('compare').onclick=commit;
+  $('en').onclick=()=>changeLanguage('en');
+  $('zh').onclick=()=>changeLanguage('zh-CN');
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!$('modal').open) {e.preventDefault();commit();}
+  });
+  fill(examples.posix,'posix');
+})();</script>
+</body></html>

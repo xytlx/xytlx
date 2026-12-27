@@ -1,0 +1,132 @@
+<!doctype html>
+<!--
+{{LICENSE}}
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXProseOusel</title>
+<style>{{ui/style.css}}</style>
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <div class="brand row"><span aria-hidden="true">{{icon.svg}}</span><h1>LXProseOusel</h1></div>
+    <span id="subtitle" data-t="subtitle"></span>
+    <div class="grow"></div>
+    <button id="glossary" data-icon="book"><span data-t="glossary"></span><b id="ruleCount"></b></button>
+    <button id="help" data-icon="help" data-t="help"></button>
+    <div class="languages row"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="bar row">
+    <button class="outline" id="new" data-icon="plus" data-t="new"></button>
+    <button id="open" data-icon="folder" data-t="open"></button>
+    <button id="sample" data-icon="sample" data-t="sample"></button>
+    <div class="grow"></div>
+    <button id="undo" data-icon="undo" data-t="undo"></button>
+    <button id="export" class="solid" data-icon="down" data-t="export"></button>
+    <input type="file" id="draftFile" hidden accept=".txt,.md,.markdown">
+  </div>
+  <div id="error" class="alert" role="alert" hidden></div>
+  <div class="desk">
+    <section class="sheet">
+      <div class="row controls">
+        <button id="review" data-t="review" data-icon="pen"></button>
+        <button id="preview" data-t="preview" data-icon="doc"></button>
+        <div class="grow"></div>
+        <button id="edit" data-icon="edit" data-t="edit"></button>
+        <button id="copy" data-icon="copy" data-t="copy" hidden></button>
+      </div>
+      <div id="scroll" tabindex="0" role="region" data-label="draft">
+        <div id="folio" class="row">
+          <span id="source"></span><span id="size"></span>
+        </div>
+        <div id="paper"></div>
+      </div>
+      <div id="legend" class="row">
+        <span class="pending" data-t="pending"></span>
+        <span class="accepted" data-t="accepted"></span>
+        <span class="skipped" data-t="skipped"></span>
+        <div class="grow"></div><span data-t="local" data-icon="lock"></span>
+      </div>
+    </section>
+    <aside>
+      <div id="inspector">
+        <div class="row">
+          <h2 data-t="changes"></h2><div class="grow"></div>
+          <span id="progress"></span>
+        </div>
+        <div id="meter"></div>
+        <div id="selection">
+          <div class="row location">
+            <span id="position"></span><div class="grow"></div>
+            <button id="prev" data-icon="left" data-label="prev"></button>
+            <button id="next" data-icon="right" data-label="next"></button>
+          </div>
+          <div class="pair row"><del id="before"></del><i data-icon="arrow"></i><ins id="after"></ins></div>
+          <div class="row decisions">
+            <button id="accept" data-t="accept" data-icon="check" class="solid"></button>
+            <button id="skip" data-icon="skip" class="outline" data-t="skip"></button>
+          </div>
+        </div>
+        <div id="complete" hidden><h3 data-t="complete"></h3><p id="summary"></p><button class="solid" id="see" data-t="preview" data-icon="doc"></button></div>
+        <div id="clear" hidden><h3 data-t="clear"></h3><p data-t="cleanNote"></p><button id="manage" class="outline" data-icon="book" data-t="glossary"></button></div>
+      </div>
+      <div class="listHead row"><h3 data-t="marks"></h3><div class="grow"></div><span id="total"></span></div>
+      <div id="list"></div>
+      <button id="dictionary" data-icon="book"><span id="dictLabel"></span><i data-icon="right"></i></button>
+    </aside>
+  </div>
+</main>
+<div id="status" role="status"></div>
+
+<dialog id="editor" aria-labelledby="draftLabel">
+  <h2 id="draftLabel" data-t="draft"></h2>
+  <label for="draftText" data-t="draftHint"></label>
+  <textarea id="draftText" rows="13" spellcheck="false" autofocus></textarea>
+  <div class="alert" id="draftError" role="alert" hidden></div>
+  <div class="row actions"><button data-close data-t="cancel"></button><button class="solid" id="analyze" data-t="analyze"></button></div>
+</dialog>
+<dialog id="drawer" aria-labelledby="glossLabel">
+  <div class="row"><h2 id="glossLabel" data-t="glossary"></h2><div class="grow"></div><button id="closeRules" data-close data-label="close" data-icon="close"></button></div>
+  <p data-t="ruleHint"></p>
+  <div class="row tools">
+    <button id="importRules" data-icon="folder" data-t="importRules" class="outline"></button>
+    <button id="exportRules" data-icon="down" data-t="exportRules" class="outline"></button>
+    <button id="reset" data-t="reset"></button>
+    <input id="rulesFile" hidden type="file" accept=".json">
+  </div>
+  <div class="row section"><h3 id="ruleHeading"></h3><div class="grow"></div><button id="addRule" data-icon="plus" data-t="addRule"></button></div>
+  <div id="rulesList"></div>
+  <div class="fields">
+    <label><span data-t="from"></span><input id="from" autocomplete="off" spellcheck="false"></label>
+    <label><span data-t="to"></span><input id="to" autocomplete="off" spellcheck="false"></label>
+  </div>
+  <div class="row options">
+    <label><input type="checkbox" id="caseSensitive"><span data-t="case"></span></label>
+    <label><input type="checkbox" id="wholeWord"><span data-t="whole"></span></label>
+  </div>
+  <label for="exceptions" data-t="exceptions"></label>
+  <textarea id="exceptions" rows="3" spellcheck="false"></textarea>
+  <div class="alert" id="ruleError" role="alert" hidden></div>
+  <div class="row actions"><button id="delete" data-t="delete"></button><div class="grow"></div><button id="saveRule" class="solid" data-t="saveRule" data-icon="check"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="helpLabel">
+  <h2 id="helpLabel" data-t="help"></h2>
+  <ol><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li></ol>
+  <p data-t="privacy"></p>
+  <div class="row actions"><button class="solid" data-close data-t="close"></button></div>
+</dialog>
+<script>
+{{adapter/core.cjs}}
+const labels={{ui/labels.json}}
+const errors={{adapter/errors.json}}
+const picture=`{{ui/illustration.svg}}`
+{{ui/app.js}}
+</script>
+</body>
+</html>

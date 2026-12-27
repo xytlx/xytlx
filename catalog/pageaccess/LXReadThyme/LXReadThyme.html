@@ -1,0 +1,778 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXReadThyme</title><style>body:not(.popup){container-type:inline-size}
+*{box-sizing:border-box}
+:root{--paper:#faf9f5;--ink:#20294f;--muted:#586078;--edge:#d9d9d4;--coral:#ad4528;--indigo:#303f79;--mint:#25675c;color:var(--ink);font:15px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums;scrollbar-color:#a7abc1 var(--paper);accent-color:var(--indigo);caret-color:var(--coral)}
+body{margin:0;background:var(--paper);font:inherit}
+[hidden]{display:none!important}
+::selection{background:#f8d3b5;color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button,a{touch-action:manipulation;cursor:pointer}
+button{background:none;border:0;padding:8px 12px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
+button:disabled{opacity:.6;cursor:default}
+button:not(:disabled):hover{background:#e9eaf0}
+:focus-visible{outline:3px solid #aa4728;outline-offset:3px}
+a,.link{color:var(--indigo);text-underline-offset:4px;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.info strong,.brand{font-family:Georgia,"Songti SC","SimSun",serif;letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+h1{font-size:46px}
+h2{font-size:26px}
+h3{font-size:21px}
+p{color:var(--muted)}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1320px;width:91%;margin:auto}
+.bar{border-bottom:1px solid var(--edge);background:#fffefa}
+.top,.brand,.tools,.languages,.actions,.intro,#summary,.controls,#filters,.filterGroup,.line,.meta,.foot,.budgetLine,#fitSummary,.pace label,.dialogHead,.end,.textTools,.pct,.popup header,#open,.statusOptions{display:flex;align-items:center}
+.top,.intro,.controls,.line,#fitSummary,.pace label,.dialogHead,.popup header{justify-content:space-between}
+.top{min-height:78px;gap:18px}
+.brand{gap:12px;font-size:25px;font-weight:700}
+.tools,.actions{gap:8px}
+.tools{font-size:14px}
+.languages{margin-left:14px;border:1px solid #cccfda;padding:3px;border-radius:7px;gap:2px;background:#f5f5f2}
+.languages button{font-size:13px;padding:5px 10px;color:var(--muted)}
+.languages button[aria-pressed=true],.statusOptions button[aria-pressed=true]{background:var(--indigo);color:white}
+.intro{margin:36px 0 28px;gap:20px}
+#summary{gap:7px;color:var(--muted);margin-top:9px;flex-wrap:wrap}
+#summary strong{color:var(--indigo);font-weight:700;font-size:17px}
+.divider{margin:0 4px}
+.actions{gap:14px}
+.actions button,.primary{padding:12px 18px}
+#switch{border:1px solid #c7cad4}
+.primary{color:white;background:var(--indigo)}
+.primary:not(:disabled):hover{background:#1e2a5c}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 346px;gap:40px;padding-bottom:38px}
+.queue,aside,.info,.progress,.pick span{min-width:0}
+#sampleRibbon{background:#eeeee6;border-left:3px solid #7f896f;color:#4f5a48;padding:10px 15px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px;align-items:center}
+.controls{margin:16px 0 0;gap:8px;flex-wrap:wrap;border-bottom:1.5px solid #747b97}
+#filters{gap:16px;flex-wrap:wrap}
+#filters button{font-size:14px;font-weight:600;color:var(--muted);border-radius:0;padding:12px 1px 15px;border-bottom:3px solid transparent;gap:6px}
+#filters button[aria-pressed=true]{color:var(--ink);border-color:var(--indigo)}
+.badge{padding:0 5px;font-size:12px;line-height:19px;min-width:19px;color:#474e68;background:#e7e8ec;border-radius:4px}
+[aria-pressed=true] .badge{color:white;background:var(--indigo)}
+.filterGroup{gap:9px;padding-bottom:8px;max-width:100%}
+input,textarea,select{background:#fffefa;border:1px solid #c5c8d0;border-radius:6px;padding:8px 10px}
+input::placeholder,textarea::placeholder{color:#676e80;opacity:1}
+.filterGroup input,.filterGroup select{font-size:14px;padding:7px 8px}
+.filterGroup select{width:120px}
+.search{position:relative;min-width:0}
+.search .icon{position:absolute;left:10px;top:9px;color:var(--muted);width:16px}
+.search input{padding-left:32px;width:200px;max-width:100%}
+.columns,.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,22%) 88px 18px;gap:24px;align-items:center}
+.columns{padding:14px 12px 12px 18px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--edge)}
+.columns span:nth-child(3){text-align:right}
+.row{width:100%;text-align:left;border-radius:0;border-bottom:1px solid var(--edge);padding:19px 12px 19px 18px;position:relative;font-size:14px;font-weight:400}
+.row:before{content:"";position:absolute;left:0;width:4px;height:42px;background:#b4b7c3;border-radius:1px}
+.row.reading:before{background:#ce7650}
+.row.read:before{background:var(--mint)}
+.row.selected{background:#eeeff7}
+.row:not(:disabled):hover{background:#eeeff4}
+.row>.icon{color:#69718b}
+.info strong{display:block;font-size:20px;line-height:1.35;overflow-wrap:anywhere}
+.meta{gap:10px;margin-top:7px;font-size:13px;color:var(--muted)}
+.meta span{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.category{font-weight:600;max-width:52%}
+.category+span{padding-left:10px;border-left:1px solid #c7c8cf;line-height:1.15}
+.line{font-weight:600;font-size:13px;gap:6px}
+.line span:last-child{font-weight:400;color:var(--muted)}
+.reading .line,.reading .time{color:var(--coral)}
+.read .line,.read .time{color:var(--mint)}
+.rail,.track{display:block;height:6px;background:#e2e2e4;position:relative;overflow:hidden;border-radius:1px;margin-top:8px}
+.rail i,.track i{height:100%;background:#c05d37;display:block}
+.read i{background:var(--mint)}
+.rail:after{position:absolute;inset:0;content:"";background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1.5px),var(--paper) calc(10% - 1.5px) 10%)}
+.time{font-size:16px;display:flex;align-items:center;justify-content:flex-end;font-weight:600;gap:4px}
+.foot{gap:7px;margin-top:20px;font-size:13px}
+.foot .icon{width:15px}
+.empty{text-align:center;padding:64px 14px}
+.empty>.icon{width:42px;height:42px;margin-bottom:16px}
+.empty p{margin:12px 0}
+.tea{position:relative;color:#fffdf2;background:#293462;padding:24px 24px 20px;border-radius:10px}
+.tea h2{font-size:30px;margin-bottom:21px}
+.still{position:absolute;width:53%;top:10px;right:6px;pointer-events:none}
+.budgetLabel,.hint{font-size:13px;color:#d7dced}
+.budgetLine{gap:6px;margin-top:4px;font-weight:600;position:relative}
+.budgetLine button{border-radius:50%;width:28px;height:28px;padding:0;font-weight:400;font-size:21px;color:white;border:1px solid #9aa3c1}
+.budgetLine button:not(:disabled):hover,.pick:not(:disabled):hover{background:#405083}
+.budgetLine input{width:56px;padding:1px 0;text-align:center;background:transparent;color:white;border:0;border-bottom:1px solid #bac2d9;font-size:22px}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{appearance:none}
+.tea :focus-visible{outline-color:#f6c08d}
+#fitSummary{font-size:14px;margin-top:21px}
+.track{height:5px;background:#555f86;margin:9px 0}
+.track i{background:#f0b687}
+#picks{max-height:248px;overflow:auto;scrollbar-color:#848bac #293462}
+.pick{display:grid;width:100%;grid-template-columns:22px minmax(0,1fr) auto;text-align:left;border-radius:0;gap:7px;padding:11px 0;font-weight:500;font-size:14px;border-bottom:1px solid #4e587f}
+.pick span:nth-child(2){overflow-wrap:anywhere}
+.pick span:last-child{font-size:13px}
+.pick:focus-visible{outline-offset:-2px}
+.index{font:italic 15px Georgia,serif;color:#f4bd90}
+#picks p{color:white;margin:18px 0}
+.hint{margin-top:15px}
+.pace{padding:24px 4px 0}
+.pace h2{font-size:23px;margin-bottom:12px}
+.pace label{font-size:14px;gap:9px;padding:6px 0}
+.pace input,.pct input{width:76px;text-align:center;font-size:16px;font-weight:600;padding:6px}
+.pace p{font-size:13px;line-height:1.55;margin-top:10px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);max-width:90%;padding:12px 24px;background:var(--ink);color:white;border-radius:6px;box-shadow:0 5px 22px #22264f20}
+.warning{background:#fbe7d9;color:#92331c;padding:12px;margin:10px 0}
+dialog{color:var(--ink);background:#fffefa;width:min(540px,94vw);max-height:94vh;border:0;border-radius:12px;padding:26px 30px;box-shadow:0 24px 65px #0e183e33}
+dialog::backdrop{background:#151d3a66}
+.dialogHead{margin-bottom:16px;gap:8px;flex-wrap:wrap}
+.dialogHead .languages{margin-left:auto}
+.dialogHead h2{font-size:23px}
+#syncBox{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-size:14px}
+#syncBox input#sync{flex:none;width:18px;height:18px;margin-top:2px}
+dialog label{display:block;font-weight:600;margin-top:12px}
+dialog input:not(#percent),textarea{display:block;width:100%;font-weight:400;margin-top:5px}
+textarea{resize:vertical;min-height:88px}
+.textTools{gap:8px;flex-wrap:wrap;margin:12px 0 2px;font-size:14px}
+.textTools label{margin:0 auto 0 0}
+.textTools button{padding:4px;color:var(--indigo);text-decoration:underline;text-underline-offset:3px}
+dialog p,#live,#open{font-size:14px;margin:8px 0}
+#live{font-weight:600}
+#open{gap:6px}
+#articleTitle,#confirm{overflow-wrap:anywhere}
+.statusOptions{margin:20px 0 8px;padding:4px;background:#efefed;border-radius:6px}
+.statusOptions button{flex:1}
+.pct{gap:8px}
+.pct span{margin-right:auto}
+#range{padding:0;margin:16px 0}
+#guide p,#guide li{line-height:1.6;margin-bottom:12px}
+#guide ol{padding:0;list-style:none;counter-reset:step}
+#guide li{counter-increment:step;position:relative;padding-left:43px;overflow-wrap:anywhere}
+#guide li:before{content:counter(step);position:absolute;left:0;top:0;background:var(--indigo);color:white;border-radius:50%;width:29px;height:29px;display:grid;place-items:center}
+.end{margin-top:23px;justify-content:flex-end;gap:9px;border-top:1px solid var(--edge);padding-top:17px;flex-wrap:wrap}
+#remove{margin-right:auto;color:#a03822}
+.danger{background:#a03822}
+.popup{width:386px;padding:18px}
+.popup header{padding-bottom:16px;border-bottom:1px solid var(--edge)}
+.popup .brand{font-size:19px;gap:6px}
+.popup .languages{margin:0}
+.popup .languages button{font-size:12px;padding:6px}
+.popup h1{font-size:23px;overflow-wrap:anywhere;max-height:112px;overflow:auto}
+.popup p{margin:12px 0;font-size:14px}
+.popup #state{color:var(--indigo);font-weight:600}
+.popup #source{overflow-wrap:anywhere;max-height:76px;overflow:auto}
+.popup main button{width:100%;margin-top:6px}
+@container (max-width:1230px){
+ .wrap{width:93%}.grid{gap:26px;grid-template-columns:minmax(0,1fr) 308px}
+ .columns,.row{gap:14px;grid-template-columns:minmax(0,1fr) 129px 72px 16px}
+ .controls{gap:10px}.filterGroup{flex:1}.search,.search input{width:100%}
+ .filterGroup{flex-basis:100%}.still{width:48%}.tools{gap:2px}
+}
+@container (max-width:940px){
+ .top,.intro,.tools{flex-wrap:wrap}.top{padding:14px 0;gap:10px}
+ .grid{grid-template-columns:1fr}.tea{max-width:550px}.still{width:162px}
+ aside{display:grid;grid-template-columns:minmax(290px,1fr) minmax(200px,1fr);gap:22px}
+}
+@container (max-width:680px){
+ aside{grid-template-columns:1fr}.columns{display:none}.row{grid-template-columns:minmax(0,1fr) 80px 18px;gap:8px}
+ .info{grid-column:1/-1}.tools button{padding:7px}.languages{margin:0}
+ .actions{flex-wrap:wrap;gap:8px}#filters{gap:9px}.statusOptions button{padding:8px 4px}
+ .bar .icon{display:none}.intro{margin:18px 0}.time{font-size:14px}
+}
+</style></head>
+<body>
+<header class="bar"><div class="wrap top">
+<div class="brand"><img width="38" height="38" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAADy0lEQVRoge2a60sUURjG9x+or/W92lMmc9KyKMwiiAqDjJTuzayauWZIhUplFHil1KwoiPrQ9UMWRWVaWRqlqCXYzTS1tlWqxdtquZbY+sQZbdhtd3J2WXdnwAMPDDMw7/Ob875nmPOOTiczgoL46fp5QhKhQhmh/EfCCYOECvCLODFWG4vNPDAvOqVj5sKtUwkVcv1qmCoCymXe/ms+KCRuJuH4xoAbpu6l5/gWfTA/2635OfOEWXpO6A60STIuhNDNHrS7tGkKtDmiPKXeExI7RQIgHJ8XcFPUw5mgfI602qiqYKnSVOJtwcFx03SzqZAcaDPEawiDUTe6zgfeDPFGHH+fAXzyd+C9G+PQcy5RVsvDDUrTqFUXiPz3IYBNJ3cxLNyIqJiDMMRnITklH0l7jmELfxQrI/djTohhQgHSUzKRsq9AjL1h0yGELTXK3ksWAEMWWQ32teNlbQ0Kiy4hcn26zwHsPc0uMX0K8K8a6uuwL/WE4pk5sT9NXQAYU8v714hPzJUNFrPlMKqrqvCr8YE6ATCme3cfgC7cKd2LHd+8UQL7z2/iddUDYMiCFav3Svdix47XJgGoFzNg/tSE2po6Uc2NbzD044t2ZqDD1IywZekIDU+VtCAiDdvjC3DlWgmsnSZ1A1g7TVi7IdMJwFERqzJw8fI9DNu+qBMA/4gB1dW+QN7xa1i+JkMCKS5+qA0AOKi/24yiU9exWTiOpndvPAc4vxvfS/K1uYxaL6diuOOldK73QrJ/aoClDZ9QiJOni52euicA/bezYe9rdTo//LUB1qvp/lmFHBVrLMLbVw2KAew9TcBP98uwva8VIz/ME/ceePf6FcofPcPZc7cQsy1Pgpi/NA0VT54rAvBGZKJqoP5Fvfg+YACVFVXaA8CQBSO/vqG/67PiFFIdADws4kkAOjkDlskUgr+K2GZtR3+XCX2dpnG/AXxRxL8Hv4qxWMyBXrP3AOuiD2D+kkSX86FLdiF6cwYyjpzB3Ttl6La0eQ0w0GvG4/IKZOWcx1bhKBZFJLnEC1mcIHrxGECpgkJjkWDMxaOHj6WP9vEAaqqrxW0Y6vDh7618urUYGZWGstJyWYDKiqfiTpuv4ulHtxb5j7664V/tiM10Sgd2bNiZ7dMYZKxnpv3tdf1oLxga1S7tt5jYEBvbmgMQsnRObVbWulSBMaJErBnv2GbVUqObcHyXS6Nbmom5O2ao+lcDKnyQ/dXg72BTw5rIrEhUY5zjbXrKZ7ukzf8Gq3DWhyVUKGXdQH//biPGpEIp4fhEabVxM/4AxpSL4v2cUvQAAAAASUVORK5CYII=" alt="">LXReadThyme</div>
+<div class="tools">
+<button id="help" data-icon="help"><span data-t="help"></span></button>
+<button id="import" data-icon="in"><span data-t="import"></span></button><input hidden id="json" type="file" accept=".json">
+<button id="export" data-icon="out"><span data-t="export"></span></button>
+<div class="languages"><button id="en" data-lang="en" lang="en">English</button><button id="zh" data-lang="zh-CN" lang="zh-CN">简体中文</button></div>
+</div></div></header>
+<main class="wrap">
+<p id="temporary" class="warning" role="alert" data-t="temporary" hidden></p>
+<div class="intro"><div><h1 data-t="heading"></h1><div id="summary" aria-live="polite"></div></div>
+<div class="actions"><button id="switch" data-icon="book"></button>
+<button class="primary" id="add" data-icon="plus"><span data-t="add"></span></button></div></div>
+<div class="grid">
+<section class="queue" data-label="heading">
+<div id="sampleRibbon" hidden><strong data-t="sample"></strong><span data-t="sampleInfo"></span></div>
+<div class="controls"><div id="filters"></div>
+<div class="filterGroup"><select id="groups" data-label="groups"></select>
+<label class="search" data-icon="search"><input id="search" type="search" data-label="find" data-hint="find" maxlength="240"></label></div></div>
+<div class="columns" aria-hidden="true"><span data-t="item"></span><span data-t="progress"></span><span data-t="time"></span><span></span></div>
+<div id="rows"></div>
+<p class="foot" data-icon="lock"><span data-t="private"></span></p>
+</section>
+<aside data-label="planner">
+<section class="tea">
+<svg class="still" aria-hidden="true" viewBox="0 0 240 144" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 121h203m-184 7h69m56 0h36M39 134h32" opacity=".48"/>
+<g stroke="#c6d9cc"><path d="M130 110Q193 87 212 17m-31 60q4-26-3-36m8 29q18-18 37-22m-66 47q8-24 2-37m9 30q32-12 54-6"/>
+<path d="M206 35q-6-18 12-30q2 17-12 30ZM182 54q-15-1-12-26q15 10 12 26Zm14 6q4-17 30-19q-8 15-30 19Zm-34 13q-16-8-12-27q16 10 12 27Zm27 10q14-14 39-4q-18 11-39 4Z"/>
+<path d="M193 80q14-2 25 0m-16-25 15-10m-39 0-5-10m37-10 5-12"/></g>
+<g stroke="#ffdda8"><path fill="#293462" d="M45 106 77 91l106 8 8 11-23 11-120-2q-9-6-3-13Z"/>
+<path d="m47 106 119 4 17-11m-17 11q-5 5 2 11m-117-10 105 4m-88-1 70 3"/>
+<path fill="#293462" d="M32 89l37-14 112 9q7 6 0 13l-34 12-114-6q-9-8-1-14Z"/>
+<path d="m32 89 116 7 33-12m-33 12q-6 5-1 13m5-9 26-10m-23 12 21-8M45 92v9m4-9v9m79-4v9m5-9v9"/>
+</g>
+<g fill="#293462" stroke="#fff9e6"><ellipse cx="106" cy="82" rx="50" ry="8"/>
+<path d="M137 44c31-11 23 25-5 25l-2-5c20 1 30-25 7-14Z"/>
+<path d="M69 40q0 32 23 40l2 3q14 4 25-1l2-4q18-10 19-38Z"/>
+<ellipse cx="104.5" cy="40" rx="35.5" ry="6"/><path d="M77 42q28-7 55 0M78 51q3 17 14 22m-8-21q3 13 10 17m-5-17q2 9 6 13"/>
+<path stroke="#efab82" d="M109 46v13l-6 5v10h13V64l-7-5Z" fill="#efab82"/>
+<path fill="none" d="M95 29c8-8-10-11 0-21m12 19c9-9-10-14 0-24m11 26c7-7-7-11 1-17"/>
+</g></svg>
+<h2 data-t="planner"></h2>
+<label class="budgetLabel" for="budget" data-t="budget"></label>
+<div class="budgetLine"><button id="less" aria-label="−5">−</button><input id="budget" type="number" min="1" max="1440" value="15"><span data-t="minute"></span><button id="more" aria-label="+5">+</button></div>
+<div id="fitSummary"></div><div class="track"><i id="used"></i></div>
+<div id="picks"></div><div class="hint" data-t="fits"></div>
+</section>
+<section class="pace"><h2 data-t="pace"></h2>
+<label><span data-t="hanRate"></span><input id="han" type="number" min="1" max="5000"></label>
+<label><span data-t="wordRate"></span><input id="words" type="number" min="1" max="5000"></label>
+<p data-t="note"></p></section>
+</aside></div></main>
+<div role="status" id="toast" hidden></div>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+<div class="dialogHead"><h2 id="dialogTitle"></h2><div class="languages"><button data-lang="en" lang="en">English</button><button data-lang="zh-CN" lang="zh-CN">简体中文</button></div><button data-icon="x" id="close" data-label="close"></button></div>
+<form id="form" novalidate>
+<div id="entry">
+<label><span data-t="title"></span><input id="title" maxlength="240"></label>
+<label><span data-t="url"></span><input type="url" id="url" maxlength="4096" placeholder="https://"></label>
+<div class="textTools"><label for="text" data-t="text"></label>
+<button type="button" id="sampleText" data-t="useSample"></button>
+<button type="button" id="choose" data-t="file"></button><input id="file" type="file" accept=".txt" hidden></div>
+<textarea id="text" rows="5"></textarea><div id="live" role="status"></div>
+<p data-t="newHint"></p><p data-t="security"></p>
+</div>
+<div id="editing">
+<h3 id="articleTitle"></h3><a id="open" target="_blank" rel="noopener noreferrer" data-icon="open"></a>
+<p id="measures"></p>
+<div class="statusOptions" id="status"></div>
+<label class="pct"><span data-t="percent"></span><input id="percent" type="number" min="0" max="100">%</label>
+<input id="range" data-label="percent" type="range" min="0" max="100"><strong id="estimate"></strong>
+</div>
+<label id="groupBox"><span data-t="group"></span><input id="group" maxlength="48" list="choices" data-hint="ungrouped"></label><datalist id="choices"></datalist>
+<section id="guide">
+<ol><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li><li data-t="step4"></li></ol>
+<h3 data-t="how"></h3><p data-t="explain"></p><p data-t="transfer"></p>
+</section>
+<div id="confirm"></div>
+<label id="syncBox" hidden><input id="sync" type="checkbox"><span data-t="sync"></span></label>
+<p id="error" class="warning" role="alert" hidden></p>
+<div class="end"><button id="remove" type="button" data-icon="trash"><span data-t="remove"></span></button>
+<button id="cancel" type="button" data-t="cancel"></button><button id="submit" class="primary" type="submit"></button></div>
+</form></dialog>
+<script>
+'use strict';
+var Thyme = (() => {
+  const fresh = () => ({version:1,items:[],pace:{han:320,words:220,budget:15}});
+  function requireValid(ok) {
+    if (!ok) throw Error('invalid');
+  }
+  function count(text) {
+    requireValid(typeof text === 'string' && text.length <= 1000000);
+    let han = 0;
+    const other = text.replace(/\p{Script=Han}/gu, () => { han++; return ' '; });
+    const words = other.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:['’-][\p{L}\p{N}][\p{L}\p{N}\p{M}]*)*/gu);
+    return {han,words:words?.length || 0};
+  }
+  function address(value) {
+    if (value === '') return '';
+    requireValid(typeof value === 'string' && /^https?:\/\//i.test(value) && value.length <= 4096);
+    const u = new URL(value);
+    requireValid(!u.username && !u.password);
+    for (const k of u.searchParams.keys()) {
+      requireValid(!/token|auth|secret|password|session|signature|^code$|^key$|api.?key|^sig$/i.test(k));
+    }
+    u.hash = '';
+    requireValid(u.href.length <= 4096);
+    return u.href;
+  }
+  const status = p => p === 100 ? 'read' : p === 0 ? 'unread' : 'reading';
+  function minutes({han,words,progress}, pace) {
+    // Integer factors avoid rounding an exact minute up twice.
+    return Math.ceil((han * pace.words + words * pace.han) * (100-progress) /
+      (100 * pace.han * pace.words));
+  }
+  function plan(items,pace) {
+    let left = pace.budget;
+    return items.filter(i=>i.progress<100)
+      .sort((a,b)=>minutes(a,pace)-minutes(b,pace)).filter(item=>{
+        const time = minutes(item,pace);
+        if (time > left) return false;
+        left -= time;
+        return true;
+      });
+  }
+  function fields(o, names) {
+    requireValid(o && typeof o === 'object' && !Array.isArray(o) &&
+      Object.keys(o).sort().join('|') === names && Object.keys(o).every(k=>!k.includes('|')));
+  }
+  const integer = (x,min,max) => Number.isInteger(x) && x >= min && x <= max;
+  const label = (s,max) => typeof s==='string' && s.length<=max && !/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(s);
+  function check(list) {
+    fields(list,'items|pace|version');
+    const {items,pace}=list;
+    requireValid(list.version===1 && Array.isArray(items) && items.length<=500);
+    fields(pace,'budget|han|words');
+    requireValid(integer(pace.han,1,5000) && integer(pace.words,1,5000) && integer(pace.budget,1,1440));
+    const ids=new Set(), urls=new Set();
+    for (const i of items) {
+      fields(i,'group|han|id|progress|title|url|words');
+      requireValid(typeof i.id==='string' && /^[a-zA-Z0-9-]{1,64}$/.test(i.id) && !ids.has(i.id));
+      requireValid(label(i.title,240) && i.title.trim() && label(i.group,48));
+      requireValid(integer(i.han,0,1000000) && integer(i.words,0,1000000) && i.han+i.words>0 && i.han+i.words<=1000000);
+      requireValid(integer(i.progress,0,100) && address(i.url)===i.url && (!i.url || !urls.has(i.url)));
+      ids.add(i.id);
+      urls.add(i.url);
+    }
+    return list;
+  }
+  function merge(local,incoming,update=false) {
+    check(local); check(incoming);
+    const items = local.items.slice();
+    for (const row of incoming.items) {
+      const at=items.findIndex(i=>row.url ? i.url===row.url : (!i.url && i.id===row.id));
+      if (at>=0) {
+        if(update) items[at]={...items[at],progress:row.progress,group:row.group};
+      } else if (!items.some(i=>i.id===row.id)) items.push(row);
+    }
+    return check({version:1,items,pace:local.items.length && !update ? local.pace : incoming.pace});
+  }
+  return {fresh,count,address,minutes,status,plan,check,merge};
+})();
+if (typeof module !== 'undefined') module.exports = Thyme;
+</script><script>
+'use strict';
+const $ = id=>document.getElementById(id);
+const key='LXReadThyme.queue', langKey='LXReadThyme.language';
+let language='en', library=Thyme.fresh(), last=null, temporary=false;
+try {
+  if (localStorage.getItem(langKey)==='zh-CN') language='zh-CN';
+  last=localStorage.getItem(key);
+  if(last!==null) library=Thyme.check(JSON.parse(last));
+} catch { temporary=true; }
+const copy = {
+  private:['Local only','仅保存在本机'], help:['How to use','使用帮助'], import:['Import','导入'], export:['Export','导出'],
+  add:['Add article','添加文章'], heading:['Reading list','阅读清单'], sample:['Sample list','示例清单'], mine:['My list','我的清单'],
+  sampleInfo:['Practice here. Your own list stays separate.','这里可以练习操作，个人清单与示例分开保存。'],
+  try:['Try sample','试用示例'], all:['All','全部'], unread:['Unread','未读'], reading:['Reading','在读'], read:['Read','已读'],
+  groups:['All groups','全部分组'], ungrouped:['Ungrouped','未分组'],group:['Group','分组'],find:['Search titles or sites','搜索标题或网站'],
+  left:['left','剩余'],minute:['min','分钟'],time:['Time left','剩余时间'], item:['Article','文章'], progress:['Progress','阅读进度'],
+  budget:['Daily budget','每日预算'], planner:['Tea break','茶歇书单'],fits:['Shortest first, within your budget.','按剩余时间从短到长选择。'],
+  pace:['Reading speed','阅读速度'],hanRate:['Chinese characters / min','中文每分钟字数'],wordRate:['English words / min','英文每分钟词数'],
+  note:['Mixed text is approximate. Each article rounds up to a minute.','混排时间为估算值，每篇向上取整到分钟。'],
+  speedError:['Enter a whole number from 1 to 5,000.','请输入 1 到 5000 的整数。'],budgetError:['Enter 1–1,440 whole minutes.','请输入 1 到 1440 的整数分钟。'],
+  noFit:['Increase your budget to fit an article.','调高预算即可安排文章。'],done:['Everything on this list is read.','这份清单已全部读完。'],
+  noPlan:['Save an article to plan your next break.','添加文章后即可安排茶歇阅读。'],
+  blank:['Your list is empty','清单里还没有文章'],start:['Paste an article or choose a text file to see your first estimate.','粘贴文章或选择文本文件，查看第一篇文章的预计时长。'],
+  noMatch:['No matching articles','没有符合条件的文章'],clear:['Reset filters','重置筛选'],
+  title:['Title','标题'],url:['Web address (optional)','网址（可选）'],text:['Article text','文章正文'],file:['Choose .txt','选择 .txt 文件'],
+  useSample:['Fill with sample text','填入示例正文'],sampleText:['A sample article','一篇示例文章'],newHint:['This adds to My list. Only the title, link, group and counts are kept.','添加到我的清单。仅保存标题、链接、分组和字词统计。'],
+  security:['Use a public link without private parameters.','请使用不含私密参数的公开链接。'],
+  save:['Save article','保存文章'],cancel:['Cancel','取消'],close:['Close','关闭'],ok:['Done','完成'],edit:['Edit progress','调整进度'],
+  update:['Save changes','保存修改'],remove:['Remove','移除'],removeHint:['Remove this article from the list? This cannot be undone.','从清单中移除这篇文章？此操作无法撤销。'],
+  open:['Open page','打开网页'],status:['Status','阅读状态'],percent:['Percent read','已读百分比'],pasted:['Text','文本'], counts:['Article length','文章长度'],
+  badText:['Enter a title and some readable text.','请填写标题并提供可统计的正文。'],badData:['Check the title, group and list size (500 maximum).','请检查标题、分组和清单大小（最多 500 篇）。'],
+  badProgress:['Enter a whole percentage from 0 to 100.','请输入 0 到 100 的整数百分比。'],
+  wrongFile:['Choose a UTF-8 .txt file up to 1 MB.','请选择不超过 1 MB 的 UTF-8 .txt 文件。'],
+  discard:['Replace the text in this form?','替换当前输入框里的正文？'],saveOk:['Article saved','已保存文章'],changed:['Changes saved','修改已保存'],
+  duplicate:['Already saved. The existing article is selected.','已保存过，已定位到原条目。'],removed:['Article removed','文章已移除'],
+  invalid:['Choose a valid LXReadThyme JSON file up to 4 MB. Your list is unchanged.','请选择有效的 LXReadThyme JSON 文件（最多 4 MB）。原清单未变。'],
+  sync:['Update matching progress and groups, and use the imported speeds and budget.','更新已有条目的进度和分组，同时采用导入的速度和预算。'],
+  synced:['List merged. Reading settings updated.','清单已合并，阅读设置已更新。'],
+  imported:['New articles added','已新增文章'],importInfo:['Merge into My list? By default, existing entries win on matching links or IDs. An empty list also adopts the imported speeds and budget.','合并到我的清单？相同网址或编号默认保留本地条目。若原清单为空，同时采用导入的速度和预算。'],
+  exported:['JSON prepared. Check your downloads.','已生成 JSON，请查看下载记录。'],exportInfo:['Export this list, links, counts, progress and settings to JSON? Check for private links before sharing.','将当前清单、链接、字词统计、进度和设置导出为 JSON？分享前请检查有无私密链接。'],
+  exportDemo:['Export the sample list only?','仅导出当前示例清单？'],
+  temporary:['Local storage unavailable. Changes last in this window only. Export before closing.','本地存储不可用。变更仅在当前窗口有效，请在关闭前导出。'],
+  stale:['Another window changed the list. Reopen the article and try again.','其他窗口修改了清单，请重新打开条目再试。'],
+  loading:['Counting article text…','正在统计文章…'],busy:['Reading file…','正在读取文件…'],
+  restricted:['This page cannot be read. Open a normal HTTP or HTTPS article and click the toolbar icon again.','无法读取此页面。请打开普通 HTTP 或 HTTPS 文章，再点击工具栏图标。'],
+  unsafe:['Use a public HTTP or HTTPS link without sign-in or sensitive parameters.','请使用不含登录信息或敏感参数的 HTTP 或 HTTPS 公开链接。'],
+  emptyPage:['No readable article found. Try pasting the text into your list.','未找到可读正文，请尝试将文字粘贴到清单。'],
+  large:['This page is too large. Paste a shorter excerpt into your list.','页面过大，请在清单里粘贴较短的节选。'],
+  current:['Current article','当前文章'],saved:['Already in your list','已在清单中'],saveView:['Save & view list','保存并查看清单'],show:['View in list','在清单中查看'],
+  library:['Open my list','打开我的清单'],privacy:['Only the title, web address and counts are saved. Check the link before saving.','仅保存标题、网址与字词统计，保存前请核对链接。'],
+  popupFail:['Could not save. Open your list to export or free space first.','无法保存。请打开清单，先导出备份或腾出空间。'],
+  guide:['Using the extension','使用扩展'],step1:['Unzip LXReadThyme-Extension.zip into a folder you can keep.','将 LXReadThyme-Extension.zip 解压到会长期保留的文件夹。'],
+  step2:['Go to chrome://extensions or edge://extensions. Enable Developer mode.','打开 chrome://extensions 或 edge://extensions，启用开发者模式。'],
+  step3:['Choose Load unpacked. Select the folder containing manifest.json.','点击“加载已解压的扩展程序”，选择包含 manifest.json 的文件夹。'],
+  step4:['On an article, click LXReadThyme in Extensions. Check the link, then save. Click again to see its status.','在文章页点击扩展菜单中的 LXReadThyme，核对链接后保存。再次点击可查看状态。'],
+  how:['How time is counted','时间怎么算'],explain:['Tap a title to set progress or change its group. Chinese characters and other words use separate speeds. The unread fraction sets the time left. Non-spaced languages, code, images and dynamic pages can skew the result.','点击标题可调整进度和分组。汉字与其他词分别按两种速度换算，再按未读比例估时。无空格语言、代码、图片和动态页面会影响结果。'],
+  transfer:['The offline file and extension keep separate lists. Export JSON here and import it in the other window. Only opening a link visits its site. No history or scrolling is tracked.','离线文件与扩展分别存储清单。可在一端导出 JSON，再在另一端导入。只有主动打开链接才会访问网站，不追踪浏览历史或滚动位置。']
+};
+function t(k) { return copy[k][language==='en'?0:1]; }
+const number = x=>x.toLocaleString(language);
+function lengthOf(i) {
+  return language==='en' ? number(i.han)+' Han · '+number(i.words)+(i.words===1?' word':' words') :
+    number(i.han)+' 汉字 · '+number(i.words)+' 词';
+}
+const duration = m=>number(m)+' '+t('minute');
+function localize() {
+  document.documentElement.lang=language;
+  for(const el of document.querySelectorAll('[data-t]')) el.textContent=t(el.dataset.t);
+  for(const el of document.querySelectorAll('[data-label]')) el.setAttribute('aria-label',t(el.dataset.label));
+  for(const el of document.querySelectorAll('[data-hint]')) el.placeholder=t(el.dataset.hint);
+  for(const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed',String(b.dataset.lang===language));
+  $('temporary').hidden=!temporary;
+}
+function changeLang(value) {
+  language=value==='zh-CN'?value:'en';
+  try { localStorage.setItem(langKey,language); } catch { temporary=true; }
+  refresh();
+}
+for(const b of document.querySelectorAll('[data-lang]')) b.onclick=()=>changeLang(b.dataset.lang);
+function store(next) {
+  const data=JSON.stringify(Thyme.check(next));
+  if (!temporary) {
+    try {
+      const prior=localStorage.getItem(key);
+      if (prior!==last) {
+        library=prior===null?Thyme.fresh():Thyme.check(JSON.parse(prior));
+        last=prior;
+        return false;
+      }
+      localStorage.setItem(key,data);
+      last=data;
+    } catch { temporary=true; }
+  }
+  library=next;
+  $('temporary').hidden=!temporary;
+  return true;
+}
+window.addEventListener('storage',e=>{
+  if (e.key===langKey || e.key===null) language=e.newValue==='zh-CN'?'zh-CN':'en';
+  if (!temporary && (e.key===key || e.key===null)) {
+    try {
+      last=localStorage.getItem(key);
+      library=last===null ? Thyme.fresh() : Thyme.check(JSON.parse(last));
+    } catch { temporary=true; }
+  }
+  refresh();
+});
+</script><script>
+'use strict';
+const paths={
+  plus:'M12 5v14M5 12h14', x:'M6 6l12 12M18 6 6 18',
+  help:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.2',
+  in:'M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5',out:'M4 15v5h16v-5M12 15V3M7 8l5-5 5 5',
+  book:'M12 6Q7 3 2 5v14q6-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  search:'M17 10a7 7 0 1 0-14 0 7 7 0 0 0 14 0m-2 5 6 6',
+  open:'M11 5H4v15h15v-7M14 3h7v7m0-7L10 14',
+  trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 15v2',
+  arrow:'M9 5l7 7-7 7',tick:'m5 12 4 4L19 6'
+};
+function icon(name) {
+  const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+  svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+  svg.classList.add('icon'); p.setAttribute('d',paths[name]);svg.append(p);return svg;
+}
+function node(type,cls,text) {
+  const n=document.createElement(type);
+  if(cls) n.className=cls;
+  if(text!==undefined) n.textContent=text;
+  return n;
+}
+function button(cls,text,run) {
+  const b=node('button',cls,text);b.type='button';b.onclick=run;return b;
+}
+for(const el of document.querySelectorAll('[data-icon]')) el.prepend(icon(el.dataset.icon));
+const demo=Thyme.fresh();
+demo.items=[
+  ['A field guide to small forests','Nature',0,2640,50],
+  ['纸张的纹理与书的温度','Design',1600,0,0],
+  ['The quiet architecture of libraries','Design',0,3960,25],
+  ['沿着海岸线，寻找潮汐','Nature',960,220,0],
+  ['Letters from the hill garden','Essays',0,1540,100]
+].map(([title,group,han,words,progress],i)=>({id:'sample-'+i,title,group,han,words,progress,url:''}));
+const offline=location.protocol==='file:';
+let sample=offline && !library.items.length && last===null;
+let filter='all',groupFilter='',selected=location.hash.slice(1),mode='',editing,noticeTimer;
+let incoming,originalFocus,changeKey;
+const data=()=>sample?demo:library;
+const time=i=>Thyme.minutes(i,data().pace);
+const total=items=>items.reduce((sum,i)=>sum+time(i),0);
+const names=()=>[...new Set(data().items.map(i=>i.group).filter(Boolean))];
+const states=['unread','reading','read'];
+const articleCount=n=>language==='en'?n+(n===1?' article':' articles'):n+' 篇文章';
+function tell(msg) {
+  clearTimeout(noticeTimer);
+  $('toast').hidden=false;$('toast').textContent=msg;
+  noticeTimer=setTimeout(()=>$('toast').hidden=true,3500);
+}
+function fail(k) {
+  $('error').dataset.t=k;$('error').textContent=t(k);$('error').hidden=false;
+}
+function commit(next) {
+  if(sample) { Object.assign(demo,Thyme.check(next)); return true; }
+  return store(next);
+}
+function reset() { filter='all';groupFilter='';$('search').value=''; }
+function paintList() {
+  const {items}=data(),remaining=total(items);
+  const done=items.filter(x=>x.progress===100).length;
+  $('summary').replaceChildren(node('strong','',duration(remaining)),
+    node('span','',language==='en'?'left in total':'总剩余时间'),
+    node('span','divider','·'),node('span','',articleCount(items.length)),
+    node('span','divider','·'),node('span','',language==='en'?done+' read':done+' 篇已读'));
+  $('sampleRibbon').hidden=!sample;
+  $('switch').replaceChildren(icon('book'),document.createTextNode(t(sample?'mine':'try')));
+  $('export').disabled=!items.length;
+  $('groups').replaceChildren(new Option(t('groups'),''),...names().map(g=>new Option(g,g)));
+  if(!names().includes(groupFilter)) groupFilter='';
+  $('groups').value=groupFilter;
+  const q=$('search').value.toLowerCase().trim();
+  const subset=items.filter(i=>(!groupFilter || i.group===groupFilter) &&
+    [i.title,i.url,i.group].some(x=>x.toLowerCase().includes(q)));
+  const matches=(i,k)=>k==='all'||Thyme.status(i.progress)===k;
+  $('filters').replaceChildren(...['all',...states].map(k=>{
+    const b=button('',t(k),()=>{filter=k;paintList();$('filter-'+k).focus();});
+    b.id='filter-'+k;b.setAttribute('aria-pressed',String(k===filter));
+    b.append(node('span','badge',subset.filter(i=>matches(i,k)).length));
+    return b;
+  }));
+  const rows=subset.filter(i=>matches(i,filter));
+  $('rows').replaceChildren();
+  for(const i of rows) {
+    const state=Thyme.status(i.progress);
+    const row=button('row '+state,'',()=>openEdit(i));
+    row.id='row-'+i.id;
+    if(i.id===selected) row.classList.add('selected');
+    const meta=node('span','meta');
+    meta.append(node('span','category',i.group || t('ungrouped')),node('span','',i.url?new URL(i.url).hostname:sample?t('sample'):t('pasted')));
+    const info=node('span','info');info.append(node('strong','',i.title),meta);
+    const progress=node('span','progress');
+    const rail=node('span','rail'),ink=node('i');
+    ink.style.width=i.progress+'%';rail.append(ink);
+    const line=node('span','line');
+    line.append(node('span','',t(state)),node('span','',i.progress+'%'));
+    progress.append(line,rail);
+    const clock=node('span','time',duration(time(i)));
+    if(i.progress===100) clock.replaceChildren(icon('tick'),document.createTextNode(t('read')));
+    row.append(info,progress,clock,icon('arrow'));
+    $('rows').append(row);
+  }
+  if(!rows.length) {
+    const box=node('div','empty');
+    box.append(icon(items.length?'search':'book'),node('h2','',t(items.length?'noMatch':'blank')));
+    if(items.length) { const clear=button('link',t('clear'),()=>{reset();paintList();$('search').focus();});clear.id='clear';box.append(clear); }
+    else box.append(node('p','',t('start')),button('link',t('add'),openAdd));
+    $('rows').append(box);
+  }
+}
+function paintPlan() {
+  const {items,pace}=data();
+  const picks=Thyme.plan(items,pace),used=total(picks);
+  for(const k of ['han','words','budget']) {
+    if(document.activeElement!==$(k)) $(k).value=pace[k];
+  }
+  $('fitSummary').replaceChildren(node('strong','',articleCount(picks.length)),node('span','',used+' / '+duration(pace.budget)));
+  $('used').style.width=100*used/pace.budget+'%';
+  $('picks').replaceChildren();
+  for(const [idx,i] of picks.entries()) {
+    const b=button('pick','',()=>openEdit(i));
+    b.append(node('span','index',String(idx+1).padStart(2,'0')),node('span','',i.title),node('span','',duration(time(i))));
+    $('picks').append(b);
+  }
+  if(!picks.length) $('picks').append(node('p','',t(!items.length?'noPlan':total(items)?'noFit':'done')));
+}
+function paintDialog() {
+  if(!mode) return;
+  $('dialogTitle').textContent=t({add:'add',edit:'edit',guide:'guide',remove:'remove',import:'import',export:'export'}[mode]);
+  $('entry').hidden=mode!=='add';$('editing').hidden=mode!=='edit';$('guide').hidden=mode!=='guide';
+  $('syncBox').hidden=mode!=='import' || !library.items.length;
+  $('confirm').hidden=!['import','export','remove'].includes(mode);
+  $('remove').hidden=mode!=='edit';$('groupBox').hidden=!['add','edit'].includes(mode);
+  $('cancel').hidden=mode==='guide';
+  $('submit').textContent=t({add:'save',edit:'update',guide:'ok'}[mode]||mode);
+  $('submit').classList.toggle('danger',mode==='remove');
+  const source=mode==='add'?library:data();
+  $('choices').replaceChildren(...[...new Set(source.items.map(i=>i.group).filter(Boolean))].map(s=>new Option(s,s)));
+  if(mode==='add') live();
+  if(mode==='edit') {
+    $('articleTitle').textContent=editing.title;
+    $('open').hidden=!editing.url;
+    if(editing.url) {
+      $('open').href=editing.url;
+      $('open').replaceChildren(icon('open'),document.createTextNode(t('open')+' · '+new URL(editing.url).hostname));
+      $('open').title=editing.url;
+    }
+    $('measures').textContent=lengthOf(editing);
+    $('status').replaceChildren(...states.map((s,n)=>button('',t(s),()=>{
+      const p=$('percent').valueAsNumber;
+      $('percent').value=[0,p>0&&p<100?p:50,100][n];adjust();
+    })));
+    adjust();
+  }
+  if(mode==='import') $('confirm').textContent=articleCount(incoming.items.length)+' · '+t('importInfo');
+  if(mode==='export') $('confirm').textContent=t(sample?'exportDemo':'exportInfo');
+  if(mode==='remove') $('confirm').textContent=editing.title+' — '+t('removeHint');
+}
+function refresh() {
+  localize();
+  document.title='LXReadThyme · '+t('heading');
+  paintList();paintPlan();paintDialog();
+}
+function paceChange(k,value) {
+  if(!Number.isInteger(value) || value<1 || value>(k==='budget'?1440:5000)) {
+    $(k).value=data().pace[k];tell(t(k==='budget'?'budgetError':'speedError'));return;
+  }
+  if(!commit({...data(),pace:{...data().pace,[k]:value}})) tell(t('stale'));
+  $(k).value=data().pace[k];paintPlan();paintList();
+}
+for(const k of ['han','words','budget']) {
+  $(k).onchange=()=>paceChange(k,$(k).valueAsNumber);
+  $(k).onkeydown=e=>{ if(e.key==='Enter') $(k).blur(); };
+}
+$('less').onclick=()=>paceChange('budget',Math.max(1,data().pace.budget-5));
+$('more').onclick=()=>paceChange('budget',Math.min(1440,data().pace.budget+5));
+$('groups').onchange=()=>{groupFilter=$('groups').value;paintList();};
+$('search').oninput=paintList;
+$('switch').onclick=()=>{sample=!sample;reset();refresh();};
+function show(which) {
+  mode=which;
+  $('error').hidden=true;
+  if(!$('dialog').open) {
+    originalFocus=document.activeElement.id;
+    changeKey=last;
+    $('toast').hidden=true;
+    $('dialog').showModal();
+  }
+  paintDialog();
+  (mode==='add'?$('title'):mode==='edit'?$('percent'):mode==='remove'?$('cancel'):$('submit')).focus();
+}
+function finish() {
+  $('dialog').close();
+  mode='';editing=null;incoming=null;
+  $('form').reset();$('text').value='';$('entry').hidden=true;
+  if(originalFocus && $(originalFocus)) $(originalFocus).focus({preventScroll:true});
+  else $('add').focus({preventScroll:true});
+}
+function cancel() {
+  if(mode==='remove') show('edit');
+  else finish();
+}
+$('cancel').onclick=$('close').onclick=cancel;
+$('dialog').oncancel=e=>{e.preventDefault();cancel();};
+$('help').onclick=()=>show('guide');
+$('export').onclick=()=>show('export');
+$('remove').onclick=()=>show('remove');
+function openAdd() { $('form').reset();show('add'); }
+function openEdit(i) {
+  editing=i;
+  $('group').value=i.group;$('percent').value=i.progress;show('edit');
+}
+$('add').onclick=openAdd;
+function adjust() {
+  const p=$('percent').valueAsNumber;
+  const valid=Number.isInteger(p)&&p>=0&&p<=100;
+  if(valid) $('range').value=p;
+  for(const [idx,b] of [...$('status').children].entries()) b.setAttribute('aria-pressed',String(valid&&states[idx]===Thyme.status(p)));
+  $('estimate').textContent=valid?t('time')+' · '+duration(time({...editing,progress:p})):t('badProgress');
+}
+$('range').oninput=()=>{ $('percent').value=$('range').value;adjust(); };
+$('percent').oninput=adjust;
+function live() {
+  const s=$('text').value;
+  if(s.length>1000000) { $('live').textContent=t('large');return; }
+  const counts=Thyme.count(s);
+  $('live').textContent=lengthOf(counts)+' · '+duration(Thyme.minutes({...counts,progress:0},library.pace));
+}
+$('text').oninput=live;
+function putText(text,title) {
+  if($('text').value && !window.confirm(t('discard'))) return;
+  $('text').value=text;if(!$('title').value) $('title').value=title;
+  $('error').hidden=true;live();
+}
+$('sampleText').onclick=()=>putText(
+  'We walked beside the estuary. A line of reeds crossed the water. 潮水退去，泥滩上留下了细小的足迹。',t('sampleText'));
+$('choose').onclick=()=>$('file').click();
+$('import').onclick=()=>$('json').click();
+async function readFile(el,kind) {
+  const file=el.files[0];el.value='';if(!file) return;
+  const json=kind==='json';
+  if(json) tell(t('busy'));else $('live').textContent=t('busy');
+  try {
+    if(file.size>(json?4000000:1000000) || !file.name.toLowerCase().endsWith(json?'.json':'.txt')) throw Error();
+    const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    if(json) {
+      incoming=Thyme.check(JSON.parse(text));$('toast').hidden=true;show('import');
+    } else if(mode==='add') putText(text,file.name.slice(0,-4).slice(0,240));
+  } catch {
+    if(json) tell(t('invalid'));
+    else { live();fail('wrongFile'); }
+  }
+}
+$('file').onchange=()=>readFile($('file'),'text');
+$('json').onchange=()=>readFile($('json'),'json');
+function download() {
+  const blob=new Blob([JSON.stringify(data(),null,2)],{type:'application/json'});
+  const link=node('a');
+  link.href=URL.createObjectURL(blob);link.download=sample?'LXReadThyme-sample.json':'LXReadThyme.json';
+  link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+}
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  if(mode==='guide') return finish();
+  if(mode==='export') {download();finish();tell(t('exported'));return;}
+  let msg,focusId='';
+  try {
+    if(mode==='add') {
+      let url;
+      try {url=Thyme.address($('url').value.trim());} catch {return fail('unsafe');}
+      const old=library.items.find(i=>url && i.url===url);
+      if(old) { focusId=old.id;msg=t('duplicate'); }
+      else {
+        const title=$('title').value.trim(),text=$('text').value;
+        if(text.length>1000000) return fail('large');
+        const stats=Thyme.count(text);
+        if(!title || !(stats.han+stats.words)) return fail('badText');
+        const row={title,url,...stats,id:crypto.randomUUID(),progress:0,group:$('group').value.trim()};
+        if(!store({...library,items:[row,...library.items]})) return fail('stale');
+        msg=t('saveOk');focusId=row.id;
+      }
+      sample=false;reset();
+    } else if(mode==='import') {
+      const update=$('sync').checked;
+      const next=Thyme.merge(library,incoming,update);
+      const count=next.items.length-library.items.length;
+      if(!store(next)) return fail('stale');
+      sample=false;reset();msg=update?t('synced'):t('imported')+' · '+count;
+    } else {
+      if(!sample && changeKey!==last) return fail('stale');
+      const progress=$('percent').valueAsNumber;
+      if(mode==='edit' && (!Number.isInteger(progress)||progress<0||progress>100)) return fail('badProgress');
+      const items=mode==='remove'?data().items.filter(i=>i!==editing):
+        data().items.map(i=>i===editing?{...i,progress,group:$('group').value.trim()}:i);
+      if(!commit({...data(),items})) return fail('stale');
+      msg=t(mode==='remove'?'removed':'changed');
+      if(mode==='edit') focusId=editing.id;
+    }
+  } catch { return fail(mode==='import'?'invalid':'badData'); }
+  selected=focusId;finish();refresh();tell(msg);
+  if(focusId) $('row-'+focusId)?.focus({preventScroll:true});
+};
+refresh();
+if(selected) $('row-'+selected)?.scrollIntoView({block:'nearest'});
+</script>
+</body></html>

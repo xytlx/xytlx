@@ -1,0 +1,47 @@
+'use strict';
+const words = {
+  "en": {
+    "language":"Language","player":"Player","rescan":"Rescan","video":"Video {n}","audio":"Audio {n}",
+    "speed":"Playback speed","actual":"Actual speed","reset":"Restore","minus":"Slow down by 0.05×","plus":"Speed up by 0.05×",
+    "slider":"Playback speed in hundredths","custom":"Exact speed from 0.25 to 4","apply":"Apply","pitch":"Keep pitch",
+    "hold":"Hold to speed up","release":"Release to return","boost":"Temporary speed",
+    "ready":"Adjust by 0.05× with − or +, or enter 0.25–4.00×.",
+    "loading":"Checking for players…","lost":"Connection lost. Reopen the toolbar control.",
+    "restricted":"This page is restricted. Try a regular webpage with a player.",
+    "empty":"No player found. Load a video or audio track and rescan.",
+    "frame":"No player in the main page. Embedded frames are outside this control.",
+    "live":"Live or streamed media detected. Choose a recorded track.",
+    "unsupported":"This player cannot load its media. Choose another player.",
+    "gone":"The player was replaced or removed. Rescan to choose again.",
+    "changed":"The page changed the speed. The dial shows the actual rate.",
+    "locked":"Speed or pitch was refused. Try the player’s own controls.",
+    "invalid":"Enter a speed from 0.25 to 4.00 with up to two decimals.",
+    "higher":"Choose a temporary speed above the current rate.",
+    "restored":"Released. Back to {rate}×.","holding":"Release to return to {rate}×.",
+    "resetDone":"Original speed and pitch restored.","pitchDone":"Pitch setting updated.",
+    "applied":"Speed set to {rate}×. Hold for a temporary boost.",
+    "noPitch":"Pitch control is unavailable in this browser."
+  },
+  "zh-CN": {
+    "language":"语言","player":"播放器","rescan":"重新查找","video":"视频 {n}","audio":"音频 {n}",
+    "speed":"播放速度","actual":"实际倍速","reset":"还原","minus":"减慢 0.05 倍","plus":"加快 0.05 倍",
+    "slider":"以 0.01 倍调节播放速度","custom":"精确倍速，范围 0.25 到 4","apply":"应用","pitch":"保持音调",
+    "hold":"按住加速","release":"松开恢复","boost":"临时倍速",
+    "ready":"用 − 或 + 每次调节 0.05 倍，或输入 0.25–4.00 倍。",
+    "loading":"正在查找播放器…","lost":"连接已断开，请重新点击工具栏图标。",
+    "restricted":"当前页面受限，请在有播放器的普通网页上使用。",
+    "empty":"未找到播放器。请先加载视频或音频，再重新查找。",
+    "frame":"主页面没有播放器，无法控制嵌入框架内的媒体。",
+    "live":"检测到直播或媒体流，请选择录播内容。",
+    "unsupported":"播放器无法加载媒体，请选择其他播放器。",
+    "gone":"播放器已被更换或移除，请重新查找并选择。",
+    "changed":"网页更改了倍速，调速盘已显示实际值。",
+    "locked":"播放器拒绝了调整，请尝试网页自身的控件。",
+    "invalid":"请输入 0.25 到 4.00 之间的倍速，最多两位小数。",
+    "higher":"请选择比当前速度更高的临时倍速。",
+    "restored":"已松开，恢复至 {rate} 倍。","holding":"松开后恢复至 {rate} 倍。",
+    "resetDone":"已还原最初的倍速和音调。","pitchDone":"已更新音调设置。",
+    "applied":"已设为 {rate} 倍，可按住临时加速。",
+    "noPitch":"当前浏览器不支持保持音调。"
+  }
+};

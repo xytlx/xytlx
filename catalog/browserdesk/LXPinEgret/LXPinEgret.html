@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LXPinEgret</title>
+  <style>
+:root{color-scheme:light;--ink:#173b40;--sub:#526d70;--teal:#086c63;--mint:#def2ec;--line:#dbe8e6;--paper:#fff;--soft:#f3f8f7;--focus:#ba4a0e;font:15px/1.45 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}
+body,h1,h2{margin:0}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.file{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;border:0;padding:8px 13px;border-radius:8px;font-size:14px;font-weight:600;background:transparent;cursor:pointer;transition:background .14s,color .14s}
+button:hover,.file:hover{background:#eaf4f2;color:var(--teal)}
+button:disabled{opacity:.37;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.file:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+button.only{padding:6px;min-width:34px;min-height:34px;color:var(--sub)}
+button.only:hover:not(:disabled){color:var(--teal);background:#e6f3ef}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;flex:none}
+.primary,.danger{background:var(--teal);color:white;min-height:40px;padding-inline:17px}
+.primary:hover{background:#03564e;color:white}
+.outline{box-shadow:inset 0 0 0 1px #a2b9b7;background:white}
+.subtle{background:#d3eee7;color:#085a53}
+.danger,.danger:hover{background:#a32722;color:white}
+.redText{color:#a32722}
+header,.line,.tools,.languages,h1,h2,.bar,.modes,footer,.context,.sample strong{display:flex;align-items:center}
+header{padding:0 4%;height:78px;border-bottom:1px solid var(--line);gap:18px}
+h1{font-size:23px;gap:11px;letter-spacing:-.035em;white-space:nowrap}
+h1 img{width:38px;height:38px}
+.kind,.hint,.muted,.address,footer{font-size:14px;color:var(--sub);font-weight:400}
+.kind{border-left:1px solid #bbcdcb;padding-left:18px}
+.tools{margin-left:auto;gap:4px}
+.languages,.modes{padding:4px;background:#eaf1ef;border-radius:10px}
+.languages button,.modes button{color:#445f61;padding:6px 12px;font-size:13px;min-height:32px}
+.languages [aria-pressed=true],.modes [aria-pressed=true]{background:white;color:var(--teal);box-shadow:0 1px 4px #0000001b;border-radius:7px}
+.layout{display:grid;grid-template-columns:clamp(248px,22vw,322px) minmax(0,1fr);min-height:calc(100vh - 78px)}
+aside{display:flex;flex-direction:column;padding:36px 8% 0;background:#f0f7f5;border-right:1px solid var(--line);overflow:hidden;position:relative}
+.modes button{flex:1;font-size:14px;padding:7px 4px}
+.modes{background:#dceae7}
+.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.08em;margin:36px 12px 13px;font-weight:700;color:var(--sub)}
+.group,.new{width:100%;min-height:48px;justify-content:flex-start;gap:13px;font-weight:500;font-size:15px;padding:11px 14px}
+.groups{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.green{--color:#07776a;--tint:#d9f4eb}.blue{--color:#2d69ae;--tint:#e4f0ff}.orange{--color:#aa5214;--tint:#fff0db}
+.purple{--color:#7553ae;--tint:#efe8fd}.pink{--color:#ac4676;--tint:#fbe7f0}.cyan{--color:#0c7283;--tint:#d4f3f5}
+.red{--color:#b34039;--tint:#ffe6e1}.yellow{--color:#886311;--tint:#fff3c8}.grey{--color:#506878;--tint:#e7eff4}
+.group svg,.groupTitle svg{color:var(--color);fill:var(--tint)}
+.group.chosen{font-weight:650;background:#d1ebe4;color:#075b54}
+.counter,.index{font-variant-numeric:tabular-nums;font-size:14px;color:var(--sub);font-weight:500}
+.group .counter{margin-left:auto}
+.new{margin:10px 0 28px;color:var(--teal);font-weight:600}
+.sample{margin-top:auto;display:grid;gap:9px;padding:16px 13px 0;color:#435f60;font-size:14px;border-top:1px solid #c8deda}
+.sample strong{font-size:15px;gap:9px;color:var(--ink)}
+.sample button{color:var(--teal);flex-direction:row-reverse;justify-self:start;padding:6px 0}
+.scene{margin:0 -10%;pointer-events:none}
+.scene svg{width:100%;height:auto;display:block;stroke:none;fill:none}
+main{min-width:0;padding:38px clamp(24px,5vw,92px) 30px;max-width:1350px;width:100%;margin:0 auto}
+h2{font-size:23px;font-weight:650;letter-spacing:-.024em;gap:11px;min-width:0}
+.line{gap:12px}
+.common{background:#ecf8f6;padding:23px 25px 22px;border-radius:18px}
+.common h2{font-size:19px;color:#0a5756}
+.common h2 svg{width:22px;height:22px}
+.hint{margin-left:auto;color:#426567}
+.strip{display:flex;align-items:center;gap:12px;overflow-x:auto;padding:8px 5px;margin:10px -5px -5px}
+.strip .muted{margin-right:auto}
+.tile{display:flex;flex:1 0 23%;align-items:center;background:white;border-radius:11px;min-width:180px;max-width:315px;box-shadow:0 2px 5px #0000000d}
+.tile .edit svg{stroke-width:3.6}
+.tile .edit{margin-right:5px;min-width:30px}
+button.addShared{min-width:42px;min-height:42px;border-radius:50%;border:1px dashed #6b9e96;color:var(--teal)}
+button.launch{flex:1;min-width:0;padding:13px 5px 13px 14px;justify-content:flex-start;text-align:left;gap:13px;min-height:64px;color:var(--ink)}
+.lines{display:grid;gap:2px;min-width:0}
+.clip{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.label{font-size:16px;font-weight:600}
+.tile .label{font-size:15px}.tile .address{font-size:13px}
+.mark{display:grid;place-items:center;flex:none;width:40px;height:40px;color:var(--color);background:var(--tint);border-radius:11px}
+.mark svg{width:22px;height:22px}
+.local{margin:36px 0 24px}
+.groupTitle{font-size:26px}
+.groupTitle svg{width:26px;height:26px}
+.groupTitle .counter{background:var(--soft);padding:2px 9px;border-radius:9px}
+.line .primary{margin-left:auto;flex-shrink:0}
+.rows{margin-top:18px;border-top:1px solid var(--line)}
+.entry{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:5px 12px;gap:10px}
+.entry:hover{background:#f8fbfa}
+.index{min-width:23px;text-align:center;color:#5e7679}
+.entry .launch{gap:16px}
+.order{display:flex;border-right:1px solid var(--line);margin-right:5px;padding-right:15px;gap:4px}
+footer{gap:7px;font-size:13px;margin-top:22px}
+footer svg{width:16px}
+
+.empty{min-height:220px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center}
+.empty>svg{width:42px;height:42px;color:var(--teal)}
+.caution,#warning{display:block;background:#fff0db;padding:14px 22px;color:#7b4012}
+#notice:not(:empty){position:fixed;z-index:3;bottom:12px;left:50%;transform:translateX(-50%);background:#113f42;color:white;border-radius:10px;padding:12px 18px;max-width:94vw;width:max-content;font-size:14px;pointer-events:none;box-shadow:0 6px 20px #00000024;animation:hide 5s forwards}
+@keyframes hide{0%,86%{opacity:1}100%{opacity:0;visibility:hidden}}
+dialog{color:inherit;border:0;padding:0;max-height:calc(100vh - 22px);width:min(490px,95vw);border-radius:17px;box-shadow:0 20px 60px #00000030}
+dialog::backdrop{background:#12363766}
+form{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:26px}
+form .line{justify-content:space-between;flex-wrap:wrap}
+form h2{font-size:21px}
+.field{display:grid;font-weight:600;gap:6px;font-size:14px}
+input,select,textarea{border:1px solid #819b99;border-radius:8px;padding:9px 11px;width:100%;min-width:0;font-weight:400;background:white}
+textarea{min-height:110px;resize:vertical}
+::placeholder{color:#647574}
+.bar{gap:10px;flex-wrap:wrap;margin-top:4px}
+#cancel{margin-left:auto}
+.problem{color:#9e2b16}.problem:empty{display:none}
+.step{display:flex;gap:16px}.step svg{color:var(--teal);width:27px;height:27px}
+.step strong{display:block;margin-bottom:3px}
+.wrap,.step{overflow-wrap:anywhere}
+.file{position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.popup{width:780px;height:510px;overflow-y:auto;font-size:14px}
+.popup header{padding:0 22px;height:57px;gap:10px}
+.popup h1{font-size:20px}
+.popup h1 img{width:31px;height:31px}
+.popup .kind{font-size:13px;padding-left:12px}
+.popup .layout{display:block;min-height:auto}
+.popup aside{display:none}
+.popup main{padding:9px 23px}
+.popup .context{gap:11px;margin-bottom:9px;font-size:14px}
+.context strong{margin-right:auto;color:var(--teal);padding-left:11px;border-left:1px solid #aac0bf;max-width:32%}
+.context button{flex-shrink:0}
+.popup .common{padding:11px 18px;border-radius:13px}
+.popup .common h2{font-size:17px}
+.popup .strip{margin-top:2px}
+.popup .tile{max-width:310px;min-width:185px}
+.popup button.launch{padding:8px 7px 8px 11px;min-height:51px;gap:10px}
+.popup .mark{width:34px;height:34px;border-radius:9px}
+.popup .mark svg{width:20px;height:20px}
+.popup .local{margin:12px 0 6px}
+.popup .line{gap:7px}
+.popup .label{font-size:14px}
+.popup .address,.popup .hint{font-size:13px}
+.popup .groupTitle{font-size:21px}
+.popup .rows{margin-top:10px}
+.popup .entry{padding:1px 5px}
+.popup footer{margin-top:7px}
+.popup .empty{min-height:160px;gap:8px}
+.popup form{padding:22px;gap:12px}
+.popup .empty .muted{max-width:540px}
+.popup .empty h2{max-width:600px;overflow-wrap:anywhere}
+body.editor{container-type:inline-size}
+@container (max-width:1100px){
+ .editor main{padding:28px}
+ .editor .common{padding:18px}
+ .editor .strip{gap:8px}
+ .editor .tile{min-width:155px}
+ .editor .tile .mark{width:30px;height:32px}
+ .editor .tile button.launch{gap:7px;padding-left:8px}
+ .editor .tile .edit{margin:0;min-width:25px;padding:4px}
+}
+@container (max-width:945px){
+ .editor .layout{display:block}
+ .editor header{padding:10px 22px;min-height:66px;height:auto;flex-wrap:wrap;gap:8px}
+ .editor aside{padding:15px 22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+ .editor .modes{max-width:260px}
+ .editor .groups{display:flex;flex-wrap:wrap;grid-row:2;grid-column:1/-1}
+ .editor .group{width:auto;max-width:100%;min-height:36px;padding:6px 10px;gap:8px}
+ .editor .sample{margin:0;grid-column:1/-1;display:flex;padding:2px 0 0;justify-content:space-between;align-items:center;gap:6px;font-size:13px}
+ .editor .sample strong,.editor .scene,.editor .eyebrow,.editor .kind{display:none}
+ .editor .sample button{flex:none}
+ .editor .new{margin:0;width:auto;min-height:34px;padding:4px 8px}
+ .editor main{padding:20px}
+}
+@container (max-width:680px){
+ .editor .tools{order:3;width:100%;margin:0}
+ .editor header .languages{margin-left:auto}
+ .editor .groupTitle{font-size:19px}
+ .editor .entry{gap:1px;padding:3px 0}
+ .editor .entry .mark,.editor .index,.editor .hint{display:none}
+ .editor .order{gap:0;padding-right:1px;margin-right:2px}
+ .editor .line{gap:5px}
+ .editor .primary{padding:8px 11px}
+ .editor .launch{padding-left:3px}
+ .editor .strip{overflow-x:auto}
+ .editor .tile{flex:1 0 43%}
+ .editor .tile .mark{display:none}
+ .editor .groupTitle .counter{display:none}
+ .editor h1{font-size:20px}
+ .editor .languages button{padding:6px 8px}
+ .editor .groups{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}#notice:not(:empty){animation-timing-function:step-end}}
+</style>
+</head>
+<body class="editor">
+  <header></header>
+  <div id="warning" role="alert" hidden></div>
+  <div class="layout">
+    <aside></aside>
+    <main></main>
+  </div>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <dialog aria-labelledby="heading"><form novalidate></form></dialog>
+  <script>
+'use strict'
+const Shelf = (() => {
+  const colors = ['green','blue','orange','purple','pink','cyan','red','yellow','grey']
+  function check(ok, code = 'invalid') {
+    if (!ok) throw new Error(code)
+  }
+  function address(value) {
+    check(typeof value === 'string' && value.length <= 2048 &&
+      /^https?:\/\/[^/\s\\]/i.test(value) && !/[\x00-\x20\\\x7f]/.test(value), 'badURL')
+    let url
+    try { url = new URL(value) } catch { throw new Error('badURL') }
+    const host = url.hostname.replace(/\.+$/, '')
+    const path = url.pathname.toLowerCase()
+    check(host && !url.username && !url.password && url.href.length <= 2048 &&
+      host !== 'chromewebstore.google.com' &&
+      !(host === 'chrome.google.com' && path.startsWith('/webstore')) &&
+      !(host === 'microsoftedge.microsoft.com' && path.startsWith('/addons')), 'badURL')
+    return url.href
+  }
+  function allowed(tab) {
+    if (!tab || tab.incognito || tab.pendingUrl) return false
+    try { address(tab.url); return true } catch { return false }
+  }
+  function label(name, size) {
+    check(typeof name === 'string' && name.trim() && name.length <= size &&
+      !/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(name), 'badName')
+    return name.trim()
+  }
+  function validate(raw) {
+    check(raw?.version === 1 && Array.isArray(raw.groups))
+    check(raw.groups.length <= 100, 'limit')
+    const keys = new Set(['shared','__proto__','constructor','prototype'])
+    function row(items) {
+      check(Array.isArray(items))
+      check(items.length <= 100, 'limit')
+      const seen = new Set()
+      return items.map(item => {
+        const url = address(item?.url)
+        check(!seen.has(url), 'duplicate')
+        seen.add(url)
+        return {name:label(item.name,120),url}
+      })
+    }
+    const shared = row(raw.shared)
+    const groups = raw.groups.map(g => {
+      check(typeof g?.id === 'string' && /^[\w-]{1,64}$/.test(g.id) && !keys.has(g.id))
+      check(colors.includes(g.color))
+      keys.add(g.id)
+      return {id:g.id,name:label(g.name,80),color:g.color,links:row(g.links)}
+    })
+    const result = {version:1,shared,groups}
+    check(new TextEncoder().encode(JSON.stringify(result)).length <= 1000000,'limit')
+    return result
+  }
+  function list(data,id) {
+    return id === 'shared' ? data.shared : data.groups.find(g=>g.id === id)?.links
+  }
+  function change(data,from,index,to,position) {
+    const copy = validate(data)
+    const source = list(copy,from), target = list(copy,to)
+    check(source?.[index] && target)
+    const [link] = source.splice(index,1)
+    const i = position ?? target.length
+    check(Number.isInteger(i) && i >= 0 && i <= target.length)
+    target.splice(i,0,link)
+    return validate(copy)
+  }
+  function match(data,active,groups,links) {
+    if (!active) return null
+    if (Object.hasOwn(links,active.id)) {
+      return data.groups.find(g=>g.id === links[active.id])?.id ?? null
+    }
+    const title = active.title?.trim()
+    if (!title || groups.filter(g=>g.title?.trim() === title).length !== 1) return null
+    const found = data.groups.filter(g=>g.name === title)
+    if (found.length !== 1 || groups.some(g=>links[g.id] === found[0].id)) return null
+    return found[0].id
+  }
+  function existing(tabs,url,windowId,groupId) {
+    return tabs.find(t=>t.windowId === windowId && t.groupId === groupId &&
+      allowed(t) && address(t.url) === address(url))?.id
+  }
+  return {colors,check,address,allowed,validate,list,change,match,existing}
+})()
+if (typeof module !== 'undefined') module.exports = Shelf
+</script>
+  <script>
+'use strict'
+const Words = {
+  editor:['Offline editor','离线编辑器'], popup:['Tab shelves','分组固定页签架'],
+  import:['Import','导入'],export:['Export','导出'],help:['How to use','使用帮助'],
+  groups:['Tab groups','标签组'],newGroup:['New group','新建分组'],editGroup:['Edit group','编辑分组'],
+  shared:['Shared pins','公共固定架'],sharedHint:['Visible in every group','所有分组共用'],
+  example:['Example','示例'],mine:['My shelves','我的固定架'],sample:['Example data','示例数据'],
+  sampleInfo:['Try the sample links here. Your own shelves stay separate.','可在这里试用示例网址。个人固定架单独保存。'],
+  start:['Start my shelves','使用我的固定架'],try:['Try example','试用示例'],
+  local:['Saved on this device','已保存在本机'],manual:['Add shortcut','添加入口'],
+  addShared:['Add shared shortcut','添加公共入口'],current:['Pin current tab','添加当前页'],
+  pinned:['From pinned tabs','从固定标签选择'],unlinked:['Link this group','关联此标签组'],
+  link:['Link shelf','关联固定架'],relink:['Change link','更改关联'],associate:['Choose a shelf','选择固定架'],
+  newShelf:['Create a new shelf','新建固定架'],linkInfo:['Choose the shelf for this tab group. A manual link lasts for this browser session. Only unique names match automatically.','请选择此标签组对应的固定架。手动关联仅在本次浏览器会话有效，重启后只自动匹配唯一同名项。'],
+  currentGroup:['Active group','当前标签组'],noGroup:['Ungrouped tab','未分组标签页'],
+  groupInfo:['Open the toolbar on a grouped tab to use its own shelf. You can still add shared pins here.','在已分组的页面打开工具栏即可使用专属架。这里仍可添加公共入口。'],
+  restricted:['Unavailable here. Open a normal HTTP or HTTPS page outside private browsing and extension stores.','此页受限。请在非隐身窗口打开普通 HTTP 或 HTTPS 网页，扩展商店页面不可用。'],
+  ambiguous:['More than one group or shelf has this name. Choose a shelf explicitly to keep these links separate.','多个标签组或固定架同名。请手动选择对应的固定架，避免混用。'],
+  linkFirst:['Choose or create a shelf for this group before adding group pins.','请先为这个标签组选择或新建固定架，再添加专属入口。'],
+  emptyShared:['Keep a shortcut here to reach it from any group.','把常用入口放在这里，所有组都能使用。'],
+  emptyGroup:['No pins in this group yet.','这个组还没有固定入口。'],empty:['Create your first group','新建第一个分组'],
+  emptyInfo:['Give your project a name, then add the links you use together.','先给项目取名，再把经常一起使用的网址加进来。'],
+  emptySide:['Your groups will appear here.','新分组将显示在这里。'],
+  name:['Title','标题'],groupName:['Shelf name','固定架名称'],color:['Group color','分组颜色'],
+  url:['Web address','网址'],destination:['Save to','保存位置'],select:['Pinned tab','固定标签'],
+  up:['Move earlier','前移'],down:['Move later','后移'],promote:['Move to shared pins','移至公共架'],
+  demote:['Move to this group','移至当前组'],remove:['Remove','移除'],edit:['Edit shortcut','编辑入口'],
+  open:['Open in this group','在此组中打开'],copy:['Copy address','复制网址'],copied:['Address copied','已复制网址'],
+  copyFail:['Select the address and copy it manually.','请选择网址并手动复制。'],
+  save:['Save','保存'],cancel:['Cancel','取消'],close:['Close','关闭'],done:['Saved','已保存'],
+  confirm:['Confirm','确认'],deleteTitle:['Remove this item?','确定移除此项？'],
+  deleteInfo:['Removing a group also removes its shortcuts. Browser tabs stay open.','移除分组会一并移除组内入口。浏览器标签不会关闭。'],
+  replace:['Replace these shelves?','替换当前固定架？'],replaceInfo:['This replaces all your personal groups and shared pins. Cancel and export your current list first to keep a copy.','这会替换全部个人分组和公共入口。要保留副本，请取消并先导出当前清单。'],
+  json:['Paste a shelf JSON file here','在此粘贴固定架 JSON 内容'],file:['Choose JSON file','选择 JSON 文件'],
+  importNote:['Import into My shelves. Imported links never open automatically.','导入到个人固定架。导入的网址不会自动打开。'],
+  read:['Reading file…','正在读取文件…'],review:['Review import','检查导入内容'],imported:['Shelf list imported','固定架清单已导入'],
+  exportInfo:['Export started. The JSON contains complete URLs. Keep it private.','已启动导出。JSON 包含完整网址，请妥善保管。'],
+  limit:['Use up to 100 groups, 100 links per row and 1 MB of shelf data.','最多 100 个组，每架 100 个入口，清单数据最多 1 MB。'],
+  badURL:['Enter a complete HTTP or HTTPS address without credentials. Extension stores are blocked.','请输入完整的 HTTP 或 HTTPS 网址，不能含登录凭据或指向扩展商店。'],
+  badName:['Enter a short name without control characters.','请填写简短名称，不能包含控制字符。'],
+  duplicate:['This address is already on that shelf.','这个网址已在目标固定架中。'],
+  invalid:['Choose a valid LXPinEgret JSON list. Your data is unchanged.','请使用有效的 LXPinEgret JSON 清单。现有数据未变。'],
+  failed:['Could not complete this action. Reopen the panel and try again.','操作未完成。请重新打开面板后再试。'],
+  stale:['The active tab or group changed. Reopen the toolbar to check it.','活动标签或分组已变更。请重新打开工具栏检查。'],
+  partial:['A tab was created. Check it before retrying because grouping or activation failed.','已新建一个标签，加入分组或激活未完成。请先检查，避免重复打开。'],
+  focused:['Switched to the existing tab','已定位已有标签'],opened:['Opened one tab','已打开一个标签'],
+  noPins:['No eligible pinned tabs in this window. Pin a regular web page first.','本窗口没有可选的固定标签。请先在浏览器固定一个普通网页。'],
+  memory:['Local storage unavailable. Export your changes before closing.','本地存储不可用，请在关闭前导出本次更改。'],
+  conflict:['Another window changed this list. Reopen before editing.','其他窗口已修改清单，请重新打开后再编辑。'],
+  clean:['Private by design','本地使用'],privacy:['Links stay here. Export a backup before clearing browser data.','入口保存在本机。清除浏览器数据前请导出备份。'],
+  instructions:['Build your list','整理清单'],
+  use:['Choose My shelves and create a group. Add addresses, use the arrows to reorder, or move a link to the shared row. Click a title here to copy its address.','选择“我的固定架”并新建分组。添加网址，用箭头调整顺序，或移至公共架。在离线版点击标题可复制网址。'],
+  install:['Load the extension','加载扩展'],
+  installInfo:['Extract LXPinEgret-Extension.zip. In chrome://extensions or edge://extensions enable Developer mode and choose Load unpacked. Select the folder with manifest.json.','解压 LXPinEgret-Extension.zip。打开 chrome://extensions 或 edge://extensions，开启开发者模式并选择“加载已解压的扩展程序”，选中含 manifest.json 的文件夹。'],
+  connect:['Connect a tab group','关联标签组'],
+  connectInfo:['On a grouped web page open LXPinEgret from the toolbar. Import your JSON or link a shelf. Add the current page or choose a pinned tab. Click a shortcut to focus a matching tab or open one page in this group.','在已分组的网页上点击工具栏的 LXPinEgret。导入 JSON 或关联固定架。添加当前页或选择已固定标签。点击入口会定位同组同网址标签，找不到时只在组内新开一页。'],
+  note:['These are local shortcuts. Moving a shortcut never changes native browser pins. Export files include full addresses.','这里保存的是本地快捷入口。移动入口不会改变浏览器的原生固定状态。导出文件包含完整网址。'],
+  sharedCurrent:['Pin current tab for all groups','将当前页添加到公共架'],untitled:['Unnamed group','未命名组'],
+  green:['Jade','青绿'],blue:['Blue','蓝色'],purple:['Violet','紫色'],orange:['Orange','橙色'],yellow:['Yellow','黄色'],pink:['Pink','粉色'],red:['Red','红色'],cyan:['Cyan','青色'],grey:['Gray','灰色'],
+  position:['Position','位置'],busy:['Working…','处理中…'],summary:['Groups / shared pins','分组数 / 公共入口数'],move:['Move','移动'],
+  noNative:['Shortcuts only. Your browser pins stay as they are.','仅保存快捷入口，原生固定状态保持不变。'],
+  tab:['Current tab','当前标签'],choose:['Select a group','选择分组'],linked:['Shelf linked','已关联固定架'],
+  earlier:['Move left','向左移'],later:['Move right','向右移'],sync:['Import / export JSON to use the same links in the extension.','通过导入和导出 JSON，在扩展中使用同一份清单。']
+}
+if (typeof module !== 'undefined') module.exports = Words
+</script>
+
+  <script>
+'use strict'
+const popup = document.body.classList.contains('popup')
+const $ = selector => document.querySelector(selector)
+const {validate,check,list,change,address} = Shelf
+const empty = () => ({version:1,shared:[],groups:[]})
+const glyph = {
+  globe:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3c6 6 6 12 0 18-6-6-6-12 0-18Z',
+  folder:'M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18',
+  add:'M5 12h14m-7-7v14', up:'m6 14 6-6 6 6',down:'m6 10 6 6 6-6',
+  edit:'m4 16-1 5 5-1L21 7l-4-4ZM14 6l4 4',left:'m14 6-6 6 6 6',right:'m10 6 6 6-6 6',
+  pins:'m9 3 12 0-3 4-1 6 3 3H4l3-3-1-6-3-4ZM12 16v6',
+  share:'M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5M10 14 21 3m-8 0h8v8',
+  help:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9a3 3 0 1 1 4 3c-1 0-1 1-1 2m0 3h.01',
+  import:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',export:'M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5',
+  link:'M9 15l6-6m-4-2 2-2a5 5 0 0 1 7 7l-2 2m-5 3-2 2a5 5 0 0 1-7-7l2-2',
+  lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
+  shelf:'M3 4h18v16H3ZM3 10h18M8 10v10', ok:'m4 12 5 5 11-11',
+  more:'M5 12h.1m6.9 0h.1m6.9 0h.1', close:'M5 5l14 14M19 5 5 19',
+  book:'M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14',
+  map:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15',
+  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l4 2',
+  sheet:'M5 3h10l4 4v14H5Zm4 6h3m-3 4h6m-6 4h5',
+  star:'m12 2 3 7 7 .8-5 5 1.5 7L12 18l-6.5 3.8L7 15l-5-5L9 9Z',
+  mail:'M3 5h18v14H3ZM3 6l9 7 9-7',
+  calendar:'M3 6h18v15H3Zm5-3v6m8-6v6M3 11h18',
+  layers:'m2 8 10-5 10 5-10 5ZM2 12l10 5 10-5M2 16l10 5 10-5'
+}
+function icon(key) {
+  const ns='http://www.w3.org/2000/svg'
+  const svg=document.createElementNS(ns,'svg')
+  svg.setAttribute('viewBox','0 0 24 24')
+  svg.setAttribute('aria-hidden','true')
+  const path=document.createElementNS(ns,'path')
+  path.setAttribute('d',glyph[key])
+  svg.append(path)
+  return svg
+}
+function el(tag,cls,...children) {
+  const node=document.createElement(tag)
+  if(cls) node.className=cls
+  node.append(...children.filter(v=>v!==null && v!==undefined))
+  return node
+}
+let lang='en', demo=false, data=empty(), selected, memory=false, busy=false, loaded
+const t = key => Words[key]?.[Number(lang==='zh-CN')] || key
+const fieldText = (key,cls='') => {
+  const e=el('span',cls,t(key))
+  e.dataset.word=key
+  return e
+}
+const form=$('form'), dialog=$('dialog')
+function btn(id,key,svg,handler,cls='',suffix='') {
+  const b=el('button',cls,svg?icon(svg):null,cls.includes('only')?null:fieldText(key))
+  b.type='button'
+  if(id) b.id=id
+  if(cls.includes('only')) {
+    b.dataset.title=key
+    b.dataset.suffix=suffix
+    b.setAttribute('aria-label',b.title=t(key)+suffix)
+  }
+  b.onclick=()=>perform(handler)
+  return b
+}
+function status(key) {
+  const note=$('#notice')
+  note.replaceChildren(key?fieldText(key):'')
+  for(const animation of note.getAnimations()) animation.currentTime=0
+}
+function error(key) {
+  if(!Object.hasOwn(Words,key)) key='failed'
+  if(dialog.open && $('#problem')) $('#problem').replaceChildren(fieldText(key))
+  else status(key)
+}
+async function perform(fn) {
+  if (busy) return
+  busy=true
+  document.body.setAttribute('aria-busy','true')
+  const timer=setTimeout(()=>status('busy'),250)
+  try {await fn()} catch(e) {error(e.message)}
+  finally {
+    clearTimeout(timer)
+    busy=false
+    document.body.removeAttribute('aria-busy')
+    if($('#notice [data-word="busy"]')) status()
+  }
+}
+function warning() {
+  $('#warning').hidden=!memory
+  $('#warning').replaceChildren(fieldText('memory'))
+}
+const fallback = new Map()
+async function read(key) {
+  if(memory) return fallback.get(key)
+  if(popup) return (await chrome.storage.local.get(key))[key]
+  const raw=localStorage.getItem('lxpe.'+key)
+  if(key==='lang') return raw==='zh-CN'?'zh-CN':'en'
+  const value=JSON.parse(raw??'null')
+  fallback.set(key,value)
+  return value
+}
+async function write(key,value) {
+  fallback.set(key,value)
+  if(memory) return
+  try {
+    if(popup) await chrome.storage.local.set({[key]:value})
+    else localStorage.setItem('lxpe.'+key,key==='lang'?value:JSON.stringify(value))
+  } catch {memory=true; warning()}
+}
+const bucket = ()=>demo?'sample':'book'
+const active = ()=>data.groups.find(g=>g.id===selected)
+function example() {
+  function links(...titles) {
+    return titles.map(name=>({name,url:'https://'+name.toLowerCase().replaceAll(' ','-')+'.example/'}))
+  }
+  return {version:1,shared:links('Inbox','Calendar','Team space'),groups:[
+    ['Field research','green',links('Coastal atlas','Field notebook','Tide tables','Species index','Reading list')],
+    ['Design studio','purple',links('Color library','Studio notes','Image archive','Project brief')],
+    ['Travel plans','orange',links('Itinerary','Station map','Packing list')],
+    ['Personal','blue',links('Weekly planner','Book club')]
+  ].map(([name,color,items],i)=>({name,color,id:'example-'+i,links:items}))}
+}
+async function load() {
+  loaded=await read(bucket())
+  data=validate(loaded || (demo?example():empty()))
+  selected=popup?await Native.start(data):data.groups[0]?.id
+}
+const stamp=value=>value==null?null:JSON.stringify(validate(value))
+async function commit(next,id=selected,key='done') {
+  const clean=validate(next)
+  if(!memory) {
+    let last
+    try {last=await read(bucket())} catch {memory=true;warning()}
+    if(!memory) check(stamp(last)===stamp(loaded),'conflict')
+  }
+  await write(bucket(),clean)
+  loaded=data=clean
+  selected=id
+  if(dialog.open) dialog.close()
+  render()
+  status(key)
+}
+async function switchTo(sample) {
+  if(demo===sample) return
+  const old=demo
+  demo=sample
+  try {await load()} catch(e){demo=old;throw e}
+  await write('demo',demo)
+  status()
+  render()
+}
+function translate(value) {
+  lang=value==='zh-CN'?value:'en'
+  document.documentElement.lang=lang
+  document.title='LXPinEgret · '+t(popup?'popup':'editor')
+  document.querySelectorAll('[data-word]').forEach(node=>{node.textContent=t(node.dataset.word)})
+  document.querySelectorAll('[data-title]').forEach(node=>{
+    node.setAttribute('aria-label',node.title=t(node.dataset.title)+node.dataset.suffix)
+  })
+  document.querySelectorAll('.languages button').forEach(b=>b.setAttribute('aria-pressed',String(b.lang===lang)))
+  if(!dialog.open) render()
+}
+function languages() {
+  const bar=el('div','languages')
+  for(const [id,name,value] of [['en','English','en'],['zh','简体中文','zh-CN']]) {
+    const button=btn(id,name,null,async()=>{
+      translate(value)
+      await write('lang',value)
+      $('#'+id).focus()
+    })
+    button.lang=value
+    button.setAttribute('aria-pressed',String(value===lang))
+    bar.append(button)
+  }
+  return bar
+}
+function head() {
+  const logo=el('img')
+  logo.src='data:image/png;base64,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'
+  logo.alt=''
+  $('header').replaceChildren(el('h1','',logo,'LXPinEgret'),fieldText(popup?'popup':'editor','kind'),
+    el('div','tools',btn('import','import','import',importList),btn('export','export','export',download),
+      btn('help','help','help',help,'only')),languages())
+}
+function rail() {
+  const nav=el('div','groups')
+  for(const g of data.groups) {
+    const b=btn('',g.name,null,()=>{selected=g.id;status();render();$('.group.chosen').focus()},'group '+g.color+(g.id===selected?' chosen':''))
+    b.replaceChildren(icon('folder'),el('span','clip',g.name),el('span','counter',g.links.length))
+    b.title=g.name
+    b.setAttribute('aria-pressed',String(g.id===selected))
+    nav.append(b)
+  }
+  const modes=el('div','modes')
+  for(const key of ['mine','example']) {
+    const b=btn(key,key,null,()=>switchTo(key==='example'))
+    b.setAttribute('aria-pressed',String(demo===(key==='example')))
+    modes.append(b)
+  }
+  const note=el('div','sample',el('strong','',icon(demo?'layers':'lock'),fieldText(demo?'sample':'local')),
+    fieldText(demo?'sampleInfo':'privacy'),btn('mode',demo?'start':'try','right',()=>switchTo(!demo)))
+  $('aside').replaceChildren(modes,fieldText('groups','eyebrow'),nav,
+    btn('newGroup','newGroup','add',()=>groupDialog(false),'new'),note,landscape())
+}
+function landscape() {
+  const scene=el('div','scene')
+  scene.setAttribute('aria-hidden','true')
+  // Static original shoreline, separate from all user-supplied text.
+  scene.innerHTML='<svg viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">'+
+    '<circle cx="193" cy="67" r="30" fill="#f6d087"/>'+
+    '<path fill="#d1ebe7" d="M0 85Q37 55 83 76T154 90Q192 74 220 87T280 55V200H0Z"/>'+
+    '<path fill="#acd9d4" d="M0 66Q47 81 78 98T189 109Q251 101 280 79V200H0Z"/>'+
+    '<path fill="#79bfba" d="M0 118L87 109L175 119L280 104V200H0Z"/>'+
+    '<path fill="#459b99" d="M0 146Q90 134 170 153T280 136V200H0Z"/>'+
+    '<path stroke="#e2f9ef" stroke-width="2" d="M38 124h37m116 5h69m-148 11h43m-132 18h83m4-9h83m6 19h37"/>'+
+    '<path stroke="#144d54" stroke-width="2.4" d="M106 112l-4 32m16-32 6 30"/>'+
+    '<path fill="#fcfffc" d="M59 116q24-26 63-25c14 0 12-9 3-17-29-25-7-53 15-43l8 8c-27-4-25 12-13 24 28 26 8 67-58 54l-30 10Z"/>'+
+    '<path fill="#d6eeea" d="M52 124q49-43 73-24-21 17-73 24"/>'+
+    '<path fill="#e38e42" d="M145 35l33 9-34-4Z"/><circle cx="137" cy="34" r="1.9" fill="#164245"/>'+
+    '<path stroke="#357e81" stroke-width="2" d="M35 35q8 1 13 8 1-8 13-10m6-15 8 4 7-8m140 18 6 5 7-7"/>'+
+    '<path fill="#176f70" d="M0 95l28 65-2-58 13 67 21-32-7 34q53 1 98 29H0Zm280 25-19 51 2-32-17 42 1-24-14 29-50 14h97Z"/></svg>'
+  return scene
+}
+function mark(link) {
+  const key=link.name.toLowerCase()
+  const index=[/mail|inbox/,/calendar|plan/,/team|space/,/map|atlas/,/note|journal/,/time|tide|wind/,/species|reference/,/read|library/].findIndex(re=>re.test(key))
+  const color=Shelf.colors[index<0?link.name.codePointAt(0)%6:[1,3,2,0,1,2,4,3][index]]
+  const symbol=['mail','calendar','layers','map','sheet','clock','star','book'][index]
+  return el('span','mark '+color,symbol?icon(symbol):Array.from(link.name)[0].toUpperCase())
+}
+async function launch(link) {
+  if(popup) {status(await Native.launch(data,selected,link.url)); return}
+  try {await navigator.clipboard.writeText(link.url); status('copied')}
+  catch {modal('copyFail',[input('url',link.url,2048)],null);$('#url').select()}
+}
+function entry(link,id,i) {
+  const shared=id==='shared'
+  const box=el('div',shared?'tile':'entry')
+  const name=el('span','label clip',link.name)
+  const url=el('span','address clip',shared?new URL(link.url).hostname:link.url)
+  const action=btn('',popup?'open':'copy',null,()=>launch(link),'only launch',' · '+link.name)
+  action.replaceChildren(mark(link),el('span','lines',name,url))
+  action.title=link.url
+  action.disabled=popup&&!Native.usable
+  const edit=btn('','edit',shared?'more':'edit',()=>shortcut(id,i),'only edit',' · '+link.name)
+  if(shared) box.append(action,edit)
+  else {
+    const earlier=btn('','up','up',()=>reorder(id,i,-1),'only up',' · '+link.name)
+    const later=btn('','down','down',()=>reorder(id,i,1),'only down',' · '+link.name)
+    earlier.disabled=i===0
+    later.disabled=i===list(data,id).length-1
+    box.append(el('span','index',String(i+1).padStart(2,'0')),action,
+      el('div','order',earlier,later),
+      btn('','promote','globe',()=>commit(change(data,id,i,'shared')),'only share',' · '+link.name),edit)
+  }
+  return box
+}
+async function reorder(id,i,delta) {
+  await commit(change(data,id,i,id,i+delta))
+  if(id==='shared') {
+    const tile=document.querySelectorAll('.tile')[i+delta]
+    tile.scrollIntoView({block:'nearest',inline:'nearest'})
+    tile.querySelector('.edit').focus()
+  } else {
+    const line=document.querySelectorAll('.entry')[i+delta]
+    const focus=line.querySelector(delta>0?'.down':'.up')
+    ;(focus.disabled?line.querySelector('.edit'):focus).focus()
+  }
+}
+function common() {
+  const row=el('div','strip',...data.shared.map((a,i)=>entry(a,'shared',i)))
+  const more=btn('sharedAdd',popup?'sharedCurrent':'addShared','add',
+    ()=>popup?pin('shared'):shortcut('shared'),data.shared.length?'only addShared':'subtle')
+  if(popup) more.disabled=!Native.usable
+  if(!data.shared.length) row.append(fieldText('emptyShared','muted'))
+  row.append(more)
+  return el('section','common',el('div','line',el('h2','',icon('globe'),fieldText('shared')),
+    fieldText('sharedHint','hint')),row)
+}
+function area() {
+  const group=active()
+  const section=el('section','local')
+  if(popup && !Native.usable) {
+    const notice=fieldText('restricted','caution')
+    notice.id='restricted'
+    section.append(notice)
+    return section
+  }
+  if(popup && !Native.group) {
+    section.append(el('h2','',fieldText('noGroup')),fieldText('groupInfo','muted'))
+    return section
+  }
+  if(!group) {
+    const title=popup?(Native.group.title||t('untitled')):t('empty')
+    section.append(el('div','empty',icon('folder'),el('h2','',title),fieldText(popup?(Native.ambiguous(data)?'ambiguous':'linkFirst'):'emptyInfo','muted'),
+      popup?btn('link','link','link',associate,'primary'):btn('first','newGroup','add',()=>groupDialog(false),'primary')))
+    return section
+  }
+  const add=popup?btn('current','current','add',()=>pin(selected),'primary'):btn('add','manual','add',()=>shortcut(selected),'primary')
+  const heading=el('h2','groupTitle '+group.color,icon('folder'),el('span','clip',group.name),el('span','counter',group.links.length))
+  heading.title=group.name
+  const line=el('div','line',heading,btn('editGroup','editGroup','edit',()=>groupDialog(true),'only'),
+    popup?btn('link','relink','link',associate,'only'):null,add)
+  section.append(line)
+  if(group.links.length) section.append(el('div','rows',...group.links.map((a,i)=>entry(a,group.id,i))))
+  else section.append(el('div','empty',fieldText('emptyGroup','muted')))
+  return section
+}
+function render() {
+  if(dialog.open) return
+  head()
+  warning()
+  if(!popup) rail()
+  const main=$('main')
+  main.replaceChildren()
+  if(popup && Native.usable) {
+    const current=el('div','context',icon('shelf'),el('span','clip',Native.tab.title||Native.tab.url),
+      el('strong','clip',Native.group?.title||t(Native.group?'untitled':'noGroup')),btn('pinned','pinned','pins',fromPins,'outline'))
+    current.title=Native.tab.url
+    main.append(current)
+  }
+  main.append(common(),area(),el('footer','',icon('lock'),fieldText(popup?'noNative':'sync')))
+}
+
+function input(id,value,size,key=id) {
+  const item=el('input')
+  item.id=id
+  item.value=value
+  item.maxLength=size
+  item.autocomplete='off'
+  if(id==='url') item.placeholder='https://'
+  return el('label','field',fieldText(key),item)
+}
+function select(id,options,chosen,key=id) {
+  const field=el('select')
+  field.id=id
+  for(const [value,title,word] of options) {
+    const option=el('option','',word?t(title):title)
+    if(word) option.dataset.word=title
+    option.value=value
+    if(value===chosen) option.selected=true
+    field.append(option)
+  }
+  return el('label','field',fieldText(key),field)
+}
+function modal(title,body,submit,action='save',extra=[]) {
+  const heading=el('h2','',fieldText(title))
+  heading.id='heading'
+  const errorBox=el('div','problem')
+  errorBox.id='problem'
+  errorBox.setAttribute('role','alert')
+  const cancel=btn('cancel',submit?'cancel':'close',null,()=>dialog.close(),'outline')
+  const save=submit?btn('save',action,null,()=>{},action==='remove'?'danger':'primary'):null
+  if(save) {save.type='submit';save.onclick=null}
+  form.replaceChildren(el('div','line',heading,$('.languages')), ...body,errorBox,
+    el('div','bar',...extra,cancel,save))
+  form.onsubmit=e=>{e.preventDefault();if(submit) perform(submit)}
+  if(!dialog.open) dialog.showModal()
+  ;(form.querySelector('input:not([type="file"]),textarea,select')||cancel).focus()
+}
+dialog.onclose=()=>{
+  if(dialog.open) return
+  const focus=document.activeElement.id
+  form.replaceChildren()
+  render()
+  if(focus) document.getElementById(focus)?.focus()
+}
+function removeConfirm(item,next,id) {
+  modal('deleteTitle',[el('strong','wrap',item.name),fieldText('deleteInfo','muted')],
+    ()=>commit(next,id),'remove')
+}
+function groupDialog(edit) {
+  const group=edit?active():null
+  const controls=[]
+  if(edit) controls.push(btn('remove','remove',null,()=>{
+    const next=validate(data)
+    next.groups=next.groups.filter(g=>g.id!==selected)
+    removeConfirm(group,next,next.groups[0]?.id??null)
+  },'redText'))
+  modal(edit?'editGroup':'newGroup',[
+    input('name',group?.name||'',80,'groupName'),
+    select('color',Shelf.colors.map(c=>[c,c,true]),group?.color||Shelf.colors[data.groups.length%Shelf.colors.length])
+  ],async()=>{
+    const next=validate(data)
+    const g=edit?next.groups.find(g=>g.id===selected):{id:crypto.randomUUID(),links:[]}
+    g.name=$('#name').value
+    g.color=$('#color').value
+    if(!edit) next.groups.push(g)
+    await commit(next,g.id)
+  },'save',controls)
+}
+function shortcut(id,index) {
+  const row=list(data,id), link=row[index]
+  const tools=[]
+  if(link && id==='shared') {
+    const left=btn('left','earlier','left',()=>reorder(id,index,-1),'only')
+    const right=btn('right','later','right',()=>reorder(id,index,1),'only')
+    left.disabled=!index
+    right.disabled=index===row.length-1
+    tools.push(el('div','line',fieldText('position'),left,el('strong','',index+1,' / ',row.length),right))
+  }
+  if(link && (id!=='shared'||active())) {
+    const target=id==='shared'?selected:'shared'
+    tools.push(btn('transfer',id==='shared'?'demote':'promote',id==='shared'?'folder':'globe',
+      ()=>saveLink(target),'outline'))
+  }
+  async function saveLink(destination) {
+    const next=validate(data)
+    const url=address($('#url').value.trim())
+    const item={name:$('#name').value.trim()||new URL(url).hostname,url}
+    const items=list(next,id)
+    if(link) items.splice(index,1)
+    list(next,destination).splice(link && id===destination?index:list(next,destination).length,0,item)
+    await commit(next)
+  }
+  const remove=btn('remove','remove',null,()=>{
+    const next=validate(data)
+    list(next,id).splice(index,1)
+    removeConfirm(link,next,selected)
+  },'redText')
+  modal(link?'edit':id==='shared'?'addShared':'manual',[
+    input('name',link?.name||'',120),input('url',link?.url||'',2048),...tools
+  ],()=>saveLink(id),'save',link?[remove]:[])
+}
+async function associate() {
+  const g=Native.group
+  const options=[['','newShelf',true],...data.groups.map((x,i)=>[x.id,(i+1)+' · '+x.name+' ('+x.links.length+')'+(x.links.length?' · '+x.links[0].name:'')])]
+  const choice=select('association',options,selected,'associate')
+  const name=input('name',(g.title||'').slice(0,80),80,'groupName')
+  const field=choice.querySelector('select')
+  field.onchange=()=>{name.hidden=!!field.value}
+  field.onchange()
+  modal('link',[el('strong','wrap',g.title||t('untitled')),fieldText('linkInfo','muted'),choice,name],async()=>{
+    const next=validate(data)
+    let id=field.value
+    if(!id) {
+      id=crypto.randomUUID()
+      next.groups.push({id,name:$('#name').value,color:Shelf.colors.includes(g.color)?g.color:'green',links:[]})
+    }
+    const clean=validate(next)
+    await Native.link(clean,id)
+    await commit(clean,id,'linked')
+  },'save')
+}
+async function pin(id,source) {
+  const tab=await Native.capture(data,id==='shared'?null:id,source)
+  const next=validate(data)
+  list(next,id).push(tab)
+  await commit(next)
+}
+async function fromPins() {
+  const tabs=await Native.candidates()
+  if(!tabs.length) {status('noPins');return}
+  const targets=active()?[[selected,active().name]]:[]
+  targets.push(['shared','shared',true])
+  const source=select('source',tabs.map(t=>[t.id,(t.title||'')+' · '+t.url]),tabs[0].id,'select')
+  const url=el('span','wrap muted',tabs[0].url)
+  source.onchange=()=>{url.textContent=tabs.find(t=>t.id===Number($('#source').value)).url}
+  modal('pinned',[source,url,select('destination',targets,targets[0][0])],
+    ()=>pin($('#destination').value,$('#source').value))
+}
+function download() {
+  const a=el('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(validate(data))+'\n'],{type:'application/json'}))
+  a.download=demo?'LXPinEgret-example.json':'LXPinEgret.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),15000)
+  status('exportInfo')
+}
+function importList() {
+  const file=el('input')
+  file.type='file'
+  file.id='file'
+  file.accept='.json,application/json'
+  const json=el('textarea')
+  json.id='json'
+  json.spellcheck=false
+  json.maxLength=1100000
+  const field=el('label','file outline',icon('folder'),fieldText('file'),file)
+  file.onchange=()=>perform(async()=>{
+    const f=file.files[0]
+    if(!f) return
+    json.value=''
+    check(f.size<=1100000,'limit')
+    $('#problem').replaceChildren(fieldText('read'))
+    json.value=await f.text()
+    $('#problem').replaceChildren()
+  })
+  modal('import',[fieldText('importNote','muted'),field,el('label','field',fieldText('json'),json)],async()=>{
+    let raw
+    try {raw=JSON.parse(json.value)} catch {throw new Error('invalid')}
+    const next=validate(raw)
+    const original=demo?await read('book'):loaded
+    modal('replace',[el('strong','',fieldText('summary'),' · ',next.groups.length,' / ',next.shared.length),
+      fieldText('replaceInfo','muted')],async()=>{
+      if(!memory) check(stamp(await read('book'))===stamp(original),'conflict')
+      if(popup) await chrome.storage.session.remove('bindings')
+      else await write('demo',false)
+      demo=false
+      loaded=original
+      const id=popup?await Native.start(next):next.groups[0]?.id
+      await commit(next,id??null,'imported')
+    },'confirm')
+  },'review')
+}
+function help() {
+  const steps=popup?[['link','connect','connectInfo']]:[
+    ['shelf','instructions','use'],['folder','install','installInfo'],['link','connect','connectInfo']]
+  modal('help',[...steps.map(([symbol,title,body])=>el('div','step',icon(symbol),
+    el('div','',el('strong','',fieldText(title)),fieldText(body,'muted')))),fieldText('note','muted')],null)
+}
+async function start() {
+  let value='en'
+  try {value=await read('lang')} catch {memory=true}
+  try {
+    if(!popup) demo=(await read('demo'))!==false
+    await load()
+  } catch {
+    memory=true
+    if(popup) {
+      try {await Native.start(data)} catch {status('failed')}
+    }
+  }
+  translate(value)
+  if(popup) {
+    chrome.storage.onChanged.addListener((changes,area)=>{
+      if(area==='local' && changes.lang && changes.lang.newValue!==lang) translate(changes.lang.newValue)
+    })
+  } else {
+    window.addEventListener('storage',e=>{
+      if(e.key==='lxpe.lang') {
+        translate(e.newValue)
+      }
+    })
+  }
+  document.body.dataset.ready='yes'
+}
+start()
+</script>
+</body>
+</html>

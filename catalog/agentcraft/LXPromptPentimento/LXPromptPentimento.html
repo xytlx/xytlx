@@ -1,0 +1,929 @@
+<!doctype html>
+<!-- LXPromptPentimento 0.1.0
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LXPromptPentimento</title>
+<style>*{box-sizing:border-box}
+:root{--wine:#541831;--berry:#82254b;--ink:#321f29;--quiet:#725c64;--line:#e1d7d2;--milk:#fffefb;--linen:#f8f5ef;--pink:#f5e2e4;--leaf:#275f52;--serif:Georgia,"Songti SC","SimSun",serif;--mono:Consolas,"SFMono-Regular",monospace;--gap:clamp(24px,3.6vw,62px);background:var(--linen);color:var(--ink);font:15px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;caret-color:var(--berry);scrollbar-color:#ab8e93 transparent}
+body,h1,h2,h3,p{margin:0}body{container:window / inline-size}::selection{background:#f4ced6;color:#40142b}
+h1,h2,h3{font-family:var(--serif);line-height:1.18;font-weight:500;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(32px,3vw,44px);letter-spacing:-.03em;color:var(--wine)}
+h2{font-size:25px;letter-spacing:-.02em}h3{font-size:21px}
+:lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) h3{font-weight:600;letter-spacing:0}
+button,select,input,textarea{font:inherit;color:inherit;max-width:100%}
+button,select,.toggle,input[type=checkbox]{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:39px;border:1px solid transparent;background:transparent;padding:7px 13px;font-size:14px;font-weight:600;border-radius:7px;transition:background-color .15s,color .15s;line-height:1.35;overflow-wrap:anywhere}
+button:hover{background:#f1e5e5}button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #ac5123;outline-offset:3px}
+main:focus,#reveal:focus{outline:none}aside :focus-visible{outline-color:#ffcc95}
+.ico{display:inline-block;flex:none;width:18px;height:18px;vertical-align:-.17em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.primary{color:white;background:var(--berry);padding:11px 19px;min-height:44px}
+.primary:hover{background:#641838}.outline{border-color:#cdbabd;color:#702040;background:var(--milk)}
+.minor{padding:4px 6px;min-height:33px;color:var(--berry);font-size:13px}
+.minor .ico{width:15px;height:15px}
+.row,header,#files,#prefs,.brand,.languages,.toggle,nav,.progress,.railFoot div,.trial,.meter,.track,.input{display:flex;align-items:center;gap:12px}
+.row{justify-content:space-between;flex-wrap:wrap}.row>*{min-width:0}
+header{border-bottom:1px solid var(--line);padding:12px 2.2%;min-height:72px;background:var(--milk);flex-wrap:wrap;gap:10px 20px}
+.brand{font:600 22px var(--serif);letter-spacing:-.03em;color:var(--wine);margin-right:auto;gap:10px}
+.brand span,.brand svg{display:block;width:38px;height:38px}
+#files,#prefs{gap:2px;flex-wrap:wrap}#prefs{gap:12px}
+.languages{gap:1px;padding:3px;background:#f1ebe7;border-radius:8px}
+.languages button{font-size:13px;padding:5px 11px;min-height:32px;color:#56454b;border-radius:6px}
+.languages [aria-pressed=true]{color:var(--wine);background:white;box-shadow:0 1px 4px #40132c22}
+.skip{position:absolute;top:-200px}.skip:focus{top:5px;background:white;padding:10px;z-index:10}
+#feedback:not(:empty){background:#e0f0e9;color:#215440;padding:9px 4%;font-weight:600}
+#feedback.error:not(:empty),#formError:not(:empty){background:#fce0dc;color:#872438;padding:10px 4%}
+#desk{display:grid;grid-template-columns:clamp(254px,21vw,330px) minmax(0,1fr);min-height:calc(100vh - 72px)}
+aside{background:linear-gradient(153deg,#56192f,#391227 96%);color:#fff7ed;display:flex;flex-direction:column;padding:38px 26px 0;min-width:0}
+.railHead span{font:16px var(--mono);color:#f8c9ba}
+.cream{color:#571832;background:#ffd9be;margin:24px 0 25px;width:100%;min-height:43px}
+.cream:hover{background:#ffe8d7}
+.line{padding:0 0 4px 22px;position:relative}
+@container window (min-width:861px){
+  aside{align-self:start;min-height:calc(100vh - 72px);position:sticky;top:0}
+  aside:has(.revision:nth-child(6)){max-height:max(620px,100vh)}
+  .line:has(.revision:nth-child(6)){overflow:auto;padding-right:6px}
+  .line:has(.revision:nth-child(6)):before{bottom:0}
+  aside:has(.revision:nth-child(6)) .railFoot{min-height:115px}
+  #desk{background:linear-gradient(to right,#391227 clamp(254px,21vw,330px),transparent 0)}
+  #desk.review{background:none}
+}
+.line:before{content:"";position:absolute;top:25px;bottom:63px;left:5px;width:1px;background:#ab7181}
+.revision{display:block;position:relative;color:inherit;text-align:left;width:100%;padding:12px 14px;margin-bottom:8px;min-height:80px;border-radius:8px}
+.revision:before{content:"";position:absolute;width:8px;height:8px;background:#692841;border:2px solid #dda4a6;border-radius:50%;top:19px;left:-24px}
+.revision[aria-pressed=true]:before{background:#ffcfaa;border-color:#ffcfaa;box-shadow:0 0 0 4px #793449}
+.revision[aria-pressed=true]{background:#ffffff14;border-color:#d49b96}
+.revision:hover{background:#ffffff20}
+.revision b{font:600 14px var(--mono);color:#ffceae}
+.revision strong{display:block;font-size:16px;margin-top:6px;font-weight:500}
+.revision small{font-weight:400;color:#f1cdd4}
+.badge,.sample{display:inline-flex;align-items:center;padding:3px 9px;line-height:1.35;font:600 12px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;border-radius:5px;white-space:nowrap}
+.pin{color:#205549;background:#dceee5}.draft{color:#80411c;background:#f9e6cd}.frozen{color:#5f5355;background:#f0ebe8}
+aside .pin{color:#c1f4e2;background:#375247}
+aside .draft{color:#ffe6ba;background:#7b4537}
+aside .frozen{background:#ffffff17;color:#f4d9df}
+.railFoot{margin:auto -26px 0;position:relative;isolation:isolate;min-height:188px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 26px;overflow:hidden}
+.print{overflow:visible;width:100%;height:auto;position:absolute;right:0;bottom:0;z-index:-1;color:#f8b497;opacity:.44;mask-image:linear-gradient(165deg,#000 20%,#0006 60%,transparent 86%)}
+.railFoot div{font-size:14px;gap:8px;font-weight:600}.railFoot p{margin-top:6px;font-size:13px;color:#eacbd0}
+main{padding:35px var(--gap) 40px;width:min(100%,1390px);margin:0 auto;overflow-wrap:anywhere}
+.major{gap:12px 22px}.title{justify-content:flex-start;gap:14px;flex:1}
+.sample{background:#efdfdf;color:#792b4b}
+nav{border-bottom:1px solid #dcd0cb;margin:18px 0 0;gap:26px;flex-wrap:wrap}
+nav button{color:var(--quiet);padding:10px 2px 12px;border-radius:0;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;font-size:15px}
+nav [aria-pressed=true]{color:var(--berry);border-color:currentColor}
+.sectionHead{margin:23px 0 13px;justify-content:flex-start;gap:10px 20px}
+.sectionHead>:last-child:not(:first-child){margin-left:auto}
+.toggle,.progress,.hint,.detail p,.result p{font-size:14px;color:var(--quiet);font-weight:400}
+.toggle{gap:8px}.track .toggle{margin-left:auto}.toggle input{accent-color:var(--berry);width:17px;height:17px;margin:0}
+.paper{background:var(--milk);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.split{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.page{min-width:0;padding:18px 23px 20px}
+.page+.page{border-left:1px solid var(--line)}
+.selectRow{flex-wrap:nowrap;justify-content:flex-start}
+.select{display:flex;align-items:center;gap:12px;max-width:100%}
+.select span,.input b{font-size:13px;color:var(--quiet);font-weight:600}
+.select select{font-weight:600;border:1px solid #d9cbc8;border-radius:6px;background:var(--milk);padding:6px 8px;min-width:0;max-width:250px;text-overflow:ellipsis}
+.mono,.copy,.input div,.verdict,#reveal p{white-space:pre-wrap;overflow-wrap:anywhere}
+.mono{font:15px/1.72 var(--mono);color:#46333c;margin-top:14px}
+.scroll{max-height:220px;overflow:auto}
+ins,del{border-radius:2px;padding:1px 0}ins{background:#d9f1de;color:#105739;text-decoration-thickness:1px;text-underline-offset:3px}del{background:#f9d9dd;color:#852344}
+.track{flex-wrap:wrap;gap:6px;margin:0 0 13px}
+.track button{font:600 14px var(--mono);min-width:54px;padding:6px 12px;min-height:34px;color:#694a56;border-color:#d8c9c7}
+.track .missing{border-style:dashed}.track .judged{color:var(--leaf);background:#e3ede6;border-color:#becec2}
+.track .ico{height:15px;width:15px}.track [aria-pressed=true]{color:white;background:var(--wine);border-color:var(--wine)}
+.progress{gap:14px;font-variant-numeric:tabular-nums;flex-wrap:wrap}
+.progress span+span{border-left:1px solid #cdbebe;padding-left:14px}
+.input{padding:16px 23px;background:#f4ede7;border-bottom:1px solid var(--line);gap:20px}
+.input b{color:var(--wine);flex:none}
+.copy{font-size:16px;line-height:1.62;margin-top:8px}
+.hint{margin-top:17px}.verdict{padding:13px 23px;color:var(--leaf);background:#e6f1eb}
+.detail,.scores{padding:25px}
+.actions{justify-content:flex-start;margin-top:22px}
+.scores{font-size:17px;justify-content:space-around}.scores b{font:32px var(--serif);margin:0 7px}
+.bar{display:flex;height:6px;background:#eee6e3}.bar i{background:var(--berry)}.bar i+i{background:#d7b893}.bar i:last-child{background:var(--leaf)}
+.result{display:grid;grid-template-columns:30px 1fr auto auto;align-items:center;padding:18px 23px;gap:16px}
+.result+.result{border-top:1px solid var(--line)}.result p{margin-top:6px}
+#desk.review{display:block}.review main{max-width:1180px;padding-top:56px}
+.trial{margin:28px 0}.meter{flex:1;gap:4px;max-width:580px}.meter i{flex:1;height:6px;background:#decec9;border-radius:2px}
+.meter .done{background:var(--leaf)}.meter .absent{background:#eae1dc}.meter .now{background:var(--berry)}
+.blindAnswer{padding:32px}.blindAnswer .copy{font:22px/1.65 var(--serif);margin:24px 0 15px}
+.picked{background:#e8f1e9;color:#22483f}
+#reveal{margin-top:24px;border-top:1px solid #d8c9c2;padding:23px 0}
+#reveal p{margin:14px 0 28px}.choices{margin-top:14px;gap:20px;justify-content:center}
+.choices button{min-width:140px}
+dialog{padding:28px;border:0;max-width:min(610px,94%);width:100%;max-height:92vh;color:inherit;background:var(--milk);border-radius:14px;overflow-wrap:anywhere}
+dialog::backdrop{background:#270e20a8}
+form .actions{justify-content:flex-end}form p{color:#58434b;margin-top:15px}
+form label,.review label{display:block;font-weight:600;margin-top:18px}
+input:not([type=checkbox],[type=file]),textarea{display:block;border:1px solid #bb9da6;margin-top:6px;padding:11px 12px;width:100%;border-radius:6px;background:white;font-weight:400}
+textarea{resize:vertical;line-height:1.55}#formError:not(:empty){margin-top:12px}
+@container window (max-width:1190px){
+  header{gap:10px;padding:10px 16px}header button{padding:7px 9px}#prefs{gap:5px}
+  #files{order:3;width:100%;justify-content:flex-start}
+  main{padding:26px 24px}aside{padding:28px 18px 0}.railFoot{margin: auto -18px 0}
+  .selectRow{flex-wrap:wrap}.select{flex-wrap:wrap;gap:6px}.page{padding:16px}
+}
+@container window (max-width:860px){
+  #desk{display:block}.line{padding:0;display:flex;flex-wrap:wrap;gap:7px}
+  aside{padding:15px 22px;display:block}.revision{width:auto;padding:8px 12px;min-height:0;margin:0}
+  .line:before,.revision:before,.railFoot{display:none}.railHead{display:inline-flex;vertical-align:middle;margin-right:24px}
+  .cream{margin:0 0 10px;width:auto}.split{grid-auto-flow:row;grid-template-columns:minmax(0,1fr)}
+  .page+.page{border:0;border-top:1px solid var(--line)}.title{flex:auto}
+  .result{grid-template-columns:25px 1fr}.sectionHead{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="27" fill="#511833"/>
+  <path d="M24 32 68 18v71l-44 15Z" fill="#f5bd9b"/>
+  <path d="M49 39 96 24v68l-47 15Z" fill="#fff3df" stroke="#511833" stroke-width="6"/>
+  <path d="m64 56 18-6m-18 21 18-6" fill="none" stroke="#86294a" stroke-width="6" stroke-linecap="round"/>
+</svg>
+</span>LXPromptPentimento</div>
+  <div id="files"></div>
+  <div id="prefs"></div>
+</header>
+<div id="feedback" role="status" tabindex="-1"></div>
+<div id="desk"></div>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<dialog aria-labelledby="modalTitle"><form novalidate></form></dialog>
+<script>'use strict';
+// Shared verbatim by the offline page, CLI and MCP server.
+const Ledger = (() => {
+  const limit = 1048576;
+  const check = (ok, code='invalid') => { if (!ok) throw new Error(code); };
+  const object = (properties, optional=[]) => ({
+    type:'object', properties, additionalProperties:false,
+    required:Object.keys(properties).filter(k=>!optional.includes(k))
+  });
+  const string = maxLength => ({type:'string',minLength:1,maxLength,pattern:'\\S'});
+  const array = (items,maxItems,minItems=0) => ({type:'array',items,minItems,maxItems});
+  const id={type:'integer',minimum:1,maximum:128};
+  const ref={...id,type:['integer','null']}, bool={type:'boolean'};
+  const title=string(120), prompt=string(32768), caseId={...id,maximum:256};
+  const version=id, titleVersion=title, reason={type:'string',maxLength:2000};
+  const choice={a:id,b:id,winner:{...id,minimum:0},reason};
+  const revision=object({id,parent:ref,source:ref,title,prompt,frozen:bool});
+  const sample=object({id:caseId,input:prompt,answers:array(object({version,text:prompt}),128),
+    votes:array(object(choice),512)});
+  const book=object({format:{type:'integer',const:1},title,kept:ref,sample:bool,
+    revisions:array(revision,128,1),cases:array(sample,256)},['sample']);
+  const schemas={
+    create:object({title,titleVersion,prompt}),
+    revise:object({book,parent:id,titleVersion,prompt}),
+    freeze:object({book,version}), publish:object({book,version}),
+    restore:object({book,version,titleVersion}), add_case:object({book,input:prompt}),
+    answer:object({book,caseId,version,text:prompt,replace:bool},['replace']),
+    vote:object({book,caseId,...choice,replace:bool},['replace']),
+    compare:object({book,a:id,b:id}), validate:object({book})
+  };
+
+  function validateShape(s,v) {
+    if (Array.isArray(s.type) && v===null) return;
+    switch (s.type) {
+      case 'object':
+        check(v && typeof v==='object' && !Array.isArray(v));
+        check(s.required.every(k=>Object.hasOwn(v,k)));
+        for (const k of Object.keys(v)) {
+          check(Object.hasOwn(s.properties,k));
+          validateShape(s.properties[k],v[k]);
+        }
+        break;
+      case 'array':
+        check(Array.isArray(v) && v.length>=s.minItems);
+        check(v.length<=s.maxItems,'limit');
+        for (const item of v) validateShape(s.items,item);
+        break;
+      case 'string':
+        check(typeof v==='string' && !/[\u0000\uD800-\uDFFF]/u.test(v),'text');
+        check(!s.pattern || v.trim(),'empty');
+        check(v.length<=s.maxLength*2 && [...v].length<=s.maxLength,'limit');
+        break;
+      case 'boolean': check(typeof v==='boolean'); break;
+      default:
+        check(Number.isSafeInteger(v) && (s.const!==undefined ? v===s.const : v>=s.minimum && v<=s.maximum));
+    }
+  }
+
+  const matches = (v,a,b) => (v.a===a && v.b===b) || (v.a===b && v.b===a);
+  const pairKey = v => Math.min(v.a,v.b)+'/'+Math.max(v.a,v.b);
+  function validate(data) {
+    validateShape(book,data);
+    check(new TextEncoder().encode(JSON.stringify(data)).length<=limit,'limit');
+    const versions=data.revisions;
+    for (const [i,r] of versions.entries()) {
+      // Monotone IDs and backward-only links exclude cycles and orphans.
+      check(r.id===i+1 && (i===0 ? r.parent===null : r.parent!==null && r.parent<r.id),'history');
+      if (r.source!==null)
+        check(r.source<r.id && r.parent===i && r.prompt===versions[r.source-1].prompt,'history');
+    }
+    if (data.kept!==null) check(versions[data.kept-1]?.frozen,'history');
+    for (const [i,c] of data.cases.entries()) {
+      check(c.id===i+1,'history');
+      const answers=new Set(), pairs=new Set();
+      for (const ans of c.answers) {
+        check(versions[ans.version-1] && !answers.has(ans.version),'reference');
+        answers.add(ans.version);
+      }
+      for (const v of c.votes) {
+        check(v.a!==v.b && answers.has(v.a) && answers.has(v.b) &&
+          [0,v.a,v.b].includes(v.winner) && !pairs.has(pairKey(v)),'reference');
+        pairs.add(pairKey(v));
+      }
+    }
+    return data;
+  }
+
+  // Exact word-level LCS for small passages, bounded block diff for long ones.
+  const tokens = s => s.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]|[\p{Script=Latin}\p{N}_]+|\s+|./gu) || [];
+  function diff(before,after) {
+    if (before===after) return [['=',before]];
+    const left=tokens(before), right=tokens(after);
+    let start=0, endL=left.length, endR=right.length;
+    while (start<endL && left[start]===right[start]) start++;
+    while (endL>start && endR>start && left[endL-1]===right[endR-1]) {endL--;endR--;}
+    const x=left.slice(start,endL), y=right.slice(start,endR), parts=[];
+    function push(kind,value) {
+      if (!value) return;
+      if (parts.at(-1)?.[0]===kind) parts.at(-1)[1]+=value;
+      else parts.push([kind,value]);
+    }
+    push('=',left.slice(0,start).join(''));
+    const n=x.length,m=y.length;
+    if (!n || !m || n*m>160000) {
+      push('-',x.join('')); push('+',y.join(''));
+    } else {
+      const lcs=Array.from({length:n+1},()=>new Uint16Array(m+1));
+      for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--)
+        lcs[i][j]=x[i]===y[j]?1+lcs[i+1][j+1]:Math.max(lcs[i+1][j],lcs[i][j+1]);
+      let i=0,j=0;
+      while(i<n || j<m) {
+        if (i<n && x[i]===y[j]) {push('=',x[i++]);j++;}
+        else if (i<n && (j===m || lcs[i+1][j]>=lcs[i][j+1])) push('-',x[i++]);
+        else push('+',y[j++]);
+      }
+    }
+    push('=',left.slice(endL).join(''));
+    return parts;
+  }
+
+  function compare(data,a,b) {
+    const left=data.revisions[a-1],right=data.revisions[b-1];
+    check(left && right && a!==b,'reference');
+    const summary={total:data.cases.length,paired:0,judged:0,winsA:0,winsB:0,ties:0};
+    const cases=data.cases.map(c=>{
+      const get=id=>c.answers.find(x=>x.version===id)?.text ?? null;
+      const answerA=get(a),answerB=get(b),vote=c.votes.find(x=>matches(x,a,b))??null;
+      const paired=answerA!==null && answerB!==null;
+      if (paired) summary.paired++;
+      if (vote) {
+        summary.judged++;
+        summary[vote.winner===a?'winsA':vote.winner===b?'winsB':'ties']++;
+      }
+      return {id:c.id,input:c.input,answerA,answerB,vote,diff:paired?diff(answerA,answerB):null};
+    });
+    return {a,b,promptDiff:diff(left.prompt,right.prompt),cases,summary};
+  }
+
+  function run(op,args) {
+    check(Object.hasOwn(schemas,op));
+    validateShape(schemas[op],args);
+    if (args.book) validate(args.book);
+    const data=args.book?structuredClone(args.book):{format:1,title:args.title,kept:null,revisions:[],cases:[]};
+    const {version,parent,titleVersion,text,a,b,winner,reason}=args;
+    const rows=data.revisions, r=rows[version-1], c=data.cases[args.caseId-1];
+    if (version!==undefined) check(r,'reference');
+    if (args.caseId!==undefined) check(c,'reference');
+    switch (op) {
+      case 'compare': return compare(data,a,b);
+      case 'revise': check(rows[parent-1],'reference'); // falls through
+      case 'restore':
+      case 'create':
+        check(rows.length<128,'limit');
+        rows.push({id:rows.length+1,parent:r?rows.length:parent??null,source:version??null,
+          title:titleVersion,prompt:r?r.prompt:args.prompt,frozen:false});
+        break;
+      case 'freeze': r.frozen=true; break;
+      case 'publish': r.frozen=true;data.kept=version;break;
+      case 'add_case':
+        check(data.cases.length<256,'limit');
+        data.cases.push({id:data.cases.length+1,input:args.input,answers:[],votes:[]});
+        break;
+      case 'answer': {
+        const old=c.answers.find(ans=>ans.version===version);
+        if (!old) c.answers.push({version,text});
+        else if (old.text!==text) {
+          check(args.replace,'replace');
+          old.text=text;
+          c.votes=c.votes.filter(v=>v.a!==version && v.b!==version);
+        }
+        break;
+      }
+      case 'vote': {
+        check(a!==b && [0,a,b].includes(winner) &&
+          [a,b].every(id=>c.answers.some(ans=>ans.version===id)),'reference');
+        const i=c.votes.findIndex(v=>matches(v,a,b));
+        check(i<0 || args.replace,'replace');
+        if (i>=0) c.votes.splice(i,1);
+        c.votes.push({a,b,winner,reason});
+        break;
+      }
+    }
+    return {book:validate(data)};
+  }
+  return {run,schemas,limit,diff};
+})();
+if (typeof module!=='undefined') module.exports=Ledger;
+</script>
+<script>const words={
+  "en": {
+    "fresh": "New notebook",
+    "open": "Open JSON",
+    "export": "Export JSON",
+    "sample": "Load sample",
+    "demo": "Sample",
+    "own": "My notebook",
+    "help": "Help",
+    "history": "Revisions",
+    "add": "New revision",
+    "publish": "Keep & publish locally",
+    "pin": "Published",
+    "freeze": "Freeze version",
+    "frozen": "Frozen",
+    "draft": "Draft",
+    "restored": "Copy of",
+    "from": "From",
+    "local": "Offline workspace",
+    "saveHint": "Export JSON to keep your work.",
+    "compare": "Compare",
+    "details": "Version details",
+    "results": "Results",
+    "blind": "Blind review",
+    "exit": "Exit review",
+    "base": "Baseline",
+    "target": "Candidate",
+    "changes": "Highlight changes",
+    "diffAnswers": "Compare wording",
+    "cases": "Test cases",
+    "input": "Shared input",
+    "answer": "Answer",
+    "addCase": "Add case",
+    "edit": "Edit answer",
+    "newAnswer": "Add answer",
+    "empty": "No answer yet",
+    "paired": "paired",
+    "judged": "reviewed",
+    "pending": "Not reviewed",
+    "missing": "Incomplete",
+    "tie": "Tie",
+    "winner": "Preferred",
+    "why": "Reason",
+    "choose": "Choose",
+    "next": "Next unreviewed case",
+    "complete": "All paired cases reviewed.",
+    "reviewed": "Decision recorded",
+    "repeat": "Review again",
+    "blindNote": "The order is shuffled. Choose an answer to reveal both versions.",
+    "reason": "Reason for your choice (optional)",
+    "case": "Case",
+    "noPair": "Add both answers to the same case before a blind review.",
+    "noTest": "Add a shared test input, then paste an answer for each version.",
+    "one": "Add a second revision to compare prompts and test answers.",
+    "baseline": "Compare against",
+    "version": "Selected revision",
+    "txt": "Export prompt (.txt)",
+    "restore": "Restore as new draft",
+    "restoreHelp": "Copies the exact prompt after the latest revision. Existing answers and the published version stay in place.",
+    "publishHelp": "This local label freezes the selected revision. Nothing is sent or deployed.",
+    "freezeHelp": "Frozen revisions stay in the history. Every edit creates a new version.",
+    "wins": "wins",
+    "ties": "ties",
+    "show": "View",
+    "title": "Notebook name",
+    "titleVersion": "Revision name",
+    "prompt": "Prompt",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "discard": "Replace your unexported notebook? Cancel to export it first.",
+    "changed": "Replace this answer and clear its previous decisions across all pairs?",
+    "revote": "Replace your previous decision for this case and version pair?",
+    "invalid": "Cannot open this book. Choose an exported notebook JSON with all required fields.",
+    "historyError": "Broken history. Check consecutive IDs, parents and restored prompts.",
+    "reference": "Invalid answer or vote. Check version IDs and complete pairs.",
+    "limit": "Limit reached. Check Help for text, count and file limits.",
+    "blank": "Enter text in every required field. Spaces alone are insufficient.",
+    "text": "Check the text encoding and remove null characters.",
+    "loading": "Checking notebook…",
+    "opened": "Notebook loaded.",
+    "saved": "Changes recorded in this tab. Export JSON before closing.",
+    "sent": "Download requested. Check your downloads before closing.",
+    "session": "Language is set for this tab. Browser storage is unavailable.",
+    "help1": "Try the sample or create a notebook. Name your first prompt, then use New revision to save a variation. Choose versions above the two columns. Selecting a revision in the timeline sets it on the right.",
+    "help2": "Add a test case, paste each answer and start a blind review. Labels disappear until you choose. Correcting an answer removes its previous decisions. Results count complete pairs and ties separately.",
+    "help3": "Version details lets you freeze, publish locally, restore or export one prompt. Export JSON saves all revisions, answers and reasons. Use Open JSON to resume. No automatic backup, model calls or uploads. Only the language preference is stored.",
+    "limits": "One book up to 1 MiB in compact JSON. Up to 128 revisions, 256 cases and 512 decisions per case. Names up to 120 characters, prompts, inputs and answers 32,768 each, reasons 2,000. Very long changes are highlighted as blocks.",
+    "skip": "Skip to workspace",
+    "trial": "Review progress",
+    "reveal": "Versions revealed",
+    "note": "The sample text is fictional and stays in its original language.",
+    "chooseVersion": "Select a revision",
+    "replaceHint": "Changing an existing answer clears decisions involving it.",
+    "newHint": "Save a new draft. The previous prompt will stay in history.",
+    "busy": "Please wait for the file check to finish."
+  },
+  "zh-CN": {
+    "fresh": "新建试验簿",
+    "open": "打开 JSON",
+    "export": "导出 JSON",
+    "sample": "载入示例",
+    "demo": "示例",
+    "own": "个人试验簿",
+    "help": "帮助",
+    "history": "修订历史",
+    "add": "新增版本",
+    "publish": "保留为发布版",
+    "pin": "发布版",
+    "freeze": "冻结版本",
+    "frozen": "已冻结",
+    "draft": "草稿",
+    "restored": "恢复自",
+    "from": "源自",
+    "local": "离线工作区",
+    "saveHint": "请导出 JSON 保存全部工作。",
+    "compare": "版本对照",
+    "details": "版本详情",
+    "results": "评审结果",
+    "blind": "匿名盲选",
+    "exit": "退出盲选",
+    "base": "基准版",
+    "target": "对照版",
+    "changes": "高亮差异",
+    "diffAnswers": "高亮回答差异",
+    "cases": "测试样本",
+    "input": "共用输入",
+    "answer": "回答",
+    "addCase": "添加样本",
+    "edit": "编辑回答",
+    "newAnswer": "录入回答",
+    "empty": "尚未录入回答",
+    "paired": "已配对",
+    "judged": "已评判",
+    "pending": "尚未评判",
+    "missing": "待补齐",
+    "tie": "平局",
+    "winner": "偏好版本",
+    "why": "理由",
+    "choose": "选择",
+    "next": "下一个未评样本",
+    "complete": "所有配对样本已评判。",
+    "reviewed": "评判已记录",
+    "repeat": "重新盲选",
+    "blindNote": "左右顺序随机排列，选择后揭示版本。",
+    "reason": "选择理由（可选）",
+    "case": "样本",
+    "noPair": "请先为同一个样本录入两个版本的回答，再开始盲选。",
+    "noTest": "先添加共用测试输入，再分别粘贴各版回答。",
+    "one": "再添加一个版本，即可对照提示词并盲选回答。",
+    "baseline": "左侧对照版本",
+    "version": "选中版本",
+    "txt": "导出提示词 (.txt)",
+    "restore": "恢复为新草稿",
+    "restoreHelp": "将本版原文追加为最新草稿。原有回答和发布版保持不变。",
+    "publishHelp": "将选中版本冻结并标记为本簿的发布版。不会发送或部署内容。",
+    "freezeHelp": "冻结后版本留在历史中。每次修改都生成新版本。",
+    "wins": "胜",
+    "ties": "平",
+    "show": "查看",
+    "title": "试验簿名称",
+    "titleVersion": "版本名称",
+    "prompt": "提示词",
+    "save": "保存",
+    "cancel": "取消",
+    "close": "关闭",
+    "discard": "要替换尚未导出的试验簿吗？取消后可先导出。",
+    "changed": "要替换此回答并清除所有涉及该回答的评判吗？",
+    "revote": "要替换这个样本在这两个版本间的原有评判吗？",
+    "invalid": "无法打开。请选择字段完整的试验簿 JSON 文件。",
+    "historyError": "版本沿革无效。请检查连续编号、父版本与恢复原文。",
+    "reference": "回答或评判无效。请核对版本编号和配对是否完整。",
+    "limit": "超过上限。请在帮助中查看文本长度、条数和文件限制。",
+    "blank": "请填写所有必填项，不能只输入空格。",
+    "text": "请检查文本编码并删除空字符。",
+    "loading": "正在校验试验簿…",
+    "opened": "试验簿已载入。",
+    "saved": "修改已记录在本页。关闭前请导出 JSON。",
+    "sent": "已请求下载，关闭前请确认文件已保存。",
+    "session": "浏览器存储不可用，语言选择仅本页有效。",
+    "help1": "可体验示例或新建试验簿。为第一份提示词命名，用“新增版本”保存改稿。在两栏上方选择版本，点击时间线版本可将它放在右栏。",
+    "help2": "添加共用样本，粘贴两版回答，再开始匿名盲选。选择后显示对应版本。更正回答会清除相关旧评判。结果分列完整配对与平局。",
+    "help3": "在版本详情中可冻结、标记发布版、恢复或单独导出提示词。导出 JSON 保存所有版本、回答与理由，下次打开 JSON 继续。无自动备份、模型调用或上传，仅在本地记忆语言。",
+    "limits": "单簿紧凑 JSON 上限 1 MiB，最多 128 个版本、256 个样本、每例 512 个评判。名称限 120 字符，提示词、输入与回答各限 32,768 字符，理由限 2,000 字符。超长差异按块高亮。",
+    "skip": "跳到工作区",
+    "trial": "评判进度",
+    "reveal": "已揭示版本",
+    "note": "示例为虚构数据，切换语言时保留原文。",
+    "chooseVersion": "选择版本",
+    "replaceHint": "改动已有回答会清除涉及该回答的评判。",
+    "newHint": "保存为新草稿，原提示词保留在历史中。",
+    "busy": "请等待文件检查完成。"
+  }
+}
+;</script>
+<script>'use strict';
+function example(){
+  const first='Write a label for a small museum.\nName the object and explain its purpose.';
+  const base='Write a gallery label in two sentences.\nStart with the object’s name.\nUse plain language. Keep it under 45 words.';
+  const next='Write a gallery label in two sentences.\nStart with a visible detail.\nUse plain language. Keep it under 35 words.';
+  let book=Ledger.run('create',{title:'Gallery wall labels',titleVersion:'First sketch',prompt:first}).book;
+  const add=(op,data)=>{book=Ledger.run(op,{book,...data}).book;};
+  for (const [titleVersion,prompt] of [['Plain language',first+'\nUse plain language.'],['Object first',base],['Detail first',next]]) {
+    const parent=book.revisions.length;
+    add('freeze',{version:parent});
+    add('revise',{parent,titleVersion,prompt});
+  }
+  add('publish',{version:3});
+  const cases=[
+    ['Stoneware bowl, 1932. Pale blue glaze pools in the grooves of a hand-carved rim.',
+      'This stoneware bowl was made in 1932. The maker carved grooves into the rim, where the pale blue glaze collected.',
+      'A pale blue line deepens in each groove around the rim. The glaze settled in these hand-cut channels on a stoneware bowl from 1932.'],
+    ['Linen sampler, 1884. Rows of red thread form a crooked alphabet.',
+      'This linen sampler dates to 1884. Its letters, stitched in red, wander up and down the cloth.',
+      'Red letters wobble across rows of linen. Someone stitched this alphabet sampler in 1884.'],
+    ['Pocket compass, 1906. A fine crack crosses its brass case.',
+      'A pocket compass from 1906 bears a fine crack. The mark runs across the brass case.',
+      'A thin crack runs across the brass. It marks the case of a pocket compass made in 1906.'],
+    ['Paper lantern, undated. Five bamboo ribs show through striped paper.',
+      'Five bamboo ribs support this paper lantern. Its paper shade is striped.',
+      'Five slim ribs show through the striped paper. Bamboo gives this lantern its shape.'],
+    ['Walnut box, 1910. The lid carries an inlaid maple crescent.',
+      'This walnut box dates to 1910. A maple crescent is set into its lid.',null]
+  ];
+  cases.forEach(([input,left,right],i)=>{
+    const caseId=i+1;
+    add('add_case',{input});
+    add('answer',{caseId,version:3,text:left});
+    if (right) add('answer',{caseId,version:4,text:right});
+    if (i===1 || i===2) add('vote',{a:3,b:4,caseId,winner:i===1?4:3,
+      reason:i===1?'The opening captures the uneven letters.':'The date and object are clearer together.'});
+  });
+  book.sample=true;
+  return book;
+}
+</script>
+<script>'use strict';
+const $=sel=>document.querySelector(sel);
+const key='LXPromptPentimento.language';
+let lang='en',book=example(),sample=true,dirty=false,busy=false;
+let left=3,right=4,current=1,mode='compare',highlights=true,diffAnswers=false,review=null,modal=null;
+let notice='',failure=false,timeout;
+try { if(localStorage.getItem(key)==='zh-CN') lang='zh-CN'; } catch {}
+const t=k=>words[lang][k];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const pad=id=>String(id).padStart(2,'0');
+const ver=id=>'v'+pad(id);
+const rev=id=>book.revisions[id-1];
+const record=()=>book.cases[current-1];
+const answer=id=>record()?.answers.find(x=>x.version===id)?.text;
+const report=()=>left?Ledger.run('compare',{book,a:left,b:right}):null;
+const icons={
+  plus:'M12 5v14M5 12h14',open:'M3 18V5h7l2 3h9v3M3 19l3-8h16l-3 8Z',
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  book:'M5 19V6q0-2 2-2h12v16H7q-4-1 0-4h12M10 4v7l2-2 2 2V4',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.2',
+  history:'M3 5v5h5M4 9a9 9 0 1 1 0 7m8-9v5l3 2',
+  edit:'m4 16 12-12q2-2 4 0t0 4L8 20l-5 1ZM14 6l4 4',
+  check:'m4 12 5 5L20 6',compare:'M3 5h7v14H3ZM14 5h7v14h-7Z',
+  details:'M5 3h10l4 4v14H5Zm4 6h4m-4 4h6m-6 4h6',
+  results:'M4 20V10m8 10V4m8 16v-7',
+  blind:'M12 3v17m-5 1h10M3 6h18M6 6l-4 9h8ZM18 6l-4 9h8Z',
+  lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 5v2',
+  arrow:'M4 12h16m-6-6 6 6-6 6',back:'M20 12H4m6-6-6 6 6 6'
+};
+const icon=k=>icons[k]?`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[k]}"/></svg>`:'';
+const btn=(id,label,k='',cls='',attrs='')=>`<button type="button" id="${id}" class="${cls}" ${attrs}>${icon(k)}${label}</button>`;
+const pressed=on=>`aria-pressed="${!!on}"`;
+const langs=(dialog=false)=>`<div class="languages">${btn(dialog?'modalEn':'en','English','','',pressed(lang==='en')+' lang="en"')}${btn(dialog?'modalZh':'zh','简体中文','','',pressed(lang==='zh-CN')+' lang="zh-CN"')}</div>`;
+const badge=id=>`<span class="badge ${book.kept===id?'pin':rev(id).frozen?'frozen':'draft'}">${t(book.kept===id?'pin':rev(id).frozen?'frozen':'draft')}</span>`;
+const announce=(k='',bad=false)=>{
+  clearTimeout(timeout);notice=k;failure=bad;
+  $('#feedback').textContent=k?t(k):'';
+  $('#feedback').className=bad?'error':'';
+  if (k && !bad && k!=='loading') timeout=setTimeout(()=>announce(),3300);
+};
+const errors={empty:'blank',history:'historyError',limit:'limit',reference:'reference',text:'text'};
+function render(focus='') {
+  document.documentElement.lang=lang;
+  $('#file').setAttribute('aria-label',t('open'));
+  document.title='LXPromptPentimento — '+(lang==='en'?'Prompt notebook':'提示词版本试验簿');
+  $('#files').innerHTML=`<a class="skip" href="#stage">${t('skip')}</a>`+(review?'':
+    btn('fresh',t('fresh'),'plus')+btn('open',t('open'),'open')+btn('sample',t('sample'),'book')+btn('export',t('export'),'download','outline'));
+  $('#prefs').innerHTML=btn('help',t('help'),'help')+langs();
+  const data=report();
+  $('#desk').className=review?'review':'';
+  $('#desk').innerHTML=review?judge(data):sidebar()+`<main id="stage" tabindex="-1">
+    <div class="row major"><div class="row title"><h1>${esc(book.title)}</h1><span class="sample">${t(sample?'demo':'own')}</span></div>
+    ${btn('blind',t('blind'),'blind','primary')}</div>
+    <nav>${['compare','details','results'].map(k=>btn(k,t(k),k,'',pressed(k===mode))).join('')}</nav>
+    ${mode==='compare'?comparison(data):mode==='details'?details():results(data)}
+    </main>`;
+  if(modal) renderDialog();
+  if(notice) announce(notice,failure);
+  if(focus) document.getElementById(focus)?.focus({preventScroll:true});
+  const active=$('.revision[aria-pressed=true]');
+  if(active && $('.line').scrollHeight>$('.line').clientHeight) $('.line').scrollTop=active.offsetTop-65;
+}
+function engraving(){
+  const petals=Array.from({length:32},(_,i)=>`<ellipse cx="0" cy="-49" rx="42" ry="103" transform="rotate(${i*11.25})"/>`).join('');
+  return `<svg aria-hidden="true" class="print" viewBox="0 0 290 198" fill="none" stroke="currentColor" stroke-width=".85">
+    <g transform="translate(209 166) rotate(8)">${petals}<circle r="130"/><circle r="134"/></g></svg>`;
+}
+function sidebar(){
+  return `<aside><div class="row railHead"><h2>${t('history')}</h2><span>${pad(book.revisions.length)}</span></div>
+    ${btn('add',t('add'),'plus','cream')}
+    <div class="line">${[...book.revisions].reverse().map(r=>btn('r'+r.id,
+      `<span class="row"><b>${ver(r.id)}</b>${badge(r.id)}</span><strong>${esc(r.title)}</strong>${r.source?`<small>${t('restored')} ${ver(r.source)}</small>`:''}`,
+      '','revision',pressed(r.id===right))).join('')}</div>
+    <div class="railFoot">${engraving()}<div>${icon('lock')}${t('local')}</div><p>${t('saveHint')}</p></div>
+    </aside>`;
+}
+function select(side,id) {
+  return `<label class="select"><span>${t(side)}</span><select id="${side}">
+    ${book.revisions.map(r=>`<option value="${r.id}" ${r.id===id?'selected':''}>${ver(r.id)} · ${esc(r.title)}</option>`).join('')}</select></label>`;
+}
+function paint(parts,index,active=highlights) {
+  const tag=index?'ins':'del';
+  return parts.filter(p=>p[0]!== (index?'-':'+')).map(([type,text])=>
+    !active || type==='='?esc(text):`<${tag}>${esc(text)}</${tag}>`).join('');
+}
+function comparison(data){
+  const ids=left?[left,right]:[right];
+  const c=data?.cases[current-1];
+  return `<section>
+    <div class="row sectionHead"><h2>${t('prompt')}</h2>
+    ${left?`<label class="toggle"><input type="checkbox" id="highlight" ${highlights?'checked':''}>${t('changes')}</label>`:''}</div>
+    <div class="paper split">${ids.map((id,i)=>`<div class="page">
+      <div class="row selectRow">${select(i?'target':'base',id)}${badge(id)}</div>
+      <div class="mono scroll" tabindex="0">${data?paint(data.promptDiff,i):esc(rev(id).prompt)}</div></div>`).join('')}</div>
+    ${!left?`<p class="hint">${t('one')}</p>`:''}
+    </section>
+    <section>
+      <div class="row sectionHead"><h2>${t('cases')}</h2>${data?progress(data.summary):''}${btn('addCase',t('addCase'),'plus','outline')}</div>
+      ${record()?`${caseNav(data)}
+      <div class="paper"><div class="input"><b>${t('input')}</b><div>${esc(record().input)}</div></div>
+      <div class="split">${ids.map((id,i)=>`<div class="page answer">
+       <div class="row"><strong>${ver(id)} · ${t('answer')}</strong>
+       ${btn(i?'editB':'editA',t(answer(id)?'edit':'newAnswer'),'edit','minor')}</div>
+       <div class="copy">${answer(id)?(c?.diff && diffAnswers?paint(c.diff,i,true):esc(answer(id))):`<em>${t('empty')}</em>`}</div>
+      </div>`).join('')}</div>
+      ${c?.vote?`<div class="verdict">${chosen(c.vote)} ${esc(c.vote.reason)}</div>`:''}</div>`:`<p class="hint">${t('noTest')}</p>`}
+    </section>`;
+}
+function chosen(v){return v.winner?`${t('winner')} · ${ver(v.winner)}`:t('tie');}
+function progress(s) {
+  return `<div class="progress"><span>${s.paired}/${s.total} ${t('paired')}</span>
+    <span>${s.judged}/${s.total} ${t('judged')}</span></div>`;
+}
+function caseNav(data) {
+  return `<div class="track" aria-label="${t('cases')}" role="group">${book.cases.map(c=>{
+    const pair=data?.cases[c.id-1],status=pair?.vote?'judged':pair?.diff?'pending':'missing';
+    return btn('case'+c.id,pad(c.id),status==='judged'?'check':'',status,
+      pressed(c.id===current)+` aria-label="${t('case')} ${c.id}, ${t(status)}"`);
+  }).join('')}${data?.cases[current-1]?.diff?`<label class="toggle"><input type="checkbox" id="diffAnswers" ${diffAnswers?'checked':''}>${t('diffAnswers')}</label>`:''}</div>`;
+}
+function details(){
+  const r=rev(right);
+  return `<section><div class="row sectionHead"><h2>${t('version')}</h2>${btn('txt',t('txt'),'download','outline')}</div>
+    <div class="paper detail"><div class="row"><h3>${ver(right)} · ${esc(r.title)}</h3>${badge(right)}</div>
+    <p>${r.parent?t('from')+' '+ver(r.parent):''} ${r.source?' · '+t('restored')+' '+ver(r.source):''}</p>
+    <div class="mono">${esc(r.prompt)}</div>
+    <div class="row actions">${book.kept===right?'':btn('publish',t('publish'),'check','primary')}
+    ${r.frozen?'':btn('freeze',t('freeze'),'lock','outline')}${btn('restore',t('restore'),'history','outline')}</div></div>
+    <p class="hint">${t('publishHelp')} ${t('freezeHelp')}</p></section>`;
+}
+function results(data){
+  if (!data) return `<p class="hint">${t('one')}</p>`;
+  const s=data.summary;
+  return `<section><div class="row sectionHead"><h2>${ver(left)} / ${ver(right)}</h2>${progress(s)}</div>
+    <div id="scores" class="paper"><div class="row scores">
+    ${[[ver(left),s.winsA],[t('ties'),s.ties],[ver(right),s.winsB]].map(([name,num],i)=>
+      `<div>${name} <b>${num}</b> ${i!==1?t('wins'):''}</div>`).join('')}</div>
+      <div class="bar">${[s.winsA,s.ties,s.winsB].map(n=>`<i style="flex:${n}"></i>`).join('')}</div>
+      ${data.cases.map(c=>`<div class="result"><strong>${pad(c.id)}</strong>
+      <div>${esc(c.input)}${c.vote?.reason?`<p>${t('why')} · ${esc(c.vote.reason)}</p>`:''}</div>
+      <b>${c.vote?chosen(c.vote):t(c.diff?'pending':'missing')}</b>
+      ${btn('show'+c.id,t('show'),'arrow','minor',`aria-label="${t('show')} ${pad(c.id)}"`)}</div>`).join('')}</div>
+    ${s.paired?'':`<p class="hint">${t('noPair')}</p>`}</section>`;
+}
+function begin(id) {
+  const random=crypto.getRandomValues(new Uint8Array(1))[0];
+  review={ids:random%2?[left,right]:[right,left],revealed:false,reason:''};
+  current=id;
+}
+function judge(data){
+  const {ids,revealed}=review, c=data.cases[current-1],v=c.vote;
+  const pending=data.cases.find(x=>x.diff&&!x.vote);
+  return `<main id="stage" tabindex="-1">
+    <div class="row major"><div class="row title"><h1>${t('blind')}</h1><span class="sample">${t('case')} ${pad(current)}</span></div>
+    ${btn('exit',t('exit'),'back','outline')}</div>
+    <div class="row trial">${progress(data.summary)}<div class="meter">${data.cases.map(x=>`<i class="${x.vote?'done':!x.diff?'absent':''} ${x.id===current?'now':''}"></i>`).join('')}</div></div>
+    <div class="paper">
+    <div class="input"><b>${t('input')}</b><div>${esc(c.input)}</div></div>
+    <div class="split">${ids.map((id,i)=>`<div class="page blindAnswer ${revealed && id===v.winner?'picked':''}">
+    <div class="row"><h2>${t('answer')} ${i?'B':'A'}</h2>${revealed?`<strong>${ver(id)} · ${esc(rev(id).title)}</strong>`:''}</div>
+    <div class="copy">${esc(answer(id))}</div>
+    ${revealed&&id===v.winner?`<strong>${icon('check')} ${t('winner')}</strong>`:''}</div>`).join('')}</div></div>
+    ${revealed?`<section id="reveal" tabindex="-1"><div class="row"><h2>${icon('blind')} ${t('reviewed')}</h2>
+       <strong>${chosen(v)}</strong></div><p>${t('why')} · ${esc(v.reason)||'—'}</p>
+       <div class="row">${btn('repeat',t('repeat'),'history','outline')}
+       ${pending?btn('next',t('next'),'arrow','primary'):btn('results',t('results'),'results','primary')}</div></section>`:
+      `<p class="hint">${t('blindNote')}</p>
+      <label>${t('reason')}<textarea id="reason" rows="2">${esc(review.reason)}</textarea></label>
+      <div class="row choices">${btn('chooseA',t('choose')+' A','check','primary')}
+      ${btn('tie',t('tie'),'blind','outline')}${btn('chooseB',t('choose')+' B','check','primary')}</div>`}
+    </main>`;
+}
+
+function openForm(kind,version) {
+  modal={kind,version,values:{},error:''};
+  if (kind==='add') modal.values.prompt=rev(right).prompt;
+  if (kind==='answer') modal.values.answer=answer(version)??'';
+  renderDialog();
+  $('dialog').showModal();
+  $('dialog input,dialog textarea,#cancel')?.focus();
+}
+function renderDialog(){
+  const {kind,values,version,error}=modal;
+  const field=(name,rows)=>`<label>${t(name)}${rows?
+    `<textarea id="${name}" rows="${rows}" required></textarea>`:`<input id="${name}" required>`}</label>`;
+  let content='';
+  if (kind==='help') content=['help1','help2','help3','limits','note'].map(k=>`<p>${t(k)}</p>`).join('');
+  if (kind==='fresh') content=field('title');
+  if (kind==='add') content=`<p>${t('from')} ${ver(right)} · ${t('newHint')}</p>`;
+  if (kind==='restore') content=`<p>${ver(right)} · ${t('restoreHelp')}</p>`;
+  if (['fresh','add','restore'].includes(kind)) content+=field('titleVersion');
+  if (['fresh','add'].includes(kind)) content+=field('prompt',6);
+  if (kind==='addCase') content=field('input',5);
+  if (kind==='answer') content=`<p>${esc(record().input)}</p>${field('answer',5)}
+    ${answer(version)?`<p>${t('replaceHint')}</p>`:''}`;
+  $('form').innerHTML=`<div class="row"><h2 id="modalTitle">${t(kind)} ${version?ver(version):''}</h2>${langs(true)}</div>
+    ${content}<div id="formError" role="alert">${error?t(error):''}</div>
+    <div class="row actions">${btn('cancel',t(kind==='help'?'close':'cancel'),'','outline')}
+    ${kind==='help'?'':`<button id="save" class="primary" type="submit">${t('save')}</button>`}</div>`;
+  for(const el of document.querySelectorAll('dialog input,dialog textarea')) el.value=values[el.id]??'';
+}
+function reset(data,isSample){
+  book=data;sample=isSample;dirty=false;
+  right=book.revisions.length;left=rev(right).parent;current=1;mode='compare';review=null;
+}
+function edit(op,fields){
+  book=Ledger.run(op,{book,...fields}).book;
+  dirty=true;
+  announce('saved');
+}
+const replaceOK=()=>!dirty || confirm(t('discard'));
+$('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(modal.kind==='help') return;
+  const {kind,version,values}=modal;
+  const {title,titleVersion,prompt,input}=values;
+  try {
+    for(const el of document.querySelectorAll('dialog input,dialog textarea')){
+      if(!el.value.trim()){el.focus();throw Error('empty');}
+    }
+    if(kind==='fresh'){
+      const data=Ledger.run('create',{title,titleVersion,prompt}).book;
+      if(!replaceOK()) return;
+      reset(data,false);dirty=true;announce('saved');
+    } else if(kind==='add' || kind==='restore'){
+      const copy=kind==='restore';
+      edit(copy?'restore':'revise',copy?{version:right,titleVersion}:{parent:right,titleVersion,prompt});
+      left=right;right=book.revisions.length;mode='compare';
+    } else if(kind==='addCase'){
+      edit('add_case',{input});current=book.cases.length;
+    } else if(kind==='answer'){
+      if(answer(version) && answer(version)!==values.answer && !confirm(t('changed'))) return;
+      edit('answer',{version,caseId:current,text:values.answer,replace:true});
+    }
+    $('dialog').close();modal=null;
+    render(kind==='answer'||kind==='addCase'?'case'+current:'stage');
+  } catch(err){
+    modal.error=errors[err.message]||'invalid';
+    $('#formError').textContent=t(modal.error);
+  }
+});
+$('dialog').addEventListener('cancel',()=>{modal=null;});
+document.addEventListener('input',e=>{
+  if(modal) modal.values[e.target.id]=e.target.value;
+  if(review && e.target.id==='reason') review.reason=e.target.value;
+});
+function download(data,name,type){
+  const a=document.createElement('a');
+  const url=URL.createObjectURL(new Blob([data],{type}));
+  a.href=url;a.download='LXPromptPentimento-'+name;
+  a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  announce('sent');
+}
+$('#file').addEventListener('change',async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file || busy) return;
+  busy=true;announce('loading');
+  try {
+    if(file.size>2*Ledger.limit) throw Error('limit');
+    const data=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()));
+    const validated=Ledger.run('validate',{book:data}).book;
+    if(!replaceOK()){announce();return;}
+    reset(validated,validated.sample===true);render('stage');announce('opened');
+  } catch(err) {announce(errors[err.message]||'invalid',true);}
+  finally {busy=false;}
+});
+document.addEventListener('change',e=>{
+  const {id,value,checked}=e.target;
+  if(id==='highlight') highlights=checked;
+  else if(id==='diffAnswers') diffAnswers=checked;
+  else if(id==='base' || id==='target') {
+    const v=Number(value);
+    if(id==='base'){ if(v===right) right=left;left=v; }
+    else { if(v===left) left=right;right=v; }
+  } else return;
+  render(id);
+});
+window.addEventListener('beforeunload',e=>{
+  if(dirty || modal && Object.keys(modal.values).length || review?.reason && !review.revealed) {
+    e.preventDefault();e.returnValue=true;
+  }
+});
+document.addEventListener('click',e=>{
+  const id=e.target.closest('button')?.id;
+  if(!id || id==='save') return;
+  if(busy) return announce('busy');
+  announce();
+  try {
+    if(['en','zh','modalZh','modalEn'].includes(id)){
+      lang=id==='zh'||id==='modalZh'?'zh-CN':'en';
+      try{localStorage.setItem(key,lang);}catch{announce('session');}
+      render(id);return;
+    }
+    if(id==='cancel'){$('dialog').close();modal=null;return;}
+    if(['fresh','add','addCase','restore','help'].includes(id)) return openForm(id);
+    if(id==='editA' || id==='editB') return openForm('answer',id==='editA'?left||right:right);
+    if(id==='open') return $('#file').click();
+    if(id==='export'){download(JSON.stringify(book),'book.json','application/json');dirty=false;return;}
+    if(id==='txt') return download(rev(right).prompt,ver(right)+'.txt','text/plain;charset=utf-8');
+    if(id==='sample'){
+      if(!replaceOK()) return;
+      reset(example(),true);
+    }
+    if(id==='publish' || id==='freeze') edit(id,{version:right});
+    if(/^r\d+$/.test(id)){right=Number(id.slice(1));left=rev(right).parent || (right===1&&book.revisions.length>1?2:null);}
+    if(['compare','details','results'].includes(id)){mode=id;review=null;}
+    if(/^(case|show)\d+$/.test(id)){mode='compare';current=Number(id.slice(4));}
+    if(id==='blind' || id==='next' || id==='repeat'){
+      const data=report();
+      if(!data?.summary.paired) return announce(left?'noPair':'one',true);
+      const c=data.cases[current-1];
+      const next=id!=='next' && c?.diff?c:data.cases.find(x=>x.diff&&!x.vote) || data.cases.find(x=>x.diff);
+      begin(next.id);
+    }
+    if(id==='chooseA' || id==='chooseB' || id==='tie'){
+      if(report().cases[current-1].vote && !confirm(t('revote'))) return;
+      edit('vote',{a:left,b:right,caseId:current,winner:id==='tie'?0:review.ids[id==='chooseA'?0:1],
+        reason:review.reason,replace:true});
+      review.revealed=true;announce();
+    }
+    if(id==='exit') {review=null;mode='compare';}
+    render(review?(review.revealed?'reveal':'stage'):/^(case|r)\d+$/.test(id)||mode===id?id:'stage');
+    if(['next','repeat','blind','exit','results','sample'].includes(id)) window.scrollTo(0,0);
+  } catch(err){announce(errors[err.message]||'invalid',true);}
+});
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LXWrapSandpiper</title>
+<style>/*style*/</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V5h7l2 3h9v3M3 19l3-8h16l-3 8z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="return" viewBox="0 0 24 24"><path d="M3 6h13a5 5 0 0 1 0 10H9m4-4-4 4 4 4M3 11h4M3 16h1"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></symbol>
+  <symbol id="reload" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.2 8.2 0 1 1 1 6"/></symbol>
+  <symbol id="page" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="puzzle" viewBox="0 0 24 24"><path d="M4 20v-6a2.5 2.5 0 1 0 0-5V5h6a2.5 2.5 0 1 1 5 0h4v5a2.5 2.5 0 1 1 0 5v5h-5a2.5 2.5 0 1 0-5 0z"/></symbol>
+  <symbol id="browser" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h1"/></symbol>
+  <symbol id="clearIcon" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></symbol>
+</svg>
+<header><div class="bar">
+  <div class="brand"><span aria-hidden="true"><!--icon--></span>LXWrapSandpiper</div>
+  <span class="offline" data-i18n="offline"></span>
+  <button class="plain" id="install"><svg aria-hidden="true"><use href="#puzzle"/></svg><span data-i18n="install"></span></button>
+  <div class="segment" role="group" data-label="language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main>
+  <div class="intro">
+    <div><h1 data-i18n="studio"></h1><p data-i18n="intro"></p></div>
+    <button id="export" data-label="export"><svg aria-hidden="true"><use href="#download"/></svg><span data-i18n="export"></span><span class="format" aria-hidden="true">JSON</span></button>
+  </div>
+  <p id="temporary" data-i18n="savedOff" role="status" hidden></p>
+  <p id="error" role="alert" hidden></p>
+  <div class="desk">
+    <div class="settings">
+      <div class="segment modes" role="group" data-label="mode">
+        <button id="word" data-i18n="word" aria-pressed="false"></button>
+        <button id="anywhere" aria-pressed="true"><svg aria-hidden="true"><use href="#return"/></svg><span data-i18n="anywhere"></span></button>
+      </div>
+      <label class="size"><span data-i18n="width"></span><input type="range" id="width" min="160" max="1200" step="8" value="512"><span id="widthText"></span></label>
+      <label><span data-i18n="tabs"></span><select id="tabs"><option>2</option><option selected>4</option><option>8</option></select></label>
+      <label><span data-i18n="leading"></span><select id="leading"><option>1.2</option><option>1.4</option><option selected>1.6</option><option>1.8</option><option>2</option></select></label>
+      <button id="reset" class="plain" data-label="restoreLayout"><svg aria-hidden="true"><use href="#reload"/></svg></button>
+    </div>
+    <div class="panes">
+      <section class="left" aria-labelledby="sourceHeading">
+        <div class="title">
+          <h2 id="sourceHeading"><svg aria-hidden="true"><use href="#code"/></svg><span data-i18n="source"></span></h2>
+          <button id="sample" class="plain"><svg aria-hidden="true"><use href="#page"/></svg><span data-i18n="sample"></span></button>
+          <button id="open"><svg aria-hidden="true"><use href="#folder"/></svg><span data-i18n="open"></span></button>
+          <input type="file" id="file" hidden data-label="choose">
+          <button id="clear" class="plain" data-label="clear"><svg aria-hidden="true"><use href="#clearIcon"/></svg></button>
+        </div>
+        <div class="sub"><span id="kind"></span><span class="tag" data-i18n="original"></span></div>
+        <div class="stage">
+          <div class="numbers" aria-hidden="true"><div id="numbers"></div></div>
+          <textarea id="source" aria-labelledby="sourceHeading" autocapitalize="off" autocomplete="off" spellcheck="false" wrap="off"></textarea>
+        </div>
+        <div class="foot"><span><span data-i18n="lines"></span> <b id="lines"></b></span><span><span data-i18n="overflow"></span> <b id="before"></b></span></div>
+      </section>
+      <section class="right">
+        <div class="title"><h2 id="previewHeading"><svg aria-hidden="true"><use href="#return"/></svg><span data-i18n="preview"></span></h2>
+          <span class="fit" id="fit"></span>
+        </div>
+        <div class="sub" aria-hidden="true"><div id="ruler"></div></div>
+        <div class="stage"><div id="preview" tabindex="0" role="region" data-label="preview"><div id="rows"></div></div>
+          <span id="blank" data-i18n="blank" hidden></span></div>
+        <div class="foot"><span><span data-i18n="rows"></span> <b id="rowCount"></b></span><span><span data-i18n="overflow"></span> <b id="after"></b></span></div>
+      </section>
+    </div>
+    <div class="summary">
+      <div class="measure" data-label="measure"><svg aria-hidden="true"><use href="#return"/></svg><span data-i18n="improve"></span><strong id="difference"></strong><span class="track" aria-hidden="true"><i id="meter"></i></span></div>
+      <span id="status" role="status"></span>
+    </div>
+  </div>
+  <div class="note"><span data-i18n="noText"></span><button class="plain" id="guide" data-i18n="openGuide"></button></div>
+</main>
+<pre id="probe" aria-hidden="true"></pre>
+<dialog aria-labelledby="guideTitle">
+  <div class="title"><h2 id="guideTitle" data-i18n="install"></h2><button id="close" class="plain" data-label="close" autofocus>×</button></div>
+  <p data-i18n="localOnly"></p>
+  <ol>
+    <li><svg aria-hidden="true"><use href="#folder"/></svg><div><b data-i18n="stage1"></b><p data-i18n="step1"></p></div></li>
+    <li><svg aria-hidden="true"><use href="#browser"/></svg><div><b data-i18n="stage2"></b><p data-i18n="step2"></p></div></li>
+    <li><svg aria-hidden="true"><use href="#puzzle"/></svg><div><b data-i18n="stage3"></b><p data-i18n="step3"></p></div></li>
+    <li><svg aria-hidden="true"><use href="#return"/></svg><div><b data-i18n="stage4"></b><p data-i18n="step4"></p></div></li>
+  </ol>
+</dialog>
+<script>/*logic*/</script>
+</body>
+</html>

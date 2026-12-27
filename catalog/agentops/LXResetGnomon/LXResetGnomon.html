@@ -1,0 +1,1163 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>LXResetGnomon</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#122540;--navy:#10233f;--sub:#55667c;--edge:#dce2ea;--soft:#f1f4f8;--paper:#f4f6fa;--amber:#ffca6c;--brown:#834904;--cool:#006970;--focus:#2464cf;--gap:24px;color:var(--ink);background:var(--paper);font:15px/1.45 "Segoe UI",system-ui,"Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;scrollbar-color:#8796a9 var(--paper)}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+::selection{background:#ffe5af;color:var(--ink)}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}
+button{background:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;border:0;font-weight:600;border-radius:8px;padding:7px 12px;transition:background-color .15s}
+button:hover{background:#e9eef5}
+button:active{background:#dce4ef}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+input,select{width:100%;border:1px solid #9daabd;border-radius:8px;min-height:41px;padding:8px 11px;background:#fff;caret-color:#194f95}
+input:hover,select:hover{border-color:#596f8c}
+input::placeholder{color:#68768a;opacity:1}
+input[aria-invalid=true]{border-color:#b33117;background:#fff6ef}
+svg{display:block;flex:none}
+.ico{width:18px;height:18px}
+.wrap{width:calc(100% - 96px);max-width:1312px;margin:auto}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+.bar,.brand,.tools,.segments,.top,.filters,#filters,.field,.foot,.foot span,.ticketTop,.buttons,.dialogTop,.clock span,.sort,.row .item,.row .what,.stamp{display:flex;align-items:center}
+.bar{min-height:74px;gap:20px}
+.brand{gap:12px;font-size:20px;font-weight:700;letter-spacing:-.035em;white-space:nowrap}
+.brand svg{height:40px;width:40px}
+.tools{margin-left:auto;gap:4px;font-size:14px}
+.segments{background:#e7ecf3;padding:4px;border-radius:10px;gap:2px;font-size:14px}
+.segments button{min-height:31px;padding:5px 13px;color:#4e617a;border-radius:7px}
+.segments button:hover{background:#dce4ef}
+.segments [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #12254020}
+.language{font-size:13px;background:var(--soft)}
+.language button{padding:5px 11px}
+.top{gap:20px;margin:28px 0 24px}
+h1{font-size:32px;letter-spacing:-.034em;line-height:1.24;font-weight:680}
+h2{font-size:21px;line-height:1.3;font-weight:650;letter-spacing:-.018em}
+h3{font-size:16px;margin-top:18px}
+:lang(zh-CN) h1,:lang(zh-CN) h2{letter-spacing:0}
+.dark,.gold{font-size:15px;min-height:43px;padding:10px 18px;font-weight:650}
+.dark{background:var(--navy);color:white}
+.dark:hover{background:#253d5d}
+.gold{background:var(--amber);color:#28220f}
+.gold:hover{background:#ffbe4e}
+#export{margin-left:auto}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(344px,30.5%);gap:var(--gap);align-items:start}
+.board{min-width:0}
+.sky{background:linear-gradient(100deg,#0d203b 0%,#142d50 60%,#122846 100%);color:#fff;position:relative;isolation:isolate;overflow:hidden;border-radius:17px;height:246px}
+.art{position:absolute;inset:0 0 73px auto;width:65%;z-index:-1}
+.art svg{width:100%;height:100%}
+.clock{position:absolute;right:24px;top:23px;text-align:right;color:#cbd9ea;font-size:13px;font-weight:500}
+.clock span{gap:7px;justify-content:flex-end}
+.clock .ico{width:15px;height:15px}
+#localTime{margin-top:3px;font-size:14px;color:#fff}
+.watch{padding:26px 30px;max-width:56%}
+#timing{color:#ffd48c;font-size:15px;letter-spacing:.01em;display:flex;gap:9px;align-items:center}
+#digits{font-size:52px;line-height:1.3;letter-spacing:-.035em;font-weight:550;margin:5px 0 4px;white-space:nowrap}
+#digits small{color:#f6cb88;font-size:22px;font-weight:500;margin:0 13px 0 4px;letter-spacing:0}
+#digits.long{font-size:35px;line-height:1.95}
+#digits.long small{font-size:17px;margin-right:8px}
+#nextName{font-size:15px;font-weight:500;color:#e3ebf7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.axis{position:absolute;bottom:0;left:0;right:0;height:74px;background:#0e203b;padding:0 30px}
+.track{position:relative;height:74px}
+.track:before{content:"";position:absolute;top:26px;width:100%;border-top:1px solid #677992}
+.tick,.mark,.tickLabel{position:absolute;transform:translateX(-50%)}
+.tick{height:5px;width:1px;background:#7385a0;top:21px}
+.tick.major{height:11px;top:15px;background:#b0bed3}
+.tick.mid{height:21px;top:5px;background:#fff}
+.tickLabel{font-size:12px;top:37px;color:#c2d0e2;white-space:nowrap;font-weight:500}
+.tickLabel.today{color:#ffda91;transform:none}
+.tickLabel.end{transform:translateX(-100%)}
+.tickLabel.mid{font-weight:700;color:#fff}
+.tickLabel.mid.first,.tickLabel.mid.last{top:-7px;background:#0e203b;padding:0 4px;border-radius:5px}
+.tickLabel.first{transform:translateX(-10%)}
+.tickLabel.last{transform:translateX(-90%)}
+.mark{width:12px;height:12px;top:20px;background:#ffc563;border:2px solid #0e203b;transform:translateX(-50%) rotate(45deg)}
+.mark.recovers{background:#6bdfdb;border-radius:50%}
+.mark.opens{background:#cee2ff;transform:translateX(-50%)}
+.mark.now{top:5px;height:25px;width:2px;border:0;transform:none}
+.mark.now:before{content:"";position:absolute;left:-4px;border:5px solid transparent;border-top:7px solid var(--amber)}
+.list,aside,dialog{border:1px solid var(--edge);border-radius:16px;background:#fff}
+.list{margin-top:20px;overflow:hidden}
+.filters{justify-content:space-between;padding:0 22px;gap:8px;flex-wrap:wrap;min-height:64px}
+#filters{gap:18px;flex-wrap:wrap}
+#filters button{padding:0;min-height:62px;border-radius:0;border-bottom:3px solid transparent;color:var(--sub);font-size:14px;gap:6px}
+#filters button:hover{background:transparent;color:#142445;border-color:#becada}
+#filters button[aria-pressed=true]{border-color:#162d4d;color:#102341;font-weight:700}
+#filters button span{font-size:12px;border-radius:5px;background:#eef1f5;padding:1px 6px}
+#filters button[aria-pressed=true] span{background:#172f50;color:#fff}
+.sort{gap:3px;font-size:13px;color:#425470}
+.sort select{width:auto;border:0;padding:2px;min-height:34px;font-weight:600}
+.sort .ico{width:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.78fr) 18px;column-gap:12px;align-items:center;padding:0 24px;text-align:left}
+.columns{background:#f7f9fb;color:var(--sub);font-size:12px;font-weight:600;min-height:36px;border-block:1px solid #e5eaf0}
+.row{width:100%;font-weight:400;min-height:75px;padding-block:12px;border-radius:0;border-bottom:1px solid #e7ebf1;line-height:1.35}
+.row:last-child{border-bottom:none}
+.row.urgent{background:#fff5df}
+.row:hover{background:#eef4fb}
+.row.urgent:hover{background:#ffedc4}
+.row[aria-pressed=true]{background:#e6effc;box-shadow:inset 0 0 0 2px #7297c3}
+.row:focus-visible{outline-offset:-3px}
+.row .item{gap:13px;min-width:0}
+.row b,.row small{display:block;overflow-wrap:anywhere}
+.row b{font-weight:630;font-size:15px}
+.row small{font-size:13px;color:var(--sub);margin-top:4px}
+.row .what{font-weight:600;gap:8px;font-size:13px}
+.what:before{content:"";background:currentColor;display:block;width:7px;height:7px;transform:rotate(45deg);margin:0 2px}
+.what.expires,.urgent .count{color:var(--brown)}
+.what.opens{color:#355692}
+.what.opens:before{transform:none}
+.what.recovers{color:var(--cool)}
+.what.recovers:before{border-radius:50%}
+.stamp{width:37px;height:37px;border-radius:11px;justify-content:center;background:#e9effc;color:#395c9f;flex:none}
+.stamp .ico{width:21px;height:21px}
+.urgent .stamp{color:var(--brown);background:#ffe3a3}
+.stamp.recovery{background:#dcf4f0;color:var(--cool)}
+.row .arr{color:var(--sub)}
+.empty{padding:36px 20px;color:var(--sub);text-align:center}
+aside{position:relative;overflow:clip;padding:23px 25px 25px;min-width:0}
+.ticketTop,.field,.buttons,.dialogTop,.foot{justify-content:space-between;gap:10px}
+.bars{width:63px;height:23px;background:repeating-linear-gradient(90deg,#98a6b8 0 2px,transparent 2px 5px,#98a6b8 5px 6px,transparent 6px 9px,#98a6b8 9px 13px, transparent 13px 16px,#98a6b8 16px 17px, transparent 17px 19px)}
+.tear{border-top:1px dashed #aab6c7;margin:20px -14px;position:relative}
+.tear:before,.tear:after{content:"";position:absolute;width:18px;height:18px;top:-10px;border:1px solid var(--edge);background:var(--paper);border-radius:50%}
+.tear:before{left:-22px;clip-path:inset(0 0 0 50%)}
+.tear:after{right:-22px;clip-path:inset(0 50% 0 0)}
+.kinds{background:var(--soft)}
+.kinds button{flex:1;min-height:36px;padding:6px}
+.kinds [aria-pressed=true]{background:#162e50;color:#fff}
+form label,dialog label{display:block;margin:16px 0 6px;font-size:14px;font-weight:600}
+.field{margin:13px 0 4px}
+.field label{margin:0}
+#local{color:#2859a2;font-size:13px;min-height:28px;padding:2px 4px}
+.time{position:relative}
+.time input{padding-right:46px}
+.time button{position:absolute;right:4px;top:3px;padding:6px 9px;color:var(--sub)}
+.hint,.foot{font-size:13px;color:var(--sub)}
+.hint{margin:12px 0 18px;line-height:1.55}
+.buttons button{flex:auto}
+#submit,#ics,#apply{flex:1;width:100%}
+#used,#remove{margin-top:14px}
+#remove{color:#9a311d}
+#info{overflow-wrap:anywhere}
+#info h3{font-size:22px;margin:0 0 4px}
+#info p{color:var(--sub)}
+#info dl{margin:20px 0 24px}
+#info dt{font-size:13px;color:var(--sub);margin-top:13px}
+#info dd{margin:3px 0 0;font-weight:600}
+#info dd small{font-weight:400;display:block;color:var(--sub)}
+.foot{margin:19px 0 24px}
+.foot span{gap:7px}
+.foot .ico{width:15px;height:15px}
+#notice,#error{background:#e0f5ef;color:#175b51;border-radius:9px;padding:11px 15px;margin:0 0 15px;font-size:14px}
+#notice.bad,#error{background:#fff0ea;color:#982e15}
+dialog{width:min(480px,94vw);padding:25px;color:var(--ink);max-height:90vh;overflow:auto}
+dialog::backdrop{background:#081b37a6}
+dialog p{margin:10px 0;color:var(--sub);line-height:1.6}
+#preview{max-height:34vh;overflow:auto}
+#preview div{padding:11px 0;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+#preview small{color:var(--sub);display:block;margin-top:3px}
+@media(min-width:1161px){aside{position:sticky;top:18px}}
+@media(max-width:1160px){
+ .wrap{width:calc(100% - 48px)}
+ :root{--gap:18px}
+ .layout{grid-template-columns:minmax(0,1fr) 328px}
+ aside{padding:20px}
+ .tear{margin:18px -9px}
+ .grid{padding-inline:16px;column-gap:8px}
+ #filters{gap:14px}
+ .filters{padding:0 15px}
+ .row .item{gap:8px}
+ .clock{right:16px;top:20px}
+ .watch{padding:25px 20px;max-width:61%}
+ #digits{font-size:42px;line-height:1.6}
+ #digits.long{font-size:28px;line-height:2.4}
+}
+@media(max-width:1010px){
+ .wrap{width:calc(100% - 36px)}
+ .layout{grid-template-columns:minmax(0,1fr) 310px}
+ .stamp{display:none}
+ #filters{gap:9px}
+ #filters button{font-size:13px;gap:3px}
+ .bar{gap:8px}
+ .tools button{padding:6px}
+ .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.75fr) 16px}
+ .row small{font-size:12px}
+ .row b{font-size:14px}
+}
+@media(max-width:915px){
+ .bar,.top,.foot{flex-wrap:wrap}
+ .bar{padding:14px 0}
+ .tools{order:3;width:100%;justify-content:space-between}
+ .language{margin-left:auto}
+ .layout{grid-template-columns:100%}
+ .top{margin:18px 0;gap:12px}
+ h1{font-size:27px}
+ #filters button{min-height:44px}
+ .filters{padding:6px 14px}
+ aside{scroll-margin-top:10px}
+}
+@media(max-width:650px){
+ .top h1{width:100%}
+ .brand{font-size:17px;gap:6px}
+ .brand svg{width:32px;height:32px}
+ .segments button,.tools button{padding:5px 7px;font-size:13px}
+ .clock{position:static;margin:14px 15px 0;display:flex;gap:10px;flex-wrap:wrap}
+ #localTime{font-size:13px;margin:0}
+ .watch{position:absolute;top:47px;left:15px;padding:0;max-width:90%}
+ .art{opacity:.36}
+ #digits{font-size:34px;line-height:1.45}
+ #digits.long{font-size:25px;line-height:2}
+ .columns{display:none}
+ .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 18px}
+ .row{border-top:1px solid var(--edge);border-bottom:none}
+ .row .item{grid-column:1/4}
+ .row .item>span:last-child{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline}
+ .filters{gap:0}
+ .dark{padding:9px 12px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+<rect width="64" height="64" rx="16" fill="#102441"/>
+<circle cx="42" cy="20" r="8" fill="#ffca69"/>
+<path d="M10 42A22 22 0 0 1 28 15" stroke="#ffca69" stroke-width="5" stroke-linecap="round"/>
+<path d="M9 49h46M17 41l14-20 4 20h14" stroke="#fff4db" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>LXResetGnomon</div>
+  <div class="tools">
+    <input id="file" type="file" accept=".json,application/json" hidden>
+    <button id="import" data-icon="import" data-i="import"></button>
+    <button id="save" data-icon="save" data-i="save"></button>
+    <button id="help" data-icon="help" data-i="help"></button>
+  </div>
+  <div class="segments language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+  <div class="top">
+    <h1 data-i="title"></h1>
+    <div class="segments scope"><button id="demo" data-i="demo" data-icon="flask"></button><button id="mine" data-i="mine"></button></div>
+    <button id="export" class="dark" data-i="export" data-icon="calendar"></button>
+  </div>
+  <div id="notice" role="status" hidden></div>
+  <div class="layout">
+    <section class="board" aria-labelledby="timing">
+      <div class="sky">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 560 180" xmlns="http://www.w3.org/2000/svg" fill="none" preserveAspectRatio="xMidYMax meet">
+<defs>
+ <radialGradient id="glow"><stop stop-color="#ffc273" stop-opacity=".6"/><stop offset=".42" stop-color="#ed9753" stop-opacity=".17"/><stop offset="1" stop-color="#efad68" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe9aa"/><stop offset="1" stop-color="#ee9852"/></linearGradient>
+ <linearGradient id="haze" x2="0" y2="1"><stop stop-color="#fdae74" stop-opacity=".02"/><stop offset="1" stop-color="#fdae74" stop-opacity=".5"/></linearGradient>
+ <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".28" stop-color="white"/><stop offset=".87" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+ <mask id="mist"><path fill="url(#fade)" d="M0 0h560v180H0z"/></mask>
+</defs>
+<g mask="url(#mist)">
+ <ellipse cx="301" cy="137" rx="220" ry="131" fill="url(#glow)"/>
+ <g stroke="#ecc78b" stroke-width=".8">
+  <path opacity=".43" d="M90 164Q238 -76 522 145M181 154A120 120 0 0 1 421 154M198 154A103 103 0 0 1 404 154"/>
+  <path d="M171 154A130 130 0 0 1 431 154" stroke-width="5" stroke-dasharray="1 7" opacity=".54"/>
+  <path d="M290 34h22M301 22v23M173 154h256M66 147H510M301 88v-29" opacity=".72"/>
+  <circle cx="401" cy="88" r="4" fill="#172948"/><circle cx="200" cy="89" r="2" fill="#ffd189"/>
+ </g>
+ <g fill="#f8e4be"><path d="M117 51l1.4 5.6L124 58l-5.6 1.4L117 65l-1.4-5.6L110 58l5.6-1.4zM363 42l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+ <circle cx="86" cy="86" r="1.5"/><circle cx="155" cy="35" r="1"/><circle cx="262" cy="56" r="1.6"/><circle cx="443" cy="101" r="1.5"/><circle cx="392" cy="22" r="1"/><circle cx="472" cy="81" r="1"/><circle cx="79" cy="23" r="1"/><circle cx="161" cy="92" r="1.3"/><circle cx="215" cy="25" r="1.2"/></g>
+ <path d="M10 103H550V160H10z" fill="url(#haze)"/>
+ <circle cx="301" cy="136" r="47" fill="url(#sun)"/>
+ <path fill="#997669" d="M35 165l99-41 42 7 45-15 20 11 29 5 18 8 36-15 14 3 36-12 30 17 34-3 64 33z"/>
+ <path fill="#555576" d="M0 152l91-33 29 6 24-9 50 19 20-3 51 16 16-4 18 4 26-7 34-1 42-20 20-2 53-14 86 53v23H0z"/>
+ <path fill="#2a4160" d="M10 148l64-18 35 1 44 12 30-5 36 11 23-1 24 7 70-4 41-12 27-2 51-21 43 11 62-8v61H10z"/>
+ <path fill="#142e4c" d="M0 136l50 1 35 9 48 3 42 11 86-4 36 7 40-8 39-6 13 3 87-19 84-16v63H0z"/>
+ <path fill="#0e203b" d="M0 145l113 12 71 9 44-3 51 6 65-2 82-16 61 2 73-10v37H0z"/>
+</g></svg></div>
+        <div class="watch">
+          <h2 id="timing"></h2>
+          <div id="digits" role="timer"></div>
+          <div id="nextName"></div>
+        </div>
+        <div class="clock"><span data-icon="globe" id="localZone"></span><span id="localTime"></span></div>
+        <div class="axis" aria-hidden="true" id="axis"></div>
+      </div>
+      <div class="list">
+        <div class="filters">
+          <div id="filters"><button data-filter="up"></button><button data-filter="all"></button><button data-filter="used"></button><button data-filter="expired"></button><button data-filter="past"></button></div>
+          <label class="sort"><span data-icon="sort"></span><select id="order" data-a="sort"><option value="next" data-i="next"></option><option value="expiry" data-i="expiry"></option></select></label>
+        </div>
+        <div class="columns grid" aria-hidden="true"><span data-i="service"></span><span data-i="moment"></span><span data-i="left"></span><span></span></div>
+        <div id="rows"></div>
+      </div>
+    </section>
+    <aside id="ticket" aria-labelledby="editorTitle">
+      <div class="ticketTop"><h2 id="editorTitle"></h2><span class="bars" aria-hidden="true"></span></div>
+      <div class="tear"></div>
+      <form id="editor" novalidate autocomplete="off">
+        <div class="segments kinds"><button type="button" id="reset" data-i="reset" data-icon="ticket"></button><button type="button" id="recovery" data-i="recovery" data-icon="recover"></button></div>
+        <label for="service" data-i="service"></label>
+        <input id="service" required maxlength="80" data-p="serviceHint" dir="auto">
+        <label for="label" data-i="label"></label>
+        <input id="label" maxlength="80" data-p="labelHint" dir="auto">
+        <div class="field"><label for="zone" data-i="zone"></label><button type="button" id="local" data-i="local"></button></div>
+        <input id="zone" list="zones" maxlength="54" spellcheck="false" data-p="zoneHint">
+        <datalist id="zones"></datalist>
+        <div id="resetTimes">
+          <label for="start" data-i="start"></label>
+          <div class="time"><input id="start" maxlength="80" data-p="timeHint" spellcheck="false"><button type="button" data-pick="start" data-icon="calendar" data-a="pickStart"></button></div>
+          <label for="expiry" data-i="expiryTime"></label>
+          <div class="time"><input id="expiry" maxlength="80" data-p="timeHint" spellcheck="false"><button type="button" data-pick="expiry" data-icon="calendar" data-a="pickExpiry"></button></div>
+        </div>
+        <div id="recoverTimes" hidden>
+          <label for="recover" data-i="recoverTime"></label>
+          <div class="time"><input id="recover" maxlength="80" data-p="timeHint" spellcheck="false"><button type="button" data-pick="recover" data-icon="calendar" data-a="pickRecover"></button></div>
+        </div>
+        <p class="hint" data-i="timeNote"></p>
+        <p id="error" role="alert" hidden></p>
+        <div class="buttons"><button type="button" id="cancel" data-i="cancel" hidden></button><button id="submit" class="gold"></button></div>
+      </form>
+      <div id="detail" hidden>
+        <div id="info"></div>
+        <div class="buttons"><button id="back" data-i="back"></button><button id="edit" class="dark"></button></div>
+        <div class="buttons"><button id="used"></button><button id="remove" data-i="remove" data-icon="trash"></button></div>
+      </div>
+    </aside>
+  </div>
+  <div class="foot"><span data-icon="lock" data-i="privacy"></span><span>LXResetGnomon 0.1.0</span></div>
+</main>
+<dialog id="calendar" aria-labelledby="calTitle">
+  <div class="dialogTop"><h2 id="calTitle" data-i="export"></h2><button data-close data-a="close" data-icon="x"></button></div>
+  <p id="calSummary"></p>
+  <div id="preview"></div>
+  <label for="alarm" data-i="alarm"></label>
+  <select id="alarm"></select>
+  <p class="hint" data-i="calHelp"></p>
+  <button id="ics" class="gold" data-icon="save" data-i="download"></button>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="dialogTop"><h2 id="guideTitle" data-i="help"></h2><button data-close data-a="close" data-icon="x"></button></div>
+  <h3 data-i="add"></h3><p data-i="g1"></p>
+  <h3 data-i="zone"></h3><p data-i="g2"></p>
+  <h3 data-i="save"></h3><p data-i="g3"></p>
+  <h3 data-i="export"></h3><p data-i="g4"></p>
+</dialog>
+<dialog id="picker" aria-labelledby="pickLabel">
+  <div class="dialogTop"><h2 id="pickLabel"></h2><button data-close data-a="close" data-icon="x"></button></div>
+  <label for="chosen" data-i="dateTime"></label>
+  <input type="datetime-local" id="chosen" min="2000-01-01T00:00" max="2099-12-31T23:59:59" step="1">
+  <p id="pickedZone"></p>
+  <button id="apply" data-i="apply" class="gold"></button>
+</dialog>
+<script>
+'use strict'
+
+// All clocks settle to whole UTC seconds before they enter the scheduler.
+const Quota = (() => {
+  const messages = {
+    time: ['Use a real date and time (2000–2099) with Z, ±HH:MM or a region such as Asia/Tokyo.', '请输入有效日期和时间（2000–2099 年），加上 Z、±HH:MM 或 Asia/Tokyo 等地区时区。'],
+    gap: ['This clock time does not exist in that zone. Check the date and offset.', '该时区没有这个钟点，请核对日期与偏移。'],
+    overlap: ['This clock time occurs twice. Enter a numeric UTC offset.', '该钟点在当地出现两次，请明确填写 UTC 数字偏移。'],
+    window: ['Expiry must be later than the opening time.', '失效时刻必须晚于生效时刻。'],
+    entries: ['Provide an entries array with up to 200 records.', '请提供 entries 数组，最多 200 条记录。'],
+    entry: ['Check the entry type and fields. Use a unique ID, a service and short single-line text.', '请检查类型和字段，填写唯一 ID、服务名称及简短的单行文本。'],
+    id: ['Use a unique ID of 1–64 letters (A–Z, a–z), digits, dashes or underscores.', 'ID 不得重复，限 1 至 64 个英文字母、数字、短横线或下划线。'],
+    alarm: ['Use 0–10080 whole minutes. Zero turns alerts off.', '提前量限 0 至 10080 整分钟，0 表示关闭。'],
+    request: ['Check JSON fields. Supply only now, entries and optional alarmMinutes.', '请检查 JSON 字段，仅提供 now、entries 和可选的 alarmMinutes。'],
+    opens:['Reset opens','重置券生效'], expires:['Reset expires','重置券失效'], recovers:['Rate limit recovery','限流恢复时间']
+  }
+  const msg = (key,lang) => messages[key][lang==='zh-CN'?1:0]
+  class InputError extends Error {
+    constructor(code, index, field) {
+      super(code)
+      this.name='InputError'
+      this.code=code
+      this.index=index
+      this.field=field
+    }
+    display(lang) {
+      const prefix=this.index==null?'':'#'+(this.index+1)+' '
+      return prefix+(this.field ? this.field+' · ':'')+msg(this.code,lang)
+    }
+  }
+  const fail = (...args) => {throw new InputError(...args)}
+  const pad = n=>String(n).padStart(2,'0')
+  const utc = ms=>ms==null?null:new Date(ms).toISOString().replace('.000','')
+  function local(ms) {
+    if(ms==null) return null
+    const d=new Date(ms), minutes=-d.getTimezoneOffset(), abs=Math.abs(minutes)
+    return utc(ms+minutes*60000).slice(0,19).replace('T',' ')+
+      (minutes<0?'-':'+')+pad(Math.floor(abs/60))+':'+pad(abs%60)
+  }
+  // Cache only zone formatters, never submitted records.
+  const formatters=new Map()
+  function zoned(wall, zone) {
+    let fmt=formatters.get(zone)
+    if(!fmt) try {
+      fmt=new Intl.DateTimeFormat('en-US',{timeZone:zone,hourCycle:'h23',year:'numeric',
+        month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'})
+      if(formatters.size>=64)formatters.clear()
+      formatters.set(zone,fmt)
+    } catch { fail('time') }
+    function wallAt(ms) {
+      const d=Object.fromEntries(fmt.formatToParts(ms).map(p=>[p.type,+p.value]))
+      return Date.UTC(d.year,d.month-1,d.day,d.hour,d.minute,d.second)
+    }
+    // Sample offsets on both sides of a transition, then round-trip every candidate.
+    const offsets=new Set([-36,-18,0,18,36].map(h=>{
+      const t=wall+h*3600000
+      return wallAt(t)-t
+    }))
+    const fits=[...offsets].map(o=>wall-o).filter(t=>wallAt(t)===wall)
+    if(fits.length!==1) fail(fits.length?'overlap':'gap')
+    return fits[0]
+  }
+  const format=/^(20\d\d)-(\d\d)-(\d\d)[T ](\d\d):(\d\d)(?::(\d\d)(?:\.000)?)?(Z|(?: (?:UTC)?)?[+-]\d\d:\d\d| (?:UTC|[A-Za-z_]+(?:\/[A-Za-z_0-9+-]+){1,2}))$/
+  function instant(s) {
+    const m=typeof s==='string' && s.length<=80 && s.match(format)
+    if(!m) fail('time')
+    const [,y,month,d,h,min,sec='00',raw]=m
+    const zone=raw.replace(/^ (?:UTC)?(?=[+-])/,'')
+    const wall=Date.UTC(+y,+month-1,+d,+h,+min,+sec)
+    if(utc(wall)!==y+'-'+month+'-'+d+'T'+h+':'+min+':'+sec+'Z') fail('time')
+    if(zone==='Z'||zone===' UTC') return wall
+    if(zone.startsWith(' ')) return zoned(wall,zone.slice(1))
+    const mm=+zone.slice(4), total=(+zone.slice(1,3))*60+mm
+    if(mm>=60||total>840||zone==='-00:00') fail('time')
+    return wall-(zone[0]==='-'?-1:1)*total*60000
+  }
+  const object = x=>x!==null && typeof x==='object' && !Array.isArray(x)
+  const exact = (x,keys)=>object(x) && Object.keys(x).every(k=>keys.includes(k))
+  const short = x=>typeof x==='string' && x.length<=80 && !!x.trim() &&
+    !/[\u0000-\u001f\u007f-\u009f\u2028\u2029\u202a-\u202e\u2066-\u2069\ud800-\udfff]/u.test(x)
+  function validate(entries) {
+    if(!Array.isArray(entries)||entries.length>200) fail('entries')
+    const ids=new Set()
+    return entries.map((entry,index)=>{
+      if(!object(entry)) fail('entry',index)
+      const {id,kind,service,label}=entry
+      const fields=kind==='reset'?['startsAt','expiresAt']:['recoverAt']
+      if(!['reset','recovery'].includes(kind)||!short(service)||('label' in entry&&!short(label))||
+        !exact(entry,['id','service','label','kind',...fields,...(kind==='reset'?['used']:[])])||
+        ('used' in entry && typeof entry.used!=='boolean')) fail('entry',index)
+      if(typeof id!=='string'||!/^[a-zA-Z0-9_-]{1,64}$/.test(id)||ids.has(id)) fail('id',index)
+      ids.add(id)
+      const times={}
+      for(const field of fields) {
+        if(!(field in entry)) continue
+        try {times[field]=instant(entry[field])}
+        catch(err) {fail(err.code||'time',index,field)}
+      }
+      if(times.startsAt>=times.expiresAt) fail('window',index,'expiresAt')
+      return {entry,...times}
+    })
+  }
+  function schedule(input) {
+    if(!exact(input,['entries','now','alarmMinutes'])) fail('request')
+    const {entries,alarmMinutes=0}=input
+    if(!Number.isInteger(alarmMinutes)||alarmMinutes<0||alarmMinutes>10080) fail('alarm')
+    let time
+    try {time=instant(input.now)} catch(e){fail(e.code||'time',null,'now')}
+    const events=[]
+    const rows=validate(entries).map(({entry,startsAt,expiresAt,recoverAt})=>{
+      const {id,kind,used,service,label}=entry
+      const status=kind==='recovery'?(recoverAt==null?'unknown':recoverAt>time?'waiting':'recovered'):
+        used?'used':expiresAt<=time?'expired':startsAt>time?'scheduled':
+          startsAt!=null && expiresAt!=null?'available':'unknown'
+      const pending=[]
+      if(!used) for(const [type,t] of [['opens',startsAt],['expires',expiresAt],['recovers',recoverAt]]) {
+        if(t>time) pending.push({id,type,at:utc(t),local:local(t),seconds:(t-time)/1000,service,label})
+      }
+      events.push(...pending)
+      const next=pending[0]
+      return {id,kind,service,label,status,startsUtc:utc(startsAt),expiresUtc:utc(expiresAt),recoverUtc:utc(recoverAt),
+        startsLocal:local(startsAt),expiresLocal:local(expiresAt),recoverLocal:local(recoverAt),
+        next:next?.type??null,nextUtc:next?.at??null,nextLocal:next?.local??null,remainingSeconds:next?.seconds??null,
+        windowSeconds:kind==='reset' && startsAt!=null && expiresAt!=null ?
+          used?0:Math.max(0,expiresAt-Math.max(startsAt,time))/1000:null}
+    })
+    rows.sort((a,b)=>(a.remainingSeconds??Infinity)-(b.remainingSeconds??Infinity))
+    events.sort((a,b)=>a.seconds-b.seconds)
+    return {now:utc(time),localNow:local(time),alarmMinutes,rows,events}
+  }
+  const stamp=s=>s.replace(/[-:]/g,'')
+  const escape=s=>s.replace(/[\\;,]/g,'\\$&').replace(/\r\n?|\n/g,'\\n')
+  function fold(line) {
+    let size=0,out=''
+    for(const char of line) {
+      const cp=char.codePointAt(0), bytes=cp<128?1:cp<2048?2:cp<65536?3:4
+      if(size+bytes>75){out+='\r\n '; size=1}
+      out+=char
+      size+=bytes
+    }
+    return out
+  }
+  function calendar(plan,lang='en') {
+    if(!plan.events.length) return ''
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LXResetGnomon//Quota 0.1.0//EN','CALSCALE:GREGORIAN']
+    for(const e of plan.events) {
+      const title=escape([e.service,e.label,msg(e.type,lang)].filter(Boolean).join(' · '))
+      lines.push('BEGIN:VEVENT','UID:'+e.id+'.'+e.type+'@lxresetgnomon.invalid','DTSTAMP:'+stamp(plan.now),
+        'DTSTART:'+stamp(e.at),'TRANSP:TRANSPARENT','SUMMARY:'+title)
+      if(plan.alarmMinutes) lines.push('BEGIN:VALARM','ACTION:DISPLAY',
+        'TRIGGER:-PT'+plan.alarmMinutes+'M','DESCRIPTION:'+title,'END:VALARM')
+      lines.push('END:VEVENT')
+    }
+    lines.push('END:VCALENDAR')
+    return lines.map(fold).join('\r\n')+'\r\n'
+  }
+  return {instant,utc,local,schedule,calendar,validate,InputError,format,exact}
+})()
+
+if(typeof module==='object' && module.exports) module.exports=Quota
+const messages={
+  "en": {
+    "title": "Quota calendar",
+    "demo": "Sample list",
+    "mine": "My list",
+    "import": "Import list",
+    "save": "Save list",
+    "help": "Help",
+    "export": "Export calendar",
+    "add": "New entry",
+    "reset": "Reset credit",
+    "recovery": "Recovery",
+    "local": "Use local",
+    "zone": "Input time zone",
+    "zoneHint": "Asia/Tokyo or +09:00",
+    "service": "Service",
+    "serviceHint": "e.g. Atlas Studio",
+    "label": "Label (optional)",
+    "labelHint": "e.g. Weekly credit",
+    "start": "Available from",
+    "expiryTime": "Expires at",
+    "recoverTime": "Recovers at",
+    "pickStart": "Pick opening time",
+    "pickExpiry": "Pick expiry time",
+    "pickRecover": "Pick recovery time",
+    "dateTime": "Date and time",
+    "apply": "Use this time",
+    "timeHint": "YYYY-MM-DD HH:mm",
+    "timeNote": "Leave unknown times blank. A time with its own zone overrides the input zone.",
+    "submit": "Add to my list",
+    "edit": "Edit entry",
+    "update": "Save changes",
+    "cancel": "Cancel",
+    "close": "Close",
+    "remove": "Delete",
+    "back": "New entry",
+    "use": "Mark used",
+    "undo": "Mark unused",
+    "copy": "Use as template",
+    "detail": "Entry details",
+    "sampleDetail": "Sample entry",
+    "moment": "Local time",
+    "left": "Countdown",
+    "sort": "Sort by",
+    "next": "Next event",
+    "expiry": "Expiry first",
+    "up": "Upcoming",
+    "all": "All",
+    "used": "Used",
+    "past": "Recovered",
+    "expired": "Expired",
+    "recovered": "Recovery time passed",
+    "unknown": "Unknown",
+    "available": "Available",
+    "scheduled": "Scheduled",
+    "waiting": "Rate limited",
+    "soon": "Expires soon",
+    "incomplete": "Incomplete window",
+    "expires": "Expires",
+    "opens": "Opens",
+    "recovers": "Recovers",
+    "status": "Status",
+    "window": "Remaining usable time",
+    "noTime": "Time unknown",
+    "now": "Now",
+    "day": "d",
+    "hr": "h",
+    "min": "m",
+    "sec": "s",
+    "nextExpiry": "Next expiry",
+    "nextOpen": "Next opening",
+    "nextRecovery": "Next recovery",
+    "noFuture": "No upcoming events",
+    "none": "No entries here. Try another filter or add an entry.",
+    "empty": "Add a credit or recovery time, or import a saved list.",
+    "privacy": "Offline · Save your list as JSON before closing. Only your language is remembered.",
+    "invalidName": "Enter a service name up to 80 characters.",
+    "exit": "Discard the unfinished entry?",
+    "deletePrompt": "Delete this entry from your list? This cannot be undone.",
+    "replace": "Replace your list and discard any draft? Cancel to save a copy first.",
+    "invalidFile": "Choose a valid JSON list up to 256 KiB with an entries array. The current list is unchanged.",
+    "loading": "Checking the list…",
+    "loaded": "List imported. Check the local times below.",
+    "added": "Added to My list. Save the list before closing.",
+    "done": "Entry updated.",
+    "deleted": "Entry deleted.",
+    "saved": "JSON download requested. Check your downloads before closing.",
+    "calendarDone": "Open the downloaded .ics file in your calendar and check its alerts.",
+    "draftWarning": "Save the entry or cancel your edits before exporting.",
+    "alarm": "Alert before each event",
+    "off": "No alert",
+    "minutes": "{n} minutes",
+    "download": "Download .ics",
+    "calSummary": "{list} · {n} future events across all filters",
+    "calHelp": "Import the file into your calendar. Check alerts there. An alert set in the past may be skipped.",
+    "sampleWarning": "These are sample times.",
+    "g1": "Start with a service and choose a reset credit or a rate-limit recovery. Each credit has its own dates. Select a row for details. The sample list stays separate.",
+    "g2": "Use the picker or type 2027-01-05 09:00. Choose an input zone like Asia/Tokyo or +09:00. You can also paste 2027-01-05T00:00Z. For a repeated clock time, supply an explicit offset. The dial shows the next 24 hours in local time.",
+    "g3": "Only the language is remembered. Use Save list to download JSON and Import list to reopen it. An incomplete window never proves a credit is available. Amber highlights expiries in the next six hours.",
+    "g4": "The calendar includes future openings, expiries and recoveries, even when filtered out. Used credits are skipped. Import once to avoid duplicates. No account checks, resets or task resumption."
+  },
+  "zh-CN": {
+    "title": "额度日历",
+    "demo": "示例清单",
+    "mine": "我的清单",
+    "import": "导入清单",
+    "save": "保存清单",
+    "help": "帮助",
+    "export": "导出日历",
+    "add": "新增记录",
+    "reset": "重置券",
+    "recovery": "限流恢复",
+    "local": "使用本地时区",
+    "zone": "录入时区",
+    "zoneHint": "Asia/Tokyo 或 +09:00",
+    "service": "服务名称",
+    "serviceHint": "例如 北辰工作室",
+    "label": "标签（选填）",
+    "labelHint": "例如 每周重置券",
+    "start": "生效时刻",
+    "expiryTime": "失效时刻",
+    "recoverTime": "恢复时刻",
+    "pickStart": "选择生效时刻",
+    "pickExpiry": "选择失效时刻",
+    "pickRecover": "选择恢复时刻",
+    "dateTime": "日期和时间",
+    "apply": "使用这个时刻",
+    "timeHint": "YYYY-MM-DD HH:mm",
+    "timeNote": "未知时刻留空。时间自带时区时，以该时区为准。",
+    "submit": "添加到我的清单",
+    "edit": "编辑记录",
+    "update": "保存更改",
+    "cancel": "取消",
+    "close": "关闭",
+    "remove": "删除",
+    "back": "新增记录",
+    "use": "标记已用",
+    "undo": "改为未用",
+    "copy": "用作模板",
+    "detail": "记录详情",
+    "sampleDetail": "示例记录",
+    "moment": "本地时间",
+    "left": "倒计时",
+    "sort": "排序方式",
+    "next": "下个事件",
+    "expiry": "失效优先",
+    "up": "即将发生",
+    "all": "全部",
+    "used": "已用",
+    "past": "已到恢复时间",
+    "expired": "已失效",
+    "recovered": "已过恢复时间",
+    "unknown": "未知",
+    "available": "可用",
+    "scheduled": "未生效",
+    "waiting": "等待恢复",
+    "soon": "即将失效",
+    "incomplete": "窗口不完整",
+    "expires": "失效",
+    "opens": "生效",
+    "recovers": "恢复",
+    "status": "状态",
+    "window": "剩余可用时长",
+    "noTime": "时刻未知",
+    "now": "现在",
+    "day": "天",
+    "hr": "时",
+    "min": "分",
+    "sec": "秒",
+    "nextExpiry": "最近失效",
+    "nextOpen": "最近生效",
+    "nextRecovery": "最近恢复",
+    "noFuture": "暂无未来事件",
+    "none": "此处没有记录，可切换筛选或新增记录。",
+    "empty": "可添加重置券、限流恢复时间，或导入已保存的清单。",
+    "privacy": "离线使用 · 关闭前请保存 JSON 清单。程序只记住语言偏好。",
+    "invalidName": "请填写服务名称，最多 80 个字符。",
+    "exit": "放弃尚未保存的编辑内容？",
+    "deletePrompt": "从我的清单删除此记录？删除后无法撤销。",
+    "replace": "替换我的清单并放弃正在编辑的内容？可先取消并另存清单。",
+    "invalidFile": "请选择不超过 256 KiB、含 entries 数组的 JSON 清单。当前清单未改变。",
+    "loading": "正在检查清单…",
+    "loaded": "已导入清单，请核对下方的本地时间。",
+    "added": "已添加到我的清单，关闭前请保存清单。",
+    "done": "记录已更新。",
+    "deleted": "记录已删除。",
+    "saved": "已请求下载 JSON，关闭前请确认下载成功。",
+    "calendarDone": "请用日历应用打开下载的 .ics 文件并核对提醒。",
+    "draftWarning": "请先保存当前记录或取消编辑，再导出。",
+    "alarm": "每个事件提前提醒",
+    "off": "不提醒",
+    "minutes": "{n} 分钟",
+    "download": "下载 .ics",
+    "calSummary": "{list} · 全部筛选范围共 {n} 个未来事件",
+    "calHelp": "请将文件导入日历并核对提醒。日历可能跳过已经错过的提醒。",
+    "sampleWarning": "以下为示例时间。",
+    "g1": "先填写服务名，选择重置券或限流恢复。每张券独立记录起止时间。点击记录查看详情。示例与个人清单分开。",
+    "g2": "用日期按钮选择或输入 2027-01-05 09:00。时区可填 Asia/Tokyo 或 +09:00，也可直接粘贴 2027-01-05T00:00Z。夏令时重复钟点请明确填写偏移。时间带按本地时间显示未来 24 小时。",
+    "g3": "只记住语言。使用“保存清单”下载 JSON，再用“导入清单”重开。起止信息不完整时无法确认可用性。六小时内将失效的记录用杏黄提示。",
+    "g4": "日历包含所有未来的生效、失效与恢复时刻，不受筛选影响。已用券会跳过。请避免重复导入。程序不检查账号、不代重置、不恢复任务。"
+  }
+}
+'use strict'
+const $=id=>document.getElementById(id)
+const all=s=>[...document.querySelectorAll(s)]
+const key='lxrg.language'
+let lang='en'
+try { if(localStorage.getItem(key)==='zh-CN') lang='zh-CN' } catch {}
+const tr=(k,values={})=>messages[lang][k].replace(/\{(\w+)\}/g,(_,id)=>values[id])
+const icons={
+  calendar:'M4 5h16v16H4z M4 10h16 M8 3v4m8-4v4m-8 7h2m4 0h2m-8 3h2',
+  import:'M4 14v6h16v-6 M12 15V3m-5 5 5-5 5 5',
+  save:'M4 14v6h16v-6 M12 3v12m-5-5 5 5 5-5',
+  ticket:'M3 5h18v4a3 3 0 0 0 0 6v4H3v-4a3 3 0 0 0 0-6z M15 6v2m0 3v2m0 3v2',
+  recover:'M4 10a8 8 0 1 1 1 7 M4 5v5h5 M12 8v5l3 2',
+  sort:'M4 6h10M4 11h7M4 16h4 M17 5v14m-4-4 4 4 4-4',
+  globe:'M3 12h18M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18M12 3a15 15 0 0 0 0 18 15 15 0 0 0 0-18',
+  arrow:'M9 5l7 7-7 7',x:'M5 5l14 14M5 19 19 5',plus:'M5 12h14M12 5v14',
+  help:'M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18 M9.5 9a2.6 2.6 0 1 1 4 2.2Q12 12 12 14 M12 17v.1',
+  flask:'M9 3h6 M10 3v6l-6 9q-2 3 2 3h12q4 0 2-3l-6-9V3 M7 14h10',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3',
+  trash:'M4 6h16 M6 6l1 15h10l1-15M9 6V3h6v3m-5 4v7m4-7v7'
+}
+function icon(name){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  for(const [k,v] of Object.entries({class:'ico',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',
+    'stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':true})) svg.setAttribute(k,v)
+  const path=document.createElementNS(svg.namespaceURI,'path')
+  path.setAttribute('d',icons[name])
+  svg.append(path)
+  return svg
+}
+function set(node,text,symbol=node.dataset.icon){
+  node.textContent=text
+  if(symbol)node.prepend(icon(symbol))
+}
+function el(tag,cls,text) {
+  const e=document.createElement(tag)
+  if(cls)e.className=cls
+  if(text!=null)e.textContent=text
+  return e
+}
+const press=(node,v)=>node.setAttribute('aria-pressed',String(v))
+const pad=n=>String(n).padStart(2,'0')
+const now=()=>Math.floor(Date.now()/1000)*1000
+const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'
+const sampleBase=now()
+const from=(minutes)=>Quota.utc(sampleBase+minutes*60000)
+const samples=[
+  {id:'s1',kind:'reset',service:'Atlas Studio',label:'Monthly boost',startsAt:from(-2250),expiresAt:from(164)},
+  {id:'s2',kind:'recovery',service:'Northstar',label:'Model access',recoverAt:from(390)},
+  {id:'s3',kind:'reset',service:'Orchid Lab',label:'Weekly credit',startsAt:from(609),expiresAt:from(3680)},
+  {id:'s4',kind:'reset',service:'Atlas Studio',label:'Reserve credit',startsAt:from(-445),expiresAt:from(1128)},
+  {id:'s5',kind:'recovery',service:'Pine Works',label:'Batch requests',recoverAt:from(1590)},
+  {id:'s6',kind:'reset',service:'Orchid Lab',label:'Trial credit',used:true,expiresAt:from(3100)},
+  {id:'s7',kind:'reset',service:'Northstar',label:'Extra credit',expiresAt:from(-40)}
+]
+let mine=[],sample=true,filter='up',view='new',selected=null,kind='reset'
+let dirty=false,draft=false,notice=null,problem=null,busy=false
+const list=()=>sample?samples:mine
+const makePlan=(alarmMinutes=0)=>Quota.schedule({entries:list(),now:Quota.utc(now()),alarmMinutes})
+function formatTime(t,full=false){
+  if(!t)return tr('noTime')
+  if(full)return t.replace(/([+-]\d\d:\d\d)$/,' UTC$1')
+  const [y,m,d]=t.slice(0,10).split('-')
+  const date=new Intl.DateTimeFormat(lang,{month:'short',day:'numeric',...(Number(y)!==new Date().getFullYear()?{year:'numeric'}:{})})
+    .format(new Date(+y,+m-1,+d,12))
+  return date+' · '+t.slice(11,16)
+}
+function duration(seconds,large=false){
+  if(seconds==null)return '—'
+  const days=Math.floor(seconds/86400)
+  const parts=[...(days?[[days,'day']]:[]),[pad(Math.floor(seconds/3600)%24),'hr'],[pad(Math.floor(seconds/60)%60),'min']]
+  if(large||!days)parts.push([pad(seconds%60),'sec'])
+  if(!large)return parts.map(([n,k])=>n+tr(k)).join(' ')
+  const frag=document.createDocumentFragment()
+  for(const [n,k] of parts)frag.append(String(n),el('small','',tr(k)))
+  return frag
+}
+const live=r=>r.remainingSeconds!=null
+const past=r=>['expired','recovered'].includes(r.status)
+const urgent=r=>r.next==='expires'&&r.remainingSeconds<=21600
+const status=r=>r.status==='unknown'&&live(r)&&r.kind==='reset'?'incomplete':r.status
+const inFilter=(r,f)=>f==='all'||(f==='up'?live(r):f==='past'?r.status==='recovered':r.status===f)
+function drawAxis(plan){
+  const t=Quota.instant(plan.now), track=el('div','track')
+  function mark(cls,pos,text){
+    const s=el('span',cls,text)
+    s.style.left=(pos*100)+'%'
+    track.append(s)
+    return s
+  }
+  const gap=$('axis').clientWidth<580?6:4
+  const start=t-(new Date(t).getMinutes()*60+new Date(t).getSeconds())*1000
+  for(let i=1;i<=96;i++){
+    const at=start+i*900000, d=new Date(at), x=(at-t)/86400000
+    if(x<0)continue
+    const mid=d.getHours()===0 && d.getMinutes()===0
+    const major=i%4===0,cls=mid?' mid':major?' major':''
+    mark('tick'+cls,x)
+    if(mid){
+      const side=x<.078?' first':x>.90?' last':''
+      mark('tickLabel mid'+side,x,formatTime(Quota.local(at)).split(' · ')[0])
+    }else if(major&&d.getHours()%gap===0&&x>.078&&x<.90){
+      mark('tickLabel',x,pad(d.getHours())+':00')
+    }
+  }
+  mark('mark now',0)
+  mark('tickLabel today',0,tr('now'))
+  mark('tickLabel end',1,'+24'+tr('hr'))
+  for(const e of plan.events)if(e.seconds<=86400)mark('mark '+e.type,e.seconds/86400).title=e.service+' · '+tr(e.type)+' · '+e.local
+  $('axis').replaceChildren(track)
+}
+let lastAxis=''
+function drawWatch(plan){
+  const event=plan.events.find(e=>e.type==='expires')||plan.events[0]
+  const title=event?({expires:'nextExpiry',recovers:'nextRecovery',opens:'nextOpen'})[event.type]:'noFuture'
+  set($('timing'),tr(title),event?.type==='recovers'?'recover':'ticket')
+  $('digits').classList.toggle('long',!!event&&event.seconds>=86400)
+  $('digits').replaceChildren(event?duration(event.seconds,true):'—')
+  const name=event?[event.service,event.label].filter(Boolean).join('  ·  '):tr('noFuture')
+  $('nextName').textContent=event?name:''
+  $('nextName').title=name
+  set($('localZone'),zone+'  ·  UTC'+plan.localNow.slice(-6))
+  $('localTime').textContent=formatTime(plan.localNow)
+  const code=lang+plan.now.slice(0,16)+$('axis').clientWidth+plan.events.map(e=>e.at+e.type+e.service).join()
+  if(lastAxis!==code){drawAxis(plan);lastAxis=code}
+}
+function drawRow(r) {
+  const b=el('button','row grid'+(urgent(r)?' urgent':''))
+  b.dataset.id=r.id
+  press(b,selected===r.id)
+  const item=el('span','item'), stamp=el('span','stamp '+r.kind), words=el('span')
+  stamp.append(icon(r.kind==='reset'?'ticket':'recover'))
+  words.append(el('b','',r.service),el('small','',r.label||tr(r.kind)))
+  item.append(stamp,words)
+  const moment=el('span'), key=r.next||(past(r)?r.kind==='reset'?'expires':'recovers':null)
+  const time=r.nextLocal||r.expiresLocal||r.recoverLocal||r.startsLocal
+  moment.append(el('span',key?'what '+key:'',tr(key||r.kind)),el('small','',formatTime(time)))
+  moment.title=formatTime(time,true)
+  const count=el('span','count')
+  count.append(el('b','remaining',duration(r.remainingSeconds)),el('small','',tr(urgent(r)&&r.status==='available'?'soon':status(r))))
+  const arr=icon('arrow')
+  arr.classList.add('arr')
+  b.append(item,moment,count,arr)
+  b.onclick=()=>openDetail(r.id)
+  return b
+}
+let rowState=''
+function draw(force=true){
+  const plan=makePlan()
+  drawWatch(plan)
+  const rows=plan.rows.filter(r=>inFilter(r,filter))
+  if($('order').value==='expiry')rows.sort((a,b)=>Number(live(b))-Number(live(a))||(a.expiresUtc||'z').localeCompare(b.expiresUtc||'z'))
+  const state=rows.map(r=>[r.id,r.status,r.next,urgent(r)]).join('|')+plan.events.length
+  if(force||rowState!==state){
+    rowState=state
+    for(const b of all('[data-filter]')){
+      const f=b.dataset.filter
+      press(b,filter===f)
+      b.replaceChildren(tr(f),el('span','',plan.rows.filter(r=>inFilter(r,f)).length))
+    }
+    const active=document.activeElement?.dataset.id
+    $('rows').replaceChildren(...(rows.length?rows.map(drawRow):[el('p','empty',tr(list().length?'none':'empty'))]))
+    if(active)all('.row').find(b=>b.dataset.id===active)?.focus({preventScroll:true})
+  } else all('.remaining').forEach((node,i)=>node.textContent=duration(rows[i].remainingSeconds))
+  if(view==='detail')showInfo(plan.rows.find(r=>r.id===selected))
+  if($('calendar').open)preview(plan)
+}
+function showInfo(r){
+  const info=$('info'),dl=el('dl')
+  const original=list().find(e=>e.id===r.id)
+  function line(k,v,raw){
+    const dd=el('dd','',v)
+    if(raw)dd.append(el('small','',raw))
+    dl.append(el('dt','',tr(k)),dd)
+  }
+  line('status',tr(status(r)))
+  if(r.kind==='reset'){
+    line('start',formatTime(r.startsLocal,true),original.startsAt)
+    line('expiryTime',formatTime(r.expiresLocal,true),original.expiresAt)
+    line('window',r.windowSeconds==null?tr('unknown'):duration(r.windowSeconds))
+  }else line('recoverTime',formatTime(r.recoverLocal,true),original.recoverAt)
+  info.replaceChildren(el('h3','',r.service),el('p','',[tr(r.kind),r.label].filter(Boolean).join(' · ')),dl)
+  set($('used'),tr(r.status==='used'?'undo':'use'))
+  $('used').hidden=sample||kind==='recovery'
+  $('remove').hidden=sample
+}
+function chooseKind(value){
+  kind=value
+  press($('reset'),kind==='reset')
+  press($('recovery'),kind==='recovery')
+  $('resetTimes').hidden=kind!=='reset'
+  $('recoverTimes').hidden=kind!=='recovery'
+}
+function tell(code,bad=false){
+  notice=code?{code,bad}:null
+  const box=$('notice')
+  box.hidden=!notice
+  box.classList.toggle('bad',bad)
+  box.textContent=code?typeof code==='string'?tr(code):code.display(lang):''
+}
+function error(code,id){
+  problem=code?{code,id}:null
+  const box=$('error')
+  box.hidden=!problem
+  for(const input of all('#editor input'))input.removeAttribute('aria-invalid')
+  if(id)$(id).setAttribute('aria-invalid','true')
+  box.textContent=code?typeof code==='string'?tr(code):code.display(lang):''
+}
+function translate(){
+  document.documentElement.lang=lang
+  document.title='LXResetGnomon · '+tr('title')
+  for(const node of all('[data-i]'))set(node,tr(node.dataset.i))
+  for(const node of all('[data-a]')) {
+    node.setAttribute('aria-label',tr(node.dataset.a))
+    node.title=tr(node.dataset.a)
+  }
+  for(const node of all('[data-p]'))node.placeholder=tr(node.dataset.p)
+  for(const node of all('[data-icon]:not([data-i])'))set(node,'')
+  press($('en'),lang==='en')
+  press($('zh'),lang==='zh-CN')
+  press($('demo'),sample)
+  press($('mine'),!sample)
+  $('save').disabled=sample||busy
+  $('import').disabled=busy
+  $('editor').hidden=view==='detail'
+  $('detail').hidden=view!=='detail'
+  $('cancel').hidden=view!=='edit' && !draft
+  set($('editorTitle'),tr(view==='detail'?sample?'sampleDetail':'detail':view==='edit'?'edit':'add'))
+  set($('submit'),tr(view==='edit'?'update':'submit'),view==='edit'?'save':'plus')
+  set($('edit'),tr(sample?'copy':'edit'))
+  chooseKind(kind)
+  if(notice)tell(notice.code,notice.bad)
+  if(problem)error(problem.code,problem.id)
+  draw()
+}
+function focusTicket(){
+  if(matchMedia('(max-width:915px)').matches)$('ticket').scrollIntoView({block:'start'})
+  $(view==='detail'?'edit':'service').focus({preventScroll:true})
+}
+function clearEditor(){
+  view='new';selected=null;kind='reset';draft=false
+  HTMLFormElement.prototype.reset.call($('editor'))
+  $('zone').value=zone
+  error(null)
+}
+function discard(){return !draft||confirm(tr('exit'))}
+function openDetail(id){
+  if(!discard())return
+  clearEditor()
+  view='detail';selected=id;kind=list().find(r=>r.id===id).kind
+  tell(null);translate();focusTicket()
+}
+function scope(useSample){
+  if(sample===useSample||!discard())return
+  sample=useSample;filter='up'
+  if(!sample && mine.length&&!makePlan().events.length)filter='all'
+  clearEditor();tell(null);translate()
+}
+function editEntry(){
+  const original=list().find(r=>r.id===selected)
+  if(sample){view='new';selected=null;draft=true}
+  else view='edit'
+  $('service').value=original.service
+  $('label').value=original.label||''
+  for(const [id,key] of [['start','startsAt'],['expiry','expiresAt'],['recover','recoverAt']])
+    $(id).value=original[key]||''
+  translate();focusTicket()
+}
+function qualify(id){
+  const s=$(id).value.trim()
+  if(!s)return
+  if(/^\d{4}-\d\d-\d\d[T ]\d\d:\d\d(:\d\d)?$/.test(s)){
+    const z=$('zone').value.trim()
+    return s+(/^[+-]|^Z$/.test(z)?'':' ')+z
+  }
+  return s
+}
+function submit(e){
+  e.preventDefault()
+  if(busy)return
+  if(!$('service').value.trim()){error('invalidName','service');$('service').focus();return}
+  const editing=view==='edit'
+  const row={id:editing?selected:crypto.randomUUID(),kind,service:$('service').value}
+  if($('label').value.trim())row.label=$('label').value
+  if(kind==='reset'){
+    if(qualify('start'))row.startsAt=qualify('start')
+    if(qualify('expiry'))row.expiresAt=qualify('expiry')
+    if(editing && mine.find(r=>r.id===selected).used)row.used=true
+  }else if(qualify('recover'))row.recoverAt=qualify('recover')
+  const changed=editing?mine.map(r=>r.id===selected?row:r):[...mine,row]
+  try{Quota.validate(changed)}
+  catch(ex){
+    const id={startsAt:'start',expiresAt:'expiry',recoverAt:'recover'}[ex.field]
+    error(ex,id)
+    if(id)$(id).focus()
+    return
+  }
+  mine=changed;dirty=true;sample=false;filter='all'
+  clearEditor();tell(editing?'done':'added');translate()
+  if(matchMedia('(max-width:915px)').matches)$('notice').scrollIntoView({block:'start'})
+}
+function download(name,data,mime){
+  const url=URL.createObjectURL(new Blob([data],{type:mime+';charset=utf-8'}))
+  const link=el('a')
+  link.href=url;link.download=name;link.click()
+  setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+async function readFile(){
+  const file=$('file').files[0]
+  $('file').value=''
+  if(!file||busy)return
+  busy=true
+  tell('loading')
+  $('import').disabled=true
+  $('ticket').inert=true
+  try {
+    if(file.size>262144)throw Error()
+    const parsed=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()))
+    if(!Quota.exact(parsed,['entries']))throw Error()
+    Quota.validate(parsed.entries)
+    if((mine.length||draft)&&!confirm(tr('replace'))){tell(null);return}
+    mine=parsed.entries;sample=false;filter='all';dirty=false
+    clearEditor();tell('loaded')
+  }catch(ex){tell(ex instanceof Quota.InputError?ex:'invalidFile',true)}
+  finally{busy=false;$('ticket').inert=false;translate()}
+}
+function preview(plan){
+  const text=tr('calSummary',{list:tr(sample?'demo':'mine'),n:plan.events.length})
+  const summary=(sample?tr('sampleWarning')+' ':'')+text
+  if($('calSummary').textContent===summary)return
+  set($('calSummary'),summary)
+  const nodes=plan.events.map(e=>{
+    const node=el('div','',[e.service,e.label,tr(e.type)].filter(Boolean).join(' · '))
+    node.append(el('small','',formatTime(e.local,true)))
+    return node
+  })
+  $('preview').replaceChildren(...(nodes.length?nodes:[el('p','',tr('noFuture'))]))
+  $('ics').disabled=!nodes.length
+}
+function openCalendar(){
+  if(draft){tell('draftWarning',true);return}
+  $('calSummary').textContent=''
+  $('alarm').replaceChildren(...[0,5,15,30,60,1440].map(n=>new Option(n?tr('minutes',{n}):tr('off'),String(n))))
+  preview(makePlan())
+  $('calendar').showModal()
+}
+function writeCalendar(){
+  const plan=makePlan(Number($('alarm').value))
+  if(!plan.events.length){preview(plan);return}
+  download('LXResetGnomon'+(sample?'-Sample':'')+'.ics',Quota.calendar(plan,lang),'text/calendar')
+  $('calendar').close()
+  tell('calendarDone')
+}
+function pick(id){
+  const input=$(id)
+  const parts=input.value.match(/^(\d{4}-\d\d-\d\d[T ]\d\d:\d\d(?::\d\d)?)/)
+  $('chosen').value=parts?parts[1].replace(' ','T'):''
+  $('chosen').required=true
+  set($('pickLabel'),tr(input.closest('.time').querySelector('button').dataset.a))
+  set($('pickedZone'),tr('zone')+' · '+$('zone').value)
+  $('apply').onclick=()=>{
+    if(!$('chosen').reportValidity())return
+    input.value=$('chosen').value.replace('T',' ')
+    input.dispatchEvent(new Event('input',{bubbles:true}))
+    $('picker').close()
+  }
+  $('picker').showModal()
+}
+function markDraft(){
+  draft=true
+  $('cancel').hidden=false
+  error(null)
+  tell(null)
+}
+$('editor').oninput=markDraft
+$('editor').onsubmit=submit
+$('local').onclick=()=>{$('zone').value=zone;markDraft()}
+$('demo').onclick=()=>scope(true)
+$('mine').onclick=()=>scope(false)
+$('back').onclick=()=>{clearEditor();translate();focusTicket()}
+$('cancel').onclick=()=>{if(discard()){clearEditor();translate()}}
+$('edit').onclick=editEntry
+$('used').onclick=()=>{
+  const item=mine.find(r=>r.id===selected)
+  item.used=!item.used;dirty=true
+  clearEditor();tell('done');translate()
+}
+$('remove').onclick=()=>{
+  if(!confirm(tr('deletePrompt')))return
+  mine=mine.filter(r=>r.id!==selected)
+  dirty=true;clearEditor();tell('deleted');translate()
+}
+$('order').onchange=()=>draw()
+$('help').onclick=()=>$('guide').showModal()
+$('export').onclick=openCalendar
+$('ics').onclick=writeCalendar
+$('import').onclick=()=>$('file').click()
+$('file').onchange=readFile
+$('save').onclick=()=>{
+  if(draft){tell('draftWarning',true);return}
+  download('LXResetGnomon.json',JSON.stringify({entries:mine},null,2)+'\n','application/json')
+  dirty=false;tell('saved')
+}
+for(const b of all('[data-filter]'))b.onclick=()=>{filter=b.dataset.filter;draw()}
+for(const b of all('[data-close]'))b.onclick=()=>b.closest('dialog').close()
+for(const b of all('[data-pick]'))b.onclick=()=>pick(b.dataset.pick)
+for(const id of ['recovery','reset'])$(id).onclick=()=>{
+  if(kind!==id){chooseKind(id);markDraft()}
+}
+for(const id of ['en','zh'])$(id).onclick=()=>{
+  lang=id==='zh'?'zh-CN':'en'
+  try{localStorage.setItem(key,lang)}catch{}
+  translate()
+}
+for(const z of new Set([zone,'UTC','+08:00','+05:30','-04:00','-07:00','Asia/Shanghai','Asia/Tokyo',
+  'America/New_York','America/Los_Angeles','Europe/London',...(Intl.supportedValuesOf?.('timeZone')||[])]))
+  $('zones').append(new Option(z,z))
+window.addEventListener('beforeunload',e=>{if(draft||dirty){e.preventDefault();e.returnValue=true}})
+clearEditor()
+translate()
+setInterval(()=>{if(!document.hidden)draw(false)},1000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()})
+new ResizeObserver(()=>draw(false)).observe($('axis'))
+</script>
+</body>
+</html>

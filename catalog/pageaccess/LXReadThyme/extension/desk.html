@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXReadThyme</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="bar"><div class="wrap top">
+<div class="brand"><img width="38" height="38" src="48.png" alt="">LXReadThyme</div>
+<div class="tools">
+<button id="help" data-icon="help"><span data-t="help"></span></button>
+<button id="import" data-icon="in"><span data-t="import"></span></button><input hidden id="json" type="file" accept=".json">
+<button id="export" data-icon="out"><span data-t="export"></span></button>
+<div class="languages"><button id="en" data-lang="en" lang="en">English</button><button id="zh" data-lang="zh-CN" lang="zh-CN">简体中文</button></div>
+</div></div></header>
+<main class="wrap">
+<p id="temporary" class="warning" role="alert" data-t="temporary" hidden></p>
+<div class="intro"><div><h1 data-t="heading"></h1><div id="summary" aria-live="polite"></div></div>
+<div class="actions"><button id="switch" data-icon="book"></button>
+<button class="primary" id="add" data-icon="plus"><span data-t="add"></span></button></div></div>
+<div class="grid">
+<section class="queue" data-label="heading">
+<div id="sampleRibbon" hidden><strong data-t="sample"></strong><span data-t="sampleInfo"></span></div>
+<div class="controls"><div id="filters"></div>
+<div class="filterGroup"><select id="groups" data-label="groups"></select>
+<label class="search" data-icon="search"><input id="search" type="search" data-label="find" data-hint="find" maxlength="240"></label></div></div>
+<div class="columns" aria-hidden="true"><span data-t="item"></span><span data-t="progress"></span><span data-t="time"></span><span></span></div>
+<div id="rows"></div>
+<p class="foot" data-icon="lock"><span data-t="private"></span></p>
+</section>
+<aside data-label="planner">
+<section class="tea">
+<svg class="still" aria-hidden="true" viewBox="0 0 240 144" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M18 121h203m-184 7h69m56 0h36M39 134h32" opacity=".48"/>
+<g stroke="#c6d9cc"><path d="M130 110Q193 87 212 17m-31 60q4-26-3-36m8 29q18-18 37-22m-66 47q8-24 2-37m9 30q32-12 54-6"/>
+<path d="M206 35q-6-18 12-30q2 17-12 30ZM182 54q-15-1-12-26q15 10 12 26Zm14 6q4-17 30-19q-8 15-30 19Zm-34 13q-16-8-12-27q16 10 12 27Zm27 10q14-14 39-4q-18 11-39 4Z"/>
+<path d="M193 80q14-2 25 0m-16-25 15-10m-39 0-5-10m37-10 5-12"/></g>
+<g stroke="#ffdda8"><path fill="#293462" d="M45 106 77 91l106 8 8 11-23 11-120-2q-9-6-3-13Z"/>
+<path d="m47 106 119 4 17-11m-17 11q-5 5 2 11m-117-10 105 4m-88-1 70 3"/>
+<path fill="#293462" d="M32 89l37-14 112 9q7 6 0 13l-34 12-114-6q-9-8-1-14Z"/>
+<path d="m32 89 116 7 33-12m-33 12q-6 5-1 13m5-9 26-10m-23 12 21-8M45 92v9m4-9v9m79-4v9m5-9v9"/>
+</g>
+<g fill="#293462" stroke="#fff9e6"><ellipse cx="106" cy="82" rx="50" ry="8"/>
+<path d="M137 44c31-11 23 25-5 25l-2-5c20 1 30-25 7-14Z"/>
+<path d="M69 40q0 32 23 40l2 3q14 4 25-1l2-4q18-10 19-38Z"/>
+<ellipse cx="104.5" cy="40" rx="35.5" ry="6"/><path d="M77 42q28-7 55 0M78 51q3 17 14 22m-8-21q3 13 10 17m-5-17q2 9 6 13"/>
+<path stroke="#efab82" d="M109 46v13l-6 5v10h13V64l-7-5Z" fill="#efab82"/>
+<path fill="none" d="M95 29c8-8-10-11 0-21m12 19c9-9-10-14 0-24m11 26c7-7-7-11 1-17"/>
+</g></svg>
+<h2 data-t="planner"></h2>
+<label class="budgetLabel" for="budget" data-t="budget"></label>
+<div class="budgetLine"><button id="less" aria-label="−5">−</button><input id="budget" type="number" min="1" max="1440" value="15"><span data-t="minute"></span><button id="more" aria-label="+5">+</button></div>
+<div id="fitSummary"></div><div class="track"><i id="used"></i></div>
+<div id="picks"></div><div class="hint" data-t="fits"></div>
+</section>
+<section class="pace"><h2 data-t="pace"></h2>
+<label><span data-t="hanRate"></span><input id="han" type="number" min="1" max="5000"></label>
+<label><span data-t="wordRate"></span><input id="words" type="number" min="1" max="5000"></label>
+<p data-t="note"></p></section>
+</aside></div></main>
+<div role="status" id="toast" hidden></div>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+<div class="dialogHead"><h2 id="dialogTitle"></h2><div class="languages"><button data-lang="en" lang="en">English</button><button data-lang="zh-CN" lang="zh-CN">简体中文</button></div><button data-icon="x" id="close" data-label="close"></button></div>
+<form id="form" novalidate>
+<div id="entry">
+<label><span data-t="title"></span><input id="title" maxlength="240"></label>
+<label><span data-t="url"></span><input type="url" id="url" maxlength="4096" placeholder="https://"></label>
+<div class="textTools"><label for="text" data-t="text"></label>
+<button type="button" id="sampleText" data-t="useSample"></button>
+<button type="button" id="choose" data-t="file"></button><input id="file" type="file" accept=".txt" hidden></div>
+<textarea id="text" rows="5"></textarea><div id="live" role="status"></div>
+<p data-t="newHint"></p><p data-t="security"></p>
+</div>
+<div id="editing">
+<h3 id="articleTitle"></h3><a id="open" target="_blank" rel="noopener noreferrer" data-icon="open"></a>
+<p id="measures"></p>
+<div class="statusOptions" id="status"></div>
+<label class="pct"><span data-t="percent"></span><input id="percent" type="number" min="0" max="100">%</label>
+<input id="range" data-label="percent" type="range" min="0" max="100"><strong id="estimate"></strong>
+</div>
+<label id="groupBox"><span data-t="group"></span><input id="group" maxlength="48" list="choices" data-hint="ungrouped"></label><datalist id="choices"></datalist>
+<section id="guide">
+<ol><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li><li data-t="step4"></li></ol>
+<h3 data-t="how"></h3><p data-t="explain"></p><p data-t="transfer"></p>
+</section>
+<div id="confirm"></div>
+<label id="syncBox" hidden><input id="sync" type="checkbox"><span data-t="sync"></span></label>
+<p id="error" class="warning" role="alert" hidden></p>
+<div class="end"><button id="remove" type="button" data-icon="trash"><span data-t="remove"></span></button>
+<button id="cancel" type="button" data-t="cancel"></button><button id="submit" class="primary" type="submit"></button></div>
+</form></dialog>
+<script src="core.js"></script><script src="common.js"></script><script src="desk.js"></script>
+</body></html>

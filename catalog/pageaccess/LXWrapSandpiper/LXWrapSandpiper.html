@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LXWrapSandpiper</title>
+<style>*{box-sizing:border-box}
+:root{
+  color-scheme:light;--paper:#f3f1eb;--ink:#262621;--muted:#65625a;--line:#dad7cd;
+  --accent:#ffb36d;--dark:#282824;--rule:#e8a562;--mono:Consolas,"Courier New",monospace;
+  --gutter:56px;--leading:1.6;--tabs:4;--width:512px;--code:15px;
+  font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)
+}
+body,h1,h2,p,pre{margin:0}
+[hidden],.defs{display:none!important}
+svg{display:block;flex:none;width:18px;height:18px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+button,select{font:600 14px/1.3 "Segoe UI","Microsoft YaHei",sans-serif;border:1px solid #d3d0c6;background:white;color:inherit;cursor:pointer;border-radius:7px;min-height:36px;padding:7px 12px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,select:hover{background:#f0eee9;border-color:#c4c0b6}
+button:disabled{opacity:.6;cursor:progress}
+button:active{transform:translateY(1px)}
+.plain{border:0;background:transparent}
+:focus-visible{outline:3px solid #a74a06;outline-offset:2px}
+::selection{color:#21150b;background:#ffcc96}
+header{background:#fcfbf8;border-bottom:1px solid var(--line)}
+.bar,main{width:min(1360px,92%);margin:auto}
+.bar,.brand,.segment,.settings,label,.intro,.title,h2,.summary,.measure,.foot,.sub,.note{display:flex;align-items:center}
+.bar{min-height:74px;gap:20px}
+.brand{gap:11px;font-size:20px;font-weight:700;letter-spacing:-.65px}
+.brand svg{width:36px;height:36px;stroke:none}
+.offline{border-left:1px solid var(--line);padding-left:20px;color:var(--muted);font-size:14px}
+#install{margin-left:auto}
+.segment{border-radius:9px;background:#eae8e1;padding:4px;gap:2px}
+.segment button{border:0;background:none;min-height:32px;padding:6px 12px;font-size:13px;color:#524f49}
+.segment button:hover{background:#f5f4ef}
+.segment button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #29271620}
+.intro{justify-content:space-between;gap:18px;padding:23px 0 19px}
+h1{font-size:36px;line-height:1.22;font-weight:680;letter-spacing:-1.1px}
+:lang(zh-CN) h1{letter-spacing:0}
+p{color:var(--muted);margin-top:7px}
+#export{background:var(--ink);color:white;border:none;padding:13px 18px;border-radius:9px;gap:10px}
+#export:hover{background:#49463e}
+.format{font:13px var(--mono);color:#ffbf85;border-left:1px solid #69665e;padding-left:10px}
+#temporary,#error{margin:0 0 14px;font-size:14px;color:#853900}
+#error{padding:9px 16px;border-left:3px solid #b94806;background:#fff4e5}
+.desk{border-radius:16px;background:#fffefa;box-shadow:0 5px 22px #3b321414;overflow:hidden}
+.settings{padding:14px 22px;gap:clamp(15px,2.3vw,38px);flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.modes button{font-size:14px;padding:8px 15px;min-height:36px}
+.modes button[aria-pressed=true]{background:var(--accent);color:#302012}
+label{gap:10px;font-size:14px;font-weight:600}
+select{font-weight:500;padding:6px 10px;min-width:66px}
+.size{flex:1;min-width:230px}
+#width{flex:1;min-width:80px;width:100%;max-width:340px;accent-color:#a84708;cursor:pointer;margin:0}
+#widthText{font:600 14px var(--mono);min-width:60px;text-align:right;color:#8b410a}
+#reset,#clear{color:#615d54;padding:8px}
+.panes{display:grid;grid-template-columns:1fr 1fr}
+section{min-width:0;background:white}
+.right{color:#fffefa;background:var(--dark);--muted:#c9c6bd;--line:#46463e}
+.title,.foot,.sub{padding:0 22px;gap:8px;border-bottom:1px solid var(--line)}
+.title{min-height:64px}
+h2{font-size:17px;gap:10px;margin-right:auto;font-weight:650;letter-spacing:-.25px}
+h2 svg{width:21px;height:21px}
+.right h2 svg,.right b{color:var(--accent)}
+.fit{color:#ffcc9b;font-size:14px;display:flex;align-items:center;gap:5px}
+.fit:before{content:"↔";font-size:17px}
+.fit[data-fit=true]{color:#bae3c1}.fit[data-fit=true]:before{content:"✓"}
+.sub,.foot,.summary,.note{justify-content:space-between;color:var(--muted);font-size:13px}
+.sub{height:38px;background:#f8f7f3;font-family:var(--mono)}
+#kind{color:#575347}
+#kind:before{content:"";display:inline-block;width:8px;height:8px;margin-right:10px;border-radius:2px;background:#b55d1f}
+.tag{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+.right .sub{padding-left:var(--gutter);background:#32322c}
+#ruler{position:relative;height:100%;width:var(--width);color:#c6c1b4;font:12px var(--mono);background:repeating-linear-gradient(90deg,#8f8c80 0 1px,transparent 1px 8px) left bottom / 100% 5px no-repeat}
+#ruler span{position:absolute;top:4px;bottom:0;}
+#ruler span:after{position:absolute;bottom:0;left:0;content:"";height:11px;width:1px;background:currentColor}
+#ruler span:last-child{color:var(--accent);transform:translateX(-100%);font-weight:bold}
+#ruler span:last-child:after{left:100%;width:2px}
+.stage{position:relative;display:flex;height:clamp(315px,39.5vh,590px);overflow:hidden}
+.numbers,textarea,#preview,#probe{font:var(--code)/var(--leading) var(--mono);tab-size:var(--tabs);font-variant-ligatures:none}
+.numbers{flex:none;width:calc(var(--gutter) - 10px);text-align:right;padding:17px 11px 0 0;white-space:pre;user-select:none;color:#757269;background:#faf9f6;border-right:1px solid #eeeae2}
+textarea,#preview{display:block;margin:0;resize:none;color:inherit;overflow:auto;scrollbar-width:thin;min-width:0;flex:1;border:0;padding:17px 10px;background:transparent}
+textarea{caret-color:#a84708;white-space:pre;scrollbar-color:#bfbcb4 #f2f0ec}
+textarea:focus-visible,#preview:focus-visible{outline:2px solid #d57b2c;outline-offset:-2px}
+#preview{scrollbar-color:#79786e #33332f;padding:17px 0;position:relative}
+#rows{width:calc(var(--width) + var(--gutter));position:relative;min-height:100%}
+#rows:after{content:"";position:absolute;top:-17px;bottom:-17px;left:100%;border-left:1px dashed #d3915375;pointer-events:none}
+.line{position:relative;padding-left:var(--gutter);white-space:pre-wrap;overflow-wrap:anywhere}
+.line:before{position:absolute;left:0;top:0;width:calc(var(--gutter) - 16px);text-align:right;content:attr(data-line);user-select:none;color:#aca99d}
+.line.fold:after{content:"↩";position:absolute;top:0;left:calc(100% + 6px);font-family:"Segoe UI Symbol",sans-serif;color:var(--accent)}
+#rows.word .line{overflow-wrap:normal}
+#blank{position:absolute;top:24px;left:30px;color:var(--muted);pointer-events:none}
+#probe{position:fixed;left:0;top:0;width:var(--width);visibility:hidden;overflow:hidden;white-space:pre;pointer-events:none}
+.foot{border:0;border-top:1px solid var(--line);height:46px}
+.foot b{font:600 14px var(--mono);margin-left:6px}
+#before{color:#92440c}
+.summary{min-height:60px;padding:14px 22px;gap:14px;border-top:1px solid var(--line);font-size:14px}
+.measure{gap:10px;color:#4d4b44;font-weight:600}
+.measure strong{font:600 15px var(--mono);color:#84410f}
+.track{background:#eae8e1;width:120px;height:6px;border-radius:4px;overflow:hidden}
+.track i{display:block;height:100%;background:#e48b41}
+.note{padding:6px 0 12px;gap:10px}
+#guide{text-decoration:underline;text-underline-offset:4px;color:#574d3f;font-size:13px}
+dialog{border:0;border-radius:15px;width:min(540px,92vw);padding:20px 26px;color:var(--ink);background:#fffefa}
+dialog::backdrop{background:#27241db0}
+dialog .title{padding:0;min-height:48px;border:none}
+dialog h2{font-size:23px}
+#close{font-size:22px}
+ol{padding:0;list-style:none}
+li{display:flex;gap:16px;margin:18px 0;border-top:1px solid var(--line);padding-top:14px}
+li svg{width:30px;height:30px;color:#994608}
+li p{font-size:14px;overflow-wrap:anywhere;margin:3px 0 0}
+@media(max-width:1120px){
+  .bar,main{width:96%}.settings{gap:12px;padding:12px}.modes button{padding:7px 10px}
+  .title,.foot{padding:0 14px}.title button{padding:5px 7px;font-size:13px}
+  .intro{padding:22px 0}.offline{display:none}.size{min-width:198px}
+}
+@media(max-width:900px){
+  .panes{grid-template-columns:1fr}.stage{height:300px}
+  .bar,.summary,.note,.intro{flex-wrap:wrap}.bar{gap:8px;padding:12px 0}
+  .settings{gap:14px}.summary{padding:12px}.title{flex-wrap:wrap}
+  .note{padding:14px}.intro{gap:12px}h1{font-size:30px}
+}</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 18V5h7l2 3h9v3M3 19l3-8h16l-3 8z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="return" viewBox="0 0 24 24"><path d="M3 6h13a5 5 0 0 1 0 10H9m4-4-4 4 4 4M3 11h4M3 16h1"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="M7 6l-5 6 5 6m10-12 5 6-5 6M14 3l-4 18"/></symbol>
+  <symbol id="reload" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.2 8.2 0 1 1 1 6"/></symbol>
+  <symbol id="page" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4"/></symbol>
+  <symbol id="puzzle" viewBox="0 0 24 24"><path d="M4 20v-6a2.5 2.5 0 1 0 0-5V5h6a2.5 2.5 0 1 1 5 0h4v5a2.5 2.5 0 1 1 0 5v5h-5a2.5 2.5 0 1 0-5 0z"/></symbol>
+  <symbol id="browser" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h1"/></symbol>
+  <symbol id="clearIcon" viewBox="0 0 24 24"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M4 12l5 5 11-11"/></symbol>
+</svg>
+<header><div class="bar">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+ <rect x="2" y="2" width="124" height="124" rx="30" fill="#292824"/>
+ <path d="M28 32H98M28 92H43" stroke="#fffaf0" stroke-width="11" stroke-linecap="round"/>
+ <path d="M28 59H86a16 16 0 0 1 0 32H63m12-13L61 91l14 13" stroke="#ffac67" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></span>LXWrapSandpiper</div>
+  <span class="offline" data-i18n="offline"></span>
+  <button class="plain" id="install"><svg aria-hidden="true"><use href="#puzzle"/></svg><span data-i18n="install"></span></button>
+  <div class="segment" role="group" data-label="language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main>
+  <div class="intro">
+    <div><h1 data-i18n="studio"></h1><p data-i18n="intro"></p></div>
+    <button id="export" data-label="export"><svg aria-hidden="true"><use href="#download"/></svg><span data-i18n="export"></span><span class="format" aria-hidden="true">JSON</span></button>
+  </div>
+  <p id="temporary" data-i18n="savedOff" role="status" hidden></p>
+  <p id="error" role="alert" hidden></p>
+  <div class="desk">
+    <div class="settings">
+      <div class="segment modes" role="group" data-label="mode">
+        <button id="word" data-i18n="word" aria-pressed="false"></button>
+        <button id="anywhere" aria-pressed="true"><svg aria-hidden="true"><use href="#return"/></svg><span data-i18n="anywhere"></span></button>
+      </div>
+      <label class="size"><span data-i18n="width"></span><input type="range" id="width" min="160" max="1200" step="8" value="512"><span id="widthText"></span></label>
+      <label><span data-i18n="tabs"></span><select id="tabs"><option>2</option><option selected>4</option><option>8</option></select></label>
+      <label><span data-i18n="leading"></span><select id="leading"><option>1.2</option><option>1.4</option><option selected>1.6</option><option>1.8</option><option>2</option></select></label>
+      <button id="reset" class="plain" data-label="restoreLayout"><svg aria-hidden="true"><use href="#reload"/></svg></button>
+    </div>
+    <div class="panes">
+      <section class="left" aria-labelledby="sourceHeading">
+        <div class="title">
+          <h2 id="sourceHeading"><svg aria-hidden="true"><use href="#code"/></svg><span data-i18n="source"></span></h2>
+          <button id="sample" class="plain"><svg aria-hidden="true"><use href="#page"/></svg><span data-i18n="sample"></span></button>
+          <button id="open"><svg aria-hidden="true"><use href="#folder"/></svg><span data-i18n="open"></span></button>
+          <input type="file" id="file" hidden data-label="choose">
+          <button id="clear" class="plain" data-label="clear"><svg aria-hidden="true"><use href="#clearIcon"/></svg></button>
+        </div>
+        <div class="sub"><span id="kind"></span><span class="tag" data-i18n="original"></span></div>
+        <div class="stage">
+          <div class="numbers" aria-hidden="true"><div id="numbers"></div></div>
+          <textarea id="source" aria-labelledby="sourceHeading" autocapitalize="off" autocomplete="off" spellcheck="false" wrap="off"></textarea>
+        </div>
+        <div class="foot"><span><span data-i18n="lines"></span> <b id="lines"></b></span><span><span data-i18n="overflow"></span> <b id="before"></b></span></div>
+      </section>
+      <section class="right">
+        <div class="title"><h2 id="previewHeading"><svg aria-hidden="true"><use href="#return"/></svg><span data-i18n="preview"></span></h2>
+          <span class="fit" id="fit"></span>
+        </div>
+        <div class="sub" aria-hidden="true"><div id="ruler"></div></div>
+        <div class="stage"><div id="preview" tabindex="0" role="region" data-label="preview"><div id="rows"></div></div>
+          <span id="blank" data-i18n="blank" hidden></span></div>
+        <div class="foot"><span><span data-i18n="rows"></span> <b id="rowCount"></b></span><span><span data-i18n="overflow"></span> <b id="after"></b></span></div>
+      </section>
+    </div>
+    <div class="summary">
+      <div class="measure" data-label="measure"><svg aria-hidden="true"><use href="#return"/></svg><span data-i18n="improve"></span><strong id="difference"></strong><span class="track" aria-hidden="true"><i id="meter"></i></span></div>
+      <span id="status" role="status"></span>
+    </div>
+  </div>
+  <div class="note"><span data-i18n="noText"></span><button class="plain" id="guide" data-i18n="openGuide"></button></div>
+</main>
+<pre id="probe" aria-hidden="true"></pre>
+<dialog aria-labelledby="guideTitle">
+  <div class="title"><h2 id="guideTitle" data-i18n="install"></h2><button id="close" class="plain" data-label="close" autofocus>×</button></div>
+  <p data-i18n="localOnly"></p>
+  <ol>
+    <li><svg aria-hidden="true"><use href="#folder"/></svg><div><b data-i18n="stage1"></b><p data-i18n="step1"></p></div></li>
+    <li><svg aria-hidden="true"><use href="#browser"/></svg><div><b data-i18n="stage2"></b><p data-i18n="step2"></p></div></li>
+    <li><svg aria-hidden="true"><use href="#puzzle"/></svg><div><b data-i18n="stage3"></b><p data-i18n="step3"></p></div></li>
+    <li><svg aria-hidden="true"><use href="#return"/></svg><div><b data-i18n="stage4"></b><p data-i18n="step4"></p></div></li>
+  </ol>
+</dialog>
+<script>'use strict';
+const Wrap = (() => {
+  const words = {
+    page:['Page','网页默认'], language:['Language','语言'], original:['Original','原样'], word:['By word','按词折行'],
+    anywhere:['Break long strings','长串强制折行'], restore:['Restore all','全部复原'],
+    tabs:['Tab width','制表宽度'], leading:['Line height','行距'], width:['Text width','文本宽度'],
+    scan:['Rescan','重新扫描'], checking:['Measuring visible blocks…','正在测量可见代码块…'],
+    found:['Wide blocks','超宽代码块'], active:['Wrapped','已折行'], apply:['Apply to all','应用到全部'],
+    jump:['Show block','定位代码块'], block:['Block','代码块'], originalAll:['Restore original','恢复原样'],
+    pause:['Pause wrapping','暂停折行'], resume:['Resume wrapping','继续折行'], hide:['Hide toolbar','隐藏工具条'],
+    restricted:['This page is unavailable. Open a regular HTTP or HTTPS page and click the extension again.','无法访问此页。请在普通 HTTP 或 HTTPS 网页上重新点击扩展。'],
+    empty:['No wide code blocks found. Reveal more code, then rescan.','未发现超宽代码块。展开更多代码后重新扫描。'],
+    hint:['Rescan for new blocks. Refresh the page to remove all changes.','新增代码块后请重新扫描。刷新页面可清除全部调整。'],
+    overflow:['Horizontal overflow','横向溢出'], fit:['Fits','已适配'], failed:['Something changed. Rescan or reload this page.','页面已变化，请重新扫描或刷新此页。'],
+    savedOff:['Language applies for this session only.','语言选择仅在本次使用时有效。'],
+    studio:['Line wrap studio','代码折行工作台'], offline:['Offline workspace','离线工作区'],
+    install:['Set up extension','安装扩展'], export:['Export layout','导出布局'],
+    intro:['Paste code or open a text file to compare line breaks.','粘贴代码或打开文本文件，对照折行前后的显示效果。'],
+    source:['Source','原文'], preview:['Wrap preview','折行预览'], mode:['Wrapping','折行方式'],
+    open:['Open file','打开文件'], sample:['Load example','载入示例'], clear:['Clear','清空'],
+    paste:['Paste your code or log here…','在此粘贴代码或日志…'], blank:['Add text on the left to see the result.','输入原文后即可查看结果。'],
+    demo:['Example','示例'], own:['Your text','你的文本'], file:['Local file','本地文件'],
+    tooBig:['Use a UTF-8 text file up to 256 KiB, or paste up to 100,000 characters and 3,000 lines.','请选择不超过 256 KiB 的 UTF-8 文本文件，或粘贴不超过 10 万字符、3,000 行的文本。'],
+    bad:['Cannot read this as UTF-8 text. Choose another file.','无法读取为 UTF-8 文本，请换一个文件。'],
+    confirm:['Replace your text? Unsaved changes will be lost.','确定替换当前文本吗？未保存的内容将丢失。'],
+    working:['Reading file…','正在读取文件…'], lines:['Source lines','原文行数'], rows:['Display rows','显示行数'],
+    noText:['Export saves layout settings only. Your text stays here.','仅导出布局设置，不包含原文。'],
+    exported:['Layout JSON prepared. No source text included.','布局 JSON 已生成，不含原文。'],
+    measure:['Measured at the selected text width.','按选定的文本宽度测量。'],
+    improve:['Less overflow','溢出减少'], close:['Close','关闭'],
+    stage1:['Unzip the extension','解压扩展包'], step1:['Extract LXWrapSandpiper-Extension.zip into a folder you can keep.','将 LXWrapSandpiper-Extension.zip 解压到要保留的文件夹。'],
+    stage2:['Open the extensions page','进入扩展管理页'], step2:['Enter chrome://extensions or edge://extensions in the address bar. Turn on Developer mode.','在地址栏输入 chrome://extensions 或 edge://extensions，打开开发者模式。'],
+    stage3:['Load unpacked','加载已解压的扩展'], step3:['Choose the folder containing manifest.json. On an ordinary web page, click LXWrapSandpiper in the extensions menu.','选择包含 manifest.json 的文件夹。在普通网页上，从扩展菜单点击 LXWrapSandpiper。'],
+    stage4:['Choose how to wrap','选择折行方式'], step4:['Try By word, then Break long strings for long links. Restore all removes the temporary layout.','先试按词折行，长链接可用长串强制折行。点击全部复原可撤销临时布局。'],
+    localOnly:['This offline workspace only changes its preview. Install the extension separately to wrap web pages.','此离线工作区仅调整预览。需要在网页上折行时，请单独安装扩展。'],
+    onlyLayout:['Layout only · JSON','仅布局 · JSON'], longTip:['Long strings may still overflow. Try Break long strings.','长串仍可能超宽，可试用长串强制折行。'],
+    restoreLayout:['Reset layout','重置布局'], choose:['Select a UTF-8 text file','选择 UTF-8 文本文件'],
+    wrapNote:['Soft wraps keep the original line breaks.','视觉折行保留原始换行。'], openGuide:['How to wrap a web page','如何在网页折行']
+  };
+  const labels = {};
+  ['en','zh-CN'].forEach((lang,i)=>{
+    labels[lang] = Object.fromEntries(Object.entries(words).map(([key,values])=>[key,values[i]]));
+  });
+  function language(value) { return value === 'zh-CN' ? value : 'en'; }
+  function layout({mode,width,tabSize,lineHeight}) {
+    if (!['anywhere','word'].includes(mode) || !Number.isInteger(width) || width<160 || width>1200 ||
+        ![2,4,8].includes(tabSize) || ![1.2,1.4,1.6,1.8,2].includes(lineHeight)) throw new RangeError('layout');
+    return {version:1,mode,widthPx:width,tabSize,lineHeight};
+  }
+  function locale(onChange) {
+    const key='lxwrap.lang';
+    let lang='en', temporary=false;
+    try { lang=language(localStorage.getItem(key)); } catch { temporary=true; }
+    function render() {
+      document.documentElement.lang=lang;
+      const t=labels[lang];
+      for (const el of document.querySelectorAll('[data-i18n]')) el.textContent=t[el.dataset.i18n];
+      for (const el of document.querySelectorAll('[data-label]')) {
+        el.title=t[el.dataset.label];
+        el.setAttribute('aria-label',el.title);
+      }
+      for (const [id,value] of [['en','en'],['zh','zh-CN']]) {
+        const button=document.getElementById(id);
+        button.setAttribute('aria-pressed',String(value===lang));
+        button.onclick=()=>{
+          lang=value;
+          try { localStorage.setItem(key,lang); temporary=false; } catch { temporary=true; }
+          render();
+        };
+      }
+      const note=document.getElementById('temporary');
+      note.hidden=!temporary;
+      onChange(t,lang);
+    }
+    window.addEventListener('storage',e=>{
+      if(e.key===key || e.key===null){lang=language(e.newValue);render();}
+    });
+    render();
+  }
+  return {language,layout,labels,locale};
+})();
+if(typeof module!=='undefined') module.exports=Wrap;
+'use strict';
+const $=id=>document.getElementById(id);
+const sample=[
+  '// Coastal survey · morning pass',
+  'const survey = await readSurvey({',
+  '\tstation: "North inlet",',
+  '\tsource: "https://example.invalid/data/observations/SpringEstuarySurveyNorthShoreWithExtendedDailyTideAndWeatherReadingsForAllStations.ndjson",',
+  '\tfields: ["time", "tide", "count", "weather"],',
+  '\twindow: ["06:00", "09:00"],',
+  '\tincludeNotes: true',
+  '});',
+  '',
+  'const peaks = survey.filter(row => row.count > 12 && row.tide === "high");',
+  'console.table(peaks);',
+  '',
+  '// Export the morning counts with station names and local observation times.',
+  'saveReport(peaks, "morning.csv");'
+].join('\n');
+const source=$('source');
+const slider=$('width');
+let t,mode='anywhere',kind='demo',errorKey='',previous=sample,customWidth=null;
+source.value=sample;
+const settings=()=>Wrap.layout({mode,width:+slider.value,tabSize:+$('tabs').value,lineHeight:+$('leading').value});
+function problem(key='') {
+  errorKey=key;
+  $('error').textContent=t[key] || '';
+  $('error').hidden=!key;
+}
+function draw() {
+  const {widthPx,tabSize,lineHeight}=settings();
+  const style=document.documentElement.style;
+  style.setProperty('--width',widthPx+'px');
+  style.setProperty('--tabs',tabSize);
+  style.setProperty('--leading',lineHeight);
+  $('widthText').textContent=widthPx+' px';
+  $('ruler').replaceChildren();
+  for(let x=0;x<=widthPx;x+=80) {
+    if(widthPx-x<48) break;
+    tick(x);
+  }
+  tick(widthPx);
+  function tick(x) {
+    const mark=document.createElement('span');
+    mark.style.left=x+'px';
+    mark.textContent=x;
+    $('ruler').append(mark);
+  }
+  $('word').setAttribute('aria-pressed',String(mode==='word'));
+  $('anywhere').setAttribute('aria-pressed',String(mode==='anywhere'));
+  const value=source.value;
+  $('kind').textContent=t[kind];
+  const lines=value?value.split('\n'):[];
+  $('numbers').textContent=lines.map((_,i)=>i+1).join('\n');
+  const rows=$('rows');
+  rows.className=mode;
+  const children=lines.map((line,i)=>{
+    const item=document.createElement('div');
+    item.className='line';
+    item.dataset.line=i+1;
+    item.textContent=line;
+    if(!line) item.append(document.createElement('br'));
+    return item;
+  });
+  rows.replaceChildren(...children);
+  // The hidden unwrapped probe uses the same font and measure as the preview.
+  const probe=$('probe');
+  probe.textContent=value;
+  const before=Math.max(0,probe.scrollWidth-widthPx);
+  const linePx=parseFloat(getComputedStyle($('preview')).lineHeight);
+  const heights=children.map(n=>n.getBoundingClientRect().height);
+  const after=children.reduce((max,node)=>Math.max(max,node.scrollWidth-node.clientWidth),0);
+  heights.forEach((height,i)=>{if(height>linePx*1.5) children[i].classList.add('fold');});
+  $('before').textContent=before+' px';
+  $('after').textContent=after+' px';
+  $('lines').textContent=lines.length;
+  $('rowCount').textContent=heights.reduce((n,h)=>n+Math.round(h/linePx),0);
+  $('blank').hidden=!!value;
+  $('fit').hidden=!value;
+  $('fit').dataset.fit=String(!after);
+  $('fit').textContent=after? t.overflow+' +'+after+' px':t.fit;
+  const improvement=before?Math.round(100*(1-after/before)):0;
+  $('difference').textContent=improvement+'%';
+  $('meter').style.width=Math.max(0,improvement)+'%';
+  $('status').textContent=after?t.longTip:t.wrapNote;
+  $('numbers').style.transform='translateY(-'+source.scrollTop+'px)';
+}
+function resize() {
+  const available=$('preview').clientWidth-88;
+  const max=Math.max(160,Math.min(1200,Math.floor(available/8)*8));
+  slider.max=max;
+  slider.value=Math.min(max,customWidth??512);
+  draw();
+}
+function accepted(value) {
+  return value.length<=100000 && value.split('\n').length<=3000;
+}
+function replace(value,origin) {
+  if(kind!=='demo' && source.value && !window.confirm(t.confirm)) return;
+  source.value=value;
+  previous=source.value;
+  source.scrollTop=source.scrollLeft=$('preview').scrollTop=$('preview').scrollLeft=0;
+  kind=origin;
+  problem();
+  draw();
+  if(!value) source.focus();
+}
+source.oninput=()=>{
+  if(!accepted(source.value)){
+    source.value=previous;
+    problem('tooBig');
+    return;
+  }
+  previous=source.value;
+  kind='own';
+  problem();
+  draw();
+};
+source.onscroll=()=>{$('numbers').style.transform='translateY(-'+source.scrollTop+'px)';};
+$('sample').onclick=()=>replace(sample,'demo');
+$('clear').onclick=()=>replace('','own');
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async event=>{
+  const file=event.target.files[0];
+  if(!file) return;
+  event.target.value='';
+  if(file.size>262144) return problem('tooBig');
+  $('open').disabled=true;
+  $('status').textContent=t.working;
+  problem();
+  try {
+    const value=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    if(value.includes('\0')) return problem('bad');
+    if(!accepted(value.replace(/\r\n?/g,'\n'))) return problem('tooBig');
+    replace(value,'file');
+  } catch {problem('bad');}
+  finally {
+    $('open').disabled=false;
+    draw();
+  }
+};
+for(const id of ['word','anywhere']) $(id).onclick=()=>{mode=id;$('preview').scrollLeft=0;draw();};
+$('tabs').onchange=$('leading').onchange=draw;
+slider.oninput=()=>{customWidth=+slider.value;draw();};
+$('reset').onclick=()=>{
+  customWidth=null;
+  mode='anywhere';
+  $('tabs').value='4';
+  $('leading').value='1.6';
+  resize();
+};
+$('export').onclick=()=>{
+  const json=JSON.stringify(settings(),null,2)+'\n';
+  const url=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='LXWrapSandpiper-layout.json';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $('status').textContent=t.exported;
+};
+const dialog=document.querySelector('dialog');
+$('install').onclick=$('guide').onclick=()=>dialog.showModal();
+$('close').onclick=()=>dialog.close();
+Wrap.locale(labels=>{
+  t=labels;
+  document.title='LXWrapSandpiper · '+t.studio;
+  source.placeholder=t.paste;
+  problem(errorKey);
+  resize();
+});
+new ResizeObserver(resize).observe($('preview'));</script>
+</body>
+</html>

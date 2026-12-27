@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>LXCiteOrchid</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiM1MzNjNzIiLz4KPHBhdGggZmlsbD0iI2NmYjVmMyIgZD0iTTMyIDM5QzEzIDI1IDMxIDkgMzIgN2M1IDYgMTcgMTggMCAzMloiLz4KPHBhdGggZmlsbD0iI2ZmZjlmMiIgZD0iTTI5IDQxQzE2IDQyIDcgMzUgOCAxOWMxMyAwIDIxIDkgMjEgMjJabTYgMGMxMyAxIDIyLTYgMjEtMjItMTMgMC0yMSA5LTIxIDIyWiIvPgo8cGF0aCBmaWxsPSIjZGNjOGZjIiBkPSJNOCA0MHExMyAwIDI0IDggMTEtOCAyNC04djdxLTEzIDEtMjQgOS0xMS04LTI0LTlaIi8+Cjwvc3ZnPg==">
+<style>*{box-sizing:border-box}
+:root{--ink:#262130;--muted:#645f70;--plum:#593d7d;--lavender:#e8def5;--paper:#fffefd;--line:#ded9e4;--green:#286553;--serif:Georgia,"Times New Roman","Songti SC",SimSun,serif;font:15px/1.5 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;color:var(--ink);background:#f6f5f9;caret-color:var(--plum);font-variant-numeric:tabular-nums;scrollbar-color:#bfb3d1 #f8f6fb}
+::selection{background:#ddc8f6;color:#29193a}
+body{container-type:inline-size}
+body,h1,h2,h3,p,pre{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button,.line,.bar,.lead,.lang,.tools,.controls,.libtop,.brand,.actions,.scope,.lead>div,.refHead,.refHead h3,.local b,.settings label,#issues{display:flex;align-items:center}
+button{justify-content:center;gap:8px;line-height:1.25;cursor:pointer;background:transparent;font-weight:600;font-size:.92rem;border:1px solid transparent;border-radius:8px;padding:9px 13px;min-height:36px;transition:background .14s,color .14s,border-color .14s}
+button:hover{background:#ebe7f2;color:var(--plum)}
+button:disabled{cursor:default;opacity:.52}
+button:focus-visible,input:focus-visible,textarea:focus-visible,#paper:focus-visible{outline:3px solid #7750ac;outline-offset:2px}
+button:active:not(:disabled){background:#dfd2f2}
+button.primary{background:var(--plum);color:white;border-color:#503673}
+button.primary:hover:not(:disabled){background:#432760}
+button.border{background:#fff;border-color:#cfc8d9;box-shadow:0 1px 2px #2b143508}
+button.border:hover{border-color:#987eae;background:#fcf9ff}
+.ico{flex-shrink:0;width:18px;height:18px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.wrap{width:min(1450px,94%);margin-inline:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,.lead,.libtop,.line,.refHead{justify-content:space-between}
+.bar{min-height:76px;gap:15px}
+.brand{font:600 1.62rem/1 var(--serif);letter-spacing:-.035em;gap:11px}
+.brand svg{display:block;width:39px;height:39px}
+.tools{gap:5px;color:#484253;flex-wrap:wrap}
+.lang{margin-left:12px;padding:3px;border:1px solid #e2dce9;background:#f6f4f9;border-radius:9px;gap:2px}
+.lang button{padding:6px 11px;min-height:30px;border-radius:6px;font-size:.86rem}
+.lang button[aria-pressed=true]{background:#fff;color:var(--plum);box-shadow:0 1px 4px #321e5028}
+.lead{padding:24px 0 22px;gap:12px;flex-wrap:wrap}
+.lead>div{gap:15px;flex-wrap:wrap}
+.lead>.controls{gap:9px;color:var(--plum)}
+h1{font:normal 2.23rem/1.23 var(--serif);letter-spacing:-.034em}
+h2{font-size:1.21rem;font-weight:650;letter-spacing:-.022em}
+:lang(zh-CN) h1,:lang(zh-CN) h2{letter-spacing:0}
+#tag,.badge,.citeKey,#count{font-size:.8rem;font-weight:600;border-radius:6px;line-height:1.55}
+#tag{padding:4px 10px}
+.example,#count,.badge,.citeKey{color:#563776;background:var(--lavender)}
+.personal,.software .citeKey{background:#e0f0ea;color:#215b4e}
+.desk{display:grid;grid-template-columns:minmax(195px,18fr) minmax(380px,39fr) minmax(385px,43fr);gap:22px;align-items:stretch;padding-bottom:32px}
+section{border-radius:16px;min-width:0}
+.library,.editor,.preview{display:flex;flex-direction:column}
+.library{padding:21px 14px 19px;background:#eeeaf6;border:1px solid #e4ddee}
+.libtop{margin:1px 7px 18px}
+#count{background:#ded3ed;padding:2px 9px}
+#runs{display:grid;gap:6px;max-height:370px;overflow:auto;padding:5px;margin:-5px}
+.run{width:100%;text-align:left;min-width:0;justify-content:flex-start;gap:11px;padding:14px 11px;border-radius:10px}
+.run[aria-pressed=true]{background:white;border-color:#d7c9e7;box-shadow:0 2px 4px #4524650a;color:#392655}
+.run:hover:not([aria-pressed=true]){background:#e5def1}
+.runText{display:grid;gap:6px;min-width:0;flex:1}
+.runText>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.runText strong{font-size:.98rem;font-weight:650}
+.runText span,.meta,.local{font-size:.86rem;font-weight:400;color:var(--muted)}
+.num{color:#625376;font:italic 1.06rem var(--serif);align-self:flex-start}
+.attention{color:#8d4614}
+.attention .ico{width:16px}
+#add{border:1px dashed #ac9abd;color:var(--plum);margin:15px 4px 0;padding:11px 6px}
+#add:hover{background:#fff9}
+.sprig{display:flex;align-items:flex-end;margin:auto -14px 0;min-height:90px;overflow:hidden}
+.sprig svg{display:block;width:100%;height:212px;opacity:.84;transform:translateY(2px)}
+.local{border-top:1px solid #cfc5df;display:grid;gap:6px;padding:16px 8px 0}
+.local b{gap:7px;font-size:.91rem;color:#494052}
+.local .ico{width:16px}
+.editor,.preview{border:1px solid var(--line);background:white;box-shadow:0 3px 8px #2a193308;padding:20px 25px}
+.line{min-height:32px;gap:10px;margin-bottom:19px;flex-wrap:wrap}
+#remove{color:var(--muted);font-weight:500;min-height:31px;padding:6px 8px;font-size:.85rem}
+#remove:hover{color:#902f2c;background:#f9eceb}
+#remove .ico{width:15px;height:15px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:21px}
+.pair button{min-height:48px;border:1px solid #d7d1df;color:#534b60;font-size:1rem}
+.pair .ico{width:20px;height:20px}
+.pair [aria-pressed=true]{background:#f1ebfc;border-color:#9e7ec9;color:#533079}
+#software[aria-pressed=true]{color:#245c4d;background:#e9f5f1;border-color:#78a997}
+.badge{padding:0 6px}
+#fields{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:15px 16px}
+.field{display:grid;align-content:start;gap:6px;min-width:0}
+.field.url,.field.author{grid-column:1/-1}
+.field label,.settings label,.scope{color:#443c50;font-weight:600;font-size:.89rem}
+.field input,textarea{min-width:0;width:100%;font-size:.98rem;border:1px solid #92899f;background:#fefeff;padding:9px 11px;border-radius:7px;line-height:1.4}
+input:hover,textarea:hover{border-color:#755c92}
+input[aria-invalid=true]{border-color:#9c441b}
+::placeholder{color:#6e6679}
+small{color:#8d4614;font-size:.82rem}
+small:empty{display:none}
+.fix{display:inline;min-height:24px;color:var(--plum);font-size:inherit;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;padding:0 3px}
+.settings{border-top:1px solid #e8e3ee;margin-top:21px;padding-top:16px}
+.settings label{gap:8px;margin-bottom:9px}
+.settings textarea{font: .92rem/1.6 Consolas,"Courier New",monospace;resize:vertical;display:block;min-height:64px}
+#issues{gap:7px;margin-top:14px;font-size:.85rem;font-weight:500}
+#issues .ico{width:16px;height:16px}
+.warning{color:#884413}
+.complete{color:var(--green)}
+.scope{gap:7px;cursor:pointer;font-weight:500}
+.scope input{width:16px;height:16px;accent-color:var(--plum);margin:0}
+#formats{display:flex;gap:2px;background:#f2eff7;border-radius:9px;padding:4px}
+#formats button{flex:auto;min-height:36px;font-size:.92rem;padding:8px 11px;color:#595064;border-radius:6px}
+#formats [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #31174720;color:var(--plum)}
+#paper{margin:17px 0;flex:1 1 0;min-height:398px;max-height:535px;overflow:auto;overflow-wrap:anywhere;scrollbar-width:thin;padding:0 3px}
+#paper .reference{padding:16px 0 21px}
+#paper .reference:first-child{padding-top:8px}
+.reference+.reference,.groupTitle{border-top:1px solid var(--line);padding-top:22px!important}
+.groupTitle{font-size:1.01rem;color:#554666}
+.groupTitle:first-child{border:0;padding-top:0!important}
+.refHead{gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.refHead h3{gap:8px;font-size:.94rem;line-height:1.6;font-weight:650;color:var(--plum)}
+.software h3{color:var(--green)}
+.refHead .ico{width:20px;height:20px}
+.citeKey{padding:3px 9px;font-family:Consolas,"Courier New",monospace;font-size:.87rem;max-width:100%}
+.citation,.methods{font:1.26rem/1.52 var(--serif);letter-spacing:-.01em}
+.citation em{font-weight:600}.citation{font-size:1.21rem;text-wrap:pretty}
+.meta{margin-top:7px}
+.urlLine{color:#65478a;overflow-wrap:anywhere;font-size:.94rem;margin-top:5px}
+.empty{font-size:1rem;color:var(--muted);margin-top:18px}
+pre,.methods{white-space:pre-wrap;word-break:break-word}
+pre{color:#342849;font: .91rem/1.37 Consolas,"Courier New",monospace;background:#f8f6fb;padding:12px 15px;border-radius:9px}
+.methods{padding:7px 3px}
+.actions{gap:12px;margin-top:auto}
+.actions button{min-height:44px;padding:10px 16px}
+.actions .primary{flex:1}
+.notice{display:flex;gap:9px;align-items:flex-start;font-size:.86rem;line-height:1.55;color:var(--muted);margin-top:16px}
+.notice .ico{width:16px;margin-top:1px}
+#status{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);padding:12px 18px;max-width:85%;border-radius:10px;color:#fff;background:#3d3151;box-shadow:0 4px 15px #261d3c25;z-index:2;pointer-events:none}
+#status[data-kind=error]{background:#832e2a}
+dialog{max-width:min(90%,560px);color:inherit;border:1px solid var(--line);border-radius:15px;padding:28px}
+dialog::backdrop{background:#21173265}
+dialog p,dialog textarea,dialog form{margin-top:16px}
+dialog form{display:flex;justify-content:flex-end}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@container (max-width:1200px){
+  .wrap{width:96%}.desk{gap:14px}.editor,.preview{padding:20px 18px}.library{padding-inline:8px}
+  .sprig{margin-inline:-8px}.run{gap:7px;padding-inline:8px}#formats button{padding-inline:7px}
+}
+@container (max-width:1050px){
+  .desk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .library{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:12px;padding:11px 14px}
+  .sprig,.local{display:none}.libtop,#add{margin:0;gap:7px}.libtop h2{font-size:1rem}
+  #add{padding-inline:12px}.run{padding:9px;min-width:160px;max-width:215px}
+  #runs{display:flex;overflow:auto;flex:1}.lead{padding:18px 0}
+}
+@container (max-width:865px){
+  .wrap{width:94%}.bar,.tools,.library{flex-wrap:wrap}.bar{padding-block:12px}
+  .desk{grid-template-columns:minmax(0,1fr)}.tools button{padding-inline:6px}
+  .lang{margin:0}.pair button{padding-inline:5px}#runs{order:3;flex-basis:100%}#add{margin-left:auto}
+  #formats{flex-wrap:wrap}.lead>.controls{gap:5px}.actions{flex-wrap:wrap}
+}
+@container (max-width:570px){
+  #fields{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:1fr}.lead>div{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}}</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="15" fill="#533c72"/>
+<path fill="#cfb5f3" d="M32 39C13 25 31 9 32 7c5 6 17 18 0 32Z"/>
+<path fill="#fff9f2" d="M29 41C16 42 7 35 8 19c13 0 21 9 21 22Zm6 0c13 1 22-6 21-22-13 0-21 9-21 22Z"/>
+<path fill="#dcc8fc" d="M8 40q13 0 24 8 11-8 24-8v7q-13 1-24 9-11-8-24-9Z"/>
+</svg></span>LXCiteOrchid</div>
+  <div class="tools">
+    <button id="open" data-icon="folder" data-i="open"></button><input type="file" hidden id="file" accept=".json,application/json">
+    <button id="save" data-icon="save" data-i="save"></button>
+    <button id="help" data-icon="help" data-i="help"></button>
+    <div class="lang"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="lead">
+    <div><h1 data-i="workspace"></h1><span id="tag"></span></div>
+    <div class="controls"><button id="sample" data-i="sample" data-icon="sample"></button>
+    <button id="blank" class="border" data-i="blank" data-icon="new"></button></div>
+  </div>
+  <div class="desk">
+    <section class="library">
+      <div class="libtop"><h2 data-i="runs"></h2><span id="count"></span></div>
+      <div id="runs"></div>
+      <button id="add" data-icon="plus" data-i="add"></button>
+      <div class="sprig" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 230" fill="none">
+<defs>
+  <g id="bloom" stroke="#7c6095" stroke-linejoin="round" stroke-width="1.3">
+    <path d="M0 0C-8-9-19-34-3-44 13-50 18-14 0 0Z" fill="#d3bfea"/>
+    <path d="M0 0C-1-21-23-40-41-29-54-19-46 10-18 8L0 0Z" fill="#e1d3f4"/>
+    <path d="M0 0C-1-22 25-38 40-27 56-14 41 8 22 9L0 0Z" fill="#e6daf7"/>
+    <path d="M-4 0C-13-5-37 26-30 32-21 39-4 22 0 13 7 29 27 38 31 30S17 0 6 0Z" fill="#d6c2ed"/>
+    <path d="M-6 0Q-16-14-34-19M-4-3Q-10-17-22-24M-9 1Q-25-5-38-3M7-1Q21-16 34-17M5-4Q16-21 25-23M9 1Q26-6 37-3M0-10Q0-20-3-35M-6 7Q-19 17-23 26M7 7Q21 19 23 23" stroke-width=".9"/>
+    <path d="M0 2Q-18-10-12 5L-8 9Q-18 27 0 23 18 27 8 9L12 5Q18-10 0 2Z" fill="#a07aba"/>
+    <ellipse rx="6.5" ry="5.5" fill="#fff4d7"/>
+    <path d="m-5 11 4 5 3-6 3 4" stroke="#f4e8fc" stroke-width="1.8"/>
+  </g>
+</defs>
+<g stroke="#776687" stroke-linecap="round">
+<path d="M23 239C55 176 45 118 91 81Q129 46 198 70M68 110Q75 58 43 38M136 63Q165 48 170 25M181 64Q212 65 220 87" stroke-width="2.6"/>
+<path d="M22 240Q55 165 179 152C143 171 118 213 22 240ZM22 240Q-8 190 7 132Q50 191 22 240Z" fill="#ded8ee"/>
+<path d="M29 231Q96 177 179 152M22 232Q23 179 7 132M39 225Q125 207 198 210Q91 248 39 225Z"/>
+<path d="M169 29C176 8 159 5 158 16S169 29 169 29ZM218 84Q210 99 228 111Q240 90 218 84ZM46 40Q45 12 23 23Q23 41 46 40Z" fill="#bda4db"/>
+</g>
+<use href="#bloom" transform="translate(178 67) rotate(24) scale(.69)"/>
+<use href="#bloom" transform="translate(111 66) rotate(-14) scale(1.08)"/>
+<use href="#bloom" transform="translate(58 134) rotate(-28) scale(.85)"/>
+</svg></div>
+      <div class="local"><b data-icon="lock" data-i="local"></b><span data-i="privacy"></span></div>
+    </section>
+    <section class="editor">
+      <div class="line"><h2 id="editing"></h2><button id="remove" data-i="remove" data-icon="trash"></button></div>
+      <div class="pair"><button id="model" data-icon="model" data-i="model"></button><button id="software" data-icon="software" data-i="software"></button></div>
+      <div id="fields"></div>
+      <div class="settings"><label for="params" data-icon="sliders" data-i="params"></label>
+      <textarea id="params" rows="2" maxlength="2000" spellcheck="false"></textarea></div>
+      <div id="issues" aria-live="polite"></div>
+    </section>
+    <section class="preview">
+      <div class="line"><h2 data-i="preview"></h2><label class="scope"><input type="checkbox" id="all"><span data-i="all"></span></label></div>
+      <div id="formats"><button id="overview" data-i="overview"></button><button id="bibtex">BibTeX</button><button id="ris">RIS</button><button id="methods" data-i="methods"></button></div>
+      <div id="paper" tabindex="0" role="region"></div>
+      <div class="actions"><button id="copy" class="border" data-icon="copy" data-i="copy"></button><button id="download" class="primary" data-icon="down"></button></div>
+      <div class="notice" data-icon="info" data-i="notice"></div>
+    </section>
+  </div>
+  <div id="status" role="status" hidden></div>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle" data-i="guide"></h2>
+  <p data-i="how1"></p><p data-i="how2"></p><p data-i="how3"></p><p data-i="how4"></p>
+  <form method="dialog"><button class="primary" data-i="close"></button></form>
+</dialog>
+<dialog id="manual" aria-labelledby="copyTitle">
+  <h2 id="copyTitle" data-i="manual"></h2>
+  <textarea readonly rows="10" aria-labelledby="copyTitle"></textarea>
+  <form method="dialog"><button class="primary" data-i="close"></button></form>
+</dialog>
+<script>'use strict';
+// Shared by the standalone page, CLI and stdio adapter. No I/O.
+const Orchid = (() => {
+  const limits = {name:200, version:120, author:300, id:300, date:20, url:1000, accessed:20, key:80};
+  const fields = Object.keys(limits);
+  const roles = ['model','software'];
+  const maxRuns = 20, maxParams = 2000, maxBytes = 1048576;
+  const clean = s => s?.replace(/[\r\n\t\u0085\u2028\u2029]+/g,' ').trim() || '';
+  const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  function validate(data,lang) {
+    const reject = () => {throw new Error(lang==='zh-CN' ?
+      '输入无效。请核对字段、类型、文本长度及组数（1–20）。' :
+      'Invalid input. Check fields, types, text limits and run count (1–20).');};
+    const shape = (x, allowed) => {
+      if(!object(x) || Object.keys(x).some(k=>!allowed.includes(k))) reject();
+    };
+    const string = (s,limit) => {
+      if(typeof s !== 'string' || s.length>limit || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u0084\u0086-\u009f\uD800-\uDFFF]/u.test(s)) reject();
+    };
+    shape(data,['runs','sample']);
+    if(Object.hasOwn(data,'sample') && typeof data.sample !== 'boolean') reject();
+    if(!Array.isArray(data.runs) || !data.runs.length || data.runs.length>maxRuns) reject();
+    for(const run of data.runs) {
+      shape(run,[...roles,'params']);
+      if(Object.hasOwn(run,'params')) string(run.params,maxParams);
+      for(const role of roles) {
+        shape(run[role],fields);
+        for(const [k,v] of Object.entries(run[role])) string(v,limits[k]);
+      }
+    }
+  }
+  function dateOK(s) {
+    if(!/^[1-9]\d{3}-\d\d-\d\d$/.test(s)) return false;
+    const d = new Date(s+'T00:00:00Z');
+    return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10)===s;
+  }
+  function linkOK(s) {
+    if(!/^https?:\/\/[^/]/i.test(s) || /[\s\\<>"{}]/.test(s)) return false;
+    try {
+      const u = new URL(s);
+      return !!u.hostname && !u.username && !u.password;
+    } catch { return false; }
+  }
+  // Literal metadata only. Never accept raw TeX markup from a field.
+  function tex(s) {
+    return s.replace(/[\\{}%$&#_^~]/g,c=>{
+      if(c==='\\') return '\\textbackslash{}';
+      if(c==='{') return '\\textbraceleft{}';
+      if(c==='}') return '\\textbraceright{}';
+      if(c==='~') return '\\textasciitilde{}';
+      if(c==='^') return '\\textasciicircum{}';
+      return '\\'+c;
+    });
+  }
+  function makeKey(value,role,index,used,issues) {
+    const valid = value && /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,79}$/.test(value);
+    const base = valid ? value : role+'-'+index;
+    if(value && !valid) issues.push({field:'key',reason:'invalid'});
+    let key = base;
+    for(let n=2;used.has(key.toLowerCase());n++){
+      const suffix='-'+n;
+      key=base.slice(0,80-suffix.length)+suffix;
+    }
+    if(key!==base) issues.push({field:'key',reason:'conflict'});
+    used.add(key.toLowerCase());
+    return key;
+  }
+  function prepare(raw,role,index,used) {
+    const info={},issues=[];
+    for(const field of fields) {
+      const value=clean(raw[field]);
+      if(!value) issues.push({field,reason:'missing'});
+      else if((field==='url' && !linkOK(value)) ||
+        (['accessed','date'].includes(field) && !dateOK(value)) ||
+        (field==='accessed' && info.date && value<info.date)){
+        issues.push({field,reason:'invalid'});
+      } else info[field]=value;
+    }
+    const key=makeKey(info.key,role,index,used,issues);
+    return {run:index,role,key,issues,info};
+  }
+  function reference(entry,zh,sample) {
+    const {info:f,role,key} = entry;
+    if(!f.name) return null;
+    const model = role==='model';
+    const kind = zh ? (model?'AI 模型':'运行软件') : (model?'AI model':'Software');
+    const doi = /^10\.\d{4,9}\/[^\s]+$/i.test(f.id||'') ? f.id : '';
+    const year = f.date?.slice(0,4);
+    const details = [kind, f.version && (zh?'版本 ':'Version ')+f.version,
+      f.id && !doi && 'ID '+f.id, f.accessed && (zh?'检索于 ':'Accessed ')+f.accessed,
+      sample && (zh?'虚构示例':'Fictional sample')].filter(Boolean).join(' · ');
+    const bib = [];
+    function field(k,v,literal=false) {
+      if(v) bib.push('  '+k+' = {'+(literal?'{'+tex(v)+'}':tex(v))+'}');
+    }
+    field('author',f.author,true);
+    field('title',f.name,true);
+    field('year',year);
+    field('date',f.date);
+    field('version',f.version);
+    field('doi',doi);
+    field('url',f.url);
+    field('urldate',f.accessed);
+    field('note',details);
+    const ris = [['TY',model?'GEN':'COMP'],['ID',key],['TI',f.name],['AU',f.author],
+      ['PY',year],['DA',f.date?.replaceAll('-','/')],['ET',f.version],['DO',doi],
+      ['UR',f.url],['Y2',f.accessed?.replaceAll('-','/')],['N1',details]]
+      .filter(([,v])=>v).map(([t,v])=>t+'  - '+v);
+    const credit = [f.author, year && '('+year+')'].filter(Boolean).join(' ');
+    const title = f.name+(f.version?' ('+(zh?'版本 ':'Version ')+f.version+')':'');
+    const text = [credit && credit+'.',title+'.','['+kind+']',
+      f.id && (doi?'DOI ':'ID ')+f.id+'.', f.url, f.accessed && (zh?'检索于 ':'Accessed ')+f.accessed+'.'
+    ].filter(Boolean).join(' ');
+    return {bib:'@misc{'+key+',\n'+bib.join(',\n')+'\n}',ris:ris.join('\r\n')+'\r\nER  -',text};
+  }
+  function describe(pair,params,zh) {
+    const [m,s] = pair.map(({info:f,key})=>f.name &&
+      f.name+(f.version?(zh?'（版本 '+f.version+'）':' (version '+f.version+')'):'')+' ['+key+']');
+    if(!m && !s) return '';
+    let sentence;
+    if(zh) {
+      sentence=m ? (s?'使用 '+s+' 运行模型 '+m:'使用模型 '+m) : '使用运行软件 '+s;
+      return sentence+'。'+(params?'运行参数为 '+params+'。':'');
+    }
+    sentence=m ? (s?'We ran the model '+m+' using '+s:'We used the model '+m) : 'We used the software '+s;
+    return sentence+'.'+(params?' The run settings were '+params+'.':'');
+  }
+  function format(project,lang='en',only) {
+    validate(project,lang);
+    const zh=lang==='zh-CN', used=new Set(), entries=[], bib=[], ris=[], paragraphs=[], missingParams=[];
+    const sample=project.sample===true;
+    const notice=(sample?(zh?'虚构示例。':'Fictional sample. '):'')+(zh?
+      '自制草稿。请核对原始资料，优先采用作者指定的引用。':
+      'Your draft. Check original sources and prefer the authors’ recommended citations.');
+    project.runs.forEach((run,i)=>{
+      const pair=roles.map(role=>prepare(run[role],role,i+1,used));
+      if(only!==undefined && only!==i) return;
+      for(const entry of pair) {
+        const ref=reference(entry,zh,sample);
+        if(ref) {bib.push(ref.bib);ris.push(ref.ris);}
+        entries.push({...entry,text:ref?.text||''});
+      }
+      const settings=clean(run.params);
+      if(!settings) missingParams.push(i+1);
+      const paragraph=describe(pair,settings,zh);
+      if(paragraph) paragraphs.push((sample?(zh?'[示例] ':'[Sample] '):'')+paragraph);
+    });
+    return {notice,entries,missingParams,methods:paragraphs.join('\n\n'),
+      bibtex:bib.join('\n\n'),ris:ris.length?ris.join('\r\n\r\n')+'\r\n':'',project};
+  }
+  return {format,limits,fields,roles,maxRuns,maxParams,maxBytes};
+})();
+if (typeof module !== 'undefined') module.exports = Orchid;
+const labels = {
+  "en": {
+    "open": "Open JSON",
+    "save": "Save JSON",
+    "help": "Help",
+    "workspace": "Citation workspace",
+    "sample": "Load example",
+    "blank": "Start blank",
+    "runs": "Runs",
+    "add": "Add run",
+    "remove": "Remove",
+    "local": "Offline workspace",
+    "privacy": "Only language is remembered. Save JSON to keep your work.",
+    "model": "AI model",
+    "software": "Software",
+    "params": "Run parameters",
+    "preview": "Draft preview",
+    "all": "All runs",
+    "overview": "References",
+    "methods": "Methods",
+    "copy": "Copy",
+    "notice": "Check these drafts against the original sources. Prefer the authors’ recommended citations.",
+    "guide": "Using LXCiteOrchid",
+    "how1": "Start blank to enter your own data. The example project is fictional, including any edits to it. Add up to 20 runs per project.",
+    "how2": "Record the model and runtime separately. Use one literal credit per work, a release date and the date you checked the source. Enter a bare DOI only when provided. Dates use YYYY-MM-DD.",
+    "how3": "Review missing fields on both tabs. Unnamed works, invalid dates and invalid links are omitted from drafts. Use letters A–Z, digits, periods, colons, underscores or hyphens for keys. Start with a letter or digit. Check generated keys before citing.",
+    "how4": "Choose a format and download the current run or all runs. JSON always saves the full project. Open a saved JSON to continue. Only language is stored by the page. Avoid private data and credentials.",
+    "close": "Close",
+    "manual": "Select the text and press Ctrl+C or ⌘C",
+    "demo": "Sample data",
+    "yours": "Your project",
+    "run": "Run {n}",
+    "emptyRun": "Untitled run",
+    "emptySoftware": "No software yet",
+    "empty": "Enter a model or software name to start a draft.",
+    "emptyRef": "Add a name to include this reference.",
+    "name": "Name",
+    "version": "Version or revision",
+    "author": "Author or organization",
+    "id": "Identifier or DOI",
+    "key": "Citation key",
+    "url": "Source URL",
+    "accessed": "Accessed on",
+    "date": "Release date",
+    "modelName": "Model name",
+    "softwareName": "Software name",
+    "paramHint": "e.g. temperature, seed, context window",
+    "auto": "Automatic",
+    "missing": "Missing",
+    "invalid": "Check format",
+    "conflict": "Duplicate key",
+    "use": "Use {key}",
+    "checked": "All fields filled",
+    "paramsMissing": "Add run parameters",
+    "accessCheck": "Check date and release order",
+    "urlCheck": "Use an HTTP(S) link without login details",
+    "removeConfirm": "Remove this run and its data? Save JSON first if you need a copy.",
+    "replace": "Replace this project? Unsaved edits will be lost. Cancel to save JSON first.",
+    "copied": "Copied to clipboard.",
+    "download": "Download {format}",
+    "saved": "Download requested. Check your browser’s downloads.",
+    "opening": "Reading the project…",
+    "failed": "Cannot open this project. Use a valid LXCiteOrchid JSON file up to 1 MiB. Your current data is intact.",
+    "loaded": "Project opened.",
+    "tooMany": "Maximum 20 runs per project.",
+    "fieldsHint": "Check both sources for missing or invalid fields.",
+    "badData": "Remove invalid control characters or shorten the input.",
+    "sourceLabel": "Source",
+    "versionLabel": "Version",
+    "unknown": "Unnamed",
+    "pending": "Review",
+    "defaultOutput": "Text",
+    "noParams": "No parameters recorded."
+  },
+  "zh-CN": {
+    "open": "导入 JSON",
+    "save": "保存 JSON",
+    "help": "帮助",
+    "workspace": "引用工作台",
+    "sample": "载入示例",
+    "blank": "新建空白项目",
+    "runs": "运行记录",
+    "add": "添加运行记录",
+    "remove": "删除本组",
+    "local": "离线工作区",
+    "privacy": "仅记住语言。请保存 JSON 留存工作。",
+    "model": "AI 模型",
+    "software": "运行软件",
+    "params": "运行参数",
+    "preview": "草稿预览",
+    "all": "全部记录",
+    "overview": "参考文献",
+    "methods": "方法说明",
+    "copy": "复制",
+    "notice": "这是自制草稿。请核对原始资料，优先采用作者指定的引用。",
+    "guide": "使用 LXCiteOrchid",
+    "how1": "选择「新建空白项目」填写自己的数据。示例项目为虚构数据，编辑后仍标记为示例。每个项目最多 20 组。",
+    "how2": "分别登记模型和运行软件。每项填写一个原样署名、发布日期及查询来源的日期。仅有明确 DOI 时填写纯 DOI。日期格式为 YYYY-MM-DD。",
+    "how3": "两个页签分别提示缺项。无名称条目、无效日期和无效链接会从草稿中略去。键以英文字母或数字开头，可含英文句点、冒号、下划线和连字符。引用前核对生成的键。",
+    "how4": "选择格式后下载当前组或全部记录。JSON 总是保存完整项目，可重新导入继续工作。页面只记住语言。请勿填入敏感信息或凭据。",
+    "close": "关闭",
+    "manual": "选中文字并按 Ctrl+C 或 ⌘C",
+    "demo": "示例数据",
+    "yours": "个人项目",
+    "run": "第 {n} 组",
+    "emptyRun": "未命名记录",
+    "emptySoftware": "未填写运行软件",
+    "empty": "填写模型或运行软件名称后即可预览草稿。",
+    "emptyRef": "补充名称后会生成本条引用。",
+    "name": "名称",
+    "version": "版本或修订",
+    "author": "作者或组织",
+    "id": "标识或 DOI",
+    "key": "引用键",
+    "url": "来源链接",
+    "accessed": "检索日期",
+    "date": "发布日期",
+    "modelName": "模型名称",
+    "softwareName": "软件名称",
+    "paramHint": "例如温度、随机种子、上下文窗口",
+    "auto": "自动生成",
+    "missing": "缺失",
+    "invalid": "请核对格式",
+    "conflict": "引用键重复",
+    "use": "采用 {key}",
+    "checked": "字段已填齐",
+    "paramsMissing": "请填写运行参数",
+    "accessCheck": "请核对日期及先后顺序",
+    "urlCheck": "请使用不含登录信息的 HTTP(S) 链接",
+    "removeConfirm": "确定删除本组全部数据吗？如需保留，请先保存 JSON。",
+    "replace": "要替换整个项目吗？未保存的更改将丢失。可取消并先保存 JSON。",
+    "copied": "已复制到剪贴板。",
+    "download": "下载 {format}",
+    "saved": "已请求下载，请查看浏览器下载列表。",
+    "opening": "正在读取项目…",
+    "failed": "无法打开项目。请使用不超过 1 MiB 的有效 LXCiteOrchid JSON 文件。当前记录已保留。",
+    "loaded": "已打开项目。",
+    "tooMany": "每个项目最多 20 组。",
+    "fieldsHint": "请检查两项来源中的缺失或无效字段。",
+    "badData": "请删除无效控制字符或缩短输入内容。",
+    "sourceLabel": "来源",
+    "versionLabel": "版本",
+    "unknown": "未命名",
+    "pending": "请核对",
+    "defaultOutput": "文本",
+    "noParams": "未记录运行参数。"
+  }
+};
+'use strict';
+(()=>{
+  const $ = id=>document.getElementById(id);
+  const icons={
+    folder:'M3 19V5h7l3 3h8v3M3 19l3-8h16l-3 8Z',
+    save:'M4 3h12l4 4v14H4ZM8 3v6h8V3M8 20v-7h8v7',
+    help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01',
+    sample:'M4 5q4-2 8 1 4-3 8-1v14q-4-2-8 1-4-3-8-1ZM12 6v14',
+    new:'M5 3h9l5 5v13H5ZM14 3v6h5m-10 6h6m-3-3v6',
+    plus:'M5 12h14M12 5v14',trash:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+    model:'m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5',
+    software:'M3 4h18v16H3ZM3 9h18M6 6.5h.1m2.6 0h.1M7 12l2 2-2 2m5 0h4',
+    sliders:'M3 6h5m4 0h9M3 12h11m4 0h3M3 18h4m4 0h10M8 4h4v4H8Zm6 6h4v4h-4ZM7 16h4v4H7Z',
+    copy:'M9 9h11v12H9ZM5 15H3V3h11v2',down:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6m0-10h.01',
+    lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3m-4 5v2',
+    check:'M4 13l5 5L20 6',tick:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM7 12l3 3 7-7',
+    warn:'M12 3 2 21h20ZM12 9v5m0 3h.1'
+  };
+  function el(tag,cls,text) {
+    const node=document.createElement(tag);
+    if(cls) node.className=cls;
+    if(text!==undefined) node.textContent=text;
+    return node;
+  }
+  function icon(k){
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),p=document.createElementNS(ns,'path');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('class','ico');
+    svg.setAttribute('aria-hidden','true');
+    p.setAttribute('d',icons[k]);
+    svg.append(p);
+    return svg;
+  }
+  function caption(node,text,shape=node.dataset.icon){
+    node.replaceChildren(...(shape?[icon(shape)]:[]),document.createTextNode(text));
+  }
+  const blank=()=>({model:{},software:{},params:''});
+  function example(){
+    return {sample:true,runs:[
+      {model:{name:'Aster 7B Instruct',version:'2.1.0',author:'Aster Research Group',id:'aster/7b-instruct',key:'aster2025',
+        url:'https://example.org/models/aster-7b',date:'2025-03-14',accessed:'2025-09-18'},
+       software:{name:'Petal Runtime',version:'0.8.4',author:'Petal Systems',id:'petal/runtime',key:'petal2025',
+        url:'https://example.org/petal/releases/0.8.4',date:'2025-07-22',accessed:'2025-09-18'},
+       params:'temperature = 0.2, top_p = 0.95, seed = 42'},
+      {model:{name:'Willow Embed',version:'r17',author:'Willow NLP Lab',id:'willow/embed-r17',key:'willow2024',
+        url:'https://example.org/willow/embed',date:'2024-12-04',accessed:'2025-09-20'},
+       software:{name:'Reed Vector',version:'1.3',author:'Reed Computing',id:'reed/v1.3',key:'reed2025',
+        url:'https://example.org/reed',date:'2025-05-13',accessed:'2025-09-20'},
+       params:'batch_size = 32, pooling = mean, normalize = true'},
+      {model:{name:'Iris Vision 3B',version:'1.2',author:'Iris Vision Lab',key:'iris2025',id:'iris/3b',
+        url:'https://example.org/iris',date:'2025-04-01',accessed:'2025-09-27'},
+       software:{name:'Violet Engine',version:'3.0',key:'violet2025',author:'Violet Studio',id:'violet/stable',
+        url:'https://example.org/violet',date:'2025-06-03',accessed:'2025-09-27'},
+       params:'image_size = 512, top_k = 5'}
+    ]};
+  }
+  const storageKey='LXCiteOrchid.lang';
+  let lang='en';
+  try{if(localStorage.getItem(storageKey)==='zh-CN') lang='zh-CN';}catch{}
+  let project=example(),current=0,role='model',mode='overview',dirty=false,protectedWork=false;
+  let text='',message='',timer,allResults,revision=0;
+  const t=(key,values={})=>labels[lang][key].replace(/\{(\w+)\}/g,(_,v)=>values[v]);
+  const number=i=>String(i+1).padStart(2,'0');
+  const formats={overview:'txt',bibtex:'bib',ris:'ris',methods:'txt'};
+  const active=()=>project.runs[current];
+  function report(key,kind='ok'){
+    clearTimeout(timer);message=key;
+    $('status').hidden=!key;
+    $('status').dataset.kind=kind;
+    $('status').textContent=key?t(key):'';
+    if(key && kind==='ok') timer=setTimeout(()=>report(''),3600);
+  }
+  function pressed(id,on){$(id).setAttribute('aria-pressed',String(on));}
+  function translate(next,save){
+    lang=next;
+    document.documentElement.lang=lang;
+    if(save) try{localStorage.setItem(storageKey,lang);}catch{}
+    pressed('en',lang==='en');pressed('zh',lang==='zh-CN');
+    for(const n of document.querySelectorAll('[data-i]')) caption(n,t(n.dataset.i));
+    $('paper').setAttribute('aria-label',t('preview'));
+    $('params').placeholder=t('paramHint');
+    $('key').placeholder=t('auto');
+    if(message) $('status').textContent=t(message);
+    paint();
+  }
+  for(const key of ['name','version','author','id','key','url','date','accessed']){
+    const box=el('div','field '+key);
+    const label=el('label');
+    label.id=key+'Label';label.htmlFor=key;label.dataset.i=key;
+    const input=el('input');
+    input.id=key;input.maxLength=Orchid.limits[key];input.spellcheck=false;input.autocomplete='off';
+    if(['date','accessed'].includes(key)) input.placeholder='YYYY-MM-DD';
+    if(key==='url') input.placeholder='https://';
+    input.setAttribute('aria-describedby',key+'Hint');
+    const hint=el('small');hint.id=key+'Hint';
+    box.append(label,input,hint);
+    $('fields').append(box);
+  }
+  function switchFields(){
+    for(const key of Orchid.fields) $(key).value=active()[role][key]??'';
+    $('params').value=active().params??'';
+    paint();
+  }
+  function change(i,which='model'){
+    current=i;role=which;
+    $('paper').scrollTop=0;
+    report('');
+    switchFields();
+  }
+  function edit(e){
+    if(!e.target.matches('input,textarea')) return;
+    const {id,value}=e.target;
+    if(id==='params') active().params=value;
+    else active()[role][id]=value;
+    dirty=true;revision++;
+    report('');
+    paint();
+  }
+  $('fields').addEventListener('input',edit);
+  $('params').addEventListener('input',edit);
+  function drawLibrary(){
+    $('count').textContent=project.runs.length;
+    $('add').disabled=project.runs.length>=Orchid.maxRuns;
+    $('add').title=$('add').disabled?t('tooMany'):'';
+    while($('runs').childElementCount>project.runs.length) $('runs').lastChild.remove();
+    project.runs.forEach((run,i)=>{
+      let node=$('runs').children[i];
+      if(!node){
+        node=el('button','run');node.onclick=()=>change(i);
+        $('runs').append(node);
+      }
+      node.setAttribute('aria-pressed',i===current);
+      const title=run.model.name || t('emptyRun'),sub=run.software.name || t('emptySoftware');
+      node.title=title+' / '+sub;
+      const lines=el('span','runText');
+      lines.append(el('strong','',title),el('span','',sub));
+      node.replaceChildren(el('span','num',number(i)),lines);
+      if(allResults.entries.slice(i*2,i*2+2).some(e=>e.issues.length) || allResults.missingParams.includes(i+1)){
+        const why=el('span','attention');why.append(icon('warn'),el('span','sr',t('pending')));node.append(why);
+      }
+    });
+  }
+  function drawFields(){
+    $('editing').textContent=t('run',{n:number(current)});
+    $('nameLabel').textContent=t(role+'Name');
+    $('issues').replaceChildren();
+    const pair=allResults.entries.slice(current*2,current*2+2);
+    for(const e of pair){
+      pressed(e.role,e.role===role);
+      caption($(e.role),t(e.role));
+      if(e.issues.length) $(e.role).append(el('span','badge',String(e.issues.length)));
+    }
+    const record=pair.find(e=>e.role===role);
+    for(const key of Orchid.fields){
+      const issue=record.issues.find(x=>x.field===key);
+      const hint=$(key+'Hint');
+      hint.textContent='';
+      $(key).setAttribute('aria-invalid',String(!!issue && issue.reason!=='missing'));
+      if(!issue) continue;
+      if(key==='key'){
+        const fix=el('button','fix',t('use',{key:record.key}));
+        fix.id='fix';
+        fix.onclick=()=>{
+          $('key').value=record.key;
+          $('key').dispatchEvent(new Event('input',{bubbles:true}));
+          $('key').focus();
+        };
+        hint.append(t(issue.reason)+' · ',fix);
+      } else if(issue.reason==='invalid' && key==='accessed') hint.textContent=t('accessCheck');
+      else if(issue.reason==='invalid' && key==='url') hint.textContent=t('urlCheck');
+      else hint.textContent=t(issue.reason);
+    }
+    const missing=allResults.missingParams.includes(current+1);
+    const warn=pair.some(e=>e.issues.length) || missing;
+    $('issues').className=warn?'warning':'complete';
+    caption($('issues'),t(missing?'paramsMissing':warn?'fieldsHint':'checked'),warn?'warn':'tick');
+  }
+  function drawPreview(){
+    const result=$('all').checked?allResults:Orchid.format(project,lang,current);
+    for(const k of Object.keys(formats)) pressed(k,k===mode);
+    const paper=$('paper'),frag=document.createDocumentFragment();
+    let any=false;
+    const lines=[];
+    for(const item of result.entries){
+      const {info:f,role:type}=item;
+      if(item.text) {
+        any=true;
+        lines.push('['+item.key+'] '+item.text);
+      }
+      if(mode!=='overview') continue;
+      if($('all').checked && type==='model') frag.append(el('h3','groupTitle',t('run',{n:number(item.run-1)})));
+      const block=el('article','reference '+type);
+      const head=el('div','refHead');
+      const kind=el('h3');
+      caption(kind,t(type),type);
+      head.append(kind,el('code','citeKey',item.key));
+      block.append(head);
+      if(!f.name) block.append(el('p','empty',t('emptyRef')));
+      else {
+        const p=el('p','citation');
+        if(f.author) p.append(f.author);
+        if(f.date) p.append(' ('+f.date.slice(0,4)+')');
+        if(p.textContent) p.append('. ');
+        p.append(el('em','',f.name));
+        if(f.version) p.append(' ('+t('versionLabel')+' '+f.version+')');
+        p.append('.');
+        block.append(p);
+        if(f.id) block.append(el('div','meta','ID · '+f.id));
+        if(f.url) block.append(el('div','urlLine',f.url));
+        if(f.accessed) block.append(el('div','meta',t('accessed')+' '+f.accessed));
+      }
+      frag.append(block);
+    }
+    text=mode==='overview'?lines.join('\n\n'):result[mode];
+    if(mode==='overview' && project.sample && text) text=result.notice+'\n\n'+text;
+    if(!any) paper.replaceChildren(el('p','empty',t('empty')));
+    else if(mode==='overview') paper.replaceChildren(frag);
+    else paper.replaceChildren(el(mode==='methods'?'p':'pre',mode,text));
+    $('download').disabled=$('copy').disabled=!text;
+    caption($('download'),t('download',{format:mode==='bibtex'?'BibTeX':mode==='ris'?'RIS':mode==='methods'?t('methods'):t('defaultOutput')}));
+  }
+  function paint(){
+    $('tag').textContent=t(project.sample?'demo':'yours');
+    $('tag').className=project.sample?'example':'personal';
+    try{allResults=Orchid.format(project,lang);}
+    catch {
+      $('save').disabled=$('download').disabled=$('copy').disabled=true;
+      $('paper').textContent=t('badData');
+      report('badData','error');return;
+    }
+    $('save').disabled=false;
+    drawLibrary();drawFields();drawPreview();
+  }
+  function replace(next){
+    if((dirty || protectedWork) && !confirm(t('replace'))) return false;
+    project=next;dirty=false;protectedWork=false;revision++;
+    $('all').checked=false;
+    mode='overview';change(0);
+    return true;
+  }
+  $('blank').onclick=()=>{if(replace({runs:[blank()]})) $('name').focus();};
+  $('sample').onclick=()=>replace(example());
+  $('add').onclick=()=>{
+    if(project.runs.length>=Orchid.maxRuns) return;
+    project.runs.push(blank());dirty=true;revision++;
+    change(project.runs.length-1);$('name').focus();
+  };
+  $('remove').onclick=()=>{
+    if(!confirm(t('removeConfirm'))) return;
+    project.runs.splice(current,1);
+    if(!project.runs.length){project.runs.push(blank());project.sample=false;}
+    dirty=true;revision++;change(Math.min(current,project.runs.length-1));$('name').focus();
+  };
+  $('en').onclick=()=>translate('en',true);
+  $('zh').onclick=()=>translate('zh-CN',true);
+  $('help').onclick=()=>$('guide').showModal();
+  for(const type of Orchid.roles) $(type).onclick=()=>change(current,type);
+  for(const k of Object.keys(formats)) $(k).onclick=()=>{mode=k;$('paper').scrollTop=0;paint();};
+  $('all').onchange=()=>{$('paper').scrollTop=0;paint();};
+  $('copy').onclick=async()=>{
+    const content=text;
+    try{await navigator.clipboard.writeText(content);report('copied');}
+    catch{
+      const area=$('manual').querySelector('textarea');
+      area.value=content;$('manual').showModal();area.select();
+    }
+  };
+  function download(data,ext){
+    const a=el('a');
+    const href=URL.createObjectURL(new Blob([data],{type:ext==='json'?'application/json':'text/plain;charset=utf-8'}));
+    const scope=ext==='json'?'project':mode+($('all').checked?'-all':'-'+number(current));
+    a.download='LXCiteOrchid-'+(project.sample?'sample-':'')+scope+'.'+ext;
+    a.href=href;document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(href),30000);
+    report('saved');
+  }
+  $('download').onclick=()=>download(text,formats[mode]);
+  $('save').onclick=()=>{download(JSON.stringify(project,null,2),'json');protectedWork ||= dirty;dirty=false;};
+  $('open').onclick=()=>$('file').click();
+  $('file').onchange=async()=>{
+    const file=$('file').files[0];
+    if(!file) return;
+    const start=revision;
+    $('file').value='';
+    $('open').disabled=true;
+    report('opening','busy');
+    try{
+      if(file.size>Orchid.maxBytes) throw new Error();
+      const next=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()));
+      Orchid.format(next,lang);
+      if(start!==revision){report('');return;}
+      if(replace(next)) {protectedWork=true;report('loaded');}else report('');
+    }catch{report('failed','error');}
+    finally{$('open').disabled=false;}
+  };
+  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true;}});
+  translate(lang,false);
+  switchFields();
+})();</script>
+</body></html>

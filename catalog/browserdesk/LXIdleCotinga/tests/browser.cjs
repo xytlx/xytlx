@@ -1,0 +1,107 @@
+const {launch,shot,audit,assert,fs,path,zoomTest}=require('./common.cjs');
+const {pathToFileURL}=require('node:url');
+async function test() {
+  const ctx=await launch(false);
+  try {
+    const p=ctx.pages()[0], errors=[], requests=[];
+    p.on('pageerror',e=>errors.push(e.message));
+    p.on('request',r=>{ if(/^https?:/.test(r.url())) requests.push(r.url()); });
+    await p.goto(pathToFileURL(path.resolve(process.argv[2] || 'LXIdleCotinga.html')).href);
+    const language=()=>p.locator('html').getAttribute('lang');
+    const count=()=>p.locator('.pick:checked').count();
+    assert.equal(await language(),'en');
+    assert.equal(await p.evaluate(()=>localStorage.length),0);
+    assert.equal(await count(),0);
+    await p.locator('.row').first().waitFor();
+    await shot(p,'en');
+    await audit(p);
+    await p.click('#help');
+    await p.waitForSelector('dialog[open]');
+    await p.keyboard.press('Escape');
+    await p.click('#sample');
+    const first=p.locator('.pick:enabled').first();
+    await first.focus();
+    await p.keyboard.press('Space');
+    assert.equal(await count(),1);
+    await p.click('#zh');
+    assert.equal(await count(),1);
+    await p.click('#review');
+    await p.keyboard.press('Escape');
+    await p.click('#vprotected');
+    await p.fill('#query','nonsense-no-match');
+    await p.waitForSelector('#empty');
+    await p.fill('#query','');
+    await p.click('#vall');
+    assert.equal(await count(),1);
+    await p.click('#age240');
+    await p.locator('.pick:enabled').nth(1).check();
+    await p.locator('.row[data-reason=ready] .blockSite').last().click();
+    await shot(p,'zh');
+    await audit(p);
+    await p.reload();
+    assert.equal(await language(),'zh-CN');
+    await p.click('#en');
+    await p.click('#importList');
+    await p.setInputFiles('#file',{name:'huge.json',mimeType:'application/json',buffer:Buffer.alloc(1000001)});
+    await p.waitForSelector('#parseError');
+    await p.fill('#json','{');
+    await p.click('#useList');
+    assert.ok(await p.isVisible('#parseError'));
+    const data=JSON.stringify([{title:'<i>松林</i>',url:'https://a.test/page?x=private',idleMinutes:180},
+      {title:'A'.repeat(499),url:'https://a.test/b',idleMinutes:120}]);
+    await p.fill('#json',data);
+    await p.click('#useList');
+    assert.equal(await p.locator('.row').count(),2);
+    assert.equal(await p.locator('.row i').count(),0);
+    await p.locator('.blockSite').first().click();
+    assert.equal(await p.locator('.pick:enabled').count(),0);
+    await p.locator('.undo').first().click();
+    await p.locator('.blockOne').first().click();
+    assert.equal(await p.locator('.pick:enabled').count(),1);
+    await p.locator('.undo').first().click();
+    await first.check();
+    await p.click('#sample');
+    await p.keyboard.press('Escape');
+    assert.equal(await count(),1);
+    for (const w of [960,1280,1440]) for(const zoom of [1,1.25,2]){
+      await p.setViewportSize({width:Math.floor(w/zoom),height:Math.floor(900/zoom)});
+      for (const lang of ['zh','en']){
+        await p.click('#'+lang);
+        assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),[w,zoom,lang].join(' '));
+        assert.equal(await count(),1);
+      }
+    }
+    await p.setViewportSize({width:1440,height:900});
+    await zoomTest(p);
+    await p.click('#review');
+    await audit(p);
+    const download=p.waitForEvent('download');
+    await p.click('#confirm');
+    const output=JSON.parse(fs.readFileSync(await (await download).path(),'utf8'));
+    assert.equal(output.mode,'simulation');
+    assert.deepEqual(output.tabs,[{title:'<i>松林</i>',host:'a.test',idleMinutes:180}]);
+    await p.click('#importList');
+    await p.setInputFiles('#file',{name:'empty.json',mimeType:'application/json',buffer:Buffer.from('[]')});
+    await p.waitForFunction(()=>document.querySelector('#json').value==='[]');
+    await p.click('#useList');
+    if(await p.isVisible('#replace')) await p.click('#replace');
+    await p.waitForSelector('#empty');
+    await shot(p,'empty');
+    await p.click('#sample');
+    if(await p.isVisible('#replace')) await p.click('#replace');
+    await p.waitForSelector('.row');
+    await p.evaluate(()=>localStorage.setItem('cotinga.lang','invalid'));
+    await p.reload();
+    assert.equal(await language(),'en');
+    await p.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}}));
+    await p.reload();
+    await p.click('#zh');
+    await first.check();
+    await p.click('#en');
+    assert.equal(await count(),1);
+    assert.deepEqual(errors,[]);
+    assert.deepEqual(requests,[]);
+    console.log('PASS languages, empty, import, errors, keyboard, export, offline, storage, desktop reflow');
+  } finally {await ctx.close();}
+}
+test().catch(e=>{console.error(e);process.exitCode=1});
