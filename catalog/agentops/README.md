@@ -2,7 +2,7 @@
 
 Manage task queues, plan model usage and turn issues into actionable work.
 
-[All categories](https://github.com/xytlx/xytlx) · [A–Z directory](https://github.com/xytlx/xytlx/tree/main/catalog) · [Complete offline library](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LX-Tools-215.zip) · [Checksums](https://github.com/xytlx/xytlx/releases/download/v1.5.0/SHA256SUMS.txt)
+[All categories](https://github.com/xytlx/xytlx) · [A–Z directory](https://github.com/xytlx/xytlx/tree/main/catalog) · [New 50 tools](https://github.com/xytlx/xytlx/releases/download/v1.6.0/LX-Agent-50.zip) · [New checksums](https://github.com/xytlx/xytlx/releases/download/v1.6.0/SHA256SUMS.txt) · [Previous 215 tools](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LX-Tools-215.zip) · [Earlier checksums](https://github.com/xytlx/xytlx/releases/download/v1.5.0/SHA256SUMS.txt)
 
 | Project and guide | What it does | Downloads |
 | --- | --- | --- |
@@ -13,6 +13,7 @@ Manage task queues, plan model usage and turn issues into actionable work.
 | [LXLabelFieldfare](https://github.com/xytlx/xytlx/tree/main/catalog/agentops/LXLabelFieldfare) | Simulate label and board rules on issue events and inspect conflicts before adopting a workflow. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXLabelFieldfare.zip) |
 | [LXResetGnomon](https://github.com/xytlx/xytlx/tree/main/catalog/agentops/LXResetGnomon) | Track expiring quota resets and export reminders from the times you enter. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXResetGnomon.zip) |
 | [LXRewindQuilt](https://github.com/xytlx/xytlx/tree/main/catalog/agentops/LXRewindQuilt) | Capture uncommitted work before an agent run and export a separate recovery folder with a change report. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXRewindQuilt.zip) |
+| [LXRoutinePlover](https://github.com/xytlx/xytlx/tree/main/catalog/agentops/LXRoutinePlover) | Plan recurring agent routines with named owners, backups, exceptions and handoff dates. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.6.0/LXRoutinePlover.zip) |
 | [LXSwarmTides](https://github.com/xytlx/xytlx/tree/main/catalog/agentops/LXSwarmTides) | Coordinate dependent jobs through a local MCP queue with a configurable concurrency limit. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXSwarmTides.zip) |
 | [LXTurnPip](https://github.com/xytlx/xytlx/tree/main/catalog/agentops/LXTurnPip) | Play a local completion cue for supported agent events with quiet hours, volume control and a test button. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXTurnPip.zip) |
 

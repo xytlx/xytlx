@@ -1,0 +1,773 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>LXPageCormorant</title>
+<style>*{box-sizing:border-box}
+:root{
+  --bg:#edf4f7;--paper:#fff;--ink:#112d47;--muted:#475f75;--hair:#d9e4e9;
+  --sea:#006a63;--deep:#00534f;--foam:#dcf4ef;--ring:#544bc2;--line:#b7ccd6;
+  font:16px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);
+  background:var(--bg);font-variant-numeric:tabular-nums;scrollbar-color:var(--muted) var(--bg);
+}
+body,h1,h2,h3,p,ol{margin:0}
+body{min-height:100vh;container-type:inline-size}
+::selection{color:white;background:var(--sea)}
+button,input,select,textarea{
+  font:inherit;font-size:15px;color:inherit;caret-color:var(--sea);background:var(--paper);
+  border:1px solid var(--line);border-radius:9px;min-height:40px;padding:8px 14px;
+}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600;line-height:1.3}
+button:hover:not(:disabled){background:var(--foam);border-color:var(--sea);color:var(--deep)}
+button:disabled{color:var(--muted);background:var(--bg);cursor:default;border-color:var(--hair)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.glyph{height:18px;width:18px;flex:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.primary{color:white;background:var(--sea);border-color:var(--sea)}
+button.primary:hover:not(:disabled){background:var(--deep);color:white}
+header{background:var(--paper);border-bottom:1px solid var(--hair)}
+.top,main{max-width:1180px;width:calc(100% - 96px);margin:auto}
+.top,.brand,.langs,.meta,.measure,.tabsTitle,.heading,.pager,.jump,.sub,.actions{display:flex;align-items:center}
+.top{min-height:79px;flex-wrap:wrap;gap:18px}
+.top button,#save{white-space:nowrap}.brand{margin-right:auto;font-weight:700;font-size:22px;letter-spacing:-.65px;gap:12px}
+.brand svg,.brand span{display:block;width:40px;height:40px}
+.quiet,.langs button,.bookmark,.tab{background:transparent;border:1px solid transparent}
+.quiet{color:var(--muted);padding:8px}
+kbd{font:12px "Segoe UI",sans-serif;border-radius:5px;padding:3px 7px;background:var(--bg);border:1px solid var(--hair)}
+.langs{background:var(--bg);border:1px solid var(--hair);border-radius:10px;padding:3px;gap:2px}
+.langs button{min-height:32px;font-size:14px;padding:6px 11px;border-radius:7px;color:var(--muted)}
+.langs [aria-pressed=true]{background:var(--paper);box-shadow:0 2px 5px #0a35581a;color:var(--sea)}
+main{margin:clamp(26px,4.7vh,62px) auto 46px;display:grid;grid-template-columns:286px minmax(0,1fr);gap:34px;align-items:start}
+aside,.paper{background:var(--paper);border:1px solid var(--hair);border-radius:19px}
+aside{overflow:hidden}
+.cover svg{display:block;width:100%;height:auto}
+.tools{padding:21px}
+#paste,#marks{width:100%;min-height:46px}
+#paste{font-size:16px}
+.measure,.tabsTitle,.sub,.pager,.heading{justify-content:space-between}
+.measure{padding:20px 0;border-bottom:1px solid var(--hair);font-size:15px;font-weight:600}
+select{min-width:76px;padding-left:14px}
+.tabsTitle{margin:20px 0 10px}
+h2{font-size:17px;letter-spacing:-.25px}
+#pageCount,.numbers,.sub{font-size:14px;color:var(--muted);font-weight:400}
+#index{display:grid;gap:4px}
+.tab{font-size:15px;justify-content:start;min-height:41px;gap:12px;padding:8px 13px;position:relative}
+.tab .numbers{margin-left:auto}
+.tab[aria-current]{background:var(--foam);color:var(--deep)}
+.tab[aria-current]::before{content:"";position:absolute;left:0;top:8px;bottom:8px;border-left:4px solid var(--sea);border-radius:2px}
+.tab[aria-current] .numbers{color:inherit}
+.tab .glyph{order:-1}
+#marks{margin-top:18px;border-color:var(--hair)}
+#count{background:var(--bg);min-width:23px;font-size:14px;border-radius:6px;padding:2px 5px}
+.paper{padding:34px 43px 28px;box-shadow:0 5px 0 -1px var(--paper),0 6px 0 -1px var(--line),0 10px 0 -2px var(--paper),0 11px 0 -2px var(--hair),0 20px 40px -18px #102f4826}
+.heading{flex-wrap:wrap;padding-bottom:25px;border-bottom:1px solid var(--line);gap:10px}
+h1{font:normal clamp(32px,3.1vw,43px)/1.17 Georgia,"Songti SC",SimSun,serif;letter-spacing:-1px}
+:lang(zh-CN) h1{font-weight:700;letter-spacing:.02em;font-size:36px}
+.meta{margin-top:13px;gap:13px;color:var(--muted);font-size:14px;flex-wrap:wrap}
+#source{background:var(--foam);color:var(--deep);padding:3px 10px;border-radius:6px;font-size:13px;font-weight:600}
+#items{list-style:none;padding:0}
+#items li{display:flex;align-items:center;gap:18px;min-height:91px;padding:16px 0;border-bottom:1px solid var(--hair)}
+#items li:last-child{border-bottom:none}
+.number{font:italic 20px Georgia,serif;color:var(--sea);min-width:33px}
+.copy{flex:1;min-width:0;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.copy h2{font-size:18px;line-height:1.45;letter-spacing:-.22px;font-weight:600}
+.copy p{color:var(--muted);font-size:16px;margin-top:4px;line-height:1.55}
+.copy p.line{white-space:pre-wrap;font-size:18px;color:var(--ink);margin:0;max-width:72ch}
+.bookmark{padding:9px;color:var(--muted)}
+.bookmark .glyph{width:21px;height:21px;stroke-width:1.6}
+.bookmark[aria-pressed=true]{color:var(--sea);background:var(--foam)}
+.bookmark[aria-pressed=true] .glyph{fill:currentColor}
+.stop,.stop span{display:flex;align-items:center}
+.stop{gap:19px;color:var(--sea);margin:13px 0 27px}
+.stop::before,.stop::after{content:"";height:1px;background:var(--sea);opacity:.42;flex:1}
+.stop span{gap:6px;font:600 14px "Segoe UI","Microsoft YaHei",sans-serif}
+.stop .glyph{stroke-width:3}
+#prev,#next{min-width:132px;min-height:45px;font-size:16px}
+#next{flex-direction:row-reverse}
+.jump{gap:10px;color:var(--muted);font-size:15px}
+#jump{width:58px;font-weight:600;text-align:center;padding:7px 3px;color:var(--ink)}
+#go{background:var(--bg);border-color:var(--hair);color:var(--ink)}
+#notice:not(:empty),#storage:not(:empty){margin:16px auto 0;text-align:center;color:var(--deep);font-weight:600}
+dialog{margin:auto;width:min(600px,90vw);max-height:90vh;border-radius:18px;padding:30px;
+  color:var(--ink);background:var(--paper);box-shadow:0 12px 60px #051e3c38;border:1px solid var(--hair)}
+dialog::backdrop{background:#061c3666}
+dialog h2{font-size:25px;margin-bottom:14px}
+dialog p:not(:empty){margin:12px 0;color:var(--muted)}
+dialog label{display:block;margin:16px 0 8px}
+textarea,#query{width:100%}
+textarea{resize:vertical;min-height:120px}
+.actions{justify-content:flex-end;gap:12px;margin-top:20px;flex-wrap:wrap}
+#sample{margin-right:auto}
+#editError:not(:empty){color:var(--ring);font-weight:600}
+#matches,#savedList{display:grid;gap:6px;margin:16px 0;max-height:44vh;overflow:auto;padding:5px}
+#matches button,#savedList button{text-align:left;justify-content:start;white-space:pre-wrap;overflow-wrap:anywhere}
+#matches button:first-child{background:var(--foam);color:var(--deep)}
+@container (max-width:1130px){
+  .top,main{width:calc(100% - 52px)}main{grid-template-columns:245px minmax(0,1fr);gap:23px}
+  .paper{padding:27px}.tools{padding:17px}#items li{gap:10px}#prev,#next{min-width:110px}
+  .top{gap:6px}.jump{gap:6px}.heading{flex-wrap:wrap}
+}
+@container (max-width:940px){
+  .top,main{width:calc(100% - 32px)}
+  main{grid-template-columns:213px minmax(0,1fr);gap:16px}
+  .top{height:auto;min-height:72px;padding:10px 0;flex-wrap:wrap}.brand{font-size:19px}
+  kbd{display:none}.tools{padding:12px}.paper{padding:24px 18px}
+  .measure,.tabsTitle{flex-wrap:wrap}.pager{flex-wrap:wrap;gap:14px}
+  .jump{order:1;flex-basis:100%;justify-content:center}
+  #items li{align-items:start}.number{font-size:17px;min-width:23px;padding-top:5px}
+}
+@container (max-width:760px){
+  main{grid-template-columns:minmax(0,1fr)}.cover{display:none}
+  #index{grid-template-columns:repeat(auto-fit,minmax(112px,1fr))}.tab{flex-wrap:wrap}
+  .brand{width:100%}.sub{flex-wrap:wrap}
+}
+@media(prefers-color-scheme:dark){
+  :root{color-scheme:dark;--bg:#0a1e2d;--paper:#122d40;--ink:#eef8ff;--muted:#b4cdde;
+    --hair:#2e4b60;--line:#557289;--foam:#154847;--sea:#72decb;--deep:#aff8eb;--ring:#c4baff}
+  .primary{background:#006a63;border-color:#48b09c}button.primary:hover:not(:disabled){background:#00534f}
+}</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="29" fill="#102e49"/>
+<path fill="#43dbc0" d="M14 70Q39 67 63 91Q88 69 114 68L114 85Q88 85 64 105Q40 85 14 86Z"/>
+<path fill="white" d="M12 28Q49 35 64 63C79 39 90 28 105 30L118 36L104 38Q88 39 65 82Q39 55 21 54L33 51Z"/>
+</svg></span>LXPageCormorant</div>
+  <button id="find" class="quiet" data-icon="search"><span data-t="find"></span><kbd>Alt + /</kbd></button>
+  <button id="help" class="quiet" data-icon="help" data-t="help"></button>
+  <div class="langs"><button lang="en" id="en">English</button><button lang="zh-CN" id="zh">简体中文</button></div>
+</div></header>
+<main>
+<aside>
+  <div class="cover"><svg xmlns="http://www.w3.org/2000/svg" width="640" height="352" viewBox="0 0 640 352" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2=".3" y2="1"><stop stop-color="#91cedb"/><stop offset=".6" stop-color="#e1f6f4"/></linearGradient>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#80dad1"/><stop offset="1" stop-color="#196285"/></linearGradient>
+<path id="pine" d="M0 0l-4-2 2-3-7 1 5-7-3 1 5-9-3 2 4-8-2 1 4-11 4 11-2-1 5 9-4-3 6 10-4-2 6 8-8-2 3 4Z"/>
+<path id="bird" d="M0 1Q10-2 17 5Q21-4 36-5Q24-2 18 10Q11 3 0 1"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h640v352H0Z"/>
+<circle cx="424" cy="112" r="65" fill="#f8fffe"/>
+<g fill="#fff" opacity=".54">
+<path d="M198 79h137l-22 3H180ZM337 137h172l-47 3H322ZM29 45h160l-38 3H55ZM483 51h116l-31 3h-93Z"/>
+</g>
+<path fill="#98c9d9" d="M0 138l106-48 68 45 54-18 29 8 21-7 60 35 27-9 53 23 68-32 39-5 85-46 30 8v133H0Z"/>
+<path fill="#63afbe" d="M0 85l60 14 63 40 73 9 38 21 62-15 109 39 88-30 15 2 84-35 48-5v92H0Z"/>
+<path fill="#388599" d="M640 137l-75 13-47 26-51 5-45 18-61 10h279ZM0 100l104 41 20 20 72 6 72 25 68 14H0Z"/>
+<path fill="url(#water)" d="M0 204h640v148H0z"/>
+<path fill="#27667d" d="M640 170l-42 20-56 5-49 20-34 5h181Z"/>
+<g fill="#e4fff7" opacity=".82">
+<path d="M277 215h186l-31 3H290ZM344 228h134l-21 3H340ZM389 235h44l-6 3h-49ZM284 248l131-3-57 5ZM442 256l82-2-55 4ZM318 271l107-3-47 5ZM386 287h80l-16 3h-77ZM153 233h104v2H144ZM487 302l135-5-98 7ZM230 311l141-6-41 6ZM399 325l105-4-62 5ZM562 263l49-1-16 3h-39Z"/>
+</g>
+<path fill="#11546b" d="M0 131l74 26 62 31 40 4 36 21 73 7-67 8-218 3Z"/>
+<g fill="#103e55">
+<use href="#pine" transform="translate(138 206) scale(1.9)"/><use href="#pine" transform="translate(106 213) scale(2.9)"/><use href="#pine" transform="translate(72 213) scale(2.2)"/><use href="#pine" transform="translate(34 214) scale(3.7)"/>
+<path d="M0 176l56 17 42 14 58-8 19 8 12 19 25 7-51 10-65 26L0 265Z"/>
+</g>
+<g fill="#0b2841">
+<path d="M0 234l49 15 64 19 31 25 77-16 42 11 25 22 37 5 65 37H0ZM640 316l-24 3-28 13-26-1-50 21h128Z"/>
+<path d="M199 283l6-11 3-21-11-47-23-18 23 2q22 1 30-15c5-10-4-23 3-42 5-14 15-23 34-20l22 7-23 3q-12 1-13 16c-3 17 16 34 5 63q-7 20-28 33l-5 17-3 27 15 4-24 1 3-30-4 1-4 27z"/>
+<path d="M225 223q-16 22-52 39l23-45-9-13 2-10 26 11Z"/>
+<use href="#bird" transform="translate(360 84) rotate(8) scale(1.3)"/><use href="#bird" transform="translate(323 107) scale(.8)"/><use href="#bird" transform="translate(506 99) rotate(15) scale(.55)"/>
+</g>
+<path fill="#418397" d="M235 144q0-21 13-22-10 11-8 26l6 21ZM209 203l20-10-27 30ZM106 303l73 13-20-11 57-16-61 7Z"/>
+<circle cx="254" cy="116" r="2" fill="#bcffef"/>
+</svg></div>
+  <div class="tools">
+    <button id="paste" class="primary" data-icon="edit" data-t="paste"></button>
+    <div class="measure"><label for="size" data-t="size"></label><select id="size">
+      <option>1</option><option>3</option><option selected>5</option><option>10</option><option>15</option><option>20</option><option>50</option><option>100</option>
+    </select></div>
+    <div class="tabsTitle"><h2 data-t="index"></h2><span id="pageCount"></span></div>
+    <nav id="index"></nav>
+    <button id="marks" data-icon="mark"><span data-t="marks"></span><span id="count"></span></button>
+  </div>
+</aside>
+<section class="paper" aria-labelledby="title">
+  <div class="heading">
+    <div><h1 id="title"></h1><div class="meta"><span id="source"></span><span id="range" role="status"></span></div></div>
+    <button id="save" data-icon="save" data-t="save"></button>
+  </div>
+  <ol id="items"></ol>
+  <div class="stop"><span id="stop" data-icon="pause"></span></div>
+  <div class="pager">
+    <button id="prev" data-icon="prev" data-t="prev"></button>
+    <div class="jump"><label for="jump" data-t="page"></label><input id="jump" maxlength="5" inputmode="numeric"><span id="total"></span><button id="go" data-t="go"></button></div>
+    <button id="next" class="primary" data-icon="next" data-t="next"></button>
+  </div>
+  <div id="notice" role="status"></div>
+</section>
+</main>
+<div id="storage" role="status"></div>
+<dialog id="editor" aria-labelledby="editTitle">
+  <h2 id="editTitle" data-t="editTitle"></h2>
+  <p data-t="editHint"></p>
+  <label for="draft" data-t="draft"></label>
+  <textarea id="draft" rows="9" spellcheck="false" autofocus></textarea>
+  <div class="sub"><span id="draftCount"></span><span data-t="max"></span></div>
+  <p id="editError" role="alert"></p>
+  <div class="actions"><button id="sample" data-t="sample"></button><button id="cancel" data-t="cancel"></button><button id="load" class="primary" data-t="load"></button></div>
+</dialog>
+<dialog id="saved" aria-labelledby="savedTitle">
+  <h2 id="savedTitle" data-t="marks"></h2>
+  <p id="savedHint"></p>
+  <div id="savedList"></div>
+  <div class="actions"><button id="returnMarks" data-t="close"></button><button class="primary" id="saveMarks" data-icon="save" data-t="saveMarks"></button></div>
+</dialog>
+<dialog id="finder" aria-labelledby="findTitle">
+  <h2 id="findTitle" data-t="find"></h2>
+  <label for="query" data-t="searchHint"></label>
+  <input id="query" type="search" autofocus autocomplete="off">
+  <div id="matches"></div>
+  <button id="back" data-t="close"></button>
+</dialog>
+<dialog id="guide" aria-labelledby="helpTitle">
+  <h2 id="helpTitle" data-t="help"></h2>
+  <p data-t="how"></p><p data-t="how2"></p><p data-t="how3"></p>
+  <div class="actions"><button id="done" class="primary" data-t="close"></button></div>
+</dialog>
+<script>(() => {
+  'use strict';
+  function integer(raw, max) {
+    const n = Number(raw);
+    return /^\d+$/.test(String(raw)) && Number.isSafeInteger(n) && n >= 1 && n <= max ? n : null;
+  }
+
+  class Pages {
+    constructor(items, size) {
+      if (!items.length || !integer(size,100)) throw Error('invalid');
+      this.items = items.slice();
+      this.size = Number(size);
+      this.page = 1;
+    }
+    get total() { return Math.ceil(this.items.length / this.size); }
+    get start() { return (this.page - 1) * this.size; }
+    get end() { return Math.min(this.start + this.size, this.items.length); }
+    get visible() { return this.items.slice(this.start, this.end); }
+    go(raw) {
+      const next = integer(raw, this.total);
+      if (!next) return false;
+      this.page = next;
+      return true;
+    }
+    resize(raw) {
+      const size = integer(raw,100);
+      if (!size) return false;
+      const first = this.start;
+      this.size = size;
+      this.page = Math.floor(first / size) + 1;
+      return true;
+    }
+    adopt(nodes) {
+      const first = nodes.indexOf(this.items[this.start]);
+      if (first < 0) throw Error('changed');
+      this.items = nodes.slice();
+      this.page = Math.floor(first / this.size) + 1;
+    }
+  }
+
+  function additions(before, after) {
+    const known = new Set(before);
+    const extra = [];
+    let i = 0;
+    for (const x of after) {
+      if (!known.has(x)) extra.push(x);
+      else if (before[i++] !== x) return null;
+    }
+    return i === before.length ? extra : null;
+  }
+
+  function lines(text) {
+    if (text.length > 1000000) throw Error('limit');
+    const rows = text.split(/\r\n?|\n/).filter(row => row.trim());
+    if (!rows.length) throw Error('empty');
+    if (rows.length > 10000) throw Error('limit');
+    return rows;
+  }
+
+  const api = { Pages, additions, lines, integer, locale: value => value === 'zh-CN' ? value : 'en' };
+  if (typeof module !== 'undefined') module.exports = api;
+  else globalThis.LXPageCore = api;
+})();</script>
+<script>
+const messages={
+  "en": {
+    "find": "Find an action",
+    "help": "Help",
+    "paste": "Paste a list",
+    "size": "Items per page",
+    "index": "Page index",
+    "marks": "Bookmarks",
+    "save": "Save page",
+    "prev": "Previous",
+    "next": "Next",
+    "page": "Page",
+    "go": "Go",
+    "sample": "Use sample",
+    "sampleTag": "Sample list",
+    "yours": "Pasted text",
+    "title": "Coastal field notes",
+    "ownTitle": "My reading list",
+    "range": "Items {a}–{b} of {n}",
+    "pages": "{n} pages",
+    "one": "1 page",
+    "open": "Page {n}",
+    "stop": "End of page {n}",
+    "end": "End of the list",
+    "wrong": "Enter a page from 1 to {n}.",
+    "editTitle": "Read your own list",
+    "editHint": "Paste one item per line. Blank lines are skipped. Opening a different list clears current bookmarks. Save them first if needed.",
+    "draft": "List text",
+    "max": "Up to 10,000 items · 1 million characters",
+    "draftCount": "Items · {n}",
+    "load": "Open list",
+    "cancel": "Cancel",
+    "empty": "Add at least one nonblank line to open a list.",
+    "limit": "Split the list into smaller parts and try again.",
+    "busy": "Preparing pages…",
+    "close": "Close",
+    "saveMarks": "Save bookmarks",
+    "noMarks": "Use the bookmark beside any item to collect it here.",
+    "savedHint": "Select an item to return to its page. Save as plain text before leaving.",
+    "mark": "Bookmark item {n}",
+    "unmark": "Remove bookmark for item {n}",
+    "searchHint": "Search controls. Enter focuses the first match. Esc returns.",
+    "noResults": "No match. Try a shorter word.",
+    "how": "Paste a list to replace the sample. Change the page size or use the index to jump. Your current first item stays on the page when you resize.",
+    "how2": "Save page downloads the visible batch as text. Bookmarks can span pages. Text and bookmarks disappear on reload. Only your language choice is remembered locally.",
+    "how3": "Press Alt + / to find an action. To work on a website, load the separate extension and select a regular list. This file only reads pasted text and the sample.",
+    "memory": "Language storage unavailable. You can still switch for this session.",
+    "saved": "Text download requested. Check your browser’s downloads."
+  },
+  "zh-CN": {
+    "find": "查找操作",
+    "help": "帮助",
+    "paste": "粘贴列表",
+    "size": "每页条数",
+    "index": "页码索引",
+    "marks": "书签",
+    "save": "保存本页",
+    "prev": "上一页",
+    "next": "下一页",
+    "page": "第几页",
+    "go": "跳转",
+    "sample": "使用示例",
+    "sampleTag": "示例列表",
+    "yours": "粘贴的文本",
+    "title": "海岸观察笔记",
+    "ownTitle": "我的阅读列表",
+    "range": "第 {a}–{b} 条，共 {n} 条",
+    "pages": "共 {n} 页",
+    "one": "共 1 页",
+    "open": "第 {n} 页",
+    "stop": "第 {n} 页到此结束",
+    "end": "已到列表末尾",
+    "wrong": "请输入 1 到 {n} 之间的页码。",
+    "editTitle": "阅读自己的列表",
+    "editHint": "每行一条，空行会跳过。打开其他列表会清除当前书签，如需保留请先保存。",
+    "draft": "列表文本",
+    "max": "上限为 10,000 条、100 万字符",
+    "draftCount": "共 {n} 条",
+    "load": "打开列表",
+    "cancel": "取消",
+    "empty": "请至少粘贴一行非空内容。",
+    "limit": "列表过长，请分批粘贴。",
+    "busy": "正在分页…",
+    "close": "关闭",
+    "saveMarks": "保存书签",
+    "noMarks": "点击条目旁的书签图标，即可收集到这里。",
+    "savedHint": "点选条目可回到对应页面。离开前可将书签保存为纯文本。",
+    "mark": "收藏第 {n} 条",
+    "unmark": "移除第 {n} 条的书签",
+    "searchHint": "输入操作名称，按回车聚焦第一项，按 Esc 返回。",
+    "noResults": "没有匹配的操作，请缩短搜索词。",
+    "how": "粘贴列表即可替换示例。调整每页条数或从索引跳页，原来的首条内容在调整后仍会留在当前页。",
+    "how2": "“保存本页”将当前页下载为纯文本。书签可跨页收集并单独保存。刷新后列表和书签都会消失，本机只记住你选择的语言。",
+    "how3": "按 Alt + / 查找操作。要直接在网站上分页，请加载单独提供的扩展并选择普通列表。此文件仅用于阅读粘贴的文本和内置示例。",
+    "memory": "无法保存语言偏好，本次仍可切换。",
+    "saved": "已请求下载文本，请查看浏览器的下载记录。"
+  }
+};
+const sampleNotes=[
+  [
+    "First light over the inlet",
+    "A strip of clear water opens between the tidal flats and the reeds.",
+    "湾口晨光",
+    "潮滩与芦苇之间，露出一道清亮的水面。"
+  ],
+  [
+    "The cormorant’s perch",
+    "A lone bird spreads its wings on the same dark rock each morning.",
+    "鸬鹚的栖石",
+    "每天清晨，一只鸬鹚都会在同一块深色礁石上展开双翅。"
+  ],
+  [
+    "A path through the dunes",
+    "Small tracks cross the boardwalk and disappear into beach grass.",
+    "穿过沙丘的小径",
+    "一串细小的足迹穿过木栈道，消失在沙草丛中。"
+  ],
+  [
+    "Low tide at North Point",
+    "Three shallow pools reflect the clouds in separate pieces.",
+    "北岬退潮时",
+    "三处浅水洼各自映着一片云。"
+  ],
+  [
+    "The bell beyond the fog",
+    "Two soft notes drift in from a buoy just beyond the breakwater.",
+    "雾中的铃声",
+    "防波堤外传来两声轻响，是浮标上的铃铛。"
+  ],
+  [
+    "A line of fishing boats",
+    "Their masts lean together as a swell passes through the harbor.",
+    "一排渔船",
+    "长涌穿过港湾，桅杆一起向一侧倾斜。"
+  ],
+  [
+    "On the sheltered side",
+    "The water here is still enough to mirror the underside of the pier.",
+    "背风的一侧",
+    "这里水面平静，连码头底下的横梁也清晰可见。"
+  ],
+  [
+    "Salt on the windows",
+    "The empty lookout has a thin white rim around every pane.",
+    "窗上的盐霜",
+    "空荡的瞭望室里，每扇玻璃的边缘都有一圈薄薄的白色盐霜。"
+  ],
+  [
+    "A turn in the trail",
+    "Past the last pine, the whole length of the island comes into view.",
+    "山径转弯处",
+    "走过最后一棵松树，整座小岛尽收眼底。"
+  ],
+  [
+    "Ripples in the sand",
+    "Narrow ridges curve around a single stone at the edge of the bay.",
+    "沙上的波纹",
+    "海湾边缘，一道道细窄的沙脊绕过一枚石子。"
+  ],
+  [
+    "Afternoon crossing",
+    "The little ferry leaves two clean lines across the channel.",
+    "午后的渡船",
+    "小渡船驶过水道，身后留下两道清晰的水痕。"
+  ],
+  [
+    "A sheltered pool",
+    "Under a ledge, the water still holds the cool light of morning.",
+    "隐蔽的潮池",
+    "石壁下的池水仍带着清晨的冷色。"
+  ],
+  [
+    "The old signal post",
+    "Three worn steps lead to a square of weathered timber.",
+    "老信号塔",
+    "三级磨损的台阶通向一方风化的木板平台。"
+  ],
+  [
+    "A pulse of wind",
+    "Each blade of grass bends a moment before the next one.",
+    "阵风",
+    "一株株草先后弯下腰，像波浪一样。"
+  ],
+  [
+    "A quiet landing",
+    "The only sound is a rope brushing against a wooden rail.",
+    "安静的栈桥",
+    "耳边只有缆绳轻轻擦过木栏的声音。"
+  ],
+  [
+    "Across the flats",
+    "A thin stream cuts a winding path through the exposed mud.",
+    "穿过潮滩",
+    "一股细流在裸露的泥滩上蜿蜒流过。"
+  ],
+  [
+    "The outer reef",
+    "White water marks the edge of a shelf below the surface.",
+    "外礁",
+    "白色浪花勾勒出水下岩台的边缘。"
+  ],
+  [
+    "Footprints at the creek",
+    "The tide has filled the deeper prints with small pools of water.",
+    "溪边足迹",
+    "潮水漫过，较深的脚印里留下一汪汪水。"
+  ],
+  [
+    "A gap in the clouds",
+    "One narrow beam moves slowly from the hill to the sea.",
+    "云隙",
+    "一束光从山坡缓缓移到海上。"
+  ],
+  [
+    "Evening on the quay",
+    "The last boat pulls in as the lamps along the rail come on.",
+    "码头傍晚",
+    "栏杆上的灯刚亮，最后一条小船也靠岸了。"
+  ],
+  [
+    "The returning tide",
+    "A channel barely visible at noon now divides the beach in two.",
+    "涨潮",
+    "中午还若隐若现的水道，此时把沙滩一分为二。"
+  ],
+  [
+    "Under the footbridge",
+    "The rising water reaches a faded stripe on the lowest post.",
+    "步桥下",
+    "上涨的海水触到了最低桥柱上一道褪色的印记。"
+  ],
+  [
+    "Last flight over the bay",
+    "A small flock passes low over the water and turns north.",
+    "飞过海湾",
+    "一小群鸟贴着水面掠过，转向北方。"
+  ],
+  [
+    "A light on the headland",
+    "The lamp vanishes behind the pines with every bend in the road.",
+    "岬角的灯",
+    "山路每转一次弯，灯光就隐入松林。"
+  ],
+  [
+    "Back at the inlet",
+    "Only the sound of moving water remains beyond the reeds.",
+    "回到湾口",
+    "芦苇丛那边，只剩下流水声。"
+  ]
+];
+(() => {
+  'use strict';
+  const {Pages,locale,lines}=LXPageCore;
+  const $=id=>document.getElementById(id);
+  const icons={
+    search:'M16 16l5 5 M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
+    edit:'M13 4H5a2 2 0 0 0-2 2v14h14a2 2 0 0 0 2-2v-7 M16 5l3 3 M21 6l-3-3L9 12l-1 4 4-1Z',
+    help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3 M12 17h.01',
+    mark:'M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-5Z',
+    next:'M4 12h16 M14 5l7 7-7 7',prev:'M4 12h16 M10 5l-7 7 7 7',
+    save:'M12 3v12 M6 9l6 6 6-6 M3 15v5h18v-5',pause:'M9 5v14 M15 5v14',
+    book:'M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14'
+  };
+  function glyph(name){
+    const ns='http://www.w3.org/2000/svg';
+    const svg=document.createElementNS(ns,'svg'),path=document.createElementNS(ns,'path');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+    svg.classList.add('glyph');
+    path.setAttribute('d',icons[name]);svg.append(path);return svg;
+  }
+  function node(tag,cls,text){
+    const e=document.createElement(tag);
+    if(cls)e.className=cls;
+    if(text!==undefined)e.textContent=text;
+    return e;
+  }
+  let lang='en',sessionOnly=false;
+  try{lang=locale(localStorage.getItem('lxpc.lang'));}catch{sessionOnly=true;}
+  let sample=true, pages=new Pages(sampleNotes,5),notice='',busy=false;
+  const marks=new Set();
+  const t=(key,params={})=>messages[lang][key].replace(/\{(\w+)\}/g,(_,k)=>params[k]);
+  const data=i=>sample ? pages.items[i].slice(lang==='en'?0:2,lang==='en'?2:4) : [pages.items[i]];
+  const fullLine=i=>data(i).join(' — ');
+  const formatted=i=>String(i).padStart(2,'0');
+  function markLabel(button,i){
+    const selected=marks.has(i);
+    button.setAttribute('aria-pressed',selected);
+    button.title=t(selected?'unmark':'mark',{n:i+1});
+    button.setAttribute('aria-label',button.title);
+    $('count').textContent=marks.size;
+  }
+  function drawIndex(){
+    const index=$('index');
+    index.replaceChildren();index.setAttribute('aria-label',t('index'));
+    $('pageCount').textContent=t(pages.total===1?'one':'pages',{n:pages.total});
+    const first=Math.max(1,Math.min(pages.total-4,pages.page-2));
+    for(let i=first;i<=Math.min(pages.total,first+4);i++){
+      const tab=node('button','tab');
+      tab.append(node('span','',t('open',{n:formatted(i)})),
+        node('span','numbers',((i-1)*pages.size+1)+'–'+Math.min(i*pages.size,pages.items.length)));
+      if(i===pages.page){tab.setAttribute('aria-current','page');tab.append(glyph('book'));}
+      tab.onclick=()=>{navigate(i);$('index').querySelector('[aria-current]').focus({preventScroll:true});};
+      index.append(tab);
+    }
+  }
+  function render(){
+    $('title').textContent=t(sample?'title':'ownTitle');
+    $('source').textContent=t(sample?'sampleTag':'yours');
+    $('range').textContent=t('range',{a:pages.start+1,b:pages.end,n:pages.items.length});
+    $('jump').value=pages.page;$('size').value=pages.size;
+    $('total').textContent='/ '+pages.total;
+    $('prev').disabled=pages.page===1;
+    $('next').disabled=pages.page===pages.total;
+    $('stop').replaceChildren(glyph('pause'),t($('next').disabled?'end':'stop',{n:pages.page}));
+    $('notice').textContent=notice?t(notice,{n:pages.total}):'';
+    drawIndex();
+    const list=$('items');list.start=pages.start+1;list.replaceChildren();
+    for(let i=pages.start;i<pages.end;i++){
+      const entry=node('li'),copy=node('div','copy'),button=node('button','bookmark');
+      const [title,note]=data(i);
+      if(sample)copy.append(node('h2','',title),node('p','',note));
+      else copy.append(node('p','line',title));
+      const number=node('span','number',formatted(i+1));
+      number.setAttribute('aria-hidden','true');
+      button.append(glyph('mark'));
+      markLabel(button,i);
+      button.onclick=()=>{if(marks.has(i))marks.delete(i);else marks.add(i);markLabel(button,i);};
+      entry.append(number,copy,button);list.append(entry);
+    }
+  }
+  function localize(){
+    document.documentElement.lang=lang;
+    document.title='LXPageCormorant · '+t(sample?'title':'ownTitle');
+    for(const el of document.querySelectorAll('[data-t]'))el.textContent=t(el.dataset.t);
+    for(const el of document.querySelectorAll('[data-icon]')){
+      el.querySelector('.glyph')?.remove();el.prepend(glyph(el.dataset.icon));
+    }
+    $('en').setAttribute('aria-pressed',lang==='en');
+    $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+    $('storage').textContent=sessionOnly?t('memory'):'';
+    render();
+  }
+  function switchLanguage(value,write=true){
+    const jump=$('jump').value;
+    lang=locale(value);
+    if(write)try{localStorage.setItem('lxpc.lang',lang);}catch{sessionOnly=true;}
+    localize();$('jump').value=jump;
+    if($('editor').open)draftCount();
+    if($('saved').open)showMarks();
+    if($('finder').open)search();
+  }
+  $('en').onclick=()=>switchLanguage('en');
+  $('zh').onclick=()=>switchLanguage('zh-CN');
+  window.addEventListener('storage',e=>{if(e.key==='lxpc.lang')switchLanguage(e.newValue,false);});
+  function navigate(value){
+    if(!pages.go(value)){
+      notice='wrong';$('notice').textContent=t('wrong',{n:pages.total});$('jump').select();return;
+    }
+    notice='';render();window.scrollTo(0,0);
+  }
+  $('prev').onclick=()=>navigate(pages.page-1);
+  $('next').onclick=()=>navigate(pages.page+1);
+  $('go').onclick=()=>navigate($('jump').value);
+  $('jump').onkeydown=e=>{if(e.key==='Enter')navigate(e.target.value);};
+  $('size').onchange=e=>{pages.resize(e.target.value);navigate(pages.page);};
+  function draftCount(){
+    const value=$('draft').value;
+    let count=0;
+    try{count=lines(value).length;}catch(error){if(error.message==='limit')count=null;}
+    $('draftCount').textContent=t('draftCount',{n:count??'—'});
+    $('editError').textContent=count===null?t('limit'):'';
+  }
+  $('draft').oninput=draftCount;
+  $('paste').onclick=()=>{draftCount();$('editor').showModal();};
+  $('cancel').onclick=()=>$('editor').close();
+  function replaceList(rows,useSample){
+    if(useSample!==sample || (!sample && (rows.length!==pages.items.length ||
+      rows.some((line,i)=>line!==pages.items[i])))){
+      marks.clear();sample=useSample;
+      pages=new Pages(rows,pages.size);
+    }
+    $('editor').close();notice='';localize();window.scrollTo(0,0);
+  }
+  $('sample').onclick=()=>replaceList(sampleNotes,true);
+  $('load').onclick=async()=>{
+    if(busy)return;
+    busy=true;
+    $('load').disabled=true;$('editor').setAttribute('aria-busy','true');
+    $('load').textContent=t('busy');
+    try{
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      if(!$('editor').open)return;
+      replaceList(lines($('draft').value),false);
+    }catch(error){
+      $('editError').textContent=t(error.message==='empty'?'empty':'limit');$('draft').focus();
+    }finally{
+      $('load').disabled=false;$('load').textContent=t('load');$('editor').removeAttribute('aria-busy');busy=false;
+    }
+  };
+  function save(rows,name){
+    const url=URL.createObjectURL(new Blob([rows.join('\n')+'\n'],{type:'text/plain;charset=utf-8'}));
+    const link=node('a');link.download=name+'.txt';link.href=url;
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+    notice='saved';$('notice').textContent=t(notice);
+  }
+  $('save').onclick=()=>save(pages.visible.map((_,i)=>fullLine(i+pages.start)),(lang==='en'?'Page-':'第')+pages.page+(lang==='en'?'':'页'));
+  const ordered=()=>[...marks].sort((a,b)=>a-b);
+  function showMarks(){
+    $('savedHint').textContent=t(marks.size?'savedHint':'noMarks');
+    $('saveMarks').disabled=!marks.size;
+    $('savedList').replaceChildren();
+    for(const i of ordered()){
+      const jump=node('button','',formatted(i+1)+'   '+fullLine(i));
+      jump.onclick=()=>{
+        $('saved').close();navigate(Math.floor(i/pages.size)+1);
+        $('items').children[i-pages.start].querySelector('button').focus();
+      };
+      $('savedList').append(jump);
+    }
+  }
+  $('marks').onclick=()=>{showMarks();$('saved').showModal();};
+  $('returnMarks').onclick=()=>$('saved').close();
+  $('saveMarks').onclick=()=>save(ordered().map(fullLine),lang==='en'?'Bookmarks':'书签');
+  $('help').onclick=()=>$('guide').showModal();
+  $('done').onclick=()=>$('guide').close();
+  function search(){
+    const value=$('query').value.toLowerCase().trim();
+    $('matches').replaceChildren();
+    for(const [id,key] of [['paste','paste'],['next','next'],['prev','prev'],['size','size'],['jump','page'],['save','save'],['marks','marks'],['help','help'],['en'],['zh']]){
+      if($(id).disabled)continue;
+      const name=key?t(key):$(id).textContent;
+      if(!name.toLowerCase().includes(value))continue;
+      const button=node('button','',name);
+      button.onclick=()=>{$('finder').close();$(id).focus();};
+      $('matches').append(button);
+    }
+    if(!$('matches').childElementCount)$('matches').textContent=t('noResults');
+  }
+  $('find').onclick=()=>{$('query').value='';search();$('finder').showModal();};
+  $('back').onclick=()=>$('finder').close();
+  $('query').oninput=search;
+  $('query').onkeydown=e=>{
+    if(e.key==='Enter'){e.preventDefault();$('matches').querySelector('button')?.click();}
+    if(e.key==='Escape'){e.preventDefault();$('finder').close();}
+  };
+  window.addEventListener('keydown',e=>{
+    if(e.altKey && (e.code==='Slash'||e.key==='/') && !document.querySelector('dialog[open]')){
+      e.preventDefault();$('find').click();
+    }
+  });
+  localize();
+})();
+</script>
+</body>
+</html>

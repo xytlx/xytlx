@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXSampleBunting</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CiAgPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyOSIgZmlsbD0iIzMxNWFlYSIvPgogIDxwYXRoIGQ9Ik0wIDk2IDEyOCAzMnY2N2MwIDE2LTEzIDI5LTI5IDI5SDI5QzEzIDEyOCAwIDExNSAwIDk5WiIgZmlsbD0iIzY3NDdkZSIvPgogIDxwYXRoIGQ9Ik0yMCAzNGg2NFYyMGwyNSAyMi0yNSAyMlY1MEgyMFoiIGZpbGw9IndoaXRlIi8+CiAgPHBhdGggZD0iTTEwOCA3OEg0NFY2NEwxOSA4NmwyNSAyMlY5NGg2NFoiIGZpbGw9IiNhN2Y2ZmYiLz4KPC9zdmc+">
+<style>:root{
+  --bg:#f1f5fc;--paper:#fff;--ink:#101e39;--muted:#4e607d;--line:#d8e1ef;--field:#a9b8cf;
+  --blue:#244fc9;--action:#244fe0;--wash:#edf3ff;--hover:#e2ecff;--violet:#6540b6;--tint:#f2eeff;
+  --green:#006c52;--mint:#def7ed;--map:#f6f9ff;--dots:#c5d5ee;--radius:15px;
+  font:15px/1.5 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);
+}
+:root[data-theme=dark]{
+  color-scheme:dark;--bg:#0b1224;--paper:#121e35;--ink:#f0f6ff;--muted:#b6c8e9;--line:#32435f;--field:#627698;
+  --blue:#a2c5ff;--wash:#1c3258;--hover:#253e6c;--violet:#d1baff;--tint:#352b55;--green:#75e2c2;
+  --mint:#113d39;--map:#111a30;--dots:#283d60;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,pre,fieldset{margin:0}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:8px}
+button,select{cursor:pointer}
+button,.line,.head,.bar,.langs,.brand,h2,.tag,.intro,.foot,.foot>span,.rowHead,#tabs,#metrics,#state{
+  display:flex;align-items:center;gap:9px
+}
+button{justify-content:center;border:1px solid var(--line);background:var(--paper);min-height:40px;
+  padding:6px 14px;font-size:14px;font-weight:600;line-height:1.25}
+button:hover:enabled{background:var(--hover);color:var(--blue)}
+button:disabled{cursor:default;opacity:.56}
+button.link{border:0;background:none;color:var(--blue);padding:4px 7px;min-height:34px;gap:6px}
+button.primary{border:0;background:var(--action);color:white}
+button.primary:hover:enabled{color:white;background:#183ebf}
+button:active:enabled{transform:translateY(1px)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+svg.ico{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.wrap{width:min(1300px,92%);margin:auto}
+header{background:#101d39;color:#fff}
+.bar{min-height:72px;gap:10px;flex-wrap:wrap;padding:10px 0}
+.brand{font-size:20px;font-weight:680;letter-spacing:-.6px;gap:12px}
+.brand svg,.brand>span{width:37px;height:37px;display:block}
+.version{font-size:13px;color:#c2d2f5;padding-left:18px;border-left:1px solid #435372;margin-left:8px}
+.bar button{background:transparent;border-color:transparent;color:#e4edff;padding:6px 10px}
+.bar button:hover:enabled,.bar button[aria-pressed=true]{color:white;background:#344972}
+.bar :focus-visible{outline-color:#89dcff}
+#find{margin-left:auto;border:1px solid #47597b;background:#1e2e4e;font-weight:450;gap:10px}
+kbd{padding:2px 6px;border-radius:4px;border:1px solid #596989;color:#d2defa;font:12px "Segoe UI",sans-serif}
+.langs{background:#1f2d4b;gap:2px;padding:3px;border-radius:9px}
+.langs button{min-height:34px;border-radius:6px;font-size:13px}
+#theme{width:40px}
+h1{font-size:clamp(25px,2.3vw,34px);letter-spacing:-.035em;font-weight:690;line-height:1.2}
+h2{font-size:18px;font-weight:660;letter-spacing:-.02em}
+h2 .ico{color:var(--blue);width:21px;height:21px}
+h3{font-size:17px}
+p{color:var(--muted)}
+.intro{justify-content:space-between;padding:27px 0 23px;flex-wrap:wrap}
+.line{flex-wrap:wrap;gap:14px}
+.intro p{margin-top:7px}
+.tag,#state{font-size:13px;font-weight:600;gap:6px;background:var(--wash);color:var(--blue);border-radius:20px;padding:5px 11px}
+.tag{background:var(--mint);color:var(--green)}
+.tag .ico,#state .ico{width:15px;height:15px}
+#save{min-height:42px;padding-inline:18px;border-color:var(--field)}
+.layout{display:grid;grid-template-columns:minmax(390px,39fr) minmax(0,61fr);gap:20px;align-items:stretch}
+.panel{border:1px solid var(--line);background:var(--paper);border-radius:var(--radius);min-width:0}
+.head{min-height:63px;padding:12px 22px;border-bottom:1px solid var(--line);justify-content:space-between;flex-wrap:wrap}
+.editor,.inspector{display:flex;flex-direction:column}
+#source{margin-left:auto;color:var(--muted);font-size:13px}
+fieldset{border:0;min-width:0;padding:17px 22px 0;display:grid;gap:14px}
+label{display:grid;gap:6px;min-width:0}
+label>span,.rowHead label{font-size:14px;font-weight:610}
+input,select,textarea{display:block;width:100%;background:var(--paper);font-size:15px;border:1px solid var(--field);padding:8px 11px;min-height:40px;line-height:1.4}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+textarea{min-height:76px;resize:vertical;border:none;border-radius:0 0 9px 9px;padding:11px 13px}
+textarea:focus-visible{outline-offset:-3px}
+.row{border:1px solid var(--field);border-radius:10px}
+.row+.row{margin-top:12px}
+.rowHead{background:var(--map);border-bottom:1px solid var(--line);padding:4px 11px;border-radius:10px 10px 0 0;gap:10px}
+.rowHead select{width:auto;min-height:30px;padding:2px 6px;border-color:transparent;background:var(--wash);color:var(--blue);font-size:13px;font-weight:650}
+.rowHead label{margin-right:auto}
+.rowHead small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rowHead .remove{min-height:30px}
+#add{justify-self:start;margin:-12px 0 -8px -7px}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.action{margin-top:auto;padding:20px 22px}
+.action button{min-height:45px;width:100%;font-size:15px}
+#cancel{color:var(--violet);background:var(--tint)}
+#state[data-status=matched]{color:var(--green);background:var(--mint)}
+#state:not([data-status=matched],[data-status=ready],[data-status=running]){color:var(--violet);background:var(--tint)}
+#stage{background:radial-gradient(var(--dots) .9px,transparent 1px) center/17px 17px,var(--map);
+  display:grid;place-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.route{display:block;width:100%;max-height:230px;overflow:visible}
+.out{color:#2856e2}.back{color:#7543cd}
+[data-theme=dark] .out{color:#679bff}[data-theme=dark] .back{color:#ae88ff}
+[data-theme=dark] .wire{fill:var(--ink)}
+.routeName{font-size:16px;font-weight:650}
+.wire{font:600 15px Consolas,monospace}
+#stage[data-step="1"] .out>path:first-of-type,#stage[data-step="2"] .back>path:first-of-type{
+  stroke-dasharray:10 6;animation:travel .55s linear infinite
+}
+#stage[data-step="2"] .back>path:first-of-type{animation-direction:reverse}
+@keyframes travel{to{stroke-dashoffset:-32}}
+#tabs{padding:0 22px;border-bottom:1px solid var(--line);gap:21px;flex-wrap:wrap}
+#tabs button:not(.link){background:none;min-height:48px;border:0;border-radius:0;color:var(--muted);padding:0 2px;border-bottom:3px solid transparent}
+#tabs button[aria-pressed=true]:not(.link){color:var(--blue);border-color:var(--blue)}
+#copy{margin-left:auto}
+#detail{padding:18px 23px;min-height:146px;max-height:255px;overflow:auto;overflow-wrap:anywhere}
+#detail:focus-visible{outline-offset:-4px}
+#note{margin-top:5px}
+#answer{white-space:pre-wrap;margin-top:5px}
+#metrics{gap:0;margin-top:18px;flex-wrap:wrap}
+#metrics>div{min-width:0;flex:1;display:grid;gap:3px;font-variant-numeric:tabular-nums}
+#metrics>div+div{border-left:1px solid var(--line);padding-left:20px}
+#metrics span{font-size:13px;color:var(--muted)}
+#metrics b{font-weight:620}
+pre,code{font:14px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.timeline{margin-top:20px;padding:0 22px 16px}
+.timeline .head{border:0;min-height:53px;padding:8px 0}
+#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+#steps button{min-width:0;justify-content:flex-start;gap:10px;text-align:left;background:none;border-color:transparent;padding:4px 1px;opacity:1}
+#steps button:enabled:hover,#steps button[aria-pressed=true]{background:var(--wash)}
+#steps button:not(:last-child)::after{content:"";flex:1;border-top:1px dashed var(--field);margin-left:6px}
+#steps button span:first-child{height:31px;width:31px;display:grid;place-items:center;flex:none;
+ border:1px solid var(--field);border-radius:50%;font-size:13px;background:var(--map)}
+#steps button:disabled{color:var(--muted)}
+#steps button.complete span:first-child{background:var(--mint);border-color:transparent;color:var(--green)}
+#steps button.active span:first-child{background:var(--action);color:white}
+#steps button.warn span:first-child{color:var(--violet);background:var(--tint)}
+.foot{padding:14px 1px 24px;color:var(--muted);font-size:13px;justify-content:space-between;flex-wrap:wrap}
+.foot .ico{width:15px;height:15px}
+dialog{color:var(--ink);width:min(520px,90vw);padding:26px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+dialog::backdrop{background:#050e24a6}
+dialog p,dialog code{display:block;margin:16px 0}
+dialog code{background:var(--wash);padding:10px;border-radius:6px}
+#choices{display:grid;gap:5px;max-height:47vh;overflow:auto;margin:14px 0}
+#choices button{justify-content:flex-start}
+#choices button:first-child{background:var(--wash);color:var(--blue)}
+@media(max-width:1120px){.wrap{width:95%}.version{display:none}.layout{gap:14px}#tabs{gap:12px;padding:0 14px}.head{padding-inline:16px}#metrics>div+div{padding-left:10px}}
+@media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}.wrap{max-width:760px}.inspector{min-height:0}#find kbd{display:none}#steps{grid-template-columns:repeat(2,1fr)}.intro{padding:18px 0}.bar{gap:4px}}
+@media(max-width:680px){.bar,.head,#tabs,#metrics{flex-wrap:wrap}.numbers,#steps{grid-template-columns:1fr}#find{margin-left:0}.head{gap:4px}#metrics{display:grid;grid-template-columns:1fr 1fr}#metrics>div+div{border:0;padding-left:0}.rowHead{flex-wrap:wrap}#source{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#stage[data-route=cancel] .back>path,#stage[data-route=cancel] .back>circle{transform:translateX(740px) scaleX(-1);color:var(--blue)}
+#stage[data-route=cancel] #returnLabel{fill:var(--blue)}
+#stage[data-route=none] :is(.out,.back)>:is(path,circle),#stage[data-route=none] #method{display:none}
+#stage[data-route=none] #returnLabel{transform:translateY(-39px)}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="29" fill="#315aea"/>
+  <path d="M0 96 128 32v67c0 16-13 29-29 29H29C13 128 0 115 0 99Z" fill="#6747de"/>
+  <path d="M20 34h64V20l25 22-25 22V50H20Z" fill="white"/>
+  <path d="M108 78H44V64L19 86l25 22V94h64Z" fill="#a7f6ff"/>
+</svg></span>LXSampleBunting</div>
+  <span class="version">MCP 2025-11-25</span>
+  <button id="find" data-icon="search"><span data-i="find"></span><kbd>Alt + /</kbd></button>
+  <button id="help" data-icon="help"><span data-i="help"></span></button>
+  <button id="theme" data-icon="moon"></button>
+  <div class="langs"><button lang="en" id="en">English</button><button lang="zh-CN" id="zh">简体中文</button></div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><div class="line"><h1 data-i="title"></h1><span class="tag" data-icon="offline"><span data-i="offline"></span></span></div>
+    <p data-i="lead"></p></div>
+    <button id="save" data-icon="download" disabled><span data-i="save"></span></button>
+  </div>
+  <div class="layout">
+    <section class="editor panel">
+      <div class="head"><h2 data-icon="pen"><span data-i="editor"></span></h2>
+        <span id="source"></span><button id="reset" class="link" data-icon="reset"><span data-i="reset"></span></button>
+      </div>
+      <fieldset id="fields">
+        <div id="rows"></div>
+        <button id="add" class="link" data-icon="plus"><span data-i="add"></span></button>
+        <div class="numbers">
+          <label><span data-i="tokens"></span><input id="tokens" type="number" min="1" max="4096" value="256"></label>
+          <label><span data-i="timeoutMs"></span><input id="timeout" type="number" min="100" max="30000" value="5000"></label>
+        </div>
+        <label><span data-i="scenario"></span>
+          <select id="scenario">
+            <option value="matched" data-i="ok"></option><option value="refused" data-i="deny"></option>
+            <option value="timeout" data-i="slow"></option><option value="mismatch" data-i="wrong"></option>
+            <option value="unsupported" data-i="missing"></option><option value="cancelled" data-i="abort"></option>
+          </select>
+        </label>
+        <label id="replyField"><span data-i="reply"></span><input type="text" id="reply" maxlength="4096"></label>
+      </fieldset>
+      <div class="action"><button id="run" class="primary" data-icon="play"><span data-i="run"></span></button>
+        <button id="cancel" hidden data-icon="stop"><span data-i="cancel"></span></button></div>
+    </section>
+    <section class="inspector panel">
+      <div class="head"><h2 data-icon="route"><span data-i="inspector"></span></h2>
+        <span id="state" role="status"></span></div>
+      <div id="stage"><svg class="route" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 222" fill="none">
+<defs>
+  <linearGradient id="fold" x2=".76" y2="1">
+    <stop stop-color="white" stop-opacity=".46"/><stop offset="1" stop-color="white" stop-opacity=".03"/>
+  </linearGradient>
+  <linearGradient id="shade" x1="0" y1="0" x2="1" y2=".85">
+    <stop stop-color="#111653" stop-opacity=".46"/><stop offset="1" stop-color="#111653" stop-opacity=".02"/>
+  </linearGradient>
+  <g id="letter">
+    <ellipse cx="80" cy="142" rx="80" ry="8" fill="currentColor" opacity=".13"/>
+    <path d="M6 59 73 12Q80 7 87 12L154 59V132Q154 139 147 139H13Q6 139 6 132Z" fill="currentColor"/>
+    <path d="M6 59 73 12Q80 7 87 12L154 59V132H6Z" fill="url(#shade)"/>
+    <g transform="rotate(-7 80 70)">
+      <rect x="30" y="19" width="101" height="99" rx="6" fill="#c8d6ff"/>
+      <rect x="28" y="15" width="101" height="100" rx="6" fill="white" stroke="#dae2fd"/>
+      <rect x="41" y="29" width="17" height="6" rx="3" fill="currentColor"/>
+      <path d="M42 50H113M42 62H96M42 74H106" stroke="#d6dff9" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <path d="M6 59 80 103 154 59V132Q154 139 147 139H13Q6 139 6 132Z" fill="currentColor"/>
+    <path d="M6 59 80 103 154 59V132Q154 139 147 139H13Q6 139 6 132Z" fill="url(#fold)"/>
+    <path d="M7 134 74 88Q80 84 86 88L153 134Q152 139 146 139H14Q8 139 7 134Z" fill="currentColor"/>
+    <path d="M7 134 74 88Q80 84 86 88L153 134" stroke="white" stroke-opacity=".45"/>
+    <path d="M7 134 74 88Q80 84 86 88L153 134Q152 139 146 139H14Q8 139 7 134Z" fill="url(#fold)" opacity=".4"/>
+    <path d="M124 125h6m6 0h6" stroke="white" stroke-width="3" opacity=".65"/>
+  </g>
+</defs>
+<g stroke="currentColor" opacity=".16" stroke-linecap="round">
+  <path d="M36 42h10m-5-5v10M694 166h10m-5-5v10M42 162h10m-5-5v10M681 40h10m-5-5v10"/>
+  <circle cx="133" cy="106" r="92" stroke-dasharray="3 6"/>
+  <circle cx="607" cy="106" r="92" stroke-dasharray="3 6"/>
+</g>
+<g class="out">
+  <use href="#letter" x="53" y="21"/>
+  <path d="M229 86H508" stroke="currentColor" stroke-width="2"/>
+  <circle cx="229" cy="86" r="4" fill="currentColor"/>
+  <path d="m512 86-12-6v12Z" fill="currentColor"/>
+  <text id="method" x="370" y="73" text-anchor="middle" fill="currentColor" class="wire">sampling/createMessage</text>
+</g>
+<g class="back">
+  <use href="#letter" transform="translate(687 21) scale(-1 1)"/>
+  <path d="M511 123H232" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+  <circle cx="511" cy="123" r="4" fill="currentColor"/>
+  <path d="m228 123 12-6v12Z" fill="currentColor"/>
+  <text id="returnLabel" x="370" y="148" text-anchor="middle" class="wire" fill="currentColor"></text>
+</g>
+<g fill="currentColor" class="routeName" text-anchor="middle">
+  <text x="133" y="198" data-i="server"></text>
+  <text x="607" y="198" data-i="client"></text>
+</g>
+</svg>
+</div>
+      <div id="tabs">
+        <button id="summary" data-i="summary"></button>
+        <button id="request" data-i="request"></button>
+        <button id="response" data-i="response"></button>
+        <button id="copy" class="link" data-icon="copy" hidden><span data-i="copy"></span></button>
+      </div>
+      <div id="detail" tabindex="0">
+        <div id="info"><h3 id="outcome"></h3><p id="note"></p><div id="answer" dir="auto"></div>
+        <div id="metrics"></div></div>
+        <pre id="json" hidden></pre>
+      </div>
+    </section>
+  </div>
+  <section class="timeline panel">
+    <div class="head"><h2 data-icon="steps"><span data-i="timeline"></span></h2>
+      <button class="link" id="replay" data-icon="replay" disabled><span data-i="replay"></span></button>
+    </div>
+    <div id="steps"></div>
+  </section>
+  <div class="foot"><span data-icon="lock"><span data-i="privacy"></span></span><span id="feedback" role="status"></span></div>
+</main>
+<dialog id="guide" aria-labelledby="helpTitle"><h2 id="helpTitle" data-i="help"></h2>
+  <p data-i="how"></p><p data-i="how2"></p><p data-i="how3"></p>
+  <code>node mock-client.cjs --confirm</code><p data-i="how4"></p>
+  <button class="primary" id="close" data-i="close"></button>
+</dialog>
+<dialog id="confirm" aria-labelledby="replaceTitle"><h2 id="replaceTitle" data-i="replaceTitle"></h2>
+  <p data-i="replaceNote"></p><div class="line"><button id="keep" data-i="keep"></button><button class="primary" id="replace" data-i="replace"></button></div>
+</dialog>
+<dialog id="palette" aria-labelledby="searchTitle"><label><span id="searchTitle" data-i="find"></span><input id="query" type="search" autocomplete="off"></label>
+  <div id="choices"></div><button id="back" data-i="back"></button>
+</dialog>
+<script>'use strict';
+// The same small protocol model is embedded verbatim in the offline page.
+const Lab = (() => {
+  const record = x => x !== null && typeof x === 'object' && !Array.isArray(x);
+  const only = (o,keys) => record(o) && Object.keys(o).every(k => keys.includes(k));
+  const bounded = (x,n) => typeof x === 'string' && x.length <= n && x.trim().length > 0;
+  const integer = (x,min,max) => Number.isInteger(x) && x>=min && x<=max;
+  const scenarios = ['matched','refused','timeout','cancelled','mismatch','unsupported'];
+  const roles = ['user','assistant'];
+  const schema = {
+    type:'object', additionalProperties:false, required:['messages'],
+    properties:{
+      messages:{type:'array',minItems:1,maxItems:8,items:{
+        type:'object',additionalProperties:false,required:['role','content'],
+        properties:{role:{type:'string',enum:roles},content:{
+          type:'object',additionalProperties:false,required:['type','text'],
+          properties:{type:{const:'text',type:'string'},text:{type:'string',minLength:1,maxLength:4096,pattern:'\\S'}}
+        }}
+      }},
+      maxTokens:{type:'integer',minimum:1,maximum:4096,default:256},
+      timeoutMs:{type:'integer',minimum:100,maximum:30000,default:5000},
+      mode:{type:'string',enum:['simulate','live'],default:'simulate'},
+      confirm:{type:'boolean',default:false},
+      scenario:{type:'string',enum:scenarios,default:'matched'},
+      reply:{type:'string',minLength:1,maxLength:4096,pattern:'\\S'}
+    },
+    allOf:[{if:{required:['mode'],properties:{mode:{const:'live'}}},
+      then:{required:['confirm'],properties:{confirm:{const:true}},not:{anyOf:[{required:['scenario']},{required:['reply']}]}}}]
+  };
+  function validate(a) {
+    if (!only(a,Object.keys(schema.properties))) return 'invalid';
+    if (!Array.isArray(a.messages) || !integer(a.messages.length,1,8)) return 'messages';
+    for (const m of a.messages) {
+      if (!only(m,['role','content']) || !roles.includes(m.role) ||
+        !only(m.content,['type','text']) || m.content.type!=='text' || !bounded(m.content.text,4096)) return 'messages';
+    }
+    if ('maxTokens' in a && !integer(a.maxTokens,1,4096)) return 'tokens';
+    if ('timeoutMs' in a && !integer(a.timeoutMs,100,30000)) return 'timeoutMs';
+    if (('mode' in a && !['simulate','live'].includes(a.mode)) ||
+        ('confirm' in a && typeof a.confirm!=='boolean') ||
+        ('scenario' in a && !scenarios.includes(a.scenario)) ||
+        ('reply' in a && !bounded(a.reply,4096))) return 'invalid';
+    if (a.mode==='live' && ('scenario' in a || 'reply' in a)) return 'invalid';
+    if (a.mode==='live' && a.confirm!==true) return 'consent';
+    return null;
+  }
+  function request(a,id) {
+    return {jsonrpc:'2.0',id,method:'sampling/createMessage',params:{messages:a.messages,maxTokens:a.maxTokens??256}};
+  }
+  function cancel(id) {
+    return {jsonrpc:'2.0',method:'notifications/cancelled',params:{requestId:id}};
+  }
+  function classify(id,p) {
+    if (!record(p) || p.jsonrpc!=='2.0' || 'method' in p) return 'invalidReply';
+    if (id!==p.id) return 'mismatch';
+    if ('error' in p) {
+      if ('result' in p || !record(p.error) || !Number.isInteger(p.error.code) || typeof p.error.message!=='string') return 'invalidReply';
+      return p.error.code===-1 ? 'refused' : 'clientError';
+    }
+    const r=p.result;
+    if (!record(r) || !bounded(r.model,256) || !roles.includes(r.role) ||
+        !record(r.content) || r.content.type!=='text' || typeof r.content.text!=='string' ||
+        r.content.text.length>16384 || ('stopReason' in r && typeof r.stopReason!=='string')) return 'invalidReply';
+    return 'matched';
+  }
+  function response(id,text) {
+    return {jsonrpc:'2.0',id,result:{role:'assistant',content:{type:'text',text},model:'local-echo',stopReason:'endTurn'}};
+  }
+  function simulate(a,id) {
+    const error=validate(a);
+    if(error || a.mode==='live') throw Error(error||'invalid');
+    const scenario=a.scenario??'matched';
+    const trace={mode:'simulate',status:scenario,request:null,response:null};
+    if(scenario==='unsupported')return trace;
+    trace.request=request(a,id);
+    if(['timeout','cancelled'].includes(scenario)){
+      trace.cancellation=cancel(id);
+      return trace;
+    }
+    trace.response=scenario==='refused'
+      ? {jsonrpc:'2.0',id,error:{code:-1,message:'Rejected'}}
+      : response(scenario==='mismatch'?String(id)+'-other':id,a.reply??a.messages.at(-1).content.text);
+    trace.status=classify(id,trace.response);
+    return trace;
+  }
+  return {record,schema,validate,request,cancel,classify,response,simulate,scenarios};
+})();
+if(typeof module!=='undefined')module.exports=Lab;
+
+const labels={"en":{"title":"Sampling round trip","offline":"Offline simulation","lead":"Edit a message, choose a client response and check how the two IDs pair up.","editor":"Message editor","inspector":"Exchange inspector","server":"MCP server","client":"Mock client","save":"Export JSON","find":"Find action","help":"Quick guide","light":"Switch to light theme","dark":"Switch to dark theme","sample":"Example","custom":"Edited","reset":"Reset","message":"Message","role":"Role","user":"User","assistant":"Assistant","remove":"Remove message","add":"Add message","tokens":"Max tokens","timeoutMs":"Timeout (ms)","scenario":"Client behavior","ok":"Approve and reply","deny":"Refuse request","slow":"No reply before timeout","wrong":"Return a different ID","missing":"No sampling capability","abort":"Cancel tool call","reply":"Mock reply","placeholder":"Leave blank to echo the last message","run":"Run simulation","cancel":"Cancel simulation","summary":"Overview","request":"Request JSON","response":"Response JSON","copy":"Copy","copied":"JSON copied.","select":"Text selected. Use your copy shortcut.","timeline":"Step playback","replay":"Replay","privacy":"Messages stay in this tab. Exported files include your text.","how":"Edit up to eight text messages. For an echo test, clear the mock reply. Run a simulation, then select any completed step or inspect its JSON.","how2":"The page never contacts a client. Playback compresses time. Max tokens is a request parameter, not a limit on mock text. A wrong ID is flagged immediately here. The service ignores it and waits for a match until timeout.","how3":"For a real local exchange, unzip the adapter, open a terminal in that folder and use Node.js 22 or newer. This command approves one request to the included offline mock.","how4":"Only use trusted offline clients that review each request. See the adapter guide for startup and consent flags. This lab targets the 2025-11-25 sampling protocol.","close":"Close","replaceTitle":"Restore the example?","replaceNote":"This will replace your draft and clear the current trace.","keep":"Keep editing","replace":"Restore example","back":"Back","nothing":"No matching action","ready":"Ready","running":"In progress","matched":"ID matched","refused":"Refused","timeout":"Timed out","mismatch":"ID mismatch","unsupported":"Unsupported","cancelled":"Cancelled","invalid":"Check input","readyTitle":"Ready to simulate","readyNote":"Run the example or edit the draft. The mock client will handle the request locally.","matchedTitle":"Client reply","refusedNote":"The client declined the request. Select approve and run again to test success.","timeoutNote":"No matching response arrived. A cancellation was sent for the pending request.","cancelledNote":"The exchange stopped. Run again to start a new request.","mismatchNote":"The IDs differ. Discard this reply. Inspect both JSON frames to compare.","unsupportedNote":"The client did not declare sampling. No sampling request was sent.","invalidNote":"Enter a nonblank message and a valid mock reply, or leave the reply empty.","tokensNote":"Enter a whole token limit from 1 to 4096.","timeoutMsNote":"Enter a whole timeout from 100 to 30000 ms.","cap":"Check capability","send":"Send request","receive":"Client response","check":"Verify ID","capNote":"Check the sampling object in the client’s initialization capabilities.","sendNote":"The server sends the messages and token limit with a unique request ID.","receiveNote":"The client reviews the message and decides whether to respond.","checkNote":"The reply must carry the same ID and type as the original request.","reqId":"Request ID","resId":"Response ID","count":"Messages","limit":"Token limit","local":"Transport","preview":"Local mock","return":"JSON-RPC response","noReply":"No response","noRequest":"No request","notice":"Cancellation notice","pending":"Pending","done":"Complete","skipped":"Skipped","saved":"JSON export prepared.","notSaved":"Language changed for this tab only.","restored":"Example restored.","cancelJSON":"Cancellation JSON"},"zh-CN":{"title":"采样往返试验台","offline":"离线模拟","lead":"编辑消息，选择客户端的响应方式，再核对请求与回复的 ID。","editor":"消息编辑器","inspector":"往返检查","server":"MCP 服务端","client":"模拟客户端","save":"导出 JSON","find":"查找操作","help":"使用指南","light":"切换至浅色","dark":"切换至深色","sample":"示例","custom":"已编辑","reset":"重置","message":"消息","role":"角色","user":"用户","assistant":"助手","remove":"删除消息","add":"添加消息","tokens":"最大令牌数","timeoutMs":"超时（毫秒）","scenario":"客户端行为","ok":"批准并回复","deny":"拒绝请求","slow":"超时未回复","wrong":"返回不同 ID","missing":"未声明采样能力","abort":"取消工具调用","reply":"模拟回复","placeholder":"留空则回显最后一条消息","run":"运行模拟","cancel":"取消模拟","summary":"概览","request":"请求 JSON","response":"响应 JSON","copy":"复制","copied":"已复制 JSON。","select":"已选中文本，请使用复制快捷键。","timeline":"步骤回放","replay":"回放","privacy":"消息仅保留在当前标签页，导出文件包含输入文本。","how":"最多可编辑八条文本。清空模拟回复可测试回显。运行模拟后，可选择已完成的步骤，或检查请求与回复的 JSON。","how2":"本页不会连接客户端。回放会压缩时间。最大令牌数仅作为请求参数，不裁剪模拟文本。网页直接标出错误 ID，实际服务会忽略该回复并等待正确 ID，直至超时。","how3":"如需真实本机往返，请解压适配器，在该目录打开终端，使用 Node.js 22 或更高版本。下方命令仅批准一次发给内置离线假客户端的请求。","how4":"请只使用能逐次审批的可信离线客户端。启动与确认参数见适配器说明。本工具使用 2025-11-25 版采样协议。","close":"关闭","replaceTitle":"要恢复示例吗？","replaceNote":"这会替换当前输入并清除本次记录。","keep":"继续编辑","replace":"恢复示例","back":"返回","nothing":"没有匹配的操作","ready":"就绪","running":"进行中","matched":"ID 匹配","refused":"已拒绝","timeout":"已超时","mismatch":"ID 不匹配","unsupported":"不支持","cancelled":"已取消","invalid":"请检查输入","readyTitle":"可以开始模拟","readyNote":"直接运行示例或编辑消息，模拟客户端将在本地处理请求。","matchedTitle":"客户端回复","refusedNote":"客户端拒绝请求。选择批准并回复，重新模拟成功路径。","timeoutNote":"未收到匹配响应，已对等待中的请求发出取消通知。","cancelledNote":"往返已停止，重新运行可发起新请求。","mismatchNote":"两个 ID 不同，应丢弃此回复。请查看两份 JSON 进行比对。","unsupportedNote":"客户端未声明采样能力，未发出采样请求。","invalidNote":"请输入非空消息，模拟回复应为有效文本或完全留空。","tokensNote":"最大令牌数须为 1 到 4096 的整数。","timeoutMsNote":"超时须为 100 到 30000 毫秒的整数。","cap":"检查能力","send":"发送请求","receive":"客户端响应","check":"核对 ID","capNote":"检查客户端初始化能力中是否包含采样对象。","sendNote":"服务端附上唯一的请求 ID，发送消息和令牌上限。","receiveNote":"客户端审阅消息，并决定是否回复。","checkNote":"回复 ID 的值与类型都必须和原请求一致。","reqId":"请求 ID","resId":"响应 ID","count":"消息数","limit":"令牌上限","local":"传输方式","preview":"本地模拟","return":"JSON-RPC 响应","noReply":"无响应","noRequest":"无请求","notice":"取消通知","pending":"等待中","done":"已完成","skipped":"已跳过","saved":"JSON 文件已生成。","notSaved":"语言仅在本标签页生效。","restored":"已恢复示例。","cancelJSON":"取消通知 JSON"}};
+'use strict';
+const $=id=>document.getElementById(id);
+const all=selector=>[...document.querySelectorAll(selector)];
+const key='lxsb.language';
+let lang='en';
+try{if(localStorage.getItem(key)==='zh-CN')lang='zh-CN'}catch{}
+const t=id=>labels[lang][id];
+const paths={
+  search:'M16 16l5 5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0',
+  moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',
+  help:'M22 12A10 10 0 1 0 2 12a10 10 0 0 0 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.1',
+  offline:'M9 11V6a3 3 0 0 1 6 0v5M5 11h14v10H5zM12 15v2',
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  pen:'m4 15-1 6 6-1L21 8l-5-5Zm9-9 5 5M14 20h7',
+  reset:'M3 5v6h6M3 11a9 9 0 1 1 2 7',
+  plus:'M12 5v14M5 12h14',remove:'M6 6l12 12M18 6 6 18',
+  play:'M6 3v18l14-9Z',stop:'M5 5h14v14H5Z',
+  route:'M3 7h17m-5-5 5 5-5 5M21 17H4m5 5-5-5 5-5',
+  copy:'M8 8h12v13H8Zm-4 8V3h11',
+  steps:'M3 5h4v4H3zm7 2h11M3 15h4v4H3zm7 2h11',
+  replay:'M3 4v6h6M3 10a9 9 0 1 1 2 8M10 9l5 3-5 3Z',
+  lock:'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3',
+  check:'M4 12l5 5L20 6',alert:'M12 3 2 21h20ZM12 10v4m0 3h.1',
+  ready:'M20 12a8 8 0 1 0-16 0 8 8 0 0 0 16 0M12 9v3l2 2'
+};
+function icon(name){
+  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('class','ico');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+  const path=document.createElementNS(ns,'path');path.setAttribute('d',paths[name]);svg.append(path);return svg;
+}
+all('[data-icon]').forEach(el=>el.prepend(icon(el.dataset.icon)));
+function el(tag,content,cls){
+  const node=document.createElement(tag);
+  if(content!==undefined)node.textContent=content;
+  if(cls)node.className=cls;
+  return node;
+}
+function accessible(node,name){node.setAttribute('aria-label',name);node.title=name}
+const stages=['cap','send','receive','check'];
+let seq=0,trace=null,busy=false,active=0,finalStep=0,tab='summary',selected=-1;
+let custom=false,error=null,timer=null,serial=0,replaying=false;
+function addRow(text='',role='user'){
+  const row=el('div',undefined,'row'), head=el('div',undefined,'rowHead');
+  const label=el('label'), select=el('select'), area=el('textarea',undefined,'message');
+  const count=el('small'),remove=el('button',undefined,'remove link');
+  for(const value of ['user','assistant']){
+    const opt=el('option');opt.value=value;opt.dataset.i=value;select.add(opt);
+  }
+  select.value=role;area.value=text;area.rows=2;area.maxLength=4096;area.spellcheck=false;
+  area.dir='auto';area.id='text-'+(++serial);label.htmlFor=area.id;
+  const update=()=>{count.textContent=area.value.length+' / 4096'};
+  area.oninput=update;update();
+  remove.append(icon('remove'));
+  remove.onclick=()=>{
+    const next=row.nextElementSibling||row.previousElementSibling;
+    if(!next)return;
+    row.remove();rowLabels();edited();next.querySelector('textarea').focus();
+  };
+  head.append(label,select,count,remove);row.append(head,area);$('rows').append(row);
+  rowLabels();return area;
+}
+function rowLabels(){
+  const rows=all('.row');
+  rows.forEach((row,i)=>{
+    const suffix=' '+(i+1);
+    row.querySelector('label').textContent=t('message')+suffix;
+    accessible(row.querySelector('select'),t('role')+suffix);
+    row.querySelectorAll('option').forEach(o=>o.textContent=t(o.value));
+    const b=row.querySelector('button');accessible(b,t('remove')+suffix);b.hidden=rows.length===1;
+  });
+  $('add').disabled=rows.length>=8;
+}
+function input(){
+  const a={messages:all('.row').map(row=>({
+    role:row.querySelector('select').value,content:{type:'text',text:row.querySelector('textarea').value}
+  })),maxTokens:$('tokens').valueAsNumber,timeoutMs:$('timeout').valueAsNumber,scenario:$('scenario').value};
+  if(['matched','mismatch'].includes(a.scenario) && $('reply').value)a.reply=$('reply').value;
+  return a;
+}
+function reset(){
+  $('rows').replaceChildren();
+  addRow('Confirm the sample ID for the coastal survey: BL-042.');
+  $('scenario').value='matched';$('tokens').value='256';$('timeout').value='5000';
+  $('reply').value='Sample BL-042 confirmed for the coastal survey.';
+  edited(false);
+}
+function edited(changed=true){
+  custom=changed;trace=null;selected=-1;error=null;tab='summary';$('feedback').textContent='';
+  render();
+}
+$('fields').oninput=()=>edited();
+$('scenario').onchange=()=>edited();
+$('add').onclick=()=>{
+  if(all('.row').length>=8)return;
+  const a=addRow('',all('.row select').at(-1).value==='user'?'assistant':'user');
+  edited();a.focus();
+};
+function showTab(id){
+  tab=id;selected=-1;render();
+}
+for(const id of ['summary','request','response'])$(id).onclick=()=>showTab(id);
+function metrics(data){
+  $('metrics').replaceChildren(...data.map(([label,value])=>{
+    const cell=el('div');cell.append(el('span',t(label)),el('b',String(value)));return cell;
+  }));
+}
+function steps(){
+  const wrap=$('steps');
+  if(!wrap.children.length)stages.forEach((s,i)=>{
+    const btn=el('button');
+    btn.onclick=()=>{selected=i;tab='summary';render()};
+    wrap.append(btn);
+  });
+  [...wrap.children].forEach((btn,i)=>{
+    const done=trace && (busy?i<active:i<=finalStep);
+    const progress=busy && i===active;
+    const warn=done && i===finalStep && trace.status!=='matched';
+    const state=progress?'running':warn?trace.status:done?'done':trace&&!busy?'skipped':'pending';
+    btn.className=progress?'active':warn?'warn':done?'complete':'';
+    btn.disabled=busy || !done;
+    btn.setAttribute('aria-pressed',String(i===selected));
+    accessible(btn,t(stages[i])+' · '+t(state));
+    const mark=el('span');
+    if(done)mark.append(icon(warn?'alert':'check'));else mark.textContent=String(i+1);
+    btn.replaceChildren(mark,el('span',t(stages[i])));
+  });
+}
+function render(){
+  const status=busy?'running':error?'invalid':trace?.status||'ready';
+  $('state').dataset.status=status;
+  $('state').replaceChildren(icon(status==='matched'?'check':busy||status==='ready'?'ready':'alert'),t(status));
+  $('source').textContent=t(custom?'custom':'sample');
+  $('fields').disabled=busy;$('run').hidden=busy;$('cancel').hidden=!busy;
+  $('save').disabled=$('replay').disabled=!trace || busy;
+  $('reset').disabled=busy;
+  $('replyField').hidden=!['matched','mismatch'].includes($('scenario').value);
+  $('stage').dataset.step=busy?String(active):'';
+  const noSend=trace && !busy && !trace.request;
+  const cancelling=trace?.cancellation && !busy;
+  $('stage').dataset.route=noSend?'none':cancelling?'cancel':'roundtrip';
+  $('returnLabel').textContent=t(noSend?'noRequest':cancelling?'notice':'return');
+  $('response').textContent=t(cancelling?'cancelJSON':'response');
+  const incoming=trace?.response??trace?.cancellation;
+  $('request').disabled=busy || !trace?.request;
+  $('response').disabled=busy || !incoming;
+  for(const id of ['summary','request','response'])$(id).setAttribute('aria-pressed',String(tab===id));
+  $('info').hidden=tab!=='summary';$('copy').hidden=$('json').hidden=tab==='summary';
+  $('json').textContent=tab==='summary'?'':JSON.stringify(tab==='request'?trace.request:incoming,null,2);
+  const i=busy?active:selected;
+  let title,note='',reply='';
+  if(i>=0){
+    title=t(stages[i]);note=t(stages[i]+'Note');
+    if(!busy && i===finalStep && status!=='matched')note=t(status+'Note');
+    if(!busy && i===2 && trace.response?.result)reply=trace.response.result.content.text;
+  }else if(error){
+    title=t('invalid');note=t(['tokens','timeoutMs'].includes(error)?error+'Note':'invalidNote');
+  }else if(!trace){
+    title=t('readyTitle');note=t('readyNote');
+  }else if(status==='matched'){
+    title=t('matchedTitle');reply=trace.response.result.content.text;
+  }else{
+    title=t(status);note=t(status+'Note');
+  }
+  $('outcome').textContent=title;$('note').textContent=note;$('note').hidden=!note;
+  $('answer').textContent=reply;$('answer').hidden=!reply;
+  if(trace && !busy){
+    metrics([['reqId',trace.request?.id??'—'],['resId',trace.response?.id??'—'],['timeoutMs',trace.timeoutMs]]);
+  }else metrics([['count',all('.row').length],['limit',$('tokens').value||'—'],['local',t('preview')]]);
+  steps();
+}
+function finish(){
+  clearTimeout(timer);busy=false;
+  const restore=document.activeElement===$('cancel');
+  render();if(restore)$(replaying?'replay':'run').focus();
+}
+function run(again){
+  if(busy)return;
+  const a=input();error=Lab.validate(a);
+  tab='summary';selected=-1;$('feedback').textContent='';
+  if(error){
+    trace=null;render();
+    (error==='tokens'?$('tokens'):error==='timeoutMs'?$('timeout'):
+      all('.message').find(m=>!m.value.trim())||$('reply')).focus();
+    return;
+  }
+  replaying=again;
+  if(!again)trace={...Lab.simulate(a,'sim-'+String(++seq).padStart(3,'0')),timeoutMs:a.timeoutMs};
+  finalStep=trace.status==='unsupported'?0:['timeout','cancelled','refused'].includes(trace.status)?2:3;
+  active=0;busy=true;render();$('cancel').focus({preventScroll:true});
+  function advance(){
+    if(active===finalStep)return finish();
+    active++;render();
+    timer=setTimeout(advance,trace.status==='timeout'&&active===2?950:265);
+  }
+  timer=setTimeout(advance,265);
+}
+$('run').onclick=()=>run(false);
+$('replay').onclick=()=>run(true);
+$('cancel').onclick=()=>{
+  if(!busy)return;
+  if(!replaying){
+    trace={...trace,status:'cancelled',response:null};
+    if(active===0)trace.request=null;
+    if(trace.request)trace.cancellation=Lab.cancel(trace.request.id);
+    else delete trace.cancellation;
+    finalStep=active;
+  }
+  finish();
+};
+$('save').onclick=()=>{
+  if(!trace||busy)return;
+  const a=el('a');a.download='sampling-trace.json';
+  const url=URL.createObjectURL(new Blob([JSON.stringify(trace,null,2)+'\n'],{type:'application/json'}));
+  a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+  $('feedback').textContent=t('saved');
+};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('json').textContent);$('feedback').textContent=t('copied')}
+  catch{
+    const range=document.createRange();range.selectNodeContents($('json'));
+    const sel=getSelection();sel.removeAllRanges();sel.addRange(range);
+    $('feedback').textContent=t('select');
+  }
+};
+$('reset').onclick=()=>$('confirm').showModal();
+$('keep').onclick=()=>$('confirm').close();
+$('replace').onclick=()=>{$('confirm').close();reset();$('feedback').textContent=t('restored')};
+$('help').onclick=()=>$('guide').showModal();
+$('close').onclick=()=>$('guide').close();
+function themeLabel(){accessible($('theme'),t(document.documentElement.dataset.theme==='dark'?'light':'dark'))}
+$('theme').onclick=()=>{
+  const root=document.documentElement;
+  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';themeLabel();
+};
+function language(value,save){
+  lang=value;document.documentElement.lang=lang;document.title=t('title')+' · LXSampleBunting';
+  all('[data-i]').forEach(node=>node.textContent=t(node.dataset.i));
+  $('reply').placeholder=t('placeholder');
+  $('en').setAttribute('aria-pressed',String(lang==='en'));$('zh').setAttribute('aria-pressed',String(lang==='zh-CN'));
+  $('feedback').textContent='';
+  if(save)try{localStorage.setItem(key,lang)}catch{$('feedback').textContent=t('notSaved')}
+  themeLabel();rowLabels();render();
+}
+$('en').onclick=()=>language('en',true);$('zh').onclick=()=>language('zh-CN',true);
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null)language(e.newValue==='zh-CN'?'zh-CN':'en',false)});
+function choices(){
+  const q=$('query').value.trim().toLowerCase();
+  const actions=all('.message').map((m,i)=>[m,t('message')+' '+(i+1)]);
+  for(const id of ['run','add','tokens','scenario','reply','summary','request','response','save','replay','reset','help','cancel'])
+    actions.push([$(id),id==='response'?$(id).textContent:t(id)]);
+  actions.push([$('timeout'),t('timeoutMs')]);
+  const buttons=[];
+  for(const [target,name] of actions){
+    if(!name.toLowerCase().includes(q) || target.matches(':disabled') || !target.getClientRects().length)continue;
+    const b=el('button',name);
+    b.onclick=()=>{$('palette').close();target.focus()};
+    buttons.push(b);
+  }
+  $('choices').replaceChildren(...(buttons.length?buttons:[el('p',t('nothing'))]));
+}
+$('find').onclick=()=>{$('query').value='';choices();$('palette').showModal();$('query').focus()};
+$('query').oninput=choices;
+$('query').onkeydown=e=>{
+  if(e.key==='Enter'){e.preventDefault();$('choices').querySelector('button')?.click()}
+  if(e.key==='Escape'){e.preventDefault();$('palette').close()}
+};
+$('back').onclick=()=>$('palette').close();
+document.addEventListener('keydown',e=>{
+  if(e.altKey && (e.code==='Slash'||e.key==='/') && !document.querySelector('dialog[open]')){
+    e.preventDefault();$('find').click();
+  }
+});
+reset();language(lang,false);
+</script>
+</body></html>

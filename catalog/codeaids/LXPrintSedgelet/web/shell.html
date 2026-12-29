@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{HASH}}'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXPrintSedgelet</title>
+<link rel="icon" href="{{ICON}}">
+<style>{{CSS}}</style><style id="layoutStyle"></style>
+</head>
+<body>
+<div id="studio">
+<header class="top">
+  <img width="38" height="38" alt="" src="{{ICON}}">
+  <h1>LXPrintSedgelet</h1><span class="subtitle" data-t="title"></span>
+  <button id="find" aria-keyshortcuts="Alt+/" data-label="find">{{search}}<span data-t="find"></span><kbd>Alt /</kbd></button>
+  <button id="help" class="square" data-label="help">{{help}}</button>
+  <div class="group language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</header>
+<main>
+  <aside>
+    <section>
+      <div class="row"><h2 data-t="sourceFiles"></h2><span id="badge" data-t="example"></span></div>
+      <input type="file" multiple id="pick" hidden>
+      <div class="actions"><button class="blue" id="open">{{folder}}<span data-t="open"></span></button><button id="paste">{{paste}}<span data-t="paste"></span></button></div>
+      <p id="hint"></p>
+      <div id="files"></div>
+      <button id="sample" data-t="sample" hidden></button>
+      <div id="details">
+        <div class="row fileActions"><label for="ranges" data-t="ranges"></label>
+          <button id="up" class="square" data-label="up">{{up}}</button>
+          <button id="down" class="square" data-label="down">{{down}}</button>
+          <button id="edit" class="square" data-label="edit">{{edit}}</button>
+          <button id="remove" class="square" data-label="remove">{{trash}}</button>
+        </div>
+        <input id="ranges" type="text" autocomplete="off" aria-describedby="rangeHelp" data-ph="all" spellcheck="false">
+        <p id="rangeHelp" data-t="rangeHint"></p>
+      </div>
+    </section>
+    <section>
+      <h2 data-t="layout"></h2>
+      <div class="row settings"><span data-t="paper"></span>
+        <div class="group"><button id="a4">A4</button><button id="letter">Letter</button></div>
+      </div>
+      <div class="row settings"><label for="size" data-t="size"></label>
+        <select id="size"><option>9 pt</option><option>10 pt</option><option>11 pt</option><option>12 pt</option><option selected>13 pt</option><option>14 pt</option></select>
+      </div>
+      <label for="header" class="headLabel" data-t="header"></label>
+      <input type="text" id="header" maxlength="80" data-ph="headerHint" autocomplete="off">
+      <div class="switches">
+        <label><span data-t="numbers"></span><input type="checkbox" role="switch" id="numbers" checked></label>
+        <label><span data-t="wrap"></span><input type="checkbox" role="switch" id="wrap" checked></label>
+        <label><span data-t="separate"></span><input type="checkbox" role="switch" id="separate" checked></label>
+      </div>
+    </section>
+  </aside>
+  <div class="desk">
+    <div class="bar">
+      <h2 data-t="preview"></h2>
+      <div class="group"><button class="square" id="single" data-label="single">{{single}}</button><button class="square" id="pair" data-label="pair">{{pair}}</button></div>
+      <div class="zoom"><button class="square" id="smaller" data-label="smaller">{{minus}}</button><button id="fit" data-label="fit"></button><button class="square" id="bigger" data-label="bigger">{{plus}}</button></div>
+      <div class="export">
+        <button id="json" data-label="jsonTip">{{json}}<span data-t="json"></span></button>
+        <button id="html" data-label="htmlTip">{{save}}<span data-t="html"></span></button>
+        <button id="print" class="blue">{{print}}<span data-t="print"></span></button>
+      </div>
+    </div>
+    <div id="stage" tabindex="0" role="region" data-label="preview">
+      <div id="proof"></div>
+      <div id="error" hidden role="alert"></div>
+    </div>
+    <footer>
+      <span id="stats" role="status"></span>
+      <div class="pages">
+        <button id="prev" class="square" data-label="prev">{{left}}</button>
+        <input id="page" inputmode="numeric" data-label="page" autocomplete="off"><span id="total"></span>
+        <button id="next" class="square" data-label="next">{{right}}</button>
+      </div>
+      <span id="status">{{check}}<span data-t="ready"></span></span>
+    </footer>
+  </div>
+</main>
+<div id="notice" hidden role="status"><span id="message"></span><button id="undo" data-t="undo" hidden></button><button class="square" id="dismiss" data-label="dismiss">{{close}}</button></div>
+</div>
+<dialog id="editor" aria-labelledby="editTitle">
+  <h2 id="editTitle"></h2>
+  <div class="fields"><label><span data-t="filename"></span><input id="filename" type="text" maxlength="255" autocomplete="off"></label>
+    <label><span data-t="start"></span><input id="start" type="number" min="1" max="10000000"></label></div>
+  <label><span data-t="source"></span><textarea id="source" spellcheck="false" data-ph="pasteHint" autofocus></textarea></label>
+  <p id="editInfo" data-t="editHint"></p><p role="alert" id="editError"></p>
+  <div class="row end"><button data-t="cancel" id="cancel"></button><button class="blue" id="apply"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle" data-t="help"></h2>
+  <p data-t="guide1"></p><p data-t="guide2"></p><p data-t="guide3"></p><p data-t="guide4"></p>
+  <div class="row end"><button id="close" class="blue" data-t="close"></button></div>
+</dialog>
+<dialog id="search" aria-labelledby="searchTitle">
+  <h2 data-t="find" id="searchTitle"></h2><input id="query" type="search" data-label="find" autofocus autocomplete="off">
+  <div id="results"></div><p data-t="go"></p>
+</dialog>
+<div id="printSheets"></div>
+<script>{{JS}}</script>
+</body>
+</html>

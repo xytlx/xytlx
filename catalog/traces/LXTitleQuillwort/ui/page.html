@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-@@hash@@'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXTitleQuillwort</title>
+<link rel="icon" href="data:image/svg+xml;base64,@@favicon@@">
+<style>@@style@@</style>
+</head>
+<body>
+<header><div class="bar wrap">
+  <div class="brand">@@icon@@ LXTitleQuillwort</div>
+  <div class="line tools">
+    <button id="actions" class="plain" data-icon="command"><span data-l="actions"></span> <kbd>Alt /</kbd></button>
+    <button id="help" class="plain" data-icon="help" data-label="help"><span data-l="help"></span></button>
+    <div class="lang" role="group" data-label="language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><div class="line"><h1 data-l="index"></h1><span id="dataset"></span></div>
+    <div id="hint" class="muted"></div></div>
+    <div class="line mainActions">
+      <button id="undo" class="plain" data-icon="undo" data-l="undo" disabled></button>
+      <button id="export" data-icon="export" data-l="export"></button>
+      <button id="import" class="primary" data-icon="import" data-l="import"></button>
+    </div>
+  </div>
+  <div class="shelf">
+    <section class="panel catalog" data-label="index">
+      <div class="line searchbar">
+        <div class="search" data-icon="search"><input id="find" type="search" data-ph="search" data-label="search" maxlength="200"></div>
+        <button id="batch" data-icon="batch" data-l="batch"></button>
+      </div>
+      <div class="views"><div class="line tabs">
+        <button id="all" data-view="all"><span data-l="all"></span><b></b></button>
+        <button id="manual" data-view="manual"><span data-l="manual"></span><b></b></button>
+        <button id="conflict" data-view="conflict"><span data-l="conflict"></span><b></b></button>
+      </div><button class="plain" id="clear" data-label="clear" hidden></button></div>
+      <div class="columns row"><label><input type="checkbox" id="selectAll" data-label="selectAll"></label><span data-l="title"></span><span data-l="project"></span><span data-l="type"></span></div>
+      <div id="rows"></div>
+      <div class="paging"><span id="range" aria-live="polite"></span><div class="line"><button id="prev" data-icon="prev" data-label="previous"></button><button id="next" data-icon="next" data-label="next"></button></div></div>
+    </section>
+    <aside class="panel" data-label="editor">
+      <div id="editor">
+        <div class="slip" id="slip">
+          <svg class="frond" viewBox="0 0 164 166" aria-hidden="true">
+            <g fill="currentColor">
+              <path opacity=".25" d="M60 180Q28 118 11 78Q50 97 60 180"/>
+              <path opacity=".55" d="M65 180Q25 97 42 46Q68 98 65 180"/>
+              <path opacity=".4" d="M73 169Q45 51 91 8Q70 81 73 169"/>
+              <path d="M74 173Q65 69 132 17Q91 84 74 173"/>
+              <path opacity=".42" d="M83 184Q80 93 161 53Q113 102 83 184"/>
+              <path opacity=".64" d="M82 180Q115 104 170 99Q118 125 82 180"/>
+              <path opacity=".23" d="M96 181Q137 124 175 130L96 181"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M60 141Q33 86 9 34M71 147Q87 51 165 21M56 124Q14 115 1 99"/></g>
+          </svg>
+          <div class="line sliptop" data-icon="tag" data-l="card"></div>
+          <div id="liveName" dir="auto"></div>
+          <div id="liveID" dir="auto"></div>
+        </div>
+        <div class="editbody">
+          <div id="collision" hidden></div>
+          <div class="line editorhead"><h2 data-l="editor"></h2><button id="discard" class="link" data-l="discard" hidden></button></div>
+          <label class="field"><span data-l="original"></span><span id="original" dir="auto"></span></label>
+          <label class="field"><span data-l="name"></span><input id="name" dir="auto" maxlength="200" autocomplete="off"></label>
+          <label class="field"><span data-l="aliases"></span><input id="aliases" dir="auto" data-ph="aliasHint" autocomplete="off" maxlength="6500"></label>
+          <fieldset><legend data-l="color"></legend><div class="line" id="colors"></div></fieldset>
+          <div class="line savebar"><button id="save" class="primary" data-l="save"></button><button id="revert" data-l="revert"></button></div>
+          <div class="note" data-icon="lock"><span data-l="protect"></span></div>
+        </div>
+      </div><p id="inspect" class="muted" data-l="inspect" hidden></p>
+    </aside>
+  </div>
+  <footer class="muted"><span class="line" data-icon="shield" data-l="local"></span><span>LXTitleQuillwort · 0.1.0</span></footer>
+</main>
+<div id="status" role="status" hidden></div>
+<dialog id="loader" aria-labelledby="loadTitle">
+  <div class="modalTitle"><h2 id="loadTitle" data-l="import"></h2><button data-icon="close" data-label="close" data-close></button></div>
+  <p data-l="intro"></p>
+  <label class="file" for="files"><span class="line" data-icon="import" data-l="file"></span><input id="files" type="file" accept=".json,.jsonl,.ndjson,.txt,.log" multiple></label>
+  <label class="field"><span data-l="paste"></span><textarea id="input" rows="5" placeholder='[{"id":"s-14","title":"Draft","project":"Atlas"}]' spellcheck="false"></textarea></label>
+  <div id="loadHint" class="muted"></div><p id="problem" role="alert"></p><div id="summary" aria-live="polite"></div><div id="sampleRows"></div>
+  <div class="bottom"><button id="clearInput" class="link" data-l="clearInput"></button><button data-l="cancel" data-close></button><button class="primary" id="read" data-l="read"></button><button id="merge" class="primary" data-l="merge" hidden></button></div>
+</dialog>
+<dialog id="rules" aria-labelledby="rulesTitle">
+  <div class="modalTitle"><h2 id="rulesTitle" data-icon="batch" data-l="batch"></h2><button data-icon="close" data-label="close" data-close></button></div>
+  <p data-l="ruleInfo"></p>
+  <label class="field"><span data-l="template"></span><input id="pattern" maxlength="200" value="{title} · {n}"></label>
+  <div class="line tokens"><button>{project}</button><button>{title}</button><button>{id}</button><button>{n}</button></div>
+  <div class="twins"><label class="field"><span data-l="filter"></span><input id="match" maxlength="200" data-ph="optional"></label><label class="field"><span data-l="color"></span><select id="ruleColor"></select></label></div>
+  <div id="counts" role="status"></div>
+  <div id="changes"></div>
+  <div class="bottom"><button data-l="cancel" data-close></button><button id="applyRule" class="primary" data-l="apply"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="modalTitle"><h2 id="guideTitle" data-l="guide"></h2><button data-icon="close" data-label="close" data-close></button></div>
+  <h3 data-l="step1"></h3><p data-l="how1"></p><pre>[{"id":"A-7","title":"Notes","project":"East"}]</pre>
+  <h3 data-l="step2"></h3><p data-l="how2"></p><p data-l="how3"></p>
+  <h3 data-l="step3"></h3><p data-l="how4"></p>
+  <div class="bottom"><button data-l="close" data-close></button></div>
+</dialog>
+<dialog id="palette" aria-labelledby="actionTitle">
+  <div class="modalTitle"><h2 id="actionTitle" data-l="actions"></h2><button data-icon="close" data-label="close" data-close></button></div>
+  <input id="command" type="search" data-label="actions" data-ph="actions" autocomplete="off">
+  <div id="results"></div>
+</dialog>
+<script>@@script@@</script>
+</body>
+</html>

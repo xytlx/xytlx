@@ -1,0 +1,200 @@
+{
+  "title": "Retail operations",
+  "contexts": [
+    {
+      "name": "Catalog",
+      "owner": "Merchandising",
+      "terms": [
+        {
+          "name": "Product",
+          "definition": "A sellable listing visible to shoppers.",
+          "aliases": [
+            "Item"
+          ]
+        },
+        {
+          "name": "Variant",
+          "definition": "One size and color of a product.",
+          "aliases": [
+            "SKU"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Orders",
+      "owner": "Commerce",
+      "terms": [
+        {
+          "name": "Order",
+          "definition": "A confirmed purchase with an agreed total."
+        },
+        {
+          "name": "Buyer",
+          "definition": "The person placing an order.",
+          "aliases": [
+            "Customer"
+          ]
+        },
+        {
+          "name": "Line item",
+          "definition": "One variant and the quantity purchased."
+        }
+      ]
+    },
+    {
+      "name": "Billing",
+      "owner": "Finance",
+      "terms": [
+        {
+          "name": "Invoice",
+          "definition": "A payment request for an order."
+        },
+        {
+          "name": "Customer",
+          "definition": "The party legally responsible for payment."
+        }
+      ]
+    },
+    {
+      "name": "Inventory",
+      "owner": "Warehouse",
+      "terms": [
+        {
+          "name": "SKU",
+          "definition": "A unit tracked at a stock location."
+        },
+        {
+          "name": "Stock",
+          "definition": "Units currently available to reserve."
+        }
+      ]
+    },
+    {
+      "name": "Fulfillment",
+      "owner": "Operations",
+      "terms": [
+        {
+          "name": "Pick list",
+          "definition": "A set of items to collect for packing."
+        },
+        {
+          "name": "Parcel",
+          "definition": "A sealed package ready for collection."
+        }
+      ]
+    },
+    {
+      "name": "Shipping",
+      "owner": "",
+      "terms": [
+        {
+          "name": "Shipment",
+          "definition": "A consignment handed to a carrier."
+        },
+        {
+          "name": "Freight",
+          "definition": "The charge for transporting a shipment."
+        }
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "name": "Product feed",
+      "from": "Catalog",
+      "to": "Orders",
+      "type": "PL",
+      "mappings": [
+        {
+          "from": "Variant",
+          "to": "Line item",
+          "rule": "Attach the selected quantity."
+        }
+      ]
+    },
+    {
+      "name": "Invoice request",
+      "from": "Orders",
+      "to": "Billing",
+      "type": "ACL",
+      "mappings": [
+        {
+          "from": "Order",
+          "to": "Invoice",
+          "rule": "Use the confirmed total and currency."
+        },
+        {
+          "from": "Buyer",
+          "to": "Customer",
+          "rule": "Resolve the billing account before invoicing."
+        }
+      ]
+    },
+    {
+      "name": "Variant identity",
+      "from": "Catalog",
+      "to": "Inventory",
+      "type": "SK",
+      "mappings": [
+        {
+          "from": "Variant",
+          "to": "SKU",
+          "rule": "Use the shared variant code."
+        }
+      ]
+    },
+    {
+      "name": "Order release",
+      "from": "Orders",
+      "to": "Fulfillment",
+      "type": "CS",
+      "mappings": [
+        {
+          "from": "Order",
+          "to": "Pick list",
+          "rule": "Group confirmed lines by stock location."
+        }
+      ]
+    },
+    {
+      "name": "Stock check",
+      "from": "Inventory",
+      "to": "Fulfillment",
+      "type": "OHS",
+      "mappings": [
+        {
+          "from": "Stock",
+          "to": "Pick list",
+          "rule": "Reserve each available line."
+        }
+      ]
+    },
+    {
+      "name": "Carrier booking",
+      "from": "Fulfillment",
+      "to": "Shipping",
+      "type": "ACL",
+      "mappings": [
+        {
+          "from": "Parcel",
+          "to": "Shipment",
+          "rule": "Translate parcel weight into carrier units."
+        }
+      ]
+    },
+    {
+      "name": "Freight charges",
+      "from": "Shipping",
+      "to": "Billing",
+      "type": "PL",
+      "mappings": [
+        {
+          "from": "Freight",
+          "to": "Invoice",
+          "rule": "Append freight to the final invoice."
+        }
+      ]
+    }
+  ]
+}

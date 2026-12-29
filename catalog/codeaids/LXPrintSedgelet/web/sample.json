@@ -1,0 +1,10 @@
+[
+  {
+    "name": "route.py",
+    "text": "from math import hypot\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Point:\n    x: float\n    y: float\n\ndef distance(a, b):\n    return hypot(b.x - a.x, b.y - a.y)\n\ndef follow(points):\n    # Keep the first station at distance zero.\n    if not points:\n        return []\n\n    steps = [0.0]\n    for a, b in zip(points, points[1:]):\n        steps.append(steps[-1] + distance(a, b))\n    return steps\n\ndef describe(name, points):\n    path = follow(points)\n    if not path:\n        return \"No stations\"\n\n    rows = [name, \"Station  Distance (m)\"]\n    for number, value in enumerate(path, 1):\n        rows.append(f\"{number:>7}  {value:>12.2f}\")\n    return \"\\n\".join(rows)\n\nif __name__ == \"__main__\":\n    ridge = [Point(0, 0), Point(3, 4), Point(9, 4)]\n    print(describe(\"North ridge\", ridge))"
+  },
+  {
+    "name": "test_route.py",
+    "text": "from unittest import TestCase\nfrom route import Point, describe, follow\n\nclass RouteTests(TestCase):\n    def setUp(self):\n        self.origin = Point(0, 0)\n        self.camp = Point(3, 4)\n        self.summit = Point(9, 4)\n\n    def test_empty_path(self):\n        self.assertEqual(follow([]), [])\n\n    def test_first_station(self):\n        path = follow([self.origin])\n        self.assertEqual(path, [0.0])\n\n    def test_traverse(self):\n        # Five metres north-east, then six east.\n        points = [\n            self.origin,\n            self.camp,\n            self.summit,\n        ]\n        expected = [0.0, 5.0, 11.0]\n        self.assertEqual(follow(points), expected)\n\n    def test_return_to_camp(self):\n        trip = [self.camp, self.summit, self.camp]\n        self.assertEqual(follow(trip)[-1], 12.0)\n\n    def test_report(self):\n        points = [self.origin, self.camp]\n        report = describe(\"Valley\", points)\n        self.assertIn(\"Valley\", report)\n        self.assertIn(\"5.00\", report)"
+  }
+]

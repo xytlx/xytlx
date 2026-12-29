@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXOrbitSaxifrage</title>
+<link rel="icon" href="data:image/svg+xml;base64,{{favicon}}">
+<style>{{css}}</style>
+</head>
+<body>
+<header>
+  <div class="brand">{{logo}} LXOrbitSaxifrage</div><div class="space"></div>
+  <button id="find" class="dark">@search ~find <kbd>Alt /</kbd></button>
+  <button id="help" class="dark">@help ~help</button>
+  <div id="languages" role="group" data-a="language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</header>
+<main>
+  <div class="toolbar">
+    <h1 data-t="title"></h1><span id="origin"></span><div class="space"></div>
+    <button id="import" class="primary">@upload ~import</button>
+    <button id="svg">@image ~svg</button><button id="csv">@download ~csv</button>
+  </div>
+  <div id="workspace">
+    <section class="paper" data-a="title">
+      <div class="filters">
+        <span class="glyph">@filter</span>
+        <select id="node" data-a="node"></select>
+        <select id="mode" data-a="mode"><option value="all" data-t="all"></option><option value="feedback" data-t="feedback"></option><option value="loop" data-t="loop"></option><option value="repeat" data-t="repeat"></option></select>
+        <label class="minimum">~minimum <input id="minimum" type="text" inputmode="decimal" maxlength="20" placeholder="0"></label>
+        <button class="icon" id="reset" data-a="reset">@reset</button><div class="space"></div>
+        <button class="icon" id="expand" data-a="full">@expand</button>
+      </div>
+      <div class="plot">
+        <div id="chart"></div>
+        <div class="rotation"><button class="icon" id="back" data-a="back">@back</button><output id="degrees">0°</output><button class="icon" id="rotate" data-a="rotate">@rotate</button></div>
+        <div id="empty" hidden><h2 id="emptyTitle"></h2><p id="emptyHint"></p><button id="emptyAction" class="primary"></button></div>
+      </div>
+      <div class="legend"><span>@ribbon ~width</span><span>@source ~color</span><div class="space"></div>~tip</div>
+      <div class="summary"><div>~total<strong id="total"></strong></div><div>~nodes<strong id="nodeCount"></strong></div><div>~flows<strong id="edgeCount"></strong></div><div id="readout"></div></div>
+    </section>
+    <aside>
+      <section>
+        <div class="head"><h2 data-t="records"></h2><span id="visible"></span><div class="space"></div>
+          <button class="icon" id="undo" data-a="undo">@undo</button>
+          <button class="icon" id="editAll" data-a="editAll">@table</button><button id="add" class="accent">@plus ~add</button>
+        </div>
+        <div class="flowGrid labels"><span>#</span>~source<span></span>~target~value<span></span></div>
+        <div id="flows" class="scroll"></div>
+      </section>
+      <section>
+        <div class="head"><h2 data-t="balances"></h2><button class="icon" id="info" data-a="balanceNote">@info</button><div class="space"></div><span id="flags"></span></div>
+        <div class="netGrid labels">~name~inflow~outflow~net<span class="scale">−　　　 +</span></div>
+        <div id="balance" class="scroll"></div>
+      </section>
+    </aside>
+  </div>
+</main>
+<div id="notice" role="status" hidden></div>
+<dialog id="importDialog" aria-labelledby="importTitle">
+  <div class="head"><h2 id="importTitle"></h2><div class="space"></div><button data-close data-a="close" class="icon">@close</button></div>
+  <div class="content">
+    <div class="filebar"><input id="file" type="file" accept=".csv,.tsv,.txt" hidden><button id="browse">@upload ~load</button><span id="filename"></span><div class="space"></div><button class="link" id="useSample" data-t="useSample"></button></div>
+    <label for="raw" data-t="paste"></label><p data-t="format"></p>
+    <textarea id="raw" spellcheck="false" placeholder="source,target,value&#10;A,B,10&#10;B,A,6"></textarea>
+    <p data-t="limit"></p><p data-t="replace"></p><p role="alert" id="importError"></p>
+  </div>
+  <div class="actions"><button class="link" id="saveTable" data-t="saveTable"></button><div class="space"></div><button data-close data-t="cancel"></button><button class="primary" id="apply" data-t="apply"></button></div>
+</dialog>
+<dialog id="editDialog" aria-labelledby="editTitle">
+  <div class="head"><h2 id="editTitle"></h2><div class="space"></div><button data-close class="icon" data-a="close">@close</button></div>
+  <form id="editor" novalidate>
+    <div class="content">
+      <label>~source<input id="source" list="names" autocomplete="off"></label>
+      <label>~target<input id="target" list="names" autocomplete="off"></label>
+      <datalist id="names"></datalist>
+      <label>~value<input id="amount" inputmode="decimal" autocomplete="off"></label>
+      <p role="alert" id="editError"></p>
+    </div>
+    <div class="actions"><button type="button" class="link" id="remove" data-t="delete"></button><div class="space"></div><button data-close type="button" data-t="cancel"></button><button class="primary" id="save" data-t="save"></button></div>
+  </form>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="head"><h2 id="guideTitle" data-t="help"></h2><div class="space"></div><button data-close class="icon" data-a="close">@close</button></div>
+  <div class="content"><h3 data-t="guide1"></h3><p data-t="guide1text"></p><h3 data-t="guide2"></h3><p data-t="guide2text"></p><h3 data-t="guide3"></h3><p data-t="guide3text"></p><p data-t="balanceNote"></p><h3 data-t="guide4"></h3><p data-t="guide4text"></p></div>
+</dialog>
+<dialog id="palette" aria-labelledby="searchLabel">
+  <div class="content"><label id="searchLabel" for="search" data-t="find"></label><input id="search" type="search" autocomplete="off"><p data-t="shortcuts"></p><div id="matches"></div></div>
+</dialog>
+<script>
+{{core}}
+const messages={{messages}};
+const icons={{icons}};
+{{app}}
+</script>
+</body>
+</html>

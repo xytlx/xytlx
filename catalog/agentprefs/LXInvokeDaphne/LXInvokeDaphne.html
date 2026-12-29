@@ -1,0 +1,920 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXInvokeDaphne</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0iIzEwMzY3NyIvPgogIDxwYXRoIGQ9Ik0xMyAxMmgxN2EyMCAyMCAwIDAgMSAwIDQwSDEzbDctOWgxMGExMSAxMSAwIDEgMCAwLTIySDIwWiIgZmlsbD0iI2ZmZiIvPgogIDxwYXRoIGQ9Im0xMSAzMiAxMC04IDEwIDgtMTAgOFoiIGZpbGw9IiM1NGVlZDMiLz4KPC9zdmc+">
+<style>*{box-sizing:border-box}
+:root{font-family:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+body{margin:0;--bg:#f3f6fb;--surface:#fff;--muted:#f6f9fc;--ink:#122440;--sub:#51647e;--dim:#596f89;--rule:#dce5ef;--border:#c9d6e5;--blue:#164fca;--pale:#ebf2ff;--focus:#1864e4;--green:#076e60;--mint:#dff7ef;--purple:#6440ad;--lilac:#f2edff;--cyan:#096482;--code:#102844;--swatch:#e9f5ff;--bright:#fff;--mark:#cce1ff;--hover:#f0f6fe;color:var(--ink);background:var(--bg);color-scheme:light}
+body.dark{color-scheme:dark;--bg:#081525;--surface:#102339;--muted:#142a44;--ink:#eff7ff;--sub:#bed1e9;--dim:#afc4de;--rule:#294260;--border:#45607c;--blue:#8cbcff;--pale:#193761;--focus:#8cc3ff;--green:#78e6cd;--mint:#133f40;--purple:#ceb7ff;--lilac:#332b57;--cyan:#82dcec;--code:#07192e;--swatch:#173e5a;--mark:#1a4a7e;--hover:#193450}
+::selection{background:var(--mark);color:var(--ink)}
+*{scrollbar-color:var(--border) transparent;scrollbar-width:thin}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--blue)}
+button,select{cursor:pointer}
+button,input,select,textarea,kbd{border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+input,select,textarea{min-width:0;caret-color:var(--blue);padding:8px 10px}
+::placeholder{color:var(--dim);opacity:1}
+button{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;gap:8px;padding:8px 14px;font-weight:600;line-height:20px}
+button:disabled{cursor:default;opacity:.48}
+button:hover:enabled,select:hover{background:var(--hover);border-color:var(--dim)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.ic{width:18px;height:18px;vertical-align:middle;flex:none}
+.primary{background:#1856d3;border-color:#1856d3;color:white;box-shadow:0 2px 4px #12357c16}
+.primary:hover:enabled{background:#1142aa;border-color:#1142aa}
+.plain,.link{background:transparent;border-color:transparent;color:var(--sub);padding:7px}
+.link{gap:6px;padding:5px;font-size:13px}
+.link:hover:enabled,.plain:hover:enabled{color:var(--blue);border-color:transparent}
+.link .ic{width:16px;height:16px}
+.wrap{width:min(1504px,93%);margin:auto}
+header{background:var(--surface);border-bottom:1px solid var(--rule)}
+.top,.brand,.offline,.langs,.actions,.title,.bar,h2,.filters,.tabs,.search,.doc,.summary,.export,.verdict,.decision,.asidefoot,.codebar,.notice strong,.tools,.buttons,footer,#foot,.blank{display:flex;align-items:center}
+.top{height:72px;gap:8px}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.65px;gap:12px}
+.brand svg{display:block;width:36px;height:36px}
+.offline{margin-left:14px;padding-left:20px;gap:7px;font-size:13px;font-weight:600;border-left:1px solid var(--rule);color:var(--green)}
+.offline .ic{width:16px}
+.spacer{flex:1}
+#commands{font-weight:500;font-size:13px}
+#commands .ic{width:16px}
+kbd{background:var(--muted);font:12px "Segoe UI",sans-serif;border-color:var(--rule);border-radius:4px;padding:1px 5px}
+.langs{background:var(--muted);padding:3px;border:1px solid var(--rule);border-radius:9px;margin-left:12px}
+.langs button{font-size:13px;line-height:20px;border-radius:6px;padding:4px 11px;border:none;background:transparent;color:var(--sub)}
+.langs button[aria-pressed=true]{background:var(--surface);color:var(--blue);box-shadow:0 1px 4px #162f5a28}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:27px 0 23px}
+.title{gap:14px;flex-wrap:wrap}
+h1,h2,h3,p{margin:0}
+h1{font-weight:680;font-size:32px;line-height:1.25;letter-spacing:-.03em}
+#origin{font-size:12px;font-weight:600;color:var(--cyan);background:var(--swatch);border:1px solid color-mix(in srgb,var(--cyan) 22%,transparent);padding:3px 9px;border-radius:6px}
+p{color:var(--sub);line-height:1.6}
+#hint{margin-top:6px;font-size:15px}
+.actions{gap:12px}
+.actions button{min-height:44px;padding-inline:18px}
+.workspace{display:grid;grid-template-columns:minmax(0,2.04fr) minmax(380px,1fr);align-items:start;gap:22px}
+.panel,dialog{background:var(--surface);border-radius:16px;border:1px solid var(--rule);box-shadow:0 3px 8px #12346905,0 1px 2px #12346906}
+.panel{overflow:hidden;min-width:0}
+.bar{padding:18px 23px 12px;gap:10px}
+h2{font-size:18px;font-weight:650;gap:10px;letter-spacing:-.02em}
+h2 .ic{color:var(--blue);width:21px;height:21px}
+#hosts{font-size:13px;padding:7px 12px}
+.filters{justify-content:space-between;gap:8px;padding:0 22px;flex-wrap:wrap}
+.tabs{gap:22px}
+.tabs button{height:55px;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--sub);padding:0 1px;background:transparent}
+.tabs button[aria-pressed=true]{color:var(--blue);border-color:var(--blue)}
+.tabs span{font-size:12px;background:var(--muted);padding:0 7px;border-radius:6px}
+.tabs button[aria-pressed=true] span{background:var(--pale)}
+.search{position:relative;width:175px;max-width:100%}
+.search input{width:100%;padding:7px 8px 7px 34px;font-size:13px}
+.search .ic{position:absolute;left:10px;width:16px;height:16px;color:var(--dim)}
+.scroll{overflow:auto;max-height:clamp(405px,56vh,720px);overscroll-behavior:contain}
+#scroll{border-block:1px solid var(--rule)}
+table{width:100%;border-spacing:0}
+th{font-weight:600}
+thead th{padding:12px 14px;background:var(--muted);color:var(--sub);font-size:13px;white-space:nowrap}
+#matrix thead th{position:sticky;top:0;z-index:2;min-width:154px;box-shadow:0 1px 0 var(--rule)}
+#matrix thead .ic{width:17px;height:17px;margin-right:7px;vertical-align:-4px}
+#matrix thead th:nth-child(3n+2) .ic{color:var(--blue)}
+#matrix thead th:nth-child(3n+3) .ic{color:var(--purple)}
+#matrix thead th:nth-child(3n+4) .ic{color:var(--green)}
+#matrix thead th bdi{max-width:160px;white-space:normal;overflow-wrap:anywhere}
+#matrix th:first-child{text-align:left;padding-left:23px;width:30%;min-width:215px}
+#matrix tbody th{padding-block:10px;padding-right:10px}
+#matrix td{text-align:center;padding:6px}
+#matrix tbody tr+tr>*{border-top:1px solid var(--rule)}
+#matrix tbody tr:hover{background:var(--muted)}
+#matrix tbody tr.current{background:var(--hover)}
+.doc{gap:11px;line-height:1.4}
+.docicon{display:grid;place-items:center;flex:none;color:var(--dim)}
+.current .docicon{color:var(--blue)}
+.doc .ic{width:19px;height:21px}
+.doc bdi{display:block;overflow-wrap:anywhere;max-width:210px}
+.doc small{display:flex;gap:4px;color:var(--dim);font-size:12px;margin-top:2px;font-weight:400}
+.doc small bdi{overflow-wrap:anywhere;max-width:135px}
+.warn{color:var(--purple);margin-left:auto}
+.warn .ic{width:16px}
+.cell{width:100%;background:transparent;padding:7px 4px;border-radius:8px;border:2px solid transparent;gap:5px;font-size:13px}
+.cell span{display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:20px;padding:4px 10px;border-radius:7px}
+.cell .ic{width:16px;height:16px;stroke-width:2}
+.cell[aria-pressed=true]{border-color:var(--focus);background:var(--surface)}
+.cell:hover:enabled{border-color:var(--blue)}
+.manualOnly span{color:var(--green);background:var(--mint)}
+.modelOnly span{color:var(--purple);background:var(--lilac)}
+.both span{color:var(--blue);background:var(--pale)}
+.neither span,.unknown span{color:var(--sub);background:var(--muted);outline:1px dashed var(--border)}
+.gap>.ic{color:var(--purple);stroke-width:2.2;width:18px;height:18px}
+.summary,.export{padding:12px 20px;gap:12px}
+.summary{color:var(--sub);font-size:13px}
+.export{border-top:1px solid var(--rule);padding-block:17px}
+.export h3{font-size:14px;font-weight:600}
+.export button{color:var(--blue);font-size:13px}
+#empty,.blank{padding:45px 20px;text-align:center;color:var(--sub)}
+.blank{flex-direction:column;gap:14px}
+.blank .ic{width:30px;height:30px}
+.code{background:var(--code);color:#eaf4ff;padding:14px 0 19px}
+.codebar{padding:0 21px 11px;gap:10px}
+.codebar>.ic{color:#6fe4cf;width:21px;height:21px}
+.code .link{color:#c3d7f4}
+.code .link:hover:enabled{background:#263f60;color:white}
+.source{max-height:256px;overflow:auto;font:13px/1.95 Consolas,"Courier New",monospace}
+.source p{color:#d2e4ff;padding:12px 22px}
+.line{display:flex;padding:0 14px 0 21px}
+.line>span{color:#91aaca;border-right:1px solid #2c4964;user-select:none;padding-right:14px;text-align:right;min-width:26px}
+.line code{padding-left:15px;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#e6f1ff;unicode-bidi:plaintext}
+.line b{color:#80ddce;font-weight:400}
+.hot{background:#28486c}
+.hot b,.hot>span{color:#c8deff}
+.hot code{color:#93ffe2}
+#expand{margin:8px 0 0 17px}
+.analysis{padding:19px 22px 10px}
+.verdict{justify-content:space-between;gap:10px}
+.verdict select{max-width:54%;font-weight:600;padding:6px 9px}
+.decisions{margin:12px 0 16px}
+.decision{padding-block:11px;gap:10px;font-size:14px}
+.decision+.decision{border-top:1px solid var(--rule)}
+.decision>.ic{color:var(--dim)}
+.decision strong,.notice strong{display:inline-flex;gap:6px;align-items:center;font-weight:600}
+.decision strong{margin-left:auto;font-size:13px}
+.decision .vtrue{color:var(--green)}
+.decision .vfalse,.decision .vnull{color:var(--sub)}
+.decision strong .ic{width:16px;stroke-width:2.3}
+.notice,.callout{border-radius:10px;background:var(--pale);color:var(--blue);padding:14px 16px}
+.notice.conflict,.notice.review{background:var(--lilac);color:var(--purple)}
+.notice.ok{color:var(--green);background:var(--mint)}
+.notice p{color:var(--ink);margin-top:4px;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.notice b{font-weight:600}
+details{margin:15px 0;font-size:13px;color:var(--sub)}
+summary{cursor:pointer;font-weight:600;color:var(--blue);padding:3px 0}
+details>div{display:flex;justify-content:space-between;padding:4px}
+.asidefoot{border-top:1px solid var(--rule);justify-content:space-between;padding-top:9px;font-size:13px;color:var(--sub)}
+footer{padding:14px 2px 13px;justify-content:space-between;gap:16px;color:var(--sub);font-size:12px}
+#foot{gap:7px}
+#foot .ic{width:15px;height:15px}
+dialog{color:var(--ink);padding:0;width:min(580px,95vw);max-height:92vh;box-shadow:0 20px 70px #00000036}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#091c3b64}
+dialog.hosts{width:min(1140px,95vw)}
+dialog .bar{border-bottom:1px solid var(--rule);padding-block:14px}
+.content{overflow:auto;padding:19px 23px}
+.content label{display:block;font-weight:600;margin-top:15px}
+.content label input,textarea{display:block;width:100%;margin-top:6px;font-weight:400}
+textarea{font:14px/1.65 Consolas,"Microsoft YaHei UI",monospace;min-height:28vh;resize:vertical;tab-size:2}
+#json{min-height:36vh}
+.content p+p,.content .scroll+p,.content textarea+p{margin-top:12px}
+.tools,.buttons{gap:10px;flex-wrap:wrap}
+.tools{margin:18px 0}
+.buttons{border-top:1px solid var(--rule);justify-content:flex-end;padding:16px 22px}
+#grid{font-size:13px}
+#grid th{padding:8px;white-space:normal}
+#grid td{padding:6px 4px;border-top:1px solid var(--rule)}
+#grid input{width:145px}
+#grid select{width:100%;min-width:104px}
+#palette{margin:13vh auto auto;width:min(520px,90%)}
+#find{width:100%}
+#hits{margin-top:12px;max-height:48vh;overflow:auto}
+#hits button{width:100%;justify-content:start;border-color:transparent}
+#hits button:first-child{background:var(--pale);color:var(--blue)}
+#error,#dialogError,#busy{padding:12px 16px;margin-block:12px;font-weight:600;color:var(--purple);background:var(--lilac);border:1px solid var(--purple);border-radius:9px}
+#toast{background:var(--code);color:#eff6ff;border-radius:10px;box-shadow:0 6px 20px #102a4820;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 17px;z-index:4}
+@media(min-width:1600px){.line{font-size:14px}#matrix tbody th{padding-block:13px}}
+@media(max-width:1250px){.wrap{width:96%}.workspace{gap:15px;grid-template-columns:minmax(0,1fr) 357px}.tabs{gap:14px}.filters{padding-inline:16px}.search{width:140px}#matrix thead th{min-width:132px}#matrix th:first-child{min-width:185px;padding-left:14px}.cell{font-size:12px}.cell span{padding-inline:7px}.doc{gap:6px}.analysis{padding-inline:16px}.line{padding-inline:12px}.line code{padding-left:10px}.source{font-size:12px}.summary,.export{gap:8px}}
+@media(max-width:1050px){.workspace{grid-template-columns:1fr}.top{gap:4px}.offline{display:none}.intro{flex-wrap:wrap;padding-block:20px}#inspector:has(.analysis){display:grid;grid-template-columns:minmax(320px,1fr) 1fr}.code{height:100%}.filters{padding-block:6px}.scroll{max-height:52vh}}
+@media(max-width:760px){.top{flex-wrap:wrap;height:auto;padding:10px 0}.brand{font-size:17px}#commands span,kbd{display:none}.langs{margin-left:0}#inspector:has(.analysis){display:block}.export,.summary,.filters,footer,.bar,.actions{flex-wrap:wrap}.tabs{gap:10px}.wrap{width:95%}.search{width:100%}.brand svg{width:29px;height:29px}.tabs button{font-size:13px}.doc small bdi{max-width:110px}.intro{gap:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#103677"/>
+  <path d="M13 12h17a20 20 0 0 1 0 40H13l7-9h10a11 11 0 1 0 0-22H20Z" fill="#fff"/>
+  <path d="m11 32 10-8 10 8-10 8Z" fill="#54eed3"/>
+</svg></span>LXInvokeDaphne</div>
+  <span class="offline" data-icon="shield" data-text="offline"></span>
+  <div class="spacer"></div>
+  <button class="plain" id="commands" data-label="find" data-icon="search"><span data-text="find"></span><kbd>Alt /</kbd></button>
+  <button class="plain" id="help" data-label="help" data-icon="help"></button>
+  <button class="plain" id="theme" data-label="theme" data-icon="moon"></button>
+  <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><div class="title"><h1 data-text="title"></h1><span id="origin"></span></div><p id="hint"></p></div>
+    <div class="actions"><button id="paste" data-icon="paste" data-text="paste"></button><button id="open" class="primary" data-icon="open" data-text="open"></button></div>
+  </div>
+  <input type="file" id="files" hidden multiple accept=".md,.txt,.markdown">
+  <div id="error" role="alert" hidden></div>
+  <div id="busy" role="status" hidden data-text="busy"></div>
+  <div class="workspace">
+    <section class="panel sheet" aria-labelledby="matrixTitle">
+      <div class="bar">
+        <h2 id="matrixTitle" data-icon="matrix" data-text="matrix"></h2>
+        <div class="spacer"></div>
+        <button id="hosts" data-icon="tune" data-text="hosts"></button>
+      </div>
+      <div class="filters">
+        <div class="tabs"><button id="all"></button><button id="conflict"></button><button id="review"></button></div>
+        <label class="search" data-icon="search"><input type="search" id="query" data-label="query"></label>
+      </div>
+      <div class="scroll" id="scroll"><table id="matrix" aria-labelledby="matrixTitle"></table></div>
+      <div id="empty" hidden></div>
+      <div class="summary"><span id="count" role="status"></span><div class="spacer"></div>
+        <button class="link" id="sample" data-text="sample" data-icon="reset"></button>
+        <button class="link" id="clear" data-text="clear" data-icon="bin"></button></div>
+      <div class="export"><h3 data-text="export"></h3><div class="spacer"></div>
+        <button data-icon="download" id="matrixSave" data-text="matrixSave"></button>
+        <button data-icon="download" id="listSave" data-text="listSave"></button></div>
+    </section>
+    <aside class="panel" id="inspector" aria-live="polite"></aside>
+  </div>
+  <footer><span id="foot" data-icon="lock" data-text="foot"></span><span>LXInvokeDaphne &nbsp; 0.1.0</span></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="bar"><h2 id="dialogTitle"></h2><div class="spacer"></div><button id="dialogLang" class="link"></button><button id="close" class="plain" data-icon="x" data-label="cancel"></button></div>
+  <div class="content"><div id="body"></div><p id="dialogError" role="alert" hidden></p></div>
+  <div class="buttons"><button id="cancel" data-text="cancel"></button><button id="apply" class="primary"></button></div>
+</dialog>
+<dialog id="palette" aria-labelledby="paletteTitle"><div class="bar"><h2 id="paletteTitle" data-text="find"></h2><div class="spacer"></div><button class="plain" id="escape" data-label="cancel" data-icon="x"></button></div>
+  <div class="content"><input id="find" type="search" data-label="find" autocomplete="off"><div id="hits"></div></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>'use strict'
+// Shared between the offline page and the stdio tool. No filesystem or host access.
+const Daphne = (() => {
+  const keys = ['visible','manual','model','honorManual','honorModel','hideWhenDisabled']
+  const manualKey = 'user-invocable', modelKey = 'disable-model-invocation'
+  const fields = ['name','description',manualKey,modelKey]
+  const bytes = s => new TextEncoder().encode(s).length
+  const plain = x => x && typeof x === 'object' && !Array.isArray(x)
+  const only = (x,names) => plain(x) && Object.keys(x).every(k=>names.includes(k))
+  const label = (x,n) => typeof x==='string' && x.trim() && x.length<=n &&
+    !/[\u0000-\u001f\u007f-\u009f\u2028-\u202e\u2066-\u2069]/u.test(x)
+  function fail(code){throw new Error(code)}
+
+  // Reject ambiguous JSON instead of accepting the last value of a policy.
+  function json(s) {
+    const data = JSON.parse(s), stack=[]
+    let last
+    for (const [token] of s.matchAll(/"(?:[^"\\]|\\.)*"|[{}:\[\]]/g)) {
+      if (token==='{' || token==='[') {
+        if(stack.length>=24) fail('json')
+        stack.push(new Set())
+      } else if(token==='}' || token===']') stack.pop()
+      else if(token===':'){
+        const key=JSON.parse(last), seen=stack.at(-1)
+        if(seen.has(key)) fail('duplicateJSON')
+        seen.add(key)
+      }
+      last=token
+    }
+    return data
+  }
+  function validateHosts(hosts) {
+    if(!Array.isArray(hosts)||!hosts.length||hosts.length>8) fail('hosts')
+    const names=new Set()
+    return hosts.map(h=>{
+      if(!only(h,['name',...keys]) || !label(h.name,48)) fail('hosts')
+      const n=h.name.normalize('NFKC').trim().toLowerCase()
+      if(names.has(n)) fail('sameHost')
+      names.add(n)
+      const out={name:h.name}
+      for(const key of keys){
+        if(h[key]!=null && typeof h[key]!=='boolean') fail('hosts')
+        out[key]=h[key]??null
+      }
+      return out
+    })
+  }
+  function parseHosts(s){
+    if(typeof s!=='string'||bytes(s)>32768) fail('hostSize')
+    let data
+    try {data=json(s)} catch(e){fail(e.message==='duplicateJSON'?'duplicateJSON':'json')}
+    return validateHosts(data)
+  }
+  const errors={
+    hosts:['Use 1–8 hosts with a name (1–48 characters) and only the listed true, false or null settings.','请填写 1–8 个宿主，每个名称 1–48 个字符。仅使用表内字段，值为 true、false 或 null。'],
+    sameHost:['Give each host a distinct name.','请为每个宿主填写不同的名称。'],
+    json:['Check JSON brackets, double quotes and commas.','请检查 JSON 的括号、双引号和逗号。'],
+    duplicateJSON:['Remove duplicate JSON keys.','请删除重复的 JSON 键。'],
+    hostSize:['Use a host table up to 32 KiB.','宿主表不能超过 32 KiB。'],
+    documents:['Choose 1–40 UTF-8 documents with valid file labels up to 255 characters.','请选择 1–40 份 UTF-8 文档，文件标识须有效且不超过 255 个字符。'],
+    size:['Limit each document to 128 KiB and the batch to 512 KiB.','单份文档上限 128 KiB，合计上限 512 KiB。'],
+    args:['Supply documents and hosts, with optional lang set to en or zh-CN.','请提供 documents 和 hosts，可选 lang 仅接受 en 或 zh-CN。']
+  }
+  function errorText(code,lang){
+    return (Object.hasOwn(errors,code)?errors[code]:errors.args)[Number(lang==='zh-CN')]
+  }
+
+  // Top-level scalars only. Indented content is never promoted to a policy.
+  function parse(doc,id) {
+    const input=doc.text.replace(/^\uFEFF/,'').split(/\r\n?|\n/)
+    const end=input.findIndex((line,i)=>i>0 && /^---[ \t]*$/.test(line))
+    const issues=[], lines=Object.create(null), values=Object.create(null)
+    let invalid=false
+    const seen=new Set()
+    function note(code,field='',line=null){
+      if(issues.length<32) issues.push({code,field,line})
+      else if(issues.length===32) issues.push({code:'limit',field:'',line})
+      if(!fields.slice(2).includes(field)) invalid=true
+    }
+    if(!/^---[ \t]*$/.test(input[0]) || end<0) note('fence','',1)
+    else if(end>256) note('limit','',257)
+    else {
+      let block='', nested=false
+      for(let i=1;i<end;i++){
+        const raw=input[i]
+        if(/^\s*(?:#.*)?$/.test(raw)) continue
+        if(/^\s/.test(raw)){
+          if(block==='description') values.description=true
+          else if(!block && !nested) note('syntax','',i+1)
+          continue
+        }
+        block='';nested=false
+        const match=/^(?:([A-Za-z0-9_-]+)|"([A-Za-z0-9_-]+)"|'([A-Za-z0-9_-]+)')[ \t]*:(?:[ \t]+(.*))?$/.exec(raw)
+        if(!match){note('syntax','',i+1);continue}
+        const k=match[1]||match[2]||match[3]
+        if(k.length>96){note('syntax','',i+1);continue}
+        let v=(match[4]||'').trim()
+        if(v.startsWith('#')) v=''
+        if(v.startsWith('"')||v.startsWith("'")){
+          const q=/^("[^"\\]*"|'[^']*')(?:[ \t]+#.*)?$/.exec(v)
+          if(q) v=q[1]
+          else if(![manualKey,modelKey].includes(k)) note('syntax','',i+1)
+        } else {
+          const comment=v.search(/[ \t]#/)
+          if(comment>=0) v=v.slice(0,comment).trimEnd()
+        }
+        if(seen.has(k)){
+          note('duplicate',k,i+1)
+          values[k]=null
+          continue
+        }
+        seen.add(k)
+        if(fields.includes(k)) lines[k]=i+1
+        if(k===modelKey || k===manualKey){
+          if(!/^(true|false)$/.test(v)) {note('boolean',k,i+1); values[k]=null}
+          else values[k]=v==='true'
+          continue
+        }
+        if(/^[|>][+-]?$/.test(v) && k!=='name'){
+          block=k
+          continue
+        }
+        if(!fields.includes(k)){
+          nested=!v
+          if(/^[&*!]/.test(v) || /^(?:user[-_]?invoca|disable[-_]?model|allow[-_]?implicit)/i.test(k)) note('syntax',k,i+1)
+          continue
+        }
+        if(/^(?:null|~)$/i.test(v)) v=''
+        if(/^[&*!|>{\[]/.test(v) || /:\s/.test(v) && !/^["']/.test(v)) note('syntax',k,i+1)
+        const scalar=v.replace(/^(['"])(.*)\1$/,'$2')
+        if(k==='name' && label(scalar,96)) values.name=scalar
+        if(k==='description' && scalar.trim()) values.description=true
+      }
+      for(const k of fields) if(!seen.has(k) || (['name','description'].includes(k) && !values[k] && values[k]!==null)) note('missing',k,lines[k]||null)
+    }
+    return {id,file:doc.file,name:values.name||null,lines,issues,invalid,
+      declarations:{userInvocable:values[manualKey]??null,disableModelInvocation:values[modelKey]??null},
+      end:issues[0]?.code==='fence'?0:Math.min(end,256)}
+  }
+  // Three-valued logic: a definite block dominates an unknown permission.
+  const and=(...xs)=>xs.includes(false)?false:xs.includes(null)?null:true
+  const not=x=>x===null?null:!x
+  function assess(s,h) {
+    const m=s.declarations.disableModelInvocation, u=s.declarations.userInvocable
+    const restrict=and(h.honorModel,s.lines[modelKey]?m:false)
+    let visible=and(h.visible,not(and(restrict,h.hideWhenDisabled)))
+    let model=and(h.model,not(restrict))
+    let manual=and(h.manual,not(and(h.honorManual,s.lines[manualKey]?not(u):false)))
+    if(s.invalid) visible=manual=model=null
+    const findings=[]
+    if(m===true && model!==false) findings.push(model?'modelGap':'modelCheck')
+    if(u===false && manual!==false) findings.push(manual?'manualGap':'manualCheck')
+    if([visible,manual,model].includes(null)) findings.push('uncertain')
+    if(manual===false&&model===false) findings.push('neither')
+    const status=findings.some(x=>x.endsWith('Gap'))?'conflict':findings.includes('uncertain')?'unknown':
+      findings.length||s.issues.length?'review':'ok'
+    return {host:h.name,visible,manual,model,status,findings}
+  }
+  const advice={
+    boolean:['Use unquoted true or false.','布尔值须为不带引号的 true 或 false。'],
+    duplicate:['Keep one definition and check its intent.','仅保留一次定义，并核实原意。'],
+    missing:['Supply or verify the missing value.','请补充或核实缺失值。'],
+    syntax:['Check unsupported syntax or field spelling.','请核实不支持的语法或字段拼写。'],
+    fence:['Put metadata between two --- lines at the start.','请将前置字段放在文件开头的两行 --- 之间。'],
+    limit:['Simplify the header to 256 lines or fewer and review additional errors.','请将前置字段缩减到 256 行以内，并复查其余问题。'],
+    modelGap:['Model invocation remains allowed. Set a host restriction before migration.','模型仍可自主调用。迁移前请在宿主上另设限制。'],
+    manualGap:['Manual invocation remains allowed. Restrict the user entry point.','用户仍可手动调用。请在宿主上限制手动入口。'],
+    modelCheck:['Verify that the host blocks automatic invocation.','请核实宿主能否阻止模型自主调用。'],
+    manualCheck:['Verify that the host blocks manual invocation.','请核实宿主能否阻止用户手动调用。'],
+    uncertain:['Confirm unknown capabilities and fix any field errors.','请核实未知能力，并修正字段错误。'],
+    neither:['Both entry points are blocked. Confirm this is intentional.','两个入口均已关闭，请确认是否符合预期。'],
+    ok:['Verify the declared settings on this host.','请在该宿主上复核所填设置。']
+  }
+  const say=(code,lang)=>advice[code][Number(lang==='zh-CN')]
+  function checklist(skills,lang) {
+    const zh=lang==='zh-CN'
+    const out=[zh?'人工迁移清单':'Manual migration checklist',
+      zh?'仅根据所填能力推导。逐项在目标环境复核。':'Based on declared capabilities only. Verify in the target environment.']
+    for(const s of skills) {
+      out.push('', '#'+s.id+'  '+s.file+'  '+(s.name||''))
+      for(const i of s.issues) out.push('[ ] '+(i.line?'L'+i.line+' ':'')+i.field+' '+say(i.code,lang))
+      for(const row of s.rows){
+        for(const code of row.findings.length?row.findings:['ok']){
+          const line=code.startsWith('model')?s.lines[modelKey]:code.startsWith('manual')?s.lines[manualKey]:0
+          out.push('[ ] '+row.host+' · '+(line?'L'+line+' · ':'')+say(code,lang))
+        }
+      }
+    }
+    return out.join('\n')+'\n'
+  }
+  function audit(args){
+    if(!only(args,['documents','hosts','lang']) || !['en','zh-CN',undefined].includes(args.lang)) fail('args')
+    const {documents,lang='en'}=args, hosts=validateHosts(args.hosts)
+    if(!Array.isArray(documents)||!documents.length||documents.length>40) fail('documents')
+    let total=0
+    const skills=documents.map((doc,i)=>{
+      if(!only(doc,['file','text'])||!label(doc.file,255)||typeof doc.text!=='string') fail('documents')
+      const n=bytes(doc.text)
+      total+=n
+      if(n>131072||total>524288) fail('size')
+      const s=parse(doc,i+1)
+      s.rows=hosts.map(h=>assess(s,h))
+      return s
+    })
+    return {version:'0.1.0',lang,hosts,skills,checklist:checklist(skills,lang)}
+  }
+  return {audit,json,parseHosts,validateHosts,keys,bytes,say,errorText,errors,advice}
+})()
+if(typeof module!=='undefined') module.exports=Daphne
+
+;
+'use strict'
+const messages={
+  offline:['Offline','离线运行'],find:['Find action','查找操作'],help:['How to read the matrix','矩阵使用说明'],theme:['Switch light or dark theme','切换浅色或深色主题'],
+  title:['Skill invocation','技能调用核对'],sampleTag:['Sample data','示例数据'],ownTag:['Your files','我的文档'],
+  hint:['Compare who can invoke each skill under different host policies.','对照不同宿主的策略，核实每项技能可由用户还是模型调用。'],
+  sampleHint:['Compare host policies. Select a cell to inspect it or open files to replace the examples.','打开文档可替换示例。选择矩阵中的单元格可查看来源。'],
+  paste:['Paste text','粘贴文本'],open:['Open SKILL.md','打开 SKILL.md'],busy:['Reading local files…','正在读取本地文档…'],
+  matrix:['Permission matrix','权限矩阵'],hosts:['Host settings','宿主设置'],query:['Find skill','查找技能'],all:['All skills','全部技能'],conflict:['Conflicts','限制落空'],review:['To review','待复核'],
+  skill:['Skill','技能'],unknown:['Unknown','未知'],both:['Both','均可调用'],manualOnly:['Manual only','仅手动'],modelOnly:['Model only','仅模型'],neither:['Neither','均不可用'],
+  sample:['Load examples','载入示例'],clear:['Clear','清空'],export:['Export all','导出全部'],matrixSave:['Matrix JSON','矩阵 JSON'],listSave:['Migration checklist','迁移清单'],
+  foot:['Local analysis only. No skill is run and no host is contacted.','仅在本地分析，不执行技能，不连接宿主。'],
+  cancel:['Cancel','取消'],close:['Close','关闭'],apply:['Apply settings','应用设置'],add:['Add document','添加文档'],edit:['Edit copy','编辑副本'],update:['Update copy','更新副本'],remove:['Remove','移除'],
+  pasteHint:['Paste a SKILL.md header or full document. Only the opening header is checked.','可粘贴 SKILL.md 前置字段或全文。只核对文件开头的前置字段。'],
+  file:['File label','文件标识'],source:['Document text','文档内容'],blank:['Paste some document text first.','请先粘贴文档内容。'],
+  yes:['Yes','是'],no:['No','否'],visible:['Visible to model','模型可见'],manual:['Manual invocation','用户手动调用'],model:['Model invocation','模型自主调用'],
+  honorManual:['Honor user limit','遵守手动限制'],honorModel:['Honor model limit','遵守模型限制'],hideWhenDisabled:['Hide on block','限制时隐藏'],
+  custom:['Custom hosts','自定义宿主'],demo:['Example hosts','示例宿主'],header:['Frontmatter','前置字段'],result:['Host verdict','宿主判定'],
+  ok:['No conflict','未见冲突'],statusReview:['Review needed','需复核'],statusConflict:['Restriction ignored','限制未生效'],statusUnknown:['Not verified','未核实'],
+  host:['Host','宿主'],hostNote:['Start with the three defaults. Then specify which restrictions the host honors. Unknown values stay unresolved when they affect the result.','先填三项默认能力，再标明宿主遵守哪些限制。若未知值会影响结果，则保留未知状态。'],
+  hostHelp:['Visible refers to the description in the model catalog. User limit applies user-invocable: false. Model limit applies disable-model-invocation: true. Hide on block also removes the description when that model restriction takes effect.','可见指模型目录中包含技能描述。手动限制对应 user-invocable: false，模型限制对应 disable-model-invocation: true。限制时隐藏指模型限制生效时也从目录移除描述。'],
+  demoNote:['These fictional hosts illustrate possible behavior. Replace them with policies you have verified.','当前为虚构宿主，用于演示不同策略。请替换为已核实的能力。'],
+  jsonMode:['Edit JSON','编辑 JSON'],formMode:['Edit table','编辑表格'],import:['Open JSON','打开 JSON'],saveHosts:['Save host JSON','保存宿主 JSON'],addHost:['Add host','增加宿主'],
+  defaults:['Default capabilities','默认能力'],rules:['Restrictions','限制规则'],table:['Host table','宿主表'],noDoc:['Open SKILL.md or paste a document to begin.','打开 SKILL.md 或粘贴文档即可开始。'],
+  empty:['No matches. Clear the filters to see all skills.','无匹配项。清除筛选即可查看全部技能。'],reset:['Clear filters','清除筛选'],choose:['Select a cell to see the source and host decision.','选择单元格以查看原文及宿主判定。'],
+  invalidFile:['Could not read UTF-8 text. Check the encoding and choose the file again.','无法读取 UTF-8 文本。请核实编码后重新选择文档。'],
+  clearNote:['Remove the current documents from this page? The original files will stay unchanged.','从当前页面移除这些文档？原始文件会保持不变。'],
+  sampleNote:['Replace the current documents and host settings with the examples? Save any results you need first.','用示例替换当前文档与宿主设置？请先导出要保留的结果。'],
+  removeNote:['Remove this copy from the matrix? The original file stays unchanged.','从矩阵中移除此副本？原始文件会保持不变。'],
+  noHeader:['No complete frontmatter block found.','未发现完整的前置字段区块。'],
+  reasons:['Decision details','判定依据'],line:['Line','行号'],issues:['Field checks','字段检查'],missing:['Not set','未声明'],unsupported:['Check value','核实取值'],
+  saved:['Download requested. Check your browser downloads.','已请求下载，请查看浏览器下载记录。'],memory:['Language changed for this session. Storage is unavailable.','存储不可用，语言切换仅对本次会话生效。'],
+  start:['Open up to 40 UTF-8 files (128 KiB each, 512 KiB total), or paste text. Your first input replaces the sample files. Later inputs are added. Changes affect in-memory copies only. Reloading discards this work.','可打开最多 40 份 UTF-8 文档（单份 128 KiB、合计 512 KiB），也可粘贴。首次输入替换示例文档，之后的输入会追加。仅编辑内存副本，重载后工作内容清空。'],
+  read:['Each cell combines manual and model access. Select it to see visibility separately. A triangle means a requested block failed. A question mark indicates unresolved access. To review includes uncertain results, field issues and two blocked entry points. A skill may appear under both filters.','每格汇总用户手动与模型自主调用。选中后可单独查看模型可见性。三角形表示限制落空，问号表示调用权限未明。“待复核”含未知、字段问题及双入口关闭的情况。同一技能可同时出现在两个筛选结果中。'],
+  limits:['Use a --- header with top-level name, description and unquoted lowercase booleans. Missing optional flags use the host defaults and prompt review. Unsupported syntax may be ambiguous. No sidecar files, host overrides or skill bodies are evaluated.','请在 --- 围栏中填写顶层 name、description 和不带引号的小写布尔值。省略可选开关时沿用宿主默认能力，并提示复核。复杂语法可能有歧义。不读取附加策略文件，不探测宿主覆盖规则，不解析技能正文。'],
+  privacy:['Exports always cover all documents and hosts, including labels, skill names and findings. They omit descriptions and bodies. Inspect reports before sharing. Only the selected language is saved locally.','导出始终覆盖全部文档和宿主，包含标识、技能名和判断结果，省略描述与正文。分享前请检查报告。本机只保存所选语言。'],
+  findHint:['Type to filter. Enter focuses an action. Esc returns.','输入关键词筛选，回车定位操作，Esc 返回。'],none:['No matching action','未找到对应操作'],
+  count:['{n} of {total} skills  ·  {hosts} hosts','显示 {n} / {total} 项技能  ·  {hosts} 个宿主'],
+  fieldCount:['{n} field issues','{n} 条字段问题'],fieldOne:['1 field issue','1 条字段问题'],inspect:['Inspect','核对'],fileID:['Document','文档'],showAll:['Show all header lines','查看全部前置字段'],hideExtra:['Show relevant lines','仅看相关行'],
+  exampleEdit:['Saving this example starts a new set with just this copy.','保存此示例后将以这份副本单独开始核对。'],
+  noConflict:['The declared settings match these restrictions. Verify them on the target host.','所填设置与这些限制相符。请在目标宿主上复核。'],
+  fallback:['No access flags set. Check the host defaults.','未声明调用开关，请核实宿主默认设置。'],
+  onlySim:['Decisions reflect the declared table only.','仅按所填宿主表推导。'],rowIssue:['Field issue','字段问题'],jump:['View source line','查看原文行'],focus:['Selected host','已选宿主'],
+  noMatch:['No action selected','未选择操作'],examplePolicy:['Example policies','示例策略'],defaultHost:['Host','宿主']
+}
+if(typeof module!=='undefined') module.exports=messages
+
+;
+'use strict'
+const $=id=>document.getElementById(id)
+const key='LXInvokeDaphne.lang'
+let lang='en'
+try {if(localStorage.getItem(key)==='zh-CN') lang='zh-CN'} catch {}
+const tr=k=>messages[k][Number(lang==='zh-CN')]
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
+const tri=x=>tr(x===null?'unknown':x?'yes':'no')
+const paths={
+  shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5z M8.5 11.5l2.5 2.5 5-5',
+  lock:'M5 10h14v11H5z M8 10V7a4 4 0 1 1 8 0v3 M12 14v3',
+  open:'M3 18V5h7l2 3h8v3M3 19l3-8h16l-3 8z',
+  paste:'M9 5H5v16h14V5h-4M9 3h6v4H9zM9 11h6m-6 4h4',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+  help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M9.5 9a2.5 2.5 0 1 1 4 2q-1.5 1-1.5 2.5M12 17h.01',
+  moon:'M10 3a9 9 0 1 0 11 11A8 8 0 0 1 10 3Z',
+  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+  matrix:'M3 4h18v16H3zM3 9h18M3 14.5h18M9 4v16m6-16v16',
+  tune:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  x:'M6 6l12 12M6 18 18 6',plus:'M12 5v14M5 12h14',reset:'M4 11a8 8 0 1 1 2 7M4 4v7h6',
+  bin:'M4 6h16m-14 0 1 15h10l1-15M9 5V3h6v2m-5 5v7m4-7v7',
+  download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  file:'M6 2h8l5 5v15H6zM14 2v6h5m-10 5h7m-7 4h5',
+  manual:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M5 21v-2a7 6 0 0 1 14 0v2',
+  model:'M12 3q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9ZM19 3v4m-2-2h4',
+  visible:'M2 12q10-15 20 0-10 15-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  both:'M7 8a3 3 0 1 0 .01 0M2 20a5 5 0 0 1 10 0M17 3q0 6 5 6-5 0-5 6 0-6-5-6 5 0 5-6Z',
+  neither:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M6 6l12 12',
+  conflict:'M12 3 1.8 21h20.4zM12 9v5m0 3h.01',check:'M4 12l5 5L20 6',
+  edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',code:'M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+  box:'M12 2 2 7l10 5 10-5zM2 7v10l10 5 10-5V7M12 12v10',
+  layers:'M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  cloud:'M7 19a5 5 0 0 1-1-10 7 7 0 0 1 13 2 4 4 0 0 1-1 8z',
+  list:'M9 6h12m-12 6h12M9 18h12M3 5l1 1 2-2m-3 7 1 1 2-2m-3 7 1 1 2-2'
+}
+function icon(k){return '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'}
+const sampleHosts=()=>[
+  {name:'Atlas',visible:true,manual:true,model:true,honorManual:true,honorModel:true,hideWhenDisabled:true},
+  {name:'Orbit',visible:true,manual:true,model:true,honorManual:false,honorModel:false,hideWhenDisabled:false},
+  {name:'Nimbus',visible:true,manual:true,model:true,honorManual:true,honorModel:null,hideWhenDisabled:null}
+]
+function examples(){
+  return [
+    ['publish-notes','Publish release notes.',true,true],
+    ['trace-imports','Map local imports.',true,false],
+    ['index-context','Index background terms.',false,false],
+    ['archive-drafts','Archive completed drafts.',true,'yes'],
+    ['extract-tables','Read column headings.',true,undefined],
+    ['sync-labels','Compare label lists.',true,false,'\nuser-invocable: false']
+  ].map(([name,desc,user,model,extra=''])=>({file:'SKILL.md',text:['---','name: '+name,'description: '+desc,'user-invocable: '+user+extra,...(model===undefined?[]:['disable-model-invocation: '+model]),'---','',desc].join('\n')}))
+}
+let docs=examples(),hosts=sampleHosts(),demo=true,custom=false,filter='all',selected=1,hostIndex=1,report,expanded=false
+let errorCode='',mode='',draft=[],asJSON=false,dialogCode='',toastTimer,revision=0
+const btn=(id,k,symbol,style='')=>'<button type="button" class="'+style+'" id="'+id+'">'+(symbol?icon(symbol):'')+tr(k)+'</button>'
+function inform(code){
+  clearTimeout(toastTimer)
+  $('toast').textContent=tr(code)
+  $('toast').hidden=false
+  toastTimer=setTimeout(()=>$('toast').hidden=true,3200)
+}
+const errorString=k=>Object.hasOwn(messages,k)?tr(k):Daphne.errorText(k,lang)
+function error(code=''){
+  errorCode=code
+  $('error').hidden=!code
+  $('error').textContent=code?errorString(code):''
+}
+function localize(){
+  document.documentElement.lang=lang
+  document.title=tr('title')+' · LXInvokeDaphne'
+  document.querySelectorAll('[data-text]').forEach(e=>e.textContent=tr(e.dataset.text))
+  document.querySelectorAll('[data-icon]').forEach(e=>{
+    e.querySelector(':scope > .ic')?.remove()
+    e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon))
+  })
+  document.querySelectorAll('[data-label]').forEach(e=>{
+    const txt=tr(e.dataset.label)
+    e.setAttribute('aria-label',txt)
+    if(e.tagName==='INPUT') e.placeholder=txt
+    else e.title=txt
+  })
+  $('en').setAttribute('aria-pressed',lang==='en')
+  $('zh').setAttribute('aria-pressed',lang==='zh-CN')
+  $('dialogLang').textContent=lang==='en'?'简体中文':'English'
+  $('dialogLang').lang=lang==='en'?'zh-CN':'en'
+  error(errorCode)
+}
+function setLanguage(next){
+  if(mode==='hosts'&&!asJSON) readGrid()
+  lang=next
+  $('toast').hidden=true
+  try{localStorage.setItem(key,lang)}catch{inform('memory')}
+  const whyOpen=$('why')?.open, previous=$('scroll').scrollTop
+  const codeScroll=document.querySelector('.source')?.scrollTop
+  localize()
+  render()
+  $('scroll').scrollTop=previous
+  if(whyOpen&&$('why')) $('why').open=true
+  if(codeScroll) document.querySelector('.source').scrollTop=codeScroll
+  if(mode) drawDialog(true)
+}
+function status(row){
+  return tr(({ok:'ok',review:'statusReview',conflict:'statusConflict',unknown:'statusUnknown'})[row.status])
+}
+function access(row) {
+  if(row.manual===null || row.model===null) return ['unknown','help']
+  return row.manual?(row.model?['both','both']:['manualOnly','manual']):(row.model?['modelOnly','model']:['neither','neither'])
+}
+function fieldCount(n){return n===1?tr('fieldOne'):tr('fieldCount').replace('{n}',n)}
+function cell(s,row,i){
+  const [key,symbol]=access(row), gap=row.status==='conflict'
+  const detail=[row.host,tr(key),tr('visible')+' '+tri(row.visible),tr('manual')+' '+tri(row.manual),tr('model')+' '+tri(row.model),status(row),...(s.issues.length?[fieldCount(s.issues.length)]:[])].join(' · ')
+  return '<td><button class="cell '+key+(gap?' gap':'')+'" data-h="'+i+'" data-s="'+s.id+'" aria-pressed="'+(selected===s.id&&hostIndex===i)+'" title="'+esc(detail)+'" aria-label="'+esc((s.name||s.file)+' · '+detail)+'">'+
+    '<span>'+icon(symbol)+tr(key)+'</span>'+(gap?icon('conflict'):'')+'</button></td>'
+}
+function render(){
+  report=docs.length?Daphne.audit({documents:docs,hosts,lang}):{skills:[]}
+  $('origin').textContent=tr(demo?'sampleTag':'ownTag')
+  $('origin').hidden=!docs.length
+  $('hint').textContent=tr(demo?'sampleHint':'hint')
+  $('open').title=tr(demo?'sampleHint':'start')
+  $('sample').hidden=demo&&!custom&&docs.length===examples().length
+  for(const id of ['matrixSave','listSave','clear']) $(id).disabled=!docs.length
+  renderTable()
+}
+function renderTable(){
+  const q=$('query').value.trim().toLowerCase()
+  const {skills}=report
+  const groups={all:skills,conflict:skills.filter(s=>s.rows.some(r=>r.status==='conflict')),
+    review:skills.filter(s=>s.issues.length||s.rows.some(r=>['unknown','review'].includes(r.status)))}
+  for(const [id,arr] of Object.entries(groups)){
+    $(id).innerHTML=tr(id)+' <span>'+arr.length+'</span>'
+    $(id).setAttribute('aria-pressed',filter===id)
+  }
+  const shown=groups[filter].filter(s=>[s.name,s.file,String(s.id)].some(x=>x&&x.toLowerCase().includes(q)))
+  if(!shown.some(s=>s.id===selected)) {selected=shown[0]?.id||0;expanded=false}
+  const header=hosts.map((h,i)=>'<th scope="col">'+icon(['layers','box','cloud'][i%3])+'<bdi>'+esc(h.name)+'</bdi></th>').join('')
+  const rows=shown.map(s=>'<tr class="'+(selected===s.id?'current':'')+'"><th scope="row"><div class="doc">'+
+    '<span class="docicon">'+icon('file')+'</span><span><bdi>'+esc(s.name||s.file)+'</bdi><small><bdi>'+esc(s.file)+'</bdi> · #'+String(s.id).padStart(2,'0')+'</small></span>'+
+    (s.issues.length?'<span class="warn" role="img" title="'+fieldCount(s.issues.length)+'" aria-label="'+fieldCount(s.issues.length)+'">'+icon('conflict')+'</span>':'')+'</div></th>'+
+    s.rows.map((r,i)=>cell(s,r,i)).join('')+'</tr>').join('')
+  $('matrix').innerHTML='<thead><tr><th scope="col">'+tr('skill')+'</th>'+header+'</tr></thead><tbody>'+rows+'</tbody>'
+  $('count').textContent=tr('count').replace('{n}',shown.length).replace('{total}',skills.length).replace('{hosts}',hosts.length)
+  $('empty').hidden=!!shown.length
+  $('empty').innerHTML=docs.length?tr('empty')+btn('reset','reset','reset','link'):tr('noDoc')
+  if($('reset')) $('reset').onclick=resetView
+  inspect()
+}
+function resetView(){
+  $('query').value=''
+  filter='all'
+  render()
+}
+function inspect(){
+  const s=report.skills[selected-1]
+  if(!s){$('inspector').innerHTML='<div class="blank">'+icon('matrix')+tr(docs.length?'choose':'noDoc')+'</div>';return}
+  const h=hosts[hostIndex],row=s.rows[hostIndex],gap=row.status==='conflict'
+  const lines=docs[selected-1].text.replace(/^\uFEFF/,'').split(/\r\n?|\n/).slice(0,s.end+1)
+  const focus=new Set(s.issues.map(x=>x.line))
+  for(const f of row.findings) {
+    if(f.startsWith('model')) focus.add(s.lines['disable-model-invocation'])
+    if(f.startsWith('manual')) focus.add(s.lines['user-invocable'])
+  }
+  const code=s.end?lines.map((line,i)=>{
+    if(!expanded&&lines.length>8 && ![0,s.end].includes(i)&&!focus.has(i+1)&&!Object.values(s.lines).includes(i+1)) return ''
+    const m=/^([^:]+:)(.*)$/.exec(line)
+    return '<div class="line '+(focus.has(i+1)?'hot':'')+'"><span>'+(i+1)+'</span><code>'+(m?'<b>'+esc(m[1])+'</b>'+esc(m[2]):esc(line))+'</code></div>'
+  }).join(''):'<p>'+tr('noHeader')+'</p>'
+  const details=['visible','manual','model'].map(k=>'<div class="decision">'+icon(k)+tr(k)+'<strong class="v'+row[k]+'">'+icon(row[k]===null?'help':row[k]?'check':'x')+tri(row[k])+'</strong></div>').join('')
+  const findings=s.issues.map(i=>'<p><b>'+(i.line?'L'+i.line+' ':'')+esc(i.field)+'</b> '+Daphne.say(i.code,lang)+'</p>').join('')+
+    row.findings.map(k=>'<p>'+Daphne.say(k,lang)+'</p>').join('')
+  const options=hosts.map((a,i)=>'<option value="'+i+'" '+(i===hostIndex?'selected':'')+'>'+esc(a.name)+'</option>').join('')
+  $('inspector').innerHTML='<div class="code"><div class="codebar">'+icon('code')+'<strong>'+tr('header')+' · #'+String(s.id).padStart(2,'0')+'</strong><div class="spacer"></div>'+btn('edit','edit','edit','link')+'</div>'+
+    '<div class="source">'+code+'</div>'+(lines.length>8?btn('expand',expanded?'hideExtra':'showAll',null,'link'):'')+'</div>'+
+    '<div class="analysis"><div class="verdict"><h2>'+tr('result')+'</h2><select id="focus" aria-label="'+tr('focus')+'">'+options+'</select></div>'+
+    '<div class="decisions">'+details+'</div><div class="notice '+row.status+'"><strong>'+icon(gap?'conflict':row.status==='ok'?'check':'help')+status(row)+'</strong>'+
+    (findings||'<p>'+tr('noConflict')+'</p>')+'</div>'+
+    '<details id="why"><summary>'+tr('reasons')+'</summary>'+Daphne.keys.map(k=>'<div>'+tr(k)+'<b>'+tri(h[k])+'</b></div>').join('')+'<p>'+tr('hostHelp')+'</p></details>'+
+    '<div class="asidefoot"><span>'+tr(custom?'custom':'demo')+'</span>'+btn('remove','remove','bin','link')+'</div></div>'
+  $('focus').onchange=e=>selectCell(selected,Number(e.target.value),'focus')
+  $('edit').onclick=()=>show('edit')
+  $('remove').onclick=()=>show('remove')
+  if($('expand')) $('expand').onclick=()=>{expanded=!expanded;inspect();$('expand').focus()}
+}
+function selectCell(id,i,focus){
+  selected=id;hostIndex=i;expanded=false
+  document.querySelectorAll('.cell').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.s)===id && Number(b.dataset.h)===i))
+  document.querySelectorAll('tbody tr').forEach(r=>r.classList.toggle('current',!!r.querySelector('[aria-pressed=true]')))
+  inspect()
+  if(focus){
+    $(focus).focus({preventScroll:true})
+    $('matrix').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})
+  }
+}
+
+function save(name,s,type='text/plain'){
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([s],{type:type+';charset=utf-8'}))
+  link.download=name
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),15000)
+  inform('saved')
+}
+function saveJSON(name,data){save(name+'.json',JSON.stringify(data,null,2)+'\n','application/json')}
+function changeDocs(next,idx=1,sample=false){
+  if(next.length) Daphne.audit({documents:next,hosts,lang})
+  docs=next
+  selected=idx;expanded=false;demo=sample
+  revision++
+  error()
+  resetView()
+  $('matrix').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})
+}
+function addDocs(add){
+  const prev=demo?[]:docs
+  changeDocs([...prev,...add],prev.length+1)
+}
+async function read(file){
+  const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer())
+  if(text.includes('\0')) throw Error('invalidFile')
+  return text
+}
+async function importFiles(files){
+  if(!files.length)return
+  const stamp=++revision
+  $('busy').hidden=false
+  $('open').disabled=true
+  error()
+  try{
+    if(files.length+(demo?0:docs.length)>40) throw Error('documents')
+    if(files.some(f=>f.size>131072)||files.reduce((a,f)=>a+f.size,0)>524288) throw Error('size')
+    const add=await Promise.all(files.map(async file=>({file:file.name,text:await read(file)})))
+    if(stamp===revision)addDocs(add)
+  }catch(e){if(stamp===revision)error(['documents','size'].includes(e.message)?e.message:'invalidFile')}
+  finally{$('busy').hidden=true;$('open').disabled=false}
+}
+function dialogError(code=''){
+  dialogCode=code
+  $('dialogError').hidden=!code
+  $('dialogError').textContent=code?errorString(code):''
+}
+function readGrid(){
+  draft=Array.from($('grid').rows).slice(2).map(row=>{
+    const h={name:row.querySelector('input').value}
+    row.querySelectorAll('select').forEach((select,i)=>h[Daphne.keys[i]]=JSON.parse(select.value))
+    return h
+  })
+}
+function hostGrid(){
+  const header=Daphne.keys.map(k=>'<th scope="col">'+tr(k)+'</th>').join('')
+  return '<div class="scroll"><table id="grid"><thead><tr><th rowspan="2">'+tr('host')+'</th><th colspan="3">'+tr('defaults')+'</th><th colspan="3">'+tr('rules')+'</th><th rowspan="2"></th></tr><tr>'+header+'</tr></thead><tbody>'+
+    draft.map((h,i)=>'<tr><td><input aria-label="'+tr('host')+' '+(i+1)+'" maxlength="48" value="'+esc(h.name)+'"></td>'+
+      Daphne.keys.map(k=>'<td><select aria-label="'+tr('host')+' '+(i+1)+' · '+tr(k)+'">'+[true,false,null].map(x=>'<option value="'+x+'" '+(h[k]===x?'selected':'')+'>'+tri(x)+'</option>').join('')+'</select></td>').join('')+
+      '<td><button class="plain" data-delete="'+i+'" aria-label="'+tr('remove')+' '+(i+1)+'" '+(draft.length<2?'disabled':'')+'>'+icon('bin')+'</button></td></tr>').join('')+'</tbody></table></div>'
+}
+function currentHosts(){if(asJSON)return Daphne.parseHosts($('json').value);readGrid();return Daphne.validateHosts(draft)}
+function show(type){
+  if(!$('busy').hidden) return
+  mode=type
+  asJSON=false
+  draft=hosts.map(h=>({...h}))
+  dialogCode=''
+  drawDialog()
+  $('dialog').showModal()
+  if(type==='paste'||type==='edit') $('source').focus()
+  else $('cancel').focus()
+}
+function drawDialog(preserve=false){
+  const saved={}
+  for(const id of ['json','source','fileName']) if(preserve&&$(id)) saved[id]=$(id).value
+  const content=$('body')
+  $('dialog').className=mode
+  $('dialogTitle').textContent=tr(mode)
+  $('apply').textContent=tr(({hosts:'apply',paste:'add',edit:'update',help:'close'})[mode]||mode)
+  $('cancel').hidden=mode==='help'
+  dialogError(dialogCode)
+  if(mode==='hosts'){
+    content.innerHTML='<p>'+tr('hostNote')+'</p>'+(!custom?'<p class="callout">'+tr('demoNote')+'</p>':'')+
+      '<div class="tools">'+btn('jsonMode',asJSON?'formMode':'jsonMode',asJSON?'matrix':'code')+
+      btn('import','import','open')+btn('saveHosts','saveHosts','download')+'<input type="file" id="hostFile" accept=".json" hidden><div class="spacer"></div>'+
+      (!asJSON?btn('addHost','addHost','plus'):'')+'</div>'+
+      (asJSON?'<textarea aria-label="'+tr('table')+'" id="json" spellcheck="false"></textarea>':hostGrid())+'<p>'+tr('hostHelp')+'</p>'
+    if(asJSON) $('json').value=saved.json??JSON.stringify(draft,null,2)
+    else {
+      $('addHost').disabled=draft.length>=8
+      $('addHost').onclick=()=>{
+        readGrid()
+        draft.push({...Object.fromEntries(Daphne.keys.map(k=>[k,null])),name:''})
+        drawDialog()
+        document.querySelector('#grid tbody tr:last-child input').focus()
+      }
+      document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{
+        readGrid();draft.splice(Number(b.dataset.delete),1);drawDialog()
+      })
+    }
+    $('jsonMode').onclick=()=>{
+      try{
+        if(asJSON) draft=currentHosts()
+        else readGrid()
+        asJSON=!asJSON;dialogError();drawDialog()
+      }catch(e){dialogError(e.message)}
+    }
+    $('saveHosts').onclick=()=>{try{saveJSON('hosts',currentHosts())}catch(e){dialogError(e.message)}}
+    $('import').onclick=()=>$('hostFile').click()
+    $('hostFile').onchange=async e=>{
+      const target=e.target,f=target.files[0]
+      if(!f)return
+      target.value=''
+      if(f.size>32768)return dialogError('hostSize')
+      try{
+        const parsed=Daphne.parseHosts((await read(f)).replace(/^\uFEFF/,''))
+        if(target!==$('hostFile')||mode!=='hosts')return
+        draft=parsed
+        asJSON=false;dialogError();drawDialog()
+      }catch(e){if(target===$('hostFile')) dialogError(['hosts','sameHost','json','duplicateJSON'].includes(e.message)?e.message:'invalidFile')}
+    }
+  } else if(mode==='paste'||mode==='edit'){
+    const doc=mode==='edit'?docs[selected-1]:{file:'SKILL.md',text:''}
+    content.innerHTML='<p>'+tr('pasteHint')+'</p>'+(mode==='edit'&&demo?'<p class="callout">'+tr('exampleEdit')+'</p>':'')+'<label>'+tr('file')+'<input id="fileName" maxlength="255"></label><label>'+tr('source')+'<textarea id="source" spellcheck="false"></textarea></label>'
+    $('source').value=saved.source??doc.text
+    $('fileName').value=saved.fileName??doc.file
+  } else if(mode==='help'){
+    content.innerHTML=['start','read','hostHelp','limits','privacy','findHint'].map(k=>'<p>'+tr(k)+'</p>').join('')
+  } else content.innerHTML='<p>'+tr(mode+'Note')+'</p>'
+}
+$('apply').onclick=()=>{
+  try{
+    if(mode==='hosts'){
+      const next=currentHosts()
+      hosts=next;hostIndex=Math.min(hostIndex,hosts.length-1)
+      custom=JSON.stringify(hosts)!==JSON.stringify(sampleHosts())
+      render()
+    }else if(mode==='paste'||mode==='edit'){
+      const item={file:$('fileName').value,text:$('source').value}
+      if(!item.text.trim())return dialogError('blank')
+      if(mode==='paste'||demo) addDocs([item])
+      else changeDocs(docs.map((d,i)=>i===selected-1?item:d),selected)
+    }else if(mode==='clear')changeDocs([])
+    else if(mode==='sample'){hosts=sampleHosts();hostIndex=1;custom=false;changeDocs(examples(),1,true)}
+    else if(mode==='remove')changeDocs(docs.filter((_,i)=>i!==selected-1),Math.max(1,selected-1),demo&&docs.length>1)
+    $('dialog').close()
+  }catch(e){dialogError(e.message)}
+}
+$('dialog').onclose=()=>{mode='';$('body').replaceChildren();draft=[]}
+$('close').onclick=$('cancel').onclick=()=>$('dialog').close()
+$('dialogLang').onclick=()=>setLanguage(lang==='en'?'zh-CN':'en')
+$('open').onclick=()=>$('files').click()
+$('files').onchange=e=>{const files=Array.from(e.target.files);e.target.value='';importFiles(files)}
+$('en').onclick=()=>setLanguage('en')
+$('zh').onclick=()=>setLanguage('zh-CN')
+$('theme').onclick=()=>{
+  $('theme').dataset.icon=document.body.classList.toggle('dark')?'sun':'moon'
+  $('theme').innerHTML=icon($('theme').dataset.icon)
+}
+for(const k of ['help','hosts','paste','clear','sample'])$(k).onclick=()=>show(k)
+for(const k of ['all','conflict','review'])$(k).onclick=()=>{filter=k;renderTable()}
+$('query').oninput=renderTable
+$('matrix').onclick=e=>{
+  const b=e.target.closest('[data-h]')
+  if(b) selectCell(Number(b.dataset.s),Number(b.dataset.h))
+}
+$('matrixSave').onclick=()=>saveJSON('invocation-matrix',{...report,sampleDocuments:demo,exampleHosts:!custom})
+$('listSave').onclick=()=>save('migration-checklist.txt',(demo?tr('sampleTag')+'\n':'')+(!custom?tr('demoNote')+'\n':'')+report.checklist)
+let matches=[],prior
+function find(){
+  const q=$('find').value.toLowerCase().trim()
+  matches=['hosts','open','paste','query','all','conflict','review','matrixSave','listSave','help','theme','sample','clear','edit','remove'].filter(k=>{
+    const b=$(k)
+    return b&&!b.disabled&&!b.hidden&&tr(k).toLowerCase().includes(q)
+  })
+  $('hits').innerHTML=matches.map(k=>'<button data-target="'+k+'">'+tr(k)+'</button>').join('')||tr('none')
+}
+function palette(){
+  if($('dialog').open||$('palette').open)return
+  prior=document.activeElement
+  $('find').value=''
+  find()
+  $('palette').showModal()
+  $('find').focus()
+}
+function target(id){
+  $('palette').close()
+  $(id)?.focus()
+}
+$('commands').onclick=palette
+$('find').oninput=find
+$('find').onkeydown=e=>{if(e.key==='Enter'&&matches.length){e.preventDefault();target(matches[0])}}
+$('hits').onclick=e=>{if(e.target.dataset.target) target(e.target.dataset.target)}
+$('escape').onclick=()=>{$('palette').close();prior?.focus()}
+document.addEventListener('keydown',e=>{
+  if(e.altKey&&(e.key==='/'||e.code==='Slash')){e.preventDefault();palette()}
+  if(e.key==='Escape'&&$('palette').open){e.preventDefault();$('escape').click()}
+})
+localize()
+render()
+</script>
+</body>
+</html>

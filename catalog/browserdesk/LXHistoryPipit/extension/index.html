@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>LXHistoryPipit</title>
+  <link rel="icon" href="icon32.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="core.js"></script>
+  <script defer src="words.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><img width="36" height="36" alt="" src="icon48.png">LXHistoryPipit</div>
+  <div class="mode" data-icon="shield"><span id="mode"></span></div>
+  <div class="spacer"></div>
+  <button id="find" class="sub" data-icon="search"><span data-i="find"></span><kbd>Alt /</kbd></button>
+  <button id="help" class="sub" data-icon="help" data-i="help"></button>
+  <div class="switch"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main>
+  <div class="heading">
+    <div class="caption"><h1 data-i="title"></h1><strong id="source"></strong></div>
+    <div class="actions">
+      <button id="open" data-i="open" data-icon="folder"></button>
+      <button id="export" data-i="export" data-icon="down"></button>
+      <button id="capture" class="primary" data-i="capture" data-icon="plus" hidden></button>
+    </div>
+  </div>
+  <div role="status" id="notice"></div>
+  <div class="desk">
+    <aside>
+      <section>
+        <div class="line">
+          <h2 id="month"></h2>
+          <button id="prev" class="square" data-label="prev" data-icon="left"></button>
+          <button id="next" class="square" data-label="next" data-icon="right"></button>
+        </div>
+        <div class="week" id="week"></div><div id="calendar"></div>
+        <div class="calNote"><i></i><span data-i="calNote"></span></div>
+      </section>
+      <section class="filters">
+        <div class="line"><h2 data-i="filters" data-icon="filter"></h2><button class="link" id="reset" data-i="reset"></button></div>
+        <label><span data-i="from"></span><input id="from" type="date"></label>
+        <label><span data-i="to"></span><input id="to" type="date"></label>
+        <label><span data-i="include"></span><input id="include" data-ph="all" maxlength="2000" spellcheck="false" autocomplete="off"></label>
+        <label><span data-i="exclude"></span><input id="exclude" placeholder="private.example.org" maxlength="2000" spellcheck="false" autocomplete="off"></label>
+        <small data-i="hostNote"></small>
+      </section>
+      <section class="line bottom"><button id="sample" class="sub" data-i="sample"></button><button id="clear" class="sub" data-icon="clear" data-i="clear"></button></section>
+    </aside>
+    <article>
+      <section class="summary">
+        <div class="stats">
+          <div id="period"></div>
+          <div class="number"><b id="count" aria-live="polite"></b> <span data-i="visits"></span></div>
+          <div id="breakdown"></div>
+        </div>
+        <div class="trend">
+          <div class="legend"><span id="scale"></span><span><i></i><span data-i="visits"></span></span><span><i></i><span data-i="sites"></span></span></div>
+          <div id="plot" role="img"></div>
+        </div>
+      </section>
+      <div class="results">
+        <div class="tools">
+          <label class="searchBox" data-icon="search"><input id="search" type="search" maxlength="512" data-ph="search" data-label="search" spellcheck="false" autocomplete="off"></label>
+          <select id="sort" data-label="sort"><option value="new" data-i="new"></option><option value="old" data-i="old"></option></select>
+        </div>
+        <div id="rows"></div>
+        <footer class="line"><span id="page"></span><button id="back" class="square" data-label="back" data-icon="left"></button><button id="more" class="square" data-label="more" data-icon="right"></button></footer>
+      </div>
+    </article>
+  </div>
+</main>
+<dialog id="importDialog">
+  <h2 data-i="open"></h2><p data-i="importHelp"></p>
+  <div id="drop"><label class="pick"><span data-i="pick" data-icon="folder"></span><input id="files" type="file" accept=".json,application/json" multiple></label><span data-i="drop"></span></div>
+  <p id="importError" role="alert"></p>
+  <p class="hint" id="method"></p><button id="instructions" class="link" data-i="how"></button>
+</dialog>
+<dialog id="captureDialog">
+  <h2 data-i="capture"></h2>
+  <div class="switch in"><button id="enIn" lang="en">English</button><button id="zhIn" lang="zh-CN">简体中文</button></div>
+  <p data-i="consent"></p>
+  <div class="pair">
+    <label><span data-i="from"></span><input id="since" type="date" required></label>
+    <label><span data-i="to"></span><input id="until" type="date" required></label>
+  </div>
+  <label><span data-i="include"></span><input id="allowSites" data-ph="all" maxlength="2000" autocomplete="off"></label>
+  <label><span data-i="exclude"></span><input id="blockSites" placeholder="private.example.org" maxlength="2000" autocomplete="off"></label>
+  <small data-i="hostNote"></small>
+  <label class="check"><input id="strip" type="checkbox" checked><span data-i="strip"></span></label>
+  <p class="hint" data-i="privacy"></p>
+  <p id="readError" role="alert"></p><div class="actions"><button id="cancel" data-i="cancel"></button><button id="read" class="primary" data-i="read"></button></div>
+</dialog>
+<dialog id="exportDialog">
+  <h2 data-i="export"></h2><p id="exportInfo"></p>
+  <label class="check"><input id="stripExport" type="checkbox"><span data-i="strip"></span></label>
+  <p class="hint" data-i="plain"></p><p id="saveError" role="alert"></p><button class="primary" id="save" data-i="save" data-icon="down"></button>
+</dialog>
+<dialog id="helpDialog"><h2 data-i="how"></h2><h3 data-i="step1"></h3><p data-i="install"></p><h3 data-i="step2"></h3><p data-i="store"></p><h3 data-i="step3"></h3><p data-i="use"></p><p class="hint" data-i="plain"></p></dialog>
+<dialog id="clearDialog"><h2 data-i="clear"></h2><p data-i="forget"></p><button class="primary" id="confirmClear" data-i="clear"></button></dialog>
+<dialog id="detail"><h2 data-i="details"></h2><h3 id="fullTitle" dir="auto"></h3><p id="stamp"></p><label><span data-i="url"></span><textarea id="fullUrl" readonly rows="4"></textarea></label><button id="copy" data-i="copy" data-icon="copy"></button><p id="copied" role="status"></p></dialog>
+<dialog id="commands"><h2 data-i="find"></h2><input id="command" data-label="find" data-ph="find" autocomplete="off"><div id="choices"></div></dialog>
+</body></html>

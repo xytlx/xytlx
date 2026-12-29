@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-k+cJT9/VSpegxuMlDevciMdOxeba0N576MQEyU4xSKY='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXSpoolFeather</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMxNTM3ODMiLz4KPHBhdGggZmlsbD0iIzU5ZThlYiIgZD0iTTkgNDggMjYgMTZRMzEgNyA0NCA3SDU3TDQ1IDIzSDM0TDMwIDI5SDQxTDMyIDM5SDIyTDE2IDQ4WiIvPgo8cGF0aCBmaWxsPSIjYzNmYWZmIiBkPSJNOSA0OCAyNiAxNlEzMSA3IDQ0IDdINTdMMzMgMTlaIi8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik05IDUzIDMzIDE5IDU3IDcgMjkgMzJaIi8+CjxwYXRoIGZpbGw9IiM3NmFhZmYiIGQ9Ik0yMiA0N0g1M0w0OCA1M0gxN1oiLz4KPC9zdmc+Cg==">
+<style>
+:root {
+  color-scheme: dark;
+  --bg:#080f1e; --panel:#101d32; --input:#0b1526; --terminal:#081322;
+  --ink:#eef5ff; --secondary:#b1c3dc; --sub:#98adcb; --border:#263954;
+  --focus:#79e9ff; --blue:#85b8ff; --mint:#67e5c3; --violet:#c6aeff;
+  --mono:Consolas,"SFMono-Regular","Liberation Mono","Microsoft YaHei",monospace;
+  font:15px/1.45 "Segoe UI Variable","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+  background:var(--bg);color:var(--ink);caret-color:var(--focus);
+  scrollbar-color:#405779 var(--terminal);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p{margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;container-type:inline-size}
+#previewNote{margin-top:12px;color:var(--secondary);justify-content:space-between}
+#showRange[hidden]+#rangeError{margin-top:15px}
+#rangeError[hidden]+.take:has(button:disabled){margin-top:16px}
+input[aria-invalid=true]{border-color:var(--violet)}
+::selection{background:#285ca1;color:white}
+.flex,button,h2,[data-icon]{display:flex;align-items:center;gap:9px}
+svg{width:19px;height:19px;flex:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75;fill:none}
+.spacer{flex:1}
+button,input,textarea{font:inherit;color:inherit;border-radius:7px;border:1px solid #374e6e}
+button{background:#192b45;cursor:pointer;justify-content:center;min-height:38px;padding:0 13px;font-size:14px;white-space:nowrap;font-weight:550}
+button.bare{background:none;border-color:transparent;color:var(--secondary);padding:0 9px}
+button:hover:not(:disabled){background-color:#223a5b;color:#fff}
+button:active:not(:disabled){background-color:#2f507d}
+:disabled{opacity:.46;cursor:default}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+input,textarea{min-width:0;background:var(--input);padding:8px 12px;width:100%}
+input::placeholder,textarea::placeholder{color:var(--sub);opacity:1}
+button.square{width:36px;padding:0;min-height:34px;flex:none}
+button.primary{background:#2365df;border:1px solid #4984f3;color:white;padding:0 18px;font-weight:600;min-height:42px}
+button.primary:hover:not(:disabled){background:#285dc5}
+header{min-height:82px;padding:16px 32px;border-bottom:1px solid var(--border);background:#0c1729}
+h1{font-size:23px;letter-spacing:-.035em;font-weight:650;line-height:1.25}
+.subtitle{color:var(--secondary);padding-left:18px;margin-left:11px;border-left:1px solid #364b68}
+kbd{font:12px var(--mono);background:#14243c;border:1px solid #394c68;padding:3px 6px;border-radius:4px}
+.switch{gap:2px;padding:3px;background:#081221;border:1px solid var(--border);border-radius:9px;margin:0 12px 0 6px}
+.switch button{border:none;background:none;color:var(--sub);min-height:32px;padding:0 12px;font-size:13px}
+.switch button[aria-pressed=true]{background:#233d62;color:white}
+main{width:100%;max-width:1920px;margin:0 auto;padding:0 32px;display:flex;flex-direction:column;flex:1}
+.source{min-height:73px;gap:12px}
+.source>[data-icon]{color:var(--blue)}
+.source svg{width:20px;height:20px}
+.source strong{font:600 17px var(--mono)}
+#badge{font-size:12px;color:var(--violet);background:#241f45;border:1px solid #45376f;padding:2px 9px;border-radius:5px;font-weight:600}
+#stats{padding-left:17px;margin-left:6px;border-left:1px solid #344660;font-size:14px;color:var(--secondary);white-space:pre}
+#clear svg,#sample svg{width:17px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(304px,23vw,364px);gap:20px;flex:1}
+.reader,aside{min-width:0;background:var(--panel);border:1px solid var(--border);border-radius:13px;overflow:hidden}
+.reader{display:flex;flex-direction:column}
+.toolbar{padding:15px 18px;gap:14px;border-bottom:1px solid var(--border)}
+.search,.goto{height:42px;background:var(--input);border:1px solid #354b69;border-radius:7px;padding:0 4px 0 12px;gap:3px;color:var(--secondary)}
+.search:focus-within,.goto:focus-within{border-color:var(--focus)}
+.search input,.goto input{background:none;border:none;color:var(--ink);padding:0 8px;font-size:14px;outline:none}
+.search{flex:1;min-width:0}
+.search input{flex:1}
+#count{white-space:nowrap;font-size:13px;margin:0 6px;color:var(--violet)}
+.goto{width:158px;padding-left:5px}
+.goto svg{width:17px}
+#result{border-bottom:1px solid #364267;background:#171f40;padding:2px 18px;color:var(--violet);font-size:14px}
+#useHit{color:var(--violet);min-height:34px}
+.viewport{display:flex;position:relative;flex:1;min-height:350px;background:var(--terminal)}
+#rows{position:absolute;inset:0 94px 0 0;overflow:auto;padding:9px 0;scrollbar-width:thin;outline-offset:-3px}
+.row{display:flex;align-items:flex-start;line-height:26px;font:14px/26px var(--mono);color:#e0ebfa;tab-size:4}
+.row .content{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;flex:1;padding:0 15px 0 20px;unicode-bidi:plaintext}
+.num{position:sticky;left:0;justify-content:flex-end;color:#869fc2;min-width:68px;min-height:26px;font:inherit;border:none;border-radius:0;border-right:1px solid #203149;padding:0 15px 0 4px;background:transparent;user-select:none}
+.num:focus-visible{outline-offset:-2px}
+.row:hover{background:#102039}
+.row.chosen{background:#0e2b3b}
+.chosen .num{color:var(--mint);background:#103449;border-color:#256073}
+.row.current{background:#232b50}
+.row time{color:#92a9c9}
+.row b{font-weight:600;color:#74d9ff}
+.row b.PASS{color:var(--mint)}
+.row b.WARN{color:var(--violet)}
+.row em{font-style:normal;color:#90b5fd}
+mark{color:#160d34;background:#d6bfff;border-radius:2px}
+#map{position:absolute;top:0;right:0;height:100%;width:94px;background:#0c192c;border-left:1px solid var(--border);cursor:crosshair;outline-offset:-3px}
+#empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:15px}
+#empty svg{color:var(--blue);width:38px;height:38px}
+#empty button svg{width:18px;height:18px;color:white}
+#empty p{color:var(--secondary)}
+.pager{border-top:1px solid var(--border);padding:11px 15px 11px 20px;color:var(--secondary);font-size:14px;gap:4px}
+.pager input{width:58px;text-align:center;padding:6px 3px;margin:0 4px;font:14px var(--mono)}
+.pager label{margin-left:6px}
+#pages{margin-right:6px}
+aside{display:flex;flex-direction:column;align-self:stretch}
+aside section{padding:22px}
+h2{font-weight:620;font-size:18px;letter-spacing:-.015em;gap:11px}
+h2 svg{color:var(--blue);width:21px;height:21px}
+.limits{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:9px;margin:22px 0 13px}
+.limits label{color:var(--secondary);font-size:14px}
+.limits input{font:16px var(--mono);margin-top:7px;padding:11px 12px;color:white}
+.limits>[data-icon]{height:43px;color:var(--sub)}
+.choices button{flex:1;min-height:36px;font-size:13px}
+#showRange{margin:20px 0 14px;padding:0;color:var(--mint);min-height:28px;width:100%;justify-content:flex-start;font-size:14px;gap:5px}
+#showRange svg{width:14px}
+#weight{font:13px var(--mono);margin-left:auto;color:var(--secondary)}
+.take button{min-height:44px}
+button.export{background:var(--mint);color:#042722;border-color:var(--mint);font-weight:650;flex:1}
+button.export:hover:not(:disabled){background:#94f8d9;color:#042722}
+.small{font-size:13px;line-height:1.55;color:var(--sub);margin-top:12px}
+#rangeError,#inputError{color:#dbcaff;font-size:14px;margin-bottom:14px}
+.edges{border-top:1px solid var(--border);flex:1}
+.edges h2{margin-bottom:10px}
+.edge.bare{display:block;width:100%;text-align:left;white-space:normal;padding:12px 0;min-height:86px}
+.edge .flex{font-size:14px;color:var(--blue);font-weight:550}
+.edge i{font:13px var(--mono);color:var(--sub);margin-left:auto}
+.edge svg{width:16px;height:16px}
+.edge code{display:block;margin-top:7px;font:14px/1.5 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap;color:#d4e3f6}
+.edge+.edge{margin-top:6px;border-top:1px solid var(--border);border-radius:0;padding-top:18px}
+footer{min-height:52px;padding:10px 32px;gap:20px!important;font-size:13px;color:var(--sub)}
+.online{color:#a8c5e9;padding-right:18px;border-right:1px solid var(--border)}
+.online svg{height:16px;width:16px}
+.offline{color:var(--mint)}
+.offline:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+#status:empty{display:none}
+#status{color:var(--focus)}
+#status:not(:empty)+#hint{display:none}
+dialog{width:min(590px,92vw);background:var(--panel);color:var(--ink);border:1px solid #344f76;border-radius:14px;padding:26px}
+dialog::backdrop{background:#020818bf}
+dialog p{margin:16px 0;line-height:1.65;color:var(--secondary)}
+dialog h2{font-size:21px}
+.buttons{justify-content:flex-end;margin-top:20px}
+textarea{resize:vertical;font:14px/1.6 var(--mono);max-height:50vh}
+#inputBox{width:min(730px,92vw)}
+#confirmBox{width:min(450px,92vw)}
+#actionQuery{margin:16px 0 10px}
+#options{max-height:40vh;overflow:auto;padding:3px}
+#options button{width:100%;justify-content:flex-start}
+#options .active{background:#233e68;color:white}
+@media(min-width:1550px){.row{font-size:15px;line-height:28px}.num{min-height:28px}}
+@media(max-height:830px){
+  header{min-height:68px;padding-block:10px}.source{min-height:58px}
+  aside section{padding:16px 19px}.limits{margin:13px 0 10px}
+  #showRange{margin:12px 0}.edges h2{margin-bottom:2px}.edge.bare{padding-block:8px}
+  footer{min-height:42px}.toolbar{padding-block:11px}.pager{padding-block:8px}
+}
+@media(max-width:1190px){
+  header,main,footer{padding-inline:18px}.subtitle{display:none}.workspace{gap:13px;grid-template-columns:minmax(0,1fr) 295px}
+  #map{width:68px}#rows{right:68px}.num{min-width:56px;padding-right:10px}
+  .row .content{padding-inline:12px}.row{font-size:13px}
+  .toolbar{padding-inline:12px;gap:10px}.goto{width:133px}
+  .pager{padding-inline:10px;font-size:13px;gap:2px}
+  aside section{padding-inline:17px}#stats{font-size:13px;padding-left:12px;margin-left:0}
+}
+@media(max-width:1020px){
+  #actions span,#actions kbd,.pager label{display:none}
+  .source{gap:8px;flex-wrap:wrap}.source strong{font-size:15px}
+  .pager{flex-wrap:wrap}.pager button{width:31px}
+  .switch{margin-inline:0}.row{line-height:24px}.num{min-height:24px}
+}
+@container (max-width:910px){
+  header,footer,.source,.pager{flex-wrap:wrap}
+  .subtitle,#actions span,#actions kbd{display:none}
+  header,main,footer{padding-inline:16px}
+  .workspace{display:flex;flex-direction:column}
+  .reader{min-height:565px}
+  aside{display:grid;grid-template-columns:1fr 1fr}
+  .edges{border-top:0;border-left:1px solid var(--border)}
+}
+@container (max-width:660px){
+  .toolbar{flex-wrap:wrap}.search{flex-basis:100%}aside{display:flex}
+  .edges{border-left:0;border-top:1px solid var(--border)}#stats{white-space:normal}
+}
+@media(max-width:910px){
+  header,footer{flex-wrap:wrap}.workspace{display:flex;flex-direction:column}
+  .reader{min-height:565px}aside{display:grid;grid-template-columns:1fr 1fr}
+  .edges{border-top:0;border-left:1px solid var(--border)}
+}
+@media(max-width:670px){
+  .toolbar{flex-wrap:wrap}.search{flex-basis:100%}aside{display:flex}
+  .edges{border-left:0;border-top:1px solid var(--border)}#stats{white-space:normal}
+  #map{width:45px}#rows{right:45px}.pager{gap:0}#visible{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="flex">
+  <img width="42" height="42" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMxNTM3ODMiLz4KPHBhdGggZmlsbD0iIzU5ZThlYiIgZD0iTTkgNDggMjYgMTZRMzEgNyA0NCA3SDU3TDQ1IDIzSDM0TDMwIDI5SDQxTDMyIDM5SDIyTDE2IDQ4WiIvPgo8cGF0aCBmaWxsPSIjYzNmYWZmIiBkPSJNOSA0OCAyNiAxNlEzMSA3IDQ0IDdINTdMMzMgMTlaIi8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik05IDUzIDMzIDE5IDU3IDcgMjkgMzJaIi8+CjxwYXRoIGZpbGw9IiM3NmFhZmYiIGQ9Ik0yMiA0N0g1M0w0OCA1M0gxN1oiLz4KPC9zdmc+Cg==" alt="">
+  <h1>LXSpoolFeather</h1>
+  <span class="subtitle" data-t="title"></span>
+  <div class="spacer"></div>
+  <button id="actions" class="bare" data-icon="command"><span data-t="findAction"></span><kbd>Alt /</kbd></button>
+  <button class="bare square" id="help" data-icon="help" data-label="help"></button>
+  <div class="switch flex" role="group" data-label="local">
+    <button id="en" lang="en">English</button>
+    <button id="zh" lang="zh-CN">简体中文</button>
+  </div>
+  <button class="primary" id="paste" data-icon="paste"><span data-t="paste"></span></button>
+</header>
+<main>
+  <div class="source flex">
+    <span data-icon="terminal"></span><strong id="source"></strong><span id="badge" data-t="sampleLabel"></span>
+    <span id="stats"></span>
+    <div class="spacer"></div>
+    <button class="bare" id="sample" data-icon="sample" data-t="sample"></button>
+    <button class="bare" id="clear" data-icon="trash" data-t="clear"></button>
+  </div>
+  <div class="workspace">
+    <section class="reader" data-label="readArea">
+      <div class="toolbar flex">
+        <div class="search flex">
+          <span data-icon="search" aria-hidden="true"></span>
+          <input id="query" data-ph="search" aria-describedby="searchHint" autocomplete="off" spellcheck="false">
+          <span id="searchHint" data-t="case" hidden></span>
+          <span id="count" aria-live="polite"></span>
+          <button class="square bare" id="prevHit" data-label="previous" data-icon="up"></button>
+          <button class="square bare" id="nextHit" data-label="next" data-icon="down"></button>
+        </div>
+        <div class="goto flex">
+          <input id="jump" inputmode="numeric" autocomplete="off" data-ph="go">
+          <button class="square bare" id="go" data-icon="enter" data-label="jump"></button>
+        </div>
+      </div>
+      <div id="result" class="flex" hidden>
+        <span id="foundAt"></span><div class="spacer"></div><button class="bare" id="useHit" data-t="useHit" data-icon="range"></button>
+      </div>
+      <div class="viewport">
+        <div id="rows" tabindex="0" data-label="readArea"></div>
+        <canvas id="map" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="1" data-label="map"></canvas>
+        <div id="empty" hidden><span data-icon="terminal"></span><h2 data-t="start"></h2><p data-t="emptyHint"></p>
+          <button class="primary" id="begin" data-t="paste" data-icon="paste"></button></div>
+      </div>
+      <div class="pager flex">
+        <span id="visible"></span><div class="spacer"></div>
+        <button id="firstPage" class="square bare" data-label="first" data-icon="first"></button>
+        <button id="prevPage" class="square bare" data-label="prevPage" data-icon="left"></button>
+        <label for="page" data-t="pages"></label><input id="page" inputmode="numeric" autocomplete="off" data-label="endpage">
+        <span id="pages"></span>
+        <button id="nextPage" class="square bare" data-label="nextPage" data-icon="right"></button>
+        <button id="lastPage" class="square bare" data-label="last" data-icon="last"></button>
+      </div>
+    </section>
+    <aside>
+      <section class="range">
+        <h2 data-icon="range" data-t="range"></h2>
+        <div class="limits">
+          <label><span data-t="from"></span><input id="from" autocomplete="off" inputmode="numeric"></label>
+          <span data-icon="right"></span>
+          <label><span data-t="to"></span><input id="to" autocomplete="off" inputmode="numeric"></label>
+        </div>
+        <div class="choices flex"><button id="usePage" data-t="pageRange"></button><button id="all" data-t="all"></button></div>
+        <button id="showRange" class="bare" data-label="show"><span id="selection"></span><span data-icon="jump"></span><span id="weight"></span></button>
+        <p id="rangeError" role="alert" hidden></p>
+        <div class="take flex">
+          <button class="export" id="save" data-icon="download" data-t="save"></button>
+          <button id="copy" data-icon="copy" data-t="copy"></button>
+        </div>
+        <p class="small" data-t="exportInfo"></p>
+      </section>
+      <section class="edges">
+        <h2 data-icon="edges" data-t="edges"></h2>
+        <button id="startJump" class="edge bare">
+          <span class="flex"><span data-t="head"></span><i>1</i><span data-icon="jump"></span></span>
+          <code id="head"></code>
+        </button>
+        <button id="endJump" class="edge bare">
+          <span class="flex"><span data-t="tail"></span><i id="final"></i><span data-icon="jump"></span></span>
+          <code id="tail"></code>
+        </button>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="flex">
+  <span class="online flex" data-icon="shield" data-t="privacy"></span>
+  <div id="status" role="status" aria-live="polite"></div><span id="hint" data-t="hint"></span>
+  <div class="spacer"></div><span class="flex offline" data-t="offline"></span>
+</footer>
+<dialog id="inputBox" aria-labelledby="pasteTitle">
+  <h2 id="pasteTitle" data-t="paste"></h2>
+  <p data-t="inputHint"></p>
+  <textarea autofocus id="draft" rows="10" spellcheck="false" autocomplete="off" data-ph="inputLabel"></textarea>
+  <div id="previewNote" class="flex" hidden><span id="previewText"></span><button id="restart" data-t="restart"></button></div>
+  <p id="inputError" role="alert"></p>
+  <div class="buttons flex"><button id="cancelPaste" data-t="cancel"></button><button class="primary" id="load" data-t="load"></button></div>
+</dialog>
+<dialog id="confirmBox" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle"></h2><p id="confirmText"></p>
+  <div class="buttons flex"><button autofocus id="cancel" data-t="cancel"></button><button class="primary" id="confirm"></button></div>
+</dialog>
+<dialog id="helpBox" aria-labelledby="helpTitle">
+  <h2 id="helpTitle" data-t="help"></h2>
+  <p data-t="helpIntro"></p><p data-t="helpRead"></p><p data-t="helpMap"></p><p data-t="helpExport"></p><p data-t="helpSession"></p>
+  <div class="buttons flex"><button id="close" data-t="close"></button></div>
+</dialog>
+<dialog id="actionBox" aria-labelledby="actionTitle">
+  <h2 id="actionTitle" data-t="findAction"></h2>
+  <input autofocus id="actionQuery" data-ph="actionInput" autocomplete="off">
+  <div id="options"></div><p data-t="actionHelp"></p>
+</dialog>
+<script>/*
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+(() => { 'use strict'
+
+'use strict'
+
+// All offsets and columns use UTF-16 code units, matching String.slice.
+// A line owns its separator. starts[lines] is a sentinel, never a new row.
+const MAX_BYTES = 4 * 1024 * 1024
+const MAX_LINES = 200000
+const between = (x, a, b) => Number.isInteger(x) && x >= a && x <= b
+function requireValue(ok, reason) {
+  if (!ok) throw new RangeError(reason)
+}
+function safeCut(text, at) {
+  const code = text.charCodeAt(at)
+  return code >= 0xdc00 && code <= 0xdfff ? at - 1 : at
+}
+function checkQuery(query) {
+  requireValue(typeof query === 'string' && between(query.length, 1, 128) &&
+    query.isWellFormed() && !/[\r\n]/.test(query), 'query')
+}
+
+class Transcript {
+  constructor(text) {
+    requireValue(typeof text === 'string' && text.length > 0 && text.isWellFormed(), 'input')
+    requireValue(text.length <= MAX_BYTES, 'bytes')
+    this.bytes = new TextEncoder().encode(text).length
+    requireValue(this.bytes <= MAX_BYTES, 'bytes')
+    this.text = text
+    const starts = [0]
+    let characters = 0
+    for (let i = 0; i < text.length; i++) {
+      const c = text.charCodeAt(i)
+      characters++
+      if (c >= 0xd800 && c <= 0xdbff) i++
+      if (c !== 10 && c !== 13) continue
+      if (c === 13 && text.charCodeAt(i + 1) === 10) { i++; characters++ }
+      if (i + 1 < text.length) starts.push(i + 1)
+      requireValue(starts.length <= MAX_LINES, 'lines')
+    }
+    this.characters = characters
+    this.lines = starts.length
+    starts.push(text.length)
+    this.starts = Uint32Array.from(starts)
+  }
+
+  preview() {
+    const n = this.text.length
+    const a = safeCut(this.text, Math.min(n, 160))
+    const b = safeCut(this.text, Math.max(0, n - 160))
+    return { previewOnly: true, head: this.text.slice(0, a), tail: this.text.slice(b), omitted: b > a }
+  }
+
+  lineAt(pos) {
+    let lo = 0, hi = this.lines
+    while (lo + 1 < hi) {
+      const mid = (lo + hi) >>> 1
+      if (this.starts[mid] > pos) hi = mid
+      else lo = mid
+    }
+    return lo + 1
+  }
+
+  contentEnd(line) {
+    let end = this.starts[line]
+    if (this.text[end - 1] === '\n') end--
+    if (end > this.starts[line - 1] && this.text[end - 1] === '\r') end--
+    return end
+  }
+
+  range(start, end) {
+    requireValue(between(start, 1, this.lines) && between(end, start, this.lines), 'range')
+    return this.text.slice(this.starts[start - 1], this.starts[end])
+  }
+
+  read(start, end, offset = 0, limit = 4096) {
+    const part = this.range(start, end)
+    requireValue(between(offset, 0, part.length - 1) && safeCut(part, offset) === offset, 'offset')
+    requireValue(between(limit, 2, 8192), 'limit')
+    const stop = safeCut(part, Math.min(part.length, offset + limit))
+    const complete = stop === part.length
+    return { start, end, offset, text: part.slice(offset, stop), complete, nextOffset: complete ? null : stop }
+  }
+
+  search(query, offset = 0, limit = 5, context = 1) {
+    checkQuery(query)
+    requireValue(between(offset, 0, this.text.length) && safeCut(this.text, offset) === offset, 'offset')
+    requireValue(between(limit, 1, 8), 'limit')
+    requireValue(between(context, 0, 2), 'context')
+    const matches = []
+    let hit = this.text.indexOf(query, offset)
+    while (hit !== -1 && matches.length < limit) {
+      const line = this.lineAt(hit)
+      const snippets = []
+      for (let j = Math.max(1, line - context); j <= Math.min(this.lines, line + context); j++) {
+        const left = this.starts[j - 1], right = this.contentEnd(j)
+        const a = safeCut(this.text, Math.max(left, j === line ? hit - 60 : j < line ? right - 240 : left))
+        const b = safeCut(this.text, Math.min(right, a + 240))
+        snippets.push({ line: j, column: a - left + 1, text: this.text.slice(a, b),
+          clippedStart: a > left, clippedEnd: b < right })
+      }
+      matches.push({ line, column: hit - this.starts[line - 1] + 1, offset: hit, context: snippets })
+      hit = this.text.indexOf(query, hit + query.length)
+    }
+    return { matches, nextOffset: hit < 0 ? null : hit }
+  }
+}
+
+if (typeof module !== 'undefined') module.exports = { Transcript, MAX_BYTES, MAX_LINES }
+
+const copy = {
+  "en": {
+    "preview": "Preview only. Open all {n} lines ({size}) with Open text.",
+    "restart": "Reset draft",
+    "title": "Output reader",
+    "findAction": "Find action",
+    "help": "Help",
+    "paste": "Paste output",
+    "sample": "Load sample",
+    "clear": "Clear",
+    "sampleLabel": "Sample",
+    "source": "Pasted output",
+    "empty": "No output loaded",
+    "stats": "{lines} lines",
+    "search": "Find in output",
+    "previous": "Previous match",
+    "next": "Next match",
+    "noResults": "No matches",
+    "go": "Go to line",
+    "jump": "Jump",
+    "matches": "Match {current} of {total}",
+    "matchAt": "Line {line} · Column {col}",
+    "useHit": "Select match ±2 lines",
+    "range": "Line range",
+    "from": "From",
+    "to": "To",
+    "pageRange": "This page",
+    "all": "All lines",
+    "show": "Show range start",
+    "selected": "{count} lines selected",
+    "one": "1 line selected",
+    "save": "Export .txt",
+    "copy": "Copy",
+    "exportInfo": "Includes both endpoints and line endings.",
+    "edges": "Head & tail",
+    "head": "First line",
+    "tail": "Last line",
+    "blank": "Empty line",
+    "hint": "Click a line number to select it. Shift-click another to extend.",
+    "privacy": "In memory only",
+    "pages": "Page",
+    "first": "First page",
+    "prevPage": "Previous page",
+    "nextPage": "Next page",
+    "last": "Last page",
+    "visible": "Lines {first}–{last} of {total}",
+    "map": "Line map. Click to jump or use arrow keys. Bar length shows line length.",
+    "line": "Line {line}",
+    "continuation": "Line {line} continued",
+    "inputLabel": "Paste or type plain text here",
+    "inputHint": "Up to 4 MiB of UTF-8 text and 200,000 lines. Nothing is uploaded.",
+    "load": "Open text",
+    "cancel": "Cancel",
+    "close": "Close",
+    "discard": "Clear this output?",
+    "discardBody": "The text and your selection will be removed from this tab. This cannot be undone.",
+    "replace": "Replace current output?",
+    "replaceBody": "Export any lines you need before replacing the text. This cannot be undone.",
+    "replaceAction": "Replace",
+    "start": "Paste tool output to start reading",
+    "emptyHint": "Search, jump to a line or export a range in this tab.",
+    "busy": "Indexing lines…",
+    "input": "Enter nonempty, valid Unicode text.",
+    "bytes": "Text exceeds 4 MiB. Paste a smaller section.",
+    "lines": "More than 200,000 lines. Paste a smaller section.",
+    "invalid": "Use a range from 1 to {n}, with the first line no greater than the last.",
+    "badPage": "Enter a page number from 1 to {n}.",
+    "badLine": "Enter a line from 1 to {n}.",
+    "query": "Search up to 128 UTF-16 units on one line.",
+    "copied": "Range copied to clipboard.",
+    "copyFailed": "Clipboard unavailable. Use Export .txt instead.",
+    "saved": "Download requested for lines {first}–{last}.",
+    "loaded": "Text ready.",
+    "removed": "Output cleared.",
+    "actionInput": "Search actions…",
+    "actionHelp": "Enter focuses the action. Esc returns to your work.",
+    "helpIntro": "Paste output to open a private copy in this tab. The example is generated locally. Switching languages leaves the source unchanged.",
+    "helpRead": "Use Ctrl/⌘ + F for exact, case-sensitive search. Press Enter or Shift + Enter to move through non-overlapping matches. Use Alt + / to find an action.",
+    "helpMap": "The map samples line lengths in UTF-16 units. Blue marks the current page and green marks the selection. Each page shows up to 64 rows. Long lines continue across rows or pages.",
+    "helpExport": "Choose inclusive line numbers. Export keeps complete lines and their separators as received. Editing or pasting may normalize line breaks. Clipboard behavior depends on your browser.",
+    "helpSession": "Only your language choice is remembered. Clear or reload to remove the text. The standalone MCP server has a separate session and cannot access this page.",
+    "offline": "Offline",
+    "local": "Language",
+    "readArea": "Output lines",
+    "shortcuts": "Keyboard shortcuts",
+    "badInput": "Unable to open text. Try a smaller section.",
+    "endpage": "Go to page",
+    "case": "Case-sensitive literal search",
+    "noStore": "Language changed for this tab only."
+  },
+  "zh-CN": {
+    "preview": "仅显示预览，点击“打开文本”载入全部 {n} 行（{size}）。",
+    "restart": "重置草稿",
+    "title": "输出阅读器",
+    "findAction": "查找操作",
+    "help": "帮助",
+    "paste": "粘贴输出",
+    "sample": "载入示例",
+    "clear": "清空",
+    "sampleLabel": "示例",
+    "source": "粘贴的输出",
+    "empty": "尚未载入输出",
+    "stats": "{lines} 行",
+    "search": "在输出中查找",
+    "previous": "上一处",
+    "next": "下一处",
+    "noResults": "无匹配",
+    "go": "跳转到行",
+    "jump": "跳转",
+    "matches": "第 {current} 处，共 {total} 处",
+    "matchAt": "第 {line} 行 · 第 {col} 列",
+    "useHit": "选中匹配行及前后各 2 行",
+    "range": "行范围",
+    "from": "起始行",
+    "to": "结束行",
+    "pageRange": "本页",
+    "all": "全部行",
+    "show": "查看选区起点",
+    "selected": "已选 {count} 行",
+    "one": "已选 1 行",
+    "save": "导出 .txt",
+    "copy": "复制",
+    "exportInfo": "包含首末行及其换行符。",
+    "edges": "首尾预览",
+    "head": "首行",
+    "tail": "末行",
+    "blank": "空行",
+    "hint": "点击行号选择一行，按住 Shift 再点击另一行可扩展选区。",
+    "privacy": "仅存于内存",
+    "pages": "页码",
+    "first": "第一页",
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "last": "最后一页",
+    "visible": "第 {first}–{last} 行，共 {total} 行",
+    "map": "行地图。点击跳转或使用方向键。条长表示行长度。",
+    "line": "第 {line} 行",
+    "continuation": "第 {line} 行续",
+    "inputLabel": "在此粘贴或输入纯文本",
+    "inputHint": "最多 4 MiB UTF-8 文本、200,000 行。内容不会上传。",
+    "load": "打开文本",
+    "cancel": "取消",
+    "close": "关闭",
+    "discard": "清空这份输出？",
+    "discardBody": "本页的文本和选区将被清除，无法撤销。",
+    "replace": "替换当前输出？",
+    "replaceBody": "请先导出需要的行。替换后无法恢复原文。",
+    "replaceAction": "替换",
+    "start": "粘贴工具输出，开始阅读",
+    "emptyHint": "可在本页搜索、跳转到指定行或导出选区。",
+    "busy": "正在建立行索引…",
+    "input": "请输入非空、有效的 Unicode 文本。",
+    "bytes": "文本超过 4 MiB，请分段粘贴。",
+    "lines": "超过 200,000 行，请分段粘贴。",
+    "invalid": "行号须在 1 至 {n} 之间，起始行不得大于结束行。",
+    "badPage": "请输入 1 至 {n} 之间的页码。",
+    "badLine": "请输入 1 至 {n} 之间的行号。",
+    "query": "请搜索单行文本，最多 128 个 UTF-16 单位。",
+    "copied": "已将选区复制到剪贴板。",
+    "copyFailed": "剪贴板不可用，请导出 .txt。",
+    "saved": "已发起第 {first}–{last} 行的下载。",
+    "loaded": "已载入文本。",
+    "removed": "输出已清空。",
+    "actionInput": "搜索操作…",
+    "actionHelp": "按 Enter 聚焦操作，按 Esc 返回原处。",
+    "helpIntro": "粘贴输出后，本标签页会保留一份副本。示例在本机生成，切换语言不改动原文。",
+    "helpRead": "按 Ctrl/⌘ + F 精确搜索，区分大小写。按 Enter 或 Shift + Enter 前后切换不重叠的结果。按 Alt + / 查找操作。",
+    "helpMap": "地图按 UTF-16 单位对行长度采样。蓝色标记本页，绿色标记选区。每页最多显示 64 个显示行，长行会跨行或跨页显示。",
+    "helpExport": "按行号选择范围，导出保留接收到的完整行和换行符。编辑或粘贴可能改变换行格式，剪贴板行为取决于浏览器。",
+    "helpSession": "仅记住语言偏好。清空或重新加载可移除文本。独立 MCP 服务拥有单独会话，无法访问此页。",
+    "offline": "离线",
+    "local": "语言",
+    "readArea": "输出正文",
+    "shortcuts": "键盘快捷键",
+    "badInput": "无法打开文本，请尝试更小的片段。",
+    "endpage": "跳转到页",
+    "case": "区分大小写的字面搜索",
+    "noStore": "语言仅在当前页生效。"
+  }
+}
+
+const $ = id => document.getElementById(id)
+const all = selector => document.querySelectorAll(selector)
+const iconPaths = {
+  command:'M8 8H5a3 3 0 1 1 3-3v14a3 3 0 1 1-3-3h14a3 3 0 1 1-3 3V5a3 3 0 1 1 3 3Z',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M9 9a3 3 0 1 1 4 3q-1 .5-1 2M12 17v.1',
+  paste:'M9 5H5v16h14V5h-4M9 3h6v4H9zM9 12h6M9 16h4',
+  terminal:'M2 4h20v16H2zM6 9l3 3-3 3M12 15h6',
+  trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  sample:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6M9 16h4',
+  search:'M17.5 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0M16 16l5 5',
+  up:'M6 15l6-6 6 6', down:'M6 9l6 6 6-6', enter:'M20 5v10H4m5-5-5 5 5 5',
+  left:'M15 6l-6 6 6 6', right:'M9 6l6 6-6 6', first:'M17 6l-6 6 6 6M6 6v12',last:'M7 6l6 6-6 6M18 6v12',
+  range:'M8 4H4v16h4M16 4h4v16h-4M9 9h6M9 12h6M9 15h6',
+  jump:'M6 18 18 6M7 6h11v11', download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  copy:'M8 8h12v13H8zM15 5V3H4v13h1', edges:'M4 4h16M4 20h16M7 9h10M7 15h10',
+  shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8 12l3 3 5-6'
+}
+for (const node of all('[data-icon]')) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  svg.setAttribute('viewBox','0 0 24 24')
+  svg.setAttribute('aria-hidden','true')
+  const path = document.createElementNS(svg.namespaceURI, 'path')
+  path.setAttribute('d', iconPaths[node.dataset.icon])
+  svg.append(path)
+  node.prepend(svg)
+}
+const key = 'LXSpoolFeather.language'
+const PAGE = 64
+let lang = 'en', doc, sample, page, pieces, pageCount, anchor, hits, hitIndex
+let selection, statusTimer, pageStart, pageEnd, pasted
+try { if (localStorage.getItem(key) === 'zh-CN') lang = 'zh-CN' } catch {}
+const fmt = n => n.toLocaleString('en-US')
+const unit = n => n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KiB' : (n / 1048576).toFixed(2) + ' MiB'
+const t = (name, args = {}) => copy[lang][name].replace(/\{(\w+)\}/g, (_, k) => args[k])
+const text = (id, value) => { $(id).textContent = value }
+const number = id => /^\d+$/.test($(id).value) ? Number($(id).value) : NaN
+function status(name, args) {
+  clearTimeout(statusTimer)
+  text('status', name ? t(name, args) : '')
+  if (name) statusTimer = setTimeout(() => text('status', ''), 4500)
+}
+function labels() {
+  document.documentElement.lang = lang
+  document.title = 'LXSpoolFeather · ' + t('title')
+  for (const node of all('[data-t]')) {
+    if (node.dataset.icon) {
+      let label = node.querySelector('span')
+      if (!label) { label = document.createElement('span'); node.append(label) }
+      label.textContent = t(node.dataset.t)
+    } else node.textContent = t(node.dataset.t)
+  }
+  for (const node of all('[data-label],[data-ph]')) {
+    const title = t(node.dataset.label || node.dataset.ph)
+    node.setAttribute('aria-label', title)
+    node.title = title
+    if (node.dataset.ph) node.placeholder = title
+  }
+  $('query').title = t('case')
+  $('en').setAttribute('aria-pressed', lang === 'en')
+  $('zh').setAttribute('aria-pressed', lang === 'zh-CN')
+}
+function switchLanguage(code) {
+  lang = code
+  status()
+  try { localStorage.setItem(key, code) } catch { status('noStore') }
+  const scroll = $('rows').scrollTop
+  labels()
+  metadata()
+  render()
+  $('rows').scrollTop = scroll
+}
+$('en').onclick = () => switchLanguage('en')
+$('zh').onclick = () => switchLanguage('zh-CN')
+
+// A local fixture with several retries and an identifiable start and finish.
+function fixture() {
+  const initial = [
+    ['INFO','runner','Starting release build 8421'],
+    ['INFO','config','Loaded production profile'],
+    ['PASS','config','Validated 18 environment checks'],
+    ['INFO','cache','Restoring dependency index'],
+    ['PASS','cache','Found 276 packages in local cache'],
+    ['INFO','bundle','Compiling 24 entry points'],
+    ['INFO','worker-01','Processing ui/navigation.ts'],
+    ['INFO','worker-02','Processing data/filters.ts'],
+    ['WARN','worker-03','Queue busy, retry scheduled in 80 ms'],
+    ['PASS','worker-01','Emitted navigation.js (12.4 KiB)'],
+    ['PASS','worker-02','Emitted filters.js (8.1 KiB)'],
+    ['INFO','worker-03','Resuming queue after backoff'],
+    ['PASS','worker-03','Emitted viewport.js (17.2 KiB)'],
+    ['INFO','bundle','Linking shared modules'],
+    ['PASS','bundle','Created 24 bundles in 1.38 s'],
+    ['INFO','test','Starting integration suite'],
+    ['INFO','test','Running 640 cases across 4 workers'],
+    ['PASS','test','Reader opens an empty document'],
+    ['PASS','test','Search retains the active range'],
+    ['PASS','test','Export preserves Unicode text']
+  ]
+  const out = []
+  const groups = ['layout','search','reports','export','imports','workspace','history','routes']
+  for (let i = 0; i < 2048; i++) {
+    const part = groups[Math.floor(i / 64) % groups.length]
+    const id = String(i + 1).padStart(4, '0')
+    let entry = initial[i]
+    if (!entry) {
+      if (i === 2047) entry = ['PASS','runner','Build 8421 complete · 0 failures']
+      else if (i === 2046) entry = ['PASS','verify','Verified all output checksums']
+      else if (i % 227 === 93) entry = ['WARN','queue','Worker paused, retry in ' + (i % 5 + 1) * 40 + ' ms']
+      else if (i % 227 === 94) entry = ['INFO','queue','Worker resumed']
+      else if (i % 13 === 0) entry = ['INFO',part,'Checking batch ' + id]
+      else if (i % 5 === 0) entry = ['INFO',part,'Reading segment ' + id + ' · ' + (i * 29 % 791) + ' records']
+      else entry = ['PASS','worker-0' + (i % 4 + 1), part + '/' + id + ' verified in ' + (i * 31 % 189 + 2) + ' ms']
+    }
+    const when = new Date(Date.UTC(2026, 0, 1, 9, 41, 6, 104 + i * 113)).toISOString().slice(11, 23)
+    out.push(when + '  ' + entry[0] + '  ' + entry[1].padEnd(11) + entry[2])
+  }
+  return out.join('\n')
+}
+
+// Only offsets are kept for display fragments. A single multi-MiB line is pageable too.
+function indexRows(record) {
+  const offsets = []
+  for (let i = 0; i < record.lines; i++) {
+    const end = record.contentEnd(i + 1)
+    let pos = record.starts[i]
+    offsets.push(pos)
+    while (pos + 240 < end) {
+      pos = safeCut(record.text, pos + 240)
+      offsets.push(pos)
+    }
+  }
+  return Uint32Array.from(offsets)
+}
+function openRecord(record, isSample = false) {
+  doc = record
+  sample = isSample
+  page = 1
+  pieces = doc ? indexRows(doc) : null
+  pageCount = pieces ? Math.ceil(pieces.length / PAGE) : 0
+  hits = null
+  hitIndex = -1
+  anchor = isSample ? 7 : 1
+  for (const id of ['query','jump','draft','actionQuery']) $(id).value = ''
+  pasted = null
+  $('from').value = doc ? anchor : ''
+  $('to').value = isSample ? 12 : doc ? doc.lineAt(pieces[Math.min(PAGE, pieces.length) - 1]) : ''
+  metadata()
+  render()
+  $('rows').scrollTop = 0
+}
+function edge(line, last) {
+  const a = doc.starts[line - 1], b = doc.contentEnd(line)
+  if (a === b) return t('blank')
+  if (b - a <= 76) return doc.text.slice(a, b)
+  return last ? '…' + doc.text.slice(safeCut(doc.text, b - 75), b)
+    : doc.text.slice(a, safeCut(doc.text, a + 75)) + '…'
+}
+function metadata() {
+  text('source', sample ? 'relay-build.log' : t(doc ? 'source' : 'empty'))
+  $('badge').hidden = !sample
+  $('sample').hidden = sample
+  $('stats').hidden = !doc
+  text('stats', doc ? t('stats', { lines: fmt(doc.lines) }) + '    ·    ' + unit(doc.bytes) + '    ·    UTF-8' : '')
+  text('head', doc ? edge(1, false) : '—')
+  text('tail', doc ? edge(doc.lines, true) : '—')
+  text('final', doc ? fmt(doc.lines) : '')
+  for (const id of ['clear','query','jump','go','from','to','usePage','all','startJump','endJump','page']) $(id).disabled = !doc
+  $('empty').hidden = !!doc
+  $('map').hidden = $('rows').hidden = !doc
+}
+function add(parent, tag, value, cls) {
+  const el = document.createElement(tag)
+  if (cls) el.className = cls
+  el.textContent = value
+  parent.append(el)
+  return el
+}
+function render() {
+  const rows = $('rows')
+  rows.replaceChildren()
+  const first = (page - 1) * PAGE
+  const end = doc ? Math.min(first + PAGE, pieces.length) : 0
+  const hit = hits?.[hitIndex]
+  const stop = hit + $('query').value.length
+  for (let i = first; i < end; i++) {
+    const at = pieces[i], line = doc.lineAt(at)
+    const until = Math.min(doc.contentEnd(line), pieces[i + 1] ?? doc.text.length)
+    const continued = doc.starts[line - 1] !== at
+    const row = add(rows, 'div', '', 'row')
+    row.dataset.line = line
+    const num = add(row, 'button', continued ? '↳' : String(line), 'num')
+    num.setAttribute('aria-label', t(continued ? 'continuation' : 'line', { line }))
+    num.tabIndex = i === first ? 0 : -1
+    num.onclick = event => {
+      if (!event.shiftKey) anchor = line
+      choose(Math.min(anchor, line), Math.max(anchor, line), false)
+    }
+    const content = add(row, 'span', '', 'content')
+    if (hit < until && stop > at) {
+      row.classList.add('current')
+      const a = Math.max(at, hit), b = Math.min(until, stop)
+      content.append(doc.text.slice(at, a))
+      add(content, 'mark', doc.text.slice(a, b))
+      content.append(doc.text.slice(b, until))
+    } else if (sample) {
+      const raw = doc.text.slice(at, until)
+      add(content, 'time', raw.slice(0,14))
+      add(content, 'b', raw.slice(14,20), raw.slice(14,18))
+      add(content, 'em', raw.slice(20,31))
+      content.append(raw.slice(31))
+    } else content.textContent = doc.text.slice(at, until)
+  }
+  pageStart = doc ? doc.lineAt(pieces[first]) : 0
+  pageEnd = doc ? doc.lineAt(pieces[end - 1]) : 0
+  text('visible', doc ? t('visible', { first:fmt(pageStart), last:fmt(pageEnd), total:fmt(doc.lines) }) : '—')
+  $('page').value = doc ? page : ''
+  text('pages','/ ' + fmt(pageCount))
+  $('firstPage').disabled = $('prevPage').disabled = page <= 1
+  $('lastPage').disabled = $('nextPage').disabled = page >= pageCount
+  const n = hits?.length || 0
+  $('prevHit').disabled = $('nextHit').disabled = !n
+  text('count', n ? fmt(hitIndex + 1) + ' / ' + fmt(n) : $('query').value ? t('noResults') : '')
+  $('result').hidden = !n
+  if (n) {
+    const line = doc.lineAt(hit)
+    text('foundAt', t('matchAt', { line:fmt(line), col:fmt(hit - doc.starts[line - 1] + 1) }))
+  } else text('foundAt', '')
+  updateRange()
+}
+function choose(a, b, reset = true) {
+  if (reset) anchor = a
+  $('from').value = a
+  $('to').value = b
+  updateRange()
+}
+function updateRange() {
+  const a = number('from'), b = number('to')
+  const ok = !!doc && between(a, 1, doc.lines) && between(b, a, doc.lines)
+  selection = ok ? [a, b] : null
+  $('rangeError').hidden = !doc || ok
+  for (const id of ['from','to']) $(id).setAttribute('aria-invalid', !!doc && !ok)
+  text('rangeError', doc && !ok ? t('invalid', { n:fmt(doc.lines) }) : '')
+  $('showRange').hidden = !ok
+  $('save').disabled = $('copy').disabled = !ok
+  text('selection', ok ? t(b === a ? 'one' : 'selected', { count:fmt(b - a + 1) }) : '')
+  text('weight', ok ? unit(new TextEncoder().encode(doc.range(a, b)).length) : '')
+  for (const row of all('.row')) {
+    const active = ok && between(+row.dataset.line, a, b)
+    row.classList.toggle('chosen', active)
+    row.firstChild.setAttribute('aria-pressed', active)
+  }
+  drawMap()
+}
+function drawMap() {
+  const map = $('map'), w = map.clientWidth, h = map.clientHeight
+  if (!doc || !w || !h) { map.width = 1; return }
+  const ratio = window.devicePixelRatio || 1
+  map.width = Math.floor(w * ratio)
+  map.height = Math.floor(h * ratio)
+  map.setAttribute('aria-valuemax', doc.lines)
+  map.setAttribute('aria-valuenow', pageStart)
+  const ctx = map.getContext('2d')
+  ctx.scale(ratio, ratio)
+  const samples = Math.min(doc.lines, Math.floor((h - 16) / 3))
+  const step = (h - 16) / samples
+  for (let i = 0; i < samples; i++) {
+    const line = 1 + Math.floor(i * doc.lines / samples)
+    const len = doc.contentEnd(line) - doc.starts[line - 1]
+    ctx.fillStyle = '#52749d'
+    const length = Math.min(1, len / 80) * (w - 22)
+    ctx.fillRect(10, Math.floor(8 + i * step), Math.max(2, length), 1.5)
+  }
+  function band(a, b, x, size, color) {
+    const top = 8 + (h - 16) * (a - 1) / doc.lines
+    const height = Math.max(4, (b - a + 1) * (h - 16) / doc.lines)
+    ctx.fillStyle = color
+    ctx.fillRect(x, top, size, height)
+  }
+  band(pageStart, pageEnd, 0, w, '#5ca4ff55')
+  band(pageStart, pageEnd, 0, 3, '#8fc2ff')
+  if (selection) band(...selection, w - 6, 5, '#67e5c3')
+}
+new ResizeObserver(drawMap).observe($('map'))
+
+function goPage(target) {
+  if (!between(target, 1, pageCount)) {
+    $('page').value = page
+    status('badPage', { n: fmt(pageCount) })
+    return
+  }
+  page = target
+  render()
+  $('rows').scrollTop = 0
+}
+
+function reveal(pos) {
+  let start = 0, end = pieces.length
+  while (start + 1 < end) {
+    const middle = (start + end) >>> 1
+    if (pieces[middle] <= pos) start = middle
+    else end = middle
+  }
+  goPage(1 + Math.floor(start / PAGE))
+  const row = $('rows').children[start % PAGE]
+  const center = row.offsetTop - ($('rows').clientHeight - row.offsetHeight) / 2
+  // If possible align the upper edge to a whole row when jumping to a hit.
+  const top = Array.from($('rows').children).find(node => node.offsetTop >= center)
+  $('rows').scrollTop = top ? top.offsetTop : center
+}
+function goLine(line) {
+  if (between(line, 1, doc.lines)) reveal(doc.starts[line - 1])
+  else status('badLine', { n: fmt(doc.lines) })
+}
+
+$('go').onclick = () => goLine(number('jump'))
+$('jump').onkeydown = e => { if (e.key === 'Enter') $('go').click() }
+$('page').onkeydown = e => { if (e.key === 'Enter') goPage(number('page')) }
+$('firstPage').onclick = () => goPage(1)
+$('prevPage').onclick = () => goPage(page - 1)
+$('nextPage').onclick = () => goPage(page + 1)
+$('lastPage').onclick = () => goPage(pageCount)
+$('startJump').onclick = () => goLine(1)
+$('endJump').onclick = () => reveal(doc.text.length - 1)
+$('map').onclick = e => {
+  const fraction = (e.offsetY - 8) / ($('map').clientHeight - 16)
+  goLine(Math.max(1, Math.min(doc.lines, 1 + Math.floor(fraction * doc.lines))))
+}
+$('map').onkeydown = e => {
+  const target = { ArrowUp: page - 1, ArrowDown: page + 1, Home: 1, End: pageCount }[e.key]
+  if (target !== undefined) {
+    e.preventDefault()
+    goPage(Math.max(1, Math.min(pageCount, target)))
+  }
+}
+$('rows').onkeydown = e => {
+  if (!e.target.classList.contains('num') || !['ArrowUp','ArrowDown'].includes(e.key)) return
+  e.preventDefault()
+  const row = e.target.parentNode
+  const next = e.key === 'ArrowUp' ? row.previousElementSibling : row.nextElementSibling
+  if (next) {
+    e.target.tabIndex = -1
+    next.firstChild.tabIndex = 0
+    next.firstChild.focus()
+    if (e.shiftKey) choose(Math.min(anchor, +next.dataset.line), Math.max(anchor, +next.dataset.line), false)
+  }
+}
+
+// Allocate at most one 32-bit position per non-overlapping hit.
+function find() {
+  const q = $('query').value
+  hitIndex = -1
+  hits = null
+  if (q) {
+    try { checkQuery(q) }
+    catch { status('query'); render(); return }
+    const positions = new Uint32Array(Math.floor(doc.text.length / q.length))
+    let i = 0
+    for (let at = doc.text.indexOf(q); at >= 0; at = doc.text.indexOf(q, at + q.length)) positions[i++] = at
+    hits = positions.subarray(0, i)
+    if (i) {
+      hitIndex = 0
+      reveal(hits[0])
+      return
+    }
+  }
+  render()
+}
+function step(delta) {
+  if (!hits?.length) return
+  hitIndex = (hitIndex + delta + hits.length) % hits.length
+  reveal(hits[hitIndex])
+}
+$('query').oninput = find
+$('query').onkeydown = e => {
+  if (e.key === 'Enter' && !e.isComposing) step(e.shiftKey ? -1 : 1)
+  if (e.key === 'Escape') { $('query').value = ''; find() }
+}
+$('prevHit').onclick = () => step(-1)
+$('nextHit').onclick = () => step(1)
+$('useHit').onclick = () => {
+  const pos = hits[hitIndex]
+  const line = doc.lineAt(pos)
+  choose(Math.max(1, line - 2), Math.min(doc.lines, line + 2))
+  reveal(pos)
+}
+$('from').oninput = $('to').oninput = updateRange
+$('usePage').onclick = () => choose(pageStart, pageEnd)
+$('all').onclick = () => choose(1, doc.lines)
+$('showRange').onclick = () => goLine(selection[0])
+$('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(doc.range(...selection))
+    status('copied')
+  } catch { status('copyFailed') }
+}
+$('save').onclick = () => {
+  const [first, last] = selection
+  const blob = new Blob([doc.range(first, last)], { type: 'text/plain;charset=utf-8' })
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(blob)
+  link.download = 'LXSpoolFeather-' + first + '-' + last + '.txt'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
+  status('saved', { first, last })
+}
+
+// Dialog close events can arrive after the same element has reopened.
+// Consume the current decision synchronously, before another one can be made.
+let pendingChange = null
+function confirmChange(clear, action) {
+  if (!clear && (!doc || sample)) return action()
+  text('confirmTitle', t(clear ? 'discard' : 'replace'))
+  text('confirmText', t(clear ? 'discardBody' : 'replaceBody'))
+  text('confirm', t(clear ? 'clear' : 'replaceAction'))
+  pendingChange = action
+  $('confirmBox').showModal()
+}
+function finishChange(accepted) {
+  const box = $('confirmBox')
+  if (!box.open) return
+  const action = pendingChange
+  pendingChange = null
+  box.close()
+  if (accepted) action()
+}
+$('confirm').onclick = () => finishChange(true)
+$('cancel').onclick = () => finishChange(false)
+$('confirmBox').oncancel = event => {
+  event.preventDefault()
+  finishChange(false)
+}
+$('clear').onclick = () => confirmChange(true, () => {
+  openRecord(null)
+  status('removed')
+  $('begin').focus()
+})
+$('sample').onclick = () => confirmChange(false, () => {
+  openRecord(new Transcript(fixture()), true)
+  status()
+})
+$('help').onclick = () => $('helpBox').showModal()
+$('close').onclick = () => $('helpBox').close()
+let loadFrame = null
+$('paste').onclick = $('begin').onclick = () => {
+  resetDraft()
+  $('inputBox').showModal()
+}
+function closeInput() {
+  resetDraft()
+  $('inputBox').close()
+}
+$('cancelPaste').onclick = closeInput
+$('inputBox').oncancel = event => {
+  event.preventDefault()
+  closeInput()
+}
+function resetDraft() {
+  // Invalidate both stages of a load, including cancellation before the first paint.
+  if (loadFrame !== null) cancelAnimationFrame(loadFrame)
+  loadFrame = null
+  $('load').disabled = false
+  pasted = null
+  $('draft').readOnly = false
+  $('draft').value = ''
+  $('previewNote').hidden = true
+  text('previewText', '')
+  text('inputError', '')
+}
+$('restart').onclick = () => { resetDraft(); $('draft').focus() }
+
+// Keep the exact string supplied by the paste event. Don't ask the browser
+// to lay out hundreds of thousands of rows inside the editing control.
+$('draft').onpaste = e => {
+  const field = $('draft')
+  e.preventDefault()
+  if (field.readOnly) return
+  const raw = e.clipboardData?.getData('text/plain')
+  if (!raw) { text('inputError', t('input')); return }
+  const start = field.selectionStart
+  const source = field.value.slice(0, start) + raw + field.value.slice(field.selectionEnd)
+  try {
+    const record = new Transcript(source)
+    const preview = source.length > 32768 || record.lines > 1000
+    field.value = preview ? record.preview().head + '\n…\n' + record.preview().tail : source
+    field.readOnly = preview
+    if (!preview) {
+      const pos = start + raw.replace(/\r\n/g, '\n').length
+      field.setSelectionRange(pos, pos)
+    }
+    $('previewNote').hidden = !preview
+    text('previewText', preview ? t('preview', { n:fmt(record.lines), size:unit(record.bytes) }) : '')
+    pasted = source
+    text('inputError', '')
+  } catch (err) {
+    text('inputError', t(['bytes','lines','input'].includes(err.message) ? err.message : 'badInput'))
+  }
+}
+$('draft').oninput = () => {
+  pasted = null
+  text('inputError', $('draft').value.length > MAX_BYTES ? t('bytes') : '')
+}
+$('load').onclick = () => {
+  if (!(pasted ?? $('draft').value)) { text('inputError', t('input')); return }
+  $('load').disabled = $('draft').readOnly = true
+  text('inputError', t('busy'))
+  // Paint the busy message before indexing. Keep only the pending frame ID.
+  loadFrame = requestAnimationFrame(() => { loadFrame = requestAnimationFrame(loadDraft) })
+}
+function loadDraft() {
+  loadFrame = null
+  if (!$('inputBox').open) return
+  $('load').disabled = false
+  $('draft').readOnly = !$('previewNote').hidden
+  let next
+  try {
+    next = new Transcript(pasted ?? $('draft').value)
+  } catch (err) {
+    text('inputError', t(['bytes','lines','input'].includes(err.message) ? err.message : 'badInput'))
+    return
+  }
+  text('inputError', '')
+  confirmChange(false, () => {
+    closeInput()
+    openRecord(next)
+    status('loaded')
+    $('query').focus()
+  })
+}
+
+const actions = { paste:'paste', query:'search', jump:'go', from:'from', to:'to', usePage:'pageRange',
+  all:'all', save:'save', copy:'copy', startJump:'head', endJump:'tail', page:'endpage', sample:'sample',
+  clear:'clear', help:'help', nextHit:'next', prevHit:'previous', useHit:'useHit' }
+let index = 0
+function options() {
+  const q = $('actionQuery').value.toLowerCase().trim()
+  const list = $('options')
+  list.replaceChildren()
+  index = 0
+  for (const [id, label] of Object.entries(actions)) {
+    if ($(id).disabled || !$(id).getClientRects().length || !t(label).toLowerCase().includes(q)) continue
+    const button = add(list,'button', t(label),'bare')
+    button.onclick = () => {
+      $('actionBox').close()
+      $(id).focus()
+    }
+  }
+  if (list.firstChild) list.firstChild.classList.add('active')
+  else add(list,'p',t('noResults'))
+}
+$('actions').onclick = () => {
+  $('actionQuery').value = ''
+  $('actionBox').showModal()
+  options()
+}
+$('actionQuery').oninput = options
+$('actionQuery').onkeydown = e => {
+  if (e.isComposing) return
+  const choices = all('#options button')
+  if (!choices.length) return
+  if (e.key === 'Enter') { e.preventDefault(); choices[index].click() }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault()
+    choices[index].classList.remove('active')
+    index = (index + (e.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length
+    choices[index].classList.add('active')
+    choices[index].scrollIntoView({ block:'nearest' })
+  }
+}
+document.addEventListener('keydown', e => {
+  if (document.querySelector('dialog[open]') || e.isComposing) return
+  if (e.altKey && (e.key === '/' || e.code === 'Slash')) {
+    e.preventDefault()
+    $('actions').click()
+  } else if (doc && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+    e.preventDefault()
+    $('query').focus()
+    $('query').select()
+  }
+})
+labels()
+openRecord(new Transcript(fixture()), true)
+
+})()</script>
+</body>
+</html>

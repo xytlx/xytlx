@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-n9rjne/knkuxbY4ZyM5YcDUXuU+3miHT2Zqftw0XbvI='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXStreamJacana</title>
+<style>:root{color-scheme:dark;--bg:#090e18;--surface:#101724;--deep:#0d1421;--edge:#243045;--low:#9daec8;--text:#edf3ff;--cyan:#64e4ee;--purple:#bda6ff;--blue:#6ea5ff;--mono:Consolas,"SFMono-Regular",monospace;font:14px/1.45 "Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--text)}
+*{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#344563 transparent}
+body,h1,h2,p,ol,pre{margin:0}
+body{height:100vh;display:flex;flex-direction:column;min-height:610px}
+button,input,textarea,select{color:inherit;font:inherit;border:1px solid #334460;border-radius:8px;background:#182337;min-height:38px;padding:0 13px}
+button,select,.pick{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:550;white-space:nowrap}
+button:not(:disabled):hover,select:hover,.pick:hover{background:#243551;border-color:#5272a2;color:white}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{cursor:default;opacity:.54}
+button.primary{color:white;background:#285edb;border-color:#4779ee}
+button.primary:hover:not(:disabled){background:#356dec}
+button.plain{color:#c3d1e9;background:transparent;border:1px solid transparent;padding:0 8px}
+button.plain:not(:disabled):hover{background:#1b2940;border-color:transparent}
+:focus-visible,.pick:focus-within{outline:3px solid var(--cyan);outline-offset:-3px}
+[hidden]{display:none!important}
+svg.icon{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.spacer{flex:1}
+.muted,small{color:var(--low)}
+header,.brand,#local,h2,.origin,.foot,.heading,.trim,label,.transport,.lanes>span,.switch,footer,.privacy,#clips li{display:flex;align-items:center;gap:10px}
+header{padding:15px 24px;border-bottom:1px solid var(--edge);background:#0e1522;gap:12px}
+.brand{font-size:19px;font-weight:680;letter-spacing:-.6px}
+.brand span,.brand svg{width:40px;height:40px}
+#local{margin-left:8px;border-left:1px solid #2c3a50;padding:2px 0 2px 18px;font-size:13px;gap:6px}
+#local svg,.privacy svg{color:#61e3ba}
+#lang{margin-right:4px}
+kbd{font:12px var(--mono);padding:3px 6px;border:1px solid #38455e;border-radius:5px;color:#b4c3dd}
+main{flex:1;min-height:0;display:grid;grid-template-columns:clamp(222px,18.5%,300px) minmax(0,1fr) clamp(308px,24%,414px)}
+aside,.work,.reel{display:flex;flex-direction:column;min-height:0;min-width:0}
+aside{background:var(--surface)}
+.library{border-right:1px solid var(--edge);padding-top:23px}
+h2{font-size:16px;font-weight:625;letter-spacing:-.25px}
+h2 .icon,.trim>.icon{color:#99b2da}
+.library h2,.inspect h2{padding:0 20px}
+.counter,#number{margin-left:auto;font:13px var(--mono);color:#c5d3ea;background:#202d43;padding:4px 8px;border-radius:6px}
+.origin{justify-content:space-between;min-height:32px;margin:10px 19px 7px;font-size:13px}
+#origin{display:inline-flex;align-items:center;gap:7px;color:#afc3e5}
+#origin:before{content:"";width:6px;height:6px;background:#6b9fff;border-radius:50%}
+#demo{min-height:28px;font-size:12px;color:#99bdff;padding:0}
+#sessions{overflow:auto;padding:0 12px 12px;flex:1 1 auto;min-height:110px}
+.session{width:100%;justify-content:flex-start;gap:12px;padding:14px 12px;margin-bottom:5px;background:none;border-color:transparent;text-align:left;min-height:66px;border-radius:10px}
+.session[aria-pressed=true]{border-color:#315996;background:#162947;box-shadow:inset 3px 0 #639cff}
+.session .ws,.session .rpc{background:#10313e;color:var(--cyan);border-radius:9px;display:grid;place-items:center;flex:none;width:35px;height:35px}
+.session .rpc{background:#292448;color:var(--purple)}
+.sessionText,#clips li span:nth-child(2){display:grid;min-width:0;gap:3px}
+.session strong,#clips strong{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.session small,#clips small{font-size:12.5px;font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reel{border-top:1px solid var(--edge);padding:20px;min-height:180px;max-height:44%;flex-shrink:0}
+.reel h2{padding:0}
+#hint,.privacy p,dialog p{font-size:13.5px;line-height:1.6;color:#aebdd4}
+#hint{margin-top:14px}
+#clips{padding:0;overflow:auto}
+#clips li{padding:11px 0;border-bottom:1px solid var(--edge);gap:8px}
+#clips li .ord{font:12px var(--mono);color:var(--purple)}
+#clips li button{margin-left:auto}
+#preview{margin-top:16px;min-height:40px}
+#preview[aria-pressed=true]{background:#292552;color:#dad0ff;border-color:#8973f5}
+.foot{padding:16px 20px;justify-content:space-between;font-size:12px;color:var(--low);border-top:1px solid var(--edge)}
+.foot small{font:12px var(--mono)}
+.work{background:#0a101c}
+.summary{padding:20px 25px 10px}
+.heading{margin-bottom:16px}
+h1{font-size:clamp(20px,1.65vw,27px);font-weight:630;letter-spacing:-.6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#protocol{border:1px solid #304976;color:#a9c9ff;background:#142644;font:12px var(--mono);padding:4px 8px;border-radius:6px;max-width:27%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#totals,#clock{color:#b1c2dc;white-space:nowrap;font:13px var(--mono)}
+.timeline{border:1px solid #273650;border-radius:11px;overflow:hidden;background:linear-gradient(180deg,#0e1c30,#0d1829 53%,#151831);padding:8px 0 0}
+#graph{display:block;cursor:pointer;width:100%;height:105px;font:11px var(--mono)}
+.mark:hover{filter:brightness(1.5)}
+#seek{appearance:none;display:block;margin:0 auto;width:calc(100% - 32px);min-height:24px;padding:0;background:none;border:none;cursor:ew-resize}
+#seek::-webkit-slider-runnable-track{height:3px;background:#364969;border-radius:3px}
+#seek::-webkit-slider-thumb{appearance:none;width:12px;height:12px;background:#d6e7ff;border:2px solid #6b9cfc;border-radius:50%;margin-top:-5px}
+.transport{gap:5px;margin-top:10px}
+#play{border-radius:50%;width:36px;min-height:36px;padding:0}
+#play svg{fill:currentColor;stroke-width:2.5}
+#clock{margin-left:10px;font-size:14px;color:#e0ebff}
+#flag{gap:6px;margin-right:6px}
+#speed{min-height:34px;padding:0 6px 0 11px;font-size:13px;background:#111d2f}
+.grid{display:grid;grid-template-columns:40px 90px 1fr 1fr;padding:0 24px;gap:0;width:100%;text-align:left;align-items:center}
+.lanes{padding-block:12px;background:#101a2b;border-block:1px solid var(--edge);color:#abbcd7;font-size:12.5px;font-weight:600}
+.lanes>span{gap:7px}
+.lanes>span:nth-last-child(-n+2){padding-left:13px}
+.out{color:var(--cyan)}
+.in{color:var(--purple)}
+.unknown{color:#cfdaf2}
+#sequence{flex:1;min-height:90px;overflow:auto;position:relative;scrollbar-gutter:stable;overscroll-behavior:contain}
+button.row{min-height:45px;background:transparent;border:0;border-radius:0;border-bottom:1px solid #182338;font:13px var(--mono);color:#b7c7e0;position:relative}
+button.row:before{content:"";position:absolute;left:calc(50% + 65px);height:100%;border-left:1px dashed #263650}
+button.row:hover:not(:disabled){background:#111c30}
+button.row[aria-current]{background:#142849;box-shadow:inset 3px 0 #67a3ff}
+button.row.cut{border-top:1px dashed var(--purple)}
+.idx{color:#8ea5c8}
+[aria-current] .idx{color:white}
+.gap{overflow:hidden;text-overflow:ellipsis}
+.msg{min-width:0;display:flex;align-items:center;gap:9px;padding:6px 11px;margin-right:12px;background:#142335;border-radius:6px;border-left:2px solid currentColor}
+.msg>span{overflow:hidden;text-overflow:ellipsis}
+.msg.in{grid-column:4;margin:0 0 0 12px;background:#211f40}
+.msg.out{background:#0c2a36}
+.msg.unknown{grid-column:3/5}
+.msg svg{width:15px;height:15px}
+.msg svg:last-child{margin-left:auto}
+[aria-current] .msg{box-shadow:inset 0 0 0 1px currentColor}
+.trim{border-top:1px solid var(--edge);padding:17px 24px;background:var(--deep);gap:6px;flex-wrap:wrap}
+.trim label{font-size:13px;gap:9px;color:#c4d0e8}
+.trim input{padding:4px 7px;font:14px var(--mono);min-height:36px;width:68px;background:#0b1220}
+.trim>.icon{margin-right:7px}
+#startHere{margin-right:8px}
+#add{color:#cde0ff;background:#1a335c;border-color:#385c92}
+.inspect{border-left:1px solid var(--edge);padding-top:23px}
+#properties{display:grid;gap:13px;padding:21px 21px 24px}
+#properties>div{display:flex;justify-content:space-between;gap:14px;color:#aebdd5;font-size:13.5px}
+#properties strong{text-align:right;font-weight:550}
+#properties strong:not([class]),#properties strong[class=""]{font:14px var(--mono);color:var(--text)}
+.marked{color:#9fc0ff}
+.switch{padding:0 18px;gap:18px;border-block:1px solid var(--edge);background:#0e1523}
+.switch button{background:none;border:none;min-height:46px;border-radius:0;padding:0 5px;color:#aabcd5;font-size:13.5px}
+.switch button[aria-pressed=true]{border-bottom:2px solid var(--blue);color:#b5d3ff}
+pre{white-space:pre-wrap;word-break:break-word;font:13.5px/1.75 var(--mono);color:#c5d5eb}
+#detail{flex:1;min-height:80px;padding:18px 20px;overflow:auto;background:var(--deep)}
+.key{color:#99caff}.str{color:#83e0d0}.val{color:#baacff}.secret{color:#c1a4ff}
+.privacy{align-items:flex-start;padding:19px;border-top:1px solid var(--edge);background:#0e1e2a;gap:11px}
+.privacy svg{margin-top:2px}
+.privacy strong{color:#87e4c9;font-weight:600;font-size:13px}
+.privacy p{font-size:12.5px;margin-top:5px}
+#status:not(:empty){position:fixed;bottom:83px;left:50%;transform:translateX(-50%);padding:12px 18px;background:#203457;color:#edf5ff;border:1px solid #6583b5;border-radius:9px;box-shadow:0 12px 48px #030610b3;z-index:2}
+dialog{color:var(--text);background:#121d30;border:1px solid #3a5070;border-radius:16px;padding:26px;width:min(550px,90%);box-shadow:0 25px 100px #020612a3}
+dialog::backdrop{background:rgba(3,8,17,.72)}
+dialog h2{font-size:20px}
+dialog p,dialog .pick,dialog .big,dialog pre{margin-top:15px}
+dialog p{color:#c5d3e9}
+dialog pre{background:#0a1220;padding:12px;border-radius:8px;color:#90dccf}
+.pick{position:relative;justify-content:center;border:1px dashed #6592df;color:#b7d1ff;background:#152b4e;border-radius:9px;padding:18px;overflow-wrap:anywhere}
+.pick input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.block{display:grid;margin-top:16px}
+textarea,#query{width:100%;background:#0c1423;padding:10px}
+textarea{font:13px/1.6 var(--mono);resize:vertical}
+#problem:empty{display:none}
+#problem{color:#d8ccff}
+.big{width:100%;padding:16px;justify-content:flex-start}
+.big small{margin-left:auto}
+footer{justify-content:flex-end;margin-top:22px}
+#query{margin:14px 0}
+#actions{display:grid;max-height:350px;overflow:auto}
+#actions button{justify-content:flex-start}
+#actions button:first-child{background:#1c365e}
+@media(max-width:1190px){
+ main{grid-template-columns:210px minmax(0,1fr) 272px}
+ header{padding:12px 16px;gap:7px}
+ .summary{padding:16px 15px 9px}
+ .session{gap:8px;padding:12px 7px}
+ .session .ws,.session .rpc{width:29px;height:32px}
+ .grid{padding:0 13px;grid-template-columns:32px 70px 1fr 1fr}
+ .lanes{padding-block:11px}
+ button.row:before{left:calc(50% + 51px)}
+ .trim{padding:11px 12px;gap:3px}
+ .trim>.icon,#local{display:none}
+ .trim input{width:59px}
+ #startHere{margin-right:1px}
+ .trim label{gap:4px}
+ #detail{padding:14px;font-size:13px}
+ .foot,.reel,.privacy{padding:14px}
+}
+@media(max-width:960px){
+ body{height:auto}
+ header{flex-wrap:wrap}
+ main{grid-template-columns:205px minmax(0,1fr);grid-template-rows:max(670px,85vh) auto}
+ .inspect{grid-column:1/-1;min-height:440px}
+ #properties{grid-template-columns:1fr 1fr}
+ #detail{max-height:480px}
+ #find kbd{display:none}
+}
+@media(max-width:720px){
+ main{display:flex;flex-direction:column}
+ .library{max-height:520px}
+ .work{height:730px}
+ .heading,.transport{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+<rect width="96" height="96" rx="24" fill="#14254a"/>
+<path d="M11 25 43 33 63 54 39 53Z" fill="#ab94ff"/>
+<path d="M13 12 48 26 63 44 70 33 89 33 75 40 64 65 41 45Z" fill="#5ce6fa"/>
+<path d="m12 78 28-24 19 13-18 1-14 10z" fill="#718dff"/>
+<circle cx="72" cy="36" r="2" fill="#101931"/>
+</svg>
+</span>LXStreamJacana</div>
+ <span id="local" class="muted"><i data-i="shield"></i><span data-t="Offline only|仅限离线"></span></span>
+ <div class="spacer"></div>
+ <button class="plain" id="find"><i data-i="search"></i><span data-t="Find action|查找操作"></span><kbd>Alt /</kbd></button>
+ <button class="plain" id="help"><i data-i="help"></i><span data-t="Guide|指南"></span></button>
+ <button class="plain" id="lang"><i data-i="globe"></i><span data-t="简体中文|English"></span></button>
+ <button id="import" class="primary"><i data-i="upload"></i><span data-t="Import logs|导入日志"></span></button>
+ <button id="export"><i data-i="download"></i><span data-t="Export|导出"></span></button>
+</header>
+<main>
+ <aside class="library">
+  <h2><i data-i="layers"></i><span data-t="Sessions|会话"></span><span class="counter" id="count"></span></h2>
+  <div class="origin"><span id="origin"></span><button class="plain" id="demo" data-t="Load sample|载入示例"></button></div>
+  <div id="sessions"></div>
+  <section class="reel">
+   <h2><i data-i="cut"></i><span data-t="Clip queue|片段队列"></span><span class="counter" id="clipCount"></span></h2>
+   <p class="muted" id="hint" data-t="Set a frame range, then add a clip. Clips play in queue order.|设置帧范围，再添加片段。回放将按队列顺序进行。"></p>
+   <ol id="clips"></ol>
+   <button id="preview"><i data-i="reel"></i><span data-t="Preview merge|预览合并"></span></button>
+  </section>
+  <div class="foot"><span data-t="Local session packer|本地会话打包工具"></span><small>v0.1.0</small></div>
+ </aside>
+ <section class="work">
+  <div class="summary">
+   <div class="heading"><h1 id="title"></h1><span id="protocol"></span><div class="spacer"></div><span id="totals"></span></div>
+   <div class="timeline">
+    <svg id="graph" role="img"></svg>
+    <input id="seek" type="range" min="0" value="0" data-a="Seek by frame|按帧定位">
+   </div>
+   <div class="transport">
+    <button class="plain" id="back" data-a="Previous frame|上一帧"><i data-i="back"></i></button>
+    <button id="play" class="primary"></button>
+    <button class="plain" id="next" data-a="Next frame|下一帧"><i data-i="next"></i></button>
+    <output id="clock"></output>
+    <div class="spacer"></div>
+    <button class="plain" id="flag" data-a="Jump to next anomaly|跳到下一处异常"></button>
+    <select id="speed" data-a="Playback speed|回放速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option><option>8×</option></select>
+   </div>
+  </div>
+  <div class="lanes grid"><span>#</span><span data-t="Gap (ms)|时差 (ms)"></span><span class="out"><i data-i="right"></i><span data-t="Outbound|发出"></span></span><span class="in"><i data-i="left"></i><span data-t="Inbound|接收"></span></span></div>
+  <div id="sequence" data-a="Frames in capture order|按采集顺序排列的帧" role="group"></div>
+  <div class="trim">
+   <i data-i="cut"></i>
+   <label><span data-t="From|起始帧"></span><input id="from" type="number" min="1"></label>
+   <button class="plain" id="startHere" data-a="Start at current frame|从当前帧开始"><i data-i="start"></i></button>
+   <label><span data-t="To|结束帧"></span><input id="to" type="number" min="1"></label>
+   <button class="plain" id="endHere" data-a="End at current frame|到当前帧结束"><i data-i="end"></i></button>
+   <div class="spacer"></div>
+   <button id="add"><i data-i="plus"></i><span data-t="Add clip|添加片段"></span></button>
+  </div>
+ </section>
+ <aside class="inspect">
+  <h2><i data-i="code"></i><span data-t="Frame inspector|帧详情"></span><span id="number"></span></h2>
+  <div id="properties"></div>
+  <div class="switch">
+   <button id="raw" data-t="Record|记录"></button>
+   <button id="context" data-t="Timing &amp; source|时序与来源"></button>
+  </div>
+  <pre id="detail" tabindex="0" data-a="Masked JSON|已遮盖的 JSON"></pre>
+  <div class="privacy"><i data-i="shield"></i><div><strong id="mask"></strong><p data-t="Check for custom secrets and personal data before sharing.|分享前请检查自定义密钥和个人信息。"></p></div></div>
+ </aside>
+</main>
+<div id="status" role="status"></div>
+<dialog id="importer" aria-labelledby="it">
+ <h2 id="it" data-t="Import logs|导入日志"></h2>
+ <p data-t="Choose one UTF-8 file or paste text. A valid import replaces the current sessions and clips. The source file stays unchanged.|选择一个 UTF-8 文件或粘贴文本。导入成功将替换当前会话和片段，源文件保持不变。"></p>
+ <label class="pick"><input type="file" accept=".json,.jsonl,.ndjson,.txt" id="file"><i data-i="upload"></i><span id="filename"></span></label>
+ <label class="block"><span data-t="Or paste JSON / JSONL|或粘贴 JSON / JSONL"></span><textarea id="paste" rows="6" spellcheck="false" autocorrect="off" autocomplete="off" placeholder='{"session":"s","ts":0,"direction":"send","data":"hello"}'></textarea></label>
+ <p class="muted" data-t="2 MiB for input and output each · 5,000 frames · 200 sessions|输入与输出各限 2 MiB · 5,000 帧 · 200 个会话"></p>
+ <p role="alert" id="problem"></p>
+ <footer><button data-close data-t="Cancel|取消"></button><button id="load" class="primary" data-t="Load sessions|载入会话"></button></footer>
+</dialog>
+<dialog id="exporter" aria-labelledby="et">
+ <h2 id="et" data-t="Export session set|导出会话集"></h2>
+ <p data-t="Download masked JSON to reopen here or pass to the local adapter. Review the records for remaining sensitive content first.|下载遮盖后的 JSON，可在这里重开或交给本地适配器。请先检查是否仍有敏感内容。"></p>
+ <button id="saveAll" class="big"><i data-i="layers"></i><span data-t="All original sessions|全部原始会话"></span><small></small></button>
+ <button id="saveReel" class="big"><i data-i="cut"></i><span data-t="Merged clips only|仅导出合并片段"></span><small></small></button>
+ <footer><button data-close data-t="Close|关闭"></button></footer>
+</dialog>
+<dialog id="guide" aria-labelledby="gt">
+ <h2 id="gt" data-t="Working with frames|如何处理帧"></h2>
+ <p data-t="1. Import a JSON array, a single object, JSONL (one record per line) or a previously exported set. Use a session ID, time in milliseconds or ISO with a zone, direction and payload.|1. 请导入 JSON 数组、单个对象、JSONL（每行一条）或本工具导出的会话集。可填写会话编号、毫秒或含时区的 ISO 时间、方向和载荷。"></p>
+ <pre>{"session":"a","ts":0,"direction":"send","data":"hi"}
+{"session":"a","ts":250,"direction":"in","data":"ok"}</pre>
+ <p data-t="2. Select a frame or use ↑ / ↓. Upper stems mark outgoing records, lower stems incoming. Time runs left to right. Stem length reflects JSON bytes on a log scale. Unknown directions sit on the midline. Playback is visual only.|2. 点击帧或按 ↑ / ↓。时间从左到右，上方表示发出，下方表示接收，方向未知时位于中线。线长按 JSON 字节数的对数缩放。仅在本地画面回放。"></p>
+ <p data-t="3. Set inclusive frame numbers. Add clips in the desired order, preview and export. A new clip starts immediately. Missing or negative gaps have zero wait. Use Next to skip a long wait.|3. 设定起止帧（均包含），依次添加片段、预览并导出。片段开头、缺失时差或负时差不等待。可用下一帧跳过长等待。"></p>
+ <p data-t="Common credential fields are masked locally. Review free text and encoded content yourself. Only your language choice is saved. Reloading clears your sessions.|常见认证字段在本机遮盖。请自行复核自由文本和编码内容。仅保存语言偏好，刷新将清除当前会话。"></p>
+ <footer><button data-close data-t="Close|关闭"></button></footer>
+</dialog>
+<dialog id="palette" aria-labelledby="pt"><h2 id="pt" data-t="Find action|查找操作"></h2><input id="query" type="search" data-a="Search actions|搜索操作" autocomplete="off"><div id="actions"></div></dialog>
+<script>'use strict'
+// Shared between the file-based UI and the stdio process. No I/O here.
+const Jacana = (() => {
+  const format='jacana/1', maxBytes=2097152, maxFrames=5000, mask='[REDACTED]'
+  const encoder=new TextEncoder()
+  const bytes=s=>encoder.encode(s).length
+  const obj=x=>x!==null && typeof x==='object' && !Array.isArray(x)
+  const messages={
+    size:['Limit reached. Use a smaller log or fewer clips.','已达到上限，请缩小日志或减少片段。'],
+    invalid:['Expected a frame or a session set. Check record','需要帧记录或会话集，请检查记录'],
+    syntax:['Invalid JSON. Check line','JSON 格式有误，请检查行'],
+    empty:['No records. Choose a nonempty JSON or JSONL file.','没有记录，请选择有内容的 JSON 或 JSONL 文件。'],
+    clip:['Check the session and inclusive range of clip','请检查片段的会话和起止序号'],
+    speed:['Choose a speed between 0.25 and 8.','请选择 0.25 至 8 之间的倍速。'],
+    duplicate:['Ambiguous session name after masking. Rename it in your input.','遮盖后会话名重复，请在输入中重命名。']
+  }
+  function fail(code,n){
+    throw Object.assign(new Error(code),{code,n})
+  }
+  function explain(e,lang){
+    return (messages[e.code]||messages.invalid)[Number(lang==='zh-CN')]+(e.n?' '+e.n:'')
+  }
+  function sensitive(key){
+    const k=key.toLowerCase().replace(/[^a-z0-9]/g,'')
+    return /(authorization|auth|cookie|token|apikey|accesskey|privatekey|passwd|password|passphrase|secret|credentials?|signature|sessionkey|csrf|xsrf|pwd|jwt|bearer|grpcgatewayauthorization)(bin)?$/.test(k) ||
+      /^(authorization|cookie|setcookie|auth|apikey|password|token|secret)(header|value|data)$/.test(k)
+  }
+  function cleanText(value,depth){
+    const s=value.trim()
+    if(depth<16 && ((s[0]==='{' && s.endsWith('}'))||(s[0]==='[' && s.endsWith(']')))){
+      let parsed
+      try { parsed=JSON.parse(s) } catch {}
+      if(parsed){
+        const before=JSON.stringify(parsed), after=JSON.stringify(clean(parsed,depth+1))
+        return before===after?value:after
+      }
+    }
+    return value
+      .replace(/(\b(?:wss?|https?|grpcs?):\/\/)[^\s/@]+@/gi,'$1[REDACTED]@')
+      .replace(/(\b(?:proxy-authorization|authorization|set-cookie|cookie|x-api-key|x-auth-token)\s*:\s*)[^\r\n]*/gi,'$1[REDACTED]')
+      .replace(/(\b(?:bearer|basic)\s+)[^\s,;"'&]+/gi,'$1[REDACTED]')
+      .replace(/(["']?\b[\w.-]{1,80}["']?\s{0,8}[:=]\s{0,8})("[^"\r\n]*"|'[^'\r\n]*'|[^\s?&,;#]+)/g,
+        (all,prefix)=>sensitive(prefix)?prefix+mask:all)
+      .replace(/\beyJ[\w-]+\.[\w-]+\.[\w-]+/g,mask)
+  }
+  function clean(x,depth=0){
+    if(depth>24)fail('size')
+    if(typeof x==='string')return cleanText(x,depth)
+    if(typeof x==='number' && !Number.isFinite(x))fail('invalid')
+    if(Array.isArray(x)){
+      const pair=typeof x[0]==='string'&&sensitive(x[0])
+      const alternating=x.length>2 && x.length%2===0 && x.every((v,i)=>i%2 || typeof v==='string')
+      return x.map((v,i)=>{
+        const hide=alternating ? i%2 && sensitive(x[i-1]) : pair && i
+        return hide?mask:clean(v,depth+1)
+      })
+    }
+    if(!obj(x))return x
+    const named=Object.entries(x).some(([k,v])=>/^(key|name|header)$/i.test(k)&&typeof v==='string'&&sensitive(v))
+    return Object.fromEntries(Object.entries(x).map(([k,v])=>[k,
+      sensitive(k)||(named&&/^(values?|data|content)$/i.test(k))?mask:clean(v,depth+1)]))
+  }
+  const clock=x=>{
+    if(typeof x==='string'){
+      if(/^-?\d+(\.\d+)?$/.test(x))x=Number(x)
+      else if(/^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/i.test(x))x=Date.parse(x)
+    }
+    return Number.isFinite(x)&&Math.abs(x)<=Number.MAX_SAFE_INTEGER?x:null
+  }
+  function direction(r){
+    const v=r.direction??r.dir??r.flow??r.type
+    const key=typeof v==='string'?v.toLowerCase().replace(/[\s_>-]/g,''):''
+    if(['sent','send','out','tx','outbound','client','request','c2s','cs','clienttoserver','clientserver','clientmessage'].includes(key))return 'out'
+    if(['received','receive','recv','in','rx','inbound','server','response','s2c','sc','servertoclient','serverclient','servermessage'].includes(key))return 'in'
+    return 'unknown'
+  }
+  const fields=['direction','dir','flow','ts','timestamp','time','timeMs','deltaMs','payload','message','data','method','rpc','error','type','event','status','body']
+  function identity(v){
+    if(!['number','string'].includes(typeof v)||!String(v).trim()||String(v).length>160)fail('invalid')
+    const safe=cleanText(String(v),0)
+    if(safe.length>160)fail('size')
+    return safe
+  }
+  function frame(r,prev,source,index,saved){
+    if(!obj(r)||!fields.some(k=>Object.hasOwn(r,k)))fail('invalid',index)
+    const record=clean(r)
+    const timeMs=clock(record.timeMs??record.timestamp??record.ts??record.time)
+    const flow=direction(record)
+    const stated=clock(record.deltaMs)
+    let deltaMs=stated??(!prev?(timeMs===null?null:0):timeMs===null||prev.timeMs===null?null:timeMs-prev.timeMs)
+    const cut=!prev||saved?.cut===true
+    if(saved){
+      if(saved.deltaMs!==null && !Number.isFinite(saved.deltaMs))fail('invalid',index)
+      deltaMs=saved.deltaMs
+    }
+    const flags=[]
+    if(flow==='unknown')flags.push('flow')
+    if(timeMs===null&&stated===null||deltaMs===null)flags.push('time')
+    if(deltaMs<0)flags.push('reverse')
+    const status=record.status?.code??record.status??record.grpcStatus??record.trailers?.['grpc-status']??record['grpc-status']
+    if(record.error||record.exception||record.fault||record.ok===false||
+      /^(error|exception|fault|failed|failure|abort)$/i.test(String(typeof record.type==='string'?record.type:record.event??''))||
+      (typeof status==='number'&&(status>=400||(status>0&&status<100)))||
+      (typeof status==='string'&&!/^(ok|success|0|[23]\d\d)$/i.test(status)))flags.push('fault')
+    if(JSON.stringify(record).includes(mask))flags.push('masked')
+    const waitMs=cut?0:Math.max(0,deltaMs??0)
+    const offsetMs=(prev?.offsetMs||0)+waitMs
+    if(!Number.isFinite(offsetMs)||offsetMs>Number.MAX_SAFE_INTEGER)fail('size')
+    return {source,index,direction:flow,timeMs,deltaMs,cut,waitMs,offsetMs,flags,record}
+  }
+  function bounded(sessions){
+    const set={format,sessions}
+    if(!sessions.length)fail('empty')
+    if(bytes(JSON.stringify(set))>maxBytes)fail('size')
+    return set
+  }
+  // A cut resets only its first wait. Original frame numbers and signed gaps survive.
+  function join(set,clips){
+    if(!Array.isArray(clips)||!clips.length||clips.length>100)fail('clip',1)
+    const frames=[]
+    let budget=0
+    clips.forEach((c,i)=>{
+      const src=set.sessions.find(s=>s.id===c?.session)
+      if(!src||!Number.isInteger(c.from)||!Number.isInteger(c.to)||c.from<1||c.from>c.to||c.to>src.frames.length)fail('clip',i+1)
+      for(let j=c.from-1;j<c.to;j++){
+        const f=src.frames[j]
+        const cut=f.cut||j===c.from-1
+        const waitMs=cut?0:f.waitMs
+        const offsetMs=(frames.at(-1)?.offsetMs||0)+waitMs
+        budget+=bytes(JSON.stringify(f))
+        if(budget>maxBytes||frames.length>=maxFrames||offsetMs>Number.MAX_SAFE_INTEGER)fail('size')
+        frames.push({...f,cut,waitMs,offsetMs})
+      }
+    })
+    return bounded([{id:'reel',frames}])
+  }
+  function parse(text){
+    if(typeof text!=='string'||text.length>maxBytes||bytes(text)>maxBytes)fail('size')
+    text=text.replace(/^\uFEFF/,'')
+    if(!text.trim())fail('empty')
+    try{return JSON.parse(text)}catch{}
+    const rows=[]
+    for(const [i,line] of text.split(/\r?\n/).entries()){
+      if(!line.trim())continue
+      if(rows.length>=maxFrames)fail('size')
+      try{rows.push(JSON.parse(line))}catch{fail('syntax',i+1)}
+    }
+    return rows
+  }
+  function pack(text,clips){
+    const root=parse(text)
+    const groups=new Map(), names=new Map()
+    let count=0, budget=0
+    function group(raw,unique=false){
+      const id=identity(raw)
+      if(groups.has(id)&&(unique||names.get(id)!==String(raw)))fail('duplicate')
+      if(!groups.has(id)){
+        if(groups.size>=200)fail('size')
+        groups.set(id,{id,frames:[]})
+        names.set(id,String(raw))
+      }
+      return groups.get(id)
+    }
+    function add(g,r,saved){
+      if(++count>maxFrames)fail('size')
+      if(saved&&(!Number.isInteger(saved.index)||saved.index<1||saved.index>maxFrames||typeof saved.cut!=='boolean'))fail('invalid',count)
+      const f=frame(r,g.frames.at(-1),saved?identity(saved.source):g.id,saved?saved.index:g.frames.length+1,saved)
+      budget+=bytes(JSON.stringify(f))
+      if(budget>maxBytes)fail('size')
+      g.frames.push(f)
+    }
+    function rows(list,defaults={}){
+      if(!Array.isArray(list)||!list.length)fail('empty')
+      for(const row of list){
+        if(!obj(row))fail('invalid',count+1)
+        const r={...defaults,...row}
+        for(const k of ['metadata','headers','trailers']){
+          if(obj(defaults[k])&&obj(row[k]))r[k]={...defaults[k],...row[k]}
+        }
+        const id=row.session??row.sessionId??row.streamId??row.callId??row.connectionId??defaults.session??'default'
+        add(group(id),r)
+      }
+    }
+    if(obj(root)&&Array.isArray(root.sessions)){
+      if(root.format!==undefined&&root.format!==format)fail('invalid')
+      for(const s of root.sessions){
+        if(!obj(s)||!Array.isArray(s.frames)||!s.frames.length)fail('invalid',count+1)
+        if(root.format===format){
+          const g=group(s.id,true)
+          for(const f of s.frames){
+            if(!obj(f))fail('invalid',count+1)
+            add(g,f.record,f)
+          }
+        }else{
+          const {frames,id,...rest}=s
+          rows(frames,{...rest,session:id??s.session??s.sessionId??'default'})
+        }
+      }
+    }else if(obj(root)&&(Array.isArray(root.frames)||Array.isArray(root.records))){
+      const {frames,records,...rest}=root
+      rows(frames??records,{...rest,session:rest.session??rest.sessionId??rest.id??'default'})
+    }else rows(Array.isArray(root)?root:[root])
+    const set=bounded([...groups.values()])
+    return clips===undefined?set:join(set,clips)
+  }
+  function schedule(set,speed=1){
+    if(!Number.isFinite(speed)||speed<0.25||speed>8)fail('speed')
+    return set.sessions.map(s=>({session:s.id,steps:s.frames.map((f,i)=>({
+      frame:i+1,atMs:f.offsetMs/speed,waitMs:f.waitMs/speed,direction:f.direction
+    }))}))
+  }
+  return {pack,join,schedule,explain,maxBytes,format}
+})()
+if(typeof module!=='undefined')module.exports=Jacana
+
+;
+'use strict'
+// Synthetic logs. Only the artificial content below is used for the built-in example.
+function example(){
+  const rows=[]
+  const delays=[0,234,507,861,1044,726,392,157,642,1120,305,974,392,643,124,1502,278]
+  function stream(session,protocol,events){
+    let ts=0
+    events.forEach(([flow,event,data={},extra={}],i)=>{
+      ts+=delays[i%delays.length]|| (i?180:0)
+      rows.push({session,protocol,ts,direction:flow==='>'?'out':'in',event,data,...extra})
+    })
+  }
+  const meta={metadata:{region:'north',authorization:'[REDACTED]'}}
+  const tide=i=>['<','tide.update',{station:'B-17',height_m:+(2.31+Math.sin(i/4)*0.18).toFixed(3),quality:'verified',sample:i}]
+  stream('Tide telemetry','WebSocket',[
+    ['>','stream.open',{channel:'tides'},meta],
+    ['<','stream.ready',{heartbeat_ms:3000}],
+    ['>','tide.subscribe',{station:'B-17',interval_ms:800},meta],
+    ['<','tide.accepted',{id:83}],
+    tide(1),tide(2),['>','ping',{seq:1}],['<','pong',{seq:1}],tide(3),
+    ['<','tide.gap',{seq:4},{error:{code:'SAMPLE_GAP',retry:true}}],
+    ['>','tide.resume',{at:4}],tide(4),tide(5),tide(6),['>','ping',{seq:2}],['<','pong',{seq:2}],
+    ...Array.from({length:10},(_,i)=>tide(7+i)),
+    ['>','tide.unsubscribe',{id:83}],['<','stream.closed',{code:1000}]
+  ])
+  stream('Beacon sync','gRPC',[
+    ['>','Beacon.Watch',{zone:'A'},meta],['<','headers',{compression:'none'}],
+    ['<','beacon.snapshot',{ids:[11,17,18,26]}],['>','cursor.ack',{at:4}],
+    ...Array.from({length:8},(_,i)=>['<','beacon.changed',{id:11+i,active:i%3!==0}]),
+    ['>','client.end'],['<','trailers',{}, {status:0}]
+  ])
+  stream('Depth alerts','WebSocket',[
+    ['>','alerts.open',{threshold_m:8},meta],['<','alert.ready',{topic:'depth'}],
+    ['<','alert.depth',{station:'B-09',depth_m:7.2}],['>','alert.ack',{station:'B-09'}],
+    ['<','alert.depth',{station:'B-12',depth_m:5.4}],['>','alert.ack',{station:'B-12'}],
+    ['<','alert.error',{}, {error:{code:'SENSOR_OFFLINE'}}],['>','alerts.close']
+  ])
+  stream('Relay health','gRPC',[
+    ['>','Relay.Check',{node:'west'}],['<','relay.status',{ok:true}],['>','Relay.Check',{node:'east'}],
+    ['<','relay.status',{ok:true}],['>','Relay.Check',{node:'north'}],['<','relay.error',{}, {status:14}]
+  ])
+  return Jacana.pack(JSON.stringify(rows))
+}
+
+;
+'use strict'
+;(()=>{
+const $=id=>document.getElementById(id)
+const all=q=>Array.from(document.querySelectorAll(q))
+const el=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n}
+const svg=(tag,attrs={})=>{
+  const n=document.createElementNS('http://www.w3.org/2000/svg',tag)
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v))
+  return n
+}
+const glyphs={
+  shield:'M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8 12l3 3 5-6',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+  help:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01',
+  globe:'M22 12A10 10 0 1 1 2 12a10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+  upload:'M12 15V3M6 9l6-6 6 6M3 15v5h18v-5',
+  download:'M12 3v12M6 9l6 6 6-6M3 15v5h18v-5',
+  layers:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  cut:'M10 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0m0 9a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0M9 10l12 10M9 15l12-11',
+  reel:'M3 5h18v14H3ZM7 5v14M17 5v14M3 10h4m-4 4h4m10-4h4m-4 4h4',
+  code:'m7 6-5 6 5 6m10-12 5 6-5 6M14 3l-4 18',
+  play:'M7 4v16l13-8Z', pause:'M8 5v14m8-14v14',back:'M5 5v14M19 5 9 12l10 7Z',next:'M19 5v14M5 5l10 7-10 7Z',
+  left:'M21 12H3m7-7-7 7 7 7',right:'M3 12h18m-7-7 7 7-7 7',
+  start:'M6 4v16m13-8H9m5-5-5 5 5 5',end:'M18 4v16M5 12h10m-5-5 5 5-5 5',
+  plus:'M12 4v16M4 12h16',close:'m6 6 12 12M6 18 18 6',alert:'M12 3 2 21h20ZM12 9v5m0 3h.1',
+  ws:'M3 8h17l-5-5M21 16H4l5 5',rpc:'M3 3h7v7H3ZM14 14h7v7h-7ZM10 6h7v8M6 10v7h8',
+  unknown:'M5 12h.1m7 0h.1m7 0h.1'
+}
+function icon(name){
+  const n=svg('svg',{viewBox:'0 0 24 24','aria-hidden':true,class:'icon'})
+  n.append(svg('path',{d:glyphs[name]}))
+  return n
+}
+all('[data-i]').forEach(n=>n.replaceWith(icon(n.dataset.i)))
+let zh=false
+try{zh=localStorage.getItem('jacana.language')==='zh-CN'}catch{}
+const t=(a,b)=>zh?b:a
+const tr=s=>t(...s.split('|'))
+function label(n,text){n.setAttribute('aria-label',text);n.title=text}
+function localize(){
+  document.documentElement.lang=t('en','zh-CN')
+  all('[data-t]').forEach(n=>n.textContent=tr(n.dataset.t))
+  all('[data-a]').forEach(n=>label(n,tr(n.dataset.a)))
+  document.title='LXStreamJacana · '+t('Session packer','双向接口会话包')
+}
+let set=example(),sample=true,active=0,index=2,clips=[],joined=null,context=false
+let timer=null,toast=0,busy=false
+const current=()=>active<0?joined.sessions[0]:set.sessions[active]
+const frames=()=>current().frames
+const total=()=>frames().at(-1).offsetMs
+const fmt=n=>String(+n.toFixed(3))
+const duration=n=>fmt(n/1000)+' s'
+const pad=n=>String(n).padStart(2,'0')
+const flow=d=>({in:t('Inbound','接收'),out:t('Outbound','发出'),unknown:t('Unknown','未知')})[d]
+const flags=()=>({reverse:t('Clock reversed','时间倒退'),time:t('Missing time','时间缺失'),fault:t('Error','错误'),flow:t('Unknown flow','方向未知'),masked:t('Masked','已遮盖')})
+const unusual=f=>f.flags.some(k=>k!=='masked')
+const proto=s=>{
+  const r=s.frames[0].record
+  return typeof r.protocol==='string'?r.protocol:r.method?'RPC':t('Log','日志')
+}
+const countFrames=n=>t(n+(n===1?' frame':' frames'),n+' 帧')
+function notify(text,error=false){
+  clearTimeout(toast)
+  $('status').textContent=(error?'⚠ ':'')+text
+  toast=setTimeout(()=>$('status').textContent='',4000)
+}
+const report=e=>Jacana.explain(e,document.documentElement.lang)
+function show(id){pause();$('status').textContent='';$(id).showModal()}
+function sessionList(){
+  $('count').textContent=set.sessions.length
+  $('origin').textContent=sample?t('Sample data','示例数据'):t('Imported logs','已导入日志')
+  $('demo').hidden=sample
+  $('sessions').replaceChildren()
+  set.sessions.forEach((s,i)=>{
+    const p=proto(s)
+    const b=el('button','session')
+    const g=el('span',/rpc/i.test(p)?'rpc':'ws')
+    g.append(icon(/rpc/i.test(p)?'rpc':'ws'))
+    const copy=el('span','sessionText')
+    copy.append(el('strong','',s.id),el('small','',p+'  ·  '+countFrames(s.frames.length)))
+    b.append(g,copy)
+    b.title=s.id
+    b.setAttribute('aria-pressed',String(i===active))
+    b.onclick=()=>{select(i);$('sessions').children[i].focus({preventScroll:true})}
+    $('sessions').append(b)
+  })
+}
+function queue(){
+  $('clipCount').textContent=clips.length
+  $('hint').hidden=!!clips.length
+  $('preview').disabled=!clips.length
+  $('preview').setAttribute('aria-pressed',String(active<0))
+  $('clips').replaceChildren()
+  clips.forEach((clip,i)=>{
+    const line=el('li'),remove=el('button','plain'),text=el('span')
+    text.append(el('strong','',clip.session),el('small','','#'+clip.from+' – '+clip.to+' · '+countFrames(clip.to-clip.from+1)))
+    remove.append(icon('close'))
+    label(remove,t('Remove clip ','删除片段 ')+(i+1))
+    remove.onclick=()=>{
+      clips.splice(i,1)
+      joined=clips.length?Jacana.join(set,clips):null
+      if(active<0)select(joined?-1:0)
+      else queue()
+      const target=$('clips').querySelector('button')||$('add')
+      target.focus()
+    }
+    line.append(el('span','ord',pad(i+1)),text,remove)
+    $('clips').append(line)
+  })
+}
+function select(i){
+  pause()
+  active=i
+  index=0
+  render(true)
+}
+function render(reset=false){
+  localize()
+  sessionList()
+  queue()
+  const a=frames()
+  $('title').textContent=active<0?t('Merged preview','合并预览'):current().id
+  $('title').title=$('title').textContent
+  $('protocol').textContent=active<0?t('Clips','片段'):proto(current())
+  $('totals').textContent=countFrames(a.length)+'  ·  '+duration(total())
+  $('seek').max=a.length-1
+  $('seek').disabled=a.length===1
+  for(const key of ['from','to','startHere','endHere','add'])$(key).disabled=active<0
+  for(const key of ['from','to'])$(key).max=a.length
+  if(reset){$('from').value=1;$('to').value=a.length}
+  $('flag').replaceChildren(icon('alert'),String(a.filter(unusual).length))
+  $('flag').disabled=!a.some(unusual)
+  const masked=a.filter(f=>f.flags.includes('masked')).length
+  $('mask').textContent=t('Frames with masking · ','含遮盖标记的帧 · ')+masked
+  graph()
+  sequence()
+  focusFrame(index)
+  updatePlay()
+}
+function graph(){
+  const g=$('graph'),w=Math.max(230,g.clientWidth),h=105,d=total()
+  g.replaceChildren()
+  g.setAttribute('viewBox','0 0 '+w+' '+h)
+  g.setAttribute('aria-label',t('Frame size and direction over elapsed seconds','帧大小和方向随时间（秒）的变化'))
+  const left=18,right=w-18
+  const ticks=w<490?4:6
+  for(let j=0;j<=ticks*4;j++){
+    const x=left+(right-left)*j/(ticks*4)
+    g.append(svg('path',{d:'M'+x+' 21V95',stroke:j%4?'#192438':'#2b3b57','stroke-dasharray':j%4?'2 4':'3 3'}))
+    if(j%4===0){
+      const n=svg('text',{x,y:13,'text-anchor':j===0?'start':j===ticks*4?'end':'middle',fill:'#a1b5d1'})
+      n.textContent=d?Number((d*j/(ticks*4000)).toPrecision(3))+'s':(j===0?'0s':'')
+      g.append(n)
+    }
+  }
+  g.append(svg('path',{d:'M'+left+' 57H'+right,stroke:'#405270'}))
+  const sizes=frames().map(f=>Math.log2(1+new TextEncoder().encode(JSON.stringify(f.record)).length))
+  const largest=Math.max(...sizes)
+  const xAt=f=>left+(d?f.offsetMs/d:0)*(right-left)
+  frames().forEach((f,i)=>{
+    const x=xAt(f)
+    const y=57+(f.direction==='out'?-1:f.direction==='in'?1:0)*(4+25*sizes[i]/largest)
+    const color=f.direction==='out'?'#56B4E9':f.direction==='in'?'#CC79A7':'#fff'
+    const group=svg('g',{class:'mark'})
+    const title=svg('title')
+    title.textContent='#'+(i+1)+' · '+duration(f.offsetMs)+' · '+flow(f.direction)
+    group.append(title,svg('path',{d:'M'+x+' 57V'+y,stroke:color,'stroke-width':2.5}),
+      f.direction==='in'?svg('rect',{fill:color,x:x-3,y:y-3,width:6,height:6}):svg('circle',{fill:color,cx:x,cy:y,r:3.3}))
+    group.onclick=()=>jump(i)
+    g.append(group)
+  })
+  const marker=svg('g',{id:'cursor','pointer-events':'none'})
+  marker.append(svg('path',{d:'M0 20V99',stroke:'#e8f2ff','stroke-width':1.4}),svg('path',{d:'M-5 19H5L0 26Z',fill:'#e8f2ff'}))
+  g.append(marker)
+  g.onclick=e=>{
+    if(e.target.closest('.mark'))return
+    const at=(e.clientX-g.getBoundingClientRect().left-left)/(right-left)*d
+    let j=0
+    frames().forEach((f,i)=>{if(Math.abs(f.offsetMs-at)<Math.abs(frames()[j].offsetMs-at))j=i})
+    jump(j)
+  }
+  marker.setAttribute('transform','translate('+xAt(frames()[index])+',0)')
+}
+function nameFor(r){
+  for(const v of [r.event,r.method,r.type,r.payload?.op,r.payload?.type,r.data?.event,r.message,r.payload,r.data]){
+    if(typeof v==='string'&&v.trim())return v.slice(0,150)
+  }
+  return JSON.stringify(r.payload??r.data??r.body??r).slice(0,150)
+}
+function sequence(){
+  const frag=document.createDocumentFragment()
+  frames().forEach((f,i)=>{
+    const n=el('button','grid row')
+    n.dataset.index=i
+    const gap=f.deltaMs===null?'—':fmt(f.deltaMs)
+    const msg=el('span','msg '+f.direction)
+    const name=nameFor(f.record)
+    const flowIcon=icon(f.direction==='in'?'left':f.direction==='out'?'right':'unknown')
+    msg.append(flowIcon,el('span','',name))
+    if(f.flags.includes('masked'))msg.append(icon('shield'))
+    if(unusual(f))msg.append(icon('alert'))
+    if(i&&f.cut)n.classList.add('cut')
+    n.append(el('span','idx',pad(i+1)),el('span','gap',gap),msg)
+    label(n,'#'+(i+1)+' · '+flow(f.direction)+' · '+gap+' ms · '+name+' '+f.flags.map(k=>flags()[k]).join(', '))
+    n.tabIndex=-1
+    n.onclick=()=>jump(i)
+    frag.append(n)
+  })
+  $('sequence').replaceChildren(frag)
+  $('sequence').scrollTop=0
+}
+function showCode(obj){
+  const raw=JSON.stringify(obj,null,2)
+  const pre=$('detail')
+  pre.replaceChildren()
+  if(raw.length>60000)pre.textContent=raw
+  else{
+    const parts=raw.split(/("(?:[^"\\]|\\.)*"\s*:?|\b(?:true|false|null)\b|-?\d+(?:\.\d+)?(?:e[+-]?\d+)?)/gi)
+    for(let i=0;i<parts.length;i++){
+      const v=parts[i]
+      if(i%2===0)pre.append(v)
+      else pre.append(el('span',v.endsWith(':')?'key':v.includes('[REDACTED]')?'secret':v.startsWith('"')?'str':'val',v))
+    }
+  }
+  pre.scrollTop=0
+}
+function inspect(){
+  const f=frames()[index]
+  $('number').textContent='#'+pad(index+1)
+  const p=$('properties')
+  p.replaceChildren()
+  function prop(k,v,cls=''){
+    const row=el('div')
+    row.append(el('span','',k),el('strong',cls,v))
+    p.append(row)
+  }
+  prop(t('Direction','方向'),flow(f.direction),f.direction)
+  prop(t('Elapsed','已过时间'),duration(f.offsetMs))
+  prop(t('Original gap','原始时差'),f.deltaMs===null?'—':fmt(f.deltaMs)+' ms')
+  if(f.flags.length)prop(t('Flags','标记'),f.flags.map(k=>flags()[k]).join(' · '),'marked')
+  $('raw').setAttribute('aria-pressed',String(!context))
+  $('context').setAttribute('aria-pressed',String(context))
+  const {record,...rest}=f
+  showCode(context?rest:record)
+}
+function focusFrame(i){
+  index=Math.max(0,Math.min(frames().length-1,i))
+  const selected=$('sequence').querySelector('[aria-current]')
+  if(selected){selected.removeAttribute('aria-current');selected.tabIndex=-1}
+  const row=$('sequence').children[index]
+  row.setAttribute('aria-current','true')
+  row.tabIndex=0
+  const box=$('sequence'),bounds=box.getBoundingClientRect(),r=row.getBoundingClientRect()
+  if(r.top<bounds.top||r.bottom>bounds.bottom)box.scrollTop+=r.top-bounds.top-4
+  $('seek').value=index
+  const f=frames()[index]
+  $('clock').textContent=duration(f.offsetMs)+' / '+duration(total())
+  $('cursor').setAttribute('transform','translate('+(18+(total()?f.offsetMs/total():0)*($('graph').clientWidth-36))+',0)')
+  $('back').disabled=!index
+  $('next').disabled=index===frames().length-1
+  inspect()
+}
+function jump(i){pause();focusFrame(i)}
+function updatePlay(){
+  $('play').replaceChildren(icon(timer===null?'play':'pause'))
+  label($('play'),timer===null?t('Play locally','本地回放'):t('Pause','暂停'))
+  $('play').disabled=frames().length<2
+}
+function pause(){
+  if(timer!==null)clearTimeout(timer)
+  timer=null
+  updatePlay()
+}
+function play(){
+  if(timer!==null)return pause()
+  if(index>=frames().length-1)focusFrame(0)
+  const base=frames()[index].offsetMs,started=performance.now(),speed=parseFloat($('speed').value)
+  function tick(){
+    const at=base+(performance.now()-started)*speed
+    let j=index
+    while(j<frames().length-1&&frames()[j+1].offsetMs<=at)j++
+    if(j!==index)focusFrame(j)
+    if(j>=frames().length-1)return pause()
+    timer=setTimeout(tick,Math.max(12,Math.min(60000,(frames()[j+1].offsetMs-at)/speed)))
+  }
+  tick()
+  updatePlay()
+}
+$('play').onclick=play
+$('back').onclick=()=>jump(index-1)
+$('next').onclick=()=>jump(index+1)
+$('speed').onchange=()=>{if(timer!==null){pause();play()}}
+$('seek').oninput=()=>jump(Number($('seek').value))
+$('flag').onclick=()=>{
+  const a=frames()
+  for(let j=1;j<=a.length;j++)if(unusual(a[(index+j)%a.length]))return jump((index+j)%a.length)
+}
+$('sequence').onkeydown=e=>{
+  const diff={ArrowDown:1,ArrowUp:-1,Home:-index,End:frames().length}[e.key]
+  if(typeof diff==='number'){
+    e.preventDefault()
+    jump(index+diff)
+    $('sequence').children[index].focus({preventScroll:true})
+  }
+}
+$('raw').onclick=()=>{context=false;inspect()}
+$('context').onclick=()=>{context=true;inspect()}
+$('startHere').onclick=()=>{$('from').value=index+1}
+$('endHere').onclick=()=>{$('to').value=index+1}
+$('add').onclick=()=>{
+  const c={session:current().id,from:Number($('from').value),to:Number($('to').value)}
+  try{
+    joined=Jacana.join(set,clips.concat(c))
+    clips.push(c)
+    queue()
+    $('clips').scrollTop=$('clips').scrollHeight
+  }catch(e){notify(report(e),true)}
+}
+$('preview').onclick=()=>select(-1)
+$('lang').onclick=()=>{
+  zh=!zh
+  try{localStorage.setItem('jacana.language',t('en','zh-CN'))}catch{}
+  $('status').textContent=''
+  render()
+}
+$('help').onclick=()=>show('guide')
+all('[data-close]').forEach(n=>n.onclick=()=>n.closest('dialog').close())
+function replace(next,isSample){
+  pause()
+  set=next;sample=isSample;clips=[];joined=null;active=0;index=isSample?2:0;context=false
+  render(true)
+}
+$('demo').onclick=()=>{
+  if(confirm(t('Replace the current sessions and clips with the sample?','用示例替换当前会话和片段？')))replace(example(),true)
+}
+function filename(){
+  $('filename').textContent=$('file').files[0]?.name||t('Choose a JSON or JSONL file','选择 JSON 或 JSONL 文件')
+}
+$('import').onclick=()=>{
+  $('problem').textContent=''
+  filename()
+  show('importer')
+}
+$('importer').onclose=()=>{$('paste').value='';$('file').value=''}
+$('importer').oncancel=e=>{if(busy)e.preventDefault()}
+$('file').onchange=()=>{if($('file').files.length)$('paste').value='';filename()}
+$('paste').oninput=()=>{$('file').value='';filename()}
+$('load').onclick=async()=>{
+  if(busy)return
+  busy=true
+  const controls=all('#importer button,#importer input,#importer textarea')
+  controls.forEach(n=>n.disabled=true)
+  $('problem').textContent=t('Reading locally…','正在本地读取…')
+  try{
+    await new Promise(resolve=>setTimeout(resolve,35))
+    const file=$('file').files[0]
+    if(file?.size>Jacana.maxBytes)throw {code:'size'}
+    const text=file?new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()):$('paste').value
+    const next=Jacana.pack(text)
+    replace(next,false)
+    $('importer').close()
+    notify(t('Sessions loaded','会话已载入'))
+  }catch(e){
+    $('problem').textContent='⚠ '+(e.code?report(e):t('Cannot read file. Use UTF-8.','无法读取文件，请使用 UTF-8。'))
+  }finally{busy=false;controls.forEach(n=>n.disabled=false)}
+}
+$('export').onclick=()=>{
+  $('saveAll').querySelector('small').textContent=countFrames(set.sessions.reduce((n,s)=>n+s.frames.length,0))
+  $('saveReel').querySelector('small').textContent=countFrames(joined?.sessions[0].frames.length||0)
+  $('saveReel').disabled=!joined
+  show('exporter')
+}
+function save(data,name){
+  const a=el('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}))
+  a.download='Jacana-'+name+'.json'
+  a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  $('exporter').close()
+}
+$('saveAll').onclick=()=>save(set,'sessions')
+$('saveReel').onclick=()=>save(joined,'clips')
+function search(){
+  const query=$('query').value.toLowerCase().trim()
+  const list=$('actions')
+  list.replaceChildren()
+  for(const key of ['import','export','play','back','next','flag','from','to','add','preview','raw','context','startHere','endHere','seek','speed','help','lang','demo']){
+    const node=$(key)
+    const name=node.title||node.innerText||node.closest('label')?.innerText
+    if(!name||node.hidden||node.disabled||!name.toLowerCase().includes(query))continue
+    const b=el('button','plain',name)
+    b.onclick=()=>{$('palette').close();node.focus()}
+    list.append(b)
+  }
+  if(!list.children.length)list.append(el('p','muted',t('No matching action','没有匹配的操作')))
+}
+$('find').onclick=()=>{$('query').value='';show('palette');search();$('query').focus()}
+$('query').oninput=search
+$('query').onkeydown=e=>{
+  if(e.key==='Enter'){e.preventDefault();$('actions').querySelector('button')?.click()}
+}
+document.addEventListener('keydown',e=>{
+  if(e.altKey&&(e.code==='Slash'||e.key==='/')&&!document.querySelector('dialog[open]')){
+    e.preventDefault();$('find').click()
+  }
+})
+render(true)
+new ResizeObserver(graph).observe($('graph'))
+})()
+</script>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{HASH}}'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXStreamJacana</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header>
+ <div class="brand"><span aria-hidden="true">{{ICON}}</span>LXStreamJacana</div>
+ <span id="local" class="muted"><i data-i="shield"></i><span data-t="Offline only|仅限离线"></span></span>
+ <div class="spacer"></div>
+ <button class="plain" id="find"><i data-i="search"></i><span data-t="Find action|查找操作"></span><kbd>Alt /</kbd></button>
+ <button class="plain" id="help"><i data-i="help"></i><span data-t="Guide|指南"></span></button>
+ <button class="plain" id="lang"><i data-i="globe"></i><span data-t="简体中文|English"></span></button>
+ <button id="import" class="primary"><i data-i="upload"></i><span data-t="Import logs|导入日志"></span></button>
+ <button id="export"><i data-i="download"></i><span data-t="Export|导出"></span></button>
+</header>
+<main>
+ <aside class="library">
+  <h2><i data-i="layers"></i><span data-t="Sessions|会话"></span><span class="counter" id="count"></span></h2>
+  <div class="origin"><span id="origin"></span><button class="plain" id="demo" data-t="Load sample|载入示例"></button></div>
+  <div id="sessions"></div>
+  <section class="reel">
+   <h2><i data-i="cut"></i><span data-t="Clip queue|片段队列"></span><span class="counter" id="clipCount"></span></h2>
+   <p class="muted" id="hint" data-t="Set a frame range, then add a clip. Clips play in queue order.|设置帧范围，再添加片段。回放将按队列顺序进行。"></p>
+   <ol id="clips"></ol>
+   <button id="preview"><i data-i="reel"></i><span data-t="Preview merge|预览合并"></span></button>
+  </section>
+  <div class="foot"><span data-t="Local session packer|本地会话打包工具"></span><small>v0.1.0</small></div>
+ </aside>
+ <section class="work">
+  <div class="summary">
+   <div class="heading"><h1 id="title"></h1><span id="protocol"></span><div class="spacer"></div><span id="totals"></span></div>
+   <div class="timeline">
+    <svg id="graph" role="img"></svg>
+    <input id="seek" type="range" min="0" value="0" data-a="Seek by frame|按帧定位">
+   </div>
+   <div class="transport">
+    <button class="plain" id="back" data-a="Previous frame|上一帧"><i data-i="back"></i></button>
+    <button id="play" class="primary"></button>
+    <button class="plain" id="next" data-a="Next frame|下一帧"><i data-i="next"></i></button>
+    <output id="clock"></output>
+    <div class="spacer"></div>
+    <button class="plain" id="flag" data-a="Jump to next anomaly|跳到下一处异常"></button>
+    <select id="speed" data-a="Playback speed|回放速度"><option>0.25×</option><option>0.5×</option><option selected>1×</option><option>2×</option><option>4×</option><option>8×</option></select>
+   </div>
+  </div>
+  <div class="lanes grid"><span>#</span><span data-t="Gap (ms)|时差 (ms)"></span><span class="out"><i data-i="right"></i><span data-t="Outbound|发出"></span></span><span class="in"><i data-i="left"></i><span data-t="Inbound|接收"></span></span></div>
+  <div id="sequence" data-a="Frames in capture order|按采集顺序排列的帧" role="group"></div>
+  <div class="trim">
+   <i data-i="cut"></i>
+   <label><span data-t="From|起始帧"></span><input id="from" type="number" min="1"></label>
+   <button class="plain" id="startHere" data-a="Start at current frame|从当前帧开始"><i data-i="start"></i></button>
+   <label><span data-t="To|结束帧"></span><input id="to" type="number" min="1"></label>
+   <button class="plain" id="endHere" data-a="End at current frame|到当前帧结束"><i data-i="end"></i></button>
+   <div class="spacer"></div>
+   <button id="add"><i data-i="plus"></i><span data-t="Add clip|添加片段"></span></button>
+  </div>
+ </section>
+ <aside class="inspect">
+  <h2><i data-i="code"></i><span data-t="Frame inspector|帧详情"></span><span id="number"></span></h2>
+  <div id="properties"></div>
+  <div class="switch">
+   <button id="raw" data-t="Record|记录"></button>
+   <button id="context" data-t="Timing &amp; source|时序与来源"></button>
+  </div>
+  <pre id="detail" tabindex="0" data-a="Masked JSON|已遮盖的 JSON"></pre>
+  <div class="privacy"><i data-i="shield"></i><div><strong id="mask"></strong><p data-t="Check for custom secrets and personal data before sharing.|分享前请检查自定义密钥和个人信息。"></p></div></div>
+ </aside>
+</main>
+<div id="status" role="status"></div>
+<dialog id="importer" aria-labelledby="it">
+ <h2 id="it" data-t="Import logs|导入日志"></h2>
+ <p data-t="Choose one UTF-8 file or paste text. A valid import replaces the current sessions and clips. The source file stays unchanged.|选择一个 UTF-8 文件或粘贴文本。导入成功将替换当前会话和片段，源文件保持不变。"></p>
+ <label class="pick"><input type="file" accept=".json,.jsonl,.ndjson,.txt" id="file"><i data-i="upload"></i><span id="filename"></span></label>
+ <label class="block"><span data-t="Or paste JSON / JSONL|或粘贴 JSON / JSONL"></span><textarea id="paste" rows="6" spellcheck="false" autocorrect="off" autocomplete="off" placeholder='{"session":"s","ts":0,"direction":"send","data":"hello"}'></textarea></label>
+ <p class="muted" data-t="2 MiB for input and output each · 5,000 frames · 200 sessions|输入与输出各限 2 MiB · 5,000 帧 · 200 个会话"></p>
+ <p role="alert" id="problem"></p>
+ <footer><button data-close data-t="Cancel|取消"></button><button id="load" class="primary" data-t="Load sessions|载入会话"></button></footer>
+</dialog>
+<dialog id="exporter" aria-labelledby="et">
+ <h2 id="et" data-t="Export session set|导出会话集"></h2>
+ <p data-t="Download masked JSON to reopen here or pass to the local adapter. Review the records for remaining sensitive content first.|下载遮盖后的 JSON，可在这里重开或交给本地适配器。请先检查是否仍有敏感内容。"></p>
+ <button id="saveAll" class="big"><i data-i="layers"></i><span data-t="All original sessions|全部原始会话"></span><small></small></button>
+ <button id="saveReel" class="big"><i data-i="cut"></i><span data-t="Merged clips only|仅导出合并片段"></span><small></small></button>
+ <footer><button data-close data-t="Close|关闭"></button></footer>
+</dialog>
+<dialog id="guide" aria-labelledby="gt">
+ <h2 id="gt" data-t="Working with frames|如何处理帧"></h2>
+ <p data-t="1. Import a JSON array, a single object, JSONL (one record per line) or a previously exported set. Use a session ID, time in milliseconds or ISO with a zone, direction and payload.|1. 请导入 JSON 数组、单个对象、JSONL（每行一条）或本工具导出的会话集。可填写会话编号、毫秒或含时区的 ISO 时间、方向和载荷。"></p>
+ <pre>{"session":"a","ts":0,"direction":"send","data":"hi"}
+{"session":"a","ts":250,"direction":"in","data":"ok"}</pre>
+ <p data-t="2. Select a frame or use ↑ / ↓. Upper stems mark outgoing records, lower stems incoming. Time runs left to right. Stem length reflects JSON bytes on a log scale. Unknown directions sit on the midline. Playback is visual only.|2. 点击帧或按 ↑ / ↓。时间从左到右，上方表示发出，下方表示接收，方向未知时位于中线。线长按 JSON 字节数的对数缩放。仅在本地画面回放。"></p>
+ <p data-t="3. Set inclusive frame numbers. Add clips in the desired order, preview and export. A new clip starts immediately. Missing or negative gaps have zero wait. Use Next to skip a long wait.|3. 设定起止帧（均包含），依次添加片段、预览并导出。片段开头、缺失时差或负时差不等待。可用下一帧跳过长等待。"></p>
+ <p data-t="Common credential fields are masked locally. Review free text and encoded content yourself. Only your language choice is saved. Reloading clears your sessions.|常见认证字段在本机遮盖。请自行复核自由文本和编码内容。仅保存语言偏好，刷新将清除当前会话。"></p>
+ <footer><button data-close data-t="Close|关闭"></button></footer>
+</dialog>
+<dialog id="palette" aria-labelledby="pt"><h2 id="pt" data-t="Find action|查找操作"></h2><input id="query" type="search" data-a="Search actions|搜索操作" autocomplete="off"><div id="actions"></div></dialog>
+<script>{{SCRIPT}}</script>
+<!--
+{{LICENSE}}
+-->
+</body>
+</html>

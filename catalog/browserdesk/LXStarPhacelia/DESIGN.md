@@ -1,0 +1,2 @@
+# Repository index
+The ink navigation rail carries the constellation and the tag index. Fine orbit lines surround an asymmetric group of stars. Mint indicates selection alongside a check or a change of weight. The light work surface keeps controls and repository names aligned. Color-coded initials are derived locally from the owner. Tags have legible names as well as colored dots. System sans and tabular figures keep Latin and Chinese labels aligned. Use narrow lists, wrapping tag rows and keyboard-reachable actions at desktop zoom.

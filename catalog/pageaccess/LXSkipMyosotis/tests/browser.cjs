@@ -1,0 +1,94 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path'), fs=require('node:fs'),os=require('node:os');
+const {pathToFileURL}=require('node:url');
+const file=path.resolve(process.argv[2]||'LXSkipMyosotis.html'),channel=process.argv[3]||'chrome';
+const media=path.join(__dirname,'clock.webm');
+const out=process.env.LX_SCREEN_DIR;
+(async()=>{
+  const b=await chromium.launch({channel,headless:true});
+  try{
+    console.log(os.platform(),os.release(),channel,b.version());
+    const p=await b.newPage({locale:'zh-CN',viewport:{width:1440,height:960},offline:true});
+    const errors=[];
+    p.on('pageerror',e=>errors.push(e.message));
+    p.on('request',r=>{if(/^https?:/.test(r.url()))errors.push('external request')});
+    p.setDefaultTimeout(45000);
+    const get=id=>p.locator('#'+id), click=id=>get(id).click();
+    const shot=async name=>{if(out)await p.screenshot({path:path.join(out,name+'.png'),animations:'disabled'})};
+    const lang=()=>p.locator('html').getAttribute('lang');
+    const ready=()=>p.waitForFunction(()=>document.querySelector('video')?.readyState>=2 && !document.querySelector('#edit').disabled);
+    await p.goto(pathToFileURL(file).href);await ready();
+    assert.equal(await lang(),'en');assert.equal(await p.evaluate(()=>localStorage.length),0);
+    await shot('en');console.log('sample ready');
+    const tree=await p.locator('body').ariaSnapshot();
+    assert.match(tree,/switch "Automatic skipping"/);
+    if(process.env.AXE_JS && fs.existsSync(process.env.AXE_JS)){
+      await p.evaluate(fs.readFileSync(process.env.AXE_JS,'utf8'));
+      const findings=await p.evaluate(async()=>{
+        const results=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}});
+        return results.violations.map(r=>[r.id,r.nodes.map(n=>n.target)]);
+      });
+      console.log('axe findings',JSON.stringify(findings));assert.deepEqual(findings,[]);
+    }
+    await click('help'); await p.keyboard.press('Escape');
+    await p.keyboard.press('Alt+/');await get('query').fill('export');await p.keyboard.press('Enter');
+    await p.waitForFunction(()=>document.activeElement.id==='export');
+    await p.keyboard.press('Alt+/');await p.keyboard.press('Escape');
+    await p.waitForFunction(()=>document.activeElement.id==='export');
+    console.log('search ok');await click('edit');
+    const text='2 6 once\n4 8 always\n12 14 always';
+    await get('draft').fill(text);
+    await click('zh');assert.equal(await lang(),'zh-CN');assert.equal(await get('draft').inputValue(),text);
+    await click('en');await click('apply');assert.equal(await get('saved').innerText(),'00:08');
+    await click('edit');await get('draft').fill('5 4 once');await click('apply');
+    assert.match(await get('notice').innerText(),/1/);assert.equal(await get('saved').innerText(),'00:08');
+    p.once('dialog',d=>d.accept());await click('cancel');await click('toggle');console.log('validation ok');
+    await p.evaluate(()=>{document.querySelector('video').currentTime=2.3});
+    await click('play');await p.waitForFunction(()=>document.querySelector('video').currentTime>=8);await click('play');
+    await p.waitForSelector('#restore:enabled');await shot('action');console.log('skipped');await click('restore');
+    await p.waitForFunction(()=>document.querySelector('video').currentTime<3);
+    await click('play');await p.waitForFunction(()=>document.querySelector('video').currentTime>=2.25);
+    await click('play');assert.ok(await p.locator('video').evaluate(v=>v.currentTime<4));
+    await click('toggle');
+    const download=p.waitForEvent('download');await click('export');
+    const contents=fs.readFileSync(await (await download).path(),'utf8');assert.match(contents,/once/);
+    console.log('export ok');await get('file').setInputFiles({name:'broken.webm',mimeType:'video/webm',buffer:Buffer.from('bad')});
+    await p.waitForFunction(()=>document.querySelector('#notice').textContent.includes('video'));
+    assert.equal(await get('saved').innerText(),'00:08');
+    p.on('dialog',d=>d.accept());
+    const original=fs.readFileSync(media);
+    await get('file').setInputFiles(media);
+    await p.waitForFunction(()=>document.body.innerText.includes('clock.webm'));await ready();
+    assert.equal(await get('length').innerText(),'00:16');console.log('file ready');
+    assert.equal(await get('saved').innerText(),'00:00');
+    await get('start').fill('0.4');await get('end').fill('3');await click('add');
+    await click('toggle');await click('play');
+    await p.waitForFunction(()=>document.querySelector('video').currentTime>=3);
+    await click('play');await click('restore');
+    await p.waitForFunction(()=>document.querySelector('video').currentTime<1);
+    await click('edit');await get('importFile').setInputFiles({name:'plan.txt',mimeType:'text/plain',buffer:Buffer.from(contents)});
+    await p.waitForFunction(()=>document.querySelector('#draft').value.includes('always'));
+    await click('apply');await click('zh');
+    await p.locator('.jump').last().click();
+    await p.waitForFunction(()=>document.querySelector('video').currentTime>=12&&!document.querySelector('video').seeking);
+    await click('from');assert.equal(await get('start').inputValue(),'00:12');
+    await p.locator('#track').focus();await p.keyboard.press('ArrowRight');
+    await p.waitForFunction(()=>document.querySelector('video').currentTime>=13&&!document.querySelector('video').seeking);
+    await click('to');assert.equal(await get('end').inputValue(),'00:13');
+    await shot('zh');console.log('import and markers ok');
+    await p.locator('.mode').first().click();assert.equal(await get('replay').innerText(),'00:08');
+    await p.locator('.row .tool').first().click();assert.equal(await get('saved').innerText(),'00:06');
+    assert.deepEqual(fs.readFileSync(media),original);
+    for(const width of [1100,900,720]){
+      await p.setViewportSize({width,height:800});
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    await p.reload();await ready();assert.equal(await lang(),'zh-CN');
+    await p.evaluate(()=>localStorage.setItem('LXSkipMyosotis.language','xx'));
+    await p.reload();await ready();assert.equal(await lang(),'en');
+    await p.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('denied')}}));
+    await p.reload();await ready();await click('zh');assert.equal(await lang(),'zh-CN');
+    assert.deepEqual(errors,[]);console.log('PASS file, sample, list, restore, keyboard, locales, offline');
+  }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

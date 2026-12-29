@@ -1,0 +1,86 @@
+const {chromium}=require('playwright');
+const assert=require('node:assert/strict');
+const path=require('node:path'),fs=require('node:fs');
+const {pathToFileURL}=require('node:url');
+const target=pathToFileURL(path.resolve(process.argv[2]||'LXDimGentian.html')).href;
+const channel=process.argv[3]||'chrome';
+const shot=async(p,name)=>{if(process.env.LX_SHOTS)await p.screenshot({path:path.join(process.env.LX_SHOTS,name+'.png')})};
+async function go(){
+  const browser=await chromium.launch({channel,headless:true,args:['--disable-background-networking']});
+  try{
+    console.log(process.platform,require('node:os').release(),channel,browser.version());
+    const ctx=await browser.newContext({offline:true,locale:'zh-CN',viewport:{width:1440,height:992},acceptDownloads:true});
+    const errors=[],out=[];
+    ctx.on('request',r=>{if(/^https?:/.test(r.url()))out.push(r.resourceType())});
+    const p=await ctx.newPage();p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(35000);
+    const el=id=>p.locator('#'+id), click=id=>el(id).click();
+    const ready=()=>p.waitForSelector('body[data-ready]');
+    const lang=()=>p.locator('html').getAttribute('lang');
+    const filter=()=>el('after').evaluate(x=>getComputedStyle(x).filter);
+    await p.goto(target);await ready();assert.equal(await lang(),'en');
+    assert.equal(await p.evaluate(()=>localStorage.length),0);
+    await p.evaluate(()=>Promise.all([...document.images].map(x=>x.decode())));
+    await shot(p,'en');
+    assert.ok(await p.evaluate(()=>{
+      const arc=document.querySelector('#arc'), dot=document.querySelector('#hand circle');
+      const endpoint=arc.getPointAtLength(arc.getTotalLength()*150/360).matrixTransform(arc.getCTM());
+      const center=new DOMPoint(dot.cx.baseVal.value,dot.cy.baseVal.value).matrixTransform(dot.getCTM());
+      return Math.hypot(endpoint.x-center.x,endpoint.y-center.y)<1;
+    }),'knob marker should coincide with the end of the arc');
+    await el('hold').focus();await p.keyboard.down('Space');
+    assert.equal(await el('stage').getAttribute('data-view'),'original');
+    await p.keyboard.up('Space');assert.equal(await el('stage').getAttribute('data-view'),'split');
+    await click('help');assert.ok(await el('guide').isVisible());await p.keyboard.press('Escape');
+    const rect=await el('dial').boundingBox();
+    await p.mouse.move(rect.x+95,rect.y+95);await p.mouse.down();await p.mouse.move(rect.x+95,rect.y+65);await p.mouse.up();
+    assert.equal(await el('light').inputValue(),'80');await click('reset');
+    await p.evaluate(()=>document.activeElement.blur());
+    assert.equal(await filter(),'brightness(0.6)');
+    await el('light').press('Home');assert.equal(await filter(),'brightness(0.1)');
+    await click('exempt');assert.equal(await filter(),'none');
+    await click('exempt');await click('original');assert.equal(await el('stage').getAttribute('data-view'),'original');
+    await click('split');await el('divider').press('ArrowRight');
+    assert.equal(await el('divider').inputValue(),'45');
+    await click('background');await el('back').press('End');assert.equal(await filter(),'none');
+    await el('back').press('Home');assert.equal(await filter(),'brightness(0.1)');
+    await click('modeImage');
+    await click('sample1');await click('sample2');await click('sample0');
+    await el('files').setInputFiles({name:'broken.jpg',mimeType:'image/jpeg',buffer:Buffer.from('bad data')});
+    await p.waitForFunction(()=>document.querySelector('#notice').textContent.includes('valid'));
+    const real=await el('stage').screenshot();
+    const name='测试照片 - private <x>.png';
+    await el('files').setInputFiles({name,mimeType:'image/png',buffer:real});
+    await p.waitForFunction(n=>document.getElementById('filename').textContent===n,name);
+    assert.equal(await el('filename').textContent(),name);
+    await click('zh');assert.equal(await lang(),'zh-CN');
+    assert.equal(await el('filename').textContent(),name);assert.equal(await el('light').inputValue(),'10');
+    const down=p.waitForEvent('download');await click('export');
+    const body=fs.readFileSync(await (await down).path(),'utf8');
+    assert.match(body,/亮度/);assert.match(body,/brightness\(10%\)/);assert.ok(!body.includes('private'));
+    await click('en');await el('open').focus();
+    await p.keyboard.press('Alt+/');await el('query').fill('export');await p.keyboard.press('Enter');
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'export');
+    await p.keyboard.press('Alt+/');await p.keyboard.press('Escape');
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'export');
+    await click('remove');await click('reset');await click('zh');
+    await p.reload();await ready();assert.equal(await lang(),'zh-CN');
+    await click('sample2');await click('dimmed');await el('light').press('ArrowRight');
+    await p.evaluate(()=>Promise.all([...document.images].map(x=>x.decode())));
+    await shot(p,'zh');
+    await p.evaluate(()=>{document.body.style.zoom='1.25'});
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await p.evaluate(()=>{document.body.style.zoom='1'});
+    for(const width of [1024,800,1280]){
+      await p.setViewportSize({width,height:720});
+      assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    }
+    await p.evaluate(()=>localStorage.setItem('LXDimGentian.lang','invalid'));
+    await p.reload();await ready();assert.equal(await lang(),'en');
+    await p.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}}));
+    await p.reload();await ready();await click('zh');assert.equal(await lang(),'zh-CN');
+    await p.reload();await ready();assert.equal(await lang(),'en');
+    assert.deepEqual(errors,[]);assert.deepEqual(out,[]);
+    console.log('PASS offline, languages, import, failure recovery, export, split, exemptions, storage, desktop widths, action search, no HTTP requests');
+  }finally{await browser.close()}
+}
+go().catch(e=>{console.error(e);process.exitCode=1});

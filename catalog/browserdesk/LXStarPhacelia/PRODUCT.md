@@ -1,0 +1,2 @@
+# LXStarPhacelia
+People returning to a long list of saved projects need to combine their own labels, keep track of shortlists and reopen a repository. The desktop workspace accepts explicitly reviewed GitHub repository links. Its local collections are independent of account stars. A reversible bulk edit, an isolated sample and a portable backup make exploration safe. English and Simplified Chinese cover the same tasks.

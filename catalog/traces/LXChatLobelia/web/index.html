@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@hash@@'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXChatLobelia</title>
+<link rel="icon" href="data:image/svg+xml;base64,@@data@@">
+<style>@@css@@</style>
+</head>
+<body>
+<header class="bar">
+  <div class="brand"><span aria-hidden="true">@@icon@@</span>LXChatLobelia</div>
+  <span class="offline"><i data-i="shield"></i><span data-t="offline"></span></span>
+  <div class="spacer"></div>
+  <button id="find" class="plain" data-a="find"><i data-i="search"></i><span data-t="find"></span><kbd>Alt /</kbd></button>
+  <button id="help" class="plain" data-a="help"><i data-i="help"></i></button>
+  <div class="languages" role="group" data-a="language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+  <button id="export" class="primary"><i data-i="save"></i><span data-t="export"></span></button>
+</header>
+<main>
+  <aside data-a="source">
+    <div class="inputbar"><button id="import"><i data-i="import"></i><span data-t="import"></span></button>
+      <div class="origin"><i data-i="doc"></i><strong id="origin"></strong><span id="sample" data-t="sample"></span></div>
+    </div>
+    <nav class="tabs" data-a="options">
+      <button id="turns"><i data-i="rows"></i><span data-t="turns"></span></button>
+      <button id="layout"><i data-i="tune"></i><span data-t="layout"></span></button>
+    </nav>
+    <section id="index">
+      <div class="search"><i data-i="search"></i><input type="search" id="query" data-a="query" data-p="query"></div>
+      <div class="bulk"><strong id="count" aria-live="polite"></strong><div class="spacer"></div><button id="all" data-t="all"></button><button id="none" data-t="none"></button></div>
+      <div id="rows"></div>
+    </section>
+    <section id="settings" hidden>
+      <label><strong data-t="title"></strong><input id="title" data-p="untitled" maxlength="160"></label>
+      <h3 data-t="roles"></h3><div id="aliases"></div>
+      <h3 data-t="fold"></h3>
+      <label class="toggle"><input type="checkbox" id="foldCode"><span data-t="codes"></span></label>
+      <label class="toggle"><input type="checkbox" id="foldTools" checked><span data-t="tools"></span></label>
+      <p data-t="foldNote"></p>
+      <button id="reset" data-t="reset"></button>
+    </section>
+  </aside>
+  <section class="stage" data-a="preview">
+    <div class="viewbar">
+      <div class="switcher"><button id="read"><i data-i="book"></i><span data-t="preview"></span></button><button id="md"><i data-i="code"></i>Markdown</button></div>
+      <div class="spacer"></div>
+      <div class="zoom"><button id="smaller" class="plain" data-a="smaller"><i data-i="minus"></i></button><button id="scale" class="plain" data-a="scale">100%</button><button id="larger" class="plain" data-a="larger"><i data-i="plus"></i></button></div>
+      <button id="print" class="plain" data-a="print"><i data-i="print"></i><span data-t="print"></span></button>
+    </div>
+    <div class="canvas" id="canvas" tabindex="0" data-a="preview">
+      <div id="paper" class="paper"></div>
+      <pre id="markdown" hidden></pre>
+      <div id="empty" hidden><i data-i="book"></i><h2 data-t="empty"></h2><p data-t="emptyNote"></p><button id="restore" data-t="restore"></button></div>
+    </div>
+  </section>
+</main>
+<dialog id="excluded" aria-labelledby="excludedTitle">
+  <div class="top"><h2 id="excludedTitle" data-t="excluded"></h2><button class="plain close" data-a="close"><i data-i="x"></i></button></div>
+  <p data-t="excludedNote"></p>
+  <pre id="excludedText"></pre>
+  <footer><button class="close" data-t="close"></button></footer>
+</dialog>
+<dialog id="inputDlg" aria-labelledby="importTitle">
+  <div class="top"><h2 id="importTitle" data-t="import"></h2><button class="plain close" data-a="close"><i data-i="x"></i></button></div>
+  <p data-t="formats"></p>
+  <div class="actions"><input id="file" type="file" accept=".json,.jsonl,.ndjson,.txt" hidden><button id="choose"><i data-i="folder"></i><span data-t="choose"></span></button><button id="example" data-t="example"></button></div>
+  <label for="paste" id="sourceLabel" data-t="paste"></label>
+  <textarea id="paste" spellcheck="false" data-p="exampleText"></textarea>
+  <p id="problem" role="alert"></p><p data-t="replace"></p>
+  <footer><button class="close" data-t="cancel"></button><button id="apply" class="primary" data-t="apply"></button></footer>
+</dialog>
+<dialog id="exportDlg" aria-labelledby="outTitle">
+  <div class="top"><h2 id="outTitle" data-t="export"></h2><button class="plain close" data-a="close"><i data-i="x"></i></button></div>
+  <p id="outInfo"></p>
+  <button id="htmlSave" class="download"><i data-i="doc"></i><span><strong data-t="html"></strong><small data-t="htmlNote"></small></span><i data-i="save"></i></button>
+  <button id="mdSave" class="download"><i data-i="code"></i><span><strong>Markdown</strong><small data-t="mdNote"></small></span><i data-i="save"></i></button>
+  <p data-t="share"></p><strong id="saved" role="status"></strong>
+</dialog>
+<dialog id="helpDlg" aria-labelledby="guide">
+  <div class="top"><h2 id="guide" data-t="guide"></h2><button class="plain close" data-a="close"><i data-i="x"></i></button></div>
+  <p data-t="step1"></p><pre>{"role":"user","content":"Hello"}
+{"role":"assistant","content":"Hi!"}</pre>
+  <p data-t="step2"></p><p data-t="step3"></p><p data-t="privacy"></p>
+  <footer><button id="start" class="primary" data-t="import"></button></footer>
+</dialog>
+<dialog id="commands" data-a="find"><input type="search" id="command" data-a="find" data-p="find" autocomplete="off"><div id="results"></div></dialog>
+<script>@@js@@</script>
+</body>
+</html>

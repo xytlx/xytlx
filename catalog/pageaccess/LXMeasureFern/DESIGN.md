@@ -1,0 +1,2 @@
+# Reading desk
+Use a quiet two-pane desktop studio. A calibrated indigo ruler frames the reading column, while live numeric controls stay outside the text. Blue and green distinguish speakers with accompanying names. Keep the white paper clear, the inspector compact and the actual width prominent. Use local system fonts. On a live site, shrink the inspector to a movable edge panel and leave the site's own typography in place.

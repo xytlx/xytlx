@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXPollAvocet</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CjxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSIxMjYiIGhlaWdodD0iMTI2IiByeD0iMzIiIGZpbGw9IiMxNzQ4ZTAiLz4KPHBhdGggZD0iTTE2IDgwaDIwbDE3LTQ4IDIxIDY1IDExLTM0UTEwNiA2MCAxMTUgNDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMTEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSI4NSIgY3k9IjM0IiByPSIxMCIgZmlsbD0iIzcxZmZlMCIvPgo8L3N2Zz4K"><style>:root{font:14px/1.45 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:#142344;background:#f2f5fb;--blue:#1749d7;--muted:#50627e;--border:#d9e1ef;--mono:Consolas,"SFMono-Regular",monospace;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p{margin:0}
+button,select,input,textarea{font:inherit;color:inherit;max-width:100%;background:white;border:1px solid #bdcce1;border-radius:8px}
+button,select,summary{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 16px;min-height:39px;font-weight:600;white-space:nowrap}
+button:hover{background:#eef4ff;color:#113998;border-color:#9cb2d5}
+button:disabled{opacity:.55;cursor:default}
+button.primary{background:var(--blue);color:white;border:1px solid var(--blue);box-shadow:0 2px 4px #0c33851a}
+button.primary:hover{background:#123aaf}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #674bea;outline-offset:3px}
+.ico{width:18px;height:18px;flex:none;vertical-align:middle}
+.wrap{width:min(1380px,93%);margin:auto}
+.flex,.brand span,h2{display:flex;align-items:center}
+header{background:white;border-bottom:1px solid var(--border)}
+header>.wrap{height:70px;gap:clamp(22px,4vw,76px)}
+.brand{font-weight:730;font-size:21px;gap:10px;letter-spacing:-.7px}
+.brand svg{height:36px;width:36px}
+nav{align-self:stretch;gap:20px}
+nav button,.subtle,.link{background:transparent;border:0;color:var(--muted);padding:0 6px}
+nav button{height:100%;border-bottom:3px solid transparent;border-radius:0;padding:3px 6px 0}
+nav button[aria-pressed=true]{color:var(--blue);border-bottom-color:currentColor}
+.tools,.actions{margin-left:auto;gap:12px}
+.switch{border-radius:9px;background:#f0f4fb;padding:3px;border:1px solid #e4ebf5}
+.switch button{min-height:29px;padding:0 12px;font-size:13px;background:none;border:none;color:#52607b}
+.switch button[aria-pressed=true]{background:white;border-radius:6px;color:var(--blue);box-shadow:0 1px 4px #13315824}
+kbd{font:12px var(--mono);border:1px solid var(--border);border-radius:4px;padding:3px 6px}
+.heading{min-height:90px;gap:15px;flex-wrap:wrap;padding:14px 0}
+h1{font-size:clamp(24px,2.1vw,32px);letter-spacing:-.035em;line-height:1.3}
+html:lang(zh-CN) h1{letter-spacing:0}
+.source,.badge{display:inline-flex;align-items:center;gap:6px;color:#5432ab;background:#eae6ff;font-size:12px;font-weight:650;padding:4px 10px;border-radius:6px}
+.source:before{content:'';display:block;width:7px;height:7px;border-radius:50%;background:currentColor}
+.source.user{background:#daf6ef;color:#046354}
+h2{font-size:18px;line-height:1.4;gap:9px;letter-spacing:-.02em}
+h2 .ico{width:21px;height:21px;color:var(--blue)}
+.monitor{background:linear-gradient(110deg,#0c1b39,#0f2451 70%,#101e3d);color:white;display:grid;grid-template-columns:minmax(0,1fr) 29%;border-radius:16px;box-shadow:0 6px 14px #081c4612}
+.scope,.stats,.panel{padding:22px 26px;min-width:0}
+.scope{padding-bottom:14px}
+.scope h2 .ico{color:#67dffc}
+.scopeTitle,.bar{flex-wrap:wrap;gap:12px}
+.legend{margin-left:auto;gap:17px;font-size:12px;color:#d4e0ff;flex-wrap:wrap}
+.legend span{display:flex;gap:6px;align-items:center}
+.legend i{display:inline-block;height:12px;width:4px;background:#56b4e9;border-radius:2px}
+.legend .output{width:9px;height:9px;background:#6af0c2;border-radius:50%}
+.legend .done{width:9px;height:9px;background:#f0e442;transform:rotate(45deg);border-radius:1px}
+.legend .unknown{background:repeating-linear-gradient(-55deg,#e5d3ff 0px 1px,transparent 1px 4px);width:13px;border:1px solid #c4a8eb}
+#timeline{margin-top:12px}
+.lanes{max-height:214px;overflow:auto;scrollbar-color:#6187be #142a55}
+.lane,.axis{display:grid;grid-template-columns:132px 1fr;align-items:center;width:100%;gap:10px;padding-right:16px}
+.lane{min-height:40px;padding-left:0;text-align:left;color:#e7efff;background:transparent;border:none;font:13px var(--mono)}
+.lane:hover,.lane:focus-visible,.monitor button:hover{background:#1c3764;color:white}
+.lane:focus-visible,.monitor button:focus-visible{outline:2px solid #80e4fc;outline-offset:-2px}
+.lane span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.lane svg{display:block;width:100%;height:40px;overflow:visible}
+.axis div{display:flex;justify-content:space-between;color:#c0d0f2;font:12px var(--mono);margin-top:6px;position:relative;height:16px}
+.axis span{position:absolute;transform:translateX(-50%)}
+.meta{font-size:12px;color:#b6c6e7;min-height:30px;margin-top:8px;justify-content:space-between;gap:8px}
+#more{border:none;color:#9de5ff;font-size:13px;background:transparent;padding:0 5px;min-height:30px}
+#more:after{content:'→';font-size:18px}
+.stats{border-left:1px solid #fff2;background:#040e2430;border-radius:0 16px 16px 0}
+.stats h2{font-size:13px;letter-spacing:.09em;color:#9cdcf8;text-transform:uppercase}
+#metrics{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;gap:16px 10px}
+#metrics small{display:block;color:#c5d4f1;font-size:13px}
+#metrics .coverage{grid-column:1/-1;color:#bcd3f5;font-size:12px}
+#metrics b{display:block;font-weight:620;font-size:clamp(20px,1.88vw,31px);line-height:1.32;letter-spacing:-.025em;overflow-wrap:anywhere}
+#metrics .wide{grid-column:span 2;border-top:1px solid #ffffff21;padding-top:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}
+.wide b{color:#75efdc}
+.wide>div:last-child{text-align:right}
+#metrics .wide>div:last-child b{font-size:18px;margin-top:5px;color:#e5edff}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(363px,31%);gap:20px;margin:20px 0}
+.panel{border-radius:14px;border:1px solid var(--border);background:white;box-shadow:0 2px 6px #0a286405}
+.panel .flex h2{margin-right:auto}
+.link{color:var(--blue);min-height:28px;font-size:13px}
+#fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:17px 0}
+label{display:block;color:#344661;font-weight:580;font-size:13px}
+input,textarea,select{padding:7px 10px;min-height:36px}
+input{width:100%;margin-top:5px;background:#f8faff;font-size:15px;font-weight:550}
+#apply{width:100%}
+#settingError,#message{font-weight:600;margin:12px 0;padding:10px;background:#efeaff;color:#50278c;border-radius:6px}
+#analysis{display:flex;flex-direction:column}
+section p,.hint{color:var(--muted);font-size:13px;margin-top:7px;line-height:1.55}
+#analysis .badge{color:#2449ac;background:#edf3ff}
+.chart{display:grid;grid-template-columns:1fr 1.16fr 1fr 1fr;margin:22px 0 18px;gap:18px}
+.metric{min-width:0}
+.metric+.metric{border-left:1px solid var(--border);padding-left:18px}
+.metric h3{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:12px}
+.barRow{margin-top:10px}
+.barRow b{font-size:18px;letter-spacing:-.025em;overflow-wrap:anywhere}
+.track{height:8px;background:#edf2fa;border-radius:2px;margin-top:4px}
+.track i{display:block;height:100%;border-radius:2px;background:#0072b2}
+.back i,.key .back{background:repeating-linear-gradient(120deg,#008865 0px 4px,#47b99d 4px 6px)}
+.key{gap:16px;color:var(--muted);font-size:13px}
+.key i{display:inline-block;width:18px;height:9px;background-color:#0072b2;margin-right:6px;border-radius:2px}
+.recommend{margin-top:auto;display:flex;align-items:center;border-radius:9px;background:#e9f8f4;color:#07594a;padding:14px 16px;gap:12px;flex-wrap:wrap}
+.recommend b{font-weight:670}
+.recommend small{display:block;font-size:13px;margin-top:4px}
+.recommend .ico{width:24px;height:24px}
+.recommend .delta{margin-left:auto;text-align:right;border-left:1px solid #bce4dc;padding-left:18px}
+.recommend .delta strong{font-size:19px}
+.warn{background:#f0edff;color:#4c318f;margin-top:24px}
+#taskDetails{margin-bottom:18px}
+.scroll{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+th{background:#f2f6fd;padding:10px 12px;font-size:13px;color:#405373;text-align:left}
+td{border-bottom:1px solid #e2e9f5;padding:11px 12px;overflow-wrap:anywhere;max-width:240px}
+td:first-child{font:13px var(--mono)}
+tbody tr:hover{background:#f7faff}
+td b{font-weight:600;color:#1855a0}
+.outcome{font-size:13px;font-weight:600;color:#1644aa;background:#e9f1ff;padding:4px 8px;border-radius:5px}
+.outcome.output,.outcome.done{background:#e3f7f1;color:#056152}
+.outcome.unknown{background:#eeeaff;color:#55399f}
+select{max-width:38%}
+.pager{margin:16px 0;gap:10px}
+#page{margin-right:auto}
+#gapTable{max-height:350px;overflow:auto}
+footer{color:var(--muted);font-size:13px;justify-content:space-between;padding:2px 0 20px}
+footer .flex{gap:7px}
+dialog{color:inherit;width:min(680px,90vw);border:none;border-radius:15px;padding:26px 30px;max-height:88vh;box-shadow:0 20px 80px #041a4855}
+dialog::backdrop{background:#081a3e77}
+dialog h2{font-size:22px}
+dialog p,dialog .flex,dialog label,dialog details{margin:15px 0;line-height:1.6;color:#3b4f70}
+dialog .flex{gap:12px}
+dialog .actions{justify-content:flex-end;margin-bottom:0}
+textarea,pre{font:14px/1.5 var(--mono);width:100%;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fd}
+pre{padding:10px}
+textarea{height:205px;resize:vertical}
+#pending{overflow-wrap:anywhere}
+summary{color:var(--blue);font-weight:600}
+#palette{width:460px}
+#palette input{margin:18px 0}
+#results button{display:flex;width:100%;justify-content:flex-start;border:none}
+#results button:first-child{background:#eaf2ff}
+@media(max-width:1160px){
+ .wrap{width:95%}.scope,.stats,.panel{padding:18px}.lane,.axis{grid-template-columns:105px 1fr}
+ .metric+.metric{padding-left:12px}.chart{gap:10px}.legend{gap:12px}.workspace{grid-template-columns:minmax(0,1fr) 340px}
+ .tools{gap:6px}header>.wrap{gap:20px}.monitor{grid-template-columns:minmax(0,1fr) 32%}
+}
+@media(max-width:1000px){
+ .monitor,.workspace{grid-template-columns:minmax(0,1fr)}
+ .stats{border-radius:0 0 14px 14px;border:0;border-top:1px solid #ffffff20}
+ #metrics{grid-template-columns:repeat(4,1fr) 2fr}
+ #metrics .wide{grid-column:auto;padding-top:0;border:0}
+ header>.wrap{height:auto;min-height:70px;flex-wrap:wrap;padding:10px 0;gap:10px 20px}
+ nav{gap:8px}.tools{flex-wrap:wrap}#fields{grid-template-columns:repeat(3,1fr)}
+ .recommend{margin-top:14px}
+}
+@media(max-width:760px){
+ #metrics,#fields,.chart{grid-template-columns:1fr 1fr}#metrics .wide{grid-column:span 2}
+ .tools,.legend,.actions{margin-left:0}.heading{gap:10px}.workspace{gap:12px}
+}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style></head>
+<body>
+<header><div class="wrap flex">
+<div class="brand flex"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+<rect x="1" y="1" width="126" height="126" rx="32" fill="#1748e0"/>
+<path d="M16 80h20l17-48 21 65 11-34Q106 60 115 42" fill="none" stroke="white" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="85" cy="34" r="10" fill="#71ffe0"/>
+</svg>
+</span>LXPollAvocet</div>
+<nav class="flex"><button id="overview" data-icon="grid" data-t="overview"></button><button id="ledger" data-icon="list" data-t="ledger"></button></nav>
+<div class="flex tools">
+<button id="search" class="subtle" data-icon="search" data-label="search"><kbd>Alt + /</kbd></button>
+<button id="help" class="subtle" data-icon="help" data-t="help"></button>
+<div class="switch flex"><button lang="en" id="en">English</button><button lang="zh-CN" id="zh">简体中文</button></div>
+</div>
+</div></header>
+<main class="wrap">
+<div class="heading flex"><h1 data-t="title"></h1><span class="source" id="source"></span>
+<div class="flex actions"><button id="export" data-icon="download" data-t="export"></button><button id="load" class="primary" data-icon="upload" data-t="load"></button></div></div>
+<div id="summary">
+<section class="monitor">
+<div class="scope">
+<div class="flex scopeTitle"><h2 data-icon="wave" data-t="timeline"></h2><div class="legend flex" id="legend"></div></div>
+<div id="timeline"></div>
+<div class="meta flex"><span id="clock"></span><button id="more" data-t="more"></button></div>
+</div>
+<div class="stats"><h2 data-t="observed"></h2><div id="metrics"></div></div>
+</section>
+<div class="workspace">
+<section class="panel" id="analysis" aria-live="polite"></section>
+<section class="panel" id="settings"><div class="flex"><h2 data-icon="tune" data-t="settings"></h2><button id="reset" class="link" data-t="reset"></button></div>
+<form id="options" novalidate><div id="fields"></div><p id="settingError" role="alert" hidden></p><button id="apply" class="primary" data-icon="play" data-t="apply"></button></form>
+</section></div>
+<section class="panel" id="taskDetails"></section>
+</div>
+<section id="inspect" class="panel" hidden>
+<div class="flex bar"><h2 data-icon="list" data-t="ledger"></h2><select id="taskFilter" data-label="task"></select><select id="filter" data-label="status"></select></div>
+<div id="rows"></div>
+<div class="flex pager"><span id="page"></span><button id="prev" data-t="prev"></button><button id="next" data-t="next"></button></div>
+<div id="gapTable"></div></section>
+<footer class="flex"><span class="flex" data-icon="shield" data-t="local"></span><span id="status" role="status"></span><span>LXPollAvocet 0.1.0</span></footer></main>
+<dialog id="importer" aria-labelledby="importTitle">
+<h2 id="importTitle" data-t="importer"></h2><p data-t="instructions"></p>
+<div class="flex importBar"><button id="pick" data-icon="upload" data-t="pick"></button><input id="file" type="file" hidden accept=".json,.jsonl,.ndjson,.txt,.log"><button id="sampleLoad" data-t="sampleLoad"></button></div>
+<div id="pending" hidden><p data-t="fileHint"></p><span id="filename"></span> <button id="acceptFile" data-t="accept"></button></div>
+<label for="raw" data-t="paste"></label><textarea id="raw" autocomplete="off" spellcheck="false" data-placeholder="inputHint"></textarea>
+<details><summary data-t="format"></summary><p data-t="formatText"></p><pre id="example"></pre><p data-t="compat"></p></details>
+<p role="alert" id="message" hidden></p><div class="flex actions"><button data-close data-t="cancel"></button><button id="analyze" class="primary" data-t="analyze"></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle" data-t="method"></h2><p data-t="use"></p><h3 data-t="observed"></h3><p data-t="explain"></p><h3 data-t="model"></h3><p data-t="assume"></p><h3 data-t="export"></h3><p data-t="exportText"></p><button class="primary" data-close data-t="close"></button></dialog>
+<dialog id="palette" aria-labelledby="findTitle"><h2 data-t="search" id="findTitle"></h2><input type="search" id="query" data-label="lookup" autocomplete="off" autofocus><div id="results"></div><p data-t="shortcut"></p></dialog>
+<script>'use strict';
+const Avocet=(()=>{
+  const limits={fixed:[1,3600,5],initial:[1,3600,5],factor:[1,8,2],cap:[1,3600,20],tokensPerPoll:[0,1000000,240],budget:[0,3600,15]};
+  const defaults=Object.fromEntries(Object.entries(limits).map(([k,v])=>[k,v[2]]));
+  const object=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+  const str=x=>typeof x==='string'&&x.length<=100&&x.trim()!==''&&!/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(x);
+  const time=x=>Number.isFinite(x)&&x>=0&&x<=4102444800&&Math.abs(x*1000-Math.round(x*1000))<0.0006;
+  const ms=x=>Math.round(x*1000);
+  const check=(ok,code='shape',line=0)=>{
+    if(!ok)throw Object.assign(new Error(code),{code,line});
+  };
+  function options(v){
+    check(object(v)&&Object.keys(v).every(k=>Object.hasOwn(limits,k)),'options');
+    const o={...defaults,...v};
+    for(const [k,[min,max]] of Object.entries(limits))
+      check(Number.isInteger(o[k])&&o[k]>=min&&o[k]<=max,'options');
+    check(o.cap>=o.initial,'cap');
+    return o;
+  }
+  function parse(log){
+    check(typeof log==='string'&&log.length<=1048576&&new TextEncoder().encode(log).length<=1048576,'size');
+    check(log.trim(),'empty');
+    const rows=[];
+    function read(s,line){
+      try{return JSON.parse(s)}catch{check(false,'json',line)}
+    }
+    if(log.trimStart().startsWith('[')){
+      const arr=read(log.trim(),1);
+      check(arr.length<=5000,'size');
+      arr.forEach((x,i)=>rows.push([x,i+1]));
+    }else{
+      log.split('\n').forEach((s,i)=>{
+        if(!s.trim())return;
+        check(rows.length<5000,'size');
+        rows.push([read(s.trim(),i+1),i+1]);
+      });
+    }
+    check(rows.length,'empty');
+    // Terminal output is evidence of detection only. Do not use response text as usage.
+    const calls=new Map(),events=[];
+    for(const [x,line] of rows){
+      check(object(x),'shape',line);
+      if(x.type==='response_item'&&x.payload?.type==='function_call'&&x.payload.name==='write_stdin'){
+        const b=x.payload;
+        const arg=typeof b.arguments==='string'?read(b.arguments,line):b.arguments;
+        check(object(arg)&&typeof arg.chars==='string','shape',line);
+        if(arg.chars!=='')continue;
+        check((Number.isSafeInteger(arg.session_id)||str(arg.session_id))&&str(b.call_id),'shape',line);
+        check(!calls.has(b.call_id),'duplicate',line);
+        calls.set(b.call_id,String(arg.session_id));
+      }
+    }
+    for(const [x,line] of rows){
+      if(['session_meta','event_msg','turn_context','compacted','response_item'].includes(x.type)&&object(x.payload)){
+        const b=x.payload;
+        if(x.type!=='response_item'||!calls.has(b.call_id)||!['function_call','function_call_output'].includes(b.type))continue;
+        const task=calls.get(b.call_id),at=Date.parse(x.timestamp)/1000;
+        check(typeof x.timestamp==='string'&&/(Z|[+-]\d\d:\d\d)$/.test(x.timestamp)&&time(at),'shape',line);
+        const event={task,at,id:b.call_id};
+        if(b.type==='function_call')events.push([{...event,type:'poll'},line]);
+        else {
+          const out=typeof b.output==='string'?b.output:'';
+          const match=/(?:^|\n)Output:[ \t]*(?:\r?\n|$)/.exec(out);
+          const header=match?out.slice(0,match.index):out;
+          const session=/Process running with session ID (\S+)/i.exec(header);
+          let status='unknown';
+          if(/Process exited with code -?\d+/i.test(header))status='done';
+          else if(match&&session?.[1]===task){
+            const body=out.slice(match.index+match[0].length).trim();
+            status=!body||body==='(no new output)'?'empty':'output';
+          }
+          events.push([{...event,type:'return',status},line]);
+        }
+      }else events.push([x,line]);
+    }
+    check(events.length,'empty');
+    return {events,skipped:rows.length-events.length};
+  }
+  function group(events){
+    const groups=new Map();
+    for(const [x,line] of events){
+      const {task,at,type,id,status,tokens,until}=x;
+      check(str(task)&&time(at)&&['start','complete','gap','poll','return'].includes(type),'shape',line);
+      const keys=['task','at','type'];
+      if(type==='gap')keys.push('until');
+      if(type==='poll'||type==='return')keys.push('id','tokens');
+      if(type==='return')keys.push('status');
+      check(Object.keys(x).every(k=>keys.includes(k)),'shape',line);
+      if(!groups.has(task))groups.set(task,{task,start:null,complete:null,pairs:new Map(),gaps:[]});
+      check(groups.size<=200,'size');
+      const t=groups.get(task);
+      if(type==='start'||type==='complete'){
+        check(t[type]===null,'duplicate',line);
+        t[type]=at;
+      }else if(type==='gap'){
+        check(time(until)&&until>at,'order',line);
+        t.gaps.push({at,until,reason:'gap'});
+      }else{
+        check(str(id)&&(tokens==null||(Number.isInteger(tokens)&&tokens>=0&&tokens<=1e9)),'shape',line);
+        if(type==='return')check(['empty','output','done','unknown'].includes(status),'shape',line);
+        if(!t.pairs.has(id))t.pairs.set(id,{id});
+        const pair=t.pairs.get(id);
+        check(!pair[type],'duplicate',line);
+        pair[type]={at,status,tokens,line};
+      }
+    }
+    return Array.from(groups.values());
+  }
+  function observe(t){
+    const {task,start,complete,gaps,pairs}=t;
+    check(start===null||complete===null||complete>=start,'order');
+    const polls=[];
+    for(const {id,poll,return:reply} of pairs.values()){
+      if(!poll){gaps.push({id,at:null,until:reply.at,reason:'orphan'});continue}
+      check((start===null||poll.at>=start)&&(!reply||reply.at>=poll.at),'order',poll.line);
+      check(poll.tokens==null||reply?.tokens==null||poll.tokens===reply.tokens,'conflict',poll.line);
+      const status=reply?.status??'unknown';
+      if(status==='done'&&complete!==null)check(reply.at>=complete,'order',reply.line);
+      const returned=reply?.at??null;
+      if(status==='unknown')gaps.push({id,at:poll.at,until:returned,reason:reply?'unknown':'unmatched'});
+      polls.push({id,at:poll.at,returned,status,tokens:poll.tokens??reply?.tokens??null});
+    }
+    polls.sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id,'en'));
+    gaps.sort((a,b)=>(a.at??a.until)-(b.at??b.until));
+    let streak=0,longest=0,knownTokens=null,emptyTokens=null,empty=0,missingTokens=0,missingEmptyTokens=0,previous=null;
+    for(const p of polls){
+      if(p.tokens==null)missingTokens++;else knownTokens=(knownTokens??0)+p.tokens;
+      if(p.status==='empty'){
+        empty++;
+        if(p.tokens!==null)emptyTokens=(emptyTokens??0)+p.tokens;else missingEmptyTokens++;
+        // A gap at an unknown boundary breaks the sequence at its known endpoint.
+        if(previous&&gaps.some(g=>(g.at??g.until)<=p.at&&(g.until??g.at)>=previous.at))streak=0;
+        streak++;
+      }else streak=0;
+      p.streak=streak;
+      longest=Math.max(longest,streak);
+      previous=p;
+    }
+    const reason=start===null?'noStart':complete===null?'noCompletion':null;
+    if(!reason)check(ms(complete)-ms(start)<=31*86400000,'duration');
+    return {task,start,complete,reason,polls,gaps,requests:polls.length,empty,longest,knownTokens,emptyTokens,missingTokens,missingEmptyTokens,unknown:gaps.length};
+  }
+  // Count identical intervals in one step, including the terminal check.
+  function policy(duration,first,factor,cap,cost){
+    let elapsed=0,requests=0,step=first*1000;
+    while(true){
+      if(factor===1||step===cap*1000){
+        const tail=Math.max(1,Math.ceil((duration-elapsed)/step));
+        requests+=tail;elapsed+=tail*step;break;
+      }
+      elapsed+=step;requests++;
+      if(elapsed>=duration)break;
+      step=Math.min(cap*1000,step*factor);
+    }
+    return {requests,estimatedTokens:requests*cost,delay:(elapsed-duration)/1000,detectedAfter:elapsed/1000};
+  }
+  function simulate(tasks,o){
+    const details=[];
+    for(const t of tasks){
+      if(t.reason)continue;
+      const d=ms(t.complete)-ms(t.start);
+      details.push({task:t.task,duration:d/1000,
+        fixed:policy(d,o.fixed,1,o.fixed,o.tokensPerPoll),
+        backoff:policy(d,o.initial,o.factor,o.cap,o.tokensPerPoll)});
+    }
+    function aggregate(k){
+      if(!details.length)return null;
+      const list=details.map(x=>x[k]);
+      const requests=list.reduce((n,x)=>n+x.requests,0);
+      return {requests,estimatedTokens:requests*o.tokensPerPoll,
+        meanDelay:Math.round(list.reduce((s,x)=>s+ms(x.delay),0)/list.length)/1000,
+        maxDelay:Math.max(...list.map(x=>x.delay))};
+    }
+    const fixed=aggregate('fixed'),backoff=aggregate('backoff');
+    const candidates=[{policy:'fixed',...fixed,parameters:{fixed:o.fixed}},
+      {policy:'backoff',...backoff,parameters:{initial:o.initial,factor:o.factor,cap:o.cap}}]
+      .filter(x=>x.maxDelay<=o.budget).sort((a,b)=>a.requests-b.requests||a.meanDelay-b.meanDelay);
+    return {assumptions:o,included:details.length,excluded:tasks.length-details.length,details,fixed,backoff,recommendation:candidates[0]??null};
+  }
+  function analyze(log,settings={}){
+    const o=options(settings);
+    const {events,skipped}=parse(log);
+    const tasks=group(events).map(observe);
+    const observed={longest:Math.max(...tasks.map(t=>t.longest))};
+    for(const k of ['requests','empty','knownTokens','emptyTokens','missingTokens','missingEmptyTokens','unknown']){
+      const counts=tasks.map(t=>t[k]).filter(v=>v!==null);
+      observed[k]=counts.length?counts.reduce((a,b)=>a+b,0):null;
+    }
+    return {observed,tasks,skipped,simulation:simulate(tasks,o)};
+  }
+  return {analyze,limits,defaults};
+})();
+if(typeof module!=='undefined')module.exports=Avocet;
+
+const messages={
+  "en": {
+    "title": "Polling diagnostics",
+    "local": "Offline",
+    "help": "Guide",
+    "search": "Find an action",
+    "load": "Import log",
+    "export": "Export report",
+    "sample": "Sample trace",
+    "user": "Imported trace",
+    "overview": "Overview",
+    "ledger": "Poll ledger",
+    "timeline": "Poll timeline",
+    "empty": "Empty",
+    "output": "Output",
+    "done": "Exit detected",
+    "unknown": "Unknown",
+    "observed": "Observed",
+    "requests": "Poll requests",
+    "empties": "Empty polls",
+    "longest": "Longest empty run",
+    "recorded": "Recorded tokens",
+    "idleCost": "On empty polls",
+    "gaps": "Unknown intervals",
+    "missing": "Polls without token counts",
+    "lostEmpty": "Empty polls without token counts",
+    "model": "Simulation",
+    "compare": "Strategy comparison",
+    "fixed": "Fixed",
+    "backoff": "Backoff",
+    "req": "Requests",
+    "cost": "Est. tokens",
+    "delay": "Mean delay",
+    "max": "Max delay",
+    "eligible": "Tasks with known start and completion",
+    "best": "Recommended",
+    "save": "{n} fewer requests than fixed",
+    "limit": "Delay limit",
+    "neither": "Neither strategy meets the delay limit. Reduce the intervals or increase the limit.",
+    "none": "Add start and complete events for the same task to simulate detection. A returned exit only tells us when it was detected.",
+    "settings": "Simulation settings",
+    "fixedLabel": "Fixed interval (s)",
+    "initialLabel": "First wait (s)",
+    "factorLabel": "Multiplier (×)",
+    "capLabel": "Wait cap (s)",
+    "tokensPerPollLabel": "Tokens per poll",
+    "budgetLabel": "Delay limit (s)",
+    "reset": "Reset",
+    "apply": "Run simulation",
+    "draft": "Settings changed. Run the simulation to update the report.",
+    "second": "s",
+    "time": "Elapsed from first event",
+    "events": "Events",
+    "task": "Task",
+    "all": "All tasks",
+    "any": "All outcomes",
+    "id": "Request ID",
+    "at": "Poll (s)",
+    "returned": "Return (s)",
+    "status": "Outcome",
+    "streak": "Empty run",
+    "tokens": "Tokens",
+    "details": "Per-task estimates",
+    "duration": "Runtime",
+    "checks": "Fixed / backoff requests",
+    "delays": "Fixed / backoff delay",
+    "gap": "Log gap",
+    "orphan": "Unmatched return",
+    "unmatched": "Missing return",
+    "noStart": "Missing start",
+    "noCompletion": "Missing completion",
+    "skipped": "Other records skipped",
+    "next": "Next",
+    "prev": "Previous",
+    "noRows": "No matching polls. Try another filter.",
+    "importer": "Analyze a log",
+    "instructions": "Paste JSON Lines or a JSON array. Use only data you can share. Analysis runs locally in this tab.",
+    "pick": "Choose file",
+    "accept": "Replace draft",
+    "fileHint": "Review the file name before replacing your draft.",
+    "paste": "Event log",
+    "inputHint": "One event per line. Start with the example below.",
+    "format": "Format and example",
+    "formatText": "Use seconds on one clock, with up to three decimals. Give each run a unique task and each poll a unique id within it. Pair each poll with a return. Status can be empty, output, done or unknown. Only include per-request tokens on poll or return. Use gap with until for missing spans.",
+    "cancel": "Cancel",
+    "analyze": "Analyze log",
+    "busy": "Analyzing…",
+    "sampleLoad": "Use sample",
+    "replace": "Replace the draft with the sample? Your current report stays until you analyze again.",
+    "size": "Use up to 1 MiB, 5,000 records and 200 tasks.",
+    "emptyError": "No usable events. Paste a trace or load the sample.",
+    "json": "Invalid JSON. Check quotes and line breaks.",
+    "shape": "Check the event fields, IDs, status and units against the example.",
+    "order": "Check reversed times and events outside the task boundaries.",
+    "duplicate": "Use a distinct run name and only one poll and return for each ID.",
+    "conflict": "Token counts disagree. Keep one verified value for the request.",
+    "durationError": "Task duration exceeds 31 days. Use seconds.",
+    "options": "Enter whole numbers in the indicated range.",
+    "cap": "Wait cap must cover the first wait.",
+    "line": "Line or record",
+    "readError": "Cannot read this file. Try UTF-8 text.",
+    "close": "Close",
+    "method": "How to read the report",
+    "use": "Import a local file or paste a log. The sample uses invented tasks. Select a timeline row to inspect the corresponding requests. Times in the ledger use the original clock.",
+    "explain": "Pulses show request times. Streaks follow request order within a task. Gaps, unpaired calls and other outcomes break a streak. A dash means unknown. Token totals include only explicitly attributed counts, even when coverage is partial. No charges are inferred.",
+    "assume": "A check is first made after the chosen wait. Backoff multiplies each wait up to the cap. Detection occurs at the first check at or after completion. No network latency or jitter is added. Estimates use a constant token count. Among strategies within the worst-delay limit, the fewest requests wins, then the lowest mean delay.",
+    "exportText": "Export saves all tasks, IDs, times, observed counts, assumptions, estimates and recommended parameters as JSON. Filters only change the display. Only your language preference is saved by the app.",
+    "compat": "Also accepts a subset of Codex JSONL with empty write_stdin calls and matching function outputs. Session totals are ignored. Add explicit start and complete records to simulate.",
+    "shortcut": "Enter focuses an action. Esc returns to the previous control.",
+    "nothing": "No actions found",
+    "range": "Range",
+    "coverage": "Token coverage",
+    "more": "View ledger",
+    "added": "Extra requests",
+    "reduction": "Fewer requests",
+    "compared": "vs. fixed",
+    "same": "Equal requests",
+    "allKnown": "All poll counts recorded",
+    "tip": "Only tasks with an explicit start and completion are included.",
+    "gapsNote": "Unknown interval endpoints are shown as a dash.",
+    "assumptions": "Assumptions",
+    "observedTime": "Request time (s)",
+    "saveDone": "Report prepared",
+    "based": "of",
+    "page": "Page",
+    "lookup": "Search actions"
+  },
+  "zh-CN": {
+    "title": "后台轮询诊断",
+    "local": "离线运行",
+    "help": "使用说明",
+    "search": "查找操作",
+    "load": "导入日志",
+    "export": "导出报告",
+    "sample": "示例日志",
+    "user": "已导入日志",
+    "overview": "概览",
+    "ledger": "轮询明细",
+    "timeline": "轮询时间轴",
+    "empty": "空转",
+    "output": "有输出",
+    "done": "发现结束",
+    "unknown": "未知",
+    "observed": "观测数据",
+    "requests": "轮询请求",
+    "empties": "空转次数",
+    "longest": "最长连续空转",
+    "recorded": "已记录 token",
+    "idleCost": "空转已记 token",
+    "gaps": "未知区间",
+    "missing": "缺少 token 的请求",
+    "lostEmpty": "缺少 token 的空转请求",
+    "model": "模拟",
+    "compare": "策略对比",
+    "fixed": "固定间隔",
+    "backoff": "退避",
+    "req": "请求次数",
+    "cost": "估算 token",
+    "delay": "平均发现延迟",
+    "max": "最大发现延迟",
+    "eligible": "已知开始和完成时点的任务",
+    "best": "建议策略",
+    "save": "比固定间隔少 {n} 次请求",
+    "limit": "延迟上限",
+    "neither": "两种策略均超出延迟上限。请缩短间隔或提高延迟上限。",
+    "none": "请提供同一任务的开始和完成时点。退出返回只能说明发现结束的时间。",
+    "settings": "模拟参数",
+    "fixedLabel": "固定间隔（秒）",
+    "initialLabel": "首次等待（秒）",
+    "factorLabel": "退避倍数",
+    "capLabel": "等待上限（秒）",
+    "tokensPerPollLabel": "每次轮询 token",
+    "budgetLabel": "发现延迟上限（秒）",
+    "reset": "恢复默认",
+    "apply": "运行模拟",
+    "draft": "参数已修改。运行模拟后更新报告。",
+    "second": "秒",
+    "time": "距首条事件的时间",
+    "events": "事件",
+    "task": "任务",
+    "all": "全部任务",
+    "any": "全部结果",
+    "id": "请求编号",
+    "at": "请求（秒）",
+    "returned": "返回（秒）",
+    "status": "结果",
+    "streak": "连续空转",
+    "tokens": "token 数",
+    "details": "各任务估算",
+    "duration": "运行时长",
+    "checks": "固定 / 退避请求",
+    "delays": "固定 / 退避延迟",
+    "gap": "日志缺口",
+    "orphan": "孤立返回",
+    "unmatched": "缺少返回",
+    "noStart": "缺少开始时点",
+    "noCompletion": "缺少完成时点",
+    "skipped": "已跳过其他记录",
+    "next": "下一页",
+    "prev": "上一页",
+    "noRows": "没有匹配的轮询。请更改筛选条件。",
+    "importer": "分析日志",
+    "instructions": "粘贴 JSON Lines 或 JSON 数组。请先脱敏。分析仅在本机当前页面运行。",
+    "pick": "选择文件",
+    "accept": "替换草稿",
+    "fileHint": "替换草稿前请核对文件名。",
+    "paste": "事件日志",
+    "inputHint": "每行一个事件。可参考下方示例。",
+    "format": "格式与示例",
+    "formatText": "时间统一用秒，最多三位小数。每次运行使用唯一 task，每次轮询使用任务内唯一 id。用 return 配对 poll。status 可为 empty、output、done 或 unknown。仅在 poll 或 return 填写单次 tokens。缺失时段用 gap 和 until 标记。",
+    "cancel": "取消",
+    "analyze": "分析日志",
+    "busy": "分析中…",
+    "sampleLoad": "载入示例",
+    "replace": "确认用示例替换草稿？重新分析前保留当前报告。",
+    "size": "上限为 1 MiB、5,000 条记录、200 个任务。",
+    "emptyError": "没有可用事件，请粘贴日志或载入示例。",
+    "json": "JSON 无效。请检查引号和换行。",
+    "shape": "请对照示例检查字段、编号、状态和时间单位。",
+    "order": "请检查时间先后顺序及超出任务边界的事件。",
+    "duplicate": "请使用独立的运行名称，每个编号只保留一对请求和返回。",
+    "conflict": "请求与返回的 token 数冲突。请只保留一个核实值。",
+    "durationError": "任务时长超过 31 天。请确认单位为秒。",
+    "options": "请在标明的范围内输入整数。",
+    "cap": "等待上限不能小于首次等待。",
+    "line": "行或记录",
+    "readError": "文件读取失败，请使用 UTF-8 文本。",
+    "close": "关闭",
+    "method": "如何读报告",
+    "use": "导入本地文件或粘贴日志。示例使用虚构任务。选择一条时间轴查看该任务的请求。明细使用原始时钟。",
+    "explain": "脉冲标示请求时刻。按任务内请求顺序统计连续空转。缺口、未配对请求及其他结果会中断计数。横线表示未知。即使记录不全，也只合计明确归属的 token。不推算实际账单。",
+    "assume": "从任务开始等待首个间隔后轮询。退避按倍数延长间隔，直至上限。在完成时点或之后的首次检查即发现完成。不加入网络延迟或抖动。每次 token 估算值固定。按最大延迟筛选，优先推荐请求最少、其次平均延迟最低的策略。",
+    "exportText": "导出 JSON 包含全部任务、编号、时间、观测计数、假设、估算及建议参数。筛选只影响显示。程序仅保存语言偏好。",
+    "compat": "也支持部分 Codex JSONL 中的空输入 write_stdin 及配对返回。忽略会话总用量。模拟时请补充明确的 start 和 complete 记录。",
+    "shortcut": "按回车定位操作，按 Esc 返回原控件。",
+    "nothing": "未找到操作",
+    "range": "取值范围",
+    "coverage": "有 token 记录",
+    "more": "查看明细",
+    "added": "额外请求",
+    "reduction": "减少请求",
+    "compared": "相较固定间隔",
+    "same": "请求次数相同",
+    "allKnown": "所有轮询均有 token 记录",
+    "tip": "只模拟有明确开始和完成时点的任务。",
+    "gapsNote": "未知区间端点以横线表示。",
+    "assumptions": "假设参数",
+    "observedTime": "请求时刻（秒）",
+    "saveDone": "报告已生成",
+    "based": "/",
+    "page": "页码",
+    "lookup": "搜索操作"
+  }
+}
+;
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const all=s=>[...document.querySelectorAll(s)];
+const icons={
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ list:'M4 5h2m3 0h11M4 12h2m3 0h11M4 19h2m3 0h11',
+ upload:'M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5',
+ download:'M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5',
+ wave:'M1 13h5l3-10 5 18 3-12 2 4h4',
+ tune:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z',
+ play:'M6 4l13 8L6 20z',
+ search:'M16 16l5 5M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.1',
+ chart:'M3 3v18h18M8 16v-5m5 5V5m5 11V8',
+ check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',
+ alert:'M12 4 2 21h20zM12 10v4m0 3h.1',
+ shield:'M12 2 3 6v5q1 8 9 11 8-3 9-11V6zM8 12l3 3 5-6'
+};
+function icon(k){
+ return '<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>';
+}
+const escape=v=>String(v).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const pref='LXPollAvocet.language';
+let lang='en';
+try{if(localStorage.getItem(pref)==='zh-CN')lang='zh-CN'}catch{}
+const t=k=>messages[lang][k]||k;
+const fmt=n=>n===null?'—':n.toLocaleString(lang,{maximumFractionDigits:3});
+const sec=n=>n===null?'—':fmt(n)+' '+t('second');
+const sample=[];
+function example(task,start,finish,ticks,outputs,missing=[],gap){
+ sample.push({task,type:'start',at:start});
+ for(const [i,at] of ticks.entries()){
+   const id='req-'+String(i+1).padStart(2,'0');
+   sample.push({task,type:'poll',id,at});
+   const status=i===ticks.length-1&&finish!==null?'done':outputs.includes(i)?'output':'empty';
+   if(finish===null&&i===ticks.length-1)continue;
+   const event={task,type:'return',id,at:at+.25,status};
+   if(!missing.includes(i))event.tokens=176+(i*13+start*3)%110;
+   sample.push(event);
+ }
+ if(gap)sample.push({task,type:'gap',at:gap[0],until:gap[1]});
+ if(finish!==null)sample.push({task,type:'complete',at:finish});
+}
+example('build-api',0,83,[4,8,12,16,20,24,28,32,36,40,44,48,52,56,60,64,68,72,76,80,84],[2,9,16]);
+example('index-assets',6,49,[11,16,21,26,31,36,41,46,51],[0,3],[5]);
+example('test-suite',14,106,[19,24,29,34,39,44,49,54,59,64,69,74,79,84,89,94,99,104,109],[2,5,13,15]);
+example('sync-cache',32,68,[38,44,50,56,62,68],[1,4]);
+example('worker-04',20,null,[25,30,35,40,45,70,75,80,85,90,95,100,105,110,115],[1,6,11],[3,10],[48,66]);
+const sampleText=sample.map(x=>JSON.stringify(x)).join('\n');
+$('example').textContent=[
+ {task:'job',at:0,type:'start'},{task:'job',at:2,type:'poll',id:'p1'},
+ {task:'job',at:2.3,type:'return',id:'p1',status:'empty',tokens:81},
+ {task:'job',at:11,type:'complete'}
+].map(x=>JSON.stringify(x)).join('\n');
+let log=sampleText,report=Avocet.analyze(log),view='overview',page=0,settingsError='',pending=null,importError=null;
+let source='sample',draftSource='user';
+const keys=Object.keys(Avocet.defaults);
+$('fields').innerHTML=keys.map(k=>{
+ const [lo,hi,v]=Avocet.limits[k];
+ return '<label><span data-t="'+k+'Label"></span><input id="'+k+'" type="number" value="'+v+'" min="'+lo+'" max="'+hi+'" step="1" required></label>';
+}).join('');
+const renderText=()=>{
+ document.documentElement.lang=lang;
+ document.title='LXPollAvocet · '+t('title');
+ for(const node of all('[data-t]'))node.textContent=t(node.dataset.t);
+ for(const node of all('[data-icon]')){
+   node.querySelector('svg')?.remove();
+   node.insertAdjacentHTML('afterbegin',icon(node.dataset.icon));
+ }
+ for(const node of all('[data-label]')){
+   node.setAttribute('aria-label',t(node.dataset.label));
+   node.title=t(node.dataset.label);
+ }
+ for(const node of all('[data-placeholder]'))node.placeholder=t(node.dataset.placeholder);
+ for(const k of keys)$(k).title=t('range')+' '+Avocet.limits[k].slice(0,2).join('–');
+ $('en').setAttribute('aria-pressed',lang==='en');
+ $('zh').setAttribute('aria-pressed',lang==='zh-CN');
+ $('status').textContent='';
+};
+const statuses=['empty','output','done','unknown'];
+function timeline(){
+ const {tasks,observed:o}=report;
+ $('legend').innerHTML=statuses.map(k=>'<span><i class="'+k+'"></i>'+t(k)+'</span>').join('');
+ const times=tasks.flatMap(x=>[x.start,x.complete,...x.gaps.flatMap(g=>[g.at,g.until]),...x.polls.flatMap(p=>[p.at,p.returned])]).filter(x=>x!==null);
+ const base=Math.min(...times),span=Math.max(.005,Math.max(...times)-base);
+ const unit=Math.pow(10,Math.floor(Math.log10(span/5)));
+ const step=[1,2,2.5,3,4,5,6,8,10].map(n=>n*unit).find(n=>n*5>=span)||unit*10;
+ const x=v=>((v-base)*1000/(step*5)).toFixed(3);
+ const grid=Array.from({length:21},(_,i)=>'<path stroke="#769ace" opacity="'+(i%4?.12:.33)+'" d="M'+i*50+' 0v40"/>').join('');
+ const lane=(row,index)=>{
+   const points=[row.start,row.complete,...row.polls.map(p=>p.at),...row.gaps.flatMap(g=>[g.at,g.until])].filter(v=>v!==null);
+   const left=x(Math.min(...points)),right=x(Math.max(...points));
+   const gaps=row.gaps.map(g=>{
+     const l=x(g.at??g.until),r=x(g.until??g.at);
+     return '<rect x="'+l+'" y="4" width="'+Math.max(7,r-l)+'" height="32" fill="url(#h'+index+')" stroke="#c7a8ee"><title>'+t(g.reason)+' · '+sec(g.at)+' – '+sec(g.until)+'</title></rect>';
+   }).join('');
+   const dots=row.polls.map(p=>{
+     const text=escape(p.id)+' · '+sec(p.at-base)+' · '+t(p.status)+' · '+t('tokens')+' '+fmt(p.tokens);
+     const shape={empty:'<path d="M0 -11v22" stroke="#56b4e9" stroke-width="5" stroke-linecap="round"/>',
+       output:'<path d="M0 -13v26" stroke="#67e9ba" stroke-width="3"/><circle r="6" fill="#6af0c2"/>',
+       done:'<path d="M0 -8 8 0 0 8 -8 0Z" fill="#f0e442"/>',unknown:'<path d="M-5 -5 5 5m0-10L-5 5" stroke="#ebddff" stroke-width="3"/>'};
+     return '<g transform="translate('+x(p.at)+' 20)"><title>'+text+'</title>'+shape[p.status]+'</g>';
+   }).join('');
+   const desc=row.task+' · '+t('requests')+' '+row.requests+' · '+t('empties')+' '+row.empty+' · '+t('longest')+' '+row.longest;
+   return '<button class="lane" data-lane="'+index+'" aria-label="'+escape(desc)+'"><span title="'+escape(row.task)+'">'+escape(row.task)+'</span>'+
+    '<svg aria-hidden="true" viewBox="0 0 1000 40" preserveAspectRatio="none"><defs><pattern id="h'+index+'" patternUnits="userSpaceOnUse" width="9" height="9"><path d="M0 9L9 0" stroke="#baa0ed" stroke-width="2"/></pattern></defs>'+
+    grid+'<path d="M0 20h1000" stroke="#38517b" stroke-dasharray="3 5"/><path d="M'+left+' 20H'+right+'" stroke="#588bc7" stroke-width="2"/>'+gaps+dots+'</svg></button>';
+ };
+ $('timeline').innerHTML='<div class="lanes">'+tasks.map(lane).join('')+'</div><div class="axis"><div></div><div>'+
+   Array.from({length:6},(_,i)=>'<span style="left:'+i*20+'%">'+fmt(i*step)+'</span>').join('')+'</div></div>';
+ $('clock').textContent=t('time')+' ('+t('second')+')';
+ const metric=(label,n,id='')=>'<div><small>'+t(label)+'</small><b'+(id?' id="'+id+'"':'')+'>'+fmt(n)+'</b></div>';
+ $('metrics').innerHTML=metric('requests',o.requests,'count')+metric('empties',o.empty)+metric('longest',o.longest)+metric('gaps',o.unknown)+
+  '<div class="wide">'+metric('recorded',o.knownTokens)+metric('idleCost',o.emptyTokens)+'</div>'+
+  '<small class="coverage">'+t('missing')+' · '+o.missingTokens+' / '+o.requests+'</small>';
+}
+function strategy(){
+ const {simulation:s,tasks,observed:o}=report,{fixed:f,backoff:b,recommendation:r,assumptions:v}=s;
+ let html='<div class="flex"><h2>'+icon('chart')+t('compare')+'</h2><span class="badge">'+t('model')+'</span></div>'+
+  '<p>'+t('eligible')+' · '+s.included+' / '+tasks.length+' &nbsp; · &nbsp; '+t('limit')+' '+sec(v.budget)+'</p>';
+ if(f){
+   html+='<div class="key flex" style="margin-top:16px"><span><i></i>'+t('fixed')+' · '+sec(v.fixed)+'</span><span><i class="back"></i>'+t('backoff')+' · '+sec(v.initial)+' × '+v.factor+' → '+sec(v.cap)+'</span></div><div class="chart">';
+   for(const [k,label] of [['requests','req'],['estimatedTokens','cost'],['meanDelay','delay'],['maxDelay','max']]){
+     html+='<div class="metric"><h3>'+t(label)+'</h3>';
+     for(const [key,n] of [['fixed',f[k]],['backoff',b[k]]]){
+       const val=k.endsWith('Delay')?sec(n):fmt(n);
+       const scale=k.endsWith('Delay')?'maxDelay':k;
+       html+='<div class="barRow '+(key==='backoff'?'back':'')+'" title="'+t(key)+' · '+val+'"><span class="sr">'+t(key)+' </span><b>'+val+'</b><div class="track"><i style="width:'+100*n/Math.max(.001,f[scale],b[scale])+'%"></i></div></div>';
+     }
+     html+='</div>';
+   }
+   html+='</div>';
+ }
+ if(r){
+   const diff=f.requests-b.requests;
+   html+='<div class="recommend">'+icon('check')+'<div><b>'+t('best')+' · '+t(r.policy)+'</b><small>'+t('max')+' '+sec(r.maxDelay)+' ≤ '+sec(v.budget)+'</small></div>'+
+     (r.policy==='backoff'&&diff>0?'<div class="delta"><strong>−'+fmt(Math.round(diff/f.requests*1000)/10)+'%</strong><small>'+t('save').replace('{n}',fmt(diff))+'</small></div>':'')+'</div>';
+ }else html+='<div class="recommend warn">'+icon('alert')+t(f?'neither':'none')+'</div>';
+ $('analysis').innerHTML=html;
+ const counts=t('missing')+' '+o.missingTokens+' · '+t('lostEmpty')+' '+o.missingEmptyTokens+' · '+t('skipped')+' '+report.skipped;
+ $('taskDetails').innerHTML='<h2>'+t('details')+'</h2><p>'+counts+'</p>'+table(['task','duration','checks','delays','longest','idleCost','coverage'],tasks.map(row=>{
+   const sim=s.details.find(d=>d.task===row.task);
+   return [escape(row.task),sim?sec(sim.duration):t(row.reason),sim?sim.fixed.requests+' / '+sim.backoff.requests:'—',
+    sim?sec(sim.fixed.delay)+' / '+sec(sim.backoff.delay):'—',row.longest,fmt(row.emptyTokens),row.requests-row.missingTokens+' / '+row.requests];
+ }));
+}
+function table(columns,rows){
+ return '<div class="scroll"><table><thead><tr>'+columns.map(c=>'<th scope="col">'+t(c)+'</th>').join('')+
+   '</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function filters(){
+ const task=$('taskFilter').value,filter=$('filter').value;
+ $('taskFilter').innerHTML='<option value="">'+t('all')+'</option>'+report.tasks.map((row,i)=>'<option value="'+i+'">'+escape(row.task)+'</option>').join('');
+ $('filter').innerHTML='<option value="">'+t('any')+'</option>'+statuses.map(k=>'<option value="'+k+'">'+t(k)+'</option>').join('');
+ $('taskFilter').value=task;$('filter').value=filter;
+}
+function ledger(){
+ const task=$('taskFilter').value,status=$('filter').value;
+ const tasks=report.tasks.filter((x,i)=>task===''||i===Number(task));
+ const rows=tasks.flatMap(x=>x.polls.filter(p=>!status||status===p.status).map(p=>({...p,task:x.task}))).sort((a,b)=>a.at-b.at);
+ const pages=Math.max(1,Math.ceil(rows.length/10));
+ page=Math.min(page,pages-1);
+ $('rows').innerHTML=rows.length?table(['task','id','at','returned','status','streak','tokens'],rows.slice(page*10,page*10+10).map(p=>[
+  escape(p.task),escape(p.id),fmt(p.at),fmt(p.returned),'<span class="outcome '+p.status+'">'+t(p.status)+'</span>',p.streak?'<b>'+p.streak+'</b>':'—',fmt(p.tokens)
+ ])):'<p>'+t('noRows')+'</p>';
+ $('prev').disabled=!page;$('next').disabled=page+1===pages;
+ $('page').textContent=t('page')+' '+(page+1)+' / '+pages+' · '+t('requests')+' '+rows.length;
+ const gaps=tasks.flatMap(x=>x.gaps.map(g=>[escape(x.task),escape(g.id??'—'),sec(g.at)+' – '+sec(g.until),t(g.reason)]));
+ $('gapTable').innerHTML=gaps.length?'<h2>'+t('gaps')+'</h2><p>'+t('gapsNote')+'</p>'+table(['task','id','range','status'],gaps):'';
+}
+
+function choose(next){
+ view=next;
+ for(const k of ['overview','ledger'])$(k).setAttribute('aria-pressed',view===k);
+ $('summary').hidden=view!=='overview';
+ $('inspect').hidden=view!=='ledger';
+ if(view==='ledger')ledger();
+}
+function showSettingError(code){
+ settingsError=code;
+ $('settingError').hidden=!code;
+ const invalid=keys.find(k=>!$(k).validity.valid);
+ $('settingError').textContent=code?'! '+t(code)+(code==='options'&&invalid?' '+t(invalid+'Label')+' · '+$(invalid).title:''):'';
+ $('export').disabled=!!code;
+}
+function showImportError(error){
+ importError=error;$('message').hidden=!error;
+ if(error){
+   let k=error.code;
+   if(k==='empty'||k==='duration')k+='Error';
+   $('message').textContent='! '+(error.line?t('line')+' '+error.line+' · ':'')+t(k||'readError');
+ }
+}
+function render(){
+ renderText();
+ $('source').textContent=t(source);
+ $('source').classList.toggle('user',source==='user');
+ filters();timeline();strategy();choose(view);
+ showSettingError(settingsError);showImportError(importError);
+}
+function switchLanguage(l,save){
+ lang=l;
+ if(save)try{localStorage.setItem(pref,l)}catch{}
+ const scroll=window.scrollY,top=document.querySelector('.lanes')?.scrollTop||0;
+ render();document.querySelector('.lanes').scrollTop=top;window.scrollTo(0,scroll);
+}
+$('zh').onclick=()=>switchLanguage('zh-CN',true);
+$('en').onclick=()=>switchLanguage('en',true);
+addEventListener('storage',e=>{if(e.key===pref)switchLanguage(e.newValue==='zh-CN'?'zh-CN':'en',false)});
+$('overview').onclick=()=>choose('overview');
+$('ledger').onclick=$('more').onclick=()=>choose('ledger');
+$('timeline').onclick=e=>{
+ const btn=e.target.closest('[data-lane]');
+ if(!btn)return;
+ $('taskFilter').value=btn.dataset.lane;$('filter').value='';page=0;choose('ledger');$('taskFilter').focus();
+};
+$('filter').onchange=$('taskFilter').onchange=()=>{page=0;ledger()};
+$('prev').onclick=()=>{page--;ledger()};
+$('next').onclick=()=>{page++;ledger()};
+$('options').oninput=()=>showSettingError('draft');
+function simulate(){
+ const input=Object.fromEntries(keys.map(k=>[k,$(k).valueAsNumber]));
+ try{
+   report=Avocet.analyze(log,input);
+   showSettingError('');strategy();
+ }catch(e){showSettingError(e.code)}
+}
+$('options').onsubmit=e=>{e.preventDefault();simulate()};
+$('reset').onclick=()=>{for(const k of keys)$(k).value=Avocet.defaults[k];simulate()};
+$('help').onclick=()=>$('guide').showModal();
+for(const close of all('[data-close]'))close.onclick=()=>close.closest('dialog').close();
+$('load').onclick=()=>{$('importer').showModal();$('raw').focus()};
+$('sampleLoad').onclick=()=>{
+ if($('raw').value&&$('raw').value!==sampleText&&!confirm(t('replace')))return;
+ $('raw').value=sampleText;draftSource='sample';clearPending();showImportError(null);
+};
+function clearPending(){pending=null;$('pending').hidden=true;$('file').value='';$('analyze').disabled=false}
+$('pick').onclick=()=>$('file').click();
+$('file').onchange=()=>{
+ const f=$('file').files[0];
+ clearPending();if(!f)return;
+ if(f.size>1048576){showImportError({code:'size'});return}
+ pending=f;$('filename').textContent=f.name;$('pending').hidden=false;$('analyze').disabled=true;
+ showImportError(null);
+};
+$('acceptFile').onclick=async()=>{
+ const f=pending;if(!f)return;
+ try{
+   const content=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+   if(f===pending){$('raw').value=content;draftSource='user';showImportError(null)}
+ }catch{showImportError({code:'readError'})}
+ finally{if(f===pending)clearPending()}
+};
+$('raw').oninput=()=>{draftSource='user';showImportError(null);clearPending()};
+$('importer').addEventListener('close',clearPending);
+$('analyze').onclick=async()=>{
+ const button=$('analyze');
+ button.disabled=true;button.textContent=t('busy');
+ await new Promise(resolve=>setTimeout(resolve,40));
+ try{
+   if(!$('importer').open)return;
+   const text=$('raw').value;
+   const next=Avocet.analyze(text,report.simulation.assumptions);
+   log=text;source=draftSource;report=next;page=0;view='overview';
+   $('filter').value='';$('taskFilter').value='';showImportError(null);
+   $('importer').close();render();
+ }catch(error){showImportError(error)}
+ finally{button.disabled=false;button.textContent=t('analyze')}
+};
+$('export').onclick=()=>{
+ const data={version:'0.1.0',source,language:lang,
+   notes:[t('explain'),t('assume')],...report};
+ const anchor=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
+ anchor.href=url;anchor.download='LXPollAvocet-report.json';anchor.click();
+ setTimeout(()=>URL.revokeObjectURL(url),10000);
+ $('status').textContent=t('saveDone');
+};
+let previous;
+function results(){
+ const q=$('query').value.toLowerCase().trim();
+ const commands=['load','export','overview','ledger','apply','reset','help','en','zh'];
+ $('results').replaceChildren();
+ for(const k of commands){
+   const action=$(k),label=action.innerText||action.textContent;
+   if(action.disabled||!label.trim().toLowerCase().includes(q))continue;
+   const btn=document.createElement('button');btn.textContent=label;
+   btn.onclick=()=>{
+     if(k==='apply'||k==='reset')choose('overview');
+     $('palette').close();action.focus();action.scrollIntoView({block:'center'});
+   };
+   $('results').append(btn);
+ }
+ if(!$('results').childElementCount)$('results').textContent=t('nothing');
+}
+function find(){
+ if(document.querySelector('dialog[open]'))return;
+ previous=document.activeElement;$('query').value='';results();$('palette').showModal();$('query').focus();
+}
+$('palette').addEventListener('cancel',e=>{e.preventDefault();$('palette').close();previous?.focus()});
+$('palette').addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();$('palette').close();previous?.focus()}
+});
+$('query').oninput=results;
+$('query').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('results').querySelector('button')?.click()}};
+$('search').onclick=find;
+document.addEventListener('keydown',e=>{if(e.altKey&&(e.key==='/'||e.code==='Slash')){e.preventDefault();find()}});
+render();
+})();
+</script>
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+</body></html>

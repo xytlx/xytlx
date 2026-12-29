@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXSchemaVireo</title>
+<link rel="icon" href="@@ICON@@">
+<style>@@CSS@@</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><img src="@@ICON@@" alt="" width="36" height="36">LXSchemaVireo</div>
+  <button id="commands" class="quiet"><i data-icon="search"></i><span data-t="find"></span><kbd>Alt /</kbd></button>
+  <button id="help" class="quiet"><i data-icon="help"></i><span data-t="help"></span></button>
+  <div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <h1 data-t="title"></h1>
+    <span id="source"></span>
+    <div class="tools"><button id="export"><i data-icon="download"></i><span data-t="export"></span></button>
+    <button id="edit" class="primary"><i data-icon="edit"></i><span data-t="edit"></span></button></div>
+  </div>
+  <div class="workspace">
+    <section class="viewer" aria-labelledby="queryTab">
+      <div class="viewbar"><button id="queryTab"><i data-icon="braces"></i><span data-t="query"></span></button>
+      <button id="schemaTab"><i data-icon="schema"></i><span data-t="schema"></span></button>
+      <button id="copyCode"><i data-icon="copy"></i><span data-t="copy"></span></button></div>
+      <svg class="orbit" viewBox="0 0 560 275" aria-hidden="true">
+        <defs>
+          <radialGradient id="world" cx=".26" cy=".07" r=".91"><stop stop-color="#a9fdff"/><stop offset=".22" stop-color="#4daeff"/><stop offset=".52" stop-color="#2955d0"/><stop offset=".83" stop-color="#172d7c"/><stop offset="1" stop-color="#122047"/></radialGradient>
+          <radialGradient id="halo"><stop stop-color="#425efa" stop-opacity=".45"/><stop offset="1" stop-color="#3666fb" stop-opacity="0"/></radialGradient>
+          <linearGradient id="ring"><stop stop-color="#549cff"/><stop offset=".47" stop-color="#9cdfff"/><stop offset="1" stop-color="#6471ff"/></linearGradient>
+          <pattern id="stars" width="123" height="90" patternUnits="userSpaceOnUse"><path d="M8 10h1m68 18h1m-37 49h1m40-9h1" stroke="#b4d4ff" stroke-width="1.6" stroke-linecap="round" opacity=".47"/></pattern>
+        </defs>
+        <path fill="url(#stars)" d="M0 0H560V275H0z"/>
+        <g transform="translate(382 162) rotate(-23)">
+          <ellipse rx="248" ry="144" fill="url(#halo)"/>
+          <g stroke="#75aeff" fill="none" opacity=".53"><ellipse rx="309" ry="88"/><ellipse rx="360" ry="111" stroke-dasharray="2 7"/><ellipse rx="233" ry="64"/><ellipse rx="140" ry="35"/></g>
+          <circle r="69" fill="url(#world)"/>
+          <g fill="none" stroke="url(#ring)"><path d="M-66 -27C-179 -20 -186 34 0 34S179 -20 66 -27" stroke-width="3"/><path d="M-64 -31C-205 -23 -207 41 0 41S205 -23 64 -31" opacity=".6"/></g>
+          <circle cx="-208" cy="-29" r="9" fill="url(#world)"/><circle cx="166" cy="-74" r="4" fill="#7ae9ff"/>
+        </g>
+        <path d="M154 124l3 9 9 3-9 2-3 10-2-10-10-2 10-3zM469 46l2 6 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#bcf1ff"/>
+      </svg>
+      <div id="code" tabindex="0"></div>
+      <div class="viewerFoot"><i data-icon="pointer"></i><span id="hint"></span><span id="format"></span></div>
+    </section>
+    <div class="right">
+      <section class="inspector">
+        <div class="crumbBar"><i data-icon="route"></i><nav id="trail" data-label="trail"></nav><button id="line"></button></div>
+        <div id="detail" aria-live="polite" tabindex="0"></div>
+      </section>
+      <section class="index">
+        <div class="indexbar"><h2 data-t="paths"></h2><span id="count"></span>
+          <div class="filters"><button id="all" data-t="all"></button><button id="issues"></button></div>
+        </div>
+        <label class="searchBox"><i data-icon="search"></i><input type="search" id="search" autocomplete="off" data-label="search"></label>
+        <div id="rows" tabindex="0"></div>
+      </section>
+    </div>
+  </div>
+  <footer><span><i data-icon="shield"></i><span data-t="local"></span></span><span id="summary"></span></footer>
+</main>
+<dialog id="editor" aria-labelledby="edTitle">
+  <div class="dialogBar"><h2 id="edTitle" data-t="edit"></h2><button id="editLang"></button></div>
+  <p data-t="editHint"></p>
+  <div class="inputs">
+    <div><div class="inputHead"><label for="schema" data-t="schema"></label><button id="importSchema"><i data-icon="upload"></i><span data-t="open"></span></button></div>
+    <input type="file" hidden id="schemaFile" accept=".graphql,.gql,.graphqls,.json,.txt,.sdl"><textarea id="schema" spellcheck="false" placeholder="SDL / JSON"></textarea></div>
+    <div><div class="inputHead"><label for="query" data-t="query"></label><button id="importQuery"><i data-icon="upload"></i><span data-t="open"></span></button></div>
+    <input type="file" hidden id="queryFile" accept=".graphql,.gql,.txt"><textarea id="query" spellcheck="false" placeholder="query { … }"></textarea></div>
+  </div>
+  <div role="alert" id="error"></div>
+  <div class="bottom"><button id="sample" data-t="sample"></button><button id="clear" data-t="clear"></button>
+    <button id="cancel" data-t="cancel"></button><button id="apply" class="primary" data-t="apply"></button></div>
+</dialog>
+<dialog id="output" aria-labelledby="outTitle">
+  <h2 id="outTitle" data-t="export"></h2><p id="exportHint"></p>
+  <div class="bottom"><button data-close data-t="cancel"></button><button id="json">JSON</button><button id="md" class="primary">Markdown</button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <h2 id="guideTitle" data-t="help"></h2><ol><li data-t="step1"></li><li data-t="step2"></li><li data-t="step3"></li></ol>
+  <p data-t="limits"></p><div class="bottom"><button data-close data-t="close"></button></div>
+</dialog>
+<dialog id="palette" aria-labelledby="paletteTitle">
+  <h2 id="paletteTitle" data-t="find"></h2>
+  <input id="find" type="search" data-label="find" autocomplete="off">
+  <div id="options"></div><p data-t="keys"></p>
+</dialog>
+<div role="status" id="toast"></div>
+<script>
+@@CORE@@
+const messages=@@MESSAGES@@;
+@@SCRIPT@@
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+'use strict';
+const {start,a,b,c,incoming,entry,load,compare,download,shot}=require('./support.cjs');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const fs=require('node:fs');
+const dir=path.resolve(process.argv[2]||'extension');
+assert.ok(fs.existsSync(path.join(dir,'manifest.json')),'The extension must be unpacked at the root');
+start(true,async ctx=>{
+  const cdp=await ctx.browser().newBrowserCDPSession();
+  const {id}=await cdp.send('Extensions.loadUnpacked',{path:dir});
+  const url='chrome-extension://'+id+'/worker.js';
+  const worker=ctx.serviceWorkers().find(w=>w.url()===url)||
+    await ctx.waitForEvent('serviceworker',{predicate:w=>w.url()===url,timeout:60000});
+  assert.equal(await worker.evaluate(()=>chrome.action.onClicked.hasListeners()),true);
+  const tab=ctx.pages()[0];
+  await tab.goto('data:text/html,<title>Reading</title>');
+  const target=(await cdp.send('Target.getTargets',{filter:[{type:'tab'}]})).targetInfos.find(x=>x.url===tab.url());
+  const [p]=await Promise.all([ctx.waitForEvent('page'),cdp.send('Extensions.triggerAction',{id,targetId:target.targetId})]);
+  await p.waitForURL('chrome-extension://'+id+'/index.html');
+  await p.waitForSelector('#help');
+  assert.equal(await p.getAttribute('html','lang'),'en');
+  assert.deepEqual(await p.evaluate(()=>chrome.runtime.getManifest().permissions),['readingList']);
+  const native=await p.evaluate(()=>!!chrome.readingList?.query);
+  console.log('readingList exposed:',native);
+  if(!native){
+    assert.notEqual(process.argv[3],'chrome');
+    assert.ok(await p.isVisible('#unsupported'));
+    await compare(p);
+    await shot(p,'fallback');
+    return;
+  }
+  const live=()=>p.evaluate(async()=>(await chrome.readingList.query({})).map(({title,url,hasBeenRead})=>
+    ({url,title,hasBeenRead})).sort((a,b)=>a.url.localeCompare(b.url)));
+  await p.evaluate(async items=>{for(const x of items)await chrome.readingList.addEntry(x)},[a,b]);
+  await p.click('#native');
+  await p.waitForSelector('tr[data-kind=keep]');
+  const backup=await download(p,'#backup');
+  assert.deepEqual(backup.map(({url,title,hasBeenRead})=>({url,title,hasBeenRead})).sort((a,b)=>a.url.localeCompare(b.url)),[a,b]);
+  assert.ok(backup.every(x=>x.creationTime>0));
+  await load(p,'#incomingFile',incoming);
+  await p.check('tr[data-kind=conflict] input');
+  await p.check('tr[data-kind=add] input >> nth=0');
+  await p.click('#zh');
+  await p.click('#apply');
+  await p.waitForSelector('#confirm');
+  assert.deepEqual(await live(),[a,b]);
+  await p.keyboard.press('Escape');
+  await p.click('#en');
+  await shot(p,'native');
+  // Cause a real write conflict in this isolated profile after preview.
+  await p.evaluate(x=>chrome.readingList.updateEntry(x),entry('a','Changed elsewhere'));
+  await p.click('#apply');
+  await p.click('#confirm');
+  await p.waitForSelector('#retry');
+  assert.deepEqual(await live(),[entry('a','Changed elsewhere'),b,c]);
+  await shot(p,'failure');
+  await p.evaluate(x=>chrome.readingList.updateEntry(x),a);
+  await p.click('#retry');
+  await p.click('#confirm');
+  await p.waitForSelector('#notice[data-code=finished]');
+  assert.deepEqual(await live(),[incoming[0],b,c]);
+  await shot(p,'success');
+  await p.click('#zh');
+  await p.reload();
+  assert.equal(await p.getAttribute('html','lang'),'zh-CN');
+  await p.click('#native');
+  await p.waitForSelector('tr[data-kind=keep]');
+  assert.equal((await download(p,'#backup')).length,3);
+  await p.click('#en');
+  await p.click('#files');
+  await compare(p);
+  assert.deepEqual(await live(),[incoming[0],b,c]);
+  await p.click('#native');
+  await p.click('#confirm');
+  await p.waitForSelector('#notice[data-code=saved]');
+  // Restore a previous backup and one new article, without removing intervening entries.
+  const restore={format:'LXReadlistCorylus',version:1,entries:[...backup,entry('survey','The woodland survey')]};
+  await load(p,'#incomingFile',restore);
+  assert.equal(await p.locator('[data-kind=conflict]').count(),1);
+  await p.check('tr[data-kind=conflict] input');
+  await p.click('#selectNew');
+  await p.click('#apply');
+  await p.waitForSelector('#confirm');
+  await p.click('#confirm');
+  await p.waitForSelector('#notice[data-code=finished]');
+  assert.deepEqual(await live(),[a,b,c,entry('survey','The woodland survey')]);
+}).catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ISiKhsDzzpXB+EBnHHPTXvWExg/UCjb9vB88qsNRV/c='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LXVersionBorage</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#121f3c;--muted:#53647f;--blue:#294ddd;--line:#dce4f1;--soft:#f5f8ff;--purple:#6946b9;--green:#086958;--mint:#e0f7ef;--mono:Consolas,"SFMono-Regular",monospace;scrollbar-color:#a4b6d6 #f1f5fd;color-scheme:light}
+::selection{background:#c4d6ff;color:#132462}
+body{margin:0;font:14px/1.5 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:#f3f6fc;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}h1{font-size:28px;letter-spacing:-.035em;line-height:1.3;font-weight:680}h2{font-size:17px;letter-spacing:-.015em}
+code,pre,kbd{font-family:var(--mono)}
+svg{vertical-align:middle}.ico{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+[hidden]{display:none!important}.wrap{width:min(94%,1440px);margin:auto}
+.line,button,.brand,.langs{display:flex;gap:10px;align-items:center}.push{margin-left:auto}.muted,small{color:var(--muted)}
+button,select,input,textarea{font:inherit;line-height:1.4;color:inherit;border-radius:8px;border:1px solid #cbd6e9;background:white;caret-color:var(--blue)}
+button,select{cursor:pointer;padding:9px 14px;min-height:38px;font-weight:600;justify-content:center;transition:background .14s,color .14s;gap:8px}
+button:hover:not(:disabled),select:hover{background:#edf2ff;color:#173ab9;border-color:#a5b9eb}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled,select:disabled{opacity:.53;cursor:default}
+:focus-visible{outline:3px solid #0072b2;outline-offset:3px}.bar :focus-visible{outline-color:#70f4e2}
+.primary{color:white;background:var(--blue);border-color:transparent}.primary:hover:not(:disabled){background:#173ab9;color:white}
+header{background:white;border-bottom:1px solid var(--line)}header .wrap{min-height:72px}
+.brand{font-size:20px;font-weight:700;letter-spacing:-.035em}.brand svg{width:37px;height:37px;display:block}
+.context{padding-left:19px;margin-left:9px;color:var(--muted);border-left:1px solid var(--line);font-weight:500}
+.topActions{gap:16px}.topActions button,.quiet{font-size:13px;color:#3f526f;background:transparent;border-color:transparent;padding:8px}
+#search{border-color:var(--line);padding:7px 9px 7px 12px;font-weight:500}kbd{color:var(--muted);background:#f0f4fa;letter-spacing:-.03em;padding:3px 6px;border-radius:4px;font-size:12px;margin-left:12px}
+.langs,.view{padding:3px;gap:2px;border-radius:9px;background:#eef2fa}
+.langs button,.view button{padding:6px 11px;min-height:30px;font-size:13px;color:var(--muted);border:0;border-radius:6px;background:transparent}
+.langs [aria-pressed=true],.view [aria-pressed=true]{color:#2342bb;background:white;box-shadow:0 2px 5px #10275817}
+.heading{margin:26px 0 20px;gap:16px}.origin{font-size:12px;font-weight:600;color:#5735a0;background:#ebe7ff;border-radius:6px;padding:4px 10px}
+.origin.custom{color:var(--green);background:var(--mint)}
+.bar{color:white;border-radius:16px;background:linear-gradient(108deg,#0b1939 15%,#182c61 65%,#22245d);display:flex;align-items:center;gap:26px;padding:24px 30px;position:relative;overflow:hidden}
+#versions{display:flex;align-items:end;gap:12px}label{font-size:13px;font-weight:600;display:block}
+#versions label{color:#e2eaff;font-size:13px}
+input,textarea{padding:10px 12px;width:100%;display:block;font:14px/1.5 var(--mono);margin-top:6px;font-weight:400}
+input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--blue)}
+#versions input{color:white;background:#ffffff0d;border:1px solid #8296bd;margin-top:7px;height:44px;width:clamp(136px,12vw,190px);font-size:19px;font-weight:600;caret-color:white}
+#versions input::placeholder{font-size:14px;color:#d2dcf4}
+#versions #target{border-color:#8faaff;background:#3754a442}
+.baseDot,.targetDot{display:inline-block;width:9px;height:9px;border:2px solid #c8abff;vertical-align:1px;margin-right:8px;border-radius:50%}
+.targetDot{border-radius:2px;background:#6fedda;border-color:#6fedda}
+#swap{padding:0;width:32px;height:44px;background:none;color:#cad5f5;border:0}
+#swap:hover{background:#fff2;color:white}
+#resolve{margin-left:10px;height:44px;background:#3759e6;color:white;padding-inline:21px}
+#resolve:hover{background:#3152dc}
+#ruleTitle{margin-top:13px;color:#c2d1ee;font-size:13px;gap:8px}
+#ruleTitle .ico{width:16px;height:16px}
+.connection{flex:1;align-self:stretch;min-width:70px;position:relative}
+.connection svg{position:absolute;inset:0;width:100%;height:100%}
+#summary{min-width:190px;margin-left:auto;max-width:270px;overflow-wrap:anywhere}
+#summary strong{display:block;font-size:21px;font-weight:650;letter-spacing:-.02em}
+#summary span{font-size:13px;color:#cbd8ff;display:block;margin-top:5px}
+#summary .ico{color:#68ebcf;width:22px;height:22px;margin-right:9px;vertical-align:-4px}
+#warning{margin-top:14px;padding:14px 20px;color:#3e2688;background:#ede9ff;border:1px solid #bfb1fb;overflow-wrap:anywhere;border-radius:10px;font-weight:600}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(320px,26%,385px);gap:20px;align-items:start;margin-top:22px}
+.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 12px #213d7305;min-width:0;overflow:hidden}
+.panelHead{height:65px;padding:0 20px;border-bottom:1px solid var(--line)}
+.gridPanel .panelHead{gap:23px}
+#map,#diff{border-radius:0;height:100%;position:relative;background:white;border:0;font-size:15px;color:var(--muted);padding:0 2px}
+#map:hover,#diff:hover,#map[aria-pressed=true],#diff[aria-pressed=true]{color:var(--blue)}
+.gridPanel [aria-pressed=true]::after{position:absolute;content:"";bottom:-1px;height:3px;width:100%;background:var(--blue);border-radius:4px}
+#diffCount{background:#edf1fc;color:#374f8e;padding:2px 7px;border-radius:5px;font-size:12px}
+select{padding:6px 10px;min-height:34px;font-size:13px}
+#grid:focus-visible{outline-offset:-3px}
+#grid{overflow:auto;max-height:620px;min-height:250px;scrollbar-width:thin}
+table{border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:left;width:100%;min-width:840px}
+th,td{padding:0 10px;border-bottom:1px solid #e7edf7;vertical-align:middle;overflow-wrap:anywhere}
+th{height:44px;color:#4f6380;font-size:12px;font-weight:600;background:#f8faff;position:sticky;top:0;z-index:1}
+td{height:49px;font-size:13px}td:first-child,th:first-child{padding-left:21px}td:last-child,th:last-child{padding-right:17px}
+td code,.toolName{font-size:13px;line-height:1.5}.toolName{font-weight:600;color:#172846}
+tbody tr:hover{background:#f4f8ff}tr:last-child td{border-bottom:0}
+td .index{display:inline-block;color:var(--muted);margin-right:10px;font-size:12px;font-variant-numeric:tabular-nums}
+.range{color:#405574;font-size:12.5px;white-space:normal}
+.num{text-align:center}.editRow{width:30px;min-height:30px;padding:4px;border:0;background:transparent;color:var(--muted)}
+.editRow .ico{width:16px;height:16px}
+.flag{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;background:#eff3f9;color:#465976;font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;white-space:nowrap}
+.flag .ico{width:14px;height:14px;stroke-width:2.1}
+.selected,.added{background:var(--mint);color:var(--green)}
+.deprecated,.removed,.conflict{background:#eee8ff;color:#5b35a7}
+.changed,.older,.priority{background:#eaf1ff;color:#244fb1}
+tr:has(.conflict){background:#f5f2ff}
+.track{position:relative;height:49px;display:flex;align-items:center;margin:0 4px}
+.track:before{content:"";height:2px;width:100%;background:#dbe4f4}
+.track b,.track i,.track u,.track span{position:absolute}
+.track b{height:50px;width:1px;background:#e7edf7}
+.track b.base{background:none;border-left:1px dashed #8758db}
+.track b.goal{background:#0072b2;width:1.5px}
+.track i{height:5px;background:#4f76bc;border-radius:3px}
+.track i.hit{background:#009e73}
+.track i.retired{height:0;border-top:2px dashed #7859ab;background:transparent}
+.track u{border:2px solid #4f76bc;width:8px;height:8px;background:white;border-radius:50%;transform:translateX(-4px)}
+.track .active{background:#0072b2;border:2px solid white;width:12px;height:12px;transform:translateX(-6px);box-shadow:0 0 0 1px #0072b2}
+.track .passed{border-color:#6946b9}
+.scale{height:44px}.scale:before{display:none}.scale span{transform:translateX(-50%);font:12px var(--mono);color:#485e80;white-space:nowrap}
+.scale .base{color:var(--purple);font-weight:bold}.scale .goal{color:#005a91;font-weight:bold}
+.legend{border-top:1px solid var(--line);padding:13px 20px;color:var(--muted);font-size:12px;gap:18px;flex-wrap:wrap}
+.legend span{display:flex;gap:7px;align-items:center}.legend b{display:inline-block;width:18px;height:4px;border-radius:2px;background:#009e73}.legend .prev{height:15px;width:0;border-left:2px dashed var(--purple)}.legend .curr{height:15px;width:2px;background:#0072b2}
+.view button{padding:5px 9px}
+#result{padding:0 21px;min-height:246px;max-height:456px;overflow:auto}
+#result .item{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid #e7edf7;overflow-wrap:anywhere}
+.item:last-child{border-bottom:0!important}.item .ico{color:#3763d9}
+.item .push{color:#465a7b;font-size:13px}
+#result pre{font-size:13px;background:#122347;color:#e2ecff;margin:14px 0;padding:15px;max-height:313px;white-space:pre-wrap;overflow-wrap:anywhere;overflow:auto;border-radius:8px}
+#result .caption{padding:17px 0 4px;flex-wrap:wrap;gap:6px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#result .caption code{font-weight:bold;color:#2552bb;background:#edf3ff;border-radius:4px;padding:3px 7px}
+.export{border-top:1px solid var(--line);padding:18px 20px;display:grid;gap:10px;font-size:12px;color:var(--muted)}
+.export button{font-size:14px;min-height:41px}
+.export div{text-align:center;padding-top:2px}
+.empty{display:grid;place-content:center;min-height:231px;padding:24px;text-align:center;color:var(--muted);overflow-wrap:anywhere}
+footer{color:var(--muted);font-size:12px;padding:13px 1px 20px}footer .ico{width:15px;height:15px}
+dialog{background:white;color:var(--ink);border:0;max-height:90vh;border-radius:16px;padding:26px;width:min(660px,90%);box-shadow:0 20px 60px #00000040}
+dialog::backdrop{background:#07132b78}
+dialog p,dialog h2{margin-bottom:15px}dialog h2{font-size:21px}
+dialog p{color:#3c5070}.dialogHead{margin-bottom:14px;flex-wrap:wrap}.dialogHead h2{margin:0}.switchLang{font-size:13px;padding:6px 10px}.rowFields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.wide{grid-column:1/-1}
+textarea{resize:vertical;min-height:72px}#raw{height:42vh;margin:14px 0}#schema{height:124px}
+.error{margin:14px 0;color:#552e9e;font-weight:600}
+#guide h3{margin:18px 0 6px;font-size:15px}#finder{max-width:500px}
+#choices{max-height:45vh;overflow:auto;margin:10px 0}#choices button{width:100%;justify-content:flex-start;border:none}
+#choices button:first-child{background:#eef3ff;color:#2444ac}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#132243;color:white;padding:10px 20px;border-radius:9px;z-index:10}
+@media(max-width:1220px){.layout{grid-template-columns:minmax(0,1fr) 305px;gap:14px}.panelHead{padding:0 14px}.bar{padding-inline:20px;gap:16px}.connection{min-width:0}.gridPanel .panelHead{gap:16px}.wrap{width:96%}.context{display:none}}
+@media(max-width:1110px){.layout{grid-template-columns:1fr}.output{display:grid;grid-template-columns:minmax(0,1fr) 320px}.output .panelHead{grid-column:1/-1}.export{align-content:center;border-top:none}.connection{display:none}#summary{min-width:0}#result{min-height:0}}
+@media(max-width:870px){.bar,header .wrap,.heading,.topActions,.panelHead,#versions,footer{flex-wrap:wrap;gap:12px}#summary{margin-left:0}.bar{align-items:start}.wrap{width:94%}header .wrap{padding:12px 0}.push{margin-left:0}.heading>.line{margin-left:auto;flex-wrap:wrap}.panelHead{height:auto;min-height:60px;padding-block:10px}.panelHead .push,.item .push{margin-left:auto}.output{display:block}#versions input{width:129px}.targets,.topActions{max-width:100%}#resolve{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+</head>
+<body>
+<header><div class="wrap line">
+<div class="brand"><span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect width="64" height="64" rx="15" fill="#294bdd"/>
+<path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="M13 16l17 33 19-33M20 30h14l7-14"/>
+<circle cx="48" cy="16" r="8" fill="#71f0d6" stroke="#294bdd" stroke-width="2"/>
+<circle cx="30" cy="48" r="7" fill="#fff"/>
+</svg></span>LXVersionBorage</div>
+<span class="context" data-t="context"></span>
+<div class="push line topActions">
+<button id="search" data-i="search"><span data-t="actions"></span><kbd>Alt /</kbd></button>
+<button id="help" data-i="help" data-t="help"></button>
+<div class="langs"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></div></header>
+<main class="wrap">
+<div class="line heading">
+<h1 data-t="title"></h1><span id="origin" class="origin"></span>
+<div class="line push"><button id="newRegistry" data-i="report" data-t="newRegistry"></button><button id="edit" data-i="code" data-t="edit"></button><button id="add" data-i="add" data-t="add"></button></div>
+</div>
+<section class="bar" aria-labelledby="ruleTitle">
+<div class="targets">
+<form id="versions">
+<label><span class="baseDot"></span><span data-t="baseline"></span><input id="baseline" spellcheck="false" value="1.6.0" maxlength="129"></label>
+<button id="swap" type="button" data-i="swap" data-a="swap"></button>
+<label><span class="targetDot"></span><span data-t="target"></span><input id="target" spellcheck="false" value="2.4.0" maxlength="129"></label>
+<button id="resolve" data-i="resolve" class="primary" data-t="resolve"></button>
+</form>
+<div id="ruleTitle" class="line muted" data-i="shield" data-t="rule"></div>
+</div>
+<div class="connection" id="diagram" aria-hidden="true"></div>
+<div id="summary" role="status"></div>
+</section>
+<div id="warning" role="alert" hidden></div>
+<div class="layout">
+<section class="panel gridPanel" aria-labelledby="map">
+<div class="panelHead line"><button id="map" data-t="map" data-i="map"></button><button id="diff" data-i="branch"><span data-t="diff"></span><span id="diffCount"></span></button>
+<select id="filter" class="push" data-a="filter"></select></div>
+<div id="grid" role="region" tabindex="0" data-a="chartArea"></div>
+<div class="legend line" id="legend"></div>
+</section>
+<aside class="panel output" aria-labelledby="outTitle">
+<div class="line panelHead"><h2 id="outTitle" data-t="out"></h2>
+<div class="view line push"><button id="listView" data-a="list" data-i="list"></button><button id="jsonView" data-a="json" data-i="code"></button></div></div>
+<div id="result"></div>
+<div class="export">
+<button id="saveList" class="primary" data-i="download" data-t="saveList"></button>
+<button id="saveReport" data-i="report" data-t="saveReport"></button>
+<div data-t="fileHint"></div>
+</div>
+</aside>
+</div>
+<footer class="line"><span class="line" data-i="lock" data-t="privacy"></span><button id="demo" class="quiet push" data-i="reset" data-t="demo"></button><span>v0.1.0</span></footer>
+</main>
+<dialog id="editor" aria-labelledby="editTitle"><div class="line dialogHead"><h2 id="editTitle" data-t="editor"></h2><button class="push switchLang"></button></div>
+<p data-t="editorInfo"></p>
+<div class="line"><button id="import" data-i="upload" data-t="import"></button><input type="file" accept=".json,application/json" id="file" hidden>
+<button id="saveInput" data-i="download" data-t="saveInput"></button></div>
+<textarea spellcheck="false" id="raw" data-a="raw"></textarea>
+<p class="error" role="alert" id="editError"></p>
+<div class="line"><button data-close class="push" data-t="cancel"></button><button class="primary" id="apply" data-t="apply"></button></div>
+</dialog>
+<dialog id="rowEditor" aria-labelledby="rowTitle">
+<div class="line dialogHead"><h2 id="rowTitle"></h2><button class="push switchLang"></button></div>
+<form id="rowForm">
+<div class="rowFields">
+<label><span data-t="name"></span><input id="toolName" spellcheck="false" required></label>
+<label><span data-t="version"></span><input id="version" spellcheck="false" required></label>
+<label><span data-t="range"></span><input id="range" spellcheck="false" required></label>
+<label><span data-t="priority"></span><input id="priority" type="number" min="-9999" max="9999" required></label>
+<label class="wide"><span data-t="description"></span><textarea id="description"></textarea></label>
+<label class="wide"><span data-t="schema"></span><textarea id="schema" spellcheck="false"></textarea></label>
+<label class="line wide"><input type="checkbox" id="deprecated"><span data-t="deprecated"></span></label>
+</div>
+<p role="alert" id="rowError" class="error"></p>
+<div class="line"><button type="button" id="remove" data-i="remove" data-t="remove"></button><button type="button" class="push" data-close data-t="cancel"></button><button class="primary" id="applyRow" data-t="apply"></button></div>
+</form></dialog>
+<dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle" data-t="help"></h2>
+<div id="instructions"></div><button data-close class="primary" data-t="close"></button></dialog>
+<dialog id="finder" aria-labelledby="findTitle"><h2 id="findTitle" data-t="actions"></h2><input id="query" data-a="actions" autocomplete="off"><div id="choices"></div><small data-t="findHint"></small></dialog>
+<div id="toast" role="status" hidden></div>
+<script>'use strict'
+// A pure resolver. Schemas are data and are never compiled or dereferenced.
+const Registry = (() => {
+  const messages = {
+    version:['Use a full version such as 2.1.0 or 2.1.0-rc.1 (128 characters max).','请输入完整版本，如 2.1.0 或 2.1.0-rc.1，最多 128 个字符。'],
+    range:['Check the range and its bounds. Try >=1.0.0 <3.0.0 or *.', '请检查范围写法及上下界，可用 >=1.0.0 <3.0.0 或 *。'],
+    entries:['Provide a JSON array of up to 500 registrations.','请提供最多 500 行的 JSON 登记数组。'],
+    fields:['Check the fields. Each row needs name, version and range. Remove unknown keys.','每行需包含 name、version 和 range，请删除未知字段。'],
+    name:['Use 1–128 letters, digits, dots, hyphens or underscores (ASCII).','限 1–128 个英文字母、数字、点、短横线或下划线。'],
+    priority:['Use an integer from −9999 to 9999.','请输入 −9999 到 9999 的整数。'],
+    deprecated:['Use true or false.','请填写 true 或 false。'],
+    text:['Use a string of at most 4096 characters.','请填写最多 4096 个字符的字符串。'],
+    schema:['Use a schema with type "object", object properties and a unique string array for required if present.','请用 type 为 "object" 的模式。properties 应为对象，required 应为不重复的字符串数组。'],
+    limit:['Reduce the input to 256 KiB and at most 24 nested levels.','请将输入缩减至 256 KiB 以内，嵌套不超过 24 层。'],
+    json:['Check JSON syntax, duplicate keys and numeric precision.','请检查 JSON 语法、重复键和数字精度。'],
+    args:['Check argument names and language (en or zh-CN).','请检查参数名和语言（en 或 zh-CN）。'],
+    conflict:['Equal ranks. Change a priority or narrow the overlapping ranges.','最高排名并列，请调整优先级或缩小重叠范围。'],
+    selected:['Selected','已选中'], priorityLow:['Lower priority','优先级较低'], older:['Older version','版本较低'],
+    deprecatedRow:['Deprecated','已弃用'], outside:['Out of range','范围外']
+  }
+  function label(key,lang) { return messages[key]?.[lang==='zh-CN'?1:0] || key }
+  function fail(code,field='',row=0) { throw Object.assign(new Error(code),{code,field,row}) }
+  function explain(err,lang) {
+    const row=err.row ? (lang==='zh-CN'?'第 '+err.row+' 行':'Row '+err.row) : ''
+    return [row,err.field,label(Object.hasOwn(messages,err.code)?err.code:'json',lang)].filter(Boolean).join(' · ')
+  }
+  const object=x=>x!==null && typeof x==='object' && !Array.isArray(x)
+  const bytes=s=>new TextEncoder().encode(s).length
+  function bounded(x,level=0) {
+    if(level>24) fail('limit')
+    if(typeof x==='number' && (!Number.isFinite(x) || (Number.isInteger(x)&&!Number.isSafeInteger(x)))) fail('json')
+    if(x && typeof x==='object') for(const value of Object.values(x)) bounded(value,level+1)
+  }
+  function read(text,max=262144) {
+    if(typeof text!=='string'||text.length>max||bytes(text)>max) fail('limit')
+    let data
+    try {data=JSON.parse(text)} catch {fail('json')}
+    // The JSON grammar has already been checked. A second pass catches shadowed keys.
+    const stack=[]
+    for(const token of text.matchAll(/"(?:[^"\\]|\\.)*"\s*:?|[{}]/g)) {
+      const s=token[0]
+      if(s==='{') stack.push(new Set())
+      else if(s==='}') stack.pop()
+      else if(s.endsWith(':')) {
+        const key=JSON.parse(s.slice(0,-1))
+        if(stack.at(-1).has(key)) fail('json')
+        stack.at(-1).add(key)
+      }
+    }
+    bounded(data)
+    return data
+  }
+  const pattern='^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(?:-([0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*))?(?:\\+[0-9A-Za-z-]+(?:\\.[0-9A-Za-z-]+)*)?$'
+  const re=new RegExp(pattern)
+  function parse(s,field='version') {
+    const m=typeof s==='string'&&s.length<=128&&re.exec(s)
+    if(!m) fail('version',field)
+    const pre=m[4]?.split('.')||[]
+    if(pre.some(v=>/^0\d+$/.test(v))) fail('version',field)
+    return {base:m.slice(1,4).map(BigInt),pre}
+  }
+  function cmp(a,b) {
+    for(let i=0;i<3;i++) if(a.base[i]!==b.base[i]) return a.base[i]>b.base[i]?1:-1
+    const x=a.pre,y=b.pre
+    if(!x.length || !y.length) return Math.sign(y.length-x.length)
+    for(let i=0;i<Math.min(x.length,y.length);i++) {
+      if(x[i]===y[i]) continue
+      const l=/^\d+$/.test(x[i]),r=/^\d+$/.test(y[i])
+      if(l!==r) return l?-1:1
+      return (l?BigInt(x[i])>BigInt(y[i]):x[i]>y[i])?1:-1
+    }
+    return Math.sign(x.length-y.length)
+  }
+  const order=(a,b)=>cmp(parse(a),parse(b))
+  // Bounds are inclusive only when explicitly indicated. A wildcard includes prereleases.
+  function interval(range) {
+    const invalid=()=>fail('range','range')
+    if(typeof range!=='string'||!range.trim()||range.length>512) invalid()
+    const spec=range.trim()
+    let lo=null,hi=null
+    function set(v,closed,lower) {
+      const old=lower?lo:hi
+      const change=old?cmp(v,old.v)*(lower?1:-1):1
+      if(change>0 || (change===0&&!closed)) {
+        if(lower) lo={v,closed}
+        else hi={v,closed}
+      }
+    }
+    if(spec!=='*') {
+      const parts=spec.split(/\s+/)
+      if(parts.length>8) invalid()
+      for(const part of parts) {
+        const [,op,raw]=/^(>=|<=|>|<|=|\^|~)?(.*)$/.exec(part)||[]
+        let v
+        try { v=parse(raw) } catch { invalid() }
+        if(op==='^'||op==='~') {
+          if(parts.length!==1) invalid()
+          set(v,true,true)
+          const base=v.base.slice()
+          const i=op==='~'?1:base[0]?0:base[1]?1:2
+          base[i]++
+          base.fill(0n,i+1)
+          set({base,pre:[]},false,false)
+        } else if(!op || op==='=') {
+          set(v,true,true);set(v,true,false)
+        } else set(v,op.endsWith('='),op.startsWith('>'))
+      }
+    }
+    const min=lo||{v:parse('0.0.0-0'),closed:true}
+    if(hi) {
+      // The next SemVer after an open bound is the next prerelease identifier,
+      // or the first prerelease of the following patch for a stable bound.
+      const first=min.closed?min.v:min.v.pre.length?
+        {base:min.v.base,pre:[...min.v.pre,'0']}:
+        {base:[min.v.base[0],min.v.base[1],min.v.base[2]+1n],pre:['0']}
+      const c=cmp(first,hi.v)
+      if(c>0||(c===0&&!hi.closed)) invalid()
+    }
+    const render=b=>b && (b.v.base.join('.')+(b.v.pre.length?'-'+b.v.pre.join('.'):''))
+    return {bounds:[render(lo),render(hi)],test(v) {
+      return (!lo || cmp(v,lo.v)>=(lo.closed?0:1)) && (!hi || cmp(v,hi.v)<=(hi.closed?0:-1))
+    }}
+  }
+  const match=(v,r)=>interval(r).test(parse(v))
+  const keys=['name','version','range','priority','deprecated','description','title','inputSchema','outputSchema']
+  function prepare(e,i) {
+    try {
+      if(!object(e)||Object.keys(e).some(k=>!keys.includes(k))||!['name','version','range'].every(k=>Object.hasOwn(e,k)))fail('fields')
+      const {name,version,range,priority=0,deprecated=false}=e
+      if(typeof name!=='string'||!/^[A-Za-z0-9._-]{1,128}$/.test(name))fail('name','name')
+      const ver=parse(version), span=interval(range)
+      if(!Number.isInteger(priority)||Math.abs(priority)>9999)fail('priority','priority')
+      if(typeof deprecated!=='boolean')fail('deprecated','deprecated')
+      for(const k of ['title','description'])if(k in e&&(typeof e[k]!=='string'||e[k].length>4096))fail('text',k)
+      for(const k of ['inputSchema','outputSchema'])if(k in e) {
+        const s=e[k]
+        if(!object(s)||s.type!=='object'||('properties'in s&&!object(s.properties))||
+          ('required'in s&&(!Array.isArray(s.required)||s.required.some(v=>typeof v!=='string')||new Set(s.required).size!==s.required.length)))fail('schema',k)
+      }
+      const tool={name,inputSchema:e.inputSchema||{type:'object',properties:{}}}
+      for(const k of ['title','description','outputSchema'])if(k in e)tool[k]=e[k]
+      return {row:i+1,name,version,range,priority,deprecated,ver,span,tool}
+    } catch(err) { err.row=i+1;throw err }
+  }
+  function check(args,dual) {
+    const allowed=dual?['entries','target','baseline','language']:['entries','target','language']
+    if(!object(args)||Object.keys(args).some(k=>!allowed.includes(k))||
+      ('language'in args&&!['en','zh-CN'].includes(args.language)))fail('args')
+    const rows=args.entries
+    if(!Array.isArray(rows)||rows.length>500) fail('entries')
+    bounded(rows)
+    if(bytes(JSON.stringify(rows))>262144)fail('limit')
+    return rows.map(prepare)
+  }
+  function select(rows,target,lang,field) {
+    const v=parse(target,field),groups=new Map(),tools=[],conflicts=[]
+    const decisions=rows.map(({name,row,version,range,priority,deprecated,span},i)=>{
+      const reason=deprecated?'deprecated':!span.test(v)?'outside':''
+      if(!reason) {
+        if(!groups.has(name)) groups.set(name,[])
+        groups.get(name).push(i)
+      }
+      return {row,name,version,range,priority,reason}
+    })
+    const rank=(i,j)=>rows[j].priority-rows[i].priority || cmp(rows[j].ver,rows[i].ver)
+    for(const name of [...groups.keys()].sort()) {
+      const group=groups.get(name).sort(rank),best=group[0]
+      const tied=group.filter(i=>!rank(i,best))
+      if(tied.length>1) conflicts.push({name,rows:tied.map(i=>i+1)})
+      else tools.push(rows[best].tool)
+      for(const i of group) {
+        const d=decisions[i]
+        d.reason=rank(i,best)?(d.priority<rows[best].priority?'priority':'older'):tied.length>1?'conflict':'selected'
+        if(tied.length===1) d.winner=best+1
+      }
+    }
+    for(const d of decisions) d.message=label(({priority:'priorityLow',deprecated:'deprecatedRow'})[d.reason]||d.reason,lang)
+    const ok=!conflicts.length
+    return {ok,target,decisions,conflicts,manifest:ok?{tools}:null}
+  }
+  function resolve(args) {
+    return select(check(args,false),args.target,args.language,'target')
+  }
+  function compare(args) {
+    const rows=check(args,true)
+    const before=select(rows,args.baseline,args.language,'baseline'),after=select(rows,args.target,args.language,'target')
+    if(!before.ok||!after.ok)return {ok:false,before,after,changes:null}
+    const winners=r=>new Map(r.decisions.filter(x=>x.reason==='selected').map(x=>[x.name,{version:x.version,row:x.row}]))
+    const left=winners(before),right=winners(after)
+    const changes=[...new Set(rows.map(x=>x.name))].sort().map(name=>{
+      const from=left.get(name)||null,to=right.get(name)||null
+      const kind=!from?to?'added':'absent':!to?'removed':from.row===to.row?'unchanged':'changed'
+      return {name,from,to,kind}
+    })
+    return {ok:true,before,after,changes}
+  }
+  return {read,order,match,interval,resolve,compare,explain,pattern,bytes,label}
+})()
+if(typeof module!=='undefined') module.exports=Registry
+;
+'use strict'
+;(()=>{
+const $=id=>document.getElementById(id)
+const E=(tag,cls='',text='')=>{const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text;return n}
+const replace=(el,...nodes)=>el.replaceChildren(...nodes)
+const icons={
+  code:'M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2.3Q12 12.5 12 14m0 3v.2',
+  add:'M12 4v16M4 12h16',swap:'M3 8h17l-4-4M21 16H4l4 4',
+  resolve:'M4 4h7l4 4-4 4H4zM15 8h5M4 17h5m4 0 3 3 5-6',
+  search:'M17 10A7 7 0 1 1 3 10a7 7 0 0 1 14 0m-2 5 6 6',
+  shield:'M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5',
+  map:'M3 5h4m3 0h11M3 12h4m3 0h6M3 19h4m6 0h8',
+  branch:'M6 7v10m0-5q12 0 12-5M9 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0m12 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0M9 19a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  list:'M4 5h1m4 0h11M4 12h1m4 0h11M4 19h1m4 0h11',
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  report:'M5 2h10l4 4v16H5zM9 10h6m-6 4h6m-6 4h4M14 2v5h5',
+  lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+  reset:'M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7',
+  upload:'M12 15V3m-5 5 5-5 5 5M4 15v5h16v-5',
+  edit:'M15 5l4 4M4 16 17 3l4 4L8 20l-5 1z',
+  check:'M4 12l5 5 11-11',done:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7 12l3 3 7-7',
+  alert:'M12 3 2 21h20zM12 9v5m0 3v.2',remove:'M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  box:'M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10M7 5l9 5',
+  minus:'M4 12h16',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2'
+}
+const ns='http://www.w3.org/2000/svg'
+function svg(tag,attrs) {
+  const el=document.createElementNS(ns,tag)
+  for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value)
+  return el
+}
+function icon(key) {
+  const node=svg('svg',{viewBox:'0 0 24 24',class:'ico','aria-hidden':'true'})
+  node.append(svg('path',{d:icons[key]}))
+  return node
+}
+let language='en'
+try{if(localStorage.getItem('lxvb.language')==='zh-CN')language='zh-CN'}catch{}
+const words={
+newRegistry:['New registry','新建登记表'],confirmNew:['Start empty? This replaces the current registrations.','要新建空白登记表并替换当前登记吗？'],chartArea:['Registration results','登记结果'],context:['MCP tool registry','MCP 工具版本登记'],title:['Tool versions','工具版本'],actions:['Find an action','查找操作'],help:['Guide','使用指南'],
+edit:['Edit JSON','编辑 JSON'],add:['Add version','添加版本'],demo:['Restore sample','恢复示例'],sample:['Sample registry','示例登记表'],custom:['Your registry','自定义登记表'],
+baseline:['Baseline','基准版本'],target:['Target release','目标版本'],swap:['Swap releases','交换版本'],resolve:['Resolve versions','解析版本'],
+rule:['Match the server release, exclude deprecated tools, then rank by priority and version.','先匹配服务版本并排除弃用项，再按优先级和工具版本排序。'],
+map:['Version ranges','版本范围'],diff:['Upgrade diff','升级对比'],filter:['Filter registrations','筛选登记行'],
+out:['Target manifest','目标清单'],json:['Show JSON','查看 JSON'],list:['Show selected versions','查看所选版本'],
+saveList:['Save tools/list','保存 tools/list'],saveReport:['Save decision report','保存选择报告'],fileHint:['JSON files go to your browser downloads.','JSON 文件保存至浏览器下载位置。'],
+privacy:['Offline · No tools run. Only your language choice is saved.','离线运行 · 不执行工具，仅保存语言偏好。'],
+editor:['Edit registry JSON','编辑登记表 JSON'],editorInfo:['Paste an array or open a local JSON file (256 KiB max). Apply replaces the current registry. Save your data before closing the page.','粘贴数组或打开本地 JSON 文件（最多 256 KiB）。应用后将替换当前登记表，关闭页面前请保存数据。'],
+import:['Open JSON','打开 JSON'],saveInput:['Save this draft','保存当前草稿'],raw:['Registration array','登记数组'],cancel:['Cancel','取消'],apply:['Apply registry','应用登记'],
+name:['Tool name','工具名'],version:['Tool version','工具版本'],range:['Server range','服务版本范围'],priority:['Priority','优先级'],description:['Description','说明'],schema:['Input schema (JSON)','输入模式（JSON）'],deprecated:['Deprecated','已弃用'],remove:['Delete row','删除此行'],
+close:['Close','关闭'],findHint:['Enter focuses the first match. Esc returns to your previous control.','按 Enter 聚焦首项，Esc 回到原控件。'],
+picked:['tools selected','个工具入选'],one:['tool selected','个工具入选'],rows:['registrations','条登记'],excluded:['excluded','条淘汰'],
+editRow:['Edit row','编辑行'],changed:['Changed','已改选'],added:['Added','新增'],removed:['Removed','移除'],unchanged:['Unchanged','不变'],absent:['Not selected','均未选'],all:['All rows','全部登记'],winners:['Selected','已选中'],losers:['Excluded','已淘汰'],conflicts:['Conflicts','冲突'],conflict:['Conflict','冲突'],change:['Decision','选择结果'],outcome:['Outcome','结果'],
+optional:['Optional','选填'],before:['Before','升级前'],after:['After','升级后'],row:['Row','行号'],busy:['Resolving…','解析中…'],dirty:['Resolve to refresh','请重新解析'],error:['Check your input','请检查输入'],tie:['Resolve ties first','请先解决并列冲突'],
+empty:['No registrations. Add a version or open a JSON array.','没有登记，请添加版本或打开 JSON 数组。'],noRows:['No matching rows. Change the filter.','无匹配行，请更换筛选条件。'],none:['No tools selected. Check the target release and ranges.','没有工具入选，请核对目标版本和范围。'],
+draft:['Results are paused until you resolve the current inputs.','请解析当前输入以更新结果。'],needBase:['Enter a baseline to compare two releases.','请填写基准版本以对比两个版本。'],
+match:['Selected range','入选范围'],ticks:['Sampled releases · equally spaced','版本采样 · 等距排列'],tool:['Tool','工具'],chart:['Release samples','版本采样'],why:['Selected row','入选行'],saveOk:['Download requested','已请求下载'],invalidFile:['Choose a readable UTF-8 JSON file up to 256 KiB.','请选择不超过 256 KiB 的可读 UTF-8 JSON 文件。'],
+confirmDraft:['Replace the edited draft?','替换已编辑的草稿？'],confirmSample:['Replace this registry and both releases with the sample?','用示例替换此登记表及两个版本？'],confirmRemove:['Delete this registration?','删除这条登记？'],discard:['Discard unsaved edits?','放弃未保存的编辑？'],missing:['No matching action','未找到操作'],
+how:['1. Bring your definitions','1. 导入定义'],howBody:['Choose New registry to start empty and Add version to enter a row, or use Edit JSON to open an array. Each row needs name, version and range. Optional fields are priority (−9999 to 9999, default 0), deprecated (default false), title, description, inputSchema and outputSchema. Omitted input schemas describe an object with no declared fields. Up to 500 rows.','用“新建登记表”从空白开始，“添加版本”逐行登记，或在“编辑 JSON”中导入数组。每行必填 name、version 和 range。可选 priority（−9999 到 9999，默认 0）、deprecated（默认 false）、title、description、inputSchema 和 outputSchema。省略输入模式时使用未声明字段的对象。最多 500 行。'],
+ranges:['2. Match a server release','2. 匹配服务版本'],rangesBody:['Use full SemVer such as 2.1.0 or 2.1.0-rc.1. Ranges accept *, exact versions, or up to 8 space-separated tests like >=1.0.0 <3.0.0. Use = > >= < <= directly before the version. A single ~ stops at the next minor, ^ at the next change to the first nonzero component (patch for 0.0.0). Prereleases compare directly. Build labels never break ties. No x, || or hyphen ranges. Dots sample ordered releases, not elapsed time.','请用完整版本，如 2.1.0 或 2.1.0-rc.1。范围支持 *、精确版本，或由空格分隔的最多 8 个条件，如 >=1.0.0 <3.0.0。运算符 = > >= < <= 紧接版本号。单独使用 ~ 时上界为下一次版本，^ 为首个非零位递增后的版本（0.0.0 递增补丁位），均不含上界。预发布版直接参与排序，构建标签不用于打破并列。不支持 x、|| 和连字符范围。图中圆点按版本顺序采样，不代表时间间隔。'],
+decide:['3. Review and export','3. 核对并导出'],decideBody:['Resolve chooses the highest priority, then highest tool version per exact name. Edit tied rows to unlock export. Clear Baseline for a target-only check. Save tools/list for static definitions, the report for row decisions, or the JSON draft to reopen later. No schema references are fetched. Review untrusted content before using it elsewhere.','解析时按工具名精确分组，先选高优先级，再选高工具版本。编辑并列行后即可导出。留空基准版本可单独解析目标。tools/list 保存静态定义，选择报告记录每行原因，JSON 草稿可重新导入。不读取模式中的外部引用。在其他地方使用前，请自行检查不可信内容。']
+}
+const t=k=>words[k][language==='en'?0:1]
+const sample=()=>[
+  {name:'find_notes',version:'1.4.0',range:'>=1.0.0 <2.0.0',description:'Search by title.'},
+  {name:'find_notes',version:'2.1.0',range:'^2.0.0',priority:10,description:'Search titles and text.',inputSchema:{type:'object',properties:{query:{type:'string'}},required:['query']}},
+  {name:'read_note',version:'1.2.0',range:'>=1.0.0 <3.0.0',description:'Read a single note.'},
+  {name:'read_note',version:'2.0.0',range:'>=2.0.0 <4.0.0',priority:5,description:'Read a note and its labels.'},
+  {name:'list_spaces',version:'1.0.0',range:'*',description:'List available spaces.'},
+  {name:'export_pdf',version:'1.0.0',range:'>=2.4.0',description:'Describe a PDF export.'},
+  {name:'sync_notes',version:'1.3.0',range:'^1.0.0',description:'List pending updates.'},
+  {name:'tag_note',version:'1.1.0',range:'*',deprecated:true,description:'Replace a label.'},
+  {name:'tag_note',version:'1.5.0',range:'>=1.6.0 <4.0.0',description:'Set multiple labels.'}
+]
+let entries=sample(),demo=true,mode='map',view='listView',filter='all',current=null,report=null,problem=null,dirty=false,busy=false
+let rowIndex=-1,original='',previous,toastTimer,reading=false
+const stringify=x=>JSON.stringify(x,null,2)
+const versions=()=>({target:$('target').value.trim(),baseline:$('baseline').value.trim()})
+function translate() {
+  document.documentElement.lang=language
+  document.title='LXVersionBorage · '+t('context')
+  for(const node of document.querySelectorAll('[data-t]'))node.textContent=t(node.dataset.t)
+  for(const node of document.querySelectorAll('[data-a]')){
+    node.title=t(node.dataset.a)
+    node.setAttribute('aria-label',node.title)
+  }
+  for(const node of document.querySelectorAll('[data-i]')){
+    node.querySelector('.ico')?.remove()
+    node.prepend(icon(node.dataset.i))
+  }
+  for(const button of document.querySelectorAll('.switchLang')){
+    button.textContent=language==='en'?'简体中文':'English'
+    button.lang=language==='en'?'zh-CN':'en'
+  }
+  if($('rowEditor').open)$('rowTitle').textContent=rowIndex<0?t('add'):t('editRow')+' '+(rowIndex+1)
+  $('baseline').placeholder=t('optional')
+  for(const id of ['en','zh'])$(id).setAttribute('aria-pressed',String((id==='en')===(language==='en')))
+  const help=$('instructions')
+  replace(help)
+  for(const key of ['how','ranges','decide']){
+    help.append(E('h3','',t(key)),E('p','',t(key+'Body')))
+  }
+  if(!dirty&&!busy)compute()
+  else paint()
+}
+function compute() {
+  const {baseline,target}=versions()
+  current=null;report=null;problem=null;dirty=false;busy=false
+  try{
+    const args={entries,target,language}
+    report=baseline?Registry.compare({...args,baseline}):Registry.resolve(args)
+    current=report.after||report
+    if(!baseline||!report.ok)mode='map'
+  }catch(err){problem=err;mode='map'}
+  paint()
+}
+let sequence=0
+function run() {
+  const seq=++sequence
+  busy=true;dirty=false;problem=null;current=null;report=null;paint()
+  setTimeout(()=>{if(seq===sequence)compute()},90)
+}
+function invalidate() {
+  sequence++;busy=false;current=null;report=null;problem=null;dirty=true;paint()
+}
+function diagram() {
+  const el=$('diagram');replace(el)
+  if(!current)return
+  if(!report.ok)return
+  const right=current.decisions
+  const rows=report.changes?.filter(d=>d.from||d.to).slice(0,8)||
+    right.filter(d=>d.reason==='selected').slice(0,8).map(d=>({kind:'unchanged'}))
+  if(!rows.length)return
+  const graph=svg('svg',{viewBox:'0 0 400 112',preserveAspectRatio:'xMidYMid meet'})
+  for(let x=10;x<400;x+=16)for(let y=8;y<112;y+=16)graph.append(svg('circle',{cx:x,cy:y,r:1,fill:'#b5cfff',opacity:'.18'}))
+  rows.forEach((d,i)=>{
+    const y=rows.length===1?56:12+88*i/(rows.length-1)
+    const kind=d.kind
+    const a=kind==='added'?166:18,b=kind==='removed'?244:382
+    const bend=kind==='unchanged'?0:(i%2===0?1:-1)*Math.min(24,110/rows.length)
+    const stroke={unchanged:'#9cbaff',changed:'#75d7ff',added:'#62efce',removed:'#c0a3ff'}[kind]
+    const start=y+(kind==='added'?bend:0),end=y+(kind==='removed'?bend:0)
+    const path=kind==='changed'?'M18 '+y+' H108 C152 '+y+' 150 '+(y+bend)+' 198 '+(y+bend)+' H220 C264 '+(y+bend)+' 255 '+y+' 302 '+y+' H382':
+      'M'+a+' '+start+' C204 '+start+' 200 '+end+' '+b+' '+end
+    graph.append(svg('path',{d:path,stroke,fill:'none','stroke-width':2,'stroke-dasharray':kind==='removed'?'5 4':'none'}))
+    const nodes=[[a,start],[b,end]]
+    if(kind==='changed')nodes.push([207,y+bend])
+    for(const [cx,cy] of nodes)graph.append(svg('circle',{cx,cy,r:4,fill:'#142754',stroke,'stroke-width':2.4}))
+  })
+  el.append(graph)
+}
+function samples() {
+  const {baseline,target}=versions()
+  const endpoints=entries.flatMap(e=>Registry.interval(e.range).bounds).filter(x=>x&&x.length<=128)
+  const axis=[]
+  for(const value of [baseline,target,...endpoints]) {
+    if(value&&axis.length<6&&!axis.some(v=>Registry.order(v,value)===0))axis.push(value)
+  }
+  axis.sort(Registry.order)
+  return axis.map((v,i)=>({v,x:(axis.length===1?50:5+90*i/(axis.length-1)),type:!Registry.order(v,target)?'goal':baseline&&!Registry.order(v,baseline)?'base':''}))
+}
+function ruler(axis,d) {
+  const el=E('div',d?'track':'track scale')
+  const put=(tag,key,pos)=>{const mark=E(tag,key);mark.style.left=pos+'%';el.append(mark);return mark}
+  if(!d){
+    el.setAttribute('aria-label',t('chart'))
+    for(const {v,x,type} of axis) {
+      const n=put('span',type,x),label=v.replace(/\.0$/,'')
+      n.textContent=label.length<=4?label:label.slice(0,3)+'…'
+      n.title=v
+    }
+  } else {
+    el.setAttribute('aria-hidden','true')
+    const matches=axis.filter(p=>Registry.match(p.v,d.range))
+    for(const p of axis)put('b',p.type,p.x)
+    if(matches.length) {
+      const line=put('i',d.reason==='selected'?'hit':d.reason==='deprecated'?'retired':'',matches[0].x)
+      line.style.width=(matches.at(-1).x-matches[0].x)+'%'
+    }
+    for(const {v,x,type} of matches) {
+      const dot=put('u',type==='goal'?'active':type==='base'?'passed':'',x)
+      dot.title=v+' · '+d.range
+    }
+    el.title=d.range
+  }
+  return el
+}
+function flag(key,txt) {
+  const el=E('span','flag '+key,txt)
+  const pic=({selected:'check',conflict:'alert',deprecated:'clock',outside:'minus',priority:'minus',older:'clock',changed:'swap',added:'add',removed:'minus',unchanged:'check'})[key]
+  if(pic)el.prepend(icon(pic))
+  return el
+}
+function drawGrid(){
+  const grid=$('grid'),legend=$('legend'),dual=mode==='diff'&&!!report?.changes
+  const pos=grid.scrollTop
+  replace(grid);replace(legend)
+  for(const id of ['map','diff'])$(id).setAttribute('aria-pressed',String(id===(dual?'diff':'map')))
+  $('diff').disabled=!report?.changes
+  $('diff').title=report?.changes?t('diff'):!versions().baseline?t('needBase'):report?t('tie'):t('dirty')
+  $('diffCount').textContent=report?.changes?.filter(x=>['added','removed','changed'].includes(x.kind)).length??''
+  $('diffCount').hidden=!report?.changes
+  const filters=dual?['all','changed','added','removed','unchanged','absent']:['all','winners','losers','conflicts']
+  if(!filters.includes(filter))filter='all'
+  replace($('filter'),...filters.map(k=>new Option(t(k),k)))
+  $('filter').value=filter
+  $('filter').disabled=!current
+  const conflictSet=new Set((report?.before?.conflicts||[]).flatMap(g=>g.rows))
+  const data=dual?report.changes.filter(x=>filter==='all'||x.kind===filter):
+    current?.decisions.filter(d=>filter==='all'||(filter==='winners'&&d.reason==='selected')||(filter==='losers'&&d.reason!=='selected')||(filter==='conflicts'&&(d.reason==='conflict'||conflictSet.has(d.row))))||[]
+  legend.hidden=!data.length
+  if(!data.length) {
+    const el=E('p','empty',t(!current?busy?'busy':'draft':entries.length?'noRows':'empty'))
+    el.id='empty';grid.append(el);return
+  }
+  const table=E('table'),head=table.createTHead().insertRow(),body=table.createTBody()
+  const axis=dual?[]:samples()
+  const headings=dual?['tool','before','after','change']:['tool','version','range','priority','chart','outcome','editRow']
+  const widths=dual?['28%','25%','25%','22%']:['18%','12%','16%','9%','', '144px','47px']
+  headings.forEach((key,i)=>{
+    const th=E('th',key==='priority'?'num':'')
+    th.scope='col';th.style.width=widths[i]
+    if(key==='chart')th.append(ruler(axis))
+    else if(key!=='editRow')th.textContent=t(key)
+    else th.setAttribute('aria-label',t(key))
+    head.append(th)
+  })
+  function cell(tr,node,cls=''){const td=tr.insertCell();td.className=cls;td.append(node);return td}
+  for(const d of data) {
+    const tr=body.insertRow()
+    const name=cell(tr,E('code','toolName',d.name))
+    if(dual){
+      for(const w of [d.from,d.to]){
+        const td=cell(tr,E('code','',w?w.version:'—'))
+        if(w)td.append(E('span','muted','  ·  #'+w.row))
+      }
+      cell(tr,flag(d.kind,t(d.kind)))
+    }else{
+      name.prepend(E('span','index',String(d.row).padStart(2,'0')))
+      cell(tr,E('code','',d.version))
+      cell(tr,E('code','range',d.range))
+      cell(tr,String(d.priority),'num')
+      cell(tr,ruler(axis,d))
+      const conflict=conflictSet.has(d.row)&&d.reason!=='conflict'
+      const badge=flag(d.reason,d.reason==='conflict'?t('conflict'):d.message)
+      if(d.winner)badge.title=t('why')+' #'+d.winner
+      const status=cell(tr,badge)
+      if(conflict)status.append(flag('conflict',t('baseline')))
+      const edit=E('button','editRow')
+      edit.append(icon('edit'));edit.title=t('editRow')+' '+d.row
+      edit.setAttribute('aria-label',edit.title+' · '+d.name)
+      edit.onclick=()=>openRow(d.row-1)
+      cell(tr,edit)
+    }
+  }
+  grid.append(table);grid.scrollTop=pos
+  if(dual)legend.textContent=t('baseline')+'  '+versions().baseline+'   →   '+t('target')+'  '+current.target
+  else{
+    for(const [k,c] of [['baseline','prev'],['target','curr'],['match','']]){
+      if(k==='baseline'&&!versions().baseline)continue
+      const label=E('span','',t(k))
+      label.prepend(E('b',c));legend.append(label)
+    }
+    legend.append(E('span','push',t('ticks')))
+  }
+}
+function output(){
+  const el=$('result'),pos=el.scrollTop
+  replace(el)
+  for(const id of ['listView','jsonView'])$(id).setAttribute('aria-pressed',String(view===id))
+  const valid=!!report?.ok
+  $('saveList').disabled=!valid;$('saveReport').disabled=!report
+  if(!valid) {
+    el.append(E('p','empty',t(current?'tie':busy?'busy':'draft')))
+    return
+  }
+  const caption=E('div','line caption')
+  caption.append(E('code','','tools/list'),E('span','',t('target')+'  '+current.target))
+  el.append(caption)
+  const tools=current.manifest.tools
+  if(view==='jsonView')el.append(E('pre','',stringify(current.manifest)))
+  else if(!tools.length)el.append(E('div','empty',t('none')))
+  else for(const tool of tools){
+    const d=current.decisions.find(x=>x.name===tool.name&&x.reason==='selected')
+    const item=E('div','item')
+    item.append(icon('box'),E('code','toolName',tool.name),E('code','push',d.version))
+    el.append(item)
+  }
+  el.scrollTop=pos
+}
+function paint() {
+  $('origin').textContent=t(demo?'sample':'custom')
+  $('origin').classList.toggle('custom',!demo)
+  const selected=current?.decisions.filter(x=>x.reason==='selected').length||0
+  const text=busy?t('busy'):dirty?t('dirty'):problem?t('error'):!report.ok?t('tie'):
+    selected+' '+t(selected===1?'one':'picked')
+  const headline=E('strong','',text)
+  headline.prepend(icon(report?.ok?'done':busy?'clock':'alert'))
+  replace($('summary'),headline,E('span','',entries.length+' '+t('rows')+(report?.ok?' · '+(entries.length-selected)+' '+t('excluded'):'')))
+  const alerts=[]
+  if(problem)alerts.push(Registry.explain(problem,language))
+  for(const [key,side] of [['baseline',report?.before],['target',current]]){
+    if(side&&!side.ok)for(const group of side.conflicts)alerts.push(t(key)+' · '+group.name+'  #'+group.rows.join(', #'))
+  }
+  if(current&&!report.ok)alerts.push(Registry.label('conflict',language))
+  $('warning').hidden=!alerts.length
+  $('warning').textContent=alerts.join('  /  ')
+  $('resolve').setAttribute('aria-busy',String(busy))
+  diagram();drawGrid();output()
+}
+function save(data,name){
+  const a=E('a'),url=URL.createObjectURL(new Blob([data],{type:'application/json'}))
+  a.href=url;a.download='LXVersionBorage-'+name+'.json';document.body.append(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),3000)
+  clearTimeout(toastTimer)
+  $('toast').textContent=t('saveOk');$('toast').hidden=false
+  toastTimer=setTimeout(()=>$('toast').hidden=true,1700)
+}
+function enterRows(next){
+  Registry.resolve({entries:next,target:'0.0.0'})
+  entries=next;demo=false;filter='all';mode='map'
+  $('grid').scrollTop=0;run()
+}
+function show(dialog) {
+  $('toast').hidden=true;dialog.showModal()
+}
+function openRow(i) {
+  rowIndex=i
+  const e=entries[i]||{version:'1.0.0',range:'*'}
+  $('rowTitle').textContent=i<0?t('add'):t('editRow')+' '+(i+1)
+  $('toolName').value=e.name||''
+  $('version').value=e.version
+  $('range').value=e.range.replace(/[\r\n]+/g,' ')
+  $('priority').value=e.priority??0
+  $('description').value=e.description??''
+  $('schema').value=stringify(e.inputSchema||{type:'object',properties:{}})
+  $('deprecated').checked=e.deprecated||false
+  $('rowError').textContent='';$('remove').hidden=i<0
+  original=rowDraft()
+  show($('rowEditor'))
+}
+function rowDraft(){
+  return JSON.stringify(['toolName','version','range','priority','description','schema'].map(k=>$(k).value).concat($('deprecated').checked))
+}
+$('rowForm').onsubmit=event=>{
+  event.preventDefault()
+  try{
+    const saved=entries[rowIndex]||{}
+    const entry={...saved,name:$('toolName').value,version:$('version').value}
+    // Browser controls normalize line endings. Keep untouched JSON values verbatim.
+    const [initial,now]=[JSON.parse(original),JSON.parse(rowDraft())]
+    if(rowIndex<0||initial[2]!==now[2])entry.range=now[2]
+    if(initial[3]!==now[3])entry.priority=Number(now[3])
+    if(initial[4]!==now[4])entry.description=now[4]
+    if(initial[5]!==now[5])entry.inputSchema=Registry.read(now[5])
+    if(initial[6]!==now[6])entry.deprecated=now[6]
+    const next=entries.slice()
+    next[rowIndex<0?next.length:rowIndex]=entry
+    enterRows(next)
+    $('rowEditor').close()
+  }catch(err){$('rowError').textContent=Registry.explain(err,language)}
+}
+$('remove').onclick=()=>{
+  if(!confirm(t('confirmRemove')))return
+  enterRows(entries.filter((_,i)=>i!==rowIndex));$('rowEditor').close()
+}
+$('add').onclick=()=>openRow(-1)
+$('edit').onclick=()=>{
+  $('raw').value=stringify(entries)
+  if(Registry.bytes($('raw').value)>262144)$('raw').value=JSON.stringify(entries)
+  original=$('raw').value
+  $('editError').textContent='';show($('editor'))
+}
+$('import').onclick=()=>$('file').click()
+$('file').onchange=async()=>{
+  const file=$('file').files[0];$('file').value=''
+  if(!file||reading)return
+  if($('raw').value!==original&&!confirm(t('confirmDraft')))return
+  reading=true;$('raw').readOnly=true;$('apply').disabled=true;$('import').disabled=true
+  $('editError').textContent=t('busy')
+  try{
+    if(file.size>262144)throw Error()
+    const draft=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+    $('raw').value=draft;$('editError').textContent=''
+  }catch{$('editError').textContent=t('invalidFile')}
+  finally{reading=false;$('raw').readOnly=false;$('apply').disabled=false;$('import').disabled=false}
+}
+$('saveInput').onclick=()=>save($('raw').value,'registry')
+$('apply').onclick=()=>{
+  try{
+    enterRows(Registry.read($('raw').value))
+    $('editor').close()
+  }catch(err){$('editError').textContent=Registry.explain(err,language)}
+}
+function allowClose(d){
+  if(reading)return false
+  const changed=d===$('editor')?original!==$('raw').value:d===$('rowEditor')?original!==rowDraft():false
+  return !changed||confirm(t('discard'))
+}
+for(const button of document.querySelectorAll('[data-close]')){
+  const d=button.closest('dialog')
+  button.onclick=()=>{if(allowClose(d))d.close()}
+  d.oncancel=e=>{if(!allowClose(d))e.preventDefault()}
+}
+$('saveList').onclick=()=>save(stringify(current.manifest),'tools-list')
+$('saveReport').onclick=()=>save(stringify(report),'decisions')
+$('newRegistry').onclick=()=>{
+  if(entries.length&&!confirm(t('confirmNew')))return
+  enterRows([]);view='listView';$('add').focus()
+}
+$('demo').onclick=()=>{
+  if(!demo&&!confirm(t('confirmSample')))return
+  entries=sample();demo=true;filter='all';mode='map';view='listView'
+  $('target').value='2.4.0';$('baseline').value='1.6.0';run()
+}
+$('help').onclick=()=>show($('guide'))
+$('versions').onsubmit=e=>{e.preventDefault();run()}
+$('baseline').oninput=$('target').oninput=invalidate
+$('swap').onclick=()=>{
+  const {target,baseline}=versions()
+  $('target').value=baseline;$('baseline').value=target;run()
+}
+for(const id of ['map','diff'])$(id).onclick=()=>{mode=id;filter='all';$('grid').scrollTop=0;drawGrid()}
+for(const id of ['listView','jsonView'])$(id).onclick=()=>{view=id;output()}
+$('filter').onchange=e=>{filter=e.target.value;$('grid').scrollTop=0;drawGrid()}
+for(const [id,lang] of [['en','en'],['zh','zh-CN']])$(id).onclick=()=>{
+  language=lang
+  try{localStorage.setItem('lxvb.language',lang)}catch{}
+  $('toast').hidden=true;translate()
+}
+for(const b of document.querySelectorAll('.switchLang'))b.onclick=()=>{
+  if(reading)return
+  $('editError').textContent='';$('rowError').textContent=''
+  $(language==='en'?'zh':'en').click()
+}
+function choices() {
+  const q=$('query').value.trim().toLowerCase()
+  const root=$('choices')
+  replace(root)
+  for(const id of ['target','baseline','resolve','swap','edit','newRegistry','add','map','diff','filter','listView','jsonView','saveList','saveReport','help','demo','en','zh']){
+    const control=$(id),name=control.title||control.textContent.trim()
+    const label=id==='target'||id==='baseline'?t(id):id==='diff'?t('diff'):name
+    if(control.disabled||!(label+' '+id).toLowerCase().includes(q))continue
+    const button=E('button','',label)
+    button.onclick=()=>{$('finder').close();control.focus()}
+    root.append(button)
+  }
+  if(!root.children.length)root.append(E('p','',t('missing')))
+}
+$('search').onclick=()=>{
+  previous=document.activeElement
+  $('query').value='';choices();show($('finder'));$('query').focus()
+}
+$('finder').oncancel=()=>{requestAnimationFrame(()=>previous?.focus())}
+$('query').oninput=choices
+$('query').onkeydown=e=>{
+  if(e.key==='Enter'||e.key==='ArrowDown'){
+    e.preventDefault()
+    const b=$('choices').querySelector('button')
+    if(e.key==='Enter')b?.click()
+    else b?.focus()
+  }
+}
+document.addEventListener('keydown',e=>{
+  if(e.altKey&&(e.code==='Slash'||e.key==='/')&&!document.querySelector('dialog[open]')){
+    e.preventDefault();$('search').click()
+  }
+})
+translate()
+})()</script>
+</body></html>

@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="en">
+<!--
+MIT License
+
+Copyright (c) 2026 xytlx
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ooKOXceqz4V+av30R32pMUdFbzORKd7d9Q0IkBGk8KM='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>LXBudgetTansy</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#14243f;--muted:#506482;--blue:#1b51ce;--pale:#edf3ff;--edge:#d7e1ee;--line:#e5ebf4;--green:#006952;--purple:#6040a8;--paper:#fff;--radius:16px;font:15px/1.45 "Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;color:var(--ink);background:#f3f7fd;font-variant-numeric:tabular-nums;caret-color:var(--blue);scrollbar-color:#b6c7e0 transparent}
+body,h1,h2,h3,p{margin:0}
+::selection{background:#cce0ff;color:#101d37}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit;border:1px solid var(--edge);border-radius:9px;background:white}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 15px;min-height:40px;font-size:14px;font-weight:600;cursor:pointer;line-height:1.25;transition:background .15s,border-color .15s}
+button:hover{background:#f3f7ff;border-color:#abc0e5}
+button:disabled{cursor:default;opacity:.58}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #427afa;outline-offset:2px}
+button.primary{background:var(--blue);border-color:var(--blue);color:white}
+button.primary:hover:not(:disabled){background:#113ca9}
+button.quiet{background:transparent;border-color:transparent;color:var(--muted);padding:0 9px}
+button.quiet:hover{color:var(--blue);background:var(--pale)}
+i{display:inline-flex;align-items:center;justify-content:center;flex:none}
+i svg{width:18px;height:18px;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1296px,92%);margin-inline:auto;container:workspace / inline-size}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+.bar,.brand,.offline,.intro,.actions,.sectionHead,.summary,.modalHead,.modalFoot,.graphic,.readout,nav,.switch,.meta,.tag,.stat,.legendLine,.rowName{display:flex;align-items:center}
+.bar{min-height:74px;gap:14px;flex-wrap:wrap;padding:12px 0}
+.brand{gap:10px;font-weight:700;font-size:20px;letter-spacing:-.65px}
+.brand svg{display:block;width:36px;height:36px}
+.offline{color:var(--green);font-weight:600;font-size:13px;gap:7px;margin-left:4px;border-left:1px solid var(--edge);padding-left:17px}
+.offline i{background:#039572;border-radius:50%;width:7px;height:7px}
+.grow{flex:1}
+kbd{border:1px solid var(--edge);border-radius:5px;font:500 12px "Segoe UI",sans-serif;padding:2px 6px;background:#f6f9fd}
+.switch{background:#ecf1fa;border-radius:9px;padding:3px}
+.switch button,nav button{border:0;background:transparent;color:var(--muted);font-size:13px;min-height:32px;padding:0 11px;border-radius:7px}
+.switch button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 1px 3px #16306021}
+.intro,.modalHead,.summary{justify-content:space-between}
+.intro{gap:14px;flex-wrap:wrap;padding:32px 0 26px}
+h1{font-size:32px;font-weight:700;letter-spacing:-.9px;line-height:1.22}
+.intro p{margin-top:7px;color:var(--muted)}
+.actions,.modalFoot{gap:11px;flex-wrap:wrap}
+.intro button{min-height:43px}
+h2{font-size:19px;letter-spacing:-.35px;font-weight:650}
+h3{font-size:16px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,32%);gap:22px;align-items:start;padding-bottom:36px}
+.sheet{background:#fff;border:1px solid var(--edge);border-radius:var(--radius);min-width:0}
+.sectionHead{min-height:73px;padding:14px 24px;gap:10px;flex-wrap:wrap}
+#origin{font-size:12px;color:var(--purple);background:#f0ebff;border-radius:6px;font-weight:650;padding:4px 9px}
+#origin.mine{color:var(--green);background:#e2f8f0}
+nav{gap:3px;flex-wrap:wrap}
+nav button{font-size:14px;min-height:35px;gap:7px}
+nav button:hover{background:#f5f8fc}
+nav b{font-size:12px;font-weight:600}
+nav button[aria-pressed=true],.modes button[aria-pressed=true]{color:#163fb5;background:#e9f0ff}
+.cols{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(85px,max-content) 122px 45px;gap:13px;padding-inline:24px 19px}
+.headings{font-size:12px;letter-spacing:.035em;background:#f6f9fe;color:var(--muted);font-weight:650;border-block:1px solid var(--line);min-height:40px}
+.cols>:nth-child(2){text-align:right;justify-self:end;min-width:max-content}
+.cols>:nth-child(3),.cols>:last-child{justify-self:center}
+#rows{max-height:max(560px,calc(100vh - 365px));overflow:auto;border-radius:0 0 16px 16px}
+.row{min-height:78px;position:relative}
+.row+.row{border-top:1px solid var(--line)}
+.row:hover{background:#f8faff}
+.rowName{background:transparent!important;border:none;gap:14px;text-align:left;width:100%;padding:12px 0;min-width:0;justify-content:start}
+.key{width:38px;height:38px;border-radius:11px;flex:none;background:var(--pale);display:grid;place-items:center;color:#2352bc;font-weight:650;font-size:14px}
+.key.system{background:#efeaff;color:var(--purple)}
+.key i svg{height:21px;width:21px}
+.rowName>span:last-child{min-width:0}
+.subject{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.45}
+.rowName:hover .subject{color:var(--blue)}
+.meta{font-size:12.5px;font-weight:450;color:var(--muted);gap:12px;flex-wrap:wrap;line-height:1.4;margin-top:5px}
+.tag{max-width:100%;gap:4px}
+.tag span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag svg,.meta svg{width:14px;height:14px}
+.rowCost{width:max-content;white-space:nowrap;font-weight:600;font-size:15px}
+.stat{gap:6px;font-size:13px;font-weight:600;color:var(--green)}
+.stat svg{width:16px;height:16px;stroke-width:2}
+.out .stat{color:var(--muted)}
+.out .key:not(.system){background:#eef2f8;color:#516886}
+.reason{color:#58379a}
+.pin{min-width:36px;min-height:36px;padding:0;border-color:transparent;background:transparent;color:#5a7191}
+.pin[aria-pressed=true]{background:#e7efff;color:var(--blue)}
+.pin[aria-pressed=true] svg{fill:currentColor;stroke-width:1.55}
+#empty{padding:36px;text-align:center;color:var(--muted)}
+.ledger{padding:0 24px 24px}
+.ledger .sectionHead{padding-inline:0;gap:11px}
+.ledger .sectionHead i{color:var(--blue)}
+.ledger .sectionHead svg{width:21px;height:21px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:13px;font-weight:600;color:var(--muted);display:block}
+input,textarea{display:block;width:100%;padding:11px 12px;margin-top:7px}
+input:focus,textarea:focus{border-color:var(--blue)}
+.fields input{font-size:17px;font-weight:600;color:var(--ink);height:45px;background:#fbfcff}
+.fields input:invalid{border-color:var(--purple)}
+.meter{margin-top:21px;background:#102851;border-radius:13px;padding:21px 23px 23px;color:#fff}
+.readout{gap:10px;line-height:1.15;flex-wrap:wrap}
+.readout strong{font-size:38px;font-weight:650;letter-spacing:-1px;overflow-wrap:anywhere}
+.readout span{color:#d2e4ff;font-weight:500}
+.graphic{gap:26px;margin-top:21px;align-items:stretch}
+#bar{width:68px;flex:none;position:relative;display:flex;flex-direction:column-reverse;min-height:202px;background:#243f6a;border-radius:6px;overflow:hidden}
+#bar:after{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:repeating-linear-gradient(to top,#10285180 0 1px,transparent 1px 5%)}
+#bar>div{background:var(--plot);box-shadow:inset 0 1px #102851}
+#bar .spare,.swatch.spare{background:repeating-linear-gradient(135deg,#405b84 0 2px,#263e65 2px 6px)}
+#legend{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.legendLine{gap:9px;flex-wrap:wrap;font-size:14px;color:#e3edff}
+.legendLine b{margin-left:auto;color:#fff;font-size:16px;font-weight:600}
+.swatch{width:10px;height:10px;background:var(--plot);border-radius:2px}
+.swatch.spare{outline:1px solid #c3d5ef}
+#basis{min-height:44px;padding:0;margin:4px auto 8px;font-weight:500;font-size:13px;display:flex}
+#basis svg{width:16px;height:16px}
+#notice,#issue,#warnings:not(:empty){background:#f1edff;color:#4e2c95;border-radius:8px;padding:11px 13px;font-size:14px;margin:4px 0 14px}
+.result{border-top:1px solid var(--line);padding-top:19px}
+.summary{gap:6px;flex-wrap:wrap}
+#ready{font-size:15px;font-weight:650}
+#counts,#outCount{font-size:12.5px;color:var(--muted)}
+#review{margin-top:16px;width:100%;min-height:46px;font-size:15px;gap:12px}
+dialog{border:0;border-radius:17px;width:min(740px,94%);max-width:none;max-height:92%;overflow:auto;padding:24px 28px;color:var(--ink);box-shadow:0 22px 70px #00000038}
+dialog::backdrop{background:#0a1e4270}
+.modalHead{gap:8px;margin-bottom:12px}
+.modalHead h2{font-size:22px}
+.modalHead .close{min-width:38px}
+dialog p{overflow-wrap:anywhere;color:var(--muted);line-height:1.6;margin:10px 0 16px}
+dialog .actions{margin:14px 0}
+.modalFoot{margin-top:18px;justify-content:end}
+textarea,pre{background:#f5f8fd;font:14px/1.6 Consolas,"Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+textarea{min-height:148px;height:40vh;resize:vertical}
+#draft{margin-bottom:12px}
+#payload{background:#102343;color:#e2f5ff;padding:16px 20px;caret-color:white;height:45vh}
+#payload::selection{color:#152956;background:#99d9ff}
+pre{padding:16px;overflow:auto;border-radius:8px}
+#feedback{color:var(--green);margin-right:auto}
+#outCount{margin-left:auto}
+#info{width:min(650px,94%)}
+#search{width:min(520px,94%)}
+#results{margin-top:12px}
+#results button{display:flex;width:100%;justify-content:start;border:0;padding:0 12px}
+#results button.active{background:var(--pale);color:var(--blue)}
+#search p{font-size:13px;margin:10px 0 0}
+@container workspace (max-width:1058px){
+  .desk{gap:15px;grid-template-columns:minmax(0,1fr) 340px}
+  .cols{padding-inline:15px;grid-template-columns:minmax(0,1fr) minmax(67px,max-content) 87px 40px;gap:9px}
+  .sectionHead{padding-inline:15px}
+  nav button{padding-inline:7px}
+  .ledger{padding-inline:18px}
+  .graphic{gap:18px}
+  .intro{padding-block:23px}
+  .meta{gap:5px 9px}
+}
+@container workspace (max-width:911px){
+  .desk{grid-template-columns:minmax(0,1fr)}
+  .bar{gap:8px}
+  .ledger{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 24px}
+  .meter{grid-column:2;grid-row:1/6}
+  .ledger .sectionHead{min-height:50px;padding-bottom:0}
+  .ledger>*{min-width:0}
+  #rows{max-height:440px}
+  .summary{align-items:start;flex-direction:column}
+}
+@container workspace (max-width:667px){
+  .ledger{display:block}
+  .bar .grow,.offline{display:none}
+  .bar{justify-content:space-between}
+  .intro{padding-top:17px}
+  .cols{padding-inline:9px;gap:5px;grid-template-columns:minmax(0,1fr) minmax(64px,max-content) 79px 36px}
+  .rowName{gap:8px}
+  .stat{font-size:12px;gap:3px}
+  .fields{margin-top:15px}
+  .sectionHead{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><span aria-hidden="true"><svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<rect width="64" height="64" rx="16" fill="#1649ce"/>
+<path fill="#6df3ca" d="M10 41 32 30l22 11-22 12z"/>
+<path fill="#1649ce" d="M9 35 32 23l23 12-23 12z"/>
+<path fill="#8bcaff" d="M10 31 32 20l22 11-22 12z"/>
+<path fill="#1649ce" d="M9 25 32 13l23 12-23 12z"/>
+<path fill="white" d="M10 21 32 10l22 11-22 12z"/>
+</svg>
+</span>LXBudgetTansy</div>
+  <span class="offline"><i></i><span data-t="local"></span></span>
+  <div class="grow"></div>
+  <button id="find" aria-keyshortcuts="Alt+/" class="quiet"><i data-icon="search"></i><span data-t="find"></span><kbd>Alt /</kbd></button>
+  <button id="help" class="quiet"><i data-icon="help"></i><span data-t="help"></span></button>
+  <div class="switch" role="group" data-label="label"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1 data-t="title"></h1><p data-t="sub"></p></div>
+    <div class="actions"><button id="undo" class="quiet" hidden><i data-icon="undo"></i><span data-t="undo"></span></button>
+      <button id="edit"><i data-icon="edit"></i><span data-t="edit"></span></button>
+      <button id="import" class="primary"><i data-icon="upload"></i><span data-t="import"></span></button>
+    </div>
+  </div>
+  <div class="desk">
+    <section class="sheet transcript" aria-labelledby="chat">
+      <div class="sectionHead"><h2 id="chat" data-t="source"></h2><span id="origin"></span>
+        <div class="grow"></div>
+        <nav id="tabs" data-label="source"><button id="all"></button><button id="included"></button><button id="omitted"></button></nav>
+      </div>
+      <div class="cols headings"><span data-t="unit"></span><span data-t="cost"></span><span data-t="status"></span><span data-t="pin"></span></div>
+      <div id="rows"></div>
+      <p id="empty" data-t="empty" hidden></p>
+    </section>
+    <aside class="sheet ledger" aria-labelledby="budget">
+      <div class="sectionHead"><i data-icon="sliders"></i><h2 id="budget" data-t="budget"></h2></div>
+      <div class="fields">
+        <label><span data-t="limit"></span><input type="number" id="limit" min="1" max="1000000000" step="1" required></label>
+        <label><span data-t="reserve"></span><input type="number" id="reserve" min="0" max="1000000000" step="1" required></label>
+      </div>
+      <div class="meter">
+        <div class="readout"><strong id="left"></strong><span id="unit"></span></div>
+        <div class="graphic"><div id="bar" aria-hidden="true"></div><div id="legend"></div></div>
+      </div>
+      <button id="basis" class="quiet"></button>
+      <p id="notice" role="alert" hidden></p>
+      <div class="result">
+        <div class="summary" role="status"><span id="ready"></span><span id="counts"></span></div>
+        <button id="review" class="primary"><span data-t="review"></span><i data-icon="arrow"></i></button>
+      </div>
+    </aside>
+  </div>
+</main>
+<dialog id="editor" aria-labelledby="editTitle">
+  <div class="modalHead"><h2 id="editTitle"></h2><button class="close quiet" data-label="close"><i data-icon="close"></i></button></div>
+  <p data-t="hint"></p>
+  <div class="actions"><button id="choose"><i data-icon="folder"></i><span data-t="choose"></span></button>
+    <input id="file" type="file" accept=".json,application/json" hidden><button id="example" class="quiet" data-t="example"></button>
+  </div>
+  <label for="draft" data-t="draft"></label><textarea spellcheck="false" id="draft"></textarea>
+  <p role="alert" id="issue" hidden></p>
+  <div class="modalFoot"><button class="close" data-t="cancel"></button><button id="apply" class="primary" data-t="apply"></button></div>
+</dialog>
+<dialog id="output" aria-labelledby="outTitle">
+  <div class="modalHead"><h2 id="outTitle" data-t="output"></h2><button class="close quiet" data-label="close"><i data-icon="close"></i></button></div>
+  <p data-t="outHint"></p><p id="warnings"></p>
+  <div class="actions modes"><button id="messages">messages</button><button id="report" data-t="report"></button><span id="outCount"></span></div>
+  <textarea id="payload" readonly spellcheck="false" data-label="output"></textarea>
+  <div class="modalFoot"><span id="feedback" role="status"></span><button id="copy"><i data-icon="copy"></i><span data-t="copy"></span></button><button id="save" class="primary"><i data-icon="save"></i><span data-t="save"></span></button></div>
+</dialog>
+<dialog id="info" aria-labelledby="detailTitle"><div class="modalHead"><h2 id="detailTitle"></h2><button class="close quiet" data-label="close"><i data-icon="close"></i></button></div><div id="body"></div></dialog>
+<dialog id="search" aria-labelledby="searchTitle"><div class="modalHead"><h2 id="searchTitle" data-t="find"></h2><button class="close quiet" data-label="close"><i data-icon="close"></i></button></div>
+<input id="query" type="search" data-label="find" autocomplete="off"><div id="results"></div><p data-t="shortcut"></p></dialog>
+<script>'use strict';
+'use strict';
+// Shared by the stdio process and the offline HTML. No I/O.
+const Tansy = (() => {
+  const max = 1_000_000_000;
+  const bytes = s => new TextEncoder().encode(s).length;
+  const object = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const str = v => typeof v === 'string';
+  const label = v => str(v) && v.trim().length > 0 && [...v].length <= 256;
+  const integer = v => Number.isInteger(v) && v >= 0 && v <= max;
+  const keys = (obj,list) => object(obj) && Object.keys(obj).every(k => list.includes(k));
+  const count = v => v === undefined || integer(v);
+
+  // Quarter-token weights. Do not imply a particular tokenizer or wire format.
+  function estimate(s) {
+    let units = 0;
+    for (const c of s) units += c.codePointAt(0) < 128 ? 1 : 4;
+    return Math.ceil(units / 4);
+  }
+  function pack(args) {
+    const zh = args?.lang === 'zh-CN';
+    function check(condition,en,cn,where='') {
+      if (!condition) throw new Error((where ? where+' · ' : '') + (zh ? cn : en));
+    }
+    check(keys(args,['window','reserve','messages','attachments','fixedSystems','requiredTurns','lang']),
+      'Use a plan object with supported fields only.','请提供装箱对象，并移除不支持的字段。');
+    const {window:limit,reserve=0,messages,attachments=[],requiredTurns=[],lang='en'} = args;
+    check(integer(limit) && limit>0,'Window must be an integer from 1 to 1,000,000,000.','窗口须为 1 到 1,000,000,000 的整数。');
+    check(integer(reserve),'Reserve must be an integer from 0 to 1,000,000,000.','预留量须为 0 到 1,000,000,000 的整数。');
+    check(['en','zh-CN'].includes(lang),'Use en or zh-CN.','语言仅支持 en 和 zh-CN。');
+    check(Array.isArray(messages) && messages.length>0 && messages.length<=2000,
+      'Supply 1–2,000 messages.','请提供 1 至 2,000 条消息。');
+    check(Array.isArray(attachments) && attachments.length<=500,
+      'Supply at most 500 attachments in an array.','附件须为数组，最多 500 项。');
+    let size;
+    try { size = bytes(JSON.stringify(args)); } catch { size = Infinity; }
+    check(size <= 1048576,'Reduce compact JSON to 1 MiB or less.','请将紧凑 JSON 缩减至 1 MiB 以内。');
+    const systems=[], turns=[], source=[], pending=new Set(), seen=new Set();
+    let current;
+    function group(type,list,index) {
+      const g={type,number:list.length+1,start:index,length:0,tokens:0,estimated:false,
+        attachments:[],calls:0,included:false};
+      list.push(g);
+      return g;
+    }
+    messages.forEach((m,i)=>{
+      const at='messages['+i+']';
+      check(keys(m,['role','content','name','tokens','tool_calls','tool_call_id']) &&
+        ['system','user','assistant','tool'].includes(m.role) && count(m.tokens) &&
+        (m.name===undefined || label(m.name)), 'Check role, name, tokens and fields.',
+        '请检查角色、名称、token 数和字段。',at);
+      const {tokens,...clean}=m;
+      const hasCalls=m.tool_calls!==undefined;
+      check(str(m.content) || (m.role==='assistant' && hasCalls && m.content===null),
+        'Use text content. Only a tool-calling assistant may have null content.',
+        '请使用文本内容。仅调用工具的助手消息可将 content 设为 null。',at);
+      check((m.role==='tool' ? label(m.tool_call_id) && pending.delete(m.tool_call_id)
+        : m.tool_call_id===undefined && !pending.size),
+        'Match each tool call immediately with one result by ID.','请在工具调用后紧接着按 ID 逐一提供结果。',at);
+      if(m.role==='system'){
+        check(!turns.length,'Move system messages to the start.','请将系统消息移到开头。',at);
+        current=group('system',systems,i);
+      }else if(m.role==='user') current=group('turn',turns,i);
+      else check(turns.length,'Begin the turn with a user message.','每轮须从用户消息开始。',at);
+      if(hasCalls) {
+        check(m.role==='assistant' && Array.isArray(m.tool_calls) && m.tool_calls.length>0 && m.tool_calls.length<=128,
+          'Use 1–128 assistant tool calls.','助手的工具调用应为 1 至 128 项。',at);
+        for(const c of m.tool_calls) {
+          check(keys(c,['id','type','function']) && label(c.id) && !seen.has(c.id) &&
+            c.type==='function' && keys(c.function,['name','arguments']) &&
+            label(c.function.name) && str(c.function.arguments),
+            'Check tool call IDs (unique), type, function name and argument string.',
+            '请检查工具调用 ID 的唯一性、类型、函数名和参数字符串。',at);
+          pending.add(c.id);
+          seen.add(c.id);
+          current.calls++;
+        }
+      }
+      current.length++;
+      current.estimated ||= tokens===undefined;
+      current.tokens += tokens ?? (4 + estimate(m.content ?? '') + estimate(m.name ?? '') +
+        estimate(m.tool_call_id ?? '') + (hasCalls ? estimate(JSON.stringify(m.tool_calls)) : 0));
+      source.push(clean);
+    });
+    check(!pending.size,'Missing tool result at the end.','末尾缺少工具调用结果。');
+    const {fixedSystems=systems.map(g=>g.number)}=args;
+    function choose(list,items,key) {
+      check(Array.isArray(list) && list.length<=items.length && new Set(list).size===list.length &&
+        list.every(n=>Number.isInteger(n) && n>=1 && n<=items.length),
+        'Use unique, existing numbers starting at 1.','编号从 1 开始，不能重复或越界。',key);
+      const picked=new Set(list);
+      for(const g of items) g.pinned=picked.has(g.number);
+    }
+    choose(fixedSystems,systems,'fixedSystems');
+    choose(requiredTurns,turns,'requiredTurns');
+    attachments.forEach((a,i)=>{
+      const at='attachments['+i+']';
+      check(keys(a,['turn','name','tokens','text']) && Number.isInteger(a.turn) && a.turn>=1 &&
+        a.turn<=turns.length && label(a.name) && !/[\r\n]/.test(a.name) &&
+        count(a.tokens) && (str(a.text) || (a.text===undefined && integer(a.tokens))),
+        'Use an existing turn number, a name and text or tokens.',
+        '请填写有效轮次编号、附件名，以及 text 或 tokens。',at);
+      const g=turns[a.turn-1];
+      const suffix=a.text===undefined ? '' : '\n\n['+a.name+']\n'+a.text;
+      const cost=a.tokens ?? estimate(suffix);
+      g.tokens+=cost;
+      g.estimated ||= a.tokens===undefined;
+      g.attachments.push({name:a.name,tokens:cost,estimated:a.tokens===undefined,reference:a.text===undefined});
+      source[g.start].content+=suffix;
+    });
+    const groups=[...systems,...turns];
+    const pinned=groups.reduce((sum,g)=>sum+(g.pinned?g.tokens:0),0);
+    const deficit=Math.max(0,pinned+reserve-limit);
+    let remaining=limit-reserve-pinned;
+    for(const g of [...groups].reverse()){
+      if(g.type==='system' && !g.pinned) g.reason='disabled';
+      else if(deficit) g.reason=g.pinned?'required_overflow':'blocked';
+      else if(g.pinned) g.included=true;
+      else if(g.tokens<=remaining){
+        g.included=true;
+        remaining-=g.tokens;
+      }else{
+        g.reason='capacity';
+        g.shortfall=g.tokens-remaining;
+      }
+    }
+    const output=[], included=new Map();
+    for(const g of groups) if(g.included) {
+      if(g.type==='turn') included.set(g.number,output.length);
+      output.push(...source.slice(g.start,g.start+g.length));
+    }
+    const kept=attachments.filter(a=>included.has(a.turn));
+    return {ok:!deficit, window:limit,reserve,pinned,deficit,remaining:Math.max(0,remaining),
+      used:deficit ? 0 : limit-reserve-remaining,estimated:groups.some(g=>g.estimated),
+      groups,omitted:groups.filter(g=>!g.included),messages:output,attachments:kept.map(({text,...meta})=>({
+        ...meta,reference:text===undefined,messageIndex:included.get(meta.turn)
+      })),
+      references:kept.filter(a=>a.text===undefined).length};
+  }
+  return {pack,bytes};
+})();
+if(typeof module!=='undefined') module.exports=Tansy;
+
+const words={"en":{"local":"Offline","find":"Find action","help":"Guide","title":"Context packer","sub":"Pin essential turns. Newer turns fill the space that’s left.","import":"Import JSON","edit":"Edit input","source":"Conversation","sample":"Sample","own":"Your input","all":"All","included":"Included","omitted":"Omitted","unit":"Message group","cost":"Tokens","status":"Status","pin":"Pin","pinned":"Pinned","unpin":"Unpin","system":"System","turn":"Turn","tool":"{n} tool calls","singleCall":"1 tool call","oneRef":"1 reference counted only. Attach the original separately.","message":"{n} messages","single":"1 message","empty":"No groups match this filter. Choose All to see the conversation.","budget":"Token budget","limit":"Context window","reserve":"Reply reserve","left":"tokens left","over":"tokens over budget","used":"Packed input","auto":"Recent turns","free":"Available","basis":"Using supplied token counts","approx":"≈ Includes estimates","review":"Review output","ready":"{n} messages ready","oneReady":"1 message ready","noFit":"Nothing fits. Increase the window or reduce the reply reserve.","deficit":"{n} tokens over budget. Unpin a group or increase the window.","capacity":"Needs {n} more tokens at its turn","disabled":"System message switched off","blocked":"Resolve pinned overflow first","required_overflow":"Pinned total exceeds the budget","close":"Close","guide":"Packing guide","g1":"Choose Import JSON and paste a messages array or load a plan file. Apply replaces the current workspace only. Reloading resets to the sample.","g2":"Start with optional system messages, then one user message per turn. Include assistant replies and matching tool results in order. Click a row to inspect it. Unpinning a system message excludes it.","g3":"Pinned groups go first. Other turns compete newest first. If a whole turn won’t fit, the next older one is tried. Review omitted groups before using the output.","g4":"Supply tokens including formatting for each message or attachment. Otherwise ≈ means 4 per message plus roughly one per 4 ASCII characters or per other character. Verify with your model’s tokenizer.","g5":"Attachments use one-based turn numbers. Text is appended to the user message. Entries with only tokens reserve space but need separate attachment. The sample uses illustrative counts.","g6":"Only the language preference is saved. Files, clipboard contents and downloads stay under your control.","choose":"Choose JSON file","draft":"Messages or plan JSON","hint":"Paste a messages array or a plan with messages and optional attachments. Applying replaces this workspace. Source files stay unchanged.","example":"Insert example","apply":"Apply","cancel":"Cancel","invalid":"Check JSON syntax, including quotes and commas. Your previous plan is unchanged.","large":"Choose a UTF-8 JSON file up to 2 MiB.","busy":"Reading file…","errfile":"Cannot read this file. Try UTF-8 JSON or paste the text.","output":"Packed messages","outHint":"Messages keep their original order. Text attachments are appended to their user messages.","refs":"{n} references counted only. Attach the originals separately.","missingLast":"The newest turn is omitted. Pin it to require it.","save":"Save JSON","copy":"Copy JSON","copied":"Copied","fallback":"Text selected. Press Ctrl+C or ⌘C.","report":"Full report","detail":"Group details","attach":"Attachments","ref":"Count only","query":"Search for an action…","none":"No action found","calc":"Inspect the token calculation","reserveShort":"Reserved reply","label":"Interface language","inspect":"Inspect","shortcut":"Enter to focus · Esc to return","counts":"{n} included · {m} omitted","sampleHint":"Sample counts are illustrative","reason":"Why omitted","inputHint":"Example format","undo":"Undo import","noContent":"Empty text","working":"Calculating…","incomplete":"Enter whole numbers for both budget fields.","entry":"Message JSON","show":"Show omitted groups","notes":"Missing counts are estimates. Check with your model before sending."},"zh-CN":{"local":"离线运行","find":"查找操作","help":"使用指南","title":"上下文窗口装箱助手","sub":"固定必留轮次，其余空间优先放入较新的完整轮次。","import":"导入 JSON","edit":"编辑输入","source":"对话记录","sample":"示例数据","own":"自有数据","all":"全部","included":"已纳入","omitted":"未纳入","unit":"消息组","cost":"Token 数","status":"状态","pin":"固定","pinned":"已固定","unpin":"取消固定","system":"系统","turn":"轮次","tool":"{n} 次工具调用","singleCall":"1 次工具调用","oneRef":"有 1 个附件仅计入预算，请另行附上原件。","message":"{n} 条消息","single":"1 条消息","empty":"此筛选条件下没有消息组。选择「全部」查看对话。","budget":"Token 预算","limit":"窗口总量","reserve":"回复预留","left":"个 token 可用","over":"个 token 超限","used":"已装入","auto":"自动纳入","free":"剩余可用","basis":"使用输入中的 token 计数","approx":"≈ 含估算值","review":"查看输出","ready":"已准备 {n} 条消息","oneReady":"已准备 1 条消息","noFit":"当前没有可纳入的消息。请扩大窗口或减少回复预留。","deficit":"超出预算 {n} 个 token。请取消部分固定项或扩大窗口。","capacity":"轮到此项时还差 {n} 个 token","disabled":"已关闭该系统消息","blocked":"请先解决必留项超限","required_overflow":"必留项合计超限","close":"关闭","guide":"装箱指南","g1":"选择「导入 JSON」，粘贴消息数组或载入方案文件。点击「应用」仅替换当前工作区。刷新页面会恢复示例。","g2":"系统消息可放在开头。每轮由一条用户消息开始，按顺序跟随助手回复和匹配的工具结果。点击行可查看详情。取消固定系统消息会将其排除。","g3":"先放入固定项，再从新到旧尝试其余轮次。整轮放不下时继续尝试更早的轮次。使用输出前请检查未纳入项。","g4":"可为每条消息或附件提供含格式开销的 tokens。否则 ≈ 表示估算，每条消息加 4，每 4 个 ASCII 字符或每个其他字符约计 1。请用目标模型的分词器复核。","g5":"附件用从 1 开始的轮次编号。文本会追加到用户消息。仅提供 tokens 的附件只占预算，需另行附上原件。示例中的计数用于演示。","g6":"仅保存语言偏好。文件、剪贴板内容和下载均由你掌控。","choose":"选择 JSON 文件","draft":"消息数组或方案 JSON","hint":"粘贴消息数组，或包含 messages 和可选 attachments 的方案。应用后将替换当前工作区，源文件保持不变。","example":"填入示例","apply":"应用","cancel":"取消","invalid":"请检查 JSON 引号、逗号等语法。上一份方案仍保留。","large":"请选择不超过 2 MiB 的 UTF-8 JSON 文件。","busy":"正在读取文件…","errfile":"读取失败。请改用 UTF-8 JSON 文件或粘贴文本。","output":"装箱结果","outHint":"消息按原顺序排列，文本附件会追加到所属的用户消息中。","refs":"有 {n} 个附件仅计入预算，请另行附上原件。","missingLast":"最新一轮未纳入。需要时请将其固定。","save":"保存 JSON","copy":"复制 JSON","copied":"已复制","fallback":"已选中文本，请按 Ctrl+C 或 ⌘C。","report":"完整报告","detail":"消息组详情","attach":"附件","ref":"仅计入预算","query":"搜索操作…","none":"未找到操作","calc":"查看 token 计算方法","reserveShort":"回复预留","label":"界面语言","inspect":"查看","shortcut":"按 Enter 聚焦，按 Esc 返回","counts":"纳入 {n} 组 · 未纳入 {m} 组","sampleHint":"示例计数用于演示","reason":"未纳入原因","inputHint":"格式示例","undo":"撤销导入","noContent":"空文本","working":"正在计算…","incomplete":"请在两个预算输入框中填写整数。","entry":"消息 JSON","show":"查看未纳入项","notes":"缺失的计数采用估算值，发送前请用目标模型核实。"}};
+const sample={"window":4096,"reserve":1024,"requiredTurns":[1,6],"messages":[{"role":"system","content":"You are a field research assistant. Keep all measurements in metric units.","tokens":128},{"role":"user","content":"Define the scope of the coastal survey.","tokens":120},{"role":"assistant","content":"Compare the north and south transects at low tide. Record wind, surface temperature and time for each station.","tokens":240},{"role":"user","content":"Compare last season’s station logs.","tokens":120},{"role":"assistant","content":"The north stations have complete May coverage. The southern series has a gap on May 18.","tokens":240},{"role":"user","content":"Check the tide window for both sites.","tokens":132},{"role":"assistant","content":null,"tool_calls":[{"id":"tide_1","type":"function","function":{"name":"lookup_tides","arguments":"{\"sites\":[\"north\",\"south\"]}"}}],"tokens":184},{"role":"tool","tool_call_id":"tide_1","content":"{\"north\":\"08:40\",\"south\":\"09:10\"}","tokens":156},{"role":"assistant","content":"Begin in the north at 08:40 and move south before 09:10.","tokens":108},{"role":"user","content":"Review the full instrument calibration log.","tokens":80},{"role":"assistant","content":"The reference probe and backup sensor agree within 0.2 °C.","tokens":84},{"role":"user","content":"Summarize the sampling protocol.","tokens":132},{"role":"assistant","content":"Collect three readings per station. Note the time, cloud cover and any deviations.","tokens":164},{"role":"user","content":"Draft a field checklist for tomorrow morning.","tokens":160}],"attachments":[{"turn":1,"name":"survey-brief.md","text":"Six sites, two transects. Use the same reference sensor throughout.","tokens":400},{"turn":2,"name":"station-history.csv","text":"station,visits\\nN1,9\\nS1,8","tokens":1360},{"turn":4,"name":"calibration.txt","text":"Reference 17.0 °C, backup 17.2 °C.","tokens":1480},{"turn":5,"name":"protocol.md","text":"Check sensor response, allow 60 seconds to stabilize, then take three readings.","tokens":270}]};
+const $=id=>document.getElementById(id);
+const all=sel=>[...document.querySelectorAll(sel)];
+const languageKey='LXBudgetTansy.lang';
+let language='en';
+try{ if(localStorage.getItem(languageKey)==='zh-CN') language='zh-CN'; }catch{}
+const fmt=n=>n.toLocaleString('en-US');
+const t=(key,params={})=>words[language][key].replace(/\{(\w+)\}/g,(_,k)=>params[k]);
+const paths={
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+  close:'M6 6l12 12M6 18L18 6',arrow:'M4 12h16m-6-6 6 6-6 6',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01',
+  upload:'M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5',
+  edit:'M15 5l4 4M4 20l4-1L21 6l-4-4L4 15zM13 20h7',
+  pin:'M15 2l7 7-3 1-5 5v5L4 10h5l5-5zM9 15l-6 6',
+  undo:'M9 5L3 11l6 6M3 11h12q6 0 6 8',
+  copy:'M9 9h12v12H9zM5 15H3V3h12v2',
+  save:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+  folder:'M2 6a2 2 0 0 1 2-2h5l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2zM2 10h20',
+  system:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6',
+  check:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M7.5 12l3 3 6-6',
+  minus:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M8 12h8',
+  clip:'M17 8 9 16q-3 3-4-1-1-2 1-4l8-8q5-4 7 2 1 3-2 6L9 21Q2 24 2 16',
+  tool:'M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18',
+  sliders:'M3 6h4m4 0h10M3 12h11m4 0h3M3 18h3m4 0h11M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0M18 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M10 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 12v5m0-10v.5'
+};
+function node(tag,cls,text){
+  const el=document.createElement(tag);
+  if(cls)el.className=cls;
+  if(text!==undefined)el.textContent=text;
+  return el;
+}
+function icon(id){
+  const el=node('i');
+  el.setAttribute('aria-hidden','true');
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  const path=document.createElementNS(svg.namespaceURI,'path');
+  svg.setAttribute('viewBox','0 0 24 24');
+  path.setAttribute('d',paths[id]);
+  svg.append(path);
+  el.append(svg);
+  return el;
+}
+all('[data-icon]').forEach(e=>e.replaceWith(icon(e.dataset.icon)));
+const press=(el,on)=>el.setAttribute('aria-pressed',String(on));
+function notice(el,text=''){
+  el.hidden=!text;
+  el.textContent=text;
+}
+function wire(data){
+  return {...data,lang:language};
+}
+function normalize(raw){
+  const a=Array.isArray(raw)?{messages:raw}:raw;
+  if(!a || typeof a!=='object')throw Error(t('invalid'));
+  const d={window:4096,reserve:1024,attachments:[],requiredTurns:[],...a};
+  if(a.window!==undefined && !('reserve' in a))d.reserve=0;
+  delete d.lang;
+  const checked=Tansy.pack(wire(d));
+  d.fixedSystems??=checked.groups.filter(g=>g.type==='system').map(g=>g.number);
+  return d;
+}
+let data=normalize(sample),plan,filter='all',demo=true,previous=null,report=false;
+function localize(){
+  document.documentElement.lang=language;
+  document.title=t('title')+' · LXBudgetTansy';
+  all('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  all('[data-label]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.label)));
+  press($('en'),language==='en');
+  press($('zh'),language==='zh-CN');
+  $('query').placeholder=t('query');
+  draw();
+}
+for(const [key,lang] of [['en','en'],['zh','zh-CN']]) $(key).onclick=()=>{
+  language=lang;
+  try{localStorage.setItem(languageKey,lang);}catch{}
+  localize();
+};
+function values(){
+  $('limit').value=data.window;
+  $('reserve').value=data.reserve;
+}
+for(const id of ['limit','reserve']) $(id).oninput=()=>{
+  if($('limit').validity.valid && $('reserve').validity.valid){
+    data.window=$('limit').valueAsNumber;
+    data.reserve=$('reserve').valueAsNumber;
+  }
+  draw();
+};
+const groupName=g=>t(g.type)+' '+String(g.number).padStart(2,'0');
+const reason=g=>g.reason?t(g.reason,{n:fmt(g.shortfall||0)}):'';
+const cost=g=>(g.estimated?'≈ ':'')+fmt(g.tokens);
+function part(name,text){
+  const span=node('span','tag');
+  span.append(icon(name),node('span','',text));
+  return span;
+}
+function row(g){
+  const box=node('div','cols row'+(g.included?'':' out'));
+  const key=node('span','key '+g.type);
+  if(g.type==='system')key.append(icon('system'));
+  else key.textContent=String(g.number).padStart(2,'0');
+  const detail=node('button','rowName');
+  const subject=data.messages[g.start].content || t('noContent');
+  const title=node('span','subject',subject);
+  const meta=node('span','meta');
+  meta.append(node('span','',g.type==='system'?t('system'):g.length===1?t('single'):t('message',{n:g.length})));
+  if(g.calls)meta.append(part('tool',g.calls===1?t('singleCall'):t('tool',{n:g.calls})));
+  if(g.attachments.length)meta.append(part('clip',g.attachments.length===1?g.attachments[0].name:t('attach')+' × '+g.attachments.length));
+  if(g.reason)meta.append(node('span','reason',reason(g)));
+  const content=node('span');
+  content.append(title,meta);
+  detail.append(key,content);
+  detail.title=t('inspect')+' · '+groupName(g);
+  detail.onclick=()=>inspect(g);
+  const status=node('span','stat');
+  status.append(icon(g.included?'check':'minus'),t(g.included?'included':'omitted'));
+  const pin=node('button','pin');
+  pin.id='pin-'+g.type+'-'+g.number;
+  press(pin,g.pinned);
+  pin.append(icon('pin'));
+  pin.title=t(g.pinned?'unpin':'pin')+' · '+groupName(g);
+  pin.setAttribute('aria-label',pin.title);
+  pin.onclick=()=>{
+    const list=g.type==='system'?'fixedSystems':'requiredTurns';
+    data[list]=g.pinned?data[list].filter(n=>n!==g.number):[...data[list],g.number];
+    draw();
+    ($(pin.id)||$(filter)).focus({preventScroll:true});
+  };
+  box.append(detail,node('span','rowCost',cost(g)),status,pin);
+  return box;
+}
+const filters=['all','included','omitted'];
+for(const id of filters)$(id).onclick=()=>{filter=id;drawRows(true)};
+function drawRows(reset=false){
+  const counts={all:plan.groups.length,omitted:plan.omitted.length,included:plan.groups.length-plan.omitted.length};
+  for(const id of filters){
+    press($(id),filter===id);
+    $(id).replaceChildren(t(id),node('b','',counts[id]));
+  }
+  const list=$('rows');
+  const pos=reset?0:list.scrollTop;
+  const shown=plan.groups.filter(g=>filter==='all'||g.included===(filter==='included'));
+  list.replaceChildren(...shown.map(row));
+  list.scrollTop=pos;
+  $('empty').hidden=shown.length!==0;
+}
+function drawMeter(){
+  const {ok,window:limit,reserve,pinned,used,remaining,deficit,estimated}=plan;
+  $('left').textContent=(estimated?'≈ ':'')+fmt(ok?remaining:deficit);
+  $('unit').textContent=t(ok?'left':'over');
+  $('bar').replaceChildren();
+  $('legend').replaceChildren();
+  const series=[['pinned',pinned,'#48d8b6'],['auto',Math.max(0,used-pinned),'#5daaff'],
+    ['free',remaining,'#314869'],['reserveShort',reserve,'#bba7ff']];
+  for(const [id,value,color] of series){
+    const slice=node('div',id==='free'?'spare':'');
+    slice.style.height=(100*value/(limit+deficit))+'%';
+    const swatch=node('span','swatch '+slice.className);
+    for(const el of [slice,swatch])el.style.setProperty('--plot',color);
+    $('bar').append(slice);
+    const line=node('div','legendLine');
+    line.append(swatch,t(id),node('b','',fmt(value)));
+    $('legend').prepend(line);
+  }
+  $('basis').replaceChildren(icon('info'),t(estimated?'approx':'basis'));
+  $('basis').title=t(demo?'sampleHint':'calc');
+  $('ready').textContent=plan.messages.length===1?t('oneReady'):t('ready',{n:fmt(plan.messages.length)});
+  $('counts').textContent=t('counts',{n:plan.groups.length-plan.omitted.length,m:plan.omitted.length});
+  const missing=plan.groups.at(-1)?.type==='turn' && !plan.groups.at(-1).included;
+  notice($('notice'),!ok?t('deficit',{n:fmt(deficit)}):!plan.messages.length?t('noFit'):missing?t('missingLast'):'');
+  $('review').disabled=!ok||!plan.messages.length;
+}
+function draw(){
+  $('undo').hidden=!previous;
+  $('origin').textContent=t(demo?'sample':'own');
+  $('origin').className=demo?'':'mine';
+  try{
+    plan=Tansy.pack(wire(data));
+    drawRows();
+    drawMeter();
+    if(!$('limit').validity.valid||!$('reserve').validity.valid){
+      notice($('notice'),t('incomplete'));
+      $('left').textContent='—';
+      $('ready').textContent='';
+      $('review').disabled=true;
+    }
+  } catch(e){
+    notice($('notice'),e.message);
+    $('review').disabled=true;
+  }
+}
+all('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+function details(title,...items){
+  $('detailTitle').textContent=title;
+  $('body').replaceChildren(...items);
+  $('info').showModal();
+  $('info').scrollTop=0;
+}
+function inspect(g){
+  const raw=data.messages.slice(g.start,g.start+g.length);
+  const lines=[node('p','',cost(g)+' '+t('cost')+' · '+(reason(g)||t('included'))),
+    node('h3','',t('entry')),node('pre','',JSON.stringify(raw,null,2))];
+  if(g.attachments.length){
+    lines.push(node('h3','',t('attach')));
+    for(const a of g.attachments)lines.push(node('p','',a.name+' · '+cost(a)+' '+t('cost')+(a.reference?' · '+t('ref'):'')));
+    lines.push(node('pre','',JSON.stringify(data.attachments.filter(a=>a.turn===g.number),null,2)));
+  }
+  details(groupName(g),...lines);
+}
+$('help').onclick=$('basis').onclick=()=>details(t('guide'),...[1,2,3,4,5,6].map(i=>node('p','',t('g'+i))));
+let generation=0;
+const exampleJSON=JSON.stringify(sample,null,2);
+function openEditor(edit){
+  generation++;
+  $('editTitle').textContent=t(edit?'edit':'import');
+  $('draft').value=edit?JSON.stringify(data,null,2):'';
+  $('draft').placeholder='[{"role":"user","content":"...","tokens":8}]';
+  notice($('issue'));
+  $('file').value='';
+  $('apply').disabled=false;
+  $('editor').showModal();
+  $('draft').focus();
+}
+$('edit').onclick=()=>openEditor(true);
+$('import').onclick=()=>openEditor(false);
+$('choose').onclick=()=>{ $('file').value=''; $('file').click(); };
+$('draft').oninput=()=>{generation++;$('apply').disabled=false;notice($('issue'))};
+$('example').onclick=()=>{$('draft').value=exampleJSON;$('draft').oninput();$('draft').focus()};
+$('file').onchange=async()=>{
+  const f=$('file').files[0];
+  if(!f)return;
+  const id=++generation;
+  $('apply').disabled=true;
+  notice($('issue'),t('busy'));
+  try{
+    if(f.size>2097152){notice($('issue'),t('large'));return}
+    const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+    if(generation!==id)return;
+    $('draft').value=text;
+    notice($('issue'));
+  }catch{if(generation===id)notice($('issue'),t('errfile'))}
+  finally{if(generation===id)$('apply').disabled=false}
+};
+$('apply').onclick=()=>{
+  try{
+    const raw=$('draft').value;
+    if(Tansy.bytes(raw)>2097152)throw Error(t('large'));
+    const parsed=JSON.parse(raw);
+    const next=normalize(parsed);
+    previous={data,demo,filter};
+    demo=JSON.stringify(parsed)===JSON.stringify(sample);
+    data=next;
+    filter='all';
+    $('editor').close();
+    values();draw();$('rows').scrollTop=0;
+  }catch(e){
+    notice($('issue'),e instanceof SyntaxError?t('invalid'):e.message);
+  }
+};
+$('undo').onclick=()=>{
+  ({data,demo,filter}=previous);
+  previous=null;
+  values();draw();$('import').focus();
+};
+function mode(full){
+  report=full;
+  press($('messages'),!full);
+  press($('report'),full);
+  $('feedback').textContent='';
+  $('payload').value=JSON.stringify(full?plan:{messages:plan.messages},null,2);
+  $('payload').scrollTop=0;
+}
+$('messages').onclick=()=>mode(false);
+$('report').onclick=()=>mode(true);
+$('review').onclick=()=>{
+  $('outCount').textContent=$('ready').textContent+' · '+cost({tokens:plan.used,estimated:plan.estimated})+' '+t('cost');
+  const alerts=[];
+  if(plan.references)alerts.push(plan.references===1?t('oneRef'):t('refs',{n:plan.references}));
+  if(plan.estimated)alerts.push(t('notes'));
+  if(!$('notice').hidden)alerts.push($('notice').textContent);
+  $('warnings').textContent=alerts.join(' ');
+  mode(false);
+  $('output').showModal();
+};
+$('save').onclick=()=>{
+  const link=node('a');
+  link.href=URL.createObjectURL(new Blob([$('payload').value+'\n'],{type:'application/json'}));
+  link.download=report?'packing-report.json':'messages.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('payload').value);$('feedback').textContent=t('copied')}
+  catch{$('payload').select();$('feedback').textContent=t('fallback')}
+};
+let match=[],selected=0;
+function focusAction(id){$('search').close();$(id).focus()}
+function search(){
+  selected=0;
+  const term=$('query').value.toLowerCase().trim();
+  match=['import','edit','limit','reserve',...filters,'review','help','undo'].filter(id=>
+    !$(id).disabled&&!$(id).hidden && (t(id)+' '+words.en[id]).toLowerCase().includes(term));
+  const buttons=match.map((id,i)=>{
+    const b=node('button',i===selected?'active':'',t(id));
+    b.onclick=()=>focusAction(id);
+    return b;
+  });
+  $('results').replaceChildren(...buttons);
+  if(!match.length)$('results').textContent=t('none');
+}
+$('find').onclick=()=>{$('query').value='';search();$('search').showModal();$('query').focus()};
+$('query').oninput=search;
+$('query').onkeydown=e=>{
+  if(!match.length)return;
+  if(e.key==='Enter'){e.preventDefault();focusAction(match[selected])}
+  if(['ArrowDown','ArrowUp'].includes(e.key)){
+    e.preventDefault();
+    selected=(selected+(e.key==='ArrowDown'?1:-1)+match.length)%match.length;
+    all('#results button').forEach((b,i)=>b.classList.toggle('active',i===selected));
+  }
+};
+document.addEventListener('keydown',e=>{
+  if(e.altKey&&(e.code==='Slash'||e.key==='/')&&!document.querySelector('dialog[open]')){
+    e.preventDefault();
+    $('find').onclick();
+  }
+});
+values();
+localize();
+</script>
+</body>
+</html>

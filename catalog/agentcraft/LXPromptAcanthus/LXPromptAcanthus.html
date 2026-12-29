@@ -1,0 +1,1020 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-ndpPJyL1uq3DU9yqk7M0vs6FZr7KYFX/x68xM10DDUI='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSIjNDIzOWM2Ii8+CiA8ZyBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiA8cGF0aCBkPSJNMjQgMTNDMTIgMTMgMjQgMzIgMTAgMzJDMjQgMzIgMTIgNTEgMjQgNTEiLz4KIDxwYXRoIGQ9Ik00MCAxM0M1MiAxMyA0MCAzMiA1NCAzMkM0MCAzMiA1MiA1MSA0MCA1MSIvPgogPC9nPgogPHBhdGggZmlsbD0iIzllZmZlYiIgZD0iTTI1IDQyQzIwIDI4IDMyIDI2IDM5IDE5QzQyIDMzIDM3IDQwIDI1IDQyWiIvPgo8L3N2Zz4K">
+<title>LXPromptAcanthus</title>
+<style>:root {
+ color-scheme:light;
+ --bg:#fff;--ink:#161939;--muted:#535e79;--border:#d6daec;--soft:#f5f6fc;
+ --main:#4437c9;--accent:#4136bd;--tint:#edebff;--good:#007360;--ok:#defff3;
+ --sea:#e0f6fa;--blue:#035d78;--lit:#f9faff;--desk:#eeeffc;--dot:#d8d9ee;
+ --mono:"Cascadia Mono",Consolas,"SFMono-Regular",monospace;
+ font:15px/1.5 "Segoe UI",system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+:root.night {
+ color-scheme:dark;
+ --bg:#161932;--ink:#f6f6ff;--muted:#b6bfdc;--border:#404668;--soft:#202542;--lit:#1a1d37;
+ --tint:#333465;--accent:#c4bdff;--good:#92ffe5;--ok:#0c473e;--blue:#9deaf8;--sea:#13384a;
+ --desk:#10122b;--dot:#272a51;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,pre{margin:0}
+body{background:var(--bg);color:var(--ink)}
+button,textarea,input,select{font:inherit;color:inherit}
+input,textarea,select{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:9px 12px;min-width:0}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.95}
+input[type=checkbox]{accent-color:var(--main);width:16px;height:16px;margin:0;cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:600;font-size:14px;line-height:1.35;cursor:pointer;
+ border:1px solid var(--border);border-radius:9px;background:var(--bg);padding:9px 14px;min-height:38px;transition:background .15s}
+button.icon{padding:8px;min-width:38px}
+button.quiet{border-color:transparent;background:transparent;padding-inline:9px;color:var(--muted)}
+button:hover:not(:disabled){background:var(--tint);color:var(--accent);border-color:var(--accent)}
+button.quiet:hover:not(:disabled){border-color:transparent}
+button:disabled{opacity:.53;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,#proof:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button.primary{background:var(--main);color:white;border-color:var(--main);box-shadow:0 3px 6px #2118a51a}
+button.primary:hover:not(:disabled){background:#3025ac;color:white;border-color:#3025ac}
+i[data-icon],i svg{display:inline-flex;width:18px;height:18px;flex:none}
+header,.brand,.offline,.bar,.tools,.note,.actions,.switch,.paperfoot,.paperfoot label,.inline,.end,#pager,.letter>div{display:flex;align-items:center}
+header{height:76px;padding:0 clamp(24px,3.2vw,62px);gap:12px;border-bottom:1px solid var(--border)}
+.brand{gap:12px;font-size:21px;letter-spacing:-.75px}
+.brand b{font-weight:680}
+.offline{color:var(--good);gap:6px;font-size:13px;font-weight:600;margin-left:7px;padding-left:17px;border-left:1px solid var(--border)}
+.grow{flex:1}
+kbd{font:12px var(--mono);border:1px solid var(--border);border-radius:5px;padding:2px 5px;background:var(--soft);color:var(--muted)}
+.switch{background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:3px;gap:2px}
+.switch button{background:transparent;min-height:31px;padding:6px 13px;border:0;border-radius:7px;color:var(--muted)}
+.switch button[aria-pressed=true]{background:var(--bg);color:var(--accent);box-shadow:0 1px 4px #16175a21,0 0 0 1px #5959aa13}
+header .switch button{font-size:13px}
+main{display:grid;grid-template-columns:minmax(0,51%) minmax(0,49%);min-height:calc(100vh - 76px)}
+.work,.desk{padding:clamp(28px,4.6vh,62px) clamp(30px,3.65vw,80px) 28px;min-width:0}
+.work{width:100%;max-width:980px;justify-self:end}
+.bar{gap:8px;flex-wrap:wrap;min-height:40px}
+h1,h2{font-size:clamp(22px,1.77vw,29px);font-weight:660;letter-spacing:-.65px;line-height:1.28}
+#origin,#count{padding:3px 9px;background:var(--tint);color:var(--accent);border-radius:6px;font-size:12px;font-weight:650;margin-left:4px}
+#count{font-variant-numeric:tabular-nums;font-size:13px}
+#save{color:var(--accent)}
+.editor{margin-top:21px;border-radius:14px;border:1px solid #afb4dc;background:var(--lit);overflow:hidden;box-shadow:0 2px 4px #30317808}
+.editor:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+.layer{position:relative;height:clamp(228px,29vh,420px)}
+#template,#mirror{position:absolute;inset:0;margin:0;width:100%;height:100%;resize:none;white-space:pre-wrap;overflow-wrap:break-word;
+ font:15.5px/1.67 var(--mono);font-variant-ligatures:none;tab-size:4;overflow-y:auto;
+ padding:19px 22px;letter-spacing:0;background:none;border:0;border-radius:0;outline:none}
+#template{color:transparent;caret-color:var(--ink);z-index:1}
+#template::selection{background:#6868ff38;color:transparent}
+#mirror{pointer-events:none;scrollbar-width:none}
+mark{color:var(--accent);background:var(--tint);border-radius:4px;box-shadow:0 0 0 1px var(--tint);font:inherit}
+mark[data-tone="1"]{color:var(--blue);background:var(--sea);box-shadow:0 0 0 1px var(--sea)}
+.tools{border-top:1px solid var(--border);gap:6px;background:var(--bg);padding:7px 11px;flex-wrap:wrap}
+.tools .quiet{font-size:13px}
+.tools #insert{color:var(--accent)}
+.datahead{margin:32px 0 18px}
+.datahead h2{font-size:21px}
+.entry{display:grid;grid-template-columns:minmax(90px,25%) minmax(0,1fr) 40px;gap:12px;align-items:center;padding:8px 0}
+.entry label{overflow-wrap:anywhere;font:600 15px/1.35 var(--mono);color:var(--accent)}
+.entry:nth-child(even) label{color:var(--blue)}
+.entry input,.entry select,.entry textarea{width:100%;min-height:44px;resize:vertical;line-height:1.5}
+.entry textarea{height:44px;display:block}
+.entry select{cursor:pointer}
+.entry [aria-invalid=true]{border:2px solid var(--accent);background:var(--tint)}
+.entry button{background:var(--soft);border:1px solid var(--border);color:var(--muted)}
+.note,#many p,#form>p,.footline{font-size:13px;color:var(--muted)}
+.note{margin-top:18px;gap:8px}
+.tablebar{margin:0 0 12px}
+#table{width:100%;font:15px/1.65 var(--mono);white-space:pre;min-height:170px;tab-size:8;resize:vertical}
+#many p{margin-top:6px}
+.desk{background:radial-gradient(var(--dot) .9px, transparent 1px) 0 0/17px 17px,var(--desk);border-left:1px solid var(--border)}
+.proofbox{max-width:785px;margin:auto}
+.top{gap:14px;margin-bottom:21px}
+#status{font-size:13px;font-weight:630;color:var(--good);background:var(--ok);padding:4px 10px;display:inline-flex;align-items:center;gap:5px;border-radius:20px}
+#status i,#status svg{width:16px;height:16px}
+#status.bad{color:var(--accent);background:var(--bg)}
+#pager{gap:5px}
+#pick{max-width:155px;padding:8px;font-size:14px}
+article{background:var(--bg);border-radius:12px;box-shadow:0 16px 35px #2925660d,0 2px 6px #1212520d;
+ border:1px solid var(--border);overflow:hidden;min-height:clamp(430px,60vh,800px);display:flex;flex-direction:column}
+.letter{height:clamp(96px,13.8vh,155px);flex:none;position:relative}
+#waves{position:absolute;inset:0;width:100%;height:100%}
+.letter>div{gap:10px;position:absolute;left:7.6%;top:38%;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+.letter i,.letter i svg{width:27px;height:27px}
+#proof{font:clamp(20px,1.53vw,25px)/1.58 Georgia,"Times New Roman","Songti SC",SimSun,serif;
+ margin:0 7.6%;padding:22px 0 32px;white-space:pre-wrap;overflow-wrap:anywhere;flex:1;max-height:58vh;overflow:auto}
+#proof mark{border-radius:3px;box-shadow:0 0 0 2px var(--tint)}
+#proof mark[data-tone="1"]{box-shadow:0 0 0 2px var(--sea)}
+#proof.noMarks mark{color:inherit;background:none;box-shadow:none}
+#proof.idle{color:var(--muted);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+.paperfoot{margin:0 7.6%;border-top:1px solid var(--border);padding:20px 0 23px;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.paperfoot label{gap:7px;cursor:pointer}
+.actions{margin-top:22px;gap:12px;flex-wrap:wrap}
+.actions button{height:47px;flex:1 1 auto;font-size:15px;gap:9px}
+.actions #copy{flex-grow:2.2}
+.footline{margin-top:14px;text-align:center}
+#issues{max-height:154px;overflow:auto;margin-bottom:14px;background:var(--bg);border-radius:9px;border:1px solid var(--accent);padding:6px}
+#issues button,#choices button,#matches button{display:flex;text-align:left;width:100%;justify-content:flex-start;overflow-wrap:anywhere;border-color:transparent}
+#issues button{color:var(--accent);font-weight:500}
+#issues button:focus-visible,#matches .active{background:var(--tint);color:var(--accent);outline-offset:-3px}
+dialog{width:min(480px,90vw);border-radius:16px;border:1px solid var(--border);background:var(--bg);color:var(--ink);padding:28px;box-shadow:0 12px 24px #00000029}
+dialog::backdrop{background:#11144066}
+dialog h2{margin-bottom:16px;overflow-wrap:anywhere}
+h3{font-size:16px;margin-top:15px}
+dialog p{font-size:14px;line-height:1.65;margin:8px 0;color:var(--muted)}
+dialog label{display:block;font-size:14px;font-weight:600;margin:15px 0}
+dialog input:not([type=checkbox]),dialog select,dialog textarea{display:block;width:100%;margin:7px 0;font-weight:400;font-size:15px;resize:vertical}
+dialog .inline,.end{gap:9px}
+.end{justify-content:flex-end;margin-top:20px}
+#matches,#choices{max-height:42vh;overflow:auto}
+.warning{color:var(--accent);font-weight:600}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#141634;color:white;padding:12px 20px;border-radius:10px;box-shadow:0 6px 20px #11153d25;pointer-events:none}
+#toast:empty{display:none}
+@media(max-width:1250px){
+ .work,.desk{padding-inline:27px}.work>.bar{gap:5px}
+ .bar button{padding-inline:9px}.brand{font-size:19px}
+ .layer{height:270px}#template,#mirror{font-size:15px;padding:16px}
+ .actions{gap:7px}.actions button{padding-inline:9px;font-size:14px}
+}
+@media(max-width:1100px){
+ .offline,#find kbd{display:none}.work,.desk{padding-inline:21px}
+ .work>.bar:not(.datahead) h1{width:100%;margin-bottom:8px}
+ .letter>div{letter-spacing:1px;font-size:11px}.tools{gap:1px;padding-inline:4px}
+ .entry{gap:7px}.entry label{font-size:14px}
+}
+@media(max-width:920px){
+ header{flex-wrap:wrap;height:auto;gap:6px;padding:14px 22px}
+ main{grid-template-columns:minmax(0,1fr)}.work,.desk{padding:26px 5%}
+ .layer{height:240px}.work>.bar:not(.datahead) h1{width:auto;margin:0}
+ .desk{border:0}article{min-height:340px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(forced-colors:active){#mirror{display:none}#template{color:CanvasText}button[aria-pressed=true]{outline:2px solid Highlight}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><img width="38" height="38" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KIDxyZWN0IHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgcng9IjE2IiBmaWxsPSIjNDIzOWM2Ii8+CiA8ZyBmaWxsPSJub25lIiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+CiA8cGF0aCBkPSJNMjQgMTNDMTIgMTMgMjQgMzIgMTAgMzJDMjQgMzIgMTIgNTEgMjQgNTEiLz4KIDxwYXRoIGQ9Ik00MCAxM0M1MiAxMyA0MCAzMiA1NCAzMkM0MCAzMiA1MiA1MSA0MCA1MSIvPgogPC9nPgogPHBhdGggZmlsbD0iIzllZmZlYiIgZD0iTTI1IDQyQzIwIDI4IDMyIDI2IDM5IDE5QzQyIDMzIDM3IDQwIDI1IDQyWiIvPgo8L3N2Zz4K" alt=""><b>LXPromptAcanthus</b></div>
+ <span class="offline"><i data-icon="shield"></i><span data-t="local"></span></span>
+ <div class="grow"></div>
+ <button id="find" class="quiet"><i data-icon="search"></i><span data-t="find"></span><kbd>Alt /</kbd></button>
+ <button id="help" class="quiet"><i data-icon="book"></i><span data-t="guide"></span></button>
+ <button id="theme" class="quiet icon" data-label="dark"><i data-icon="moon"></i></button>
+ <div class="switch" role="group" data-label="language"><button id="en" lang="en">English</button><button id="zh" lang="zh-CN">简体中文</button></div>
+</header>
+<main>
+ <section class="work" aria-labelledby="title">
+  <div class="bar">
+   <h1 id="title" data-t="title"></h1>
+   <span id="origin"></span>
+   <div class="grow"></div>
+   <button id="new" class="quiet"><i data-icon="plus"></i><span data-t="new"></span></button>
+   <button id="open" class="quiet"><i data-icon="open"></i><span data-t="open"></span></button>
+   <button id="save"><i data-icon="save"></i><span data-t="save"></span></button>
+  </div>
+  <div class="editor">
+   <div class="layer">
+    <pre aria-hidden="true" id="mirror"></pre>
+    <textarea id="template" data-label="editor" data-placeholder="start" spellcheck="false" autocomplete="off"></textarea>
+   </div>
+   <div class="tools">
+    <button id="insert" class="quiet"><i data-icon="braces"></i><span data-t="insert"></span></button>
+    <button id="clock" class="quiet"><i data-icon="clock"></i><span data-t="clock"></span></button>
+    <div class="grow"></div>
+    <button id="sample" class="quiet"><i data-icon="sample"></i><span data-t="sample"></span></button>
+   </div>
+  </div>
+  <div class="bar datahead"><h2 data-t="values"></h2><span id="count"></span>
+   <div class="grow"></div>
+   <div class="switch" role="group" data-label="mode">
+    <button id="single"><i data-icon="single"></i><span data-t="single"></span></button>
+    <button id="batch"><i data-icon="grid"></i><span data-t="batch"></span></button>
+   </div>
+  </div>
+  <div id="form"></div>
+  <div id="many" hidden>
+   <div class="bar tablebar">
+    <button id="head"><i data-icon="braces"></i><span data-t="headers"></span></button>
+    <button id="load"><i data-icon="open"></i><span data-t="load"></span></button>
+    <div class="grow"></div><button id="rules" data-t="rules"></button>
+   </div>
+   <textarea spellcheck="false" id="table" data-label="table" data-placeholder="paste" autocomplete="off"></textarea>
+   <p data-t="tableNote"></p>
+  </div>
+  <div class="note" id="hint"><i data-icon="sliders"></i><span data-t="tip"></span></div>
+  <input id="file" type="file" hidden>
+ </section>
+ <section class="desk" aria-labelledby="preview">
+  <div class="proofbox">
+   <div class="bar top"><h2 id="preview" data-t="preview"></h2>
+    <span id="status" role="status"></span>
+    <div class="grow"></div>
+    <div id="pager" hidden><button class="icon" id="prev" data-label="prev"><i data-icon="left"></i></button>
+    <select id="pick" data-label="pick"></select><button class="icon" id="next" data-label="next"><i data-icon="right"></i></button></div>
+   </div>
+   <div id="issues" hidden></div>
+   <article>
+    <div class="letter">
+     <svg id="waves" viewBox="0 0 650 134" preserveAspectRatio="none" aria-hidden="true"></svg>
+     <div><i data-icon="compass"></i><span data-t="system"></span></div>
+    </div>
+    <div id="proof" dir="auto" tabindex="0" data-label="result"></div>
+    <div class="paperfoot">
+     <span id="stats"></span><div class="grow"></div>
+     <label><input type="checkbox" id="highlight" checked><span data-t="highlight"></span></label>
+    </div>
+   </article>
+   <div class="actions">
+    <button id="copy" class="primary"><i data-icon="copy"></i><span data-t="copy"></span></button>
+    <button id="text"><i data-icon="download"></i><span data-t="text"></span></button>
+    <button id="all" hidden><i data-icon="stack"></i><span data-t="all"></span></button>
+   </div>
+   <div class="footline"><span id="foot" data-t="foot"></span></div>
+  </div>
+ </section>
+</main>
+<dialog id="config" aria-labelledby="configTitle">
+ <h2 id="configTitle"></h2>
+ <label><span data-t="kind"></span><select id="type"><option value="text" data-t="plain"></option><option value="number" data-t="num"></option><option value="date" data-t="date"></option><option value="choice" data-t="choice"></option></select></label>
+ <label id="optBlock"><span data-t="options"></span><textarea id="options" rows="4"></textarea></label>
+ <label><span data-t="def"></span><textarea rows="2" id="def"></textarea></label>
+ <label class="inline"><input type="checkbox" id="req"><span data-t="req"></span></label>
+ <p data-t="ruleHint"></p>
+ <p role="alert" class="warning" id="ruleError"></p>
+ <div class="end"><button data-close data-t="cancel"></button><button id="apply" class="primary" data-t="apply"></button></div>
+</dialog>
+<dialog id="add" aria-labelledby="addTitle">
+ <h2 id="addTitle" data-t="insert"></h2><p data-t="syntax"></p>
+ <label><span data-t="name"></span><input id="key" autocomplete="off"></label>
+ <p role="alert" class="warning" id="keyError"></p>
+ <div class="end"><button data-close data-t="cancel"></button><button id="addNow" class="primary" data-t="insert"></button></div>
+</dialog>
+<dialog id="choose" aria-labelledby="chooseTitle"><h2 id="chooseTitle"></h2><p id="intro"></p><div id="choices"></div><div class="end"><button data-close data-t="close"></button></div></dialog>
+<dialog id="manual" aria-labelledby="manualTitle">
+ <h2 id="manualTitle" data-t="guide"></h2>
+ <h3 data-t="title"></h3><p data-t="syntax"></p><p data-t="editing"></p>
+ <h3 data-t="batch"></h3><p data-t="batchHelp"></p>
+ <h3 data-t="export"></h3><p data-t="exportHelp"></p>
+ <p data-t="bounds"></p>
+ <div class="end"><button data-close data-t="close"></button></div>
+</dialog>
+<dialog id="finder" aria-labelledby="finderTitle">
+ <h2 id="finderTitle" data-t="find"></h2>
+ <input type="text" autocomplete="off" id="query" data-label="find" data-placeholder="find">
+ <p data-t="findHint"></p><div id="matches"></div>
+ <div class="end"><button data-close data-t="close"></button></div>
+</dialog>
+<dialog id="notice" aria-labelledby="noticeTitle"><h2 id="noticeTitle"></h2><p id="noticeText"></p><div class="end"><button data-close data-t="close"></button></div></dialog>
+<div id="toast" role="status"></div>
+<script>'use strict';
+const Core=(()=>{const module={};
+'use strict';
+// The browser build encloses this file in a local CommonJS wrapper.
+const limits={template:32000, names:64, tokens:512, rows:500, cell:8192, input:1000000, output:1000000};
+const messages={
+ template:['Enter a template of 1–32,000 characters.','请输入 1 至 32,000 个字符的模板。'],
+ token:['Use {{name}} with letters, digits or underscores. Start with a letter or underscore.','用 {{名称}}，只含文字、数字和下划线，首位不能是数字。'],
+ close:['Unmatched closing braces.','右侧双花括号没有匹配的开头。'],
+ limit:['Limit reached. Use up to 64 fields, 512 placeholders and 500 data rows.','超出上限。最多 64 个字段、512 个占位符和 500 行数据。'],
+ rule:['Check the field type, default and unique options.','请检查字段类型、默认值及选项是否重复。'],
+ unknown:['This name is absent from the template.','模板中没有此字段。'],
+ choice:['Choose one of the listed values.','请选择列出的选项。'],
+ date:['Use a real date in YYYY-MM-DD format.','请用 YYYY-MM-DD 格式填写有效日期。'],
+ number:['Enter a finite decimal number.','请填写有限的十进制数。'],
+ required:['A value is required.','此字段必填。'],
+ cell:['Use text or a finite number up to 8,192 characters.','请填写不超过 8,192 个字符的文本或有限数值。'],
+ data:['Provide one table or 1–500 data objects.','请提供一张表格或 1 至 500 个数据对象。'],
+ size:['Reduce the input or output to 1,000,000 characters or less.','请将输入或输出缩减到 1,000,000 个字符以内。'],
+ missingHeader:['Add this required field to the header or define a default.','请在表头添加此必填字段，或为其设置默认值。'],
+ header:['Use unique field names in the first row.','首行应为不重复的字段名。'],
+ width:['Match the number of cells in the header.','本行单元格数需与表头一致。'],
+ quote:['Check quotation marks. Double a quote inside a quoted cell.','请检查引号。带引号单元格内的双引号需写两次。'],
+ rows:['Add a header and at least one data row.','请添加表头和至少一行数据。']
+};
+const record=o=>o!==null && typeof o==='object' && !Array.isArray(o);
+const nameOK=n=>/^[\p{L}_][\p{L}\p{N}_]{0,63}$/u.test(n)&&!['__proto__','constructor','prototype'].includes(n);
+function issue(lang,code,where={}){
+ return {code,message:messages[code][lang==='zh-CN'?1:0],...where};
+}
+function valueProblem(type,v,options){
+ if(type==='choice'&&!options.includes(v))return 'choice';
+ if(type==='number'&&(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/.test(v)||!Number.isFinite(Number(v))))return 'number';
+ if(type==='date'&&(!/^\d{4}-\d\d-\d\d$/.test(v)||v.startsWith('0000')||
+    !Number.isFinite(Date.parse(v))||new Date(v).toISOString().slice(0,10)!==v))return 'date';
+}
+function validRule(r){
+ if(!record(r)||Object.keys(r).some(k=>!['type','required','options','default'].includes(k)))return false;
+ const {type='text',required=true,options,default:d=''}=r;
+ if(!['text','choice','number','date'].includes(type)||typeof required!=='boolean'||typeof d!=='string'||d.length>limits.cell)return false;
+ if(type==='choice'){
+  if(!Array.isArray(options)||!options.length||options.length>64||new Set(options).size!==options.length||
+     options.some(v=>typeof v!=='string'||!v.trim()||v.length>256||/[\r\n]/.test(v)))return false;
+ }else if(options!==undefined)return false;
+ return !d.trim()||!valueProblem(type,d,options);
+}
+function inspect({template:t,fields={},language:lang}={}){
+ const names=[], tokens=[], errors=[], out={names,tokens,errors};
+ function fail(code,pos={}){errors.push(issue(lang,code,pos));return out}
+ if(typeof t!=='string'||!t.trim()||t.length>limits.template)return fail('template');
+ let line=1,start=0;
+ for(let i=0;i<t.length;i++){
+  if(t[i]==='\n'){line++;start=i+1;continue}
+  if(!t.startsWith('{{',i)&&!t.startsWith('}}',i))continue;
+  const pos={index:i,line,column:i-start+1};
+  if(t[i]==='}')return fail('close',pos);
+  const end=t.indexOf('}}',i+2);
+  const name=t.slice(i+2,end).trim();
+  if(end<0||!nameOK(name)||/[\r\n]/.test(t.slice(i,end)))return fail('token',pos);
+  if(!names.includes(name))names.push(name);
+  tokens.push({name,...pos,end:end+2});
+  if(tokens.length>limits.tokens||names.length>limits.names)return fail('limit',pos);
+  i=end+1;
+ }
+ if(!record(fields))return fail('rule');
+ for(const field of Object.keys(fields)){
+  if(!names.includes(field))return fail('unknown',{field:field.slice(0,64)});
+  if(!validRule(fields[field]))return fail('rule',{field});
+ }
+ return out;
+}
+// Read one record at a time. Offsets are UTF-16 indices usable by textarea.setSelectionRange.
+function parseTable(table,names,lang,fields){
+ if(typeof table!=='string'||table.length>limits.input)throw issue(lang,'size');
+ const sep=table.split(/\r?\n/,1)[0].includes('\t')?'\t':',';
+ let i=table.charCodeAt(0)===0xfeff?1:0,line=1,start=i,head;
+ const rows=[],points=[];
+ const pos=()=>({line,column:i-start+1,index:i});
+ function fail(code,where){throw issue(lang,code,{...where,...(head?{row:rows.length+1}:{})})}
+ function newline(){
+  if(table[i]==='\r')i++;
+  if(table[i]==='\n')i++;
+  line++;start=i;
+ }
+ while(i<table.length){
+  if(rows.length>=limits.rows)fail('limit',pos());
+  const cells=[],locations=[];
+  for(;;){
+   const at=pos();
+   if(cells.length>=limits.names)fail('limit',at);
+   let s='';
+   if(table[i]==='"'){
+    i++;
+    for(;;){
+     if(i>=table.length)fail('quote',at);
+     if(table[i]==='"'){
+      i++;
+      if(table[i]!=='"')break;
+     }
+     if(/[\r\n]/.test(table[i])){const old=i;newline();s+=table.slice(old,i)}
+     else s+=table[i++];
+    }
+    if(i<table.length&&table[i]!==sep&&!/[\r\n]/.test(table[i]))fail('quote',pos());
+   }else{
+    const begin=i;
+    while(i<table.length&&table[i]!==sep&&!/[\r\n]/.test(table[i])){
+     if(table[i]==='"')fail('quote',pos());
+     i++;
+    }
+    s=table.slice(begin,i);
+   }
+   cells.push(s);locations.push({...at,end:i});
+   if(table[i]!==sep)break;
+   i++;
+  }
+  if(i<table.length)newline();
+  if(!head){
+   const keys=cells.map(x=>x.trim());
+   keys.forEach((field,j)=>{
+    if(!nameOK(field)||keys.indexOf(field)!==j)fail('header',locations[j]);
+    if(!names.includes(field))fail('unknown',{field,...locations[j]});
+   });
+   for(const field of names){
+    const rule=Object.hasOwn(fields,field)?fields[field]:{};
+    if(!keys.includes(field)&&rule.required!==false&&!rule.default?.trim()){
+     const end=locations.at(-1).end;
+     fail('missingHeader',{field,index:end,end,line:1,column:end+1});
+    }
+   }
+   head=keys;
+  }else{
+   if(head.length!==cells.length)fail('width',locations[0]);
+   rows.push(Object.fromEntries(head.map((k,j)=>[k,cells[j]])));
+   points.push({first:locations[0],cells:new Map(head.map((k,j)=>[k,locations[j]]))});
+  }
+ }
+ if(!rows.length)fail('rows',pos());
+ return {rows,points};
+}
+function substitute(t,tokens,values,remaining,row,onSpan){
+ const parts=[];let offset=0,length=0;
+ for(const {name,index,end} of tokens){
+  remaining-=index-offset+values[name].length;
+  if(remaining<0)return null;
+  length+=index-offset;
+  onSpan?.(row,name,length,length+values[name].length);
+  length+=values[name].length;
+  parts.push(t.slice(offset,index),values[name]);offset=end;
+ }
+ if(t.length-offset>remaining)return null;
+ parts.push(t.slice(offset));return parts.join('');
+}
+function render(args,onSpan){
+ const {template,fields={},language:lang,table}=args;
+ const meta=inspect(args);
+ const bad=error=>({errors:[error],valid:0,results:[]});
+ if(meta.errors.length)return bad(meta.errors[0]);
+ let {rows}=args,points=[];
+ if(table!==undefined){
+  if(rows!==undefined)return bad(issue(lang,'data'));
+  try{({rows,points}=parseTable(table,meta.names,lang,fields))}catch(e){if(e.code) return bad(e);throw e}
+ }
+ if(!Array.isArray(rows)||!rows.length||rows.length>limits.rows)return bad(issue(lang,'data'));
+ let remaining=limits.output,input=0,valid=0;
+ const results=[];
+ for(const [i,values] of rows.entries()){
+  if(!record(values)||Object.keys(values).length>limits.names)return bad(issue(lang,'data',{row:i+1}));
+  const row=i+1,errors=[],resolved=Object.create(null);
+  const push=(code,field)=>errors.push(issue(lang,code,{row,field,...(points[i]?.cells.get(field)||points[i]?.first)}));
+  for(const key of Object.keys(values)){
+   if(!meta.names.includes(key)){push('unknown',key.slice(0,64));break}
+  }
+  for(const name of meta.names){
+   const r=Object.hasOwn(fields,name)?fields[name]:{};
+   let v=Object.hasOwn(values,name)?values[name]:'';
+   if(Number.isFinite(v))v=String(v);
+   if(typeof v!=='string'||v.length>limits.cell){push('cell',name);continue}
+   input+=v.length;
+   if(input>limits.input)return bad(issue(lang,'size'));
+   if(!v.trim())v=r.default?.trim()?r.default:'';
+   const problem=v?valueProblem(r.type,v,r.options):r.required===false?null:'required';
+   if(problem)push(problem,name);
+   resolved[name]=v;
+  }
+  const result={row,errors};
+  if(!errors.length){
+   result.text=substitute(template,meta.tokens,resolved,remaining,row,onSpan);
+   if(result.text===null)return bad(issue(lang,'size'));
+   valid++;remaining-=result.text.length;
+  }
+  results.push(result);
+ }
+ return {errors:[],valid,results};
+}
+module.exports={inspect,render,limits};
+
+return module.exports})();
+const words={
+  "en": {
+    "local": "Offline",
+    "find": "Find action",
+    "guide": "Guide",
+    "dark": "Use dark theme",
+    "light": "Use light theme",
+    "language": "Language",
+    "title": "Prompt template",
+    "demo": "Example",
+    "mine": "Custom",
+    "new": "New",
+    "open": "Open",
+    "save": "Save template",
+    "editor": "Template editor",
+    "start": "Write an instruction. Add {{name}} wherever a value should go.",
+    "insert": "Insert field",
+    "clock": "Date & time",
+    "sample": "Examples",
+    "values": "Field values",
+    "mode": "Input mode",
+    "single": "Single",
+    "batch": "Batch table",
+    "headers": "Insert headers",
+    "load": "Load CSV / TSV",
+    "rules": "Field rules",
+    "table": "Batch data",
+    "paste": "Paste a table with field names on the first line.",
+    "tableNote": "Use commas or tabs. Data row 1 starts below the header.",
+    "tip": "* Required. Use the sliders beside a field to set its rules and default.",
+    "preview": "Live preview",
+    "prev": "Previous row",
+    "next": "Next row",
+    "pick": "Preview row",
+    "system": "System prompt",
+    "result": "Rendered text",
+    "highlight": "Highlight values",
+    "copy": "Copy prompt",
+    "text": "Save TXT",
+    "all": "All as JSON",
+    "foot": "Only the prompt text is copied. Your work stays in this tab.",
+    "kind": "Field type",
+    "plain": "Text",
+    "num": "Number",
+    "date": "Date (YYYY-MM-DD)",
+    "choice": "Choice",
+    "options": "Options · one per line",
+    "def": "Default value (optional)",
+    "req": "Required",
+    "ruleHint": "Blank values use the default first. Without a default, optional fields become empty text.",
+    "cancel": "Cancel",
+    "apply": "Apply rules",
+    "syntax": "Type {{name}} or use Insert field. Use letters, digits and underscores, up to 64 characters. Start with a letter or underscore. Repeat a name to reuse its value.",
+    "name": "Field name",
+    "close": "Close",
+    "editing": "Set types and defaults beside each field. Date & time inserts a fixed local value in the template. Expressions are never evaluated.",
+    "batchHelp": "Paste a spreadsheet or load a UTF-8 CSV or TSV. Match headers exactly. Double quotes inside quoted cells. Select an error to jump to it. You can preview valid rows while fixing others.",
+    "export": "Save and reopen",
+    "exportHelp": "Save template keeps rules and defaults in JSON, excluding entered values. Open accepts this JSON or plain TXT. Save TXT takes the current prompt. Batch JSON contains all valid prompts in order once every row passes. Only language is remembered. No model is called.",
+    "bounds": "Limits in UTF-16 units · template 32,000 · 64 fields · 512 placeholders · 500 rows · 8,192 per value · 1,000,000 total output. Files up to 2 MiB.",
+    "findHint": "Use ↑ or ↓ to choose. Enter focuses a control. Esc returns to your work.",
+    "empty": "No matching actions.",
+    "emptyForm": "Insert a field in the template to fill it here.",
+    "emptyProof": "Your finished prompt will appear here.",
+    "correct": "Correct the selected row to preview it.",
+    "replace": "Replace the template, field values and batch table? Save your work first if needed.",
+    "replaceTable": "Replace the current table?",
+    "replaceSelection": "Replace the selected text?",
+    "optional": "Optional",
+    "choose": "Select a value",
+    "default": "Default",
+    "invalid": "Check value",
+    "config": "Rules for {name}",
+    "now": "Choose a local timestamp to insert as plain text. It stays fixed until you edit it.",
+    "examples": "Load an editable example with single values and a batch table.",
+    "coast": "Coastal field guide",
+    "release": "Release notes",
+    "brief": "Daily research brief",
+    "line": "Line {line}, column {column}",
+    "row": "Row {n}",
+    "ready": "Ready",
+    "fix": "Needs attention",
+    "progress": "{n} of {total} ready",
+    "chars": "{n} characters",
+    "more": "Showing the first 8 issues. Fix these to see more.",
+    "copied": "Prompt copied",
+    "manualCopy": "Text selected. Press Ctrl+C or ⌘C to copy.",
+    "reading": "Reading file…",
+    "failed": "Could not open the file",
+    "badFile": "Choose UTF-8 text or a saved template JSON, up to 2 MiB. Your work is unchanged.",
+    "done": "Download requested",
+    "fileBusy": "Finish reading the file first.",
+    "wrongName": "Use a valid field name. Reserved names include __proto__, prototype and constructor.",
+    "incomplete": "Check the template above.",
+    "badRule": "Check the default and options. Use up to 64 distinct, nonempty options of 256 characters each.",
+    "readOnly": "No field names to insert.",
+    "fallback": "Storage unavailable. Language applies to this tab only.",
+    "badNumber": "Use a decimal number.",
+    "edited": "Your template has unsaved changes."
+  },
+  "zh-CN": {
+    "local": "离线运行",
+    "find": "查找操作",
+    "guide": "指南",
+    "dark": "切换到深色",
+    "light": "切换到浅色",
+    "language": "语言",
+    "title": "指令模板",
+    "demo": "示例",
+    "mine": "自定义",
+    "new": "新建",
+    "open": "打开",
+    "save": "保存模板",
+    "editor": "模板编辑区",
+    "start": "输入指令，在需要填值的位置写 {{name}}。",
+    "insert": "插入字段",
+    "clock": "日期与时间",
+    "sample": "示例库",
+    "values": "字段值",
+    "mode": "输入方式",
+    "single": "单条",
+    "batch": "批量表格",
+    "headers": "插入表头",
+    "load": "导入 CSV / TSV",
+    "rules": "字段规则",
+    "table": "批量数据",
+    "paste": "粘贴表格，第一行为字段名。",
+    "tableNote": "用逗号或制表符分隔。表头下方是第 1 条数据。",
+    "tip": "* 表示必填。点击字段旁的调节按钮设置规则和默认值。",
+    "preview": "实时预览",
+    "prev": "上一条",
+    "next": "下一条",
+    "pick": "预览行",
+    "system": "系统指令",
+    "result": "成稿正文",
+    "highlight": "突出显示填入值",
+    "copy": "复制成稿",
+    "text": "保存 TXT",
+    "all": "全部存为 JSON",
+    "foot": "仅复制成稿正文。当前内容只保留在此标签页。",
+    "kind": "字段类型",
+    "plain": "文本",
+    "num": "数字",
+    "date": "日期 (YYYY-MM-DD)",
+    "choice": "选项",
+    "options": "选项 · 每行一项",
+    "def": "默认值（可选）",
+    "req": "必填",
+    "ruleHint": "空值先用默认值填充。没有默认值的选填字段将替换为空文本。",
+    "cancel": "取消",
+    "apply": "应用规则",
+    "syntax": "输入 {{name}} 或使用“插入字段”。名称可含文字、数字和下划线，最多 64 个字符，首位不能用数字。同名字段会共用一个值。",
+    "name": "字段名",
+    "close": "关闭",
+    "editing": "在字段右侧设置类型和默认值。“日期与时间”在模板中插入固定的本地时间值。不会计算表达式。",
+    "batchHelp": "粘贴表格，或打开 UTF-8 的 CSV 或 TSV。表头需与字段名一致。带引号单元格内的双引号写两次。点错误可跳转定位。修正时可先预览正确行。",
+    "export": "保存与重新打开",
+    "exportHelp": "“保存模板”将规则和默认值存入 JSON，不含本次填写值。“打开”支持此 JSON 或纯文本 TXT。TXT 成稿保存当前行，全部行通过后可按顺序导出整批 JSON。只记住语言，不调用模型。",
+    "bounds": "按 UTF-16 单位计，模板最多 32,000，字段 64 个，占位符 512 处，数据 500 行，每个值 8,192，总输出 1,000,000。文件上限 2 MiB。",
+    "findHint": "用 ↑ 或 ↓ 选择，回车聚焦控件，Esc 返回编辑。",
+    "empty": "没有匹配的操作。",
+    "emptyForm": "先在模板中插入字段，然后在这里填写。",
+    "emptyProof": "成稿将在这里显示。",
+    "correct": "修正当前行后即可预览。",
+    "replace": "要替换模板、填写值和批量表格吗？如有需要，请先保存当前工作。",
+    "replaceTable": "要替换当前表格吗？",
+    "replaceSelection": "要替换选中的内容吗？",
+    "optional": "选填",
+    "choose": "请选择",
+    "default": "默认",
+    "invalid": "请检查此值",
+    "config": "{name} 的规则",
+    "now": "选择本地日期或时间，以纯文本插入。插入后不会自动变化。",
+    "examples": "载入可编辑的示例，含单条填写值和批量表格。",
+    "coast": "海岸观察指南",
+    "release": "版本更新说明",
+    "brief": "每日研究简报",
+    "line": "第 {line} 行，第 {column} 列",
+    "row": "第 {n} 条",
+    "ready": "就绪",
+    "fix": "需要修正",
+    "progress": "已就绪 {n} / {total}",
+    "chars": "{n} 个字符",
+    "more": "先显示前 8 处问题，修正后可继续查看。",
+    "copied": "已复制成稿",
+    "manualCopy": "已选中文本。按 Ctrl+C 或 ⌘C 复制。",
+    "reading": "正在读取文件…",
+    "failed": "无法打开文件",
+    "badFile": "请选择不超过 2 MiB 的 UTF-8 文本或已保存的模板 JSON。当前内容已保留。",
+    "done": "已请求下载",
+    "fileBusy": "请先等待读取完成。",
+    "wrongName": "请输入有效字段名。不能使用 __proto__、prototype 和 constructor。",
+    "incomplete": "请检查上方模板。",
+    "badRule": "请检查默认值和选项。最多 64 个不重复的非空选项，每项不超过 256 个字符。",
+    "readOnly": "没有可插入的字段名。",
+    "fallback": "存储不可用，语言设置只在此标签页生效。",
+    "badNumber": "请填写十进制数。",
+    "edited": "模板更改尚未保存。"
+  }
+}
+;
+const $=id=>document.getElementById(id);
+const elem=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
+const editor=$('template'),table=$('table'),proof=$('proof');
+const icons={
+ shield:'M12 3 4 6v5q0 7 8 10 8-3 8-10V6Z M8 12l3 3 5-6',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',
+ book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+ moon:'M20 14A9 9 0 0 1 10 3a9 9 0 1 0 10 11Z',
+ sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',
+ plus:'M5 12h14M12 5v14',open:'M3 18V5h7l2 3h8v3M3 19l3-8h16l-3 8Z',
+ save:'M4 3h13l4 4v14H3V3ZM8 3v6h8V3M7 21v-7h10v7',
+ braces:'M9 3c-7 0 0 9-7 9 7 0 0 9 7 9M15 3c7 0 0 9 7 9-7 0 0 9-7 9',
+ clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 6v7l4 2',
+ sample:'M3 4h5v16H3zM11 4v16M15 5l4-1 3 15-4 1Z',
+ single:'M5 3h11l3 3v15H5zM9 10h6M9 14h6',
+ grid:'M3 4h18v16H3ZM3 10h18M3 15h18M10 4v16',
+ sliders:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+ left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',
+ compass:'M12 1 14 9 23 12 14 14 12 23 10 14 1 12 10 9ZM5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2',
+ copy:'M9 9h12v12H9zM5 15H3V3h12v2',download:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',
+ stack:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+ check:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
+ warn:'M12 3 2 21h20ZM12 9v5m0 3v.2'
+};
+function svg(tag,attrs){
+ const el=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+ return el;
+}
+function icon(name,el=elem('i')){
+ const g=svg('svg',{viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':1.8,
+  'stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'});
+ g.append(svg('path',{d:icons[name]}));el.dataset.icon=name;el.replaceChildren(g);return el;
+}
+document.querySelectorAll('[data-icon]').forEach(el=>icon(el.dataset.icon,el));
+// Two families of contour lines on the paper header.
+for(let i=0;i<43;i++){
+ const u=i/42;
+ const d='M 260 '+(-16+u*4)+' C 383 '+(-48+u*77)+' 380 '+(126-85*u)+' 491 '+(76-51*u)+
+  ' S 595 '+(4+132*u)+' 691 '+(75+35*u);
+ $('waves').append(svg('path',{d,fill:'none',stroke:'var(--accent)','stroke-width':.8,opacity:.52}));
+}
+for(let i=0;i<23;i++){
+ const d='M 394 -4 Q 474 '+(172-i*5)+' 560 '+(57-i*1.4)+' T 703 '+(41+i);
+ $('waves').append(svg('path',{d,fill:'none',stroke:'var(--blue)','stroke-width':.75,opacity:.48}));
+}
+const samples={
+ coast:{
+  template:'You are a {{role}} creating a field guide to {{place}}.\n\nWrite for {{audience}} in a {{tone}} voice. Explain how the tide shapes this habitat, using one detail a visitor can spot from shore.\n\nEnd with a question that invites closer observation.',
+  fields:{role:{default:'naturalist'},tone:{type:'choice',options:['curious','playful','reflective','formal'],default:'curious'}},
+  values:{role:'marine ecologist',place:'Monterey Bay',audience:'young explorers',tone:'curious'},
+  table:'role,place,audience,tone\nmarine ecologist,Monterey Bay,young explorers,curious\npark ranger,Bay of Fundy,first-time visitors,playful\nfield biologist,Puget Sound,local students,reflective'
+ },
+ release:{
+  template:'Prepare release notes for {{product}} on {{date}}.\n\nLead with the change users will notice first. Summarize the supplied changes in {{count}} short bullets. Identify any manual steps. Do not infer missing details.',
+  fields:{date:{type:'date'},count:{type:'number',default:'3'}},
+  values:{product:'Atlas notebook',date:'2026-08-12',count:'4'},
+  table:'product,date,count\nAtlas notebook,2026-08-12,4\nTide journal,2026-09-01,'
+ },
+ brief:{
+  template:'今天是 {{日期}}。你是负责跟踪{{主题}}的研究助理。\n\n只使用用户给出的材料，分别列出观测、解释与待核实的说法。注明观测日期和资料出处，缺少证据时明确说明。\n\n按{{格式}}整理，供{{读者}}阅读。',
+  fields:{'日期':{type:'date'},'格式':{type:'choice',options:['要点','短文','表格'],default:'要点'},'读者':{default:'课题组'}},
+  values:{'日期':'2026-03-12','主题':'近岸海草床恢复','格式':'要点','读者':'野外调查小组'},
+  table:'日期,主题,格式,读者\n2026-03-12,近岸海草床恢复,要点,野外调查小组\n2026-03-13,潮间带水质,表格,监测团队'
+ }
+};
+const storageKey='LXPromptAcanthus.language';
+let lang='en',batch=false,demo=true,selection=0,current,meta,fieldName,noticeTimer;
+let fields=new Map(),values=new Map(),isTable=false,busy=false;
+try{if(localStorage.getItem(storageKey)==='zh-CN')lang='zh-CN'}catch{}
+const t=(key,p={})=>words[lang][key].replace(/\{(\w+)\}/g,(m,k)=>p[k]??m);
+function notify(key){
+ clearTimeout(noticeTimer);$('toast').textContent=t(key);
+ noticeTimer=setTimeout(()=>$('toast').textContent='',3200);
+}
+function label(el,text){el.setAttribute('aria-label',text);el.title=text}
+function pressed(el,v){el.setAttribute('aria-pressed',String(v))}
+function translate(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ document.querySelectorAll('[data-label]').forEach(e=>label(e,t(e.dataset.label)));
+ document.querySelectorAll('[data-placeholder]').forEach(e=>e.placeholder=t(e.dataset.placeholder));
+ pressed($('zh'),lang==='zh-CN');pressed($('en'),lang==='en');
+ $('toast').textContent='';
+}
+function language(id){
+ const scroll=window.scrollY,offset=proof.scrollTop;
+ lang=id;translate();refresh(true);proof.scrollTop=offset;window.scrollTo(0,scroll);
+ try{localStorage.setItem(storageKey,id)}catch{notify('fallback')}
+}
+$('en').onclick=()=>language('en');$('zh').onclick=()=>language('zh-CN');
+$('theme').onclick=()=>{
+ const dark=document.documentElement.classList.toggle('night');
+ $('theme').dataset.label=dark?'light':'dark';label($('theme'),t($('theme').dataset.label));
+ icon(dark?'sun':'moon',$('theme').firstElementChild);
+};
+function activeFields(){
+ return Object.fromEntries(meta.names.filter(n=>fields.has(n)).map(n=>[n,fields.get(n)]));
+}
+function model(){return {template:editor.value,fields:activeFields()}}
+function paint(el,text,segments){
+ const out=document.createDocumentFragment();let at=0;
+ for(const {name,index,end} of segments){
+  const mark=elem('mark',text.slice(index,end));mark.dataset.tone=meta.names.indexOf(name)%2;
+  out.append(text.slice(at,index),mark);at=end;
+ }
+ out.append(text.slice(at));el.replaceChildren(out);
+}
+function sync(){
+ $('mirror').style.width=editor.clientWidth+'px';
+ $('mirror').scrollTop=editor.scrollTop;
+}
+new ResizeObserver(sync).observe(editor);editor.onscroll=sync;
+function option(value,text){const o=elem('option',text);o.value=value;return o}
+function buildForm(){
+ $('form').replaceChildren();
+ if(!meta.names.length)$('form').append(elem('p',t('emptyForm')));
+ meta.names.forEach((name,i)=>{
+  const r=fields.get(name)||{},value=values.get(name)??'',box=elem('div');box.className='entry';
+  const title=elem('label',name+((r.required??true)&&!r.default?.trim()?' *':''));title.htmlFor='field'+i;
+  const input=elem(r.type==='choice'?'select':'textarea');
+  input.dataset.value=name;input.id=title.htmlFor;
+  const hint=r.default?t('default')+' · '+r.default:r.required===false?t('optional'):t('req');
+  if(r.type==='choice'){
+   input.append(option('',hint));r.options.forEach(v=>input.append(option(v,v)));
+   if(value&&!r.options.includes(value))input.append(option(value,t('invalid')+' · '+value));
+  }else{
+   input.placeholder=r.type==='date'?'YYYY-MM-DD':r.type==='number'&&!r.default?t('badNumber'):hint;
+   input.rows=1;
+  }
+  input.value=value;input.autocomplete='off';
+  input.oninput=()=>{values.set(name,input.value);demo=false;refresh()};
+  const edit=elem('button');edit.append(icon('sliders'));edit.className='icon';
+  edit.dataset.rule=name;label(edit,t('config',{name}));edit.onclick=()=>configure(name);
+  box.append(title,input,edit);$('form').append(box);
+ });
+}
+function locate(e,source){
+ if(source==='form'){
+  const control=[...document.querySelectorAll('[data-value]')].find(el=>el.dataset.value===e.field);
+  if(control)control.focus();return;
+ }
+ if(e.row&&current.results.length){selection=e.row-1;refresh()}
+ const area=source==='template'?editor:table;
+ const index=e.index??0;
+ area.focus();area.setSelectionRange(index,e.end??index+2);
+ const lines=area.value.slice(0,index).split('\n').length;
+ area.scrollTop=(lines-2)*parseFloat(getComputedStyle(area).lineHeight);
+ if(area===table)area.scrollLeft=Math.max(0,((e.column??1)-5)*9);
+}
+function showIssues(errors,source){
+ const list=$('issues');list.replaceChildren();list.hidden=!errors.length;
+ for(const e of errors.slice(0,8)){
+  const txt=[batch&&e.row?t('row',{n:e.row}):'',e.line?t('line',e):'',e.field,e.message].filter(Boolean).join(' · ');
+  const b=elem('button');b.append(icon('warn'),elem('span',txt));b.onclick=()=>locate(e,source);list.append(b);
+ }
+ if(errors.length>8)list.append(elem('p',t('more')));
+}
+function refresh(rebuild=false){
+ $('origin').textContent=t(demo?'demo':'mine');
+ if(rebuild){
+  meta=Core.inspect({template:editor.value,language:lang});
+  paint($('mirror'),editor.value+'\n',meta.tokens);sync();
+  buildForm();
+ }
+ $('count').textContent=meta.names.length;
+ pressed($('single'),!batch);pressed($('batch'),batch);
+ $('form').hidden=$('hint').hidden=batch;$('many').hidden=$('all').hidden=!batch;
+ const rows=[Object.fromEntries(meta.names.map(n=>[n,values.get(n)??'']))],spans=[];
+ current=Core.render({...model(),language:lang,...(batch?{table:table.value}:{rows})},
+  (row,name,index,end)=>{if(row===selection+1)spans.push({name,index,end})});
+ const {results,errors,valid}=current;
+ if(selection>=results.length&&selection!==0){selection=0;return refresh()}
+ const selected=results[selection],ok=selected?.text!==undefined;
+ $('pager').hidden=!batch||!results.length;
+ if(batch){
+  $('pick').replaceChildren(...results.map((r,i)=>option(i,t('row',{n:i+1})+(r.errors.length?' !':''))));
+  $('pick').value=selection;
+  $('prev').disabled=!selection;$('next').disabled=selection+1>=results.length;
+ }
+ const issues=errors.length?errors:results.flatMap(r=>r.errors);
+ showIssues(issues,meta.errors.length?'template':batch?'table':'form');
+ for(const el of document.querySelectorAll('[data-value]')){
+  el.setAttribute('aria-invalid',String(!batch&&issues.some(e=>e.field===el.dataset.value)));
+ }
+ const status=$('status');
+ status.classList.toggle('bad',!!issues.length);
+ status.replaceChildren(icon(issues.length?'warn':'check'),
+  batch&&results.length?t('progress',{n:valid,total:results.length}):t(issues.length?'fix':'ready'));
+ proof.classList.toggle('idle',!ok);
+ if(ok)paint(proof,selected.text,spans);
+ else proof.textContent=t(meta.errors.length?'incomplete':batch?'correct':'emptyProof');
+ $('stats').textContent=ok?t('chars',{n:Array.from(selected.text).length}):'';
+ $('copy').disabled=$('text').disabled=!ok;
+ $('all').disabled=!!issues.length||!results.length;
+ $('save').disabled=!!meta.errors.length;
+ $('head').disabled=!meta.names.length;
+ $('rules').disabled=!meta.names.length;
+}
+function mode(m){batch=m;selection=0;refresh()}
+function reset(data,isDemo){
+ editor.value=data.template;table.value=data.table||'';
+ fields=new Map(Object.entries(data.fields||{}));values=new Map(Object.entries(data.values||{}));
+ demo=isDemo;selection=0;batch=false;refresh(true);
+}
+editor.oninput=()=>{demo=false;refresh(true)};
+table.oninput=()=>{demo=false;refresh()};
+$('single').onclick=()=>mode(false);$('batch').onclick=()=>mode(true);
+$('prev').onclick=()=>{selection--;refresh()};
+$('next').onclick=()=>{selection++;refresh()};
+$('pick').onchange=()=>{selection=Number($('pick').value);refresh()};
+$('highlight').onchange=()=>proof.classList.toggle('noMarks',!$('highlight').checked);
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('help').onclick=()=>$('manual').showModal();
+function configure(name){
+ fieldName=name;
+ const r=fields.get(name)||{};
+ $('configTitle').textContent=t('config',{name});
+ $('type').value=r.type||'text';$('def').value=r.default||'';
+ $('req').checked=r.required!==false;$('options').value=(r.options||[]).join('\n');
+ $('ruleError').textContent='';$('type').onchange();
+ $('config').showModal();
+}
+$('type').onchange=()=>$('optBlock').hidden=$('type').value!=='choice';
+$('apply').onclick=()=>{
+ const rule={type:$('type').value,required:$('req').checked,default:$('def').value};
+ if(rule.type==='choice')rule.options=$('options').value.split('\n').filter(x=>x!=='');
+ if(Core.inspect({template:'{{'+fieldName+'}}',fields:{[fieldName]:rule}}).errors.length){
+  $('ruleError').textContent=t('badRule');return;
+ }
+ fields.set(fieldName,rule);demo=false;$('config').close();refresh(true);
+ if(!batch)$('field'+meta.names.indexOf(fieldName))?.focus();
+};
+function choose(title,intro,labels,action){
+ $('chooseTitle').textContent=t(title);$('intro').textContent=intro?t(intro):'';
+ $('choices').replaceChildren(...labels.map((v,i)=>{
+  const b=elem('button',v);b.onclick=()=>{$('choose').close();action(i)};return b;
+ }));
+ $('choose').showModal();
+}
+$('rules').onclick=()=>choose('rules','',meta.names,i=>configure(meta.names[i]));
+function canReplace(){return demo||confirm(t('replace'))}
+$('new').onclick=()=>{if(canReplace()){reset({template:''},false);editor.focus()}};
+$('sample').onclick=()=>{
+ const keys=Object.keys(samples);
+ choose('sample','examples',keys.map(k=>t(k)),i=>{if(canReplace())reset(samples[keys[i]],true)});
+};
+function insert(value){
+ if(editor.selectionStart!==editor.selectionEnd&&!confirm(t('replaceSelection')))return;
+ editor.setRangeText(value,editor.selectionStart,editor.selectionEnd,'end');
+ editor.focus();editor.oninput();
+}
+$('insert').onclick=()=>{$('key').value='';$('keyError').textContent='';$('add').showModal()};
+$('addNow').onclick=()=>{
+ const name=$('key').value.trim(),value='{{'+name+'}}';
+ const info=Core.inspect({template:value});
+ if(info.errors.length||info.names[0]!==name){$('keyError').textContent=t('wrongName');return}
+ $('add').close();insert(value);
+};
+$('key').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)$('addNow').click()};
+$('clock').onclick=()=>{
+ const now=new Date(),off=-now.getTimezoneOffset(),pad=n=>String(n).padStart(2,'0');
+ const iso=new Date(now.valueOf()+off*60000).toISOString().slice(0,19);
+ const stamps=[iso.slice(0,10),iso.slice(11),iso+(off>=0?'+':'-')+pad(Math.floor(Math.abs(off)/60))+':'+pad(Math.abs(off)%60)];
+ choose('clock','now',stamps,i=>insert(stamps[i]));
+};
+$('head').onclick=()=>{
+ if(table.value&&!confirm(t('replaceTable')))return;
+ table.value=meta.names.join(',')+'\n';table.focus();table.oninput();
+};
+function openFile(many){
+ if(busy)return notify('fileBusy');
+ isTable=many;
+ $('file').accept=many?'.csv,.tsv,.txt':'.json,.txt';
+ $('file').value='';$('file').click();
+}
+$('open').onclick=()=>openFile(false);$('load').onclick=()=>openFile(true);
+$('file').onchange=async()=>{
+ const file=$('file').files[0];if(!file)return;
+ busy=true;notify('reading');
+ try{
+  if(file.size>2097152)throw Error();
+  const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+  if(text.includes('\0'))throw Error();
+  if(isTable){
+   if(text.length>Core.limits.input)throw Error();
+   if(table.value&&!confirm(t('replaceTable')))return;
+   table.value=text;demo=false;mode(true);
+  }else{
+   const json=/\.json$/i.test(file.name),data=json?JSON.parse(text):{template:text};
+   if(!data||typeof data.template!=='string'||data.template.length>Core.limits.template||
+     Object.keys(data).some(k=>!['template','fields'].includes(k))||
+     (json&&Core.inspect(data).errors.length))throw Error();
+   if(canReplace())reset(data,false);
+  }
+ }catch{
+  $('noticeTitle').textContent=t('failed');$('noticeText').textContent=t('badFile');
+  $('notice').showModal();
+ }finally{busy=false;$('toast').textContent=''}
+};
+function download(name,value){
+ const json=name.endsWith('.json');
+ const blob=new Blob([json?JSON.stringify(value,null,2):value],{type:json?'application/json':'text/plain;charset=utf-8'});
+ const a=elem('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000);notify('done');
+}
+$('save').onclick=()=>download('template.json',model());
+$('text').onclick=()=>download('prompt-'+(selection+1)+'.txt',current.results[selection].text);
+$('all').onclick=()=>download('prompts.json',current.results.map(({row,text})=>({row,text})));
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(current.results[selection].text);notify('copied')}
+ catch{
+  const range=document.createRange();range.selectNodeContents(proof);
+  const s=window.getSelection();s.removeAllRanges();s.addRange(range);notify('manualCopy');
+ }
+};
+let matches=[],cursor=0,previous;
+function focusResult(i){
+ const target=matches[i]?.el;if(!target)return;
+ $('finder').close();target.focus();target.scrollIntoView({block:'nearest'});
+}
+function find(){
+ const term=$('query').value.trim().toLowerCase();cursor=0;
+ matches=[...document.querySelectorAll('header button,main button,main textarea,main input,main select')]
+  .filter(el=>el.getClientRects().length&&!el.disabled&&el!==$('find'))
+  .map(el=>({el,text:el.getAttribute('aria-label')||el.labels?.[0]?.textContent||el.textContent}))
+  .filter(x=>x.text.toLowerCase().includes(term));
+ $('matches').replaceChildren(...matches.map(({text},i)=>{
+  const b=elem('button',text);b.onclick=()=>focusResult(i);b.classList.toggle('active',!i);return b;
+ }));
+ if(!matches.length)$('matches').append(elem('p',t('empty')));
+}
+$('query').oninput=find;
+$('query').onkeydown=e=>{
+ if(e.isComposing||!matches.length)return;
+ if(e.key==='Enter'){e.preventDefault();focusResult(cursor)}
+ if(['ArrowUp','ArrowDown'].includes(e.key)){
+  e.preventDefault();const items=$('matches').children;items[cursor].classList.remove('active');
+  cursor=(cursor+(e.key==='ArrowDown'?1:-1)+matches.length)%matches.length;
+  items[cursor].classList.add('active');items[cursor].scrollIntoView({block:'nearest'});
+ }
+};
+$('find').onclick=()=>{
+ previous=document.activeElement;$('query').value='';find();$('finder').showModal();$('query').focus();
+};
+$('finder').oncancel=e=>{e.preventDefault();$('finder').close();previous?.focus()};
+document.addEventListener('keydown',e=>{
+ if(e.altKey&&(e.key==='/'||e.code==='Slash')&&!document.querySelector('dialog[open]')){
+  e.preventDefault();$('find').onclick();
+ }
+});
+translate();reset(samples.coast,true);
+</script>
+</body></html>

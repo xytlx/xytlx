@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-{{HASH}}'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LXSpoolFeather</title>
+<link rel="icon" href="{{ICON}}">
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header class="flex">
+  <img width="42" height="42" src="{{ICON}}" alt="">
+  <h1>LXSpoolFeather</h1>
+  <span class="subtitle" data-t="title"></span>
+  <div class="spacer"></div>
+  <button id="actions" class="bare" data-icon="command"><span data-t="findAction"></span><kbd>Alt /</kbd></button>
+  <button class="bare square" id="help" data-icon="help" data-label="help"></button>
+  <div class="switch flex" role="group" data-label="local">
+    <button id="en" lang="en">English</button>
+    <button id="zh" lang="zh-CN">简体中文</button>
+  </div>
+  <button class="primary" id="paste" data-icon="paste"><span data-t="paste"></span></button>
+</header>
+<main>
+  <div class="source flex">
+    <span data-icon="terminal"></span><strong id="source"></strong><span id="badge" data-t="sampleLabel"></span>
+    <span id="stats"></span>
+    <div class="spacer"></div>
+    <button class="bare" id="sample" data-icon="sample" data-t="sample"></button>
+    <button class="bare" id="clear" data-icon="trash" data-t="clear"></button>
+  </div>
+  <div class="workspace">
+    <section class="reader" data-label="readArea">
+      <div class="toolbar flex">
+        <div class="search flex">
+          <span data-icon="search" aria-hidden="true"></span>
+          <input id="query" data-ph="search" aria-describedby="searchHint" autocomplete="off" spellcheck="false">
+          <span id="searchHint" data-t="case" hidden></span>
+          <span id="count" aria-live="polite"></span>
+          <button class="square bare" id="prevHit" data-label="previous" data-icon="up"></button>
+          <button class="square bare" id="nextHit" data-label="next" data-icon="down"></button>
+        </div>
+        <div class="goto flex">
+          <input id="jump" inputmode="numeric" autocomplete="off" data-ph="go">
+          <button class="square bare" id="go" data-icon="enter" data-label="jump"></button>
+        </div>
+      </div>
+      <div id="result" class="flex" hidden>
+        <span id="foundAt"></span><div class="spacer"></div><button class="bare" id="useHit" data-t="useHit" data-icon="range"></button>
+      </div>
+      <div class="viewport">
+        <div id="rows" tabindex="0" data-label="readArea"></div>
+        <canvas id="map" role="slider" tabindex="0" aria-orientation="vertical" aria-valuemin="1" data-label="map"></canvas>
+        <div id="empty" hidden><span data-icon="terminal"></span><h2 data-t="start"></h2><p data-t="emptyHint"></p>
+          <button class="primary" id="begin" data-t="paste" data-icon="paste"></button></div>
+      </div>
+      <div class="pager flex">
+        <span id="visible"></span><div class="spacer"></div>
+        <button id="firstPage" class="square bare" data-label="first" data-icon="first"></button>
+        <button id="prevPage" class="square bare" data-label="prevPage" data-icon="left"></button>
+        <label for="page" data-t="pages"></label><input id="page" inputmode="numeric" autocomplete="off" data-label="endpage">
+        <span id="pages"></span>
+        <button id="nextPage" class="square bare" data-label="nextPage" data-icon="right"></button>
+        <button id="lastPage" class="square bare" data-label="last" data-icon="last"></button>
+      </div>
+    </section>
+    <aside>
+      <section class="range">
+        <h2 data-icon="range" data-t="range"></h2>
+        <div class="limits">
+          <label><span data-t="from"></span><input id="from" autocomplete="off" inputmode="numeric"></label>
+          <span data-icon="right"></span>
+          <label><span data-t="to"></span><input id="to" autocomplete="off" inputmode="numeric"></label>
+        </div>
+        <div class="choices flex"><button id="usePage" data-t="pageRange"></button><button id="all" data-t="all"></button></div>
+        <button id="showRange" class="bare" data-label="show"><span id="selection"></span><span data-icon="jump"></span><span id="weight"></span></button>
+        <p id="rangeError" role="alert" hidden></p>
+        <div class="take flex">
+          <button class="export" id="save" data-icon="download" data-t="save"></button>
+          <button id="copy" data-icon="copy" data-t="copy"></button>
+        </div>
+        <p class="small" data-t="exportInfo"></p>
+      </section>
+      <section class="edges">
+        <h2 data-icon="edges" data-t="edges"></h2>
+        <button id="startJump" class="edge bare">
+          <span class="flex"><span data-t="head"></span><i>1</i><span data-icon="jump"></span></span>
+          <code id="head"></code>
+        </button>
+        <button id="endJump" class="edge bare">
+          <span class="flex"><span data-t="tail"></span><i id="final"></i><span data-icon="jump"></span></span>
+          <code id="tail"></code>
+        </button>
+      </section>
+    </aside>
+  </div>
+</main>
+<footer class="flex">
+  <span class="online flex" data-icon="shield" data-t="privacy"></span>
+  <div id="status" role="status" aria-live="polite"></div><span id="hint" data-t="hint"></span>
+  <div class="spacer"></div><span class="flex offline" data-t="offline"></span>
+</footer>
+<dialog id="inputBox" aria-labelledby="pasteTitle">
+  <h2 id="pasteTitle" data-t="paste"></h2>
+  <p data-t="inputHint"></p>
+  <textarea autofocus id="draft" rows="10" spellcheck="false" autocomplete="off" data-ph="inputLabel"></textarea>
+  <div id="previewNote" class="flex" hidden><span id="previewText"></span><button id="restart" data-t="restart"></button></div>
+  <p id="inputError" role="alert"></p>
+  <div class="buttons flex"><button id="cancelPaste" data-t="cancel"></button><button class="primary" id="load" data-t="load"></button></div>
+</dialog>
+<dialog id="confirmBox" aria-labelledby="confirmTitle">
+  <h2 id="confirmTitle"></h2><p id="confirmText"></p>
+  <div class="buttons flex"><button autofocus id="cancel" data-t="cancel"></button><button class="primary" id="confirm"></button></div>
+</dialog>
+<dialog id="helpBox" aria-labelledby="helpTitle">
+  <h2 id="helpTitle" data-t="help"></h2>
+  <p data-t="helpIntro"></p><p data-t="helpRead"></p><p data-t="helpMap"></p><p data-t="helpExport"></p><p data-t="helpSession"></p>
+  <div class="buttons flex"><button id="close" data-t="close"></button></div>
+</dialog>
+<dialog id="actionBox" aria-labelledby="actionTitle">
+  <h2 id="actionTitle" data-t="findAction"></h2>
+  <input autofocus id="actionQuery" data-ph="actionInput" autocomplete="off">
+  <div id="options"></div><p data-t="actionHelp"></p>
+</dialog>
+<script>{{CODE}}</script>
+</body>
+</html>

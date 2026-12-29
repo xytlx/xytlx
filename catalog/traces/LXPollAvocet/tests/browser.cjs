@@ -1,0 +1,81 @@
+'use strict';
+const {chromium}=require('playwright'),a=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {pathToFileURL}=require('node:url');
+const file=path.resolve(process.argv[2]),channel=process.argv[3],url=pathToFileURL(file).href;
+const captures=process.env.AVOCET_SHOTS,axe=process.env.AXE_JS||process.env.AXE_PATH;
+const log=[{task:'作业 <b>一',type:'start',at:1},{task:'作业 <b>一',type:'poll',at:4,id:'one'},
+  {task:'作业 <b>一',type:'return',at:5,id:'one',status:'empty',tokens:161},
+  {task:'作业 <b>一',type:'complete',at:12}].map(x=>JSON.stringify(x)).join('\n');
+(async()=>{
+ a.ok(['chrome','msedge'].includes(channel));
+ const browser=await chromium.launch({channel,headless:true,timeout:90000});
+ try{
+ const context=await browser.newContext({locale:'zh-CN',offline:true,viewport:{width:1440,height:900}});
+ const requests=[],errors=[];
+ context.on('request',r=>{if(/^https?:/i.test(r.url()))requests.push(r.url())});
+ const page=await context.newPage();
+ page.setDefaultTimeout(30000);
+ page.on('pageerror',e=>errors.push(e.message));
+ const $=s=>page.locator(s),click=s=>$(s).click(),key=s=>page.keyboard.press(s);
+ const language=async l=>a.equal(await $('html').getAttribute('lang'),l);
+ const shot=async name=>{
+   await page.mouse.move(1,1);
+   if(captures)await page.screenshot({path:path.join(captures,name+'.png'),animations:'disabled',fullPage:name==='action'});
+ };
+ const fit=async()=>a.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ const audit=async()=>{
+   if(!axe)return;
+   if(!await page.evaluate(()=>!!window.axe))await page.evaluate(fs.readFileSync(axe,'utf8'));
+   const bad=await page.evaluate(async()=> (await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}})).violations.map(x=>[x.id,x.nodes.slice(0,3).map(n=>[n.target,n.failureSummary])]));
+   a.deepEqual(bad,[]);
+ };
+ await page.goto(url);await language('en');await $('#timeline svg').first().waitFor();
+ await fit();await shot('en');await audit();
+ a.equal(await $('#count').innerText(),'70');
+ a.ok((await page.locator('main').ariaSnapshot()).includes('Polling diagnostics'));
+ await $('#timeline .lane').first().click();a.equal(await $('#taskFilter').inputValue(),'0');
+ await click('#next');await click('#prev');await $('#taskFilter').selectOption('');await click('#overview');
+ await $('#load').focus();await key('Alt+/');await $('#query').fill('export');await key('Escape');
+ a.equal(await page.evaluate(()=>document.activeElement.id),'load');
+ await key('Alt+/');await $('#query').fill('export');await key('Enter');
+ a.equal(await page.evaluate(()=>document.activeElement.id),'export');
+ await $('#budget').fill('1');await click('#apply');await $('#analysis').getByText(/1 s\b/).first().waitFor();await click('#ledger');
+ await $('#filter').selectOption('empty');await shot('action');await audit();
+ await click('#zh');await language('zh-CN');a.equal(await $('#filter').inputValue(),'empty');
+ await click('#overview');a.equal(await $('#budget').inputValue(),'1');await click('#reset');
+ await $('#budget').fill('20');await click('#apply');await shot('zh');await audit();
+ await page.reload();await language('zh-CN');await click('#en');
+ await click('#load');await click('#sampleLoad');const sampleText=await $('#raw').inputValue();
+ await $('#file').setInputFiles({name:'sample-copy.log',mimeType:'text/plain',buffer:Buffer.from(sampleText)});
+ await click('#acceptFile');await click('#analyze');await $('#importer').waitFor({state:'hidden'});
+ a.equal(await $('#source').textContent(),'Imported trace');
+ await click('#load');await audit();await $('#raw').fill('');await click('#analyze');await $('#message').waitFor({state:'visible'});
+ await $('#file').setInputFiles({name:'large.log',mimeType:'text/plain',buffer:Buffer.alloc(1048577)});
+ await $('#message').getByText(/MiB/).waitFor();
+ await $('#raw').fill('bad trace');await click('#analyze');await $('#message').getByText(/JSON/).first().waitFor();
+ a.equal(await $('#raw').inputValue(),'bad trace');
+ await $('#file').setInputFiles({name:'日志 输入.jsonl',mimeType:'text/plain',buffer:Buffer.from(log)});
+ await $('#acceptFile').waitFor();await click('#acceptFile');
+ await click('#analyze');await $('#importer').waitFor({state:'hidden'});
+ a.equal(await $('#count').innerText(),'1');a.ok((await $('#timeline').innerText()).includes('作业 <b>一'));
+ await click('#zh');await click('#load');a.equal(await $('#raw').inputValue(),log);await key('Escape');
+ await $('#fixed').fill('0');await click('#apply');await $('#settingError').waitFor({state:'visible'});
+ a.equal(await $('#export').isDisabled(),true);
+ await $('#fixed').fill('2');await click('#apply');
+ const pending=page.waitForEvent('download');await click('#export');
+ const report=JSON.parse(fs.readFileSync(await (await pending).path(),'utf8'));
+ a.equal(report.observed.knownTokens,161);a.equal(report.simulation.fixed.requests,6);
+ a.equal(report.tasks[0].task,'作业 <b>一');a.equal(report.source,'user');
+ await click('#load');await $('#raw').fill('{"type":"poll","task":"Z","at":0,"id":"p"}');
+ await click('#analyze');await $('#importer').waitFor({state:'hidden'});
+ await $('#analysis').getByText(/完成时点/).first().waitFor();
+ await page.setViewportSize({width:960,height:760});await fit();
+ await page.evaluate(()=>localStorage.setItem('LXPollAvocet.language','bad'));await page.reload();await language('en');
+ await page.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('blocked')}}));
+ await page.reload();await language('en');await click('#zh');await language('zh-CN');await click('#en');
+ await page.setViewportSize({width:800,height:650});await fit();await click('#help');await audit();await key('Escape');
+ await page.evaluate(()=>document.documentElement.style.fontSize='200%');await fit();
+ a.deepEqual(requests,[]);a.deepEqual(errors,[]);
+ console.log(channel,browser.version(),'offline, languages, search, ledger, recovery, import, filters, budget, export, storage, layout OK',axe?'axe OK':'');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});

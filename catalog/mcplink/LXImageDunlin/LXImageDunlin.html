@@ -1,0 +1,818 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob: data:; script-src 'sha256-UN+Y/2F/up496GeGChDG7Q3mLCmZCcnEz4qUwR7MbyM='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>LXImageDunlin</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyNDU3ZGMiLz4KPHBhdGggZmlsbD0iI2EzZmZmZiIgZD0iTTggNDUgMjQgMjBsMTggMjZ6Ii8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Im0xMSAxMyAyMSA5IDExLTYgMTQgNi0xMiAxLTkgMTN6Ii8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Im0yOCA0NyAxNi0xNSAxMiAxNXoiLz4KPC9zdmc+Cg==">
+<style>*{box-sizing:border-box}
+:root{--blue:#2454dc;--ink:#102044;--muted:#50617e;--line:#d8e0ef;--paper:#f3f6fc;--night:#0d1528;--accent:#8cdcfb;font:15px/1.5 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+[hidden]{display:none!important}
+body,h1,h2,h3,p,dl,dd{margin:0}
+.wrap{width:94%;max-width:1560px;margin:auto}
+.row,.brand,.valid,[data-icon],button{display:flex;align-items:center;gap:9px}
+.row{min-width:0;flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap{padding:15px 0}
+.brand{font-size:21px;letter-spacing:-.75px;font-weight:720;gap:12px}
+.subtitle{padding-left:19px;border-left:1px solid var(--line);margin-left:10px;color:var(--muted);font-size:14px}
+button{border:1px solid #cad5e8;border-radius:8px;background:white;color:var(--ink);min-height:39px;justify-content:center;padding:8px 15px;line-height:1.4;font-family:inherit;font-weight:600;font-size:14px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+button:hover:not(:disabled){background:#eaf1ff;border-color:#abc0f5;color:#133eb7}
+button:disabled{cursor:default;opacity:.48}
+:focus-visible{outline:3px solid #3b88fa;outline-offset:3px}
+svg{flex:none;display:block;width:18px;height:18px}
+.plain{background:transparent;border-color:transparent;color:#405270;padding:7px 10px}
+.primary{background:var(--blue);color:white;border-color:var(--blue)}
+.primary:hover:not(:disabled){background:#143dbc;border-color:#143dbc;color:white}
+#find kbd{font:12px "Segoe UI",sans-serif;border:1px solid var(--line);background:#f7f9ff;border-radius:5px;padding:2px 6px}
+.intro{padding:25px 0 22px;gap:14px}
+.intro>.grow{flex-basis:310px}
+h1{font-size:30px;line-height:1.22;letter-spacing:-.9px;font-weight:680}
+.title{gap:13px}
+#badge,.valid{font-weight:650;line-height:1.5;font-size:12px;padding:4px 9px;border-radius:6px}
+#badge{color:#633bb0;background:#eae5ff}
+#badge.own{background:#e0eafe;color:#1843ac}
+.source{color:var(--muted);font-size:14px;margin-top:7px;gap:10px}
+#source{font-weight:500;max-width:min(32vw,315px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#summary:not(:empty):before{content:"";height:12px;display:inline-block;border-left:1px solid #b1bfd9;margin-right:11px}
+#issues{background:#e8e1ff;color:#552d99;min-height:27px;padding:1px 8px;border:0;font-size:13px}
+.rule{display:block;height:22px;width:1px;margin:0 6px;background:var(--line)}
+.actions{gap:10px}
+.actions button{min-height:43px}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) clamp(322px,25vw,388px);gap:20px;min-height:clamp(590px,calc(100vh - 240px),925px)}
+#viewer,aside{border-radius:15px;box-shadow:0 4px 12px #09246008;overflow:hidden}
+#viewer{display:grid;grid-template-rows:auto 1fr auto;background:var(--night);color:white;min-height:530px;min-width:0;--line:#34425c}
+.toolbar{background:#151f35;padding:11px 18px;border-bottom:1px solid #26334d;gap:6px}
+#counter{font:600 13px/1.4 Consolas,monospace;color:var(--accent);border:1px solid #394c6f;border-radius:6px;padding:4px 10px;letter-spacing:.5px}
+#filename{font-weight:500;margin-left:8px;font-size:14px;color:#e6edff}
+#viewer button{border-color:transparent;background:transparent;color:#dce7ff;min-width:34px;padding:5px;min-height:34px}
+#viewer button:hover:not(:disabled){background:#304264;color:white}
+#viewer button:focus-visible{outline-color:#a0edff}
+#viewer #fit{min-width:62px;background:#25334e;color:white;font-weight:500;font-size:13px}
+#viewer.expanded{position:fixed;inset:0;z-index:4;border-radius:0;min-height:0}
+.stage{position:relative;display:grid;place-items:center;min-height:260px;background:radial-gradient(#deeaff12 .85px,transparent 1px) 0 0/16px 16px,#0c1324}
+#surface{position:absolute;inset:0;overflow:auto;display:flex;padding:22px 67px;scrollbar-color:#425478 var(--night)}
+#photo{margin:auto;object-fit:contain;display:block;box-shadow:0 6px 22px #03081a70;flex:none}
+#empty{z-index:1;text-align:center;max-width:480px;padding:18px}
+#empty svg{width:44px;height:44px;color:var(--accent);margin:0 auto 12px}
+#empty p{color:#bfcfe8;margin:8px 0 14px}
+#viewer #retry{background:#263b63;padding:9px 14px;margin:auto}
+#retry svg{width:18px;height:18px;margin:0}
+#viewer #prev,#viewer #next{background:#1c2941ed;position:absolute;top:calc(50% - 20px);width:40px;height:40px;border:1px solid #364865;border-radius:50%}
+#viewer #prev:hover,#viewer #next:hover{background:#31486a}
+#prev{left:15px}#next{right:15px}
+#prev svg,#next svg{width:22px;height:22px}
+.film{background:#111c31;border-top:1px solid #2a3650;min-width:0}
+#strip{display:flex;gap:13px;padding:16px 22px 18px;overflow:auto;scrollbar-width:thin;scrollbar-color:#43577c #142039}
+#strip:empty{display:none}
+#strip:before,#strip:after{content:"";margin:auto}
+#viewer #strip button{position:relative;padding:3px;flex:0 0 clamp(98px,10vw,156px);aspect-ratio:1.72;border:2px solid transparent;border-radius:9px;overflow:hidden}
+#viewer #strip button[aria-pressed=true]{border-color:var(--accent);background:#1c354f}
+#strip img{border-radius:4px;display:block;width:100%;height:100%;object-fit:cover}
+#strip span{position:absolute;left:8px;bottom:8px;background:#061328db;color:#fff;font:600 12px Consolas,monospace;padding:2px 5px;border-radius:4px}
+#strip [aria-pressed=true] span{background:var(--accent);color:#041733}
+aside{background:white;border:1px solid var(--line);display:flex;flex-direction:column}
+.inspect{padding:24px 25px 18px;flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:16px}
+h2{font-size:19px;line-height:1.35;letter-spacing:-.3px;font-weight:680}
+h3{font-size:16px;font-weight:650}
+h3 svg{color:var(--blue)}
+.valid{color:#076247;background:#dcf8ee;gap:5px}
+.valid svg{width:15px;height:15px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:13px 8px;font-size:14px}
+dt{color:var(--muted)}
+dd{text-align:right;font-weight:600;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.divider{border-top:1px solid var(--line);margin:4px 0}
+#path{background:#f1f5fe;padding:10px 12px;font:13px/1.45 Consolas,monospace;color:#284799;border-radius:6px;overflow-wrap:anywhere}
+.export{padding:20px 25px 15px;display:grid;gap:10px;border-top:1px solid var(--line)}
+.export button{min-height:43px}
+#manifest{color:#254cbd}
+footer{padding:18px 1px;color:var(--muted);font-size:13px}
+footer svg{width:16px;height:16px;color:#286454}
+dialog{border:none;border-radius:16px;box-shadow:0 18px 90px #06194142;padding:26px;max-width:94vw;width:600px;color:var(--ink);max-height:88vh}
+dialog::backdrop{background:#05133580}
+dialog p{margin:15px 0;color:#35486b;line-height:1.6;overflow-wrap:anywhere}
+textarea,input[type=search]{font:14px/1.5 Consolas,monospace;resize:vertical;padding:12px;border:1px solid #aabbd7;border-radius:7px;width:100%;margin:10px 0 17px;background:#f8faff;color:var(--ink)}
+textarea{height:34vh;min-height:130px;overflow-wrap:anywhere}
+#editor span{font-size:13px;color:var(--muted)}
+#hits{max-height:45vh;overflow:auto}
+#hits button{width:100%;justify-content:start;border:0}
+#hits button:first-child{background:#e8efff}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);border-radius:9px;background:#0a2445;color:#fff;padding:12px 18px;z-index:9}
+@media(max-width:1120px){.wrap{width:96%}.desk{gap:13px}.inspect,.export{padding:17px}.subtitle,#find kbd{display:none}#surface{padding:15px 52px}#strip{gap:6px;padding:14px}.actions{gap:4px}}
+@media(max-width:930px){.desk{grid-template-columns:100%}#viewer{min-height:550px}.intro{padding:16px 0}.actions{flex-wrap:wrap}#strip{justify-content:flex-start}#filename{font-size:13px}.row .grow{min-width:fit-content}.intro>.grow{min-width:0}header .wrap{gap:3px}.inspect{gap:15px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap row">
+<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0Ij4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyNDU3ZGMiLz4KPHBhdGggZmlsbD0iI2EzZmZmZiIgZD0iTTggNDUgMjQgMjBsMTggMjZ6Ii8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Im0xMSAxMyAyMSA5IDExLTYgMTQgNi0xMiAxLTkgMTN6Ii8+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Im0yOCA0NyAxNi0xNSAxMiAxNXoiLz4KPC9zdmc+Cg==" alt="" width="37" height="37">LXImageDunlin</div>
+<span class="subtitle" data-label="subtitle"></span>
+<div class="grow"></div>
+<button id="find" data-label="find" data-icon="search" class="plain"></button>
+<button id="help" data-label="help" data-icon="help" class="plain"></button>
+<button id="language" data-label="language" data-icon="language"></button>
+</div>
+</header>
+<main class="wrap">
+<section class="intro row">
+<div class="grow">
+<div class="row title"><h1 data-label="title"></h1><span id="badge"></span></div>
+<div class="row source"><b id="source"></b><span id="summary" role="status"></span>
+<button id="issues" hidden></button></div>
+</div>
+<div class="row actions">
+<button id="sample" data-icon="film" data-label="sample" class="plain"></button>
+<button id="clear" data-only="clear" data-icon="clear" class="plain"></button>
+<span class="rule"></span>
+<button id="paste" data-label="paste" data-icon="paste"></button>
+<button class="primary" id="open" data-label="open" data-icon="folder"></button>
+<input type="file" id="file" accept=".json,.jsonl,.ndjson,.txt" hidden>
+</div>
+</section>
+<div class="desk">
+<section id="viewer" aria-labelledby="filename">
+<div class="toolbar row">
+<span id="counter"></span>
+<strong id="filename"></strong>
+<div class="grow"></div>
+<button id="zoomOut" data-only="zoomOut" data-icon="minus"></button>
+<button id="fit" data-label="fit"></button>
+<button id="zoomIn" data-only="zoomIn" data-icon="plus"></button>
+<span class="rule"></span>
+<button id="expand" data-only="expand" data-icon="expand"></button>
+</div>
+<div class="stage">
+<div id="surface"><img id="photo" alt="" hidden></div>
+<div id="empty"><span data-mark="film"></span><h2 id="emptyTitle"></h2><p id="reason"></p><button id="retry" data-label="retry" data-icon="paste"></button></div>
+<button id="prev" data-only="prev" data-icon="prev"></button>
+<button id="next" data-only="next" data-icon="next"></button>
+</div>
+<div class="film"><div id="strip"></div></div>
+</section>
+<aside>
+<div class="inspect">
+<div class="row"><h2 data-label="details" class="grow"></h2><span class="valid" id="valid" data-label="valid" data-icon="check"></span></div>
+<dl>
+<dt data-label="format"></dt><dd id="format"></dd>
+<dt data-label="dimensions"></dt><dd id="dimensions"></dd>
+<dt data-label="bytes"></dt><dd id="bytes"></dd>
+</dl>
+<div class="divider"></div>
+<h3 data-label="origin" data-icon="link"></h3>
+<dl>
+<dt data-label="record"></dt><dd id="record"></dd>
+<dt data-label="line"></dt><dd id="line"></dd>
+<dt data-label="block"></dt><dd id="block"></dd>
+</dl>
+<div id="path"></div>
+</div>
+<div class="export">
+<button id="save" data-icon="download" data-label="save" class="primary"></button>
+<button id="all" data-icon="archive" data-label="all"></button>
+<button class="plain" id="manifest" data-icon="document" data-label="manifest"></button>
+</div>
+</aside>
+</div>
+<footer class="row"><span data-label="privacy" data-icon="lock"></span><div class="grow"></div><span data-label="nav"></span></footer>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle">
+<div class="row"><h2 id="editorTitle" class="grow" data-label="paste"></h2><button id="editorLang" data-label="language"></button><button class="plain" data-close data-only="close" data-icon="close"></button></div>
+<p data-label="instruction"></p><textarea autofocus id="input" spellcheck="false" aria-labelledby="editorTitle" autocomplete="off"></textarea>
+<div class="row"><span class="grow" data-label="limitNote"></span><button id="extract" class="primary" data-icon="film" data-label="extract"></button></div>
+</dialog>
+<dialog id="info" aria-labelledby="infoTitle">
+<div class="row"><h2 class="grow" id="infoTitle"></h2><button class="plain" data-close data-only="close" data-icon="close"></button></div>
+<div id="infoText"></div>
+</dialog>
+<dialog id="search" aria-labelledby="searchTitle">
+<div class="row"><h2 class="grow" id="searchTitle" data-label="find"></h2><button data-close data-only="close" class="plain" data-icon="close"></button></div>
+<input id="query" type="search" autofocus aria-labelledby="searchTitle" autocomplete="off"><div id="hits"></div>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script>'use strict';
+const messages={"en":{"subtitle":"MCP image recovery","title":"Image lightbox","find":"Find action","help":"Help","language":"简体中文","sample":"Load sample","clear":"Clear results and pasted text","paste":"Paste JSON","open":"Open file","demo":"Sample","own":"Your data","pasted":"Pasted text","records":"records","images":"images","recordOne":"record","imageOne":"image","issues":"Review issues","busy":"Checking images…","emptyTitle":"Open a result to start","emptyBody":"Drop a JSON or JSONL file here, or paste its contents.","failed":"No usable images","retry":"Paste or edit JSON","zoomOut":"Zoom out","zoomIn":"Zoom in","fit":"Fit","expand":"Expand lightbox","collapse":"Exit expanded view","next":"Next image","prev":"Previous image","show":"Show image","details":"Image details","valid":"Checked","format":"File type","dimensions":"Dimensions","bytes":"File size","origin":"Source location","record":"Record","line":"Line","block":"Content block","pathNote":"Positions start at 1. The content path uses a zero-based array index.","save":"Save image","all":"Save all as ZIP","manifest":"Export manifest","privacy":"Local processing only","nav":"←  →   Browse images     ·     Alt + /   Find action","close":"Close","instruction":"Paste a tools/call result, a response, an array or one JSON record per line. The result replaces the current view.","limitNote":"Up to 16 MiB of UTF-8 text","extract":"Extract images","started":"Download requested. Check your browser’s downloads.","noMatch":"No matching action. Try a shorter search.","guide1":"Open or drop a UTF-8 JSON or JSONL file, or paste text. Only image blocks directly in content or result.content are inspected. A file reference alone cannot recover pixels.","guide2":"Use thumbnails or ← → to browse. Zoom with + and −, scroll to pan and choose Fit to reset. Esc closes an expanded view. Alt + / finds an action. Enter focuses it.","guide3":"Save image keeps the original bytes, including possible private metadata. ZIP includes all valid images and manifest.json. The manifest lists source positions and issues without image data or input names. Numbering starts at 1 and includes rejected images. Path indices start at 0.","guide4":"Static PNG, JPEG and WebP. Limits per scan: 16 MiB of input, 4,096 records, 100 image blocks and 48 million pixels inspected. Each image must fit 8 MiB, 8,192 px per side and 16 million pixels. SVG and external links are never opened.","guide5":"Only the language choice is saved by this page. Clear discards the current results and draft. Load sample replaces the results with a generated example.","json":"Invalid JSON. Check the record or paste one complete result.","missing":"Missing image data. Use a result with embedded base64.","shape":"Expected content or result.content. Check the record structure.","none":"No image block found. Try another recorded result.","empty":"The input is empty. Paste a tool result.","size":"Image exceeds 8 MiB. Use a smaller image.","base64":"Invalid base64. Check padding and remove spaces or data URL prefixes.","invalid":"Damaged or unsupported file. Use a complete static image.","type":"Unsupported MIME type. Use image/png, image/jpeg or image/webp.","mismatch":"MIME type does not match the file signature. Check the original.","dimensionError":"Invalid dimensions. Check the 8,192 px and 16 MP limits.","pixels":"Total pixel budget exceeded. Split the input.","decode":"Browser could not decode this image. Check the original file.","limit":"Split the input into at most 16 MiB, 4,096 records and 100 image blocks.","read":"Cannot read the file. Try a UTF-8 JSON file.","offline":"Language changed for this session only.","confirm":"Clear results and your draft from this page?","confirmSample":"Replace the current results with sample images?","more":"More entries are listed in the manifest."},"zh-CN":{"subtitle":"MCP 图片结果提取","title":"图片灯箱","find":"查找操作","help":"帮助","language":"English","sample":"载入示例","clear":"清除结果和粘贴的文本","paste":"粘贴 JSON","open":"打开文件","demo":"内置示例","own":"你的数据","pasted":"粘贴的文本","records":"条记录","images":"张图片","recordOne":"条记录","imageOne":"张图片","issues":"查看问题","busy":"正在检查图片…","emptyTitle":"打开工具结果开始提取","emptyBody":"将 JSON 或 JSONL 文件拖到这里，也可以直接粘贴内容。","failed":"没有可用图片","retry":"粘贴或编辑 JSON","zoomOut":"缩小","zoomIn":"放大","fit":"适应","expand":"展开灯箱","collapse":"退出大图模式","next":"下一张","prev":"上一张","show":"查看图片","details":"图片详情","valid":"已校验","format":"文件类型","dimensions":"像素尺寸","bytes":"文件大小","origin":"来源位置","record":"记录序号","line":"行号","block":"内容块序号","pathNote":"序号从 1 起，路径中的数组下标从 0 起。","save":"保存当前图片","all":"全部保存为 ZIP","manifest":"导出清单","privacy":"仅在本机处理","nav":"←  →   切换图片     ·     Alt + /   查找操作","close":"关闭","instruction":"粘贴 tools/call 返回值、响应、数组或每行一条的 JSON。提取后会替换当前视图。","limitNote":"UTF-8 文本最多 16 MiB","extract":"提取图片","started":"已请求下载，请查看浏览器下载记录。","noMatch":"未找到操作，请缩短关键词。","guide1":"打开、拖入 UTF-8 JSON 或 JSONL 文件，或粘贴文本。只检查 content 或 result.content 中的 image 块。仅凭文件引用无法恢复像素。","guide2":"点缩略图或用 ← → 切换。用加减按钮缩放，滚动查看细节，点“适应”复位。Esc 退出大图，Alt + / 查找操作，回车将焦点移到操作上。","guide3":"保存图片会保留原始字节及可能含隐私的元数据。ZIP 包含全部有效图片及 manifest.json。清单列出来源位置和问题，不含图像数据和输入文件名。序号从 1 起，包含被拒图片。路径下标从 0 起。","guide4":"支持静态 PNG、JPEG 和 WebP。每次最多 16 MiB 输入、4096 条记录、100 个图片块，累计检查 4800 万像素。每张不超过 8 MiB、单边 8192 像素、1600 万像素。不打开 SVG 或外部链接。","guide5":"本页只记住语言选择。清除会丢弃当前结果和草稿。载入示例会将当前结果替换为生成的示例。","json":"JSON 无效，请检查该行或粘贴完整结果。","missing":"缺少图片数据，请使用包含 base64 的原始结果。","shape":"未找到 content 或 result.content，请检查记录结构。","none":"未找到图片块，请换用包含图片的原始记录。","empty":"输入为空，请粘贴工具结果。","size":"图片超过 8 MiB，请使用较小的图片。","base64":"base64 不规范，请检查填充并去除空格或数据网址前缀。","invalid":"文件损坏或格式不支持，请使用完整静态图片。","type":"不支持该 MIME 类型。请使用 image/png、image/jpeg 或 image/webp。","mismatch":"MIME 类型与文件特征不一致，请检查原件。","dimensionError":"尺寸无效，请检查 8192 像素和 1600 万像素上限。","pixels":"累计像素超限，请分批导入。","decode":"浏览器无法解码此图，请检查原件。","limit":"请拆分输入，每次最多 16 MiB、4096 条记录和 100 个图片块。","read":"无法读取，请选择 UTF-8 编码的 JSON 文件。","offline":"语言更改仅对当前会话有效。","confirm":"清除本页的结果和草稿？","confirmSample":"用示例图片替换当前结果？","more":"其余问题请查看导出清单。"}};
+'use strict';
+// Shared as plain JavaScript by the local page and stdio process.
+const Dunlin = (() => {
+  const MiB = 1024 * 1024;
+  const limits = Object.freeze({input:16*MiB, file:8*MiB, records:4096, blocks:100,
+    edge:8192, pixels:16000000, total:48000000});
+  const types = new Map([['image/png','png'],['image/jpeg','jpg'],['image/webp','webp']]);
+  function requireValid(ok, code='invalid') {
+    if (!ok) throw new Error(code);
+  }
+  const table = Uint32Array.from({length:256}, (_,i)=>{
+    for (let k=0;k<8;k++) i=(i>>>1)^((i&1)?0xedb88320:0);
+    return i;
+  });
+  function crc32(bytes) {
+    let c=0xffffffff;
+    for (const byte of bytes) c=table[(c^byte)&255]^(c>>>8);
+    return (c^0xffffffff)>>>0;
+  }
+  function unpack(block) {
+    const {data,mimeType}=block;
+    requireValid(typeof data==='string' && data.length,'missing');
+    requireValid(types.has(mimeType),'type');
+    requireValid(data.length<=4*Math.ceil(limits.file/3),'size');
+    requireValid(data.length%4===0 && !/[^A-Za-z0-9+/=]/.test(data),'base64');
+    const pad=data.endsWith('==')?2:data.endsWith('=')?1:0;
+    requireValid(data.slice(0,data.length-pad).indexOf('=')===-1,'base64');
+    requireValid(data.length/4*3-pad<=limits.file,'size');
+    const raw=atob(data);
+    requireValid(btoa(raw)===data,'base64');
+    const bytes=new Uint8Array(raw.length);
+    for (let i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i);
+    return bytes;
+  }
+  const str=(b,i,n)=>String.fromCharCode(...b.subarray(i,i+n));
+  function dimensions(w,h,budget) {
+    requireValid(w>0 && h>0 && w<=limits.edge && h<=limits.edge && w*h<=limits.pixels,'dimensions');
+    requireValid(w*h<=budget.remaining,'pixels');
+    budget.remaining-=w*h;
+    return {width:w,height:h};
+  }
+  // Validate the PNG chunk stream, including the inflated scanline layout.
+  async function png(b,v,budget) {
+    let p=8, dims, depth, color, interlace, palette=false, ended=false, closed=false;
+    const chunks=[];
+    while (p+12<=b.length) {
+      const len=v.getUint32(p), name=str(b,p+4,4), start=p+8, end=start+len;
+      requireValid(end+4<=b.length && /^[a-zA-Z]{2}[A-Z][a-zA-Z]$/.test(name));
+      requireValid(crc32(b.subarray(p+4,end))===v.getUint32(end));
+      if (p===8) {
+        requireValid(name==='IHDR' && len===13);
+        dims=dimensions(v.getUint32(start),v.getUint32(start+4),budget);
+        depth=b[start+8]; color=b[start+9]; interlace=b[start+12];
+        requireValid(({0:[1,2,4,8,16],2:[8,16],3:[1,2,4,8],4:[8,16],6:[8,16]})[color]?.includes(depth));
+        requireValid(!b[start+10] && !b[start+11] && interlace<=1);
+      } else if (name==='IDAT') {
+        requireValid(!closed && (color!==3 || palette) && chunks.length<16384);
+        chunks.push(b.subarray(start,end));
+      } else if (name==='IEND') {
+        requireValid(len===0 && chunks.length && end+4===b.length);
+        ended=true;
+        break;
+      } else if (name==='PLTE') {
+        requireValid(!chunks.length && !palette && len>0 && len%3===0 && len<=768 &&
+          color!==0 && color!==4 && (color!==3 || len<=3*(1<<depth)));
+        palette=true;
+      } else {
+        requireValid(/^[a-z]/.test(name) && !['acTL','fcTL','fdAT'].includes(name));
+        if (chunks.length) closed=true;
+      }
+      p=end+4;
+    }
+    requireValid(ended);
+    const passes=interlace?[[0,0,8,8],[4,0,8,8],[0,4,4,8],[2,0,4,4],[0,2,2,4],[1,0,2,2],[0,1,1,2]]:[[0,0,1,1]];
+    const offsets=[];
+    let expected=0;
+    for (const [x,y,dx,dy] of passes) {
+      const w=Math.ceil((dims.width-x)/dx);
+      if (w<=0) continue;
+      const stride=1+Math.ceil(w*[1,0,3,1,2,0,4][color]*depth/8);
+      for (let j=y;j<dims.height;j+=dy) { offsets.push(expected); expected+=stride; }
+    }
+    const reader=new Blob(chunks).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+    let pos=0,row=0;
+    try {
+      for (;;) {
+        const {done,value}=await reader.read();
+        if (done) break;
+        requireValid(pos+value.length<=expected);
+        while (offsets[row]<pos+value.length) requireValid(value[offsets[row++]-pos]<=4);
+        pos+=value.length;
+      }
+      requireValid(pos===expected);
+    } finally { await reader.cancel().catch(()=>{}); }
+    return dims;
+  }
+  function jpeg(b,v,budget) {
+    let p=2,dims,scans=0,components,quant=false,huffman=false;
+    while (p<b.length) {
+      requireValid(b[p++]===255);
+      while (b[p]===255) p++;
+      const m=b[p++];
+      if (m===217) {
+        requireValid(scans && quant && huffman && p===b.length);
+        return dims;
+      }
+      const len=v.getUint16(p), end=p+len;
+      requireValid(len>=2 && end<=b.length);
+      if ([192,193,194].includes(m)) {
+        components=b[p+7];
+        requireValid(!dims && b[p+2]===8 && [1,3,4].includes(components) && len===8+3*components);
+        dims=dimensions(v.getUint16(p+5),v.getUint16(p+3),budget);
+      } else if (m===218) {
+        requireValid(dims && b[p+2]>=1 && b[p+2]<=components && len===6+2*b[p+2] && ++scans<=256);
+        p=end;
+        while (p<b.length) {
+          if (b[p]!==255) { p++; continue; }
+          if (b[p+1]===0 || (b[p+1]>=208 && b[p+1]<=215)) p+=2;
+          else break;
+        }
+        requireValid(p>end);
+        continue;
+      } else if (m===219) { requireValid(len>=67); quant=true; }
+      else if (m===196) { requireValid(len>=20); huffman=true; }
+      else requireValid(m===221 || m===254 || (m>=224 && m<=239));
+      p=end;
+    }
+    throw new Error('invalid');
+  }
+  function webp(b,v,budget) {
+    requireValid(v.getUint32(4,true)===b.length-8);
+    let frame,canvas,p=12;
+    while (p+8<=b.length) {
+      const kind=str(b,p,4), n=v.getUint32(p+4,true);
+      p+=8;
+      requireValid(p+n<=b.length && (!(n&1) || b[p+n]===0));
+      if (kind==='VP8X') {
+        requireValid(p===20 && n===10 && !(b[p]&0xc3));
+        canvas=[1+(v.getUint32(p+4,true)&0xffffff),1+(v.getUint32(p+6,true)>>>8)];
+      } else if (kind==='VP8 ') {
+        requireValid(!frame && n>10 && !(b[p]&1) && str(b,p+3,3)==='\x9d\x01\x2a');
+        requireValid(((v.getUint32(p,true)&0xffffff)>>>5)<n-10);
+        frame=dimensions(v.getUint16(p+6,true)&16383,v.getUint16(p+8,true)&16383,budget);
+      } else if (kind==='VP8L') {
+        requireValid(!frame && n>5 && b[p]===47 && b[p+4]<32);
+        const a=v.getUint32(p+1,true);
+        frame=dimensions((a&16383)+1,((a>>>14)&16383)+1,budget);
+      } else requireValid(canvas && ['ALPH','ICCP','EXIF','XMP '].includes(kind));
+      p+=n+(n&1);
+    }
+    requireValid(p===b.length && frame && (!canvas || (canvas[0]===frame.width && canvas[1]===frame.height)));
+    return frame;
+  }
+  async function inspect(block,budget) {
+    const bytes=unpack(block), v=new DataView(bytes.buffer);
+    const type=str(bytes,0,8)==='\x89PNG\r\n\x1a\n'?'image/png':
+      str(bytes,0,3)==='\xff\xd8\xff'?'image/jpeg':
+      str(bytes,0,4)==='RIFF' && str(bytes,8,4)==='WEBP'?'image/webp':null;
+    requireValid(type);
+    requireValid(type===block.mimeType,'mismatch');
+    const fn=type==='image/png'?png:type==='image/jpeg'?jpeg:webp;
+    const dims=await fn(bytes,v,budget);
+    return {bytes,size:bytes.length,mimeType:type,...dims};
+  }
+  function records(source) {
+    requireValid(typeof source==='string' && source.length<=limits.input &&
+      new TextEncoder().encode(source).length<=limits.input,'limit');
+    const text=source.replace(/^\uFEFF/,'');
+    if (!text.trim()) return [];
+    let whole;
+    try { whole=JSON.parse(text); }
+    catch {
+      const lines=[];
+      let i=0,line=1;
+      while (i<text.length) {
+        let end=text.indexOf('\n',i);
+        if (end<0) end=text.length;
+        const raw=text.slice(i,end).trim();
+        if (raw) {
+          requireValid(lines.length<limits.records,'limit');
+          try { lines.push({value:JSON.parse(raw),line}); }
+          catch { lines.push({broken:true,line}); }
+        }
+        i=end+1; line++;
+      }
+      return lines;
+    }
+    if (!Array.isArray(whole)) {
+      let line=1;
+      if (text.trim().includes('\n')) line=null;
+      else {
+        const first=text.search(/\S/);
+        for(let i=0;i<first;i++) if(text[i]==='\n') line++;
+      }
+      return [{value:whole,line}];
+    }
+    requireValid(whole.length<=limits.records,'limit');
+    return whole.map(value=>({value,line:null}));
+  }
+  async function scan(source,verify) {
+    const list=records(source), images=[],issues=[],budget={remaining:limits.total};
+    let index=0;
+    if (!list.length) issues.push({code:'empty'});
+    for (const [r,{value,line,broken}] of list.entries()) {
+      const origin={record:r+1,line};
+      if (broken) { issues.push({...origin,code:'json'}); continue; }
+      const content=value && !('method' in Object(value)) && (value.result??value).content;
+      if (!Array.isArray(content)) { issues.push({...origin,code:'shape'}); continue; }
+      for (let i=0;i<content.length;i++) {
+        const block=content[i];
+        if (block?.type!=='image') continue;
+        requireValid(++index<=limits.blocks,'limit');
+        const loc={...origin,block:i+1,index};
+        try {
+          const data=await inspect(block,budget);
+          const image={...loc,...data,file:'image-'+String(index).padStart(3,'0')+'.'+types.get(data.mimeType)};
+          if (verify) await verify(image);
+          images.push(image);
+        } catch (e) {
+          const known=['missing','size','base64','type','mismatch','dimensions','pixels','decode'];
+          issues.push({...loc,code:known.includes(e.message)?e.message:'invalid'});
+        }
+      }
+    }
+    if (list.length && !index && !issues.length) issues.push({code:'none'});
+    return {records:list.length,candidates:index,images,issues};
+  }
+  function manifest(s) {
+    return {records:s.records,candidates:s.candidates,images:s.images.map(({bytes,...meta})=>meta),issues:s.issues};
+  }
+  return {scan,manifest,limits,crc32};
+})();
+if (typeof module!=='undefined') module.exports=Dunlin;
+
+// Five original landscapes. The resulting image blocks traverse the normal import path.
+function sampleResult() {
+  const w=1200,h=700;
+  const palette=[
+    ['#151859','#4646ac','#b383f2','#b4f5ff','#675dcd','#393ba2','#202567','#0c1641','#070f2b'],
+    ['#021737','#005697','#19c6ca','#bfffe9','#2ca2ae','#0c758d','#074864','#052946','#001937'],
+    ['#282062','#8152c5','#d1a4ff','#fbf5ff','#9354c3','#513998','#292568','#180e45','#0e1030'],
+    ['#062a61','#1887c8','#86dcfe','#edffff','#4a9aca','#205599','#143871','#0e2254','#071530'],
+    ['#071d3d','#135973','#2cae9c','#acffdb','#298b8c','#176771','#0b3f52','#0c2d44','#01142a']
+  ];
+  function landscape(k) {
+    let seed=9048+482*k;
+    const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+    const c=document.createElement('canvas');
+    c.width=w;c.height=h;
+    const g=c.getContext('2d'), p=palette[k];
+    const horizon=480, mx=[755,410,590,838,325][k], my=[228,172,265,175,235][k];
+    function fade(top,bottom,...colors) {
+      const f=g.createLinearGradient(0,top,0,bottom);
+      colors.forEach((x,i)=>f.addColorStop(i/(colors.length-1),x));return f;
+    }
+    function disk(x,y,r,fill) {
+      g.fillStyle=fill;g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill();
+    }
+    function shape(points,fill) {
+      g.fillStyle=fill;g.beginPath();
+      for(const [x,y] of points) g.lineTo(x,y);
+      g.closePath();g.fill();
+    }
+    g.fillStyle=fade(0,horizon,p[0],p[1],p[2],p[3]);g.fillRect(0,0,w,h);
+    for(let j=0;j<630;j++) {
+      const x=rand()*w,y=rand()*345,r=.25+rand()**4*1.65;
+      disk(x,y,r,'#effffff0');
+      if (r>1.8) {
+        shape([[x-6,y],[x,y-1],[x+6,y],[x,y+1]],'#ffffffad');
+        shape([[x,y-8],[x-1,y],[x,y+8],[x+1,y]],'#ffffffc7');
+      }
+    }
+    const glow=g.createRadialGradient(mx,my,60,mx,my,355);
+    glow.addColorStop(0,p[3]+'85');glow.addColorStop(1,p[3]+'00');
+    disk(mx,my,355,glow);
+    const radius=[106,69,160,83,115][k];
+    disk(mx,my,radius,fade(my-radius,my+radius,'white',p[3]));
+    if(k===1||k===4) {
+      for(let i=0;i<510;i++){
+        const y=125+Math.sin(i/90)*64;
+        g.fillStyle=fade(y-180,y,'#50ffdf00','#4bffe347');
+        g.fillRect(i*2,y-180,2,180);
+      }
+    }
+    for (let i=0;i<23;i++) {
+      const x=rand()*w,y=110+rand()*220,dx=rand()*220;
+      shape([[x,y],[x+dx*.6,y-4],[x+dx,y],[x+dx*.7,y+2]],'#cffaff45');
+    }
+    function tree(x,y,t,color) {
+      shape([[x-t*.24,y],[x-t*.1,y-t*.32],[x-t*.18,y-t*.3],[x-t*.075,y-t*.58],[x-t*.115,y-t*.56],[x,y-t],[x+t*.12,y-t*.54],[x+t*.072,y-t*.57],[x+t*.19,y-t*.27],[x+t*.12,y-t*.31],[x+t*.23,y]],color);
+    }
+    function ridge(points,color,forest) {
+      const rocks=[];
+      function split(x,y,u,v,rough) {
+        if(u-x<3) { rocks.push([x,y]);return; }
+        const mid=(y+v)/2+(rand()-.5)*rough;
+        split(x,y,(x+u)/2,mid,rough*.61);split((x+u)/2,mid,u,v,rough*.61);
+      }
+      for(let i=1;i<points.length;i++) split(...points[i-1],...points[i],forest?14:42);
+      rocks.push(points.at(-1));
+      shape([...rocks,[w,h],[0,h]],color);
+      if(forest) for(const [x,y] of rocks) if(rand()<.65) tree(x,y+5,(6+rand()*forest)*(1.15-Math.min(1,y/horizon)*.7),color);
+    }
+    for(let layer=0;layer<3;layer++) {
+      const pts=[];
+      for(let j=0;j<=12;j++) {
+        const x=j*100, slope=Math.abs(mx-x)/w;
+        pts.push([x,315+layer*63-slope*190+(rand()-.5)*(layer===0?155:90)]);
+      }
+      ridge(pts,fade(180,horizon,p[4+layer],p[4+layer]+'ca'),layer===2?26:0);
+    }
+    ridge([[0,220],[150,323],[225,338],[469,461],[690,487],[875,461],[1045,388],[1200,311]],p[7],57);
+    g.fillStyle=fade(horizon,h,p[3],p[4],p[6]);g.fillRect(0,horizon,w,h-horizon);
+    for (let i=0;i<1450;i++) {
+      const y=rand()*(h-horizon),x=rand()*w;
+      g.fillStyle=i%2?p[7]+'4c':p[3]+'46';
+      g.fillRect(x,horizon+y,rand()*(35+y*.32),.5+rand()*1.55);
+      if (i%6===0) {
+        g.fillStyle='#ffffffa3';g.fillRect(mx+(rand()-.5)*(100+y*.74),horizon+y,rand()*48,rand()*2);
+      }
+    }
+    const boat=mx-95;
+    shape([[boat,557],[boat+60,557],[boat+50,564],[boat+9,564]],p[8]);
+    shape([[boat+28,488],[boat+28,554],[boat-1,554]],'#f0ffff');
+    shape([[boat+32,505],[boat+32,554],[boat+54,554]],p[7]);
+    ridge([[0,410],[120,542],[315,589],[440,650],[670,709],[867,690],[1085,561],[1200,513]],p[8],42);
+    for(let i=0;i<85;i++){
+      const x=rand()**2*290,t=rand()*185+25;
+      tree(x,504+x*.55,t,p[8]);tree(w-x,565+x*.56,t*.82,p[8]);
+    }
+    for(let i=0;i<6;i++){
+      const x=mx-260+i*29, y=160-Math.sin(i*.67)*26+rand()*15;
+      shape([[x-13,y-5],[x-4,y-4],[x,y],[x+6,y-6],[x+13,y-7],[x+6,y-3],[x,y+4]],p[7]);
+    }
+    const mimeType=['image/png','image/jpeg','image/webp','image/png','image/jpeg'][k];
+    const url=c.toDataURL(mimeType,.93);
+    return {type:'image',mimeType:url.slice(5,url.indexOf(';')),data:url.split(',')[1]};
+  }
+  const images=palette.map((_,i)=>landscape(i));
+  return [[{type:'text',text:'01'},...images.slice(0,2)],images.slice(2,3),images.slice(3)]
+    .map((content,i)=>JSON.stringify({jsonrpc:'2.0',id:i+1,result:{content}})).join('\n');
+}
+
+// Stored ZIP entries preserve validated bytes. Entry names are generated ASCII only.
+function archive(items) {
+  const files=[], directory=[], encoder=new TextEncoder();
+  let offset=0, total=0;
+  for (const [file,bytes] of items) {
+    const name=encoder.encode(file), crc=Dunlin.crc32(bytes);
+    for (const central of [false,true]) {
+      const h=new Uint8Array(central?46:30), v=new DataView(h.buffer);
+      const word=(p,x)=>v.setUint16(p,x,true), dword=(p,x)=>v.setUint32(p,x,true);
+      dword(0,central?0x02014b50:0x04034b50);
+      const a=central?2:0;
+      if (central) { word(4,20); dword(42,offset); }
+      word(a+4,20); word(a+12,33);
+      dword(a+14,crc); dword(a+18,bytes.length); dword(a+22,bytes.length);
+      word(a+26,name.length);
+      if (central) { directory.push(h,name); total+=h.length+name.length; }
+      else files.push(h,name,bytes);
+    }
+    offset+=30+name.length+bytes.length;
+  }
+  const e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);
+  e.setUint16(8,items.length,true); e.setUint16(10,items.length,true);
+  e.setUint32(12,total,true); e.setUint32(16,offset,true);
+  return new Blob([...files,...directory,e],{type:'application/zip'});
+}
+
+const $=id=>document.getElementById(id);
+const icons={
+  folder:'M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8z',
+  paste:'M8 5H4v16h16V5h-4M8 3h8v5H8zm0 10h8m-8 4h5',
+  language:'M2 5h12M8 2v3M5 8q1 5 8 8M12 5Q10 14 3 17m9 4 5-12 5 12m-8-4h6',
+  clear:'M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7',
+  film:'M3 4h18v16H3zM7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4',
+  close:'M6 6l12 12M18 6 6 18',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 5 2l-2 2v1m0 3v.1',
+  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0ZM16 16l5 5',
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+  archive:'M3 4h18v5H3zM5 9v11h14V9m-9 5h4',
+  document:'M5 3h10l4 4v14H5zm9 0v5h5M9 12h6m-6 4h5',
+  link:'M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2m3 6a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2',
+  check:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM7 12l3 3 7-7',
+  lock:'M5 10h14v11H5zm3 0V7a4 4 0 0 1 8 0v3m-4 4v3',
+  plus:'M5 12h14M12 5v14',minus:'M5 12h14',prev:'m15 5-7 7 7 7',next:'m9 5 7 7-7 7',
+  expand:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',collapse:'M9 3v6H3m12-6v6h6M9 21v-6H3m12 6v-6h6',
+  alert:'M12 2 2 21h20zM12 9v5m0 3v.1'
+};
+function icon(name) {
+  const ns='http://www.w3.org/2000/svg', el=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path');
+  for(const [attr,val] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor',
+    'stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'})) el.setAttribute(attr,val);
+  path.setAttribute('d',icons[name]);el.append(path);return el;
+}
+let lang='en';
+try { if(localStorage.getItem('dunlin.lang')==='zh-CN') lang='zh-CN'; } catch {}
+const t=k=>messages[lang][k];
+const pad=n=>String(n).padStart(2,'0');
+const blank=()=>({images:[],issues:[],records:0,candidates:0});
+let state=blank(),pos=0,scale=1,mode='',origin='',busy=false,urls=[],toastTimer;
+function toast(key) {
+  clearTimeout(toastTimer);$('toast').hidden=false;$('toast').textContent=t(key);
+  toastTimer=setTimeout(()=>$('toast').hidden=true,3000);
+}
+function label(el) {
+  const {label,only,icon:mark}=el.dataset;
+  if (only) { el.title=t(only);el.setAttribute('aria-label',t(only)); }
+  el.replaceChildren();
+  if(mark) el.append(icon(mark));
+  if(label) el.append(t(label));
+}
+function translate() {
+  document.documentElement.lang=lang;
+  document.title=t('subtitle')+' · LXImageDunlin';
+  for (const el of document.querySelectorAll('[data-label],[data-only]')) label(el);
+  $('find').append(Object.assign(document.createElement('kbd'),{textContent:'Alt /'}));
+  $('open').title=t('emptyBody');
+  $('path').title=t('pathNote');
+  $('input').placeholder='{"result":{"content":[{"type":"image","mimeType":"image/png","data":"…"}]}}';
+  refresh();
+}
+function switchLang() {
+  lang=lang==='en'?'zh-CN':'en';
+  $('toast').hidden=true;
+  translate();
+  try {localStorage.setItem('dunlin.lang',lang);} catch {toast('offline');}
+}
+function showSize(n) {
+  if(n<1024) return n+' B';
+  return n<1048576?(n/1024).toFixed(1)+' KiB':(n/1048576).toFixed(2)+' MiB';
+}
+function zoom(factor) {
+  const im=state.images[pos];
+  scale=Math.min(8,Math.max(.25,factor));
+  $('fit').textContent=scale===1?t('fit'):Math.round(scale*100)+'%';
+  $('fit').title=t('fit');
+  $('zoomOut').disabled=!im || scale<=.25 || busy;
+  $('zoomIn').disabled=!im || scale>=8 || busy;
+  if(!im) return;
+  const box=$('surface'),css=getComputedStyle(box);
+  const w=box.clientWidth-2*parseFloat(css.paddingLeft), h=box.clientHeight-2*parseFloat(css.paddingTop);
+  const size=Math.min(w/im.width,h/im.height)*scale;
+  $('photo').style.width=Math.max(1,Math.round(im.width*size))+'px';
+  $('photo').style.height=Math.max(1,Math.round(im.height*size))+'px';
+  box.scrollTo((box.scrollWidth-box.clientWidth)/2,(box.scrollHeight-box.clientHeight)/2);
+}
+function toggleExpand() {
+  const open=$('viewer').classList.toggle('expanded');
+  $('expand').dataset.icon=$('expand').dataset.only=open?'collapse':'expand';
+  label($('expand'));
+  for (const el of document.querySelectorAll('header,.intro,aside,footer')) el.inert=open;
+  document.body.style.overflow=open?'hidden':'';
+  $('expand').focus();
+}
+function problem(code){return t(code==='dimensions'?'dimensionError':code);}
+function refresh() {
+  const {images,issues,records}=state, im=images[pos], count=images.length;
+  $('viewer').setAttribute('aria-busy',String(busy));
+  $('source').textContent=busy?t('busy'):mode==='sample'?'alpine-session.jsonl':mode==='paste'?t('pasted'):origin;
+  $('source').title=$('source').textContent;
+  $('summary').textContent=busy||!mode?'':records+' '+t(records===1?'recordOne':'records')+'  ·  '+count+' '+t(count===1?'imageOne':'images');
+  $('badge').hidden=!mode;
+  $('badge').classList.toggle('own',mode!=='sample');
+  $('badge').textContent=mode==='sample'?t('demo'):t('own');
+  $('issues').hidden=!issues.length || busy;
+  $('issues').replaceChildren(icon('alert'),t('issues')+' ('+issues.length+')');
+  $('empty').hidden=!!im;
+  $('emptyTitle').textContent=t(busy?'busy':mode?'failed':'emptyTitle');
+  $('reason').textContent=busy?'':issues.length?problem(issues[0].code):t('emptyBody');
+  $('retry').hidden=busy;
+  $('filename').textContent=im?.file || '—';
+  $('counter').textContent=pad(count?pos+1:0)+' / '+pad(count);
+  $('photo').hidden=!im;
+  if (im) {
+    if ($('photo').getAttribute('src')!==urls[pos]) $('photo').src=urls[pos];
+    $('photo').alt=t('show')+' '+im.index+' · '+im.file;
+  } else $('photo').removeAttribute('src');
+  $('valid').hidden=!im;
+  $('format').textContent=im?(im.mimeType==='image/webp'?'WebP':im.mimeType.slice(6).toUpperCase()):'—';
+  $('dimensions').textContent=im?im.width+' × '+im.height+' px':'—';
+  $('bytes').textContent=im?showSize(im.size):'—';
+  $('bytes').title=im?im.size+' B':'';
+  for (const key of ['record','line','block']) $(key).textContent=im?.[key]??'—';
+  $('path').textContent=im?'content['+(im.block-1)+']  /  '+im.mimeType:'—';
+  for (const id of ['fit','expand','all','save']) $(id).disabled=!im || busy;
+  for (const id of ['open','paste','sample','clear']) $(id).disabled=busy;
+  for (const id of ['prev','next']) $(id).hidden=count<2;
+  $('manifest').disabled=!mode||busy;
+  for(const [i,button] of [...$('strip').children].entries()) {
+    button.setAttribute('aria-label',t('show')+' '+images[i].index);
+    button.setAttribute('aria-pressed',String(i===pos));
+  }
+  zoom(scale);
+}
+function select(i) {
+  if(!state.images.length || busy) return;
+  pos=(i+state.images.length)%state.images.length;
+  scale=1; refresh();
+  const target=$('strip').children[pos];
+  if ($('strip').contains(document.activeElement)) target.focus({preventScroll:true});
+  target.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function reset() {
+  if($('viewer').classList.contains('expanded')) toggleExpand();
+  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+  state=blank();scale=1;pos=0;mode='';origin='';
+  $('strip').replaceChildren();$('toast').hidden=true;
+}
+async function checkDecode(im) {
+  const img=new Image(), url=URL.createObjectURL(new Blob([im.bytes],{type:im.mimeType}));
+  try {
+    img.src=url;await img.decode();
+    if (!img.naturalWidth || !img.naturalHeight) throw new Error();
+    urls.push(url);
+  } catch { URL.revokeObjectURL(url);throw new Error('decode'); }
+}
+async function load(kind,file) {
+  if(busy) return;
+  if(kind==='sample' && mode && mode!=='sample' && !confirm(t('confirmSample'))) return;
+  reset();busy=true;refresh();
+  await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+  try {
+    if(file && file.size>Dunlin.limits.input) throw new Error('limit');
+    const source=file?new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()):
+      kind==='sample'?sampleResult():$('input').value;
+    state=await Dunlin.scan(source,checkDecode);
+  } catch(e) {
+    reset();
+    state.issues=[{code:e.message==='limit'?'limit':'read'}];
+  }
+  origin=file?.name||'';mode=kind;
+  state.images.forEach((im,i)=>{
+    const button=document.createElement('button'),thumb=new Image();
+    thumb.src=urls[i];thumb.alt='';button.title=im.file;
+    button.append(thumb,Object.assign(document.createElement('span'),{textContent:pad(im.index)}));
+    button.onclick=()=>select(i);$('strip').append(button);
+  });
+  busy=false;refresh();
+}
+function save(blob,name) {
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  toast('started');
+}
+const reportBytes=()=>new TextEncoder().encode(JSON.stringify(Dunlin.manifest(state),null,2)+'\n');
+function info(key) {
+  $('infoTitle').textContent=t(key);$('infoText').replaceChildren();
+  const add=txt=>$('infoText').append(Object.assign(document.createElement('p'),{textContent:txt}));
+  if(key==='help') {
+    for(let i=1;i<=5;i++) add(t('guide'+i));
+    add('LXImageDunlin 0.1.0 · MIT · © 2026 xytlx');
+  } else {
+    for(const issue of state.issues.slice(0,100)) {
+      const place=['record','line','block'].filter(k=>issue[k]).map(k=>t(k)+' '+issue[k]);
+      add([...place,problem(issue.code)].join(' · '));
+    }
+    if(state.issues.length>100) add(t('more'));
+  }
+  $('info').showModal();$('info').scrollTop=0;
+}
+function matches() {
+  const query=$('query').value.toLowerCase().trim();
+  $('hits').replaceChildren();
+  for(const target of document.querySelectorAll('header button, main button[id]')) {
+    if(target.disabled||target.inert||target.closest('[inert]')||!target.getClientRects().length) continue;
+    const name=target.title && !target.dataset.label?target.title:target.id==='fit'?t('fit'):target.innerText;
+    if (!name.toLowerCase().includes(query)) continue;
+    const b=document.createElement('button'); b.textContent=name;
+    b.onclick=()=>{ $('search').close(); target.focus(); };
+    $('hits').append(b);
+  }
+  if(!$('hits').childElementCount) $('hits').textContent=t('noMatch');
+}
+function search() {
+  $('query').value='';matches();$('search').showModal();$('query').focus();
+}
+$('query').oninput=matches;
+$('query').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('hits').querySelector('button')?.click();}};
+$('find').onclick=search;
+$('help').onclick=()=>info('help');
+$('issues').onclick=()=>info('issues');
+$('language').onclick=$('editorLang').onclick=switchLang;
+$('prev').onclick=()=>select(pos-1);$('next').onclick=()=>select(pos+1);
+$('zoomIn').onclick=()=>zoom(scale*1.5);$('zoomOut').onclick=()=>zoom(scale/1.5);
+$('fit').onclick=()=>zoom(1);$('expand').onclick=toggleExpand;
+$('open').onclick=()=>$('file').click();
+$('file').onchange=e=>{const file=e.target.files[0];e.target.value='';if(file) load('file',file);};
+$('paste').onclick=$('retry').onclick=()=>{$('editor').showModal();$('input').focus();};
+$('sample').onclick=()=>load('sample');
+$('clear').onclick=()=>{
+  if((mode && mode!=='sample'||$('input').value) && !confirm(t('confirm'))) return;
+  reset();$('input').value='';refresh();
+};
+$('extract').onclick=()=>{$('editor').close();load('paste');};
+$('save').onclick=()=>{const im=state.images[pos];save(new Blob([im.bytes],{type:im.mimeType}),im.file);};
+$('manifest').onclick=()=>save(new Blob([reportBytes()],{type:'application/json'}),'manifest.json');
+$('all').onclick=()=>save(archive([...state.images.map(im=>[im.file,im.bytes]),['manifest.json',reportBytes()]]),'dunlin-images.zip');
+for(const button of document.querySelectorAll('[data-close]')) button.onclick=()=>button.closest('dialog').close();
+document.addEventListener('dragover',e=>e.preventDefault());
+document.addEventListener('drop',e=>{
+  e.preventDefault();
+  if(!document.querySelector('dialog[open]') && e.dataTransfer.files.length===1) load('file',e.dataTransfer.files[0]);
+});
+document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')) return;
+  if(e.altKey && e.code==='Slash'){e.preventDefault();search();return;}
+  if(e.altKey||e.ctrlKey||e.metaKey) return;
+  if(e.key==='Escape' && $('viewer').classList.contains('expanded')) toggleExpand();
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();select(pos+(e.key==='ArrowLeft'?-1:1));
+  }
+});
+new ResizeObserver(()=>zoom(scale)).observe($('surface'));
+document.querySelector('[data-mark]').append(icon('film'));
+translate();
+load('sample');
+</script>
+</body>
+</html>

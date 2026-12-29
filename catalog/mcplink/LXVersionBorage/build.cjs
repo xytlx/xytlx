@@ -1,0 +1,11 @@
+'use strict'
+const fs=require('node:fs')
+const path=require('node:path')
+const crypto=require('node:crypto')
+const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8').replace(/\r\n/g,'\n').trim()
+const js=[read('adapter/core.cjs'),read('web/app.js')].join('\n;\n')
+if(/<\/script/i.test(js))throw Error('Unsafe script boundary')
+const hash=crypto.createHash('sha256').update(js).digest('base64')
+const html=read('web/index.html').replace('<html lang="en">',()=>'<html lang="en">\n<!--\n'+read('LICENSE')+'\n-->').replace('@@HASH@@',hash).replace('@@ICON@@',()=>read('icon.svg'))
+  .replace('@@CSS@@',()=>read('web/style.css')).replace('@@JS@@',()=>js)
+fs.writeFileSync(path.join(__dirname,'LXVersionBorage.html'),html+'\n')
