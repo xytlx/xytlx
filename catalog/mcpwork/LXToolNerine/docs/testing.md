@@ -29,9 +29,13 @@ The initial model reversed the direction in case 9. That call was refused. The r
 
 Separate runs with the same model confirmed zero tool calls for refusal, cancellation before approval and malformed JSON. After an intentional service disconnect, reconnect and reapproval made one call. A 120,000-character old turn was omitted and the latest turn retained. A large output stopped at the result limit.
 
+## Placeholder count regression
+
+A separate real-model replay exposed a semantic error even with a correct tool call. The model attributed the combined occurrence count to a single placeholder. The client now groups the original positions by exact name, supplies each count separately from the total and displays the same evidence. The unchanged replay produced correct counts of two and one. Additional tests cover multiple repeated names, case distinctions, empty results and preserving the original tool payload and model reply. These checks are separate from the earlier 20-task measurements.
+
 ## Other evidence and boundaries
 
-The Node suite covered 28 checks including three real adapters, strict loopback access, transport failures, invalid and repeated requests, stale decisions, bounded tool loops and retries. Model doubles exercise deterministic failures separately from real inference. The browser regression uses a delayed HTTP double and a real adapter. It reloads during inference and recovers from a failed response without calling the tool again.
+The Node suite covered 30 checks including three real adapters, strict loopback access, transport failures, invalid and repeated requests, stale decisions, bounded tool loops and retries. Model doubles exercise deterministic failures separately from real inference. The browser regression uses a delayed HTTP double and a real adapter. It reloads during inference and recovers from a failed response without calling the tool again.
 
 Windows desktop Chrome 159 and Edge 159 were used for interactive checks including English first launch on a Chinese locale, switching languages with a pending proposal, storage unavailable and invalid preference, denial, stop, JSON comparison and budget evidence. The Windows launcher was run with the bundled Node.js executable and a system-only PATH, opening its private link in an isolated browser. No macOS hardware, other operating systems or screen readers were tested.
 

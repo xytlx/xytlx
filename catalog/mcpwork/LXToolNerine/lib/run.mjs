@@ -64,6 +64,9 @@ export class Run {
     const final=this.steps.length>=this.limit
     await this.stage(final?'answering':'planning',async signal=>{
       const req={model:this.modelName,messages:structuredClone(this.messages)}
+      if(this.steps.at(-1)?.facts.byName){
+        req.messages[0].content+=' For template inspection, list every placeholder in byName with its own count. Mark each name with count above one as repeated. totalOccurrences is the combined count across all names.'
+      }
       if(!final)req.tools=this.tools
       const reply=await this.model.chat(req,signal,text=>{if(!signal.aborted)this.answer=text})
       if(signal.aborted)return

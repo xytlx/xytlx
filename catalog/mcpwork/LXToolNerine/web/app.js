@@ -326,11 +326,14 @@ function result(panel,step,type){
       panel.append(row)
     }
   }else{
-    panel.append(metrics([['names',v.names.length],['occurrences',v.occurrences]]))
-    for(const p of v.positions){
-      const row=line(node('code','',p.name),space(),node('small','',t('line')+' '+p.line+' · '+t('column')+' '+p.column))
-      row.classList.add('item')
-      panel.append(row)
+    panel.append(metrics([['names',v.byName.length],['occurrences',v.totalOccurrences]]))
+    for(const {name,count,positions} of v.byName){
+      const item=node('div','item')
+      item.append(line(node('code','',name),space(),node('b','kept','× '+count)))
+      for(const p of positions){
+        item.append(line(node('small','',t('line')+' '+p.line+' · '+t('column')+' '+p.column)))
+      }
+      panel.append(item)
     }
   }
   const raw=node('details')

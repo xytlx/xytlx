@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { Run } from '../lib/run.mjs'
-import { resolve, catalog } from '../lib/catalog.mjs'
+import { resolve, catalog, summary } from '../lib/catalog.mjs'
 import { endpoint, Ollama } from '../lib/model.mjs'
 
 const name='ordersorrel_compare'
@@ -126,4 +126,45 @@ test('a second distinct proposal needs a fresh decision',async()=>{
   await run.decide(run.view().pending.id,true)
   assert.equal(sent.length,2)
   assert.equal(run.view().phase,'done')
+})
+
+test('template counts in the model message match the actual positions without editing raw evidence or the reply',async()=>{
+  const template='{{站点}} {{年份}}\n{{站点}}'
+  const raw={names:['站点','年份'],errors:[],tokens:[
+    {name:'站点',line:1,column:1,index:0,end:6},
+    {name:'年份',line:1,column:8,index:7,end:13},
+    {name:'站点',line:2,column:1,index:14,end:20}
+  ]}
+  const before=structuredClone(raw)
+  const tool=catalog[2].name
+  let evidence,replyPolicy
+  const model={async chat(req){
+    if(req.tools)return {calls:[choice({template:'A'},tool)]}
+    evidence=JSON.parse(req.messages.at(-1).content)
+    assert.equal(req.messages[1].content,'Available input IDs: A.\nCount placeholders in A.')
+    replyPolicy=req.messages[0].content
+    return {text:'An unedited model answer.'}
+  }}
+  const run=new Run(model,new Map([[tool,{async call(){return raw}}]]))
+  await run.start({task:'Count placeholders in A.',model:'fixture',sources:{A:template}})
+  await run.decide(run.view().pending.id,true)
+  assert.deepEqual(evidence.byName,[
+    {name:'站点',count:2,positions:[{line:1,column:1},{line:2,column:1}]},
+    {name:'年份',count:1,positions:[{line:1,column:8}]}
+  ])
+  assert.equal(evidence.totalOccurrences,3)
+  assert.match(replyPolicy,/byName.*count.*totalOccurrences/)
+  assert.equal(run.view().answer,'An unedited model answer.')
+  assert.deepEqual(run.view().steps[0].data,before)
+  assert.deepEqual(run.view().steps[0].facts,evidence)
+})
+
+test('counts distinguish case, repeated names, ordinary object property names and an empty template',()=>{
+  for(const names of [[],['toString','ID','id','ID','id','ID','toString']]){
+    const tokens=names.map((name,i)=>({name,line:i+1,column:1}))
+    const facts=summary(catalog[2].name,{tokens,names:[...new Set(names)]})
+    assert.equal(facts.totalOccurrences,names.length)
+    assert.deepEqual(facts.byName.map(x=>[x.name,x.count]),names.length?[['toString',2],['ID',3],['id',2]]:[])
+    assert.equal(facts.byName.reduce((sum,x)=>sum+x.count,0),facts.totalOccurrences)
+  }
 })

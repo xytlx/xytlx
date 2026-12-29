@@ -92,5 +92,11 @@ export function summary(name,data){
     const turns=groups.filter(x=>x.type==='turn')
     return {window,reserve,used,remaining,estimated,deficit,kept:turns.filter(x=>x.included).map(x=>x.number),omitted:turns.filter(x=>!x.included).map(x=>x.number)}
   }
-  return {names:data.names,occurrences:data.tokens.length,positions:data.tokens.map(({name,line,column})=>({name,line,column}))}
+  const groups=new Map()
+  for(const {name,line,column} of data.tokens){
+    if(!groups.has(name))groups.set(name,[])
+    groups.get(name).push({line,column})
+  }
+  const byName=Array.from(groups,([name,positions])=>({name,count:positions.length,positions}))
+  return {byName,totalOccurrences:data.tokens.length}
 }
