@@ -8,3 +8,10 @@ const html = read('src/page.html')
   .replace('<!--CSS-->',()=>'<style>\n'+read('src/style.css')+'\n</style>')
   .replace('<!--CODE-->',()=>'<script>\n'+['core','strings','app'].map(x=>read('src/'+x+'.js')).join('\n')+'\n</script>');
 fs.writeFileSync(path.join(__dirname,'LXTimelineLapwing.html'),html+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXTimelineLapwing.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

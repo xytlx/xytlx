@@ -1,5 +1,8 @@
 # LXTileRecess
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format.
+
+
 [简体中文](README.zh-CN.md) · [Test guide](docs/testing.md) · [MIT license](LICENSE)
 
 Tile selected windows for a single comparison session on Windows. See the layout before anything moves, add or remove windows as you work, then restore their original positions.

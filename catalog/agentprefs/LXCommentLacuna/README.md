@@ -1,5 +1,8 @@
 # LXCommentLacuna
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Edit a single assistant setting while keeping comments, line endings and layout. Save a separate strict JSON copy for tools that cannot read comments. [简体中文](README.zh-CN.md)
 
 ![Offline editor with a synthetic configuration](docs/preview.png)
@@ -58,4 +61,4 @@ node tests/browser.cjs "/absolute/path/LXCommentLacuna.html" chrome
 node tests/browser.cjs "/absolute/path/LXCommentLacuna.html" msedge
 ```
 
-Version 0.1.0 is the first release. Compare each file with **SHA256SUMS.txt**. To roll back an edit, keep your original file and switch back to that copy. Removing the optional adapter entry in your client disconnects it. See [test evidence](docs/testing.md), [rights](RIGHTS.md) and [MIT license](LICENSE).
+Version 0.1.1 is the first release. Compare each file with **SHA256SUMS.txt**. To roll back an edit, keep your original file and switch back to that copy. Removing the optional adapter entry in your client disconnects it. See [test evidence](docs/testing.md), [rights](RIGHTS.md) and [MIT license](LICENSE).

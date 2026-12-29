@@ -12,3 +12,10 @@ const page=read('web/page.html').replace('<!doctype html>',()=> '<!doctype html>
   .replace('/*app*/',()=>[read('adapter/core.cjs'),'const messages='+JSON.stringify(labels),
     read('web/example.js'),read('web/app.js')].join('\n'))
 fs.writeFileSync(path.join(__dirname,'LXActionAsphodel.html'),page)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXActionAsphodel.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

@@ -15,7 +15,7 @@ namespace Ferry
         static readonly XNamespace Dc = "http://purl.org/dc/elements/1.1/";
         static readonly XNamespace E = "http://www.idpf.org/2007/ops";
         const string Type = "application/xhtml+xml";
-        const string Styles = "body{margin:5%;font-family:serif;line-height:1.55}h1,h2,h3{line-height:1.2;page-break-after:avoid}h1{border-bottom:1px solid #bc904d;padding-bottom:.4em}img{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}blockquote{margin-left:1em;padding-left:1em;border-left:3px solid #bc904d}a{text-decoration:underline}li{margin-bottom:.5em}body.cover{margin:0;text-align:center}body.cover img{max-height:98vh}";
+        const string Styles = "body{margin:5%;font-family:serif;line-height:1.55}h1,h2,h3{line-height:1.2;page-break-after:avoid}h1{border-bottom:1px solid #7c97ce;padding-bottom:.4em}img{max-width:100%;height:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}blockquote{margin-left:1em;padding-left:1em;border-left:3px solid #7c97ce}a{text-decoration:underline}li{margin-bottom:.5em}body.cover{margin:0;text-align:center}body.cover img{max-height:98vh}";
         static XElement Item(string id,string path,string mime,string prop=null)
         {
             var node = new XElement(Opf+"item",new XAttribute("id",id),new XAttribute("href",path),new XAttribute("media-type",mime));

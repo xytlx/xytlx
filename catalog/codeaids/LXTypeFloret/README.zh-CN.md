@@ -1,8 +1,11 @@
 # LXTypeFloret · 从配置生成精确类型
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 从严格 JSON 生成 TypeScript 类型声明，按字段提取实际出现的取值，减少开发者和助手手工维护的类型清单。
 
-[English](README.md) · 0.1.0 · [MIT](LICENSE)
+[English](README.md) · 0.1.1 · [MIT](LICENSE)
 
 ## 日常使用
 

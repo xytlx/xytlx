@@ -9,3 +9,10 @@ const out=read('ui/page.html').replace(/\{\{(\w+)\}\}/g,(_,key)=>({
   locales:read('ui/messages.json'),sample:read('adapter/example.json')
 })[key]);
 fs.writeFileSync(path.join(__dirname,'LXEvalSprig.html'),out+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXEvalSprig.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

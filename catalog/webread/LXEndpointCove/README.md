@@ -1,5 +1,8 @@
 # LXEndpointCove
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Find an operation, parameter or schema in a local OpenAPI 3 JSON file, even when the browser documentation has rendered only a few rows. The optional extension connects search results to the original page and highlights unique matches.
 
 [简体中文](README.zh-CN.md) · [Testing](docs/testing.md) · [Rights](RIGHTS.md)
@@ -33,4 +36,4 @@ Choose **Import JSON** to select a UTF-8 OpenAPI 3.x JSON file or paste its cont
 
 From the extracted **LXEndpointCove-Source.zip** project folder, use Node.js 20+ and run `node build.cjs`. It inlines the same UI resources into `LXEndpointCove.html` using only Node built-ins. The `extension/` directory is directly loadable. Run `node --test tests/core.cjs`. Browser test prerequisites, exact commands and coverage are in [docs/testing.md](docs/testing.md). Verify the distributed files against `SHA256SUMS.txt` before use.
 
-0.1.0 · [MIT](LICENSE) · Independent compatibility utility.
+0.1.1 · [MIT](LICENSE) · Independent compatibility utility.

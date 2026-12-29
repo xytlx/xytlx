@@ -1,5 +1,8 @@
 # LXFoldHickory
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Fold long code blocks and nested replies in place. Open the path to one reply while other branches stay folded. Use the browser extension on a web page or double-click the offline reader to work with your own text.
 
 [简体中文](README.zh-CN.md) · [Test notes](docs/testing.md) · [MIT](LICENSE)
@@ -44,4 +47,4 @@ The two entry points default to English and offer Simplified Chinese. Only a man
 
 ## Build and verify
 
-The 0.1.0 release includes the reader, unpacked-extension archive, **LXFoldHickory-Source.zip** and **SHA256SUMS.txt**. Extract the source, run `node build.cjs` from its root to reproduce the reader, and run `node --test tests/core.cjs` for dependency-free checks. The extension needs no build. See [testing](docs/testing.md) for browser commands. Windows desktop Chrome and Edge were tested. macOS was not tested.
+The 0.1.1 release includes the reader, unpacked-extension archive, **LXFoldHickory-Source.zip** and **SHA256SUMS.txt**. Extract the source, run `node build.cjs` from its root to reproduce the reader, and run `node --test tests/core.cjs` for dependency-free checks. The extension needs no build. See [testing](docs/testing.md) for browser commands. Windows desktop Chrome and Edge were tested. macOS was not tested.

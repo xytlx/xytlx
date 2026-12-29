@@ -1,8 +1,11 @@
 # LXHintCorolla
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Read a thread one post at a time, mark a place and jump back without opening links or reaching for a mouse.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · Version 0.1.1 · [MIT](LICENSE)
 
 ![English sample feed in the offline reader](docs/preview.png)
 

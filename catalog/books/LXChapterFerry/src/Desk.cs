@@ -15,8 +15,8 @@ using System.Windows.Threading;
 using Microsoft.Win32;
 
 [assembly: AssemblyTitle("LXChapterFerry")]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyFileVersion("0.1.1.0")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 xytlx")]
 
 namespace Ferry
@@ -133,8 +133,8 @@ namespace Ferry
             {
                 bool selected=Zh==(key=="Chinese");
                 Btn(key).Background=Color(selected?"#3A556B":"#142D43");
-                Btn(key).BorderBrush=Color(selected?"#C19E60":"#142D43");
-                Btn(key).Foreground=Color(selected?"#FFE0A4":"#F2F6F5");
+                Btn(key).BorderBrush=Color(selected?"#8CA4D2":"#142D43");
+                Btn(key).Foreground=Color(selected?"#D9E5FB":"#F2F6F5");
                 AutomationProperties.SetItemStatus(Btn(key),selected?L("Selected","已选择"):"");
             }
             Caption("LanguageLabel","EPUB language","电子书语言");
@@ -327,7 +327,7 @@ namespace Ferry
             {
                 var row=new DockPanel();
                 var num=new TextBlock { Text=(chapters.Items.Count+1).ToString("00"), FontFamily=new FontFamily("Georgia"),
-                    Foreground=Color("#875C21"), Width=34, FontSize=17, VerticalAlignment=VerticalAlignment.Center };
+                    Foreground=Color("#3061C2"), Width=34, FontSize=17, VerticalAlignment=VerticalAlignment.Center };
                 row.Children.Add(num);
                 string file=Path.GetFileName(c.Source);
                 if(Book.Chapters.Count(x=>Path.GetFileName(x.Source).Equals(file,StringComparison.OrdinalIgnoreCase))>1)
@@ -335,7 +335,7 @@ namespace Ferry
                 bool issue=Book.Issues.Any(x=>x.Chapter==c);
                 var names=new StackPanel();
                 names.Children.Add(new TextBlock {Text=(issue?"!  ":"")+c.Title, FontSize=15, FontWeight=FontWeights.SemiBold,
-                    TextTrimming=TextTrimming.CharacterEllipsis, Foreground=Color(issue?"#923D29":"#183349")});
+                    TextTrimming=TextTrimming.CharacterEllipsis, Foreground=Color(issue?"#7234BA":"#183349")});
                 names.Children.Add(new TextBlock {Text=file,FontSize=13, Foreground=Color("#506273"),TextTrimming=TextTrimming.CharacterEllipsis});
                 foreach(var heading in c.Blocks.Where(x=>x.Tag=="h2" && x.Text.Trim()!="").Take(80))
                 {

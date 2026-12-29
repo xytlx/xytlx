@@ -1,4 +1,4 @@
-# LXTraceSumac adapter 0.1.0
+# LXTraceSumac adapter 0.1.1
 
 Compare recorded runs and return sample-level evidence through a local CLI or stdio client. MIT © 2026 xytlx.
 

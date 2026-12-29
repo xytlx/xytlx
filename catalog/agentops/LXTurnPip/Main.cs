@@ -4,8 +4,8 @@ using System.IO;
 using System.Reflection;
 using System.Windows;
 
-[assembly:AssemblyVersion("0.1.0.0")]
-[assembly:AssemblyFileVersion("0.1.0.0")]
+[assembly:AssemblyVersion("0.1.1.0")]
+[assembly:AssemblyFileVersion("0.1.1.0")]
 [assembly:AssemblyProduct("LXTurnPip")]
 [assembly:AssemblyCopyright("Copyright 2026 xytlx")]
 
@@ -37,7 +37,7 @@ namespace LX {
             return code;
         }
         static int Help(bool zh, int code) {
-            return Output("LXTurnPip 0.1.0\n" + (zh ? "用法" : "Usage") +
+            return Output("LXTurnPip 0.1.1\n" + (zh ? "用法" : "Usage") +
                 "\nLXTurnPip.exe [--lang en|zh-CN] [--dry-run] [--notify] <JSON>\n" +
                 "LXTurnPip.exe [--lang en|zh-CN] --help\n" +
                 (zh ? "无参数打开设置。传入单个 JSON 参数，仅响应 type 为 agent-turn-complete 的事件。\n--dry-run 静默判断，使用独立的重复记录。--lang 仅对本次有效。\n退出码 0 已处理或忽略，2 输入错误，3 无音频，4 存储错误。" :

@@ -10,3 +10,10 @@ const parts={
 if (/<\/script/i.test(parts.SCRIPT)) throw Error('Unsafe script boundary')
 const html=read('web/index.html').replace(/@@(STYLE|SCRIPT|LOGO)@@/g,(_,k)=>parts[k])
 fs.writeFileSync(path.join(__dirname,'LXNotebookBeryl.html'),html)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXNotebookBeryl.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

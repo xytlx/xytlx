@@ -20,3 +20,10 @@ ${read('web/sample.js')}
 ${read('web/app.js')}</script></body></html>
 `;
 fs.writeFileSync('LXAssemblyRook.html',page);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXAssemblyRook.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

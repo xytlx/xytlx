@@ -7,8 +7,8 @@ const pos=args.indexOf('--lang');
 const zh=pos>=0 && args.splice(pos,2)[1]==='zh-CN';
 const say=(en,cn)=>zh?cn:en;
 const help=say(
-  'LXNameLinen 0.1.0 | node main.cjs [mask [--json]] [--lang en|zh-CN]\nNo command starts MCP stdio. mask reads plain UTF-8 stdin. With --json use {"text":"Hi Kai","terms":["Kai"]} on stdin and receive text and counts.\nReview the result. Use only with a trusted local client before sending text to a model.',
-  'LXNameLinen 0.1.0 | node main.cjs [mask [--json]] [--lang en|zh-CN]\n无命令时启动 MCP stdio。mask 从标准输入读取 UTF-8 纯文本。加 --json 时输入 {"text":"你好小雨","terms":["小雨"]}，返回替换稿和分类次数。\n请核对结果。仅在发送给模型前配合受信任的本机客户端使用。');
+  'LXNameLinen 0.1.1 | node main.cjs [mask [--json]] [--lang en|zh-CN]\nNo command starts MCP stdio. mask reads plain UTF-8 stdin. With --json use {"text":"Hi Kai","terms":["Kai"]} on stdin and receive text and counts.\nReview the result. Use only with a trusted local client before sending text to a model.',
+  'LXNameLinen 0.1.1 | node main.cjs [mask [--json]] [--lang en|zh-CN]\n无命令时启动 MCP stdio。mask 从标准输入读取 UTF-8 纯文本。加 --json 时输入 {"text":"你好小雨","terms":["小雨"]}，返回替换稿和分类次数。\n请核对结果。仅在发送给模型前配合受信任的本机客户端使用。');
 const errors={
   invalid:say('Use a text string up to 50,000 units and optional terms only. No NUL.','请仅提供不含空字符、最多 50,000 个码元的文本及可选词表。'),
   empty:say('Provide nonblank text.','请输入非空白文本。'),
@@ -50,7 +50,7 @@ function handle(m) {
     if(phase!=='new' || typeof params.protocolVersion!=='string' || !object(params.capabilities) ||
        typeof params.clientInfo?.name!=='string' || typeof params.clientInfo?.version!=='string') return bad();
     phase='starting';
-    return ok({protocolVersion:version,capabilities:{tools:{}},serverInfo:{name:'LXNameLinen',version:'0.1.0'}});
+    return ok({protocolVersion:version,capabilities:{tools:{}},serverInfo:{name:'LXNameLinen',version:'0.1.1'}});
   }
   if(phase!=='ready') return failure(id,-32002,say('Initialize first.','请先完成初始化。'));
   if(method==='tools/list') return ok({tools:[tool]});

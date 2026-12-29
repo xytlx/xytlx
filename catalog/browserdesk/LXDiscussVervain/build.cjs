@@ -7,3 +7,10 @@ const html=get('web/index.html')
   .replace('<!--LOGO-->',()=>get('icon.svg').replace('<svg ','<svg aria-hidden="true" '))
   .replace('/*SCRIPT*/',()=>['extension/core.js','web/ui.js'].map(get).join('\n'));
 fs.writeFileSync(path.join(__dirname,'LXDiscussVervain.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXDiscussVervain.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

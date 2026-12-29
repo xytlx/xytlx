@@ -16,3 +16,10 @@ const html=read('web/page.html').replace(/\{\{(\w+)\}\}/g,(_,key)=>{
   return values[key];
 });
 fs.writeFileSync(path.join(__dirname,'LXRankGinkgo.html'),html+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXRankGinkgo.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

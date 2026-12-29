@@ -78,7 +78,7 @@ function signal(){
   const step=(end-12)/bins
   const x=i=>6+(i-.5)*step
   const boundary=Math.min(end,x(n*bins/events.length+.5))
-  const color=status==='ended'?'#76edcf':'#ffad85'
+  const color=status==='ended'?'#76edcf':'#a5c0f7'
   // Numeric geometry only. All capture-derived strings are inserted via textContent.
   let svg='<svg aria-hidden="true" width="100%" height="136" viewBox="0 0 '+w+' 136" preserveAspectRatio="none">'
   svg+='<defs><linearGradient id="bar" x2="0" y2="1"><stop stop-color="#87ffdc"/><stop offset=".52" stop-color="#50e8c3"/><stop offset="1" stop-color="#40bea9"/></linearGradient><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7L7 0" stroke="'+color+'" stroke-opacity=".13"/></pattern></defs>'

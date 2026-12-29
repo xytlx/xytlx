@@ -1,4 +1,4 @@
-# LXSymbolCairn adapter 0.1.0
+# LXSymbolCairn adapter 0.1.1
 
 Query one symbol snapshot from a trusted local MCP client without granting a tool access to the source tree. Requires Node.js 20+ and a UTF-8 JSON snapshot. Extract the ZIP first. Save the web app's sample JSON or export from the editor extension.
 

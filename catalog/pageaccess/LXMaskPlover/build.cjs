@@ -9,3 +9,10 @@ const source=read('web/index.html')
   .replace('/*STYLE*/',()=>['extension/rules.css','web/app.css'].map(read).join('\n'))
   .replace('/*SCRIPT*/',()=>['extension/core.js','extension/reader.js','extension/ui.js','web/app.js'].map(read).join('\n'));
 fs.writeFileSync(path.join(__dirname,'LXMaskPlover.html'),source);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXMaskPlover.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

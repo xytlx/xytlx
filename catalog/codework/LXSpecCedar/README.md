@@ -1,4 +1,7 @@
-# LXSpecCedar 0.1.0
+# LXSpecCedar 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Compare two VS Code extension manifests before updating. See which defaults changed, which shortcuts moved and what the extension now declares. Export the changes you care about in English or Simplified Chinese.
 

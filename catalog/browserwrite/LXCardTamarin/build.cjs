@@ -7,3 +7,10 @@ const html=read('editor.html')
   .replace('<link rel="stylesheet" href="editor.css">',()=>'<style>\n'+read('editor.css')+'</style>')
   .replace(/<script src="(\w+\.js)"><\/script>/g,(_,f)=>f==='bridge.js'?'':'<script>\n'+read(f)+'</script>');
 fs.writeFileSync(path.join(__dirname,'LXCardTamarin.html'),html+'\n<!--\n'+read('LICENSE')+'-->\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXCardTamarin.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

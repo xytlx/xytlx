@@ -1,5 +1,8 @@
 # LXTabSamara
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Stage links from a selection or a text list. Review each destination, choose the order and open one new tab when you are ready. Nothing in the queue loads ahead of you.
 
 [简体中文](README.zh-CN.md) · [Test evidence](docs/testing.md) · [MIT](LICENSE)
@@ -35,6 +38,6 @@ English is the default. Choose **简体中文** or **English** directly. Each ed
 
 ## Source and verification
 
-Version 0.1.0. Use Node.js 20+ from the extracted source folder. Run `node build.cjs` to rebuild the root HTML from the extension resources using built-in modules. The icons and illustration are included. Run `node --test tests/core.cjs` without dependencies. See [testing](docs/testing.md) for the optional Playwright checks and coverage limits.
+Version 0.1.1. Use Node.js 20+ from the extracted source folder. Run `node build.cjs` to rebuild the root HTML from the extension resources using built-in modules. The icons and illustration are included. Run `node --test tests/core.cjs` without dependencies. See [testing](docs/testing.md) for the optional Playwright checks and coverage limits.
 
 [Rights and compatibility](RIGHTS.md)

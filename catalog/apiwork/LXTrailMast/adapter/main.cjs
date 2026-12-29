@@ -67,7 +67,7 @@ function choose(args) {
   } catch { warn(tr('Language applies once. Preference unavailable.','语言仅本次生效，偏好无法保存。')) }
 }
 function help() {
-  console.log('LXTrailMast 0.1.0\n'+tr('Split, check and rebuild offline. Use new output names.','离线分解、核对并重组。输出需使用新名称。')+
+  console.log('LXTrailMast 0.1.1\n'+tr('Split, check and rebuild offline. Use new output names.','离线分解、核对并重组。输出需使用新名称。')+
     '\n  node main.cjs split collection.json parts\n  node main.cjs check parts\n  node main.cjs rebuild parts restored.json [--accept-changes]\n  node main.cjs --lang en|zh-CN --help\n'+
     tr('Exit 2 means request drift. Inspect changed paths before accepting.','退出码 2 表示请求有变化。请核对文件后再接受。')+'\n'+msg('privacy'))
 }

@@ -35,7 +35,7 @@ async function session(){
       return m
     }
     send({id:1,method:'initialize',params:{protocolVersion:'2025-11-25',capabilities:{elicitation:{form:{}}},
-      clientInfo:{name:'Rosehip-local',version:'0.1.0'}}})
+      clientInfo:{name:'Rosehip-local',version:'0.1.1'}}})
     const init=await next()
     ensure(init.id===1&&init.result.protocolVersion==='2025-11-25')
     send({method:'notifications/initialized'})

@@ -31,7 +31,7 @@
 
   const palettes = {
     ocean:['#89B6CE','#347CA7'], jade:['#8FC7B5','#197966'], slate:['#B2BCC5','#526376'],
-    berry:['#DEABB1','#B04A63'], iris:['#B2ADD8','#7061BB']
+    berry:['#C5AEDF','#8456B8'], iris:['#B2ADD8','#7061BB']
   };
   const presets = {
     paper:{a4:['A4',297,210],a3:['A3',420,297],a5:['A5',210,148],a6:['A6',148,105],

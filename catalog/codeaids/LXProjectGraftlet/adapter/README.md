@@ -1,4 +1,4 @@
-# LXProjectGraftlet 0.1.0 · local adapter
+# LXProjectGraftlet 0.1.1 · local adapter
 
 Generate temporary TypeScript project configs from an explicit list of changed paths. Node.js 20+ is required. Keep all files together. No install step, packages, network access, project reads or project writes. No compiler or Git process is started.
 

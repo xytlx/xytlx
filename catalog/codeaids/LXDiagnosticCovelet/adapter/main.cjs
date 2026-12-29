@@ -11,7 +11,7 @@ if(index>=0) {
   if(!zh && lang!=='en') args.push('--invalid');
 }
 const t=(en,cn)=>zh?cn:en;
-const help='LXDiagnosticCovelet 0.1.0\nnode main.cjs [--lang en|zh-CN] [--tree | --path ID] [--request]\n'+
+const help='LXDiagnosticCovelet 0.1.1\nnode main.cjs [--lang en|zh-CN] [--tree | --path ID] [--request]\n'+
   t('No mode starts MCP stdio. Pipe UTF-8 TypeScript diagnostics or JSON to --tree.\nUse --path 1.1 for one branch. --request takes JSON {input,source?,radius?} on stdin.\nSource is {file,text}. Radius 0–8 applies to paths only. No file access.',
     '默认启动 MCP 标准输入输出服务。用 --tree 从标准输入读取 UTF-8 诊断文本或 JSON。\n用 --path 1.1 选择一条原因链。--request 从标准输入接收 JSON {input,source?,radius?}。\n源码使用 {file,text}，上下文半径 0–8 仅用于路径。不会访问文件。');
 const messages={
@@ -75,7 +75,7 @@ function rpc(m) {
       return error(-32602,messages.invalid);
     state='waiting';
     return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXDiagnosticCovelet',version:'0.1.0'}});
+      serverInfo:{name:'LXDiagnosticCovelet',version:'0.1.1'}});
   }
   if (state!=='ready') return error(-32002,t('Initialization required','请先完成初始化'));
   if (m.method==='tools/list') return ok({tools});

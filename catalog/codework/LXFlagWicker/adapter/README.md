@@ -1,4 +1,4 @@
-# LXFlagWicker CLI 0.1.0
+# LXFlagWicker CLI 0.1.1
 
 Compose local EditorConfig fragments, trace a path, compare two paths or check an expected result. Extract all files together and use Node 20+. No installation or network connection is required. See LICENSE for the MIT terms.
 

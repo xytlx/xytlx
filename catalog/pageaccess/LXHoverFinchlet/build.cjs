@@ -7,3 +7,10 @@ for(const [slot,path] of Object.entries({'/*STYLE*/':'src/style.css','<!--ICON--
   html=html.replace(slot,()=>read(path));
 }
 fs.writeFileSync('LXHoverFinchlet.html',html+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXHoverFinchlet.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

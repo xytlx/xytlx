@@ -15,3 +15,10 @@ const html='<!doctype html>\n<!--\n'+read('LICENSE')+'\n-->\n<html lang="en"><he
 const panel='(async()=>{\n"use strict";\nconst markup='+JSON.stringify(markup)+';\nconst css='+JSON.stringify(style)+';\n'+shared+'\n'+read('src/page.js')+'\n})();\n';
 fs.writeFileSync('LXColumnIlex.html',html);
 fs.writeFileSync('extension/panel.js',panel);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXColumnIlex.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

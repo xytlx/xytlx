@@ -9,7 +9,7 @@ test('standalone file retains the license, version and original icon', () => {
   const shipped=fs.readFileSync(path.join(__dirname,'../LXPauseShoal.html'),'utf8');
   for (const asset of ['LICENSE','icon.svg'])
     assert.ok(shipped.includes(fs.readFileSync(path.join(__dirname,'..',asset),'utf8').trim()),asset);
-  assert.ok(shipped.includes('LXPauseShoal 0.1.0'));
+  assert.ok(shipped.includes('LXPauseShoal 0.1.1'));
 });
 const signal = (...parts) => Float32Array.from(parts.flatMap(([n, amplitude]) => Array(n).fill(amplitude)));
 const ranges = (...channels) => c.find(c.analyze(channels, 1000), -40, 0.5);

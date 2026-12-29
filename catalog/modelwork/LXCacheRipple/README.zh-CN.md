@@ -1,8 +1,11 @@
 # LXCacheRipple｜模型前缀缓存差异分析
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 比较两次请求从哪里开始不同，核对日志记录的缓存读取和创建计数。可以在本地试改 B，查看共同前缀变化，导出仅含差异位置的报告。
 
-[English](README.md) · 版本 0.1.0 · [测试记录](docs/testing.md) · [MIT 许可](LICENSE)
+[English](README.md) · 版本 0.1.1 · [测试记录](docs/testing.md) · [MIT 许可](LICENSE)
 
 ## 上手
 

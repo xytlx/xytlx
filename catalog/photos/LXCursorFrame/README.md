@@ -1,5 +1,8 @@
 # LXCursorFrame
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md)
 
 Take one delayed screenshot of a selected area with the mouse pointer in place. Use the delay to open a menu, reveal a tooltip or show the I-beam over text. Review the image before you save it.

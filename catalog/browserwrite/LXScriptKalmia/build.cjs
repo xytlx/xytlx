@@ -13,3 +13,10 @@ const doc=read('studio/index.html')
   .replace('{{style}}',()=>style)
   .replace('{{script}}',()=>script);
 fs.writeFileSync(path.join(__dirname,'LXScriptKalmia.html'),doc+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXScriptKalmia.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

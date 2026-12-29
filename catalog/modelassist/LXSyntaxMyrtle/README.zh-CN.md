@@ -1,5 +1,8 @@
 # LXSyntaxMyrtle · 模型结构化回答验收
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 将多条模型回答与同一份 JSON 模式对照，定位不合要求的字段。可以逐条修改、复验，分别导出通过与待修样本。[English](README.md)
 
 ## 日常使用
@@ -55,6 +58,6 @@ PowerShell 可用 `Get-Content -Raw -Encoding utf8 sample.json | node main.cjs c
 
 ## 源码和测试
 
-解压 **LXSyntaxMyrtle-Source.zip**，在源码根目录用 `node build.cjs` 重建离线页。运行 `node --test tests/core.cjs` 和 `node --test tests/adapter.cjs`。桌面测试记录见 [docs/testing.md](docs/testing.md)。版本 0.1.0。移除时关闭网页，删除手动添加的客户端条目和解压文件即可。
+解压 **LXSyntaxMyrtle-Source.zip**，在源码根目录用 `node build.cjs` 重建离线页。运行 `node --test tests/core.cjs` 和 `node --test tests/adapter.cjs`。桌面测试记录见 [docs/testing.md](docs/testing.md)。版本 0.1.1。移除时关闭网页，删除手动添加的客户端条目和解压文件即可。
 
 [MIT 许可](LICENSE) · [权益说明](RIGHTS.md)

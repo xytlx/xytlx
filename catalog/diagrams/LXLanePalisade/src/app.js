@@ -367,7 +367,7 @@ route | m | e`
         body=`<p>${tr('laneHelp')}</p><div id="laneRows"></div>`+button('addlane','addlane','new','border')
         break
       case 'help':
-        body=`<strong>LXLanePalisade 0.1.0</strong>`+['help1','help2','help3','help4','restore','localOnly'].map(k=>`<p>${tr(k)}</p>`).join('')
+        body=`<strong>LXLanePalisade 0.1.1</strong>`+['help1','help2','help3','help4','restore','localOnly'].map(k=>`<p>${tr(k)}</p>`).join('')
         submit='';break
     }
     dialog.innerHTML=`<form id="form" novalidate><div class="row"><h2 id="modalTitle">${tr(title)}</h2><div class="spacer"></div><button id="swap" type="button">${lang==='en'?'简体中文':'English'}</button>${button('close','close','close','square')}</div>

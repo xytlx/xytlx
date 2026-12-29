@@ -1,4 +1,7 @@
-# LXMergeKestrel 0.1.0
+# LXMergeKestrel 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Compare both sides of a conflicted file with the base when available. Resolve blocks, edit the result and download a clean copy without opening a repository.
 

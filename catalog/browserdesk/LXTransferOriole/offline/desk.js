@@ -129,8 +129,8 @@
     const end=elapsed(samples.length-1);
     const x=ms=>start+(right-start)*ms/end, y=rate=>bottom-rate/unit/max*(bottom-24);
     const grad=draw('linearGradient',{id:'amber',x1:0,x2:0,y1:0,y2:1},draw('defs',{}));
-    draw('stop',{offset:'0%','stop-color':'#ffc543','stop-opacity':'.28'},grad);
-    draw('stop',{offset:'100%','stop-color':'#ffc543','stop-opacity':'.015'},grad);
+    draw('stop',{offset:'0%','stop-color':'#4ce1ee','stop-opacity':'.28'},grad);
+    draw('stop',{offset:'100%','stop-color':'#4ce1ee','stop-opacity':'.015'},grad);
     const unitName=bytes(unit).split(' ')[1]+'/s';
     draw('text',{x:0,y:11},svg,unitName);
     for(let i=0;i<=4;i++){
@@ -145,11 +145,11 @@
     }
     let points=[];
     function flush(){
-      if(points.length===1)draw('circle',{cx:points[0][0],cy:points[0][1],r:3,fill:'#ffca50'});
+      if(points.length===1)draw('circle',{cx:points[0][0],cy:points[0][1],r:3,fill:'#5ce4f0'});
       if(points.length>1){
         const path='M'+points.join(' L');
         draw('path',{d:path+' V'+bottom+' H'+points[0][0]+' Z',fill:'url(#amber)'});
-        draw('path',{d:path,stroke:'#ffca50','stroke-width':2.6,fill:'none'});
+        draw('path',{d:path,stroke:'#5ce4f0','stroke-width':2.6,fill:'none'});
       }
       points=[];
     }
@@ -159,7 +159,7 @@
     });
     flush();
     const current=x(elapsed(index));
-    draw('line',{x1:current,x2:current,y1:18,y2:bottom,stroke:'#ffda85','stroke-width':1,'stroke-dasharray':'3 4'});
+    draw('line',{x1:current,x2:current,y1:18,y2:bottom,stroke:'#91ecf5','stroke-width':1,'stroke-dasharray':'3 4'});
     if(rates[index]!==null)draw('circle',{cx:current,cy:y(rates[index]),r:6,class:'point'});
   }
   function controls(){

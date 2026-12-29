@@ -101,7 +101,7 @@ class Check
         grid.Measure(new Size(width, height));
         grid.Arrange(new Rect(0, 0, width, height));
         grid.UpdateLayout();
-        Expect(grid.DesiredSize.Width <= width && grid.DesiredSize.Height <= height, "layout bounds");
+        Expect(grid.DesiredSize.Width <= width && grid.DesiredSize.Height <= height, "layout bounds " + grid.DesiredSize + " vs " + width + " x " + height);
     }
 
     static void Picture(Reader ui, string path, int width, int height, int scale)

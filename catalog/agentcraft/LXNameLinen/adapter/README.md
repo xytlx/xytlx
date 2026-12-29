@@ -1,4 +1,4 @@
-# LXNameLinen 0.1.0
+# LXNameLinen 0.1.1
 
 Replace personal details in a draft locally. This standalone adapter contains the CLI and MCP stdio server. The review interface is distributed separately as LXNameLinen.html.
 

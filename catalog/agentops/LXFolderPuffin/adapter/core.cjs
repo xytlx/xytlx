@@ -247,13 +247,13 @@ const Directory = (() => {
     return {...output(project,lang),skipped}
   }
   const bookCSS=
-    '.book{color:#173e35;background:#fffef9;overflow-wrap:anywhere;line-height:1.5;font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}'+
-    '.cover{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #235144;gap:10px;min-height:132px;padding-top:8px;background:#f8f6ec}'+
+    '.book{color:#173e35;background:#fdfefe;overflow-wrap:anywhere;line-height:1.5;font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}'+
+    '.cover{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #235144;gap:10px;min-height:132px;padding-top:8px;background:#f3f6fa}'+
     '.cover>div{padding:18px 0 18px 5%;min-width:0}.cover svg{width:40%;align-self:flex-end;flex:none}.cover h1,.cover h2{font:normal 38px/1.1 Georgia,"Songti SC",SimSun,serif;letter-spacing:-.025em;margin:0 0 11px}'+
     '.cover p{font-size:13px;margin:0;color:#425f54}.chapters{padding:0 5% 28px}.chapter{margin:24px 0 12px}.chapter .chapter{margin:17px 0 10px 2%;border-left:1px solid #bccbc0;padding-left:3%}'+
     '.chapter h2,.chapter h3,.chapter h4,.chapter h5,.chapter h6{font:normal 25px/1.25 Georgia,"Songti SC",SimSun,serif;margin:0 0 5px;padding-bottom:9px;border-bottom:1px solid #b5c6b9;display:flex;align-items:center;gap:12px}'+
     '.chapter .chapter :is(h3,h4,h5,h6){font:600 16px/1.3 "Segoe UI","Microsoft YaHei",sans-serif;color:#2e584b}.chapter small{margin-left:auto;font:14px Georgia,serif;color:#52675e}'+
-    '.entry{padding:12px 0;border-bottom:1px solid #e4e6dc}.entry p{margin:3px 0 0;color:#4b6159;font-size:14px}.entry a{font-weight:600;color:#125845;text-underline-offset:4px;text-decoration:none}.entry a:hover,.entry a:focus{text-decoration:underline}.entry a span{color:#577063;font-weight:400}.entry a b{font-size:16px}.entry a i{font-style:normal;margin-left:7px}.entry em{float:right;font-size:12px;color:#435d53;font-style:normal;margin:4px 0 5px 9px}.entry em:before{display:inline-block;width:8px;height:8px;content:"";border-radius:50%;background:var(--dot);margin-right:6px}'
+    '.entry{padding:12px 0;border-bottom:1px solid #e2e6ea}.entry p{margin:3px 0 0;color:#4b6159;font-size:14px}.entry a{font-weight:600;color:#125845;text-underline-offset:4px;text-decoration:none}.entry a:hover,.entry a:focus{text-decoration:underline}.entry a span{color:#577063;font-weight:400}.entry a b{font-size:16px}.entry a i{font-style:normal;margin-left:7px}.entry em{float:right;font-size:12px;color:#435d53;font-style:normal;margin:4px 0 5px 9px}.entry em:before{display:inline-block;width:8px;height:8px;content:"";border-radius:50%;background:var(--dot);margin-right:6px}'
   function coast(){
     // A two-ink coastal woodcut. Strata and water lines stay sharp at any zoom.
     let lines=''
@@ -263,17 +263,17 @@ const Directory = (() => {
     }
     for(let i=0;i<10;i++)lines+='<path stroke="#8ea89a" d="M'+(113+i*6)+' '+(151-i*3)+'l43 -22 28 -3 60 -14 43 6"/>'
     return '<svg viewBox="0 0 300 150" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'+
-      '<circle cx="146" cy="57" r="35" fill="#ecb66e"/><path fill="#cad8c8" d="M4 102l42-15 14 1 28-13 20-2 19-11 22 8 24 2 40 25L300 60v46H4Z"/>'+
+      '<circle cx="146" cy="57" r="35" fill="#a7c1f3"/><path fill="#cad8c8" d="M4 102l42-15 14 1 28-13 20-2 19-11 22 8 24 2 40 25L300 60v46H4Z"/>'+
       '<path fill="#87a496" d="M29 106l40-7 38-16 25 1 41-16 17 4 46-12 42 19 22-3v31Z"/>'+
       '<path fill="#426c5b" d="M96 106l30-10 30-1 43-19 30-1 39-15 32-6v52Z"/>'+
-      '<g stroke="#1b4a40" stroke-width="2" fill="#fffbed"><path d="M177 92l7-46h12l6 44z"/><path fill="#1b4a40" d="M180 36l10-8 10 8zm-1 9h22v3h-22zM190 28v-6"/><path d="M184 36v9h12v-9zm6 0v9m1 12v6m1 7v5"/></g>'+
+      '<g stroke="#1b4a40" stroke-width="2" fill="#f3fdfe"><path d="M177 92l7-46h12l6 44z"/><path fill="#1b4a40" d="M180 36l10-8 10 8zm-1 9h22v3h-22zM190 28v-6"/><path d="M184 36v9h12v-9zm6 0v9m1 12v6m1 7v5"/></g>'+
       '<path fill="#163f35" d="M78 150l38-14 18-14 25-5 9-21 15-10 35-4 24-8 16-18 42-19v113Z"/>'+
       '<g fill="none" stroke="#668e80" stroke-width="1.2">'+lines+
       '<path stroke="#184437" stroke-width="2.4" d="M49 53q7-1 12 4 3-7 12-8m-1-13q6-1 10 3 4-6 11-6M25 70q5-1 9 3 4-6 9-6"/></g>'+
       '<path fill="#143e33" d="M241 81l10-28 9 21zm16-13 11-43 10 35zm15-9 8-30 10 25zm10-6 14-48 8 37zm-55 28 7-19 7 18z"/></svg>'
   }
   function color(lang){
-    const palette={JavaScript:'#c99825',Python:'#4079ad',TypeScript:'#327e9e',Rust:'#ac5941',Go:'#359693',Swift:'#c65737',HTML:'#cc7144',CSS:'#80669d'}
+    const palette={JavaScript:'#23afbc',Python:'#4079ad',TypeScript:'#327e9e',Rust:'#8a59c0',Go:'#359693',Swift:'#955ed2',HTML:'#6389d4',CSS:'#80669d'}
     return Object.hasOwn(palette,lang)?palette[lang]:'#727b74'
   }
   function book(p,lang,preview=false){
@@ -300,7 +300,7 @@ const Directory = (() => {
     lang=lang==='zh-CN'?lang:'en'
     const search=tr(lang,'Search repositories and folders','搜索仓库和文件夹')
     return '<!doctype html><!-- '+licenseNotice+' --><html lang="'+lang+'"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(p.title)+'</title><style>'+
-      bookCSS+'body{margin:0;background:#edeee6}main{max-width:880px;margin:auto;min-height:100vh}label{display:block;padding:24px 5% 0}input{font:inherit;padding:10px 14px;width:100%;box-sizing:border-box;border:1px solid #788e83;border-radius:5px;margin-top:6px}#none{padding:0 5%}</style></head><body><main class="book">'+
+      bookCSS+'body{margin:0;background:#ebeef1}main{max-width:880px;margin:auto;min-height:100vh}label{display:block;padding:24px 5% 0}input{font:inherit;padding:10px 14px;width:100%;box-sizing:border-box;border:1px solid #788e83;border-radius:5px;margin-top:6px}#none{padding:0 5%}</style></head><body><main class="book">'+
       book(p,lang).replace('<div class="chapters">','<label>'+search+'<input type="search" id="query"></label><p id="none" role="status" hidden>'+tr(lang,'No matches','没有匹配结果')+'</p><div class="chapters">')+
       '</main><script>document.getElementById("query").oninput=function(){const q=this.value.trim().toLowerCase();let n=0;for(const el of document.querySelectorAll(".entry")){let s=el.textContent;for(let c=el.parentElement;c.classList.contains("chapter");c=c.parentElement)s+=" "+c.firstElementChild.firstChild.textContent;el.hidden=!s.toLowerCase().includes(q);if(!el.hidden)n++}for(const c of document.querySelectorAll(".chapter")){const count=c.querySelectorAll(".entry:not([hidden])").length;c.hidden=!count;c.firstElementChild.querySelector("small").textContent=count}document.getElementById("none").hidden=n>0;document.getElementById("total").textContent=n}<\/script></body></html>'
   }

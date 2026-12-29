@@ -10,3 +10,10 @@ const html=read('index.html')
   .replace('src="icon48.png"',()=> 'src="data:image/png;base64,'+
     fs.readFileSync(path.join(__dirname,'extension/icon48.png')).toString('base64')+'"');
 fs.writeFileSync(path.join(__dirname,'LXTabMandrel.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXTabMandrel.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

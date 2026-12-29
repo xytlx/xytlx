@@ -1,4 +1,7 @@
-# LXSpaceBluebell 0.1.0
+# LXSpaceBluebell 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Fold edits that only change spaces or tabs, check the remaining lines side by side and reopen each fold to see exactly what changed. [简体中文](README.zh-CN.md)
 

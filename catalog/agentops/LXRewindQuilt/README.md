@@ -1,8 +1,11 @@
 # LXRewindQuilt
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Keep the uncommitted files you care about before an agent task. Afterward, compare their exact bytes and recover selected originals in a separate folder, even if a file was deleted.
 
-[简体中文](README.zh-CN.md) · 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · 0.1.1 · [MIT](LICENSE)
 
 ![Offline sample workspace](docs/preview.png)
 

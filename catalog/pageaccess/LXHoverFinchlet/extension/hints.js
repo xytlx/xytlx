@@ -19,21 +19,21 @@
     *{box-sizing:border-box;font:500 15px/1.4 "Segoe UI",Arial,"Microsoft YaHei",sans-serif;letter-spacing:normal;text-align:left;color:#fafbff;direction:ltr}
     .bar,.note{position:absolute;background:#101d3d;border:1px solid #41537a;border-radius:16px;box-shadow:0 8px 28px #06173536;pointer-events:auto}
     .bar{bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 16px);display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 12px;flex-wrap:wrap}
-    .brand{font-weight:700;padding:0 9px;color:#ffeb6b}
+    .brand{font-weight:700;padding:0 9px;color:#bbf3f9}
     .status{color:#e1e8ff;padding:0 12px}
     button{background:#233455;padding:8px 11px;cursor:pointer;border:1px solid #455780;border-radius:8px;min-height:39px}
-    button:focus-visible{outline:3px solid #ffeb6b;outline-offset:2px}
+    button:focus-visible{outline:3px solid #bbf3f9;outline-offset:2px}
     button:hover{background:#3c507b}button:disabled{opacity:.55;cursor:default}
     button[aria-pressed=true]{color:#101d3d;background:#ecf0ff}
-    .cap,.chosen{background:#ffeb61;color:#101a36;border-radius:7px;font:800 18px/26px Consolas,monospace;text-align:center}
+    .cap,.chosen{background:#bbf3f9;color:#101a36;border-radius:7px;font:800 18px/26px Consolas,monospace;text-align:center}
     .cap{position:absolute;border:2px solid #101d3d;box-shadow:0 2px 4px #17203738;width:32px;height:30px}
-    .cap.active{background:#142348;color:#ffeb61;outline:2px solid #ffeb61}
-    .ring{position:absolute;border:3px solid #ffdc41;outline:2px solid #102044;border-radius:7px}
+    .cap.active{background:#142348;color:#bbf3f9;outline:2px solid #bbf3f9}
+    .ring{position:absolute;border:3px solid #91ecf5;outline:2px solid #102044;border-radius:7px}
     .wire{position:absolute;height:0;transform-origin:left;border-top:2px dotted #21305b}
     .note{padding:20px 22px;width:min(390px,calc(100% - 16px));overflow:auto;overflow-wrap:anywhere}
     .note[hidden]{display:none}
     .chosen{display:inline-block;vertical-align:middle;width:30px;margin-right:11px}
-    .heading{color:#ffeb61;font-weight:650}.copy{font-size:21px;font-weight:600;line-height:1.38;margin-top:13px;white-space:pre-wrap;unicode-bidi:plaintext}
+    .heading{color:#bbf3f9;font-weight:650}.copy{font-size:21px;font-weight:600;line-height:1.38;margin-top:13px;white-space:pre-wrap;unicode-bidi:plaintext}
     .foot{font-size:14px;color:#c4cfea;margin-top:14px}
     @media(max-height:420px){.bar{bottom:5px;padding:5px}.note{padding:10px}.copy{font-size:17px}}
   `;

@@ -15,7 +15,7 @@ function landscape(){
   function path(d,fill,stroke='none',weight=0.6){
     shape('path',{d,fill,stroke,'stroke-width':weight});
   }
-  shape('circle',{cx:474,cy:44,r:33,fill:'#c36947'});
+  shape('circle',{cx:474,cy:44,r:33,fill:'#9b6ccf'});
   let clouds='';
   for(let i=0;i<60;i++){
     const x=10+random()*590,y=8+random()*68;

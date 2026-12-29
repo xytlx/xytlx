@@ -38,7 +38,7 @@
   node('style',shadow,`
     *{box-sizing:border-box}
     aside{position:fixed;top:20px;right:20px;width:min(344px,calc(100vw - 40px));max-height:calc(100vh - 40px);overflow:auto;
-      pointer-events:auto;background:white;color:#302438;padding:18px;border-radius:18px;box-shadow:0 10px 42px #26152d33,0 2px 8px #33213717;
+      pointer-events:auto;background:white;color:#302438;padding:18px;border-radius:18px;box-shadow:0 10px 42px #26152d33,0 2px 8px #2d233a17;
       font:14px/1.46 "Segoe UI",system-ui,"Microsoft YaHei",sans-serif;direction:ltr;text-align:left;color-scheme:light}
     header,footer,section{display:flex;align-items:center;gap:6px}
     strong{font-size:16px;letter-spacing:-.35px;flex:1}
@@ -56,7 +56,7 @@
     footer{border-top:1px solid #e6e1e8;padding-top:10px;justify-content:space-between}
     footer button:last-child{border:1px solid #c8bace;padding-inline:12px}
     i{position:fixed;pointer-events:none;border:3px solid #108260;border-radius:9px;box-shadow:0 0 0 2px white}
-    em{display:block;font:inherit;color:#884117}
+    em{display:block;font:inherit;color:#1e4fb1}
   `);
   const ring = node('i');
   ring.hidden = true;

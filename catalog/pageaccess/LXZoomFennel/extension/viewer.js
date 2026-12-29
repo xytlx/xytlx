@@ -95,7 +95,7 @@
       for(let j=Math.max(0,Math.ceil(-offset/(step*model.s)));j*step<=length;j++){
         const x=Math.round(offset+j*step*model.s);
         if(x>(vertical?H:W))break;
-        c.fillStyle=j%10?'#7c8688':'#f6bd73';
+        c.fillStyle=j%10?'#7c8688':'#afc8f8';
         c.fillRect(x,0,1,j%10?j%5?4:7:10);
         if(!(j%10)&&x>14&&x<(vertical?H:W)-14){c.fillStyle='#c4cacb';c.fillText(Math.round(j*step),x,21)}
       }
@@ -120,7 +120,7 @@
         const x=Math.max(0,-v.x*W/v.width),y=Math.max(0,-v.y*H/v.height);
         const w=Math.min(W,v.W*W/v.width),h=Math.min(H,v.H*H/v.height);
         ctx.fillStyle='#090f1799';ctx.beginPath();ctx.rect(0,0,W,H);ctx.rect(x,y,w,h);ctx.fill('evenodd');
-        ctx.strokeStyle='#ffe1a4';ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);
+        ctx.strokeStyle='#a9f1f7';ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);
       }
     }
     function schedule(){

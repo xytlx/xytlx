@@ -1,8 +1,11 @@
 # LXAssemblyRook
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Attach a discussion to the exact old or new lines of a unified diff, then give an assistant a checklist with the original excerpts, replies and nearby context. Recheck the anchors when another revision arrives.
 
-[简体中文](README.zh-CN.md) · 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · 0.1.1 · [MIT](LICENSE)
 
 ![Example review in the offline viewer](docs/preview.png)
 

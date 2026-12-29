@@ -73,7 +73,7 @@ function dispatch(msg) {
        typeof params.clientInfo.version!=='string') return bad();
     state='waiting';
     return ok({protocolVersion,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXCiteOrchid',version:'0.1.0'}});
+      serverInfo:{name:'LXCiteOrchid',version:'0.1.1'}});
   }
   if(state!=='ready') return failure(id,-32002,tr('Initialize first','请先完成初始化'));
   if(method==='tools/list') return params?.cursor!==undefined ? bad() : ok({tools:[tool]});

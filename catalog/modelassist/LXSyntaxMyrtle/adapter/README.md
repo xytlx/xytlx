@@ -1,4 +1,4 @@
-# LXSyntaxMyrtle adapter 0.1.0
+# LXSyntaxMyrtle adapter 0.1.1
 
 Check a batch of existing JSON replies and find the fields that need review.
 

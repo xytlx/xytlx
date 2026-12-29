@@ -11,8 +11,8 @@ const tool={name,description:tr(
   '批量比较本地模型的内存预算。完整输入 1 至 32 个方案，返回字节明细和每路词元上限，不读取设备。'),
   inputSchema:schema(lang),annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}};
 const help=tr(
-  'LXModelStarwort 0.1.0\nnode main.cjs [--lang en|zh-CN]  Start MCP over stdio\nnode main.cjs compare [--lang en|zh-CN]  Read one JSON batch from stdin (64 KiB)\nnode main.cjs --schema  Print input schema\nSee README.md for a complete example.',
-  'LXModelStarwort 0.1.0\nnode main.cjs [--lang en|zh-CN]  启动 MCP 标准输入输出服务\nnode main.cjs compare [--lang en|zh-CN]  从标准输入读取一份 JSON（64 KiB）\nnode main.cjs --schema  查看输入格式\n完整示例见 README.md。');
+  'LXModelStarwort 0.1.1\nnode main.cjs [--lang en|zh-CN]  Start MCP over stdio\nnode main.cjs compare [--lang en|zh-CN]  Read one JSON batch from stdin (64 KiB)\nnode main.cjs --schema  Print input schema\nSee README.md for a complete example.',
+  'LXModelStarwort 0.1.1\nnode main.cjs [--lang en|zh-CN]  启动 MCP 标准输入输出服务\nnode main.cjs compare [--lang en|zh-CN]  从标准输入读取一份 JSON（64 KiB）\nnode main.cjs --schema  查看输入格式\n完整示例见 README.md。');
 const parseError=tr('Invalid UTF-8 JSON.','需要有效的 UTF-8 JSON。');
 const large=tr('Input exceeds 64 KiB.','输入超过 64 KiB。');
 function decode(bytes) {return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))}
@@ -37,7 +37,7 @@ function handle(r) {
        !record(p.clientInfo)||typeof p.clientInfo.name!=='string'||typeof p.clientInfo.version!=='string') return invalid();
     state='negotiated';
     return success({protocolVersion:version,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXModelStarwort',version:'0.1.0'}});
+      serverInfo:{name:'LXModelStarwort',version:'0.1.1'}});
   }
   if(state!=='ready') return error(id,-32002,tr('Finish initialization first.','请先完成初始化。'));
   if(method==='tools/list') return success({tools:[tool]});

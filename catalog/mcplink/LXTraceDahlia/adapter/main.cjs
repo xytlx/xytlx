@@ -88,7 +88,7 @@ function handle(line) {
     if (state!=='new'||typeof p.protocolVersion!=='string'||!p.protocolVersion) return invalid(id);
     state='init';
     const protocolVersion=['2025-11-25','2025-06-18','2025-03-26'].includes(p.protocolVersion)?p.protocolVersion:'2025-11-25';
-    return reply(id,{protocolVersion,capabilities:{tools:{}},serverInfo:{name:'LXTraceDahlia',version:'0.1.0'}});
+    return reply(id,{protocolVersion,capabilities:{tools:{}},serverInfo:{name:'LXTraceDahlia',version:'0.1.1'}});
   }
   if (state!=='ready') return error(id,-32002,tr('Initialize first.','请先完成初始化。'));
   if (method==='tools/list') return reply(id,{tools:[tool]});

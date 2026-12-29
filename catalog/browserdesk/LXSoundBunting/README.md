@@ -1,5 +1,8 @@
 # LXSoundBunting
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Find which browser tabs are making sound across windows, silence a selection, and restore just the tabs still muted by this extension. A separate offline player lets you mix your own local files.
 
 [简体中文](README.zh-CN.md) · [Tests](docs/testing.md) · [Rights](RIGHTS.md)
@@ -29,4 +32,4 @@ Play or pause individual tracks, seek in a waveform, move the faders and solo a 
 - Both interfaces start in English. Pick English or 简体中文 at the top. Only the explicit language choice is stored locally, separately per origin. Unknown values fall back to English. If storage is blocked the choice works on the current page.
 - No runtime packages or account. The source ZIP includes both versions. Rebuild the HTML with `node build.cjs` using Node.js 20+ and run `node --test tests/core.cjs`. See [testing](docs/testing.md) for browser checks.
 
-Version 0.1.0 · MIT · Copyright 2026 xytlx
+Version 0.1.1 · MIT · Copyright 2026 xytlx

@@ -1,4 +1,7 @@
-# LXSkillTwinshoal 0.1.0
+# LXSkillTwinshoal 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Compare two local skill collections, catch edits inside supporting files and prepare a ZIP of the copies you actually choose. Review each transfer before moving anything.
 

@@ -20,7 +20,7 @@ chrome.action.onClicked.addListener(async tab => {
     // Browser settings, store pages and other restricted documents cannot host the picker.
     const zh = await chinese();
     try {
-      await chrome.action.setBadgeBackgroundColor({tabId, color:'#924225'});
+      await chrome.action.setBadgeBackgroundColor({tabId, color:'#7632c5'});
       await chrome.action.setTitle({tabId, title:zh
         ? '无法在此页启用，请在普通网页重试。'
         : 'Unavailable here. Try a regular web page.'});

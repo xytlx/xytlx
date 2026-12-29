@@ -91,7 +91,7 @@ function roster(){
     ${roles.map((r,i)=>`<button class="role" data-role="${i}" aria-pressed="${active===i}">${icon(profiles[r.index]?.[2]||'user',20)}<span>${esc(roleName(r))}</span><b>${r.chosen.size}</b></button>`).join('')}
     ${button('addRole','plus',t('Add role','新建角色'),'add')}</div>
     <div class="engraving">${specimen}</div>
-    <div class="sideEnd">${icon('lock',16)}${t('Local only','仅在本机处理')}<span>v0.1.0</span></div></aside>`;
+    <div class="sideEnd">${icon('lock',16)}${t('Local only','仅在本机处理')}<span>v0.1.1</span></div></aside>`;
 }
 function intro(){
   const compare=mode==='compare';

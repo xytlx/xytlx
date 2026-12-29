@@ -1,5 +1,8 @@
 # LXIndentLark
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Paste a code block into a different indentation style without losing its nested structure. Pick a reference line, check the result in context and copy just the adjusted snippet.
 
 [简体中文](README.zh-CN.md) · [Test evidence](docs/testing.md) · [MIT](LICENSE)
@@ -71,7 +74,7 @@ To remove, stop the client’s server entry, remove that entry and discard the e
 
 ## Build and verify
 
-For version 0.1.0 use `LXIndentLark.html` for daily work, `LXIndentLark-Adapter.zip` for clients, and `LXIndentLark-Source.zip` to inspect or rebuild. Compare file hashes with `SHA256SUMS.txt`. From the source root, run
+For version 0.1.1 use `LXIndentLark.html` for daily work, `LXIndentLark-Adapter.zip` for clients, and `LXIndentLark-Source.zip` to inspect or rebuild. Compare file hashes with `SHA256SUMS.txt`. From the source root, run
 
 ~~~sh
 node build.cjs

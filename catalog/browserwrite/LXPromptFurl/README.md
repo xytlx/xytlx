@@ -1,5 +1,8 @@
 # LXPromptFurl
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Review a long prompt line by line before placing it in a web text area. Compare revisions, check whitespace and confirm the full replacement. The extension never clicks Send or submits a form.
 
 [简体中文](README.zh-CN.md) · [Test notes](docs/testing.md) · [MIT](LICENSE)
@@ -25,7 +28,7 @@ Opening the extension again on the same document to select a field supersedes th
 
 ## Scope and privacy
 
-Version 0.1.0 uses Manifest V3. **activeTab** authorizes temporary access after the toolbar action. **scripting** runs a packaged function in the top document's isolated world to lock, read, verify and update the selected field. No persistent website access, clipboard reading, network requests, analytics, account or background text collection. No global shortcut. No draft history. Only a manually selected language is remembered locally. English is the default. Select 简体中文 for Simplified Chinese. The offline page and extension use separate preferences. Blocked storage leaves the switch usable for the session.
+Version 0.1.1 uses Manifest V3. **activeTab** authorizes temporary access after the toolbar action. **scripting** runs a packaged function in the top document's isolated world to lock, read, verify and update the selected field. No persistent website access, clipboard reading, network requests, analytics, account or background text collection. No global shortcut. No draft history. Only a manually selected language is remembered locally. English is the default. Select 简体中文 for Simplified Chinese. The offline page and extension use separate preferences. Blocked storage leaves the switch usable for the session.
 
 Use only ordinary non-sensitive text. Do not enter credentials or secrets. The field must remain visible and unobstructed. Frames, single-line inputs, password fields, hidden or read-only controls, rich text and browser-internal pages are excluded. An extension cannot reconstruct text already collapsed into a placeholder or converted into an attachment. It does not change desktop clients or contact an AI service.
 

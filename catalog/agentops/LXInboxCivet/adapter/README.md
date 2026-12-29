@@ -1,4 +1,4 @@
-# LXInboxCivet adapter 0.1.0
+# LXInboxCivet adapter 0.1.1
 
 Turn an issue export into a review, prepare one packet after human approval, then track the claim in the returned review. This is a local Node.js 20+ process with no packages to install. Keep both .cjs files together.
 

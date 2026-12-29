@@ -178,7 +178,7 @@ function contents(){
   if(modal==='export')return `<p>${t('exportHint')}</p>${['json','md','raw'].map(k=>
     btn(k,'download',null,`<span><b>${t(k)}</b><small>${t(k+'Help')}</small></span>${icon('export')}`)).join('')}`;
   if(modal==='sample'||modal==='replace')return `<p>${t('replaceHint')}</p>`;
-  if(modal==='help')return ['guideOne','guideTwo','guideThree','guideFour'].map((k,i)=>`<p><b>${pad(i+1)} · </b>${t(k)}</p>`).join('')+`<p>LXReviewSedge 0.1.0 · MIT</p>`;
+  if(modal==='help')return ['guideOne','guideTwo','guideThree','guideFour'].map((k,i)=>`<p><b>${pad(i+1)} · </b>${t(k)}</p>`).join('')+`<p>LXReviewSedge 0.1.1 · MIT</p>`;
   return `<p>${t(modal==='import'?'loadHint':'addHint')}</p>
     ${modal==='append'?`${state.demo?`<p class="callout">${t('sampleWarning')}</p>`:''}<details><summary>${t('inventory')}</summary><div class="filebox">${state.session.files.map(f=>`<code>${esc(f)}</code>`).join('')}</div></details>`:''}
     <div class="inputtools">${modal==='append'?btn('manual','dark','proof'):''}${btn('choose','','import')}${btn('template','plain','proof')}</div>

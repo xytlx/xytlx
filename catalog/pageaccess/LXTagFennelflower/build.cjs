@@ -9,8 +9,8 @@ function flower(x,y,s,angle) {
       (i%2?'#8580d2':'#aaa9ea')+'" stroke="#585591" stroke-width=".9"/><path d="M0 0 Q-7 -18 -3 -32 M0 0 Q2 -18 7 -31 M0 -7L0 -29" stroke="#4b468b" fill="none" stroke-width=".75"/></g>';
   }
   svg+='<circle r="13" fill="#39356d"/>';
-  for(let i=0;i<18;i++)svg+='<g transform="rotate('+(i*20)+')"><path d="M0 -4L0 -19" stroke="#302d55"/><circle cy="-19" r="1.5" fill="#e8b452"/></g>';
-  return svg+'<circle r="6" fill="#f7ce78"/></g>';
+  for(let i=0;i<18;i++)svg+='<g transform="rotate('+(i*20)+')"><path d="M0 -4L0 -19" stroke="#302d55"/><circle cy="-19" r="1.5" fill="#a1bcf3"/></g>';
+  return svg+'<circle r="6" fill="#66e5f1"/></g>';
 }
 function spray(){
   let art='<svg class="spray" aria-hidden="true" viewBox="0 0 340 130"><g stroke="#536b5b" fill="none" stroke-width="1.7"><path d="M0 131Q123 97 224 36 M48 128Q101 98 109 58 M60 129Q182 80 279 88 M155 80Q149 37 171 13 M41 118Q77 82 44 54"/></g>';
@@ -27,3 +27,10 @@ const html=ext('popup.html').replace('<!doctype html>','<!doctype html>\n<!--\n'
   .replace('<!-- botanical -->',spray())
   .replace(/<script src="(\w+\.js)"><\/script>/g,(_,name)=>'<script>'+(name==='scan.js'?read('offline.js'):ext(name))+'</script>');
 fs.writeFileSync(path.join(__dirname,'LXTagFennelflower.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXTagFennelflower.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

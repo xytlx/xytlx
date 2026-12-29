@@ -1,8 +1,11 @@
 # LXShadeBirch
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Fold large previews into short rows that keep the title and destination host. Expand one card to see its original link or restore the entire page when you finish reading.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · Version 0.1.1 · [MIT](LICENSE)
 
 ![Offline workspace with a fictional reading list](docs/preview.png)
 

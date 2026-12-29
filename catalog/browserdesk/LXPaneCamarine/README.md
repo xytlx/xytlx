@@ -1,8 +1,11 @@
 # LXPaneCamarine
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Keep a reference beside the page you are reading. The extension opens a link in a second browser window and lets you restore the first window when you finish. A separate, offline reader pairs two texts with linked scrolling.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · Version 0.1.1 · [MIT](LICENSE)
 
 ![Offline reader with two fictional coastal readings](docs/preview.png)
 

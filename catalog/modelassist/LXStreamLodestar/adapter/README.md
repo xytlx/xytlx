@@ -1,4 +1,4 @@
-# LXStreamLodestar Adapter 0.1.0
+# LXStreamLodestar Adapter 0.1.1
 
 Recover text from a single saved Chat Completions or Claude Messages stream. Supply UTF-8 SSE or JSONL inline. Limits are 1 MiB, 60,000 physical line slots, 5,000 events, 128 choices and 10,000 pieces or issues each. Each MCP JSON-RPC line may be up to 8 MiB including escapes. A marker does not prove continuity. Repeated text is preserved. No missing text is invented. Only explicit inline data is processed. MIT © 2026 xytlx.
 

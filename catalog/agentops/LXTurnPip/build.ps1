@@ -49,7 +49,7 @@ try {
     New-AppIcon $ico
     & "$fx\csc.exe" /nologo /target:winexe /platform:x64 /optimize+ /codepage:65001 /warnaserror+ "/out:$Exe" "/win32icon:$ico" /win32manifest:app.manifest /resource:Panel.xaml,Panel.xaml "/r:$fx\WPF\PresentationCore.dll" "/r:$fx\WPF\PresentationFramework.dll" "/r:$fx\WPF\WindowsBase.dll" "/r:$fx\System.Xaml.dll" Main.cs Core.cs Panel.cs
     if ($LASTEXITCODE) { throw 'Build failed' }
-    Write-Output 'Built LXTurnPip 0.1.0 x64'
+    Write-Output 'Built LXTurnPip 0.1.1 x64'
 } finally {
     Pop-Location
     if(Test-Path -LiteralPath $ico){Remove-Item -LiteralPath $ico}

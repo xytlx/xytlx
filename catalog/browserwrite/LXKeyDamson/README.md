@@ -1,8 +1,11 @@
 # LXKeyDamson
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Guard Enter in one web text area while composing Chinese or other text with an input method. Keep the browser's own line breaks and send deliberately with the page's Send button.
 
-[简体中文](README.zh-CN.md) · 0.1.0 · MIT
+[简体中文](README.zh-CN.md) · 0.1.1 · MIT
 
 ## Try it first
 

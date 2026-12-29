@@ -1,4 +1,4 @@
-# LXRemarkWinnow 0.1.0 · MCP stdio
+# LXRemarkWinnow 0.1.1 · MCP stdio
 
 Extract all files together. In the extracted folder, use Node.js 20 or newer. No install step.
 

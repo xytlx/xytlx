@@ -34,8 +34,8 @@ function orchard(){
   const fruit=[[38,58],[123,39],[72,33],[157,52],[103,62]];
   return '<svg class="orchard" aria-hidden="true" viewBox="0 0 190 112"><g fill="none" stroke="#bdcbba" stroke-width="1"><path d="M6 45H184M6 72H184M18 28V96M173 28V96M1 96H189M20 100H72M112 100H167"/></g>'+
     '<g stroke="#47694f" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M94 95Q93 63 97 13M94 84Q92 69 71 69H49Q31 69 34 49M95 82Q97 68 115 68H139Q160 68 160 48M95 54Q94 42 78 42H65Q50 42 50 30M96 57Q98 42 116 42H128Q143 42 146 29M86 96Q95 95 94 86Q95 96 104 96"/></g>'+
-    leaves.map(([x,y,r],i)=>'<g transform="translate('+x+' '+y+') rotate('+r+')"><path d="M0 0Q3-11 19-4Q13 7 0 0" fill="'+['#537c58','#285942','#7a985a'][i%3]+'"/><path d="M0 0L13-3" stroke="#dae6c8" stroke-width=".8"/></g>').join('')+
-    fruit.map(([x,y])=>'<g transform="translate('+x+' '+y+')"><path d="M0 0l-2-10" stroke="#5b6940" stroke-width="1.5"/><circle r="6.2" fill="#bb5838"/><circle cx="-2" cy="-2" r="1.6" fill="#f6be85"/></g>').join('')+'</svg>';
+    leaves.map(([x,y,r],i)=>'<g transform="translate('+x+' '+y+') rotate('+r+')"><path d="M0 0Q3-11 19-4Q13 7 0 0" fill="'+['#537c58','#285942','#5c9c80'][i%3]+'"/><path d="M0 0L13-3" stroke="#cce8dc" stroke-width=".8"/></g>').join('')+
+    fruit.map(([x,y])=>'<g transform="translate('+x+' '+y+')"><path d="M0 0l-2-10" stroke="#426d5a" stroke-width="1.5"/><circle r="6.2" fill="#905ace"/><circle cx="-2" cy="-2" r="1.6" fill="#b2caf8"/></g>').join('')+'</svg>';
 }
 const sample={
   paths:['build/reports/harvest.csv','build/reports/totals.csv','build/run.log','plots/seed.csv','plots/drafts/map.svg','plots/field.csv','src/grow.js','.env.example','README.md'],

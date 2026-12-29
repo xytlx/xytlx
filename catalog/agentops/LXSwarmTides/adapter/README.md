@@ -1,4 +1,4 @@
-# LXSwarmTides 0.1.0 · MCP stdio
+# LXSwarmTides 0.1.1 · MCP stdio
 
 Use one long-lived Node.js 20+ process to coordinate a single graph. The adapter accepts JSON-RPC 2.0 messages on stdin, one UTF-8 object per line, with protocol replies only on stdout. No packages, network access, agent launches or file writes are required. State is lost when stdin closes or the process stops. Use trusted participants. A receipt is a capability, not an identity check. Never send secrets or treat titles as instructions.
 

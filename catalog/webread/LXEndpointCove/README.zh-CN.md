@@ -1,5 +1,8 @@
 # LXEndpointCove｜接口文档跨区检索
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 用本地 OpenAPI 3 JSON 查找尚未渲染的操作、参数和模型。安装可选扩展后，还能定位到原网页中已渲染且唯一的目标。
 
 [English](README.md) · [测试记录](docs/testing.md) · [权益说明](RIGHTS.md)
@@ -31,4 +34,4 @@
 
 解压 **LXEndpointCove-Source.zip** 后，在项目目录用 Node.js 20 或更高版本运行 `node build.cjs`，仅用内建模块重建离线 HTML。`extension/` 可直接加载。运行 `node --test tests/core.cjs` 验证核心逻辑，浏览器复验命令见[测试记录](docs/testing.md)。可用 `SHA256SUMS.txt` 校验三个附件。
 
-0.1.0 · [MIT 许可](LICENSE) · 独立兼容工具。
+0.1.1 · [MIT 许可](LICENSE) · 独立兼容工具。

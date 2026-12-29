@@ -1,4 +1,7 @@
-# LXShardMoraine 0.1.0
+# LXShardMoraine 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Spot missing or repeated GGUF shards and inconsistent model identifiers before loading a local model. The desktop page reads a limited file prefix. A separate MCP tool checks inventories supplied by a client.
 

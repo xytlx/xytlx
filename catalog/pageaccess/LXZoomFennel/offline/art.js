@@ -20,38 +20,38 @@ function makeArt(kind) {
     return paint;
   }
   if(kind==='chart'){
-    rect(0,0,2160,1200,'#f9f4e7');
+    rect(0,0,2160,1200,'#e7f8f9');
     const label=(s,x,y,font='28px monospace',c='#204149')=>{g.font=font;g.fillStyle=c;g.fillText(s,x,y)};
     label('Δh  /  m',94,105,'bold 40px monospace');
     for(let i=0;i<3;i++){
-      rect(1370+208*i,74,62,7,['#156860','#c45128','#5f6596'][i]);
+      rect(1370+208*i,74,62,7,['#156860','#9354dc','#5f6596'][i]);
       label('0'+(i+1),1450+i*208,87);
     }
     for(let i=0;i<=48;i++){
       const x=160+39*i;
-      rect(x,186,1.8,812,i%4?'#e5dece':'#b6b3a4');
+      rect(x,186,1.8,812,i%4?'#cde3e4':'#acb4bd');
       if(!(i%4))label(String(i/2).padStart(2,'0'),x-16,1054);
     }
     for(let i=-4;i<=4;i++){
-      const y=590-101*i;rect(160,y,1872,i===0?3:1.5,i===0?'#4c625c':'#bdbaae');label(i.toFixed(1),60,y+10);
+      const y=590-101*i;rect(160,y,1872,i===0?3:1.5,i===0?'#4c625c':'#b5bac2');label(i.toFixed(1),60,y+10);
     }
     for(let j=2;j>=0;j--){
-      const a=[],color=['#156860','#c45128','#5f6596'][j];
+      const a=[],color=['#156860','#9354dc','#5f6596'][j];
       for(let i=0;i<=480;i++){
         const t=i/480*Math.PI*4;
         a.push([160+i*3.9,590-(272-j*52)*Math.sin(t-j*.65)-66*Math.sin(.5*t+.7)-16*Math.sin(t*3)]);
       }
       line(a,color,7);
-      a.forEach(([x,y],i)=>{if(i%20===0){dot(x,y,10,color);dot(x,y,5,'#f9f4e7')}});
+      a.forEach(([x,y],i)=>{if(i%20===0){dot(x,y,10,color);dot(x,y,5,'#e7f8f9')}});
     }
     label('t  /  h',1930,1136);
     return canvas;
   }
-  rect(0,0,2160,1200,gradient(0,780,['#346876','#8ba7a4','#f4c28c','#ffaf64']));
-  dot(1620,334,164,'#ffe4a5');
+  rect(0,0,2160,1200,gradient(0,780,['#346876','#8ba7a4','#b5ccf8','#a5c0f7']));
+  dot(1620,334,164,'#aff2f8');
   for(let i=0;i<110;i++){
     const x=rand()*2420-200,y=rand()*440+40,w=rand()*286+44;
-    poly([[x,y],[x+w*.29,y-2],[x+w*.63,y-6-rand()*9],[x+w,y-1],[x+w*.4,y+3]],'rgba(255,232,183,'+(.06+rand()*.38)+')');
+    poly([[x,y],[x+w*.29,y-2],[x+w*.63,y-6-rand()*9],[x+w,y-1],[x+w*.4,y+3]],'rgba(190,244,249,'+(.06+rand()*.38)+')');
   }
   // Midpoint displacement gives each ridge the same crisp, irregular cut.
   function edge(a,b,rough=1){
@@ -64,7 +64,7 @@ function makeArt(kind) {
     const p=points.flatMap((a,i)=>i+1<points.length?edge(a,points[i+1],r):[a]);
     poly(p,c);return p;
   }
-  crags([[-50,430],[440,300],[880,545],[1210,394],[1370,471],[1520,382],[1610,441],[1890,303],[2210,482],[2200,900],[-50,900]],'#ac8470',1.7);
+  crags([[-50,430],[440,300],[880,545],[1210,394],[1370,471],[1520,382],[1610,441],[1890,303],[2210,482],[2200,900],[-50,900]],'#7a8db2',1.7);
   function peak(x,y,w,h,shade,lit,snow){
     const pos=([u,v])=>[x+u*w,y+v*h];
     const cut=(pts,c,r)=>crags(pts.map(pos),c,r);
@@ -76,12 +76,12 @@ function makeArt(kind) {
       const side=rand()>.48?1:-1,v=rand()*.52+.1,u=rand()*v*.76*side;
       let length=rand()*.26+.035;
       const X=(rand()*.62+.28)*side*length;
-      cut([[u,v],[u+X,v+length],[u+X*.24+.016,v+length*.18]],side<0?(rand()<.54?'#d7d5bd66':'#0b344655'):(rand()<.47?'#ffe5b678':'#552f2f50'),1.35);
+      cut([[u,v],[u+X,v+length],[u+X*.24+.016,v+length*.18]],side<0?(rand()<.54?'#c3d8da66':'#0b344655'):(rand()<.47?'#dfe8fc78':'#44325a50'),1.35);
     }
   }
-  peak(1320,337,620,470,'#536770','#cf8b66','#ffdfac');
-  peak(405,284,520,520,'#38596a','#cf8362','#ffe2b1');
-  peak(879,139,750,665,'#24475a','#df8c5a','#ffe3b3');
+  peak(1320,337,620,470,'#536770','#7d9bd6','#d8e4fb');
+  peak(405,284,520,520,'#38596a','#7696d5','#dbe6fc');
+  peak(879,139,750,665,'#24475a','#7ca0e6','#dce7fc');
   crags([[0,369],[345,542],[604,596],[825,703],[1260,735],[1720,515],[1860,507],[2160,268],[2160,875],[0,875]],'#3a6667');
   function fir(x,y,h,c){
     const w=h*(.11+rand()*.05);
@@ -104,12 +104,12 @@ function makeArt(kind) {
   const horizon=800;
   g.save();g.translate(0,horizon*2);g.scale(1,-1);
   g.drawImage(canvas,0,400,2160,400,0,400,2160,400);g.restore();
-  rect(0,800,2160,400,gradient(800,1200,['#ffb97047','#2896964d','#032f38a6']));
+  rect(0,800,2160,400,gradient(800,1200,['#afc7f847','#2896964d','#032f38a6']));
   for(let i=0;i<2700;i++){
     const x=rand()*2180,y=rand()*400+800;
-    rect(x,y,4+rand()*94,rand()*3,rand()<.53?'#ffc88a3a':'#022e3655');
+    rect(x,y,4+rand()*94,rand()*3,rand()<.53?'#bfd3f93a':'#022e3655');
   }
-  for(let i=0;i<170;i++)rect(993+rand()*320,802+rand()*380,rand()*72,2,'#ffd99365');
+  for(let i=0;i<170;i++)rect(993+rand()*320,802+rand()*380,rand()*72,2,'#d0dffb65');
   const pine='#0b292e';
   crags([[0,963],[245,1051],[665,1131],[943,1200],[0,1200]],pine);
   crags([[1480,1200],[1910,1061],[2160,938],[2160,1200]],pine);
@@ -122,6 +122,6 @@ function makeArt(kind) {
     const x=1185+rand()*255,y=178+rand()*102,d=rand()*15+7;
     line([[x-d,y-4],[x,y+2],[x+d*.7,y-7]],'#313e40',2.8);
   }
-  for(let i=0;i<75000;i++)rect(rand()*2160,rand()*1200,rand()*3,rand()*2,rand()<.48?'#fff0c723':'#112d351a');
+  for(let i=0;i<75000;i++)rect(rand()*2160,rand()*1200,rand()*3,rand()*2,rand()<.48?'#d2f8fb23':'#112d351a');
   return canvas;
 }

@@ -14,3 +14,10 @@ const html=read('extension/reader.html')
  .replace('<!-- offline-dialogs -->',()=>dialogs)
  .replace(/<script src=[\s\S]*?<\/body>/,()=>scripts.map(s=>'<script>\n'+s+'\n</script>').join('\n')+'\n</body>');
 fs.writeFileSync(path.join(__dirname,'LXFocusPrism.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXFocusPrism.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

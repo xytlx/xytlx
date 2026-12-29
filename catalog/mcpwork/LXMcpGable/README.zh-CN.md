@@ -1,4 +1,7 @@
-# LXMcpGable 0.1.0 · MCP 连接配置转换器
+# LXMcpGable 0.1.1 · MCP 连接配置转换器
+
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
 
 在 JSON 和 TOML 之间转换选中的 MCP 连接，逐字段核对映射、遗漏、冲突和待替换的值。单个网页在桌面浏览器中离线运行。
 
@@ -49,6 +52,6 @@ node --test tests/core.cjs
 node tests/browser.cjs "发行目录中 LXMcpGable.html 的绝对路径" chrome
 ```
 
-构建脚本从 `index.html`、`style.css`、`icon.svg`、`core.js` 和 `app.js` 重建根目录网页。可用 SHA256SUMS.txt 核验成品和源码包。0.1.0 为首版，后续可保留旧网页用于回退，无需迁移配置。
+构建脚本从 `index.html`、`style.css`、`icon.svg`、`core.js` 和 `app.js` 重建根目录网页。可用 SHA256SUMS.txt 核验成品和源码包。0.1.1 为首版，后续可保留旧网页用于回退，无需迁移配置。
 
 MIT © 2026 xytlx。详见 [RIGHTS.md](RIGHTS.md)。

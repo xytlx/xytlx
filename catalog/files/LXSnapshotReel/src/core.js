@@ -207,7 +207,7 @@ const Reel = (() => {
   }
 
   function review(rows,path,language,confirmed) {
-    return {application:'LXSnapshotReel',version:'0.1.0',language,path,confirmed,rows}
+    return {application:'LXSnapshotReel',version:'0.1.1',language,path,confirmed,rows}
   }
 
   function demo() {

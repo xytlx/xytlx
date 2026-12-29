@@ -402,7 +402,7 @@ function setBackground(pic){
 function download(){
   try{
     const report={
-      app:'LXCaptionBounds',version:'0.1.0',language,example,legend:t('legend'),style,
+      app:'LXCaptionBounds',version:'0.1.1',language,example,legend:t('legend'),style,
       fallback,effectiveFont:fallback?'system-ui':style.font,fontWarning:fallback?t('fontNote'):t('hint'),
       files:files.map(file=>({name:file.name,cues:file.cues.map(c=>({
         id:c.id,source:c.source,lastLine:c.source+c.lines.length-1,start:c.start,end:c.end,

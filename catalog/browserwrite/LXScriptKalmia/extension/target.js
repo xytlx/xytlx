@@ -66,12 +66,12 @@ function directBlock(action, language) {
     const direction=language==='zh-CN' ? (rtl?'从右到左':'从左到右') : (rtl?'Right to left':'Left to right');
     tag.textContent='LXScriptKalmia   /   '+(mode==='auto'?(language==='zh-CN'?'自动 · ':'Auto · '):'')+direction;
     const left=Math.max(2,box.left-4), width=Math.min(innerWidth-left-3,box.width+8);
-    edge.style.cssText='position:absolute;box-sizing:border-box;border:2px solid #416c36;border-radius:8px;left:'+left+'px;top:'+(box.top-3)+'px;width:'+width+'px;height:'+(box.height+6)+'px';
-    tag.style.cssText='position:absolute;direction:ltr;background:#153e34;color:#ddffa6;padding:6px 13px;border-radius:6px;font:600 14px/20px system-ui;white-space:pre;left:'+Math.max(2,Math.min(innerWidth-284,left+width/2-124))+'px;top:'+(box.top>44?box.top-40:box.bottom+6)+'px';
+    edge.style.cssText='position:absolute;box-sizing:border-box;border:2px solid #366c54;border-radius:8px;left:'+left+'px;top:'+(box.top-3)+'px;width:'+width+'px;height:'+(box.height+6)+'px';
+    tag.style.cssText='position:absolute;direction:ltr;background:#153e34;color:#d8fbec;padding:6px 13px;border-radius:6px;font:600 14px/20px system-ui;white-space:pre;left:'+Math.max(2,Math.min(innerWidth-284,left+width/2-124))+'px;top:'+(box.top>44?box.top-40:box.bottom+6)+'px';
     for(const side of ['left','right']){
       const arrow=document.createElement('span');
       arrow.textContent=rtl?'←':'→';
-      arrow.style.cssText='position:absolute;top:50%;transform:translateY(-50%);'+side+':-32px;border-radius:50%;background:#d6f597;color:#153e34;font:600 24px/33px system-ui;width:33px;text-align:center';
+      arrow.style.cssText='position:absolute;top:50%;transform:translateY(-50%);'+side+':-32px;border-radius:50%;background:#b4f8da;color:#153e34;font:600 24px/33px system-ui;width:33px;text-align:center';
       edge.append(arrow);
     }
     root.append(edge,tag);

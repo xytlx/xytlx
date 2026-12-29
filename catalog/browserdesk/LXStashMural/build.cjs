@@ -9,3 +9,10 @@ const html=read('board.html')
   .replace('<script src="native.js"></script>','')
   .replace(/<script src="(\w+\.js)"><\/script>/g,(_,name)=>'<script>\n'+read(name)+'</script>');
 fs.writeFileSync(path.join(__dirname,'LXStashMural.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXStashMural.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

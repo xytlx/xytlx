@@ -10,14 +10,14 @@ namespace Ferry
     public static class Art
     {
         static Color Ink = Color.FromArgb(21,45,65);
-        static Color Gold = Color.FromArgb(227,181,106);
-        static Color Ivory = Color.FromArgb(255,251,240);
+        static Color Gold = Color.FromArgb(164,189,238);
+        static Color Ivory = Color.FromArgb(250,252,253);
 
         static void Harbor(Graphics g, bool dark)
         {
             using (var line = new Pen(dark ? Ivory : Ink, 5))
             using (var boat = new SolidBrush(line.Color))
-            using (var brass = new SolidBrush(dark ? Gold : Color.FromArgb(196,137,59)))
+            using (var brass = new SolidBrush(dark ? Gold : Color.FromArgb(116,148,213)))
             using (var sun = new Pen(brass,3))
             {
                 g.SmoothingMode = SmoothingMode.AntiAlias;

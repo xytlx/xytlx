@@ -1,4 +1,4 @@
-# LXEvalSprig 0.1.0 · CLI and MCP
+# LXEvalSprig 0.1.1 · CLI and MCP
 
 Run recorded tool-call comparisons locally with the same evaluator as the desktop edition.
 

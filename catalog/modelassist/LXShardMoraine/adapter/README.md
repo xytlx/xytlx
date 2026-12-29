@@ -1,4 +1,4 @@
-# LXShardMoraine 0.1.0 · MCP stdio
+# LXShardMoraine 0.1.1 · MCP stdio
 
 Use Node.js 20+ and keep `main.cjs`, `core.cjs` and `LICENSE` together. No install step. Set your client's command to `node` and its argument list to the absolute path of this directory's `main.cjs`. Add `--lang` and `zh-CN` as separate arguments for Chinese guidance. English is the default and fallback. For a manual test run `node main.cjs` here and send each JSON line below, waiting for initialization to return before continuing.
 

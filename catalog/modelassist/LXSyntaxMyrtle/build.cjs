@@ -11,3 +11,10 @@ const result=read('web/index.html').replace(/@@([A-Z]+)@@/g,(_,name)=>{
   return assets[name]
 })
 fs.writeFileSync(__dirname+'/LXSyntaxMyrtle.html',result)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXSyntaxMyrtle.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

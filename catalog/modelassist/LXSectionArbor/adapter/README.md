@@ -1,4 +1,4 @@
-# LXSectionArbor adapter · 0.1.0
+# LXSectionArbor adapter · 0.1.1
 
 Split explicit Markdown or section records into bounded passages with heading paths and source ranges. Extract this entire archive together. Requires Node.js 20+ and no npm installation.
 

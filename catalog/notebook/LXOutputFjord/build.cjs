@@ -7,3 +7,10 @@ const bundle=read('shell.html').replace(/\{\{([\w.]+)\}\}/g,(_,name)=>
 const script=bundle.match(/<script>([\s\S]+)<\/script>/)[1];
 const digest=require('node:crypto').createHash('sha256').update(script).digest('base64');
 fs.writeFileSync(path.join(__dirname,'LXOutputFjord.html'),bundle.replace("script-src 'unsafe-inline'","script-src 'sha256-"+digest+"'"));
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXOutputFjord.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

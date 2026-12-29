@@ -1,8 +1,11 @@
 # LXTurnPip｜Agent 完成提醒器
 
+**0.1.1**  调整了窗口颜色，保留原有文件和偏好设置。
+
+
 一轮任务结束时播放一次短提示音。可以设定音量、安静时段和防重复间隔，接入前就能用示例无声验证。接入后可以关闭设置窗口。
 
-[English](README.md) · 0.1.0 · Windows 11 x64 · [MIT 许可](LICENSE)
+[English](README.md) · 0.1.1 · Windows 11 x64 · [MIT 许可](LICENSE)
 
 ![英文设置窗口与事件模拟器](docs/preview.png)
 

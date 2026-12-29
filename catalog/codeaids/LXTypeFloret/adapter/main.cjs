@@ -53,7 +53,7 @@ function respond(q) {
         !object(params.clientInfo) || typeof params.clientInfo.name!=='string' || typeof params.clientInfo.version!=='string') return invalid();
     state='negotiated';
     return ok({protocolVersion:versions.includes(params.protocolVersion)?params.protocolVersion:versions[0],
-      capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXTypeFloret',version:'0.1.0'}});
+      capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXTypeFloret',version:'0.1.1'}});
   }
   if (state!=='ready') return failure(id,-32002,tr('Initialize first','请先初始化'));
   if (method==='tools/list') return ok({tools:[tool]});

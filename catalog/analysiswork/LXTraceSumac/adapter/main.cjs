@@ -6,8 +6,8 @@ const lang=at<0?'en':(argv.splice(at,2)[1]==='zh-CN'?'zh-CN':'en');
 const t=(en,zh)=>lang==='zh-CN'?zh:en;
 const version='2025-11-25', max=2*1024*1024;
 const help=t(
-  'LXTraceSumac 0.1.0 • Local run analysis\nnode main.cjs [--lang en|zh-CN] [--help | --analyze]\nDefault: MCP stdio. --analyze reads one JSON object on stdin. No file paths.\nExample input',
-  'LXTraceSumac 0.1.0 • 本地分布分析\nnode main.cjs [--lang en|zh-CN] [--help | --analyze]\n默认启动 MCP 标准输入输出服务。--analyze 从标准输入读取一个 JSON 对象。只接受数据，不接受路径。\n输入示例'
+  'LXTraceSumac 0.1.1 • Local run analysis\nnode main.cjs [--lang en|zh-CN] [--help | --analyze]\nDefault: MCP stdio. --analyze reads one JSON object on stdin. No file paths.\nExample input',
+  'LXTraceSumac 0.1.1 • 本地分布分析\nnode main.cjs [--lang en|zh-CN] [--help | --analyze]\n默认启动 MCP 标准输入输出服务。--analyze 从标准输入读取一个 JSON 对象。只接受数据，不接受路径。\n输入示例'
 )+'\n{"data":"group,value\\nA,1\\nA,2\\nA,3\\nA,4\\nA,30","unit":"ms"}';
 const column=(en,zh,minLength=0)=>({type:'string',minLength,maxLength:256,description:t(en,zh)});
 const tool={
@@ -50,7 +50,7 @@ function request(m){
     if(phase||typeof p.protocolVersion!=='string'||!object(p.capabilities)||!object(p.clientInfo)||
       typeof p.clientInfo.name!=='string'||typeof p.clientInfo.version!=='string')return bad();
     phase=1;
-    return ok({protocolVersion:version,serverInfo:{name:'LXTraceSumac',version:'0.1.0'},capabilities:{tools:{listChanged:false}}});
+    return ok({protocolVersion:version,serverInfo:{name:'LXTraceSumac',version:'0.1.1'},capabilities:{tools:{listChanged:false}}});
   }
   if(m.method==='ping')return ok({});
   if(phase!==2)return error(-32002,t('Initialize the session first.','请先初始化会话。'));

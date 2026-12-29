@@ -47,7 +47,7 @@ function changeLanguage(next,persist){
   render()
   window.scrollTo(0,top)
 }
-const shades=[['#d3e9df','#15594f'],['#f7e3bd','#744819'],['#dce4f5','#38557e'],['#f6ddd1','#7e3f31'],['#e3e2ef','#52497e']]
+const shades=[['#d3e9df','#15594f'],['#dbe5fb','#234ea3'],['#dce4f5','#38557e'],['#d8e3f7','#663b97'],['#e3e2ef','#52497e']]
 const postNumber = id=>String(view.nodes[id].position).padStart(2,'0')
 const postName = n=>n.name || t('post')+' '+postNumber(n.id)
 function drawCode(n,el){

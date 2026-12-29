@@ -1,4 +1,4 @@
-# LXLogDuplex adapter 0.1.0
+# LXLogDuplex adapter 0.1.1
 
 Use Node.js 20 or later. No packages or installation are needed. Keep main.cjs and core.cjs together.
 

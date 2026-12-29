@@ -1,4 +1,7 @@
-# LXResourceCairnlet 0.1.0
+# LXResourceCairnlet 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Give your assistant just the text documents you select. The same offline catalog works through MCP resources and two ordinary tools, including in clients that only call tools.
 

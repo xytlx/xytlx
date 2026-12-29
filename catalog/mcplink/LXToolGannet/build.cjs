@@ -8,3 +8,10 @@ const parts={
 };
 const html=read('web/shell.html').replace(/@@(\w+)@@/g,(_,key)=>parts[key]);
 fs.writeFileSync(path.join(__dirname,'LXToolGannet.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXToolGannet.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

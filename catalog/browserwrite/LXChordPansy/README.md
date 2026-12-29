@@ -1,5 +1,8 @@
 # LXChordPansy
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Edit one ordinary web text field with letter keys. Move by word or line, cut a passage, restore it at the caret and undo a rewrite without using the system clipboard.
 
 [简体中文](README.zh-CN.md) · [Test notes](docs/testing.md) · [MIT](LICENSE)

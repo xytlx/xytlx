@@ -102,7 +102,7 @@ function respond(m){
        typeof p.clientInfo.version!=='string') return failure(id,-32602);
     phase='ack';
     return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXDraftBranchlet',version:'0.1.0'}});
+      serverInfo:{name:'LXDraftBranchlet',version:'0.1.1'}});
   }
   if(phase!=='ready') return failure(id,-32002);
   if(method==='tools/list') return ok({tools});

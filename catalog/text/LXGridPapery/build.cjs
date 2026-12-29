@@ -12,4 +12,4 @@ const html = read('src/ui.html').replace(/\{\{(\w+)\}\}/g,(_,key)=>{
   if (!parts[key]) throw new Error('Missing build input '+key);
   return parts[key];
 });
-fs.writeFileSync(process.argv[2] || 'LXGridPapery.html',html+'\n');
+fs.writeFileSync(process.argv[2] || 'LXGridPapery.html',require('./workspace.cjs')(html+'\n'));

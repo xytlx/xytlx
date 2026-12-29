@@ -1,5 +1,8 @@
 # LXBookmarkWeft
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 Find bookmarks across several browser exports in one offline window. Keep the full folder trail, compare identical titles at different addresses and add tags without changing the original files.
@@ -34,4 +37,4 @@ Select **Field notes** and **coast** in the sample. Three records match. Type `t
 
 ## Source and license
 
-Version 0.1.0. **LXBookmarkWeft-Source.zip** contains the rebuildable project. **SHA256SUMS.txt** lists the two downloadable files. See [MIT](LICENSE) and [rights and privacy](RIGHTS.md).
+Version 0.1.1. **LXBookmarkWeft-Source.zip** contains the rebuildable project. **SHA256SUMS.txt** lists the two downloadable files. See [MIT](LICENSE) and [rights and privacy](RIGHTS.md).

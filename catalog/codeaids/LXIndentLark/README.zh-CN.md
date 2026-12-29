@@ -1,5 +1,8 @@
 # LXIndentLark · 代码片段缩进适配
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 把新代码粘到另一种缩进风格的文件时，选一行作为参照，预览嵌套层级，再只复制调整过的片段。
 
 [English](README.md) · [测试记录](docs/testing.md) · [MIT 许可](LICENSE)
@@ -67,7 +70,7 @@
 
 ## 复测
 
-0.1.0 版的源码包是 **LXIndentLark-Source.zip**，校验表为 **SHA256SUMS.txt**。在源码根目录用 Node 内建模块重建网页并测试
+0.1.1 版的源码包是 **LXIndentLark-Source.zip**，校验表为 **SHA256SUMS.txt**。在源码根目录用 Node 内建模块重建网页并测试
 
 ~~~sh
 node build.cjs

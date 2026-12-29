@@ -8,8 +8,8 @@ if(i>=0 && args[i+1] && !args[i+1].startsWith('-')) args.splice(i,2);
 const tr=(en,cn)=>zh?cn:en;
 const version='2025-11-25';
 const help=tr(
-  'LXEvalSprig 0.1.0\nnode main.cjs [--lang en|zh-CN]        MCP over stdio\nnode main.cjs --check [--lang en|zh-CN]  Read one suite from stdin, write a JSON report. UTF-8, up to 1 MiB.',
-  'LXEvalSprig 0.1.0\nnode main.cjs [--lang en|zh-CN]        启动 MCP 标准输入输出服务\nnode main.cjs --check [--lang en|zh-CN]  从标准输入读取一套测试，输出 JSON 报告。UTF-8，最多 1 MiB。');
+  'LXEvalSprig 0.1.1\nnode main.cjs [--lang en|zh-CN]        MCP over stdio\nnode main.cjs --check [--lang en|zh-CN]  Read one suite from stdin, write a JSON report. UTF-8, up to 1 MiB.',
+  'LXEvalSprig 0.1.1\nnode main.cjs [--lang en|zh-CN]        启动 MCP 标准输入输出服务\nnode main.cjs --check [--lang en|zh-CN]  从标准输入读取一套测试，输出 JSON 报告。UTF-8，最多 1 MiB。');
 const label={type:'string',minLength:1,maxLength:100,pattern:'\\S'};
 const record=(properties,required=Object.keys(properties))=>({type:'object',properties,required,additionalProperties:false});
 const list=(items,maxItems,minItems=0)=>({type:'array',items,maxItems,minItems});
@@ -55,7 +55,7 @@ function rpc(msg){
        !object(params.capabilities)||!object(params.clientInfo)||typeof params.clientInfo.name!=='string'||
        typeof params.clientInfo.version!=='string') return invalid();
     phase='starting';
-    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXEvalSprig',version:'0.1.0'}});
+    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXEvalSprig',version:'0.1.1'}});
   }
   if(phase!=='ready') return error(id,-32002,tr('Initialize first','请先初始化'));
   if(method==='tools/list') return ok({tools:[tool]});

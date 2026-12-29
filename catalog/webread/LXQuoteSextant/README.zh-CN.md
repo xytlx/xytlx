@@ -1,5 +1,8 @@
 # LXQuoteSextant｜网页引文与批注定位
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 选取网页中的一句话，写下批注，日后可回到同一网页定位原文。复制链接前，可以先查看链接里包含哪些文字。
 
 [English](README.md) · [测试记录](docs/testing.md) · [MIT 许可](LICENSE)
@@ -30,4 +33,4 @@
 
 ## 构建与测试
 
-0.1.0 为首个本地版本，运行使用原生 HTML、CSS 与 JavaScript。解压源码后在根目录使用 Node.js 20+ 执行 `node build.cjs` 重建离线版，用 `node --test tests/core.cjs` 测试核心逻辑，两者均无需安装依赖。[浏览器测试](docs/testing.md) 另需 Playwright 和已安装的桌面浏览器。已测 Windows，未在 macOS 真机上验证。
+0.1.1 为首个本地版本，运行使用原生 HTML、CSS 与 JavaScript。解压源码后在根目录使用 Node.js 20+ 执行 `node build.cjs` 重建离线版，用 `node --test tests/core.cjs` 测试核心逻辑，两者均无需安装依赖。[浏览器测试](docs/testing.md) 另需 Playwright 和已安装的桌面浏览器。已测 Windows，未在 macOS 真机上验证。

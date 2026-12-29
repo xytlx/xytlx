@@ -380,7 +380,7 @@
   }
   function download() {
     const data={
-      app:'LXOwnerBough',version:'0.1.0',language:lang,note:t('report'),example:sample(),
+      app:'LXOwnerBough',version:'0.1.1',language:lang,note:t('report'),example:sample(),
       rows:report.rows.map(({id,...row})=>({...row,description:t(row.reason)})),
       issues:report.issues.map(x=>({...x,description:t(x.code)}))
     };

@@ -13,3 +13,10 @@ const html=read('extension/dashboard.html')
     return '<script>\n'+js+'</script>';
   });
 fs.writeFileSync(file('LXSoundBunting.html'),html.replace('<head>',()=>'<head>\n<!--\n'+read('LICENSE')+'-->'));
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXSoundBunting.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

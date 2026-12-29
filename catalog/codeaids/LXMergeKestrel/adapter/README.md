@@ -1,4 +1,4 @@
-# LXMergeKestrel adapter 0.1.0
+# LXMergeKestrel adapter 0.1.1
 
 Inspect marked conflict text and merge explicit decisions without repository access. MIT © 2026 xytlx.
 

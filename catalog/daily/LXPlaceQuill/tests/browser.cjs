@@ -101,7 +101,7 @@ async function run() {
     await page.setViewportSize({width:1440,height:960});
     await page.goto(url);
     assert.match(await page.title(),/LXPlaceQuill/);
-    assert.equal(await at('meta[name=version]').getAttribute('content'),'0.1.0');
+    assert.equal(await at('meta[name=version]').getAttribute('content'),'0.1.1');
     assert.ok(fs.readFileSync(target,'utf8').includes('Copyright (c) 2026 xytlx'));
     assert.equal(await lang(),'en');
     assert.equal(await page.evaluate(() => localStorage.length),0);

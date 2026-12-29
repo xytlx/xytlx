@@ -1,6 +1,6 @@
 # Bookmarks & browsing
 
-[All categories](https://github.com/xytlx/xytlx) · [Alphabetical index](https://github.com/xytlx/xytlx/tree/main/catalog)
+[All categories](https://github.com/xytlx/xytlx) · [A–Z directory](https://github.com/xytlx/xytlx/tree/main/catalog) · [Complete offline library](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LX-Tools-215.zip) · [Checksums](https://github.com/xytlx/xytlx/releases/download/v1.5.0/SHA256SUMS.txt)
 
 Search bookmarks, check page text and organize feed subscriptions.
 
@@ -8,9 +8,9 @@ Open the project name for instructions. Choose a download to get just that tool.
 
 | Guide and source | What it does | Download | Version |
 | --- | --- | --- | --- |
-| [LXBookmarkWeft](https://github.com/xytlx/xytlx/tree/main/catalog/web/LXBookmarkWeft) | Combine browser bookmark exports, filter by folder and tag, and save a portable index. | [HTML](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXBookmarkWeft.html) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXBookmarkWeft-Source.zip) | [v0.1.0](https://github.com/xytlx/xytlx/releases/tag/v1.1.0) |
-| [LXFeedTerrace](https://github.com/xytlx/xytlx/tree/main/catalog/web/LXFeedTerrace) | Preview nested OPML folders and flatten feed categories for readers with single-level lists. | [HTML](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXFeedTerrace.html) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXFeedTerrace-Source.zip) | [v0.1.0](https://github.com/xytlx/xytlx/releases/tag/v1.1.0) |
-| [LXPatternGlimpse](https://github.com/xytlx/LXPatternGlimpse) | Find word patterns and numbers on the current page with a click, then step through highlighted matches. | [HTML](https://github.com/xytlx/LXPatternGlimpse/releases/download/v0.1.0/LXPatternGlimpse.html) · [Extension](https://github.com/xytlx/LXPatternGlimpse/releases/download/v0.1.0/LXPatternGlimpse-Extension.zip) | [v0.1.0](https://github.com/xytlx/LXPatternGlimpse/releases/tag/v0.1.0) |
+| [LXBookmarkWeft](https://github.com/xytlx/xytlx/tree/main/catalog/web/LXBookmarkWeft) | Combine browser bookmark exports, filter by folder and tag, and save a portable index. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXBookmarkWeft.zip) | [0.1.1](https://github.com/xytlx/xytlx/releases/tag/v1.5.0) |
+| [LXFeedTerrace](https://github.com/xytlx/xytlx/tree/main/catalog/web/LXFeedTerrace) | Preview nested OPML folders and flatten feed categories for readers with single-level lists. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXFeedTerrace.zip) | [0.1.1](https://github.com/xytlx/xytlx/releases/tag/v1.5.0) |
+| [LXPatternGlimpse](https://github.com/xytlx/LXPatternGlimpse) | Find word patterns and numbers on the current page with a click, then step through highlighted matches. | [HTML](https://github.com/xytlx/LXPatternGlimpse/releases/download/v0.1.1/LXPatternGlimpse.html) · [Extension](https://github.com/xytlx/LXPatternGlimpse/releases/download/v0.1.1/LXPatternGlimpse-Extension.zip) | [v0.1.1](https://github.com/xytlx/LXPatternGlimpse/releases/tag/v0.1.1) |
 
 ## Before you start
 

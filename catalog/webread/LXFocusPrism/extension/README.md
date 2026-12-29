@@ -1,4 +1,4 @@
-# LXFocusPrism 0.1.0
+# LXFocusPrism 0.1.1
 
 Keep this extracted folder. In Chrome or Edge on desktop, open the extensions manager, enable Developer mode, choose **Load unpacked**, and select the folder containing manifest.json. On a regular website, select text if desired. Click the book icon or press **Alt + Shift + L**. Use the same action or Escape to return. If the key is unassigned, use the browser's extension keyboard shortcuts. The toolbar and extension management may be subject to local policy.
 

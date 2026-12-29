@@ -53,7 +53,7 @@ function dispatch(m){
     if(phase) return error(-32600,t('Already initialized.','已经初始化。'));
     if(typeof p.protocolVersion!=='string'||!p.protocolVersion||!object(p.capabilities)||!info(p.clientInfo)) return invalid();
     phase=1;
-    return result({protocolVersion:versions[0],capabilities:{tools:{}},serverInfo:{name:'LXSignalChive',version:'0.1.0'}});
+    return result({protocolVersion:versions[0],capabilities:{tools:{}},serverInfo:{name:'LXSignalChive',version:'0.1.1'}});
   }
   if(phase!==2) return error(-32002,t('Complete initialization first.','请先完成初始化。'));
   if(m.method==='tools/list') return 'cursor' in p?invalid():result({tools:[tool()]});

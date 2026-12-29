@@ -1,5 +1,8 @@
 # LXSchemaBelfry · 本地规范引用追踪
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 沿 JSON Schema 和 OpenAPI JSON 文档里的引用逐步跳转，定位缺少的文件、指针或锚点，分清递归和版本变化。
 
 [English](README.md) · [测试记录](docs/testing.md) · [许可](LICENSE)

@@ -6,3 +6,10 @@ const html=load('src/page.html')
  .replace('/*APP*/',()=>['core','messages','ui'].map(n=>load('src/'+n+'.js')).join('\n'))
  .replace('<!--ICON-->',()=>load('icon.svg').replace('<svg ','<svg aria-hidden="true" '));
 fs.writeFileSync(path.join(__dirname,'LXRouteBower.html'),html+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXRouteBower.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

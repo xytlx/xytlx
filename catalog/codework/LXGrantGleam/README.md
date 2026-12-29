@@ -1,5 +1,8 @@
 # LXGrantGleam
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Review two local userscript versions before deciding whether to update. See how page matches, declared capabilities and external references changed, then jump to the exact lines and save a plain-text review.
 
 [简体中文](README.zh-CN.md) · [Test record](docs/testing.md) · [Rights](RIGHTS.md)
@@ -26,7 +29,7 @@ The interface starts in English. Use **简体中文** at the top to switch immed
 
 ## Files and verification
 
-Version 0.1.0 is the initial release. `LXGrantGleam-Source.zip` contains the source and tests. Compare the HTML and ZIP hashes with `SHA256SUMS.txt`. To switch versions, open the chosen HTML. Keep a copy if you want to roll back.
+Version 0.1.1 is the initial release. `LXGrantGleam-Source.zip` contains the source and tests. Compare the HTML and ZIP hashes with `SHA256SUMS.txt`. To switch versions, open the chosen HTML. Keep a copy if you want to roll back.
 
 From the source root, use Node.js 22 or newer to rebuild and run the core tests. These steps need only built-in modules.
 

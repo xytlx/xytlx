@@ -77,7 +77,7 @@ function render(){
   document.querySelectorAll('.scroll').forEach((n,i)=>{if(scroll[i])n.scrollTo(...scroll[i])})
   if(focus && $(focus)) $(focus).focus({preventScroll:true})
 }
-const palette=['#91baff','#7fe1ce','#e6b8ff','#ffc681','#ffa8a8']
+const palette=['#91baff','#7fe1ce','#e6b8ff','#bdd1f9','#d2b1f8']
 function tags(list){
   return list.map((s,i)=>`<span class="tag" style="--color:${palette[[...s].reduce((a,b)=>a+b.codePointAt(0),0)%palette.length]}">${esc(s)}</span>`).join('')
 }

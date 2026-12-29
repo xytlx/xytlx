@@ -6,3 +6,10 @@ const html=read('pane.html').toString()
   .replace(/icon(32|48)\.png/g,name=>'data:image/png;base64,'+read(name).toString('base64'))
   .replace(/<script src="([\w.]+)"><\/script>/g,(_,name)=>name==='live.js'?'':'<script>\n'+read(name)+'</script>')
 fs.writeFileSync(path.join(__dirname,'LXBranchPane.html'),html)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXBranchPane.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

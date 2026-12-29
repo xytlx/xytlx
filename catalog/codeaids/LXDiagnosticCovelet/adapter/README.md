@@ -1,4 +1,4 @@
-# LXDiagnosticCovelet Adapter 0.1.0
+# LXDiagnosticCovelet Adapter 0.1.1
 
 Read existing TypeScript output as a cause tree or extract one path on your own machine.
 

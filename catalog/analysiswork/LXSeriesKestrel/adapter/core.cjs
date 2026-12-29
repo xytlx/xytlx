@@ -1,7 +1,7 @@
 'use strict';
 // The browser build embeds this file unchanged. Only literal, escaped text enters SVG.
 const ChartCore = (() => {
-  const ink = ['#5049bd','#df521a','#007864','#9a3572'];
+  const ink = ['#0072b2','#d55e00','#009e73','#cc79a7'];
   const words = {
     shape:['Use a chart recipe with data, x and series. Remove unknown options.','请提供包含 data、x 和 series 的图表配方，并移除未知选项。'],
     input:['Paste CSV or tab-separated columns with headers, a JSON array or a recipe.','请粘贴带表头的 CSV、制表符表格、JSON 数组或配方。'],
@@ -193,7 +193,7 @@ const ChartCore = (() => {
     entries.forEach((s,i)=>{
       const xx=stacked?44:44+(i%2)*465, yy=87+(stacked?i:Math.floor(i/2))*32;
       head.push(s.type==='bar'?`<rect x="${xx}" y="${yy-13}" width="14" height="14" fill="${s.color}"/>`:
-        `<path d="M${xx-4} ${yy-5}h24" stroke="${s.color}" stroke-width="3"/><circle cx="${xx+8}" cy="${yy-5}" r="4" fill="${s.color}"/>`);
+        `<path d="M${xx-4} ${yy-5}h24" stroke="${s.color}" stroke-width="3" stroke-dasharray="${['none','9 5','3 4','10 4 3 4'][s.i]}"/><circle cx="${xx+8}" cy="${yy-5}" r="4" fill="${s.color}"/>`);
       head.push(text(xx+27,yy,clip(s.field,stacked?49:22)+' · '+t(s.axis)+' ('+s.unit+')',15,'#333950'));
     });
     for(let tick=0;tick<=5;tick++){
@@ -206,7 +206,7 @@ const ChartCore = (() => {
     }
     for(const side of Object.keys(scale)){
       const l=side==='left', s=entries.find(s=>s.axis===side);
-      lines.push(text(l?left:right,26,t(side)+' · '+units[side],17,s.i===1?'#ae390b':s.color,l?'start':'end',650));
+      lines.push(text(l?left:right,26,t(side)+' · '+units[side],17,['#005883','#993600','#00674b','#893564'][s.i],l?'start':'end',650));
     }
     const count=Math.min(data.length,Math.floor((right-left)/(compact?64:56)));
     const stride=count>1?Math.floor((data.length-1)/(count-1)):1;
@@ -234,7 +234,7 @@ const ChartCore = (() => {
       const flush=()=>{
         if(run.length>1){
           const d='M'+run.join(' L');
-          lines.push(`<path d="${d}" fill="none" stroke="white" stroke-width="7" stroke-linejoin="round"/><path data-line="${s.i}" d="${d}" fill="none" stroke="${s.color}" stroke-width="4" stroke-linejoin="round"/>`);
+          lines.push(`<path d="${d}" fill="none" stroke="white" stroke-width="7" stroke-linejoin="round"/><path data-line="${s.i}" d="${d}" fill="none" stroke="${s.color}" stroke-width="4" stroke-dasharray="${['none','9 5','3 4','10 4 3 4'][s.i]}" stroke-linejoin="round"/>`);
         }
         run=[];
       };

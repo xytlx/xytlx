@@ -115,7 +115,7 @@ session(async ctx=>{
     assert.deepEqual(issues,[]);
   }
   await popup.proof('popup');
-  assert.equal(await popup.read('getComputedStyle(document.querySelector("#en")).color'), 'rgb(44, 33, 20)');
+  assert.equal(await popup.read('getComputedStyle(document.querySelector("#en")).color'), 'rgb(25, 35, 54)');
   await popup.read('void Object.defineProperty(window,"localStorage",{get(){throw Error("Unavailable")}})');
   await popup.click('#zh');
   assert.equal(await popup.read('document.getElementById("temporary").hidden'),false);

@@ -1,5 +1,8 @@
 # LXArchiveCorbel · 压缩包内只读查阅
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 双击离线网页即可浏览 ZIP 目录，选择几行原文再复制给助手。也可以手动接入本机 MCP，让助手按需查阅启动时指定的一个 ZIP。
 
 [English](README.md) · [测试记录](docs/testing.md) · [权利说明](RIGHTS.md) · [MIT](LICENSE)
@@ -80,4 +83,4 @@ node tests/browser.cjs "/absolute/path/to/LXArchiveCorbel.html" msedge
 node tests/browser.cjs "/absolute/path/to/LXArchiveCorbel.html" chrome
 ~~~
 
-0.1.0 是首版。更新时可保留旧文件夹以便切回。移除客户端中的该服务条目即可断开，无后台常驻安装。
+0.1.1 是首版。更新时可保留旧文件夹以便切回。移除客户端中的该服务条目即可断开，无后台常驻安装。

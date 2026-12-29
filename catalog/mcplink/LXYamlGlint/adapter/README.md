@@ -1,4 +1,4 @@
-# LXYamlGlint Adapter 0.1.0
+# LXYamlGlint Adapter 0.1.1
 
 Convert one configuration string over MCP stdio or the command line. Requires Node.js 20+ and no installed packages. Keep `main.cjs` and `core.cjs` together. The browser app runs separately.
 

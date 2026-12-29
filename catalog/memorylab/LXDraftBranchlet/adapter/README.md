@@ -1,4 +1,4 @@
-# LXDraftBranchlet adapter 0.1.0
+# LXDraftBranchlet adapter 0.1.1
 
 Local MCP stdio and JSON command line for Node.js 20+. No packages required.
 Extract the entire adapter ZIP. Run `node main.cjs --help` in that folder. For your MCP client, manually set transport to stdio, command to `node` and the first argument to the absolute path of the extracted `main.cjs`. Supply each argument separately. Keep `core.cjs` beside it. Add `--lang` and `zh-CN` for Chinese descriptions. Default is English.

@@ -42,7 +42,7 @@ function handle(bytes){
     if(phase||typeof p.protocolVersion!=='string'||!object(p.capabilities)||!object(p.clientInfo)||
       typeof p.clientInfo.name!=='string'||typeof p.clientInfo.version!=='string') return wrong()
     phase=1
-    return result({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXBranchCorm',version:'0.1.0'}})
+    return result({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXBranchCorm',version:'0.1.1'}})
   }
   if(phase!==2)return error(-32002,tr('Initialize first','请先完成初始化'))
   if(method==='tools/list')return result({tools:[tool]})

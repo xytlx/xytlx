@@ -1,8 +1,11 @@
 # LXTreeLamella
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Turn an outline or parent table into a spaced tree or forest. Follow one path, reorder whole branches and save a branch as an SVG for a document.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · Version 0.1.1 · [MIT](LICENSE)
 
 Double-click **LXTreeLamella.html** in a current desktop browser with JavaScript enabled. No server, account, installation or connection is required. On first use the interface opens in English. Select **简体中文** for Simplified Chinese.
 

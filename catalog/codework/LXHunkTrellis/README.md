@@ -1,5 +1,8 @@
 # LXHunkTrellis
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Review a unified diff one hunk at a time and export a smaller patch without applying any changes. Use the standalone HTML file or a local VS Code desktop extension.
 
 [简体中文](README.zh-CN.md) · [Test notes](docs/testing.md) · [Rights](RIGHTS.md)
@@ -39,4 +42,4 @@ The extension uses stable desktop APIs and a local scripted webview. It reads on
 
 From extracted source with Node.js 20 or later, run `node build.cjs` to recreate the standalone file, then `node vsix.cjs` to create the VSIX. Both use only built-in modules. Run `node --test tests/core.cjs` with Git on PATH. Browser and editor tests have separate prerequisites in [testing.md](docs/testing.md).
 
-Version 0.1.0 is the initial release. MIT © 2026 xytlx.
+Version 0.1.1 is the initial release. MIT © 2026 xytlx.

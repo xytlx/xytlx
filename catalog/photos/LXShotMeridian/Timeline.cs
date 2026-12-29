@@ -68,19 +68,19 @@ namespace LXShotMeridian
             double[] xs=new double[2];
             for (int i=0;i<2;i++) {
                 double y=57+i*43;
-                string color=i==0?"#7CE6D7":"#FFC392";
-                g.DrawRoundedRectangle(Ink(i==0?"#214658":"#503955"),null,new Rect(0,y-14,29,28),7,7);
+                string color=i==0?"#7CE6D7":"#BBD0F9";
+                g.DrawRoundedRectangle(Ink(i==0?"#214658":"#493b59"),null,new Rect(0,y-14,29,28),7,7);
                 Text(g,i==0?"A":"B",14,y-11,color,16,true);
                 var r=Marks[i];
                 bool known=r!=null && r.Target.HasValue;
                 Text(g,known ? r.Target.Value.ToString("HH:mm:ss",CultureInfo.InvariantCulture) :
                     (r==null ? Review.L("No photo","未载入") : Review.Unknown),41,y-12,known ? color : "#D4DAF7",known ? 19 : 14,false,known);
-                Line(g,i==0?"#386478":"#785667",left,y,right,y,2);
+                Line(g,i==0?"#386478":"#536173",left,y,right,y,2);
                 if (!known) continue;
                 double px=position(r.Utc.Value.Ticks/(double)TimeSpan.TicksPerSecond);
                 xs[i]=px;
                 Line(g,color,left,y,px,y,3);
-                g.DrawEllipse(Ink(i==0?"#345A70":"#715468"),null,new Point(px,y),13,13);
+                g.DrawEllipse(Ink(i==0?"#345A70":"#515d6d"),null,new Point(px,y),13,13);
                 g.DrawEllipse(Ink(color),new Pen(Ink("#1C2147"),2),new Point(px,y),8,8);
             }
             if (times.Count==2) {

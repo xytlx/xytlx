@@ -1,4 +1,4 @@
-# LXRecallFresco 0.1.0 · MCP stdio
+# LXRecallFresco 0.1.1 · MCP stdio
 
 Read one private LXRecallFresco archive locally. Use an unchanged export up to 4 MiB. Data is unencrypted. A consistency check cannot authenticate origin. MIT © 2026 xytlx.
 

@@ -133,7 +133,7 @@ const Rules = (() => {
     const zh=lang==='zh-CN';
     const states=zh?{limit:'额度耗尽',empty:'空内容',cut:'截断',included:'已纳入'}:
       {limit:'Budget exhausted',empty:'Empty',cut:'Truncated',included:'Included'};
-    const lines=['LXScopeNacre 0.1.0', (zh?'工作目录  ':'Working folder  ')+r.cwd,
+    const lines=['LXScopeNacre 0.1.1', (zh?'工作目录  ':'Working folder  ')+r.cwd,
       (zh?'项目根  ':'Project root  ')+r.root,
       (zh?'项目字节  ':'Project bytes  ')+r.used+' / '+r.cap,
       zh?'全局层和分隔符不计入。仅供预演，不判定语义冲突。':'Excludes global text and separators. Rehearsal only. No semantic checks.',

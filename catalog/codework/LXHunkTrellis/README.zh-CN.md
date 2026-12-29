@@ -1,5 +1,8 @@
 # LXHunkTrellis · Agent 改动逐块审阅
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 从统一差异中挑出要保留的改动块，导出独立补丁。原始文件保持不变。可在桌面浏览器或 VS Code 中离线使用。
 
 [English](README.md) · [测试记录](docs/testing.md) · [权益说明](RIGHTS.md)
@@ -39,4 +42,4 @@
 
 解压源码，使用 Node.js 20 或更高版本依次执行 `node build.cjs` 和 `node vsix.cjs`。构建仅使用内建模块。系统能找到 Git 时运行 `node --test tests/core.cjs`。浏览器和编辑器复测方法见[测试记录](docs/testing.md)。
 
-0.1.0 为首版。MIT © 2026 xytlx。
+0.1.1 为首版。MIT © 2026 xytlx。

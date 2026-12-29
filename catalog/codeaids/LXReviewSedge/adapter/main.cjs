@@ -41,7 +41,7 @@ function respond(m){
       typeof params.clientInfo.version!=='string')return invalid();
     state='starting';
     return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXReviewSedge',version:'0.1.0'}});
+      serverInfo:{name:'LXReviewSedge',version:'0.1.1'}});
   }
   if(state!=='ready')return error(id,-32002,t('Initialize and notify first','请先初始化并发送就绪通知'));
   if(method==='tools/list')return params.cursor?invalid():ok({tools:[tool]});

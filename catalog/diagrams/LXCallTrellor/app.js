@@ -54,8 +54,8 @@ const demo=`sequenceDiagram
   P-->>S: Payment received
   S-->>C: Show receipt`
 const example=()=>({source:demo,key:'m2',styles:{
-  'p.C':{stroke:'#AD5435',text:'#79351F'},'p.P':{fill:'#CDE6E6'},'p.B':{fill:'#E5E6F3',stroke:'#546887',text:'#344962'},
-  m2:{stroke:'#C64428',width:3,bold:true}
+  'p.C':{stroke:'#8951CA',text:'#6129A2'},'p.P':{fill:'#CDE6E6'},'p.B':{fill:'#E5E6F3',stroke:'#546887',text:'#344962'},
+  m2:{stroke:'#8F4DDB',width:3,bold:true}
 }})
 let doc=example(), model=C.parse(doc.source), error=null,mode='outline',zoom=null,state='ready',busy=false
 let past=[],future=[],edit=null,layout
@@ -152,8 +152,8 @@ function preview(){
   $('board').inert=!!error
 }
 
-const palette=['#C64428','#DB872B','#138177','#146B70','#4164A3','#795898','#273B3D']
-const pastels=['#FBE4D3','#F8EAC2','#DFEDD7','#DCEFEA','#D6E6FA','#E5E6F3','#FFFFFF']
+const palette=['#8F4DDB','#749AE7','#138177','#146B70','#4164A3','#795898','#273B3D']
+const pastels=['#DFE8FC','#C2F4F8','#D8EEE4','#DCEFEA','#D6E6FA','#E5E6F3','#FFFFFF']
 function color(prop,value,key=prop){
   const name=t(key)
   return `<div><div class="pair"><label for="${prop}">${name}</label><span class="colorfield"><input type="color" id="${prop}" data-prop="${prop}" value="${value}"><span>${value.toUpperCase()}</span></span></div>

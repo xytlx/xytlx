@@ -1,4 +1,4 @@
-# LXMoveRaintree 0.1.0 · Node adapter
+# LXMoveRaintree 0.1.1 · Node adapter
 
 Compare small text snapshots using Node.js 20 or later. No package installation, Git, filesystem scan or network service is needed. Keep all the extracted files together. Run commands in the directory containing main.cjs.
 

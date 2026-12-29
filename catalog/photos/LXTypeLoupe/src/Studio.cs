@@ -21,9 +21,9 @@ using Shape = System.Windows.Shapes.Path;
 
 [assembly: AssemblyTitle("LXTypeLoupe")]
 [assembly: AssemblyProduct("LXTypeLoupe")]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyInformationalVersion("0.1.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyInformationalVersion("0.1.1")]
+[assembly: AssemblyFileVersion("0.1.1.0")]
 [assembly: AssemblyCopyright("Copyright 2026 xytlx")]
 
 namespace Loupe
@@ -239,7 +239,7 @@ namespace Loupe
             var label=Get<TextBlock>("Status");
             label.Text=T(message);
             label.Foreground=Ink(new[]{"failed","badFile","invalid","noEngine","size","copyFailed","saveFailed","empty",
-                "noData","noEnglish","noChinese","changed","cap","persist"}.Contains(message)?"#903A18":"#284956");
+                "noData","noEnglish","noChinese","changed","cap","persist"}.Contains(message)?"#1D4EB1":"#284956");
         }
 
         void Controls()
@@ -546,7 +546,7 @@ namespace Loupe
             Line line=Item.Lines[i];
             var box=new TextBox {
                 Text=line.Text,BorderThickness=new Thickness(0),Background=Brushes.Transparent,
-                Foreground=Ink("#102D39"),CaretBrush=Ink("#01865C"),SelectionBrush=Ink("#F1A621"),
+                Foreground=Ink("#102D39"),CaretBrush=Ink("#01865C"),SelectionBrush=Ink("#95B5F5"),
                 SelectionOpacity=0.6,IsInactiveSelectionHighlightEnabled=true,
                 FontFamily=new FontFamily("Consolas, Microsoft YaHei UI"),FontSize=18,
                 Padding=new Thickness(6,6,5,6), VerticalContentAlignment=VerticalAlignment.Center,
@@ -588,7 +588,7 @@ namespace Loupe
                 var row=(Border)panel.Children[n];
                 row.Background=Ink(n==i?"#DCF5E9":"Transparent");
                 row.BorderBrush=Ink(n==i?"#148661":"#E4ECEA");
-                numbers[n].Foreground=Ink(Item.Lines[n].Confidence<75?"#8A4200":n==i?"#075843":"#526974");
+                numbers[n].Foreground=Ink(Item.Lines[n].Confidence<75?"#124DC2":n==i?"#075843":"#526974");
             }
             edits[i].BringIntoView();Paint();Marks();
             if(!fit && !Item.Manual) stage.BringIntoView(Scaled(Item.Lines[i].Bounds));

@@ -35,11 +35,11 @@
     header,nav,.line,.buttons,.details{display:flex;align-items:center;gap:9px}
     header{padding:15px 16px;background:linear-gradient(105deg,#322640,#221c2d);font-size:16px;font-weight:650}
     .brand{width:27px;height:22px;border-radius:6px;border:3px solid #cfb9ff;position:relative;margin-right:3px}
-    .brand:after,.pin:before,.toggle:before{content:"";display:inline-block;width:15px;height:11px;border-radius:3px;background:#ffbb79;position:absolute;right:-6px;bottom:-5px;box-shadow:0 0 0 2px #322640}
+    .brand:after,.pin:before,.toggle:before{content:"";display:inline-block;width:15px;height:11px;border-radius:3px;background:#b2caf8;position:absolute;right:-6px;bottom:-5px;box-shadow:0 0 0 2px #322640}
     .space{flex:1}
     button{appearance:none;cursor:pointer;background:none;border:0;color:inherit;border-radius:8px;min-height:32px;padding:5px 9px;font-weight:550}
     button:hover:not(:disabled){background:#433853}
-    button:focus-visible{outline:3px solid #fcd08b;outline-offset:2px}
+    button:focus-visible{outline:3px solid #c6d8fa;outline-offset:2px}
     button:disabled{cursor:default;color:#ccc6d2;background:#34313c}
     header button{font-size:21px;line-height:1;width:32px}
     nav{padding:12px 16px 3px;gap:4px}
@@ -47,9 +47,9 @@
     nav button[aria-pressed=true]{color:#f3ebff;background:#48395d}
     h2{font-weight:620;font-size:18px;margin:12px 18px}
     .row{padding:15px 18px;border-top:1px solid #37323e}
-    .row.on{background:linear-gradient(90deg,#392b29,#261f23);box-shadow:inset 3px 0 #ffba79}
+    .row.on{background:linear-gradient(90deg,#282f37,#1f2125);box-shadow:inset 3px 0 #b1c9f8}
     .num{font:600 13px/26px Consolas,monospace;border:1px solid #574575;border-radius:7px;color:#dfc9ff;min-width:32px;text-align:center;background:#312642}
-    .on .num{color:#322115;background:#ffba78;border-color:#ffba78}
+    .on .num{color:#19243c;background:#b1c9f8;border-color:#b1c9f8}
     strong{font-weight:620;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     .place{margin-left:auto;font-size:13px;color:#d1c6de;white-space:nowrap}
     .details{font-size:13px;color:#cdc6d6;margin:10px 0 12px;font-variant-numeric:tabular-nums;flex-wrap:wrap;gap:6px 12px}
@@ -58,12 +58,12 @@
     .locate:before{content:"⌖";font-size:18px;margin-right:5px}
     .toggle,.pin{font-weight:620;background:#403452;color:#f1e8ff;display:inline-flex;align-items:center;gap:8px;padding:7px 13px}
     .pin:before,.toggle:before{position:static;width:16px;height:12px;border:1.7px solid;border-radius:3px;box-shadow:none;background:linear-gradient(currentColor,currentColor) bottom 1px right 1px/8px 6px no-repeat}
-    .on .toggle,.pin.on,.pin:hover:not(:disabled),.toggle:hover:not(:disabled){background:#ffbe80;color:#25160e}
-    .message,.skip,.empty,.why{color:#ffce99;font-size:13px;line-height:1.5;margin:8px 18px 14px}
+    .on .toggle,.pin.on,.pin:hover:not(:disabled),.toggle:hover:not(:disabled){background:#b5ccf8;color:#101a2c}
+    .message,.skip,.empty,.why{color:#c6d8fa;font-size:13px;line-height:1.5;margin:8px 18px 14px}
     .why{margin:7px 0 0}
     .empty,.skip{color:#d0c7de}
     .pin{position:absolute;background:#17141eed;box-shadow:0 3px 12px #0c081a44;border:1px solid #d9c6ff80;color:white;white-space:nowrap;min-height:34px}
-    .pin.mark{outline:3px solid #ffbd7c;outline-offset:4px}
+    .pin.mark{outline:3px solid #b4caf8;outline-offset:4px}
     [hidden],:empty:is(.message,.why){display:none!important}
     @media (max-width:650px){section{top:8px;right:8px;max-height:calc(100vh - 16px)}}
   `);

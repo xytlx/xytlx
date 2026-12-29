@@ -205,13 +205,13 @@
     const range=Math.min(1,editor.clientHeight/total)*mapH;
     ctx.fillStyle='#203836';
     ctx.fillRect(4,top,w-8,range);
-    ctx.fillStyle='#aff284';
+    ctx.fillStyle='#90f3c8';
     ctx.fillRect(4,top,2,range);
     const step=Math.max(1,Math.floor(rows.length/(mapH*2)));
     for(let i=0;i<rows.length;i+=step){
       const line=rows[i], y=10+pitch*i;
       const title=/^#/.test(line), bullet=/^(-|\d+\.) /.test(line);
-      ctx.fillStyle=title?'#b5f589':bullet?'#6ebfb5':'#66898d';
+      ctx.fillStyle=title?'#99f5cd':bullet?'#6ebfb5':'#66898d';
       let x=16;
       for(const word of line.slice(0,98).split(/\s+/)){
         const n=Math.min(w-x-10,word.length*(w-25)/93);

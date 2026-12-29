@@ -1,4 +1,4 @@
-# LXPathHyssop 0.1.0 · CLI and MCP
+# LXPathHyssop 0.1.1 · CLI and MCP
 
 Compare a terminal PATH with an assistant PATH using only a list of known executables. Requires Node.js 20+ available locally. Keep main.cjs and core.cjs together. No installation, network, machine inspection, account or settings change is needed.
 

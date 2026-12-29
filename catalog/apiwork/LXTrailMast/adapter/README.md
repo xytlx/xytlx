@@ -1,4 +1,4 @@
-# LXTrailMast CLI 0.1.0
+# LXTrailMast CLI 0.1.1
 
 Keep this folder together. Use Node.js 20+ with built-in Web Crypto. No package installation. Run from the extracted adapter folder with a **synthetic, secret-free** JSON export. Inspect headers, scripts, bodies, URLs and variables. Keep private exports and environments in your own ignore rules. Detection of common credentials can miss secrets. Nothing is redacted.
 

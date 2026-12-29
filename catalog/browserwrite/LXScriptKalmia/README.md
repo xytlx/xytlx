@@ -1,8 +1,11 @@
 # LXScriptKalmia
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Set the reading direction of a single comment or text field without rewriting it. Adjacent paragraphs can use different directions. The offline studio previews pasted lines and exports plain text or escaped HTML.
 
-[简体中文](README.zh-CN.md) · [Test notes](docs/testing.md) · [MIT](LICENSE) · Version 0.1.0
+[简体中文](README.zh-CN.md) · [Test notes](docs/testing.md) · [MIT](LICENSE) · Version 0.1.1
 
 ![Offline studio with a mixed-language sample and the second paragraph selected](docs/preview.png)
 

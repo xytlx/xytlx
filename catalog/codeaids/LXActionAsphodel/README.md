@@ -1,5 +1,8 @@
 # LXActionAsphodel
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Find the first warning or error in a build log, see its job and step, and save the surrounding lines. Use the offline desktop file for review, a Node pipe for live input, or one local MCP tool for fragments.
 
 [简体中文](README.zh-CN.md) · [Test results](docs/testing.md) · [Rights](RIGHTS.md)
@@ -58,4 +61,4 @@ Expected `result.structuredContent` has three `events`, `summary.errors=1`, `sum
 
 ## Source
 
-Version 0.1.0 · MIT · Copyright (c) 2026 xytlx. **LXActionAsphodel-Source.zip** contains the complete project. **SHA256SUMS.txt** covers the three deliverables. Run `node build.cjs` for a byte-identical standalone HTML using built-ins, then `node --test tests/core.cjs tests/adapter.cjs`. Browser tests use separately supplied Playwright. See [testing](docs/testing.md).
+Version 0.1.1 · MIT · Copyright (c) 2026 xytlx. **LXActionAsphodel-Source.zip** contains the complete project. **SHA256SUMS.txt** covers the three deliverables. Run `node build.cjs` for a byte-identical standalone HTML using built-ins, then `node --test tests/core.cjs tests/adapter.cjs`. Browser tests use separately supplied Playwright. See [testing](docs/testing.md).

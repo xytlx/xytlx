@@ -1,5 +1,8 @@
 # LXPointerLoomer
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Move through a long page with a mouse gesture, then draw left to return to where you were reading. Learn the five actions offline or enable them for one web document in Chrome or Edge.
 
 [简体中文](README.zh-CN.md) · [Test coverage](docs/testing.md) · [MIT](LICENSE)
@@ -34,7 +37,7 @@ Use a pencil button to assign 1–4 cardinal directions. Each turn needs a new d
 - Desktop mouse or pen with a modifier key. Only the main document scrolls. Nested views, embedded frames, browser pages, stores and PDF viewers are outside the supported scope. Content changes and scroll snapping can affect return positions. Single-page navigation can keep the same document enabled.
 - The Manifest V3 popup uses **activeTab** for temporary access after invocation and **scripting** for the bundled controller on explicit enable. No permanent host access, background worker or page-wide auto-start. The controller checks pointer targets, modifier keys, viewport size and scroll offsets. It does not extract page text, credentials or form values. No arbitrary code, URL, link or automatic click actions.
 - No network calls, analytics or cloud sync. Only the chosen language and validated settings are stored locally. First launch and invalid language use English. Switch manually between English and 简体中文. Storage restrictions can make preferences temporary. Pasted practice text and the position stack stay in memory. JSON exports contain only the schema version, key, threshold and five paths.
-- This is the first release, 0.1.0. Keep a settings export before changing versions. Use Reset to restore the built-in paths, key and threshold.
+- This is the first release, 0.1.1. Keep a settings export before changing versions. Use Reset to restore the built-in paths, key and threshold.
 
 ## Build and verify
 

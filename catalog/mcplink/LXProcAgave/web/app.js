@@ -125,7 +125,7 @@ function flow(){
     (y?'<rect x="'+(x-4)+'" y="'+u+'" width="8" height="'+y+'" rx="2" fill="'+color+'"/>':'')+
     (z?'<rect x="'+(v-4)+'" y="'+w+'" width="8" height="'+z+'" rx="2" fill="'+color+'"/>':'');
   }
-  const groups=[['candidate','#6aefd0'],['uncertain','#eab375'],['context','#54c6c6']];
+  const groups=[['candidate','#6aefd0'],['uncertain','#a4bef1'],['context','#54c6c6']];
   const buckets=groups.map(([key,color])=>{
     const kept=report.rows.filter(r=>r.status==='kept'&&r.grade===key);
     const bytes=side=>kept.reduce((n,r)=>n+r[side].bytes,0);

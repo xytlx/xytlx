@@ -1,5 +1,8 @@
 # LXPlaceQuill
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md)
 
 Find a saved place across GPX and KML exports on your computer. Compare matching names with their coordinates, folders and source files, then save just the results you need. Everything runs in one offline HTML file.

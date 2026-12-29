@@ -116,7 +116,7 @@
      const cy=51+j*69, length=z.bytes.length;
      svg+='<text x="3" y="'+(cy+5)+'" class="track">'+(j?'B':'A')+'</text>';
      // Bins never straddle the first differing byte.
-     for(const [start,end,color] of [[0,diff.prefix,'#49ded4'],[diff.prefix,length,'#ff9a59']]){
+     for(const [start,end,color] of [[0,diff.prefix,'#49ded4'],[diff.prefix,length,'#93b4f5']]){
        const bins=Math.min(end-start,Math.max(1,Math.round((point(end)-point(start))/2.5)));
        let bars='';
        for(let i=0;i<bins;i++){
@@ -130,7 +130,7 @@
      }
    }
    if(diff.kind!=='equal'){
-     svg+='<path d="M'+stop+' 9v149" stroke="#ffad73" stroke-width="1.35" stroke-dasharray="4 3"/><path d="M'+(stop-5)+' 3h10l-5 8z" fill="#ffad73"/>';
+     svg+='<path d="M'+stop+' 9v149" stroke="#a4c0f7" stroke-width="1.35" stroke-dasharray="4 3"/><path d="M'+(stop-5)+' 3h10l-5 8z" fill="#a4c0f7"/>';
    }
    $('plot').innerHTML=svg+'</svg>';
    $('prefix').textContent=fmt(diff.prefix);

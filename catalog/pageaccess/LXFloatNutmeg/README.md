@@ -1,8 +1,11 @@
 # LXFloatNutmeg
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Choose the right video on a crowded page and move it into the browser's floating player. Numbered buttons match each player to its time, volume and location. A separate offline player lets you try this with three original clips or your own local files.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · Version 0.1.1 · [MIT](LICENSE)
 
 ![Offline player with a landscape clip and three video sources](docs/preview.png)
 

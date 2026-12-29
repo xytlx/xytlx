@@ -1,5 +1,8 @@
 # LXColumnIlex
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Copy one field from many aligned log lines at once. Drag a rectangle over a read-only grid, check the result beside it, and copy it or save a UTF-8 text file.
 
 [简体中文](README.zh-CN.md) · [Test notes](docs/testing.md) · [MIT](LICENSE)

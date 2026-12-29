@@ -65,7 +65,7 @@ const sample={
 let files={...sample}, entry='AGENTS.md', current=entry, policy='once';
 let result,issue,edited=null,isSample=true,dirty=false,view='preview',selected=4,output=4;
 let warnTimer,renderTimer;
-const palette=['#6336ba','#166c68','#9b4b1d','#425db0','#9e356b','#42683a'];
+const palette=['#6336ba','#166c68','#255bc8','#425db0','#783eb9','#42683a'];
 const tone=f=>palette[Math.max(0,Object.keys(files).indexOf(f))%palette.length];
 function notice(msg,keep=false){
   clearTimeout(warnTimer);

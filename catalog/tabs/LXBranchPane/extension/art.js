@@ -53,8 +53,8 @@ const Art=(()=>{
     const s=draw('svg',{viewBox:'0 0 480 146',preserveAspectRatio:'xMaxYMax slice',width:'100%',height:'100%'})
     const add=(tag,attrs)=>s.append(draw(tag,attrs))
     const line=(d,stroke,width=1)=>add('path',{d,stroke,'stroke-width':width,fill:'none','stroke-linecap':'round'})
-    add('circle',{cx:372,cy:54,r:22,fill:'#d6e898'})
-    for(let i=0;i<13;i++)line('M'+(332-i*4)+' '+(45+i*4)+'h'+(20+i*5),'#e6f2b4',.55)
+    add('circle',{cx:372,cy:54,r:22,fill:'#afedd2'})
+    for(let i=0;i<13;i++)line('M'+(332-i*4)+' '+(45+i*4)+'h'+(20+i*5),'#c8f6e2',.55)
     const ridge='M0 133L62 123L103 124L152 107L180 111L231 81L249 88L287 56L319 81L339 77L366 93L428 65L490 92'
     add('path',{d:ridge+'V146H0Z',fill:'#306253',stroke:'#759b7d','stroke-width':1.2})
     for(let i=0;i<14;i++)line('M'+(287+i*2.4)+' '+(58+i*1.9)+'l-12 16 -4 -1 -17 21','#8cb08c',.7)

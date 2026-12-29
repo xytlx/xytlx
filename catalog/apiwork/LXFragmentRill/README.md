@@ -1,4 +1,7 @@
-# LXFragmentRill 0.1.0
+# LXFragmentRill 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Build one standalone GraphQL document from an operation and shared fragments across local files. Trace a missing or circular reference to its original line before exporting. Everything runs offline, without executing a query.
 
@@ -33,4 +36,4 @@ The page only reads files you select. It never contacts a server or evaluates so
 
 From the extracted source directory with Node.js 20 or newer, run `node build.cjs` to recreate the standalone HTML using built-in modules. Run `node --test tests/core.cjs` without dependencies. For the optional Playwright browser suite, see [testing](docs/testing.md). Windows desktop runs are recorded there. macOS has not been tested.
 
-Version 0.1.0 is the first local release. Keep a copy of the HTML and a saved library before changing versions. Use the two entries in SHA256SUMS.txt to check the HTML and source ZIP.
+Version 0.1.1 is the first local release. Keep a copy of the HTML and a saved library before changing versions. Use the two entries in SHA256SUMS.txt to check the HTML and source ZIP.

@@ -140,12 +140,40 @@ namespace PagePack {
             using(var target=Bridge(output)) {
                 var opt=new PdfPageRenderOptions();
                 double ratio=ratios[pageNumber-1];
-                opt.DestinationWidth=(uint)Math.Round(edge*Math.Min(1,ratio));
-                opt.DestinationHeight=(uint)Math.Round(edge*Math.Min(1,1/ratio));
+                int w=Math.Max(1,(int)Math.Round(edge*Math.Min(1,ratio)));
+                int h=Math.Max(1,(int)Math.Round(edge*Math.Min(1,1/ratio)));
+                // The PDF renderer interprets these values as device independent units.
+                // PNG export is specified in pixels, even at non-integral display scales.
+                double scale;
+                using(var screen=System.Drawing.Graphics.FromHwnd(IntPtr.Zero)) scale=Math.Max(1.0,screen.DpiX/96.0);
+                opt.DestinationWidth=(uint)Math.Ceiling(w/scale);
+                opt.DestinationHeight=(uint)Math.Ceiling(h/scale);
                 Adapt(page.RenderToStreamAsync(target,opt),false).GetAwaiter().GetResult();
                 token.ThrowIfCancellationRequested();
                 byte[] bytes=output.ToArray();
                 if(bytes.Length<24 || bytes[0]!=137 || bytes[1]!=80) throw new InvalidDataException("invalid");
+                using(var buffer=new MemoryStream(bytes,false))
+                using(var image=new System.Drawing.Bitmap(buffer)) {
+                    if(image.Width==w && image.Height==h) {
+                        using(var encoded=new MemoryStream()) {
+                            image.SetResolution(96,96);
+                            image.Save(encoded,System.Drawing.Imaging.ImageFormat.Png);
+                            bytes=encoded.ToArray();
+                        }
+                    } else {
+                        using(var exact=new System.Drawing.Bitmap(w,h))
+                        using(var graphics=System.Drawing.Graphics.FromImage(exact))
+                        using(var encoded=new MemoryStream()) {
+                            graphics.InterpolationMode=System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                            graphics.Clear(System.Drawing.Color.White);
+                            graphics.DrawImage(image,0,0,w,h);
+                            exact.SetResolution(96,96);
+                            exact.Save(encoded,System.Drawing.Imaging.ImageFormat.Png);
+                            bytes=encoded.ToArray();
+                        }
+                    }
+                }
+                token.ThrowIfCancellationRequested();
                 if(edge==520) thumbBytes[pageNumber-1]=bytes.Length;
                 return bytes;
             }

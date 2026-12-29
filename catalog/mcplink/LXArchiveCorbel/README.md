@@ -1,5 +1,8 @@
 # LXArchiveCorbel
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Browse a ZIP offline and copy just the lines you want to share with an assistant. The reader works directly in a desktop browser. An optional local MCP server gives a client read-only access to one selected ZIP.
 
 [简体中文](README.zh-CN.md) · [Tests](docs/testing.md) · [Rights](RIGHTS.md) · [MIT](LICENSE)
@@ -78,4 +81,4 @@ node tests/browser.cjs "/absolute/path/to/LXArchiveCorbel.html" msedge
 node tests/browser.cjs "/absolute/path/to/LXArchiveCorbel.html" chrome
 ~~~
 
-Version 0.1.0 is the initial release. Keep an older folder when replacing files to allow rollback. Remove the local client entry to disconnect. No installer or background service is involved.
+Version 0.1.1 is the initial release. Keep an older folder when replacing files to allow rollback. Remove the local client entry to disconnect. No installer or background service is involved.

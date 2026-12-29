@@ -10,3 +10,10 @@ const result=read('web/template.html')
   .replace('/* styles */',()=>globalThis.LXStyle+read('web/styles.css'))
   .replace('/* scripts */',()=>scripts);
 fs.writeFileSync(path.join(__dirname,'LXColorChanter.html'),result);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXColorChanter.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

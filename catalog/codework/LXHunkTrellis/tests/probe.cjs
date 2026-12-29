@@ -14,7 +14,7 @@ exports.run=async function(){
  await vscode.commands.executeCommand('lxhunktrellis.active')
  const ext=vscode.extensions.getExtension('xytlx.lxhunktrellis')
  assert.ok(ext?.isActive)
- assert.equal(ext.packageJSON.version,'0.1.0')
+ assert.equal(ext.packageJSON.version,'0.1.1')
  fs.writeFileSync(path.join(dir,'ready'),vscode.version)
  for(let i=0;i<600;i++){
    if(fs.existsSync(path.join(dir,'done'))){

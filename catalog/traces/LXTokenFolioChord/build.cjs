@@ -6,3 +6,10 @@ const content=read('src/shell.html').replace('ICON_URL',()=>encodeURIComponent(i
   .replace('ICON_BODY',()=>icon).replace('STYLES',()=>read('src/style.css'))
   .replace('SCRIPTS',()=>read('src/core.js')+'\n'+read('src/app.js'));
 fs.writeFileSync(join(__dirname,'LXTokenFolioChord.html'),content);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXTokenFolioChord.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

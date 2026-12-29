@@ -1,6 +1,9 @@
 # LXSpotVetch
 
-Keep a post or paragraph in place when a page inserts new entries above it. Visit the updates when you want and return to your reading spot. Version 0.1.0 works locally without an account or runtime installation.
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
+Keep a post or paragraph in place when a page inserts new entries above it. Visit the updates when you want and return to your reading spot. Version 0.1.1 works locally without an account or runtime installation.
 
 [简体中文](README.zh-CN.md) · [Test notes](docs/testing.md) · [MIT license](LICENSE)
 

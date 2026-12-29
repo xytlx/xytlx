@@ -18,7 +18,7 @@ const messages = {
   context:tr('Uncertain lexical context. Try a complete, simpler snippet.','词法边界不确定。请尝试更简单、完整的片段。'),
   selection:tr('Review again. Each eligible line must be unique and match its original exactly.','请重新检查。所选行必须符合条件、互不重复且与原文完全一致。')
 }
-const info = {name:'LXRemarkWinnow',version:'0.1.0'}
+const info = {name:'LXRemarkWinnow',version:'0.1.1'}
 const properties = {
   source:{type:'string',maxLength:200000,description:tr('Complete source as text. Never supply a path.','完整源码文本，请勿传入路径。')},
   language:{type:'string',enum:['javascript','unknown']}
@@ -104,7 +104,7 @@ async function serve() {
   }
 }
 if (flags.includes('--help') || flags.includes('-h')) {
-  console.log('LXRemarkWinnow 0.1.0\nnode main.cjs [--lang en|zh-CN] [--help|--demo]\n'+tr(
+  console.log('LXRemarkWinnow 0.1.1\nnode main.cjs [--lang en|zh-CN] [--help|--demo]\n'+tr(
     'Review comments over MCP stdio (2025-11-25). Send source text to review_comments, then send approved lines to trim_comments. --demo prints a local example. No file access.',
     '通过 MCP 标准输入输出检查注释。将源码交给 review_comments，再通过 trim_comments 指定要移除的行。--demo 输出本机示例。不会读取用户文件。'))
 } else if (flags.includes('--demo')) {

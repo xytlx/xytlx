@@ -43,7 +43,7 @@ function dispatch(b) {
     if(phase!==0||typeof p.protocolVersion!=='string'||!record(p.capabilities)||
        typeof p.clientInfo?.name!=='string'||typeof p.clientInfo?.version!=='string') return invalid()
     phase=1
-    return ok({protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXLabelFieldfare',version:'0.1.0'}})
+    return ok({protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXLabelFieldfare',version:'0.1.1'}})
   }
   if(phase!==2) return error(id,-32002,say('Initialize the server first.','请先初始化服务。'))
   if(method==='tools/list') return ok({tools:[tool]})

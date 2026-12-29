@@ -1,5 +1,8 @@
 # LXMediaCicada · 本地字幕随网页播放
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 用自己的字幕文件给网页视频临时加字幕，或双击离线版给本地视频校时并另存字幕。无需注册，程序不上传字幕，也不下载网页视频。
 
 [English](README.md) · [测试记录](docs/testing.md) · [许可说明](RIGHTS.md)
@@ -32,4 +35,4 @@
 
 普通使用无需 Node.js。解压 **LXMediaCicada-Source.zip** 后，在源码根目录用 Node.js 20 或更新版本运行 `node build.cjs` 重建单文件和扩展界面，运行 `node --test tests/core.cjs` 复测核心功能。浏览器测试另外需要 Playwright 与已安装的 Chrome、Edge，详见[测试记录](docs/testing.md)。可用 **SHA256SUMS.txt** 核对文件完整性。
 
-版本 0.1.0 · [MIT 许可](LICENSE) · 版权所有 2026 xytlx
+版本 0.1.1 · [MIT 许可](LICENSE) · 版权所有 2026 xytlx

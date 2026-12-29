@@ -1,5 +1,8 @@
 # LXPixelRation
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Fit a batch of still photos into one ZIP file on your computer. Set a byte budget, a minimum long edge and a minimum JPEG quality. Compare the actual encoded copies side by side before saving.
 
 [Read in Simplified Chinese](README.zh-CN.md) · [Tests and measured examples](docs/testing.md) · [Release notes](CHANGELOG.md)

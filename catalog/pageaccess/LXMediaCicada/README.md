@@ -1,5 +1,8 @@
 # LXMediaCicada
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Watch a video with your own local subtitles. Line up the dialogue with a timing slider, jump to a line, or save a corrected copy in the offline studio. The browser extension adds a temporary overlay to one selected web video.
 
 [简体中文](README.zh-CN.md) · [Testing](docs/testing.md) · [Rights](RIGHTS.md)
@@ -40,4 +43,4 @@ There are no host grants, background page scans or default keyboard shortcuts. T
 
 Extract **LXMediaCicada-Source.zip**. In its top directory, use Node.js 20 or newer to run `node build.cjs` and `node --test tests/core.cjs`. The build uses built-in modules and produces the standalone HTML and shared extension view from the bundled files. The browser suites additionally require Playwright and installed desktop browsers. See [test instructions](docs/testing.md). Compare files with **SHA256SUMS.txt** before use.
 
-Version 0.1.0 · [MIT](LICENSE) · Copyright 2026 xytlx
+Version 0.1.1 · [MIT](LICENSE) · Copyright 2026 xytlx

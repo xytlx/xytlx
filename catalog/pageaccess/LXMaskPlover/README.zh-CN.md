@@ -1,5 +1,8 @@
 # LXMaskPlover 网页剧透遮罩
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 遮住网页里带标记的剧透或自己指定的关键词，按需逐处揭开、重遮。可以先用离线版测试规则。
 
 [English](README.md) · [测试记录](docs/testing.md) · [权利说明](RIGHTS.md)
@@ -32,7 +35,7 @@
 
 ## 源码、检查与移除
 
-0.1.0 是首版。**LXMaskPlover-Source.zip** 含源码和测试。解压后在其根目录使用 Node.js 20 或更新版运行 `node build.cjs` 重建离线版，`node --test tests/core.cjs` 运行基础检查。浏览器验收见[测试记录](docs/testing.md)。用 **SHA256SUMS.txt** 比对三个附件的 SHA-256。
+0.1.1 是首版。**LXMaskPlover-Source.zip** 含源码和测试。解压后在其根目录使用 Node.js 20 或更新版运行 `node build.cjs` 重建离线版，`node --test tests/core.cjs` 运行基础检查。浏览器验收见[测试记录](docs/testing.md)。用 **SHA256SUMS.txt** 比对三个附件的 SHA-256。
 
 移除前恢复原文或刷新受影响页面，在扩展管理页移除 LXMaskPlover。需要保留的规则请另存。升级时保留旧目录，加载新版后刷新页面。回退时移除新版，再加载旧目录。不同安装位置的偏好可能互不相通。
 

@@ -11,7 +11,7 @@ const js = [
 ].join('\n');
 const digest = createHash('sha256').update(js).digest('base64');
 const html = `<!doctype html>
-<!-- LXEntrySieve 0.1.0
+<!-- LXEntrySieve 0.1.1
 ${read('LICENSE')}
 -->
 <html lang="en">
@@ -41,3 +41,10 @@ ${read('src/style.css')}
 </html>
 `;
 fs.writeFileSync(path.join(__dirname,'LXEntrySieve.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXEntrySieve.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

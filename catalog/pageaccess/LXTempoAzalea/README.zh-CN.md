@@ -1,5 +1,8 @@
 # LXTempoAzalea 网页播放速度调节台
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 用 1.35 倍听讲解，遇到熟悉的段落就按住加速到 2 倍，松手回到 1.35 倍。每次只控制选中的一个播放器。
 
 [English](README.md) · [测试记录](docs/testing.md) · [许可](LICENSE)
@@ -43,6 +46,6 @@
 
 ## 源码与维护
 
-0.1.0 为首版。日常使用无需安装 Node.js 或运行库。开发时可在源码包根目录用 Node.js 20 以上版本运行 `node build.cjs` 生成同名 HTML，运行 `node --test tests/core.cjs` 验证控制逻辑。浏览器复测见[测试记录](docs/testing.md)。下载文件可用 SHA256SUMS.txt 核对。
+0.1.1 为首版。日常使用无需安装 Node.js 或运行库。开发时可在源码包根目录用 Node.js 20 以上版本运行 `node build.cjs` 生成同名 HTML，运行 `node --test tests/core.cjs` 验证控制逻辑。浏览器复测见[测试记录](docs/testing.md)。下载文件可用 SHA256SUMS.txt 核对。
 
 升级前先还原播放器并保留旧目录。替换扩展文件后，在扩展管理页点击重新加载。回退时换回旧目录再重新加载。卸载时移除扩展并关闭离线页。

@@ -1,5 +1,8 @@
 # LXMaskPlover
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Cover marked spoilers or chosen topics on a web page, then reveal just the passage you want. You can rehearse the same rules offline without granting access to a tab.
 
 [简体中文](README.zh-CN.md) · [Testing](docs/testing.md) · [Rights](RIGHTS.md)
@@ -36,7 +39,7 @@ The extension modifies the shared page DOM. Sites can observe those changes. Tex
 
 ## Rebuild and remove
 
-Version 0.1.0 is the first release. **LXMaskPlover-Source.zip** contains the source, tests and preview. With Node.js 20+ run `node build.cjs` in its extracted root to rebuild the HTML from the bundled sources. Run `node --test tests/core.cjs` for the dependency-free checks. See [testing](docs/testing.md) for browser tests. **SHA256SUMS.txt** covers all three deliverables. Compare SHA-256 values before use.
+Version 0.1.1 is the first release. **LXMaskPlover-Source.zip** contains the source, tests and preview. With Node.js 20+ run `node build.cjs` in its extracted root to rebuild the HTML from the bundled sources. Run `node --test tests/core.cjs` for the dependency-free checks. See [testing](docs/testing.md) for browser tests. **SHA256SUMS.txt** covers all three deliverables. Compare SHA-256 values before use.
 
 To remove the extension, restore or refresh open pages, then remove LXMaskPlover in the extensions manager. Keep exported rules separately if needed. For an update, retain a copy of the previous folder, load the new folder and refresh affected tabs. To roll back, remove the new installation and load the earlier copy. Browser preferences can differ across installations.
 

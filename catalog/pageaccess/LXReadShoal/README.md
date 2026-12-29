@@ -1,4 +1,7 @@
-# LXReadShoal 0.1.0
+# LXReadShoal 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Listen to a selected passage with a local voice, follow the highlighted sentence and jump past code. [简体中文](README.zh-CN.md)
 

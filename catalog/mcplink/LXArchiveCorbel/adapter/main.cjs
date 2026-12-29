@@ -108,7 +108,7 @@ function protocol(zip) {
         typeof params.clientInfo.version!=='string') return invalid();
       stage=1;
       return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},
-        serverInfo:{name:'LXArchiveCorbel',version:'0.1.0'}});
+        serverInfo:{name:'LXArchiveCorbel',version:'0.1.1'}});
     }
     if(stage!==2) return failure(id,-32002,t.init);
     if(method==='tools/list') return ok({tools});
@@ -150,7 +150,7 @@ async function serve(zip) {
 async function main() {
   const opt=options();
   if(opt['--help']) {
-    console.log('LXArchiveCorbel 0.1.0\nnode main.cjs [--archive FILE.zip] [--lang en|zh-CN] [--list | --read NAME [--start N] [--end N]]');
+    console.log('LXArchiveCorbel 0.1.1\nnode main.cjs [--archive FILE.zip] [--lang en|zh-CN] [--list | --read NAME [--start N] [--end N]]');
     console.log(zh?'默认以 MCP stdio 运行。仅读取指定 ZIP，省略路径时使用示例。--list 列出前 50 项，--read 按原名和行号读取。':
       'Default: MCP stdio. One local ZIP, or a built-in sample if omitted. --list shows the first 50 entries. --read uses the exact path and inclusive line numbers.');
     return;

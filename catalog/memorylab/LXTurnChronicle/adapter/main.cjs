@@ -93,7 +93,7 @@ function handle(msg) {
     phase='waiting'
     // The only supported version is also the counterproposal to other versions.
     return ok({protocolVersion,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXTurnChronicle',version:'0.1.0'}})
+      serverInfo:{name:'LXTurnChronicle',version:'0.1.1'}})
   }
   if (phase!=='ready') return failure(id,-32002,tr('Initialize the session first.','请先完成会话初始化。'))
   if (method==='tools/list') return ok({tools})
@@ -140,7 +140,7 @@ async function serve() {
   }
 }
 if (help) {
-  console.log('LXTurnChronicle 0.1.0 · MCP stdio '+protocolVersion+'\nnode main.cjs [--lang en|zh-CN] [--help]\n'+
+  console.log('LXTurnChronicle 0.1.1 · MCP stdio '+protocolVersion+'\nnode main.cjs [--lang en|zh-CN] [--help]\n'+
     tr('Send one JSON-RPC message per line. Inline JSON/JSONL only. 8 MiB per line.',
       '每行一条 JSON-RPC 消息。仅接受直接提供的 JSON 或 JSONL，每行最多 8 MiB。'))
   for (const tool of tools) console.log(tool.name+'  '+tool.description)

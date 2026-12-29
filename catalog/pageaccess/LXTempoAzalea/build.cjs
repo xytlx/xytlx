@@ -15,3 +15,10 @@ parts.scriptHash=sha(parts.js);
 parts.styleHash=sha(parts.css);
 const html=read('studio/template.html').replace(/@@(\w+)@@/g,(_,id)=>parts[id]);
 fs.writeFileSync(path.join(__dirname,'LXTempoAzalea.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXTempoAzalea.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

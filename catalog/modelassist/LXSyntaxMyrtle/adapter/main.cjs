@@ -58,7 +58,7 @@ function respond(msg) {
        !object(params.clientInfo)||typeof params.clientInfo.name!=='string'||typeof params.clientInfo.version!=='string') return invalid()
     state='waiting'
     return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXSyntaxMyrtle',version:'0.1.0'}})
+      serverInfo:{name:'LXSyntaxMyrtle',version:'0.1.1'}})
   }
   if(state!=='ready') return error(id,-32002,t('Initialize first','请先完成初始化'))
   if(method==='tools/list') return params.cursor===undefined?ok({tools:[tool]}):invalid()

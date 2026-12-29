@@ -1,5 +1,8 @@
 # LXPageOblate
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format. Export uses the requested pixel size and consistent resolution metadata on scaled displays. The options panel adapts to narrower windows.
+
+
 Turn selected PDF pages into a ZIP of numbered PNGs and a Markdown index. Keep a chart, table or illustration in its original layout and give readers the exact PDF page numbers alongside your question.
 
 [简体中文](README.zh-CN.md) · [Testing](docs/testing.md) · [Rights](RIGHTS.md)

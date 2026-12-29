@@ -6,3 +6,10 @@ const html=read('extension/panel.html')
   .replace(/<script src="([a-z]+\.js)"><\/script>/g,(_,f)=>
     '<script>\n'+read(f==='live.js'?'practice.js':'extension/'+f)+'</script>');
 fs.writeFileSync(path.join(__dirname,'LXLaneParcel.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXLaneParcel.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

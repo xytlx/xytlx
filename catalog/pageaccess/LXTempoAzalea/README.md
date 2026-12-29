@@ -1,5 +1,8 @@
 # LXTempoAzalea
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Set one video or audio player to an exact speed, hold for a faster passage, and release to return to the speed you were using. For example, set a talk to 1.35×, hold at 2× through a familiar explanation, then resume at 1.35×.
 
 [简体中文](README.zh-CN.md) · [Test details](docs/testing.md) · [License](LICENSE)
@@ -45,7 +48,7 @@ Both editions start in English. Click **English** or **简体中文** to switch 
 
 ## Source and maintenance
 
-Release 0.1.0 is the first version. No runtime libraries or server are required. From the extracted source root, run `node build.cjs` with Node.js 20+ to rebuild LXTempoAzalea.html from the shared controls and original media. Run `node --test tests/core.cjs` with no external packages. Browser checks are documented in [testing.md](docs/testing.md). Compare downloads with SHA256SUMS.txt.
+Release 0.1.1 is the first version. No runtime libraries or server are required. From the extracted source root, run `node build.cjs` with Node.js 20+ to rebuild LXTempoAzalea.html from the shared controls and original media. Run `node --test tests/core.cjs` with no external packages. Browser checks are documented in [testing.md](docs/testing.md). Compare downloads with SHA256SUMS.txt.
 
 Before updating, restore the player and keep the previous folder. Replace the unpacked files and press Reload on the extension management page. To roll back, restore that folder and reload. To uninstall, remove the extension and close the offline page.
 

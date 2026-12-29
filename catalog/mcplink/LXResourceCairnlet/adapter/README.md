@@ -1,4 +1,4 @@
-# LXResourceCairnlet adapter 0.1.0
+# LXResourceCairnlet adapter 0.1.1
 
 Serve one approved text catalog over local MCP stdio with Node.js 20+. Extract all five files together. No package installation is needed. Use `node main.cjs --help` or `node main.cjs --lang zh-CN --help`. For your own catalog, use the offline editor to export catalog.json. Configure a local stdio server in your client with absolute paths in place of the two placeholders.
 

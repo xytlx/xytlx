@@ -11,3 +11,10 @@ const html = read('editor.html')
     file==='bridge.js'?'':'<script>\n'+read(file).replace(/<\/script/gi,'<\\/script')+'</script>')
   .replace('<meta name="referrer"',()=>'<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data:; base-uri \'none\'; form-action \'none\'">\n<meta name="referrer"');
 fs.writeFileSync(path.join(__dirname,'LXPromptFurl.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXPromptFurl.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

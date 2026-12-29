@@ -10,3 +10,10 @@ const html = read('web/index.html')
   .replace('@GUARD@',()=>read('extension/guard.js'))
   .replace('@APP@',()=>script);
 fs.writeFileSync(__dirname+'/LXKeyDamson.html',html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXKeyDamson.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

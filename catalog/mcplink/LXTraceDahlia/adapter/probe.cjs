@@ -41,4 +41,4 @@ createInterface({input:child.stdout}).on('line',line=>{
    if (!pending.size) child.stdin.end();
  }
 });
-send(msg(1,'initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'DahliaProbe',version:'0.1.0'}}));
+send(msg(1,'initialize',{protocolVersion:'2025-11-25',capabilities:{},clientInfo:{name:'DahliaProbe',version:'0.1.1'}}));

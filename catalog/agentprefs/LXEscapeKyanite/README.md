@@ -1,8 +1,11 @@
 # LXEscapeKyanite
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Find the exact characters a tool would receive from JSON. Compare the original spelling with one decoding pass and your intended text, then review one possible extra escape at a time.
 
-[简体中文](README.zh-CN.md) · 0.1.0 · MIT
+[简体中文](README.zh-CN.md) · 0.1.1 · MIT
 
 ![The offline inspector comparing a literal backslash with a newline](docs/preview.png)
 

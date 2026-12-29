@@ -1,5 +1,8 @@
 # LXMoveRaintree
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Find renamed or moved text files across two versions, confirm the matches you trust and review the actual line changes. Works offline without a repository. [简体中文](README.zh-CN.md)
 
 ![A sample rename review with file links and highlighted edits](docs/preview.png)

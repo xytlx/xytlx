@@ -1,8 +1,11 @@
 # LXProseThicket｜网页行文重复检查
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 自动找出中英文稿件中反复出现的词组、相近句首和常用转折，按出现次数分组，逐处回看原文。
 
-[English](README.md) · 0.1.0 · [实测记录](docs/testing.md) · [MIT 许可](LICENSE)
+[English](README.md) · 0.1.1 · [实测记录](docs/testing.md) · [MIT 许可](LICENSE)
 
 ## 双击检查本地稿件
 

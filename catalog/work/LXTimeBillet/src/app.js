@@ -194,7 +194,7 @@
       ${ticks}<circle cx="80" cy="80" r="55" stroke="#dae7f4" stroke-width="5" fill="none"/>
       <circle id="arc" cx="80" cy="80" r="55" pathLength="100" transform="rotate(-90 80 80)" stroke="#2165b0" stroke-width="5" stroke-linecap="round" fill="none"/>
       <g fill="#325574" text-anchor="middle" font-weight="600" font-size="12"><text x="80" y="43">60</text><text x="121" y="84">15</text><text x="80" y="126">30</text><text x="39" y="84">45</text></g>
-      <path id="hand" d="M80 96V13" stroke="#ca4a24" stroke-width="2.5" stroke-linecap="round"/>
+      <path id="hand" d="M80 96V13" stroke="#9451e0" stroke-width="2.5" stroke-linecap="round"/>
       <circle cx="80" cy="80" r="6" fill="#153e6f"/><circle cx="80" cy="80" r="2.6" fill="white"/>
     </svg>`
   }

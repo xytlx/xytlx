@@ -1,8 +1,11 @@
 # LXTypeFloret
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Turn strict JSON into TypeScript declarations and copy a union of the values actually used in a field. Keep an assistant or code editor in sync with your configuration without maintaining a second list by hand.
 
-[简体中文](README.zh-CN.md) · 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · 0.1.1 · [MIT](LICENSE)
 
 ![Offline workspace with the selected agent modes](docs/preview.png)
 

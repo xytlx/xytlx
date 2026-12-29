@@ -13,3 +13,10 @@ const html=read('web/app.html')
   .replace('@@FAVICON@@',()=>Buffer.from(icon).toString('base64'))
   .replace('@@JS@@',()=>["'use strict'",read('adapter/core.cjs'),'const messages='+JSON.stringify(dict),read('web/app.js')].join('\n'))
 fs.writeFileSync(path.join(__dirname,'LXMoveRaintree.html'),html)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXMoveRaintree.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

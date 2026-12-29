@@ -1,4 +1,4 @@
-# LXProcAgave 0.1.0 · CLI and MCP
+# LXProcAgave 0.1.1 · CLI and MCP
 
 Compare two supplied snapshots and review surviving workers. Node.js 20 or newer is the only runtime. Extract the entire adapter archive together. In a source checkout, change to the `adapter` folder. No installation step, package manager, account or network access is needed.
 

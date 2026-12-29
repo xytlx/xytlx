@@ -1,4 +1,4 @@
-# LXSeriesKestrel Adapter 0.1.0
+# LXSeriesKestrel Adapter 0.1.1
 
 Turn a table into static SVG on standard input and output with Node.js 20+. Keep `main.cjs` and `core.cjs` together. No packages, account, network service or installer are required.
 

@@ -27,7 +27,7 @@
   };
   const icon=(id,size=18)=>'<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[id]+'"/></svg>';
   function quilt(){
-    const colors=['#52395e','#ec916c','#f9c596','#a85659','#744163','#392842','#d76b54'];
+    const colors=['#52395e','#84a8ef','#bbd0f9','#825dac','#60467e','#392842','#a574de'];
     let svg='<svg viewBox="0 0 160 128" fill="none">';
     for(let i=0;i<20;i++){
       const x=i%5*32, y=Math.floor(i/5)*32;

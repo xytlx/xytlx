@@ -1,4 +1,7 @@
-# LXPromptPentimento · 0.1.0
+# LXPromptPentimento · 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Keep a history of a prompt, compare two answers to each shared input and restore a preferred revision without losing later work. This is a local, single-reviewer notebook. [简体中文](README.zh-CN.md)
 

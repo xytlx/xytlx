@@ -1,4 +1,7 @@
-# LXDiagnosticCovelet 0.1.0 ｜ 长报错分层阅读
+# LXDiagnosticCovelet 0.1.1 ｜ 长报错分层阅读
+
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
 
 把 TypeScript 的长报错展开成原因树，选中某一条原因，只复制它的上层路径和需要的源码行。[English](README.md)
 

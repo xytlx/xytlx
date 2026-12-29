@@ -1,4 +1,4 @@
-# LXAssemblyRook Adapter 0.1.0
+# LXAssemblyRook Adapter 0.1.1
 
 Turn explicit text diffs and line comments into local review checklists. Requires Node.js 20 or later. Extract all four files together. No installation or runtime packages.
 

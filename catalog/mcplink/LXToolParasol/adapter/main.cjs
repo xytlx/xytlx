@@ -48,7 +48,7 @@ function handle(q) {
     if(typeof params.protocolVersion!=='string' || !params.protocolVersion || !object(params.capabilities) ||
       !object(params.clientInfo) || typeof params.clientInfo.name!=='string' || typeof params.clientInfo.version!=='string') return bad()
     stage=1
-    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXToolParasol',version:'0.1.0'}})
+    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXToolParasol',version:'0.1.1'}})
   }
   if(stage!==2) return error(id,-32002,t('Finish initialization first','请先完成初始化'))
   if(method==='tools/list') return ok({tools})
@@ -101,7 +101,7 @@ function main(){
     console.error(t('Invalid arguments. Try --help.','参数有误，请查看 --help。'))
     process.exitCode=2
   } else if(command==='--help') {
-    console.log('LXToolParasol 0.1.0\nnode main.cjs [--lang en|zh-CN] [--example|preview_policy|plan_changes]')
+    console.log('LXToolParasol 0.1.1\nnode main.cjs [--lang en|zh-CN] [--example|preview_policy|plan_changes]')
     console.log(t('No command starts MCP stdio. Pipe one JSON object into a command. No settings are read or applied.','无子命令时启动 MCP 标准输入输出服务。子命令从标准输入读取一个 JSON 对象。工具不会读取或应用设置。'))
     console.log('node main.cjs --example | node main.cjs plan_changes')
     for(const tool of tools) console.log(tool.name+'  '+tool.description)

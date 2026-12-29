@@ -17,8 +17,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Microsoft.Win32;
 
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyFileVersion("0.1.1.0")]
 [assembly: AssemblyTitle("LXParaReedlet")]
 [assembly: AssemblyProduct("LXParaReedlet")]
 [assembly: AssemblyCopyright("Copyright 2026 xytlx")]
@@ -143,7 +143,7 @@ namespace Reedlet
             input.TextChanged += delegate { notice = ""; RefreshEditor(); };
             input.IsKeyboardFocusedChanged += delegate {
                 Get<Border>("Paper").BorderBrush = input.IsKeyboardFocused ?
-                    (Brush)Root.Resources["Gold"] : new SolidColorBrush(Color.FromRgb(117,96,77));
+                    (Brush)Root.Resources["Gold"] : new SolidColorBrush(Color.FromRgb(86,100,130));
             };
             Get<CheckBox>("Skip").Unchecked += delegate { notice = ""; RefreshEditor(); };
             rows.SelectionChanged += delegate {
@@ -179,7 +179,7 @@ namespace Reedlet
             foreach (string key in new[] { "English", "Chinese" })
             {
                 bool selected = (key == "English") == (Language == "en");
-                Btn(key).Background = selected ? new SolidColorBrush(Color.FromRgb(72,60,50)) : Brushes.Transparent;
+                Btn(key).Background = selected ? new SolidColorBrush(Color.FromRgb(55,62,78)) : Brushes.Transparent;
                 Btn(key).Foreground = (Brush)Root.Resources[selected ? "Gold" : "Soft"];
                 Tip(key, Btn(key).Content + (selected ? L(" (selected)", "（当前）") : ""));
             }

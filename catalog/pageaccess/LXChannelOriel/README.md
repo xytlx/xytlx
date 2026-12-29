@@ -1,8 +1,11 @@
 # LXChannelOriel
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Filter a busy feed by the languages declared inside its posts. Unlabelled and multilingual entries stay visible for review by default. Reopen any folded post or bring the whole feed back in one click.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · Version 0.1.1 · [MIT](LICENSE)
 
 ![English offline reader with a sample feed](docs/preview.png)
 

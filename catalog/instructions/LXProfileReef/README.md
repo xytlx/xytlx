@@ -1,4 +1,7 @@
-# LXProfileReef 0.1.0
+# LXProfileReef 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Move selected model and interaction preferences between Codex setups without carrying over project trust, credentials, permissions, local paths, endpoints or MCP settings. Compare up to two TOML files offline and download a clean snippet.
 

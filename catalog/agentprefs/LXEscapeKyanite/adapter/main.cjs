@@ -69,7 +69,7 @@ function respond(req){
       typeof params.clientInfo.version!=='string') return error(-32602,t.params);
     state=1;
     return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXEscapeKyanite',version:'0.1.0'}});
+      serverInfo:{name:'LXEscapeKyanite',version:'0.1.1'}});
   }
   if(state!==2) return error(-32002,t.initialize);
   if(method==='tools/list') return ok({tools:[tool]});

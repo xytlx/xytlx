@@ -14,3 +14,10 @@ const files = {
 };
 const html=read('web/page.html').replace(/@@(\w+)@@/g,(_,key)=>files[key]);
 fs.writeFileSync(path.join(__dirname,'LXReviewSedge.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXReviewSedge.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

@@ -1,4 +1,4 @@
-# LXLabelFieldfare adapter 0.1.0
+# LXLabelFieldfare adapter 0.1.1
 
 Replay issue rules locally from a JSON batch and inspect the evidence for every move. This folder contains the full runtime and a synthetic example. The adapter makes no network calls, reads only standard input for work and stores no preferences. English is the default. Set the language for each run.
 

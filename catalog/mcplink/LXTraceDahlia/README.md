@@ -1,5 +1,8 @@
 # LXTraceDahlia
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Follow concurrent MCP progress notifications by tool call and see when a requested update never arrives. Replay a local trace, then run a real stdio analysis to compare a request with a progress token against one without it.
 
 [简体中文](README.zh-CN.md) · [Testing](docs/testing.md) · [Rights](RIGHTS.md)

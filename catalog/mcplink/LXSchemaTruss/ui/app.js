@@ -37,7 +37,7 @@
     return i;
   }
   document.querySelectorAll('[data-icon]').forEach(i=>icon(i.dataset.icon,i));
-  const colors=['#62d4f5','#7c9ff8','#57d6bc','#b79af5','#f09bac'];
+  const colors=['#62d4f5','#7c9ff8','#57d6bc','#b79af5','#c8a3f1'];
   function example() {
     const groups=[
       ['Archive',['find_notes','read_note','list_tags','export_bundle']],
@@ -409,7 +409,7 @@ let draft=[],current=0,dirty=false;
     try{
       const legend={};
       for(const k of ['missing','added','changed','same','unknown','model','body2','body3'])legend[k]=t(k);
-      const blob=new Blob([JSON.stringify({app:'LXSchemaTruss',version:'0.1.0',lang,sample,legend,report},null,2)+'\n'],{type:'application/json'});
+      const blob=new Blob([JSON.stringify({app:'LXSchemaTruss',version:'0.1.1',lang,sample,legend,report},null,2)+'\n'],{type:'application/json'});
       const link=node('a');link.download='LXSchemaTruss-report.json';link.href=URL.createObjectURL(blob);
       link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
       notify('done');

@@ -6,9 +6,9 @@ function landscape(scene) {
   let seed=749+scene*31;
   const random=()=> (seed=seed*16807%2147483647)/2147483647;
   const themes=[
-    ['#482760','#ee686b','#ffc77c','#fff2bd','#d85956','#91335b','#561e4d','#2a142e'],
-    ['#046086','#80c9c6','#ffeeaf','#fff7d9','#5796a5','#29637d','#103f58','#092936'],
-    ['#342166','#9658c9','#ffc4a8','#fff9dc','#a25b9e','#603782','#36245e','#1b153e']
+    ['#482760','#b078f0','#bed2f9','#d7f8fb','#9e68dc','#6d3ba7','#442467','#241633'],
+    ['#046086','#80c9c6','#caf6fa','#e5fbfd','#5796a5','#29637d','#103f58','#092936'],
+    ['#342166','#9658c9','#bed2f9','#eafbfd','#8666a9','#603782','#36245e','#1b153e']
   ];
   const [high,mid,low,sun,...mountains]=themes[scene];
   function fade(y,dy,a,b,d){

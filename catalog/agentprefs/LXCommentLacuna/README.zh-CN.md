@@ -1,5 +1,8 @@
 # LXCommentLacuna｜保留注释的助手配置编辑器
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 按路径修改一个设置，保留原注释、行尾和排版。另存一份标准 JSON，给不支持注释的工具使用。[English](README.md)
 
 ## 日常使用
@@ -55,4 +58,4 @@ node tests/browser.cjs "/absolute/path/LXCommentLacuna.html" chrome
 node tests/browser.cjs "/absolute/path/LXCommentLacuna.html" msedge
 ```
 
-0.1.0 为首版。可用 **SHA256SUMS.txt** 核对文件。回退时改用原始副本，移除客户端中的服务条目即可断开。详见[测试记录](docs/testing.md)、[权利说明](RIGHTS.md)和 [MIT 许可](LICENSE)。
+0.1.1 为首版。可用 **SHA256SUMS.txt** 核对文件。回退时改用原始副本，移除客户端中的服务条目即可断开。详见[测试记录](docs/testing.md)、[权利说明](RIGHTS.md)和 [MIT 许可](LICENSE)。

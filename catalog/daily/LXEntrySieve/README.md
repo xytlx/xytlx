@@ -1,5 +1,8 @@
 # LXEntrySieve
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Preview CSV statements before importing them into a ledger. Compare new entries with existing records, inspect potential duplicates and download a copy of just the entries you select. No account, server or bank connection is required.
 
 [Guide in Simplified Chinese](README.zh-CN.md) · [Testing and rebuilding](docs/testing.md) · [License](LICENSE)
@@ -36,4 +39,4 @@ The UTF-8 CSV copy uses stable English columns `date,amount,direction,descriptio
 
 **LXEntrySieve-Source.zip** contains the project and tests. **SHA256SUMS.txt** lists the HTML and ZIP digests. Keep a copy of the previous HTML before replacing it. Open that copy to roll back. No ledger migration is needed.
 
-Version 0.1.0 · [Release notes](CHANGELOG.md) · [Rights and privacy](RIGHTS.md)
+Version 0.1.1 · [Release notes](CHANGELOG.md) · [Rights and privacy](RIGHTS.md)

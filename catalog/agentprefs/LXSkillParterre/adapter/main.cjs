@@ -82,7 +82,7 @@ function handler(doc) {
         !object(params.capabilities)||!object(params.clientInfo)||
         typeof params.clientInfo.name!=='string'||typeof params.clientInfo.version!=='string') return invalid();
       state='starting';
-      return ok({protocolVersion,serverInfo:{name:'LXSkillParterre',version:'0.1.0'},capabilities:{tools:{listChanged:false}}});
+      return ok({protocolVersion,serverInfo:{name:'LXSkillParterre',version:'0.1.1'},capabilities:{tools:{listChanged:false}}});
     }
     if(state!=='ready') return error(-32002,t('Initialize first','请先初始化'),id);
     if(method==='tools/list') {

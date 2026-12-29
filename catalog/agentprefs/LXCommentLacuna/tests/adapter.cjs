@@ -14,7 +14,7 @@ test('live duplex handshake and split UTF-8 without waiting for EOF', {timeout:8
   const lines=require('node:readline').createInterface({input:p.stdout})[Symbol.asyncIterator]();
   const next=async()=>JSON.parse((await lines.next()).value);
   p.stdin.write(JSON.stringify(init())+'\n');
-  assert.equal((await next()).result.serverInfo.version,'0.1.0');
+  assert.equal((await next()).result.serverInfo.version,'0.1.1');
   p.stdin.write(JSON.stringify(ready)+'\n');
   const b=Buffer.from(JSON.stringify(call(8,'jsonc_convert',{text:'// sample\n"中文"'}))+'\n');
   const split=b.indexOf('中')+1;

@@ -19,3 +19,10 @@ ${license}-->
 </head><body><main class="lx"></main><script>${program}</script></body></html>
 `;
 fs.writeFileSync(path.join(__dirname,'LXZoomFennel.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXZoomFennel.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

@@ -35,9 +35,9 @@
     const svg=document.createElementNS(ns,'svg');
     svg.setAttribute('viewBox','0 0 128 128');svg.setAttribute('aria-hidden','true');
     for(const [tag,attrs] of [
-      ['rect',{width:128,height:128,rx:29,fill:'#f5b968'}],
+      ['rect',{width:128,height:128,rx:29,fill:'#abc4f7'}],
       ['path',{d:'M78 78l28 28',stroke:'#1e2626','stroke-width':15,'stroke-linecap':'round'}],
-      ['circle',{cx:55,cy:54,r:36,stroke:'#1e2626','stroke-width':11,fill:'#fff2d9'}],
+      ['circle',{cx:55,cy:54,r:36,stroke:'#1e2626','stroke-width':11,fill:'#eff4fd'}],
       ['path',{d:'M36 70c1-22 12-29 38-34-1 21-10 34-29 36l17-22z',fill:'#215047'}]
     ]){
       const n=document.createElementNS(ns,tag);

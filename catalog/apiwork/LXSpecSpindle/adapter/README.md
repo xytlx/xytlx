@@ -1,4 +1,4 @@
-# LXSpecSpindle CLI 0.1.0
+# LXSpecSpindle CLI 0.1.1
 
 Extract the entire archive to a new folder. With Node.js 20+ installed, open a terminal in that folder. No package installation or network access is needed.
 

@@ -1,4 +1,4 @@
-# LXTypeFloret 0.1.0 · Local MCP adapter
+# LXTypeFloret 0.1.1 · Local MCP adapter
 
 Generate exact TypeScript aliases from strict JSON text using Node.js 20+ and no installed packages.
 

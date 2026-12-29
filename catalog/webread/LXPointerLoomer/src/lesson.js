@@ -27,14 +27,14 @@ function lesson(seq,label){
     const a=points[i%seq.length],b=points[i%seq.length+1];
     const [cx,cy]=between(a,b,((i*41)%77)/77);
     const wobble=Math.sin(i*7.38)*(8+i%27);
-    dust+='<circle cx="'+(cx+(a[0]===b[0]?wobble:0))+'" cy="'+(cy+(a[1]===b[1]?wobble:0))+'" r="'+(i%3*.58+.44)+'" fill="'+(cy<115?'#87eaff':'#ff89eb')+'" opacity=".66"/>';
+    dust+='<circle cx="'+(cx+(a[0]===b[0]?wobble:0))+'" cy="'+(cy+(a[1]===b[1]?wobble:0))+'" r="'+(i%3*.58+.44)+'" fill="'+(cy<115?'#87eaff':'#caa3f6')+'" opacity=".66"/>';
   }
-  return '<svg viewBox="0 0 650 244"><defs><linearGradient id="neon" gradientUnits="userSpaceOnUse" x1="'+first[0]+'" y1="'+first[1]+'" x2="'+(first[0]===last[0]&&first[1]===last[1]?points[1][0]:last[0])+'" y2="'+(first[0]===last[0]&&first[1]===last[1]?points[1][1]:last[1])+'"><stop stop-color="#5de6ff"/><stop offset=".58" stop-color="#a285ff"/><stop offset="1" stop-color="#ff75ca"/></linearGradient><filter id="glow" x="-75%" y="-75%" width="250%" height="250%"><feGaussianBlur stdDeviation="9"/></filter></defs>'+
+  return '<svg viewBox="0 0 650 244"><defs><linearGradient id="neon" gradientUnits="userSpaceOnUse" x1="'+first[0]+'" y1="'+first[1]+'" x2="'+(first[0]===last[0]&&first[1]===last[1]?points[1][0]:last[0])+'" y2="'+(first[0]===last[0]&&first[1]===last[1]?points[1][1]:last[1])+'"><stop stop-color="#5de6ff"/><stop offset=".58" stop-color="#a285ff"/><stop offset="1" stop-color="#c092f5"/></linearGradient><filter id="glow" x="-75%" y="-75%" width="250%" height="250%"><feGaussianBlur stdDeviation="9"/></filter></defs>'+
     dust+'<g fill="none" stroke="url(#neon)" stroke-linecap="round">'+
     [0,-7,7,-13,13].map((n,i)=>'<path class="stroke" transform="translate('+n+' '+(-n)+')" d="'+path+'" stroke-width="'+(i?1.4:6)+'" opacity="'+(i?.53:1)+'"/>').join('')+
     '<path class="stroke" d="'+path+'" stroke-width="18" opacity=".65" style="filter:blur(12px)"/><path class="stroke" d="'+path+'" stroke="white" stroke-width="1.5"/></g>'+ticks+
     '<g transform="translate('+first+')"><circle r="18" fill="#3fbed835" stroke="#73e4ff88"/><circle r="9" fill="#241837" stroke="#79ecff" stroke-width="4"/><text y="'+startY+'" text-anchor="middle" fill="#a1eaff" font-size="16">'+label+'</text></g>'+
-    '<g transform="translate('+last+')"><circle r="27" stroke="#ff86cf77" fill="#ff85c222"/><circle r="18" stroke="#ffa2d3" fill="#ff85c242"/><path d="M0 0L14 45L21 29L34 43L42 35L28 21L45 16Z" fill="#f6edff" stroke="#261339" stroke-width="3" stroke-linejoin="round"/></g></svg>';
+    '<g transform="translate('+last+')"><circle r="27" stroke="#c79df677" fill="#c59bf622"/><circle r="18" stroke="#d2b0f8" fill="#c59bf642"/><path d="M0 0L14 45L21 29L34 43L42 35L28 21L45 16Z" fill="#f6edff" stroke="#261339" stroke-width="3" stroke-linejoin="round"/></g></svg>';
 }
 const notes=[
   ['The last light on the ridge','By the time we reached the pass, the sun had slipped below the western ridge. A thin band of rose still separated the mountains from the first stars.','山脊上的最后一束光','走到山口时，太阳已经隐入西边的群山。淡淡的玫瑰色还留在地平线上，把山脊和刚刚出现的星星分开。'],
@@ -50,8 +50,8 @@ function ridge(i){
   let stars='';
   for(let j=0;j<56;j++) stars+='<circle cx="'+(j*67%190)+'" cy="'+(j*j*23%69)+'" r="'+(.3+j%4*.18)+'" fill="#fff"/>';
   return '<svg aria-hidden="true" viewBox="0 0 190 116" preserveAspectRatio="xMidYMid slice" style="filter:hue-rotate('+i*14+'deg)">'+
-    '<defs><linearGradient id="sky'+i+'" x2="0" y2="1"><stop stop-color="#191842"/><stop offset=".48" stop-color="#7357bb"/><stop offset=".8" stop-color="#f68faf"/></linearGradient></defs>'+
+    '<defs><linearGradient id="sky'+i+'" x2="0" y2="1"><stop stop-color="#191842"/><stop offset=".48" stop-color="#7357bb"/><stop offset=".8" stop-color="#c69bf6"/></linearGradient></defs>'+
     '<rect width="190" height="116" fill="url(#sky'+i+')"/>'+stars+
-    '<circle cx="'+(125-i*10)+'" cy="36" r="11" fill="#ffe3db"/><path d="M0 60L24 39L49 67L68 56L97 74L125 63L138 69L172 50L190 60V116H0Z" fill="#534178"/>'+
+    '<circle cx="'+(125-i*10)+'" cy="36" r="11" fill="#f0e4fd"/><path d="M0 60L24 39L49 67L68 56L97 74L125 63L138 69L172 50L190 60V116H0Z" fill="#534178"/>'+
     '<path d="M0 75L31 50L42 59L52 53L95 94L133 76L143 78L190 51V116H0Z" fill="#302859"/><path d="M0 72L30 83L46 80L91 103L146 86L190 71V116H0Z" fill="#14152e"/></svg>';
 }

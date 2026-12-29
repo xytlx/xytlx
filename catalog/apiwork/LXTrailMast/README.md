@@ -1,4 +1,7 @@
-# LXTrailMast 0.1.0
+# LXTrailMast 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Split an offline Hoppscotch JSON collection into stable files for review. Change one endpoint and only its request and one checksum change. Rebuild unchanged exports byte for byte, including UTF-8 BOMs, whitespace, numeric spellings and unknown fields.
 

@@ -15,7 +15,7 @@ async function refresh() {
       } else if (old?.scheduledTime !== next) {
         await chrome.alarms.create('due',{when:next});
       }
-      await chrome.action.setBadgeBackgroundColor({color:'#933D19'});
+      await chrome.action.setBadgeBackgroundColor({color:'#1F51B6'});
       await chrome.action.setBadgeText({text:count ? String(count) : ''});
       await chrome.action.setTitle({title:'LXRemindAlder · '+(zh ? '已到期 '+count : count+' due')});
     });

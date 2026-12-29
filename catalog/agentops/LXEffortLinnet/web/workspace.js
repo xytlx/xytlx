@@ -99,7 +99,7 @@ function track(candidates,winner){
   <svg aria-hidden="true" viewBox="0 0 400 196">
     <g fill="none" stroke="#609d93" opacity=".32"><path d="M36 16V180M116 16V180M196 16V180M276 16V180M356 16V180" stroke-dasharray="2 6"/></g>
     ${routes.join('')}
-    <circle cx="36" cy="98" r="21" fill="#0c4849" stroke="#608e85"/><circle cx="36" cy="98" r="13" fill="${winner?'#a5f5bd':'#ffd197'}"/>
+    <circle cx="36" cy="98" r="21" fill="#0c4849" stroke="#608e85"/><circle cx="36" cy="98" r="13" fill="${winner?'#a5f5bd':'#c9d9fa'}"/>
     <path d="M30 98h11m-5-5 5 5-5 5" fill="none" stroke="#0b3b3a" stroke-width="2"/>
     ${candidates.map((c,i)=>`<g transform="translate(350 ${pos(i)})"><circle r="6" fill="${c.model===winner?'#affac8':'#103f42'}" stroke="${c.eligible?'#91e8c4':'#a6bfbb'}" stroke-width="2"/></g>`).join('')}
   </svg>

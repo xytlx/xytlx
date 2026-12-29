@@ -8,3 +8,10 @@ const code=read('adapter/core.cjs')+'\nconst labels='+read('web/messages.json')+
 const html=read('web/page.html').replace('ICON_URL',()=> 'data:image/svg+xml,'+encodeURIComponent(icon))
   .replace('INLINE_ICON',()=>icon).replace('INLINE_CSS',()=>read('web/style.css')).replace('INLINE_JS',()=>code)
 fs.writeFileSync(file('LXToolParasol.html'),html)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXToolParasol.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

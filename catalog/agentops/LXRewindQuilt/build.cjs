@@ -10,3 +10,10 @@ const source=read('web/page.html').replace('/*style*/',()=>read('web/style.css')
     ...files.map(read)
   ].join('\n'));
 fs.writeFileSync(path.join(__dirname,'LXRewindQuilt.html'),source+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXRewindQuilt.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

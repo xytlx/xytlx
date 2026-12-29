@@ -1,4 +1,4 @@
-# LXIssueTamarack 0.1.0 • CLI and MCP
+# LXIssueTamarack 0.1.1 • CLI and MCP
 
 Use Node.js 20 or later. Extract the entire adapter ZIP. Keep main.cjs and core.cjs together. No package installation, API key or account is required.
 

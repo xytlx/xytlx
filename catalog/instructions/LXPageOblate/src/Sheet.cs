@@ -8,9 +8,9 @@ using System.Windows.Automation;
 
 namespace PagePack {
     public sealed partial class Desk {
-        static readonly Brush Orange=Color("#FFA265"), Main=Color("#F5F4FF"), Muted=Color("#BFC1DD"),
+        static readonly Brush Orange=Color("#9AB8F6"), Main=Color("#F5F4FF"), Muted=Color("#BFC1DD"),
             Surface=Color("#242541"), Line=Color("#474968"), Purple=Color("#494375"),
-            Chosen=Color("#3C2C38"), Outline=Color("#B1A1FF"), Ink=Color("#291B22"), Warn=Color("#FFAB9F");
+            Chosen=Color("#2B323A"), Outline=Color("#B1A1FF"), Ink=Color("#1A2027"), Warn=Color("#D3B4F8");
         sealed class Cell {
             public Grid Root;
             public Button Tile,Zoom;

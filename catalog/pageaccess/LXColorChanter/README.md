@@ -1,5 +1,8 @@
 # LXColorChanter
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 [简体中文](README.zh-CN.md)
 
 Read plain code in posts with syntax colors and line numbers while keeping the original page intact. Use a temporary reader on a web page, or paste multiple snippets into the offline studio and save a static HTML copy.
@@ -44,4 +47,4 @@ Input limits are 120,000 UTF-16 code units, 4,000 lines, 40 blocks and 480,000 b
 
 ## Build and verify
 
-Version 0.1.0 uses local HTML, CSS and JavaScript with no runtime dependencies. With Node.js 20+ run `node build.cjs` in the source root to rebuild the single HTML file. The extension is ready as supplied. Run `node --test tests/core.cjs` for dependency-free tests. [Browser checks and test coverage](docs/testing.md) include the extracted extension. [Rights](RIGHTS.md) · [MIT](LICENSE) © 2026 xytlx.
+Version 0.1.1 uses local HTML, CSS and JavaScript with no runtime dependencies. With Node.js 20+ run `node build.cjs` in the source root to rebuild the single HTML file. The extension is ready as supplied. Run `node --test tests/core.cjs` for dependency-free tests. [Browser checks and test coverage](docs/testing.md) include the extracted extension. [Rights](RIGHTS.md) · [MIT](LICENSE) © 2026 xytlx.

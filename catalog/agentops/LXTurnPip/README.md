@@ -1,8 +1,11 @@
 # LXTurnPip
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format.
+
+
 Hear a short local cue when an agent finishes a turn. Set quiet hours, suppress repeats and test a sample without connecting a client. The settings window can stay closed during use.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · Windows 11 x64 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · Version 0.1.1 · Windows 11 x64 · [MIT](LICENSE)
 
 ![English sound settings and silent simulator](docs/preview.png)
 

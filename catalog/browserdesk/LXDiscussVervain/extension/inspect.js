@@ -77,7 +77,7 @@ async function inspectReplies(request) {
     const target=records[rows.indexOf(matches[0])].target;
     if(!target.isConnected || !visible(target)) return {error:'stale'};
     target.scrollIntoView({block:'center',behavior:'instant'});
-    target.animate([{outline:'3px solid #ef9b21',outlineOffset:'5px'},{outline:'3px solid #ef9b21',outlineOffset:'5px'}],3000);
+    target.animate([{outline:'3px solid #8aaef4',outlineOffset:'5px'},{outline:'3px solid #8aaef4',outlineOffset:'5px'}],3000);
     return {ok:true};
   }
   return {key,rows,at:Date.now()};

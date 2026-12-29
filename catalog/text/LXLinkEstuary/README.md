@@ -1,5 +1,8 @@
 # LXLinkEstuary
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md)
 
 LXLinkEstuary checks double-bracket links before you move Markdown notes to a different editor. Select a folder, inspect missing and ambiguous targets, then save a separate copy with relative Markdown links for the unique matches.

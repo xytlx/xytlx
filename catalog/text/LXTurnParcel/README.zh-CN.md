@@ -1,5 +1,8 @@
 # LXTurnParcel · AI 对话交接文稿
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 从讨论中挑出有用的对话，手工删去敏感内容，补上结论和待办事项。预览确认后，可复制富文本或导出 Markdown。
@@ -35,4 +38,4 @@
 
 ## 源码与测试
 
-版本 0.1.0。在源码目录运行 `node build.cjs` 即可重新生成独立 HTML，无需安装构建依赖。另见[测试说明](docs/testing.md)、[版本说明](docs/release.md)、[权利与隐私](RIGHTS.md)与 [MIT 许可证](LICENSE)。
+版本 0.1.1。在源码目录运行 `node build.cjs` 即可重新生成独立 HTML，无需安装构建依赖。另见[测试说明](docs/testing.md)、[版本说明](docs/release.md)、[权利与隐私](RIGHTS.md)与 [MIT 许可证](LICENSE)。

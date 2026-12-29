@@ -1,5 +1,8 @@
 # LXSnapshotReel
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Find an older draft by following one exact file path through a series of backup lists. LXSnapshotReel is a free, offline HTML viewer. It reads exported inventories and produces review reports. It has no repository connection, password prompt or restore function.
 
 [Read in Simplified Chinese](README.zh-CN.md) · [Testing and rebuild](docs/testing.md) · [License](LICENSE)

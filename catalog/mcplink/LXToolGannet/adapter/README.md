@@ -1,4 +1,4 @@
-# LXToolGannet adapter 0.1.0
+# LXToolGannet adapter 0.1.1
 
 Unzip all files together. Use Node.js 20+ in this folder. No install step, dependencies or account.
 

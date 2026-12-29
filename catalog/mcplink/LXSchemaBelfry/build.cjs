@@ -7,3 +7,10 @@ const page=read('web/index.html').replace('ICON_URL','data:image/svg+xml;base64,
   .replace('/*css*/',()=>read('web/style.css'))
   .replace('/*js*/',()=>[read('adapter/core.cjs'),'const labels='+read('web/messages.json')+';',read('web/app.js')].join('\n'));
 fs.writeFileSync(__dirname+'/LXSchemaBelfry.html',page+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXSchemaBelfry.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

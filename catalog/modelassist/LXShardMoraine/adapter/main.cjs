@@ -55,7 +55,7 @@ function respond(m) {
     if (phase!==0 || typeof p.protocolVersion!=='string' || !p.protocolVersion ||
         ('capabilities' in p && !obj(p.capabilities)) || ('clientInfo' in p && !obj(p.clientInfo))) return invalid()
     phase=1
-    return ok({protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXShardMoraine',version:'0.1.0'}})
+    return ok({protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXShardMoraine',version:'0.1.1'}})
   }
   if (phase!==2) return failure(id,-32002,say('Complete initialization first','请先完成初始化'))
   if (method==='tools/list') return ok({tools:[tool]})

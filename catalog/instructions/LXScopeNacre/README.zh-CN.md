@@ -1,5 +1,8 @@
 # LXScopeNacre · Agent 项目规则生效预览
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 逐层查看工作目录会纳入哪些 AGENTS.md 文件、哪些被同层文件遮蔽、字节上限在哪里截断原文。可并排比较两个起点并导出来源。
 
 [English](README.md) · [测试记录](docs/testing.md) · [MIT 许可](LICENSE)
@@ -42,4 +45,4 @@
 
 建议使用支持 JavaScript、目录选择和 UTF-8 的新版桌面 Chrome 或 Edge。没有文件夹选择器时可用路径编辑器。路径区分大小写，使用常规相对路径，最多 100 段、4,096 个字符。最多 10,000 个目录，匹配项目文件总计不超过 8 MiB。非 UTF-8 文件会被拒绝，大型目录树可能较慢。Windows 已测，macOS 未实测。
 
-源码解压后在根目录使用 Node.js 20 或更新版本运行 `node build.cjs`，仅用内建模块重建与成品字节一致的 HTML。运行 `node --test tests/core.cjs` 可独立复测。浏览器测试另需 Playwright 和已安装的浏览器，详见[测试记录](docs/testing.md)。0.1.0 为初版本，保留单个 HTML 即可再次打开。
+源码解压后在根目录使用 Node.js 20 或更新版本运行 `node build.cjs`，仅用内建模块重建与成品字节一致的 HTML。运行 `node --test tests/core.cjs` 可独立复测。浏览器测试另需 Playwright 和已安装的浏览器，详见[测试记录](docs/testing.md)。0.1.1 为初版本，保留单个 HTML 即可再次打开。

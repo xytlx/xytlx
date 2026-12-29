@@ -1,4 +1,4 @@
-# LXTraceDahlia 0.1.0
+# LXTraceDahlia 0.1.1
 
 Analyze local MCP traces and test stdio progress. Keep the extracted folder together. [简体中文](#简体中文)
 

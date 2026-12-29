@@ -11,3 +11,10 @@ const html=read('web/index.html').replace(/@@(\w+)@@/g,(_,key)=>{
   return assets[key];
 });
 fs.writeFileSync(path.join(__dirname,'LXArchiveCorbel.html'),html+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXArchiveCorbel.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

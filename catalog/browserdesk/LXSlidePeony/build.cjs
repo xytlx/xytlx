@@ -6,3 +6,10 @@ const html=read('desk.html')
   .replace(/<script defer src="(\w+\.js)"><\/script>/g,'')
   .replace('</body>',()=>['core.js','messages.js','art.js','app.js'].map(n=>'<script>\n'+read(n)+'\n</script>').join('\n')+'\n</body>');
 fs.writeFileSync(path.join(__dirname,'LXSlidePeony.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXSlidePeony.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

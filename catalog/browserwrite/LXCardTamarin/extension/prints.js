@@ -23,14 +23,14 @@ function printStudy(scene) {
     const fill=g.createLinearGradient(0,y,0,end);fill.addColorStop(0,top);fill.addColorStop(1,bottom);return fill;
   }
   const [sky,haze,sea,deep,sun]=[
-    ['#5c949f','#ffd4a0','#589392','#15485b','#fff1bd'],
-    ['#b46254','#ffc781','#be6252','#392d43','#ffecb7'],
-    ['#6699a7','#f8e5c1','#70a6a1','#1a4049','#fff7de'],
-    ['#112638','#597f96','#30536b','#102538','#ffe5a3']
+    ['#5c949f','#ccdcfa','#589392','#15485b','#d2f8fb'],
+    ['#8e67bc','#bed2f9','#9468c6','#392d43','#c7f6fa'],
+    ['#6699a7','#dee8fb','#70a6a1','#1a4049','#e6fbfd'],
+    ['#112638','#597f96','#30536b','#102538','#b4f2f8']
   ][scene];
   const Y=475,sx=[894,416,704,810][scene],sy=[234,319,181,171][scene];
   rect(0,0,W,Y,grad(sky,haze,0,Y));disk(sx,sy,scene===1?123:86,sun);
-  if(scene===3) for(let i=0;i<160;i++)disk(rand()*W,rand()*350,rand()*1.8,'#f9eee9b0');
+  if(scene===3) for(let i=0;i<160;i++)disk(rand()*W,rand()*350,rand()*1.8,'#ebf1f8b0');
   for(let i=0;i<19;i++){
     const x=rand()*1550-160,y=40+rand()*405,w=80+rand()*320;
     for(let j=0;j<48;j++) {
@@ -75,30 +75,30 @@ function printStudy(scene) {
     }
     for(let i=0;i<1700;i++){
       const x=rand()*832,y=edge(x)+rand()**2*190;
-      rect(x,y,rand()*22,rand()*7,['#182e38','#726456','#c18758','#455455'][i%4]);
+      rect(x,y,rand()*22,rand()*7,['#182e38','#5b6878','#7793cd','#455455'][i%4]);
     }
-    for(let x=0;x<670;x+=2) rect(x,edge(x)-rand()*6,3,10+rand()*24,scene===3?'#1c373f':'#9b6738');
-    const white=scene===3?'#b7c9c9':'#fff1cc',red=scene===3?'#a74a37':'#c34324';
+    for(let x=0;x<670;x+=2) rect(x,edge(x)-rand()*6,3,10+rand()*24,scene===3?'#1c373f':'#4a70be');
+    const white=scene===3?'#b7c9c9':'#d7f8fb',red=scene===3?'#8249c3':'#8e49dd';
     rect(205,337,169,44,white);poly(red,184,340,217,307,363,307,389,340);
-    poly('#764534',205,337,243,311,257,337,257,381,205,381);
+    poly('#654090',205,337,243,311,257,337,257,381,205,381);
     for(let i=0;i<3;i++)rect(274+32*i,350,13,20,'#203845');
     poly(white,356,194,414,194,437,386,337,386);
-    poly('#bf9775',356,194,377,194,372,386,337,386);
+    poly('#8a9fc9',356,194,377,194,372,386,337,386);
     poly(red,350,255,422,255,427,298,346,298);
-    poly('#923b2c',350,255,375,255,374,298,346,298);
+    poly('#7136b4',350,255,375,255,374,298,346,298);
     rect(393,215,9,19,'#203944');rect(392,318,10,20,'#193541');rect(387,353,20,33,'#193541');
     rect(343,182,84,13,'#213842');rect(359,137,52,45,'#263943');
-    rect(365,142,40,34,'#ffc065');rect(375,142,4,34,'#353536');rect(395,142,4,34,'#353536');
+    rect(365,142,40,34,'#b6ccf8');rect(375,142,4,34,'#353536');rect(395,142,4,34,'#353536');
     poly(red,349,137,385,110,422,137);rect(383,96,4,20,'#223a43');
     for(let x=343;x<=427;x+=12)rect(x,163,3,22,'#223a43');
     rect(343,162,85,3,'#223a43');
-    if(scene===3)poly('#ffeab651',391,161,1280,108,1280,288);
+    if(scene===3)poly('#c1f5f951',391,161,1280,108,1280,288);
     for(let i=0;i<74;i++){const x=rand()*175;fir(x,edge(x)+10,35+rand()*120,'#273c3e')}
   }
   if(scene===1) {
     poly('#342c38',742,609,950,609,915,635,778,635);
-    poly('#ffe4b6',848,340,848,595,721,595);poly('#ffd499',860,385,860,595,948,595);
-    line('#43303a',5,854,325,854,610);
+    poly('#dde8fc',848,340,848,595,721,595);poly('#ccdcfa',860,385,860,595,948,595);
+    line('#2e3641',5,854,325,854,610);
   }
   if(high) for(let i=0;i<520;i++) {
     const x=rand()*W;fir(x,502+Math.sin(x*.009)*13,20+rand()*(48+Math.abs(640-x)*.26),'#1d4149');
@@ -111,8 +111,8 @@ function printStudy(scene) {
   if(high) for(let i=0;i<25;i++) {let x=rand()*350;fir(x,H,100+rand()*463,'#132e34')}
   for(let i=0;i<1850;i++){
     const x=rand()*W,y=625+177*x/W+rand()*230,h=rand()*87;
-    line(i%3?'#3f5240':'#a77b43',2,x,y,x+16,y-h);
-    if(i%4===0)disk(x+16,y-h,rand()*6+2,scene===3?'#718b9e':(i%3?'#ed692c':'#ffc477'));
+    line(i%3?'#3f5240':'#6483c1',2,x,y,x+16,y-h);
+    if(i%4===0)disk(x+16,y-h,rand()*6+2,scene===3?'#718b9e':(i%3?'#5e8ff0':'#bbd0f9'));
   }
   const pixels=g.getImageData(0,0,W,H);
   for(let i=0;i<pixels.data.length;i+=4) {

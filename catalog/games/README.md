@@ -1,6 +1,6 @@
 # Game library & mods
 
-[All categories](https://github.com/xytlx/xytlx) · [Alphabetical index](https://github.com/xytlx/xytlx/tree/main/catalog)
+[All categories](https://github.com/xytlx/xytlx) · [A–Z directory](https://github.com/xytlx/xytlx/tree/main/catalog) · [Complete offline library](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LX-Tools-215.zip) · [Checksums](https://github.com/xytlx/xytlx/releases/download/v1.5.0/SHA256SUMS.txt)
 
 Compare game lists and plan mod tests with existing tools.
 
@@ -8,9 +8,9 @@ Open the project name for instructions. Choose a download to get just that tool.
 
 | Guide and source | What it does | Download | Version |
 | --- | --- | --- | --- |
-| [LXGameTwins](https://github.com/xytlx/LXGameTwins) | Compare exported game libraries and review possible duplicate purchases. | [HTML](https://github.com/xytlx/LXGameTwins/releases/download/v0.2.0/LXGameTwins.html) | [v0.2.0](https://github.com/xytlx/LXGameTwins/releases/tag/v0.2.0) |
-| [LXModSplit](https://github.com/xytlx/LXModSplit) | Plan manual mod tests in groups without moving game files or launching games. | [HTML](https://github.com/xytlx/LXModSplit/releases/download/v0.2.0/LXModSplit.html) | [v0.2.0](https://github.com/xytlx/LXModSplit/releases/tag/v0.2.0) |
-| [LXPackParallax](https://github.com/xytlx/LXPackParallax) | Compare two local modpack manifests and check manually added files. | [HTML](https://github.com/xytlx/LXPackParallax/releases/download/v0.2.0/LXPackParallax.html) | [v0.2.0](https://github.com/xytlx/LXPackParallax/releases/tag/v0.2.0) |
+| [LXGameTwins](https://github.com/xytlx/LXGameTwins) | Compare exported game libraries and review possible duplicate purchases. | [HTML](https://github.com/xytlx/LXGameTwins/releases/download/v0.2.1/LXGameTwins.html) | [v0.2.1](https://github.com/xytlx/LXGameTwins/releases/tag/v0.2.1) |
+| [LXModSplit](https://github.com/xytlx/LXModSplit) | Plan manual mod tests in groups without moving game files or launching games. | [HTML](https://github.com/xytlx/LXModSplit/releases/download/v0.2.1/LXModSplit.html) | [v0.2.1](https://github.com/xytlx/LXModSplit/releases/tag/v0.2.1) |
+| [LXPackParallax](https://github.com/xytlx/LXPackParallax) | Compare two local modpack manifests and check manually added files. | [HTML](https://github.com/xytlx/LXPackParallax/releases/download/v0.2.1/LXPackParallax.html) | [v0.2.1](https://github.com/xytlx/LXPackParallax/releases/tag/v0.2.1) |
 
 ## Before you start
 

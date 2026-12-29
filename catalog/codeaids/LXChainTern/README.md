@@ -1,4 +1,7 @@
-# LXChainTern 0.1.0
+# LXChainTern 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Map stacked pull requests, check what can merge next and see which base branches would change after a merge. Compare closing the same PR and undo each step, entirely offline.
 

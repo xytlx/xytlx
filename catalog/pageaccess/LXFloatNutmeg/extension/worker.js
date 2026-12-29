@@ -17,7 +17,7 @@ chrome.action.onClicked.addListener(async ({id:tabId}) => {
   } catch {
     try {
       await chrome.action.setTitle({tabId, title:"LXFloatNutmeg · " + t.restricted});
-      await chrome.action.setBadgeBackgroundColor({tabId,color:"#8a3d15"});
+      await chrome.action.setBadgeBackgroundColor({tabId,color:"#1b4db2"});
       await chrome.action.setBadgeText({tabId,text:"!"});
     } catch { /* The tab may have closed before injection. */ }
   }

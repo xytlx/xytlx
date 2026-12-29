@@ -52,7 +52,7 @@ namespace Ferry
         {
             var row=new DockPanel();
             row.Children.Add(new TextBlock { Text=warn?"!":sources.Count==0?"○":"✓", Width=25, FontSize=16, FontWeight=FontWeights.Bold,
-                Foreground=Color(warn?"#953D21":sources.Count==0?"#526879":"#206B56") });
+                Foreground=Color(warn?"#752DC9":sources.Count==0?"#526879":"#206B56") });
             var value=new TextBlock { Text=count, FontWeight=FontWeights.SemiBold, VerticalAlignment=VerticalAlignment.Center };
             DockPanel.SetDock(value,Dock.Right); row.Children.Add(value);
             row.Children.Add(new TextBlock { Text=text, VerticalAlignment=VerticalAlignment.Center });
@@ -95,9 +95,9 @@ namespace Ferry
                 var items=new StackPanel();
                 items.Children.Add(new TextBlock { Text=where,FontSize=13,FontWeight=FontWeights.SemiBold,TextWrapping=TextWrapping.Wrap });
                 items.Children.Add(new TextBlock { Text=message,TextWrapping=TextWrapping.Wrap, Margin=new Thickness(0,4,0,0),
-                    Foreground=Color(issue.Warning?"#7E591D":"#9B3829") });
+                    Foreground=Color(issue.Warning?"#2B5BBC":"#7533C0") });
                 if (issue.Detail!="") items.Children.Add(new TextBlock {Text=issue.Detail,FontWeight=FontWeights.Normal,TextWrapping=TextWrapping.Wrap});
-                var btn=new Button { Content=items,Margin=new Thickness(0,5,0,2),Padding=new Thickness(8),Background=Color("#FFFBF1") };
+                var btn=new Button { Content=items,Margin=new Thickness(0,5,0,2),Padding=new Thickness(8),Background=Color("#FAFCFD") };
                 AutomationProperties.SetName(btn,where+" "+message+" "+issue.Detail);
                 btn.Click+=delegate { Jump(Book.Chapters.IndexOf(issue.Chapter),issue.Line); };
                 panel.Children.Add(btn);
@@ -133,7 +133,7 @@ namespace Ferry
                 FontSize=heading ? (b.Tag=="h1"?(compact?23:31):21) : b.Tag=="pre"?14:compact?15:17,
                 FontFamily=new FontFamily(b.Tag=="pre"?"Consolas, Microsoft YaHei UI":"Georgia, Microsoft YaHei UI"),
                 Margin=new Thickness(0,0,0,heading?12:9),
-                Foreground=Color(b.Tag=="blockquote"?"#645535":"#19344A") };
+                Foreground=Color(b.Tag=="blockquote"?"#345e61":"#19344A") };
             if(heading) line.FontWeight=FontWeights.SemiBold;
             line.LineHeight=line.FontSize*(heading?1.22:1.48);
             if (text!=null) line.Text=text;
@@ -147,7 +147,7 @@ namespace Ferry
                     if (part.Kind=="code") run.FontFamily=new FontFamily("Consolas");
                     if (part.Kind=="em" || b.Tag=="blockquote") run.FontStyle=FontStyles.Italic;
                     if (part.Kind=="strong") run.FontWeight=FontWeights.Bold;
-                    if (part.Target!=null && part.Url==null) { run.Foreground=Color("#A53927"); run.Text="! "+part.Text; }
+                    if (part.Target!=null && part.Url==null) { run.Foreground=Color("#7B32CF"); run.Text="! "+part.Text; }
                     if (part.Kind=="a" && part.Url!=null)
                     {
                         var link=new Hyperlink(run) { Foreground=Color("#176075") };

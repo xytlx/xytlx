@@ -122,7 +122,7 @@ function timeline(status){
   out+='</div></div><div class="gridlines">'+ticks.map(x=>'<i style="left:'+pct(x)+'"></i>').join('')+
     '<div class="cursor" style="left:'+pct(sim.time)+'"><span>'+clock(sim.time)+'</span></div></div>';
   for(let lane=1;lane<=status.limit;lane++){
-    const color=['#bbaaff','#87eedd','#ffbc93','#efd1ff'][(lane-1)%4];
+    const color=['#bbaaff','#87eedd','#b5ccf8','#efd1ff'][(lane-1)%4];
     out+='<div class="lane"><div class="owner"><i style="--agent:'+color+'">'+icon('robot',21)+'</i>'+worker(lane)+'</div><div class="rail">';
     for(const entry of plan.log.filter(j=>j.lane===lane)){
       const {id,start,end,attempt}=entry;

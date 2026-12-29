@@ -7,3 +7,10 @@ const html = get('reader.html')
   .replace('<link rel="stylesheet" href="style.css">',()=>'<style>\n'+get('style.css')+'</style>')
   .replace(/<script src="(\w+\.js)"><\/script>/g,(_,file)=>'<script>\n'+get(file)+'</script>');
 fs.writeFileSync(path.join(__dirname,'LXReadShoal.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXReadShoal.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

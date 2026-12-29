@@ -1,6 +1,9 @@
 # LXCiteOrchid
 
-[简体中文](README.zh-CN.md) · 0.1.0 · [MIT](LICENSE)
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
+[简体中文](README.zh-CN.md) · 0.1.1 · [MIT](LICENSE)
 
 Build separate references for an AI model and the software that ran it. Keep the settings with each run, spot missing metadata, and take away references and a methods draft.
 

@@ -70,7 +70,7 @@ async function run(browser) {
   await page.goto(url);
   assert.equal(await lang(),'en');
   assert.match(await page.title(),/LXGridPapery/);
-  assert.equal(await page.getAttribute('meta[name="version"]','content'),'0.1.0');
+  assert.equal(await page.getAttribute('meta[name="version"]','content'),'0.1.1');
   assert.equal(await value('gap'),'5');
   assert.match(await page.innerText('#cells'),/55 × 38/);
   await checkBounds();

@@ -1,4 +1,7 @@
-# LXTurnChronicle 0.1.0
+# LXTurnChronicle 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Find where a conversation paused, revisit a day boundary and export a time interval without losing folded edits. The standalone reader works offline. An optional local MCP server answers the same time questions for an assistant.
 

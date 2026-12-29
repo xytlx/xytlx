@@ -1,4 +1,4 @@
-# LXPlanOrrery 0.1.0 · MCP stdio
+# LXPlanOrrery 0.1.1 · MCP stdio
 
 Name Markdown plans, skip occupied numbers and return a reusable project index. Independent MIT software by xytlx.
 

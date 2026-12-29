@@ -1,5 +1,8 @@
 # LXTillFolio
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md)
 
 Review a receipt photo line by line on Windows. Select a detected item to
@@ -10,7 +13,7 @@ as a CSV. A matching total alone cannot catch a wrong item name.
 
 ## Start on Windows x64
 
-1. Choose `LXTillFolio-Windows-x64.zip` for version 0.1.0. Check the file
+1. Choose `LXTillFolio-Windows-x64.zip` for version 0.1.1. Check the file
    against `SHA256SUMS.txt` from a trusted source. This build is unsigned.
 2. Right-click the ZIP, choose **Extract All**, and open the extracted folder.
    Double-click **LXTillFolio.exe**. It uses the installed .NET Framework 4.8

@@ -53,7 +53,7 @@ test('MV3 with temporary permissions only',()=>{
   assert.ok(fs.existsSync('extension/manifest.json'),'missing installable extension');
   const m=require('../extension/manifest.json');
   assert.equal(m.manifest_version,3);
-  assert.equal(m.version,'0.1.0');
+  assert.equal(m.version,'0.1.1');
   assert.deepEqual(m.permissions.sort(),['activeTab','scripting']);
   for(const k of ['host_permissions','background','content_scripts','commands','content_security_policy'])
     assert.equal(m[k],undefined);

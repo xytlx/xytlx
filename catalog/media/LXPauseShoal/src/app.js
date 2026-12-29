@@ -213,7 +213,7 @@
     file.rows.forEach((row,i)=>{
       const a=x(row.start), b=x(row.end), center=(a+b)/2;
       const active=file.current===i;
-      const color=row.choice==='skip'?'#ffd191':row.choice==='keep'?'#6cebd9':'#b8adff';
+      const color=row.choice==='skip'?'#c8d9fa':row.choice==='keep'?'#6cebd9':'#b8adff';
       ctx.fillStyle=color+(active?'35':'17');
       ctx.fillRect(a,0,b-a,bottom);
       ctx.fillStyle=color+(active?'dd':'70');

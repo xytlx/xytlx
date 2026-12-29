@@ -1,4 +1,4 @@
-# LXNotebookBeryl CLI 0.1.0
+# LXNotebookBeryl CLI 0.1.1
 
 Use Node.js 20+ in this extracted directory. No packages, Python, network or editor integration are required.
 

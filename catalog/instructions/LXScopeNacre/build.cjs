@@ -10,3 +10,10 @@ const entries={
 };
 const page=read('src/page.html').replace(/@@(\w+)@@/g,(_,k)=>entries[k]);
 fs.writeFileSync(path.join(__dirname,'LXScopeNacre.html'),page);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXScopeNacre.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

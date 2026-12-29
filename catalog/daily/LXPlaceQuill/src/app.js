@@ -65,8 +65,8 @@
   let rows=[], visible=[], selected=null, files=[], categories=new Map(), budget=0;
   let demo=true, unit='m', filters={}, report=[], progress=null, pageSize=60;
   const colors=[
-    ['#94c19a','#e3eedc','#375c3c'], ['#99c8d2','#dfeff1','#326371'],
-    ['#ebbb73','#f7ecd3','#85571d'], ['#d79f89','#f3e4dd','#844b36'],
+    ['#94c19a','#ddeee7','#375c3c'], ['#99c8d2','#dfeff1','#326371'],
+    ['#acc3f3','#d1f3f7','#2a5bbf'], ['#bda0df','#e1e7f4','#7143a4'],
     ['#c3b0d3','#ece6f0','#624478']
   ];
   function styleCategory(el,category) {
@@ -265,7 +265,7 @@
     ctx.scale(scale,scale);
     const i=visible.indexOf(selected);
     const x=dots[i].x*w/100,y=dots[i].y*h/100;
-    ctx.strokeStyle='#f5c98799';
+    ctx.strokeStyle='#bcd0f999';
     ctx.setLineDash([4,4]);
     ctx.beginPath();
     ctx.moveTo(0,y);ctx.lineTo(w,y);
@@ -285,14 +285,14 @@
     }
     ctx.beginPath();
     ctx.arc(x,y,12,0,Math.PI*2);
-    ctx.fillStyle='#dba85544';
+    ctx.fillStyle='#96b1e944';
     ctx.fill();
-    ctx.strokeStyle='#ffd58c';
+    ctx.strokeStyle='#ccdcfa';
     ctx.lineWidth=1.5;
     ctx.stroke();
     ctx.beginPath();
     ctx.arc(x,y,5.8,0,Math.PI*2);
-    ctx.fillStyle='#ffda90';
+    ctx.fillStyle='#d1dffb';
     ctx.fill();
     ctx.strokeStyle='#16382e';
     ctx.stroke();

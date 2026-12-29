@@ -1,4 +1,4 @@
-# LXIgnoreEspalier Adapter 0.1.0
+# LXIgnoreEspalier Adapter 0.1.1
 
 Trace a path to the rule that hides it and test an exception without opening the repository.
 

@@ -26,8 +26,8 @@ function icon(key){
 function pageIcon(mime){
   const [color,fill,shape]=({
     'text/markdown':['#236751','#c6e4d3','M6 20v-7l3 4 3-4v7m3-3 2 3 2-3m-2-4v6'],
-    'application/json':['#a35829','#ffe0bf','M10 12q-2 0-2 3 0 2-2 2 2 0 2 2 0 3 2 3m4-10q2 0 2 3 0 2 2 2-2 0-2 2 0 3-2 3'],
-    'text/csv':['#477032','#dfedc7','M6 12h12v10H6zM10 12v10m4-10v10M6 17h12']
+    'application/json':['#3567cc','#dae5fc','M10 12q-2 0-2 3 0 2-2 2 2 0 2 2 0 3 2 3m4-10q2 0 2 3 0 2 2 2-2 0-2 2 0 3-2 3'],
+    'text/csv':['#327056','#cfefe1','M6 12h12v10H6zM10 12v10m4-10v10M6 17h12']
   })[mime] || ['#406c86','#d8e9f1','M6 12h12M6 16h12M6 20h8'];
   return '<svg viewBox="0 0 24 28" aria-hidden="true" stroke="'+color+'" stroke-linejoin="round" stroke-linecap="round"><path d="M2 2h12l8 8v16H2Z" fill="'+fill+'"/><path fill="#fff" d="M14 2v8h8Z"/><path d="'+shape+'" fill="none" stroke-width="1.6"/></svg>';
 }

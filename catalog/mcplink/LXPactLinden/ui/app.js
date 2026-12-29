@@ -95,11 +95,11 @@ function tracks() {
       svg.append(part)
       return part
     }
-    const color=visible ? '#f5d980' : '#b59abb'
-    draw('text',{x:58,y:row+5,'text-anchor':'end',fill:visible?'#fff2bc':'#eaddec','font-size':14}).textContent=t(key)
+    const color=visible ? '#85ebf4' : '#ac9dbd'
+    draw('text',{x:58,y:row+5,'text-anchor':'end',fill:visible?'#d5f8fb':'#dbe1eb','font-size':14}).textContent=t(key)
     draw('path',{d:'M 75 '+row+' H 115 C 155 '+row+' 149 '+end+' 189 '+end+' H 229',
       stroke:color,'stroke-width':2.5,fill:'none','stroke-dasharray':visible?'none':'5 5'})
-    for(const [x,y] of [[75,row],[229,end]]) draw('circle',{cx:x,cy:y,r:5.5,fill:visible?color:'#402042',stroke:color,'stroke-width':2})
+    for(const [x,y] of [[75,row],[229,end]]) draw('circle',{cx:x,cy:y,r:5.5,fill:visible?color:'#35244a',stroke:color,'stroke-width':2})
     if(!visible) draw('path',{d:'M226 '+end+'h6',stroke:color,'stroke-width':1.6})
   }
   $('tracks').replaceChildren(svg)

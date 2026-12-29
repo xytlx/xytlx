@@ -312,7 +312,7 @@ $('files').onchange=async()=>{
   })
 }
 $('export').onclick=()=>{
-  const data={app:'LXShardMoraine',version:'0.1.0',source,language:lang,note:t('limitNote'),...report}
+  const data={app:'LXShardMoraine',version:'0.1.1',source,language:lang,note:t('limitNote'),...report}
   const codes=new Set([report.status,...report.flags,'missingHint','duplicateHint','conflictHint','commonHint','outlierHint'])
   for(const g of report.groups){
     for(const k of [g.status,...g.flags]) codes.add(k)

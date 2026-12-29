@@ -1,4 +1,4 @@
-# LXChainTern adapter · 0.1.0
+# LXChainTern adapter · 0.1.1
 
 Use Node.js 20 or later. Extract **all** files from LXChainTern-Adapter.zip into one folder. Open a terminal there. In the source tree, open the adapter folder first. No package installation or credentials are needed.
 

@@ -62,7 +62,7 @@
      divider+button('layout')+'<div class="spacer"></div>'+button('outline')+button('sample');
    $('#key').innerHTML=`<span>${icon('give',23)}${t('give')}</span><span>${icon('need',23)}${t('need')}</span>`;
    $('#zoom').innerHTML=button('zoomOut','zoomOut','minus','square')+'<output id="percent"></output>'+button('zoomIn','zoomIn','plus','square')+divider+button('fit','fit','fit','square');
-   $('#offline').innerHTML=icon('offline',14)+t('offline')+' · v0.1.0';
+   $('#offline').innerHTML=icon('offline',14)+t('offline')+' · v0.1.1';
    $('#guide').innerHTML=`<div class="line"><h2 id="helpTitle">${t('helpTitle')}</h2>${button('close','close','close','square')}</div>`+
      ['h1','h2','h3','h4','h5'].map(k=>`<p>${t(k)}</p>`).join('');
    if(!$('#notice').hidden)$('#notice').textContent=t($('#notice').dataset.key);

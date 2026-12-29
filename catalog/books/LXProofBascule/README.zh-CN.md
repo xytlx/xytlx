@@ -1,5 +1,8 @@
 # LXProofBascule 两版文稿排版对照
 
+**0.1.1**  调整了窗口颜色，保留原有文件和偏好设置。 修复缩放时文字截断问题。
+
+
 在 Windows 上核对两份导出的 PDF。程序先按缩略图外观匹配页面，再把变动像素标在叠印图上。插入或删去页面后，可以沿左侧配对列表逐页核对。
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [测试说明](docs/testing.md) · [许可](LICENSE)

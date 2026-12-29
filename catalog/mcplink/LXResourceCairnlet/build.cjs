@@ -9,3 +9,10 @@ const parts={
 };
 const html=get('web/index.html').replace(/@@([A-Z]+)@@/g,(_,key)=>parts[key])+'\n';
 fs.writeFileSync(path.join(__dirname,'LXResourceCairnlet.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXResourceCairnlet.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

@@ -27,3 +27,10 @@ const html=read('reader/desk.html').replace('<html lang="en">','<html lang="en">
   .replace('@@JS@@',()=>['extension/core.js','reader/content.js','reader/desk.js'].map(read).join('\n'));
 if(html.includes('@@')) throw Error('Missing part');
 fs.writeFileSync(path.join(__dirname,'LXPaneCamarine.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXPaneCamarine.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

@@ -5,7 +5,7 @@ const args=process.argv.slice(2);
 const zh=args.includes('--lang') && args[args.indexOf('--lang')+1]==='zh-CN';
 const tr=(en,cn)=>zh?cn:en;
 if (args.includes('--help') || args.includes('-h')) {
-  console.log('LXCommentLacuna 0.1.0\nnode main.cjs [--lang en|zh-CN]\n'+
+  console.log('LXCommentLacuna 0.1.1\nnode main.cjs [--lang en|zh-CN]\n'+
     tr('MCP stdio. Pass text to jsonc_convert for strict JSON or add path and replacement to jsonc_edit.',
        'MCP 标准输入输出服务。用 jsonc_convert 将 text 转为标准 JSON，或向 jsonc_edit 另传 path 和 replacement。')+
     '\n'+tr('Example','示例')+'  {"text":"[1,]","path":"$[0]","replacement":"2"}');
@@ -54,7 +54,7 @@ function reply(msg) {
         !record(p.clientInfo) || typeof p.clientInfo.name!=='string' || typeof p.clientInfo.version!=='string') return paramsError();
     state='init';
     return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXCommentLacuna',version:'0.1.0'}});
+      serverInfo:{name:'LXCommentLacuna',version:'0.1.1'}});
   }
   if (state!=='ready') return error(-32002,tr('Initialize first','请先完成初始化'));
   if (msg.method==='tools/list') return p.cursor===undefined ? ok({tools}) : paramsError();

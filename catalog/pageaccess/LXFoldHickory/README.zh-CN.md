@@ -1,5 +1,8 @@
 # LXFoldHickory · 长讨论串层级折叠
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 按回复层级和代码行数收起长内容，按需展开一条分支，保留其他位置的折叠状态。[English](README.md)
 
 ## 双击体验，处理自己的文本
@@ -42,4 +45,4 @@
 
 两个入口分别只在本机记住明确选择的语言，偏好无效时回退英文，存储不可用时本次仍可切换。切换不翻译用户的原文、文件名或代码。网页上的折叠只保留在当前文档中，网页正文没有导出功能。离线版独立使用示例及用户提供的文本。
 
-0.1.0 同时附带 **LXFoldHickory-Source.zip** 和 **SHA256SUMS.txt**。解压源码，在根目录运行 `node build.cjs` 重建离线页面，运行 `node --test tests/core.cjs` 复测核心逻辑。扩展无需构建。已在 Windows 桌面 Chrome 和 Edge 实测，未在 macOS 真机验证。详见[测试说明](docs/testing.md)及 [MIT 许可](LICENSE)。
+0.1.1 同时附带 **LXFoldHickory-Source.zip** 和 **SHA256SUMS.txt**。解压源码，在根目录运行 `node build.cjs` 重建离线页面，运行 `node --test tests/core.cjs` 复测核心逻辑。扩展无需构建。已在 Windows 桌面 Chrome 和 Edge 实测，未在 macOS 真机验证。详见[测试说明](docs/testing.md)及 [MIT 许可](LICENSE)。

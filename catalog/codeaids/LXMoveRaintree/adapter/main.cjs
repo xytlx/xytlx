@@ -53,7 +53,7 @@ function dispatch(msg) {
        typeof params.clientInfo.name!=='string'||typeof params.clientInfo.version!=='string') return invalid()
     stage=1
     return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXMoveRaintree',version:'0.1.0'}})
+      serverInfo:{name:'LXMoveRaintree',version:'0.1.1'}})
   }
   if(stage!==2) return err(-32002,t('Initialize the session first','请先初始化会话'))
   if(method==='tools/list') return params.cursor ? invalid() : ok({tools:[tool]})

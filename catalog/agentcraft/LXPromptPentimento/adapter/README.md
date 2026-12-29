@@ -1,4 +1,4 @@
-# LXPromptPentimento adapter 0.1.0
+# LXPromptPentimento adapter 0.1.1
 
 Use a prompt notebook from stdin with Node.js 20+. No packages, network, API key or database are required. Keep the files together. All text uses UTF-8. This directory works independently of the browser app.
 

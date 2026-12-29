@@ -10,3 +10,10 @@ const html = read('index.html')
   .replace(/<script defer src="([a-z]+\.js)"><\/script>/g,'')
   .replace('</body>',()=>['core.js','words.js','offline.js','app.js'].map(f=>'<script>\n'+(f==='offline.js'?fs.readFileSync(path.join(__dirname,f),'utf8'):read(f))+'</script>').join('\n')+'\n</body>');
 fs.writeFileSync(path.join(__dirname,'LXIdleCotinga.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXIdleCotinga.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

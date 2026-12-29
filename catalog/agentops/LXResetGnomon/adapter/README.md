@@ -1,4 +1,4 @@
-# LXResetGnomon Adapter 0.1.0
+# LXResetGnomon Adapter 0.1.1
 
 Calculate remaining quota windows or produce calendar text from a list you supply. [简体中文](README.zh-CN.md)
 

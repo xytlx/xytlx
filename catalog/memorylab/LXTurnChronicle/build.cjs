@@ -8,3 +8,10 @@ const files={
 }
 const page=read('web/shell.html').replace(/<!--([A-Z0-9]+)-->/g,(_,key)=>read(files[key]))
 fs.writeFileSync(path.join(__dirname,'LXTurnChronicle.html'),page.replace('<!doctype html>', '<!doctype html>\n<!--\n'+read('LICENSE')+'-->'))
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXTurnChronicle.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

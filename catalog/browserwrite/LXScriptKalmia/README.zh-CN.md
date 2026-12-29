@@ -1,8 +1,11 @@
 # LXScriptKalmia 多语网页读写方向切换
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 在网页上单独调整一条评论或一个编辑框的读写方向。相邻段落可以分别设置，随时还原。离线工作台可粘贴多段文本，逐段预览并导出。
 
-[English](README.md) · [测试记录](docs/testing.md) · [MIT 许可](LICENSE) · 0.1.0
+[English](README.md) · [测试记录](docs/testing.md) · [MIT 许可](LICENSE) · 0.1.1
 
 ## 先双击试用
 

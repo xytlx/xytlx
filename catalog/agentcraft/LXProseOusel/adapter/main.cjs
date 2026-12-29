@@ -56,7 +56,7 @@ function dispatch(q) {
       || typeof params.clientInfo.version!=='string') return err(-32602,'params')
     phase=1
     return ok({protocolVersion:'2025-11-25',capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXProseOusel',version:'0.1.0'}})
+      serverInfo:{name:'LXProseOusel',version:'0.1.1'}})
   }
   if (phase!==2) return err(-32002,'ready')
   if (method==='tools/list') return params.cursor ? err(-32602,'params') : ok({tools})

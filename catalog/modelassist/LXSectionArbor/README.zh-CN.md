@@ -1,8 +1,11 @@
 # LXSectionArbor · 按标题切分检索资料
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 按标题层级切分 Markdown 或结构化章节，保留每片所属章节、原文位置和重叠上下文。可逐片对照原文并导出 JSONL。全部切分和校验在本机完成。
 
-[English](README.md) · 0.1.0 · [MIT](LICENSE)
+[English](README.md) · 0.1.1 · [MIT](LICENSE)
 
 ## 日常使用
 

@@ -1,4 +1,4 @@
-# LXSchemaTruss adapter 0.1.0
+# LXSchemaTruss adapter 0.1.1
 
 Compare reported MCP definitions with an assistant's visible snapshot and simulate a byte limit locally.
 

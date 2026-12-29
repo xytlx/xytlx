@@ -1,5 +1,8 @@
 # LXProseOusel
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Check an assistant's draft against your project glossary, even if a term occurs only once. Decide on each suggestion and export a revised copy. [简体中文](README.zh-CN.md)
 
 ![Reviewing a field note with a bilingual glossary](docs/preview.png)
@@ -56,4 +59,4 @@ The analysis returns IDs `1ud60p1-0` and `1ud60p1-4`. Only the second is approve
 
 **LXProseOusel-Source.zip** contains the source, tests, adapter and offline HTML. From the extracted project folder, run `node build.cjs` to rebuild the identical single file. Run `node --test tests/core.cjs tests/adapter.cjs` with Node.js 20+. See [test details](docs/testing.md) for desktop browser checks and coverage limits. No runtime packages are required.
 
-Version 0.1.0 · [MIT](LICENSE) · [Rights](RIGHTS.md)
+Version 0.1.1 · [MIT](LICENSE) · [Rights](RIGHTS.md)

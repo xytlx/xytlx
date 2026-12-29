@@ -7,3 +7,10 @@ const html=read('offline/studio.html')
   .replace('/*style*/',()=>read('offline/studio.css'))
   .replace('/*logic*/',()=>read('extension/rules.js')+'\n'+read('offline/studio.js'));
 fs.writeFileSync(path.join(__dirname,'LXWrapSandpiper.html'),html+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXWrapSandpiper.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

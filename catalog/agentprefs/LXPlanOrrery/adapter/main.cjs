@@ -8,7 +8,7 @@ const description=tr(
   'Name Markdown plans for one project. Supply project or a previous index. Preview by default. Reserve to return an updated index. Undo takes only action and index. Supply data, never paths. No disk changes.',
   '为一个项目的 Markdown 计划编号。提供项目名或旧索引，默认预演。预留会返回更新后的索引，撤回只需 action 和 index。仅传数据，不传路径，不操作磁盘。')
 if (args.includes('--help')||args.includes('-h')) {
-  console.log('LXPlanOrrery 0.1.0 · MCP stdio\nnode main.cjs [--lang en|zh-CN] [--help]\n'+description+'\n'+
+  console.log('LXPlanOrrery 0.1.1 · MCP stdio\nnode main.cjs [--lang en|zh-CN] [--help]\n'+description+'\n'+
     tr('Use a local MCP client with name_plans. Example arguments','使用本地 MCP 客户端调用 name_plans。示例参数')+
     '\n{"project":"Atlas","action":"reserve","plans":[{"title":"First draft"}]}')
   process.exit(0)
@@ -54,7 +54,7 @@ function dispatch(m) {
     if(state!=='new'||typeof p.protocolVersion!=='string'||!object(p.capabilities)
       ||!object(p.clientInfo)||typeof p.clientInfo.name!=='string'||typeof p.clientInfo.version!=='string')return invalid()
     state='starting'
-    return rpc(id,{protocolVersion,capabilities:{tools:{}},serverInfo:{name:'LXPlanOrrery',version:'0.1.0'}})
+    return rpc(id,{protocolVersion,capabilities:{tools:{}},serverInfo:{name:'LXPlanOrrery',version:'0.1.1'}})
   }
   if(state!=='ready')return failure(id,-32002,tr('Initialize the session first.','请先初始化会话。'))
   if(method==='tools/list')return rpc(id,{tools:[tool]})

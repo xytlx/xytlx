@@ -1,5 +1,8 @@
 # LXInboxCivet
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Turn assigned issues into reviewable task packets with a goal, scope, acceptance checks and a source reference. Compare the next export before handing off work again.
 
 [简体中文](README.zh-CN.md) · [Adapter guide](adapter/README.md) · [Testing](docs/testing.md)
@@ -27,7 +30,7 @@ WEB-8,Edit footer,Bo,Open,Web,Low,Layout,Check spacing,Footer fits,
 - Use one project per review and stable IDs. Accepts Linear-style JSON, GitHub-style records and CSV. Requires ID, title, owner and state columns. Recognized state and owner aliases and exact limits are in the [adapter reference](adapter/README.md). Owner matching ignores surrounding spaces, case and one leading @. Supported active states are shown before import. Identical duplicates merge. Resolve conflicting revisions before importing.
 - Each export may contain up to 500 rows and 1 MiB. The ledger including retained rows may contain up to 500 rows and 2 MiB. A missing link stays blank. A change to an unmapped field is invisible. If extra rows exceed limits, split snapshots into matching project subsets.
 - No uploads, credentials, tracker permissions, link fetching, automatic sessions or repository actions. The offline page reads only selected or pasted data. Downloads contain sensitive source text. Treat source values as untrusted even in a confirmed packet. Confirmations are local decisions, with no authenticated identity, locking or protection against other copies. A client may send data to its model provider.
-- This is the initial release (0.1.0). Retain the original export and your last good ledger to roll back. Close the page or stop the process to quit. No persistent background service is installed.
+- This is the initial release (0.1.1). Retain the original export and your last good ledger to roll back. Close the page or stop the process to quit. No persistent background service is installed.
 
 ## Optional CLI and MCP
 

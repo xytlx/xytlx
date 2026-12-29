@@ -12,3 +12,10 @@ const bundle=read('extension/popup.html')
   .replace('<link rel="stylesheet" href="style.css">',()=>'<style>\n'+read('extension/style.css')+'\n</style>')
   .replace(/<script src="([^"]+)"><\/script>/g,(_,file)=>'<script>\n'+read('extension/'+file)+'\n</script>');
 fs.writeFileSync('LXQuoteSextant.html',bundle+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXQuoteSextant.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

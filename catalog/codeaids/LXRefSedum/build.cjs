@@ -8,3 +8,10 @@ const source=read('web/index.html')
   .replace('/*CORE*/',()=>read('adapter/core.cjs'))
   .replace('/*APP*/',()=>read('web/app.js').replace('/*WORDS*/',()=>read('web/messages.json')));
 fs.writeFileSync(path.join(__dirname,'LXRefSedum.html'),source+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXRefSedum.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

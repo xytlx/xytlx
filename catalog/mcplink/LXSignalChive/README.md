@@ -1,5 +1,8 @@
 # LXSignalChive
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Find the first mismatch in a redacted MCP startup exchange and follow each request back to its source line. [简体中文](README.zh-CN.md)
 
 ## Start offline
@@ -73,4 +76,4 @@ Expect replies for IDs 1, 2 and 3. The notification has no reply. ID 3 returns `
 
 ## Build and verify
 
-**LXSignalChive-Source.zip** contains the full source. Extract it and run `node build.cjs` from the project root to rebuild the standalone HTML using only Node built-ins. Run `node --test tests/core.cjs tests/adapter.cjs` and see [testing notes](docs/testing.md) for offline browser checks. Compare downloaded files with **SHA256SUMS.txt** before use. Version 0.1.0 is the first release. Remove the extracted folder and any manual client entry to uninstall. [MIT](LICENSE) · [Rights](RIGHTS.md)
+**LXSignalChive-Source.zip** contains the full source. Extract it and run `node build.cjs` from the project root to rebuild the standalone HTML using only Node built-ins. Run `node --test tests/core.cjs tests/adapter.cjs` and see [testing notes](docs/testing.md) for offline browser checks. Compare downloaded files with **SHA256SUMS.txt** before use. Version 0.1.1 is the first release. Remove the extracted folder and any manual client entry to uninstall. [MIT](LICENSE) · [Rights](RIGHTS.md)

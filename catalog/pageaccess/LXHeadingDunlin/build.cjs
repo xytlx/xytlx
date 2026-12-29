@@ -12,3 +12,10 @@ const html=read('reader/index.html')
   .replace('/*APP*/',()=>script)
   .replace('HASH_JS',hash(script)).replace('HASH_CSS',hash(styles));
 fs.writeFileSync(path.join(__dirname,'LXHeadingDunlin.html'),html+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXHeadingDunlin.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

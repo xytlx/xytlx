@@ -1,4 +1,4 @@
-# LXActionAsphodel 0.1.0
+# LXActionAsphodel 0.1.1
 
 Local build-log parser for Node.js 20+. MIT. No packages, network, configuration writes or file arguments. Run in this folder. Only pass sanitized log text. Output and continuation may contain original data. Do not execute decoded lines.
 

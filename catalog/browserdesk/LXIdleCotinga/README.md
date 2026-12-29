@@ -1,6 +1,9 @@
 # LXIdleCotinga
 
-Review idle background tabs in one browser window, then put selected pages to sleep while keeping their tabs open. You choose every page and confirm the list. Version 0.1.0 · [简体中文](README.zh-CN.md)
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
+Review idle background tabs in one browser window, then put selected pages to sleep while keeping their tabs open. You choose every page and confirm the list. Version 0.1.1 · [简体中文](README.zh-CN.md)
 
 ![The offline simulator showing a sample list](docs/preview.png)
 

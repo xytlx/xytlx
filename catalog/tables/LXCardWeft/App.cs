@@ -16,8 +16,8 @@ using Path = System.IO.Path;
 
 [assembly: AssemblyTitle("LXCardWeft")]
 [assembly: AssemblyProduct("LXCardWeft")]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyFileVersion("0.1.1.0")]
 [assembly: AssemblyCopyright("Copyright 2026 xytlx")]
 
 namespace LXCardWeft
@@ -50,7 +50,7 @@ namespace LXCardWeft
     {
         const string Ink="#142F40", Muted="#486372", Accent="#006879", Blue="#086879",
             Tint="#DDF4F4", LineColor="#D4E2E7", Paper="#F1F5F7", White="#FFFFFF",
-            Rust="#963812", Cream="#FFF0E5", Green="#136552";
+            Rust="#174fbe", Cream="#EDF3FD", Green="#136552";
         const string Folder="M2,19 L2,5 Q2,4 3,4 H9 L12,7 H21 V10 M2,19 L5,11 H23 L20,19 Z";
         const string Lock="M5,10 H19 V21 H5 Z M8,10 V7 A4,4 0 0 1 16,7 V10 M12,14 V17";
         const string Check="M4,12 L10,18 21,6";

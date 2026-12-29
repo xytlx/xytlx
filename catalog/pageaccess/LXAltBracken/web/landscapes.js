@@ -1,12 +1,12 @@
 // Original vector scenes for the built-in sample only. Nothing comes from user markup.
 function landscape(index){
   const palettes=[
-    ['#f6d69a','#f8ebc7','#b6b593','#73918a','#416f64','#204b43','#9cb7a6'],
-    ['#bfd7d4','#f4e5c5','#b1bca9','#638f91','#37777d','#224d53','#8db9b4'],
-    ['#ecb49c','#ffdfb3','#c6977f','#96685a','#785146','#433c39','#d7aa88'],
-    ['#becdbd','#e2e7d0','#b9c5ae','#92ac8c','#4f795e','#264f46','#91b5a5'],
-    ['#99bbce','#e9e3d8','#adbec5','#728596','#425d77','#1c384b','#829da8'],
-    ['#e3c270','#fff0c4','#c5b77d','#93975d','#626e3d','#344831','#abbb86']
+    ['#cbdbfa','#c7f4f8','#9bb9bb','#73918a','#416f64','#204b43','#9cb7a6'],
+    ['#bfd7d4','#c0eff3','#b2bac3','#638f91','#37777d','#224d53','#8db9b4'],
+    ['#aac1ef','#d9e5fb','#8ca1cc','#8367a4','#694f87','#393e44','#9eb4de'],
+    ['#becdbd','#d5e9e1','#b9c1cd','#99a6b6','#4f795e','#264f46','#91b5a5'],
+    ['#99bbce','#dfe4ed','#adbec5','#728596','#425d77','#1c384b','#829da8'],
+    ['#62d6e0','#d2f8fb','#82c2c7','#629f85','#3f735c','#344831','#8ec0aa']
   ];
   const [sky,fog,far,mid,near,ink,water]=palettes[index%6];
   const id='paint'+index;
@@ -22,7 +22,7 @@ function landscape(index){
     return path(d,color);
   }
   let art='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 256" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="'+id+'" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="'+fog+'"/></linearGradient></defs><rect width="400" height="256" fill="url(#'+id+')"/>';
-  art+='<circle cx="'+[255,91,301,136,288,192][index%6]+'" cy="71" r="32" fill="#fff6d2"/>';
+  art+='<circle cx="'+[255,91,301,136,288,192][index%6]+'" cy="71" r="32" fill="#e4fafc"/>';
   for(let i=0;i<10;i++){
     const x=random()*420-40,y=24+random()*82;
     art+=path('M'+x+' '+y+'q24 -4 85 0q-30 4 -85 0',fog,.65);
@@ -42,12 +42,12 @@ function landscape(index){
     art+=path('M'+x+' '+y+'h'+(random()*60+8)+'l-7 1.8Z',i%3?fog:mid,.55);
   }
   if(index===1){
-    art+=path('M235 194L250 91H278L293 194Z','#fff4d6')+
-      path('M243 137H285L288 159H240ZM242 78L264 61L286 78Z','#b95136')+
+    art+=path('M235 194L250 91H278L293 194Z','#def9fc')+
+      path('M243 137H285L288 159H240ZM242 78L264 61L286 78Z','#8d54cd')+
       path('M247 78H281V94H247ZM237 94H291V99H237ZM260 111h9v14h-9Z',ink)+
-      path('M252 81H276V91H252Z','#ffd591')+path('M156 201L201 182L266 176L319 185L400 157V212H200Z',ink);
+      path('M252 81H276V91H252Z','#ccdcfa')+path('M156 201L201 182L266 176L319 185L400 157V212H200Z',ink);
   }else if(index===2){
-    art+=path('M163 153H249V199H163Z','#f4d6a7')+path('M146 155L177 124H233L263 155Z','#813625')+
+    art+=path('M163 153H249V199H163Z','#cbdaf9')+path('M146 155L177 124H233L263 155Z','#652fa2')+
       path('M177 169h13v15h-13zm38-4h18v34h-18zm8-32v-21h10v21Z',ink);
   }
   if(index!==1){

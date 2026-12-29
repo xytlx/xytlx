@@ -13,9 +13,9 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.Win32;
 
-[assembly: System.Reflection.AssemblyVersion("0.1.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("0.1.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("0.1.0")]
+[assembly: System.Reflection.AssemblyVersion("0.1.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("0.1.1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("0.1.1")]
 [assembly: System.Reflection.AssemblyProduct("LXGapFerry")]
 [assembly: System.Reflection.AssemblyTitle("LXGapFerry")]
 namespace Ferry
@@ -31,9 +31,9 @@ namespace Ferry
         public string Action { get { return desk.Text(item.Added ? "verified" : item.Kind == "missing" ?
             (desk.Plan != null && desk.Plan.State == "stopped" ? "skip" : "copy") : item.Kind == "different" ? "skip" : "keep"); } }
         public string Tint { get { return item.Added ? "#D8F6E7" : item.Kind == "missing" ? "#DCF3FC" :
-            item.Kind == "different" ? "#FFF0D7" : "#EBF0F2"; } }
+            item.Kind == "different" ? "#EDF2FD" : "#EBF0F2"; } }
         public string Ink { get { return item.Added ? "#005441" : item.Kind == "missing" ? "#105978" :
-            item.Kind == "different" ? "#844400" : "#37535F"; } }
+            item.Kind == "different" ? "#124cbf" : "#37535F"; } }
         public string Spoken { get { return Name + "   " + Size + "   " + Result + "   " + Action; } }
         public string Detail { get { return Name + "\n" + desk.Text("source") + "   " + (item.SourceHash ?? "—") +
             "\n" + desk.Text("target") + "   " + (item.BackupHash ?? "—"); } }
@@ -301,7 +301,7 @@ namespace Ferry
             if (Message == "planned") message = String.Format(message,Plan.Missing,Units(Plan.Bytes));
             if (Message == "done" || Message == "cancelled") message = String.Format(message,Plan == null ? 0 : Plan.Copied);
             Label("Status",message);
-            Get<TextBlock>("Status").Foreground = Paint(error ? "#993A16" : "#123B42");
+            Get<TextBlock>("Status").Foreground = Paint(error ? "#761FDA" : "#123B42");
             string hint = Text(Busy ? "working" : "safe");
             if (show && Plan.State=="preview" && Plan.Missing > 0 && Plan.Rows.Any(r => r.Kind == "different"))
                 hint = String.Format(Text("diffCount"),Plan.Rows.Count(r => r.Kind == "different"));

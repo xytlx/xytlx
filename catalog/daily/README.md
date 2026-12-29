@@ -1,6 +1,6 @@
 # Everyday tasks
 
-[All categories](https://github.com/xytlx/xytlx) · [Alphabetical index](https://github.com/xytlx/xytlx/tree/main/catalog)
+[All categories](https://github.com/xytlx/xytlx) · [A–Z directory](https://github.com/xytlx/xytlx/tree/main/catalog) · [Complete offline library](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LX-Tools-215.zip) · [Checksums](https://github.com/xytlx/xytlx/releases/download/v1.5.0/SHA256SUMS.txt)
 
 Plan meals, organize places and check receipts or statements.
 
@@ -8,10 +8,10 @@ Open the project name for instructions. Choose a download to get just that tool.
 
 | Guide and source | What it does | Download | Version |
 | --- | --- | --- | --- |
-| [LXBowlLedger](https://github.com/xytlx/LXBowlLedger) | Scale ingredient quantities across portions and a weekly menu using your own per-100-gram values. | [HTML](https://github.com/xytlx/LXBowlLedger/releases/download/v0.1.0/LXBowlLedger.html) | [v0.1.0](https://github.com/xytlx/LXBowlLedger/releases/tag/v0.1.0) |
-| [LXEntrySieve](https://github.com/xytlx/xytlx/tree/main/catalog/daily/LXEntrySieve) | Preview statement imports against existing records and flag refunds, missing fields and possible duplicates. | [HTML](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXEntrySieve.html) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXEntrySieve-Source.zip) | [v0.1.0](https://github.com/xytlx/xytlx/releases/tag/v1.1.0) |
-| [LXPlaceQuill](https://github.com/xytlx/xytlx/tree/main/catalog/daily/LXPlaceQuill) | Search local GPX waypoints and KML placemarks by name, category and source, and review possible duplicates. | [HTML](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXPlaceQuill.html) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXPlaceQuill-Source.zip) | [v0.1.0](https://github.com/xytlx/xytlx/releases/tag/v1.1.0) |
-| [LXTillFolio](https://github.com/xytlx/xytlx/tree/main/catalog/daily/LXTillFolio) | Review receipt lines against a local image and export only confirmed items and amounts. | [Windows ZIP](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXTillFolio-Windows-x64.zip) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXTillFolio-Source.zip) | [v0.1.0](https://github.com/xytlx/xytlx/releases/tag/v1.1.0) |
+| [LXBowlLedger](https://github.com/xytlx/LXBowlLedger) | Scale ingredient quantities across portions and a weekly menu using your own per-100-gram values. | [HTML](https://github.com/xytlx/LXBowlLedger/releases/download/v0.1.1/LXBowlLedger.html) | [v0.1.1](https://github.com/xytlx/LXBowlLedger/releases/tag/v0.1.1) |
+| [LXEntrySieve](https://github.com/xytlx/xytlx/tree/main/catalog/daily/LXEntrySieve) | Preview statement imports against existing records and flag refunds, missing fields and possible duplicates. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXEntrySieve.zip) | [0.1.1](https://github.com/xytlx/xytlx/releases/tag/v1.5.0) |
+| [LXPlaceQuill](https://github.com/xytlx/xytlx/tree/main/catalog/daily/LXPlaceQuill) | Search local GPX waypoints and KML placemarks by name, category and source, and review possible duplicates. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXPlaceQuill.zip) | [0.1.1](https://github.com/xytlx/xytlx/releases/tag/v1.5.0) |
+| [LXTillFolio](https://github.com/xytlx/xytlx/tree/main/catalog/daily/LXTillFolio) | Review receipt lines against a local image and export only confirmed items and amounts. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXTillFolio.zip) | [0.1.1](https://github.com/xytlx/xytlx/releases/tag/v1.5.0) |
 
 ## Before you start
 

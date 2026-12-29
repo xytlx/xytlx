@@ -94,7 +94,7 @@ function rpc(request){
         typeof params.clientInfo.name==='string' && typeof params.clientInfo.version==='string' && object(params.capabilities),'ARGS');
       phase=1;
       return result({protocolVersion:'2025-11-25',capabilities:{tools:{listChanged:false}},
-        serverInfo:{name:'LXToolGannet',version:'0.1.0'}});
+        serverInfo:{name:'LXToolGannet',version:'0.1.1'}});
     }
     if(phase!==2)return fail(-32002,'INIT',id);
     if(method==='tools/list'){
@@ -149,7 +149,7 @@ async function main(){
     else{check(!source,'ARGS');source=value;}
   }
   if(args[0]==='--help'||args[0]==='-h'){
-    console.log('LXToolGannet 0.1.0\nnode main.cjs [--lang en|zh-CN] [--source catalog.json] [search [query [source [offset]]] | get source name | check]');
+    console.log('LXToolGannet 0.1.1\nnode main.cjs [--lang en|zh-CN] [--source catalog.json] [search [query [source [offset]]] | get source name | check]');
     console.log(say('No command: MCP stdio. CLI reads JSON from stdin when the file is omitted. search returns up to 10 summaries. get returns one definition. check validates page links.',
       '省略子命令时启动 MCP 标准输入输出服务。命令行未指定文件时从标准输入读取 JSON。search 检索最多 10 条摘要，get 获取一份定义，check 检查分页。'));
     return;

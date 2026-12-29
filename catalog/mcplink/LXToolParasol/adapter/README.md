@@ -1,4 +1,4 @@
-# LXToolParasol adapter 0.1.0
+# LXToolParasol adapter 0.1.1
 
 Preview a supplied tool roster and generate changed Codex switch fields. Requires Node.js 20+ only. The process reads standard input, writes results to standard output and never reads client files, launches other programs or connects to a server.
 

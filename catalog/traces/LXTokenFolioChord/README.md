@@ -1,4 +1,7 @@
-# LXTokenFolioChord 0.1.0
+# LXTokenFolioChord 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion. Model series use a seven-color categorical palette.
+
 
 See which projects and models drove a change in token usage. Compare dates, inspect cache traffic and try your own rates directly in an offline browser tab. [简体中文](README.zh-CN.md)
 

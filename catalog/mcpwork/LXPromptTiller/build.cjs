@@ -7,3 +7,10 @@ const html=read('src/page.html')
   .replace('%%icon%%',()=>Buffer.from(read('icon.svg')).toString('base64'))
   .replace('/*logic*/',()=>['adapter/core.cjs','src/icons.js','src/labels.js','src/app.js'].map(read).join('\n'));
 fs.writeFileSync(path.join(__dirname,'LXPromptTiller.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXPromptTiller.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

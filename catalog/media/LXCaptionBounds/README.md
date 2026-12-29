@@ -1,5 +1,8 @@
 # LXCaptionBounds
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Check the same SRT subtitles in landscape, standard and portrait frames before rendering a video. Select a source line to see it over a still image, adjust the style and export one JSON report for the whole batch.
 
 [Read in Simplified Chinese](README.zh-CN.md) · [Testing and rebuilding](docs/testing.md) · [Release notes](CHANGELOG.md)

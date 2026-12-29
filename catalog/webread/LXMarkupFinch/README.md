@@ -1,5 +1,8 @@
 # LXMarkupFinch
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Select visible code blocks on a web page and export them in reading order. Keep indentation, blank lines and language tags, even when a snippet contains its own Markdown fences.
 
 [简体中文](README.zh-CN.md) · [Test notes](docs/testing.md) · [MIT license](LICENSE)

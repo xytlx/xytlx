@@ -31,3 +31,10 @@ ${['core','diagram','app'].map(f=>'<script>\n'+read('src/'+f+'.js')+'\n</script>
 </body></html>
 `
 fs.writeFileSync(__dirname+'/LXLanePalisade.html',html)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXLanePalisade.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

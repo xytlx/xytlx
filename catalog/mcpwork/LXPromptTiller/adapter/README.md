@@ -1,4 +1,4 @@
-# LXPromptTiller adapter 0.1.0
+# LXPromptTiller adapter 0.1.1
 
 Serve one local LXPromptTiller JSON pack to a compatible Model Context Protocol (MCP) host over stdio. Requires Node.js 20+ with no additional modules to install. Keep main.cjs and core.cjs together.
 

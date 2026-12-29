@@ -1,5 +1,8 @@
 # LXSignalChive · MCP 启动握手逐步诊断
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 从一段已脱敏的双向记录中定位第一处握手异常，按行核对客户端与服务端的消息。[English](README.md)
 
 ## 日常使用
@@ -69,4 +72,4 @@ Get-Content -LiteralPath ./sample.txt -Raw -Encoding utf8 | node main.cjs --anal
 
 ## 源码和复测
 
-对照 **SHA256SUMS.txt** 校验文件。解压 **LXSignalChive-Source.zip**，在根目录运行 `node build.cjs` 重建单文件网页。运行 `node --test tests/core.cjs tests/adapter.cjs` 复测。另见[浏览器检查](docs/testing.md)。0.1.0 为首版，移除手动添加的客户端条目和解压文件即可停用。[MIT](LICENSE) · [权益说明](RIGHTS.md)
+对照 **SHA256SUMS.txt** 校验文件。解压 **LXSignalChive-Source.zip**，在根目录运行 `node build.cjs` 重建单文件网页。运行 `node --test tests/core.cjs tests/adapter.cjs` 复测。另见[浏览器检查](docs/testing.md)。0.1.1 为首版，移除手动添加的客户端条目和解压文件即可停用。[MIT](LICENSE) · [权益说明](RIGHTS.md)

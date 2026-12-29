@@ -1,5 +1,8 @@
 # LXCaptionIngot
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Name a batch of screenshots and get a working Markdown note plus its image folder in one ZIP. The optional browser extension can insert the same relative links at a web note's caret.
 
 [简体中文](README.zh-CN.md) · [Testing](docs/testing.md) · [MIT](LICENSE)

@@ -1,7 +1,7 @@
 'use strict';
 // Non-musical noise textures, generated locally. Each preview uses the actual PCM.
 const samples=['shore','rain','embers','wind'];
-const palette=['#56dec7','#78b8ff','#ffac72','#b5a2ff'];
+const palette=['#56dec7','#78b8ff','#74e69a','#b5a2ff'];
 function texture(index){
   const rate=16000, duration=[24,18,20,28][index], n=rate*duration;
   const wav=new ArrayBuffer(44+n*2), view=new DataView(wav);

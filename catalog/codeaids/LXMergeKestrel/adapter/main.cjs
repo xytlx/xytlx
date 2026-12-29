@@ -6,8 +6,8 @@ const zh=index>=0 && args.splice(index,2)[1]==='zh-CN';
 const tr=(en,cn)=>zh?cn:en;
 const protocolVersion='2025-11-25';
 const help=tr(
-  'LXMergeKestrel 0.1.0 · Node 20+\nnode main.cjs [inspect | merge | --help] [--lang en|zh-CN]\nNo command: MCP on stdio. inspect: marked UTF-8 stdin → JSON. merge: JSON {text,version,sourceId,choices} → merged text. See README.md for choices.',
-  'LXMergeKestrel 0.1.0 · Node 20+\nnode main.cjs [inspect | merge | --help] [--lang en|zh-CN]\n无命令时启动 MCP 标准输入输出服务。inspect 从标准输入读取 UTF-8 冲突文本并输出 JSON。merge 读取 {text,version,sourceId,choices} 并输出合并文本。选择格式见 README.md。');
+  'LXMergeKestrel 0.1.1 · Node 20+\nnode main.cjs [inspect | merge | --help] [--lang en|zh-CN]\nNo command: MCP on stdio. inspect: marked UTF-8 stdin → JSON. merge: JSON {text,version,sourceId,choices} → merged text. See README.md for choices.',
+  'LXMergeKestrel 0.1.1 · Node 20+\nnode main.cjs [inspect | merge | --help] [--lang en|zh-CN]\n无命令时启动 MCP 标准输入输出服务。inspect 从标准输入读取 UTF-8 冲突文本并输出 JSON。merge 读取 {text,version,sourceId,choices} 并输出合并文本。选择格式见 README.md。');
 const max=8*1024*1024;
 const obj=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const schema=properties=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false});
@@ -56,7 +56,7 @@ async function dispatch(req){
     if(phase!==0||typeof p.protocolVersion!=='string'||!obj(p.capabilities)||!obj(p.clientInfo)
       ||typeof p.clientInfo.name!=='string'||typeof p.clientInfo.version!=='string') return error(-32602,invalid);
     phase=1;
-    return ok({protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXMergeKestrel',version:'0.1.0'}});
+    return ok({protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXMergeKestrel',version:'0.1.1'}});
   }
   if(phase!==2) return error(-32002,tr('Initialize first','请先初始化'));
   if(method==='tools/list') return ok({tools});

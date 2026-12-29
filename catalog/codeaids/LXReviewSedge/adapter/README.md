@@ -1,4 +1,4 @@
-# LXReviewSedge 0.1.0
+# LXReviewSedge 0.1.1
 
 Combine existing structured review findings locally, preserve evidence and plan another pass. This package contains both the CLI and the stdio server. MIT © 2026 xytlx.
 

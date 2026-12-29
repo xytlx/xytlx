@@ -143,7 +143,7 @@
     let group=-1;
     for(const row of trace.rows){
       if(row.level===1) group++;
-      row.color=row.unknown?'#ffcf85':palette[group%palette.length];
+      row.color=row.unknown?'#c6d8fa':palette[group%palette.length];
     }
     selection=-1;bytePage=fieldPage=0;editing=hexDirty=false;
     mode=action;problem=null;

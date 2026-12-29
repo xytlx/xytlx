@@ -1,4 +1,4 @@
-# LXFolderPuffin 0.1.0
+# LXFolderPuffin 0.1.1
 
 Create a folder tree and Markdown directory from repository metadata that you are allowed to share. This independent MIT-licensed utility runs locally. The folder includes main.cjs, core.cjs, sample.json and LICENSE.
 

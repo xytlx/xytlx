@@ -1,4 +1,4 @@
-# LXWrapSandpiper 0.1.0
+# LXWrapSandpiper 0.1.1
 
 Extract the ZIP to a permanent folder. Open chrome://extensions or edge://extensions in a desktop browser, switch on Developer mode, choose **Load unpacked**, then select the folder containing this manifest.json. No access to file URLs is needed.
 

@@ -1,5 +1,5 @@
 // Four original spot illustrations, composed from cut-paper silhouettes and fine ink lines.
-const ink='#242720', paper='#f5efdf', orange='#fa6825'
+const ink='#23262b', paper='#dff3f5', orange='#6695f1'
 function path(d,fill=ink){return '<path d="'+d+'" fill="'+fill+'"/>'}
 function stroke(d,color=ink,w=1){return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+w+'"/>'}
 function circle(x,y,r,c=orange){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}

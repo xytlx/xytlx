@@ -1,4 +1,4 @@
-# LXCiteOrchid adapter 0.1.0
+# LXCiteOrchid adapter 0.1.1
 
 Generate independent model and software references and methods drafts from supplied metadata. No install step or package dependencies. Use **Node.js 20+**. Extract the entire ZIP together, then open a terminal in that folder.
 

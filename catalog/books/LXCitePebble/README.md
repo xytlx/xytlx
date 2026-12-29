@@ -1,5 +1,8 @@
 # LXCitePebble
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md)
 
 Check a list of DOIs or web addresses against an exported bibliography before importing new references. LXCitePebble runs in one local HTML file. It never contacts a registry or edits your library.

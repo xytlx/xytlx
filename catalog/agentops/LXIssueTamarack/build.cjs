@@ -26,3 +26,10 @@ ${read('web/app.js')}
 </html>
 `
 fs.writeFileSync('LXIssueTamarack.html',html)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXIssueTamarack.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

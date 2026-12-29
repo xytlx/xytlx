@@ -1,5 +1,8 @@
 # LXOwnerBough
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Preview who owns each changed file, trace the matching CODEOWNERS lines and find gaps before opening a pull request. The app runs offline in one HTML file.
 
 [Read in Simplified Chinese](README.zh-CN.md) · [Testing and rebuild instructions](docs/testing.md) · [License](LICENSE)
@@ -34,4 +37,4 @@ This is a local approximation of the [documented CODEOWNERS behavior](https://do
 
 Only the explicit language preference is stored by the app. Inputs stay in the open page. Closing or reloading discards the preview. Exports are ordinary files in your download location. To remove the app, delete the HTML. To change versions, open a different saved copy and load your inputs again.
 
-Version 0.1.0 · [Release notes](docs/release.md) · [Provenance](RIGHTS.md) · MIT
+Version 0.1.1 · [Release notes](docs/release.md) · [Provenance](RIGHTS.md) · MIT

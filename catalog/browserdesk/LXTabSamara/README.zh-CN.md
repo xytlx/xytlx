@@ -1,5 +1,8 @@
 # LXTabSamara · 按需打开链接队列
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 将选区或文本中的链接先整理成队列，准备好再打开下一条。整理时不访问目标网站。
 
 [English](README.md) · [测试记录](docs/testing.md) · [MIT 许可](LICENSE)
@@ -35,4 +38,4 @@
 
 ## 源码
 
-0.1.0 版使用 MIT 许可。使用 Node.js 20+，在解压的源码根目录运行 `node build.cjs` 可从扩展资源重建同一 HTML。运行 `node --test tests/core.cjs` 可独立复测核心功能。两者均无需安装依赖。浏览器测试需另备 Playwright，详见[测试记录](docs/testing.md)与[权利说明](RIGHTS.md)。
+0.1.1 版使用 MIT 许可。使用 Node.js 20+，在解压的源码根目录运行 `node build.cjs` 可从扩展资源重建同一 HTML。运行 `node --test tests/core.cjs` 可独立复测核心功能。两者均无需安装依赖。浏览器测试需另备 Playwright，详见[测试记录](docs/testing.md)与[权利说明](RIGHTS.md)。

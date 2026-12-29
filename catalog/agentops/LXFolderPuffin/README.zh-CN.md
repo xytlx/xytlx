@@ -1,8 +1,11 @@
 # LXFolderPuffin 开源仓库分组目录生成器
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 把已确认公开的 GitHub 仓库整理成多层目录，生成可贴进个人主页的 Markdown，或可搜索的独立网页。
 
-[English](README.md) · 0.1.0 · [MIT](LICENSE)
+[English](README.md) · 0.1.1 · [MIT](LICENSE)
 
 ## 日常使用
 

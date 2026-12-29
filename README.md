@@ -1,16 +1,16 @@
 # Tools by xytlx
 
-**215 free, open-source tools** in 34 categories. [Browse all 215 tools A–Z](https://github.com/xytlx/xytlx/tree/main/catalog) or choose a task below.
+**215 free, open-source tools in 34 categories.** [Find a tool by name](https://github.com/xytlx/xytlx/tree/main/catalog) or choose a category below.
 
-**[Download 50 new agent and browser tools](https://github.com/xytlx/xytlx/releases/download/v1.4.0/xytlx-Agent-Fieldkit-50.zip)** · [Setup and permissions](https://github.com/xytlx/xytlx/tree/main/fieldkit) · [Checksums](https://github.com/xytlx/xytlx/releases/download/v1.4.0/SHA256SUMS.txt) · [Release notes](https://github.com/xytlx/xytlx/releases/tag/v1.4.0)
+**[Download all 215 tools for offline use](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LX-Tools-215.zip)** · [Release notes](https://github.com/xytlx/xytlx/releases/tag/v1.5.0) · [Checksums](https://github.com/xytlx/xytlx/releases/download/v1.5.0/SHA256SUMS.txt)
 
-Extract the whole ZIP. Double-click **Open.html** to search the collection and open a local example. Start in English or switch to Simplified Chinese. You can try every workspace offline without installing an extension or connecting an assistant.
+Extract the entire ZIP and open **Open.html**. Search by task, filter by category or switch between English and Simplified Chinese. The 194 standalone pages work offline. Use **Alt + /** on a tool page to find a button or field. Press Enter to focus it without running the action.
 
-![Offline library with search, task filters and a tool preview](fieldkit/preview.png)
+Windows tools come in separate unsigned ZIPs inside the collection. Extract the one you want and read its guide. Browser extensions, editor integrations and command-line adapters are optional.
 
-## Updated categories
+![Searchable offline library](library/preview.png)
 
-These nine categories include all 50 additions. Eight also list earlier projects. Choose a category to download one tool at a time.
+## Browse by task
 
 | Category | What you can do | Tools |
 | --- | --- | ---: |
@@ -24,10 +24,6 @@ These nine categories include all 50 additions. Eight also list earlier projects
 | [Reading & playback](https://github.com/xytlx/xytlx/tree/main/catalog/pageaccess) | Navigate long pages, focus on code or images and control video playback. | 19 |
 | [Capture & compose](https://github.com/xytlx/xytlx/tree/main/catalog/browserwrite) | Capture content, prepare replies, edit drafts and clean shared links. | 12 |
 
-## More categories
-
-| Category | What you can do | Tools |
-| --- | --- | ---: |
 | [Assistant setup & decisions](https://github.com/xytlx/xytlx/tree/main/catalog/agentprefs) | Edit settings, assign role-specific skills and collect decisions for approval. | 6 |
 | [Dialogue & memory](https://github.com/xytlx/xytlx/tree/main/catalog/memorylab) | Trace a summary to its source, explore a branch or compare dialogue timing. | 4 |
 | [Agent context & preferences](https://github.com/xytlx/xytlx/tree/main/catalog/instructions) | Prepare project rules, skills and selected files for an assistant. | 5 |
@@ -55,6 +51,8 @@ These nine categories include all 50 additions. Eight also list earlier projects
 | [Game library & mods](https://github.com/xytlx/xytlx/tree/main/catalog/games) | Compare game lists and plan mod tests with existing tools. | 3 |
 
 ## Earlier downloads
+
+- [Agent and browser fieldkit](https://github.com/xytlx/xytlx/releases/tag/v1.4.0)
 
 - [Assistant and browser tools](https://github.com/xytlx/xytlx/releases/download/v1.3.0/xytlx-Agent-Kit-50.zip) · [v1.3.0](https://github.com/xytlx/xytlx/releases/tag/v1.3.0) · [Setup](https://github.com/xytlx/xytlx/tree/main/toolkit)
 - [Agent, browser and developer tools](https://github.com/xytlx/xytlx/releases/download/v1.2.0/xytlx-Agent-Web-50.zip) · [v1.2.0](https://github.com/xytlx/xytlx/releases/tag/v1.2.0) · [Setup](https://github.com/xytlx/xytlx/tree/main/advanced)

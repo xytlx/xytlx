@@ -1,8 +1,11 @@
 # LXGapFerry
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md)
 
-**Fill gaps in a local backup without replacing existing files.** LXGapFerry 0.1.0 compares two folders by relative path and SHA-256. The left folder supplies the files. The right folder receives only missing files.
+**Fill gaps in a local backup without replacing existing files.** LXGapFerry 0.1.1 compares two folders by relative path and SHA-256. The left folder supplies the files. The right folder receives only missing files.
 
 ![English preview with missing, identical, different and backup-only files](docs/preview.png)
 

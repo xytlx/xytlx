@@ -7,7 +7,7 @@ function Assert-Result($ok,$label) {
 Assert-Result (Test-Path -LiteralPath $Exe -PathType Leaf) 'Standalone executable exists'
 Add-Type -AssemblyName PresentationFramework,PresentationCore,WindowsBase,System.Drawing,System.IO.Compression.FileSystem
 $asm=[Reflection.Assembly]::LoadFrom((Resolve-Path -LiteralPath $Exe).Path)
-Assert-Result ($asm.GetName().Version.ToString() -eq '0.1.0.0' -and $asm.GetName().ProcessorArchitecture -eq 'Amd64') 'x64 version'
+Assert-Result ($asm.GetName().Version.ToString() -eq '0.1.1.0' -and $asm.GetName().ProcessorArchitecture -eq 'Amd64') 'x64 version'
 $root=Join-Path ([IO.Path]::GetTempPath()) ('Ferry-' + [guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory($root)
 if ($Evidence) {

@@ -1,5 +1,8 @@
 # LXProcAgave
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Compare two sanitized process snapshots to find MCP workers still visible after a session closes. Check each identity, its original host and its memory use before deciding what needs another observation.
 
 [简体中文](README.zh-CN.md) · [Adapter](adapter/README.md) · [Test record](docs/testing.md) · [MIT](LICENSE)
@@ -142,4 +145,4 @@ node tests/browser.cjs "/absolute/path/to/LXProcAgave.html" msedge
 node tests/browser.cjs "/absolute/path/to/LXProcAgave.html" chrome
 ```
 
-The test script uses a new browser profile under your temporary directory. Optional `AXE_PATH` points to a local axe-core script. Optional `CAPTURE_DIR` writes three preview PNGs to an existing directory. See [testing](docs/testing.md) for coverage and limitations. Version 0.1.0 has no user database to migrate. Keep earlier copies separately for rollback.
+The test script uses a new browser profile under your temporary directory. Optional `AXE_PATH` points to a local axe-core script. Optional `CAPTURE_DIR` writes three preview PNGs to an existing directory. See [testing](docs/testing.md) for coverage and limitations. Version 0.1.1 has no user database to migrate. Keep earlier copies separately for rollback.

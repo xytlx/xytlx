@@ -65,7 +65,7 @@ function readPage(target) {
         if(stamp!==target.stamp)return {error:'stale'};
         const focus=range ? (range.startContainer.parentElement?.closest(selector) || el) : el;
         focus.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
-        const border={outline:'4px solid #6445bf',outlineOffset:'4px',backgroundColor:'#fff0af',color:'#201c39'};
+        const border={outline:'4px solid #6445bf',outlineOffset:'4px',backgroundColor:'#cff7fa',color:'#201c39'};
         focus.animate([border,border],{duration:6500});
         return {ok:true};
       }

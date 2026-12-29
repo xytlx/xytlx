@@ -55,7 +55,7 @@ function handle(text){
     if(typeof p.protocolVersion!=='string'||!obj(p.capabilities)||!obj(p.clientInfo)||
       typeof p.clientInfo.name!=='string'||typeof p.clientInfo.version!=='string')return badParams()
     phase=1
-    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXIssueTamarack',version:'0.1.0'}})
+    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXIssueTamarack',version:'0.1.1'}})
   }
   if(phase!==2)return error(id,-32002,t('Initialize the session first','请先初始化会话'))
   if(method==='tools/list')return ok({tools})

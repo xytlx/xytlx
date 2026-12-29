@@ -7,3 +7,10 @@ const body=read('index.html')
   .replace(/<script src="([\w.]+)"><\/script>/g,(_,name)=>'<script>\n'+read(name).replace(/<\/script/gi,'<\\/script')+'</script>')
   .replace(/"(32|48)\.png"/g,(_,size)=>'"data:image/png;base64,'+read(size+'.png','base64')+'"');
 fs.writeFileSync(path.join(__dirname,'LXMarkupFinch.html'),body);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXMarkupFinch.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

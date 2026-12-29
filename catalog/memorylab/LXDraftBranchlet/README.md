@@ -1,5 +1,8 @@
 # LXDraftBranchlet
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Rewrite any earlier question without losing the original conversation. Compare two routes turn by turn, continue either with your own drafts, then export just one route or save the whole tree for later.
 
 [简体中文](README.zh-CN.md) · [Testing](docs/testing.md) · [MIT](LICENSE)
@@ -50,4 +53,4 @@ Expect replies 1, 2, 3 and 4. In reply 3, `result.structuredContent` is a tree w
 
 **LXDraftBranchlet-Source.zip** contains source, browser page and tests. In its top directory, run `node build.cjs` to rebuild the same HTML using built-ins, then `node --test tests/core.cjs tests/adapter.cjs`. Browser checks require external Playwright and a desktop browser. [Test details](docs/testing.md) include the commands and coverage limits.
 
-Version 0.1.0 is the first release candidate. Keep your originals and exported files when changing versions. You can remove the adapter entry from your client and delete the standalone files to stop using it. [Rights and compatibility](RIGHTS.md).
+Version 0.1.1 is the first release candidate. Keep your originals and exported files when changing versions. You can remove the adapter entry from your client and delete the standalone files to stop using it. [Rights and compatibility](RIGHTS.md).

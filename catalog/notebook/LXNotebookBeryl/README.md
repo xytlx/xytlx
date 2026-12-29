@@ -1,4 +1,7 @@
-# LXNotebookBeryl 0.1.0
+# LXNotebookBeryl 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Turn a format 4 notebook into a readable Python script and rebuild it after edits. Review matching cells side by side and see exactly how many outputs, attachments and metadata fields survive. [简体中文](README.zh-CN.md)
 

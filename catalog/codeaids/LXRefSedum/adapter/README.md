@@ -1,4 +1,4 @@
-# LXRefSedum 0.1.0 · Local adapter
+# LXRefSedum 0.1.1 · Local adapter
 
 Expand YAML and trace inherited fields. MIT © 2026 xytlx. Keep main.cjs, core.cjs and LICENSE together. Only send content you can share with your client.
 

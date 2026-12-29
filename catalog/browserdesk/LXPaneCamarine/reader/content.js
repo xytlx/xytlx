@@ -51,8 +51,8 @@ const stories=[
 ]];
 function seascape(warm){
   const [sky,mist,far,mid,water,near,ink,light]=warm
-    ? ['#ffbf8a','#ffedcc','#ed9768','#cd6042','#ffab65','#9d483b','#4d3540','#fff6dc']
-    : ['#8fd4de','#def2e9','#76b7c3','#3b8797','#4ca7b1','#165976','#123b52','#fff7db'];
+    ? ['#b7cdf8','#e9effd','#89abf1','#9b68d7','#a3bef6','#7c46b9','#423750','#e4fbfd']
+    : ['#8fd4de','#def2e9','#76b7c3','#3b8797','#4ca7b1','#165976','#123b52','#e5fbfd'];
   const sun=warm?284:465;
   let waves='',trees='';
   for(let i=0;i<104;i++){
@@ -73,7 +73,7 @@ function seascape(warm){
     '<path fill="'+near+'" d="M900 98 852 106 824 127 757 135 711 148 615 152 624 157 900 165ZM0 84 113 132 207 134 258 149 341 154 367 168 0 182Z"/>'+
     '<path fill="'+light+'" opacity=".8" d="M417 153h102l-41 4h-35ZM465 162h29l-17 4h-44ZM410 176h101l-58 3ZM446 182h64l-41 3h-37ZM356 206h143l-95 4ZM460 218h74l-56 3Z"/>'+
     (warm?'<g transform="translate(385 94)"><path d="M-42 82H51L40 91H-26Z" fill="'+ink+'"/><path d="M0 0v83" stroke="'+ink+'" stroke-width="3"/><path fill="'+light+'" d="M-4 6V75H-41ZM4 23V75H40Z"/></g>':
-    '<g transform="translate(235 25)"><path fill="'+ink+'" d="M-22 32H22V37H-22ZM-16 13H16V32H-16Z"/><path fill="#df6032" d="M-21 13 0 0 21 13ZM-16 37H16L23 136H-23Z"/><path fill="'+light+'" d="M-11 18H11V29H-11ZM-17 38H17L19 66H-19ZM-20 89H20L24 136H-24Z"/><path fill="'+ink+'" d="M-4 102h8v12h-8ZM-3 48h6v8h-6ZM-73 116l20-17 24 17v24h-44Z"/><path fill="'+mist+'" d="M-68 117h37v16h-37Z"/></g>')+
+    '<g transform="translate(235 25)"><path fill="'+ink+'" d="M-22 32H22V37H-22ZM-16 13H16V32H-16Z"/><path fill="#a56ae8" d="M-21 13 0 0 21 13ZM-16 37H16L23 136H-23Z"/><path fill="'+light+'" d="M-11 18H11V29H-11ZM-17 38H17L19 66H-19ZM-20 89H20L24 136H-24Z"/><path fill="'+ink+'" d="M-4 102h8v12h-8ZM-3 48h6v8h-6ZM-73 116l20-17 24 17v24h-44Z"/><path fill="'+mist+'" d="M-68 117h37v16h-37Z"/></g>')+
     '<g fill="'+ink+'">'+trees+'<path d="M0 124 112 138 171 153 220 149 251 152 274 163 301 165 333 191 229 194 189 207 217 211 265 240H0ZM900 174 854 168 826 184 801 186 771 201 704 213 664 240H900Z"/></g>'+
     '<path fill="'+near+'" d="M0 160 76 156 132 175 56 170ZM174 168l69-10 41 17-43-5-22 11ZM815 196l35-17 50 4v19l-39-13ZM301 207l19-10 38 11Z"/>'+
     '<path d="M370 48q10-2 16 7 3-10 14-12m-51 26q7-2 12 5 4-9 11-8m36-36q6-2 12 5 3-8 10-9" fill="none" stroke="'+ink+'" stroke-width="3" stroke-linecap="round"/></g></svg>';

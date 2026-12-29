@@ -1,5 +1,8 @@
 # LXRemarkWinnow
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Find repeated JavaScript comments, compare them with nearby code and download a copy with only the lines you chose to remove. The offline page and the optional MCP adapter use the same review rules.
 
 [简体中文](README.zh-CN.md) · [Test notes](docs/testing.md) · [MIT license](LICENSE)
@@ -44,4 +47,4 @@ Parse the JSON in `result.content[0].text`. Request 3 suggests line 1 with signa
 
 ## Build and test
 
-Extract **LXRemarkWinnow-Source.zip** and work inside its versioned folder. Run `node build.cjs` to rebuild the single HTML file from the local sources. Run `node --test tests/core.cjs tests/adapter.cjs` without extra packages. The [browser tests](docs/testing.md) require an existing Playwright setup. No runtime packages are bundled or needed. Version 0.1.0 is the first local build. See [rights and compatibility](RIGHTS.md).
+Extract **LXRemarkWinnow-Source.zip** and work inside its versioned folder. Run `node build.cjs` to rebuild the single HTML file from the local sources. Run `node --test tests/core.cjs tests/adapter.cjs` without extra packages. The [browser tests](docs/testing.md) require an existing Playwright setup. No runtime packages are bundled or needed. Version 0.1.1 is the first local build. See [rights and compatibility](RIGHTS.md).

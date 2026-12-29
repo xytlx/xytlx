@@ -1,5 +1,8 @@
 # LXTillFolio · 购物小票逐行核对
 
+**0.1.1**  调整了窗口颜色，保留原有文件和偏好设置。
+
+
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 在 Windows 上对照自己拍摄的小票，逐行核对商品、数量、单价和小计，最后另存为 CSV。即使票面总额与明细相符，也可能有商品名识别错误。
@@ -8,7 +11,7 @@
 
 ## 打开程序
 
-1. 选择 0.1.0 版 `LXTillFolio-Windows-x64.zip`，对照可信来源的 `SHA256SUMS.txt` 检查文件。程序未签名。
+1. 选择 0.1.1 版 `LXTillFolio-Windows-x64.zip`，对照可信来源的 `SHA256SUMS.txt` 检查文件。程序未签名。
 2. 右键压缩包，选择“全部解压缩”，双击解压目录里的 **LXTillFolio.exe**。需要 64 位 Windows 和已安装的 .NET Framework 4.8 或兼容的 4.x 更新。
 3. 首次显示英文。点击右上角 **简体中文**，随时可切回 **English**，切换时保留输入和核对进度。仅在本机记住主动选择的语言。
 

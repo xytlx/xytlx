@@ -14,3 +14,10 @@ const html=read('studio.html')
   .replace(/<script src="field.js"><\/script>/,'')
   .replace(/<script src="(core|app).js"><\/script>/g,(_,k)=>'<script>'+scripts[k==='core'?0:1]+'</script>');
 fs.writeFileSync(path.join(__dirname,'LXDraftChicory.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXDraftChicory.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

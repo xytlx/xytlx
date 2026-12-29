@@ -1,5 +1,8 @@
 # LXRemarkWinnow · 生成代码注释精简
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 逐行检查 JavaScript 里的重复注释、复述代码的注释和局部过密的注释。自己决定保留或移除，下载一份修订副本，原文件保持不变。
 
 [English](README.md) · [测试记录](docs/testing.md) · [MIT 许可](LICENSE)
@@ -44,4 +47,4 @@
 
 ## 重建与测试
 
-解压 **LXRemarkWinnow-Source.zip**，进入版本目录。运行 `node build.cjs` 离线重建网页，运行 `node --test tests/core.cjs tests/adapter.cjs` 验证核心及协议。浏览器复测需另有 Playwright，详见[测试记录](docs/testing.md)。0.1.0 为本地首版，附[权利说明](RIGHTS.md)。
+解压 **LXRemarkWinnow-Source.zip**，进入版本目录。运行 `node build.cjs` 离线重建网页，运行 `node --test tests/core.cjs tests/adapter.cjs` 验证核心及协议。浏览器复测需另有 Playwright，详见[测试记录](docs/testing.md)。0.1.1 为本地首版，附[权利说明](RIGHTS.md)。

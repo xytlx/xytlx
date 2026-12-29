@@ -1,4 +1,7 @@
-# LXLanePalisade 0.1.0
+# LXLanePalisade 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Map handoffs between teams, spot steps that cannot be reached and rehearse an order through a decision and parallel work. Everything runs locally in one desktop browser tab.
 
@@ -43,7 +46,7 @@ The seven step types are `start`, `activity`, `decision`, `merge`, `fork`, `join
 - A preview starts at all starts, processes queued steps in order and never executes actions or evaluates conditions. A merge accepts each arrival. A join consumes one arrival from each incoming edge. A missing arrival can block completion. Checks use graph reachability. They cannot prove correctness of guard logic, timing or synchronization.
 - Limits are 12 lanes, 100 steps, 200 routes, 500 preview steps and 250,000 bytes per input file. Titles and step names allow 80 UTF-16 units, lanes 40 and guards 48. Dense routes can cross. Captions may shorten in the drawing. Use the inspector for full labels and the zoom controls for larger diagrams.
 - Files are read only when selected. Downloads go through the browser. No analytics or remote resources. Only the explicit language choice is stored locally when allowed. With blocked storage, a new session starts in English. Editing or importing preserves your own labels across language changes.
-- The text format belongs to this app. There is no external diagram parser or workflow engine. Version 0.1.0 is the initial release. Keep earlier JSON copies to recover prior edits.
+- The text format belongs to this app. There is no external diagram parser or workflow engine. Version 0.1.1 is the initial release. Keep earlier JSON copies to recover prior edits.
 
 ## Build and test
 

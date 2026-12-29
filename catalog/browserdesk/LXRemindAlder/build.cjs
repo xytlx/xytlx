@@ -14,3 +14,10 @@ const html = read('index.html')
   .replace(/<script src="core.js">[\s\S]*<\/script>/,()=>inline('script',['core.js','strings.js','app.js'].map(read).join('\n')))
   .replace('<meta charset="utf-8">',()=>'<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; base-uri \'none\'; form-action \'none\'; '+hashes.join('; ')+'">');
 fs.writeFileSync(path.join(__dirname,'LXRemindAlder.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXRemindAlder.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

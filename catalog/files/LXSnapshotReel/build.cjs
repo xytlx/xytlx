@@ -13,3 +13,10 @@ const html=read('src/index.html').replace(/<!--:(\w+)-->/g,(_,name)=>{
   return sources[name]
 })
 fs.writeFileSync(path.join(__dirname,'LXSnapshotReel.html'),html+'\n')
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXSnapshotReel.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

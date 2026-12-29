@@ -1,5 +1,8 @@
 # LXPauseShoal · 录音静音段回看
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 [English](README.md) · [简体中文](README.zh-CN.md)
 
 在本机查找低音量区间，连同前后语境逐段试听。只在播放时跳过你确认的区间，并可导出原始时间与复核结果。
@@ -28,4 +31,4 @@
 
 ## 源码
 
-版本 0.1.0。解压 **LXPauseShoal-Source.zip**，进入顶层目录，用 Node.js 24 运行 `node build.cjs` 重建网页。用 `node --test tests/core.cjs` 运行核心测试。另见 [测试说明](docs/testing.md)、[版本说明](CHANGELOG.md)、[权利和隐私](RIGHTS.md) 与 [MIT 许可](LICENSE)。
+版本 0.1.1。解压 **LXPauseShoal-Source.zip**，进入顶层目录，用 Node.js 24 运行 `node build.cjs` 重建网页。用 `node --test tests/core.cjs` 运行核心测试。另见 [测试说明](docs/testing.md)、[版本说明](CHANGELOG.md)、[权利和隐私](RIGHTS.md) 与 [MIT 许可](LICENSE)。

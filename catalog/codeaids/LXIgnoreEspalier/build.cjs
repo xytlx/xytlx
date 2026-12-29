@@ -7,3 +7,10 @@ const parts={logo,favicon:Buffer.from(logo).toString('base64'),messages:read('we
   style:read('web/style.css'),core:read('adapter/core.cjs'),ui:read('web/ui.js')};
 const html=read('web/index.html').replace(/{{(\w+)}}/g,(_,k)=>parts[k]);
 fs.writeFileSync(path.join(__dirname,'LXIgnoreEspalier.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXIgnoreEspalier.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

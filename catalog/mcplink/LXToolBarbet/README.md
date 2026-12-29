@@ -1,4 +1,7 @@
-# LXToolBarbet 0.1.0
+# LXToolBarbet 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Match Python docstring entries to an existing MCP tool and add only the missing parameter descriptions you approve. Inspect conflicts and export the complete tool, individual changes and unresolved items.
 

@@ -8,3 +8,10 @@ const parts={logo,icon:'data:image/svg+xml,'+encodeURIComponent(logo),
   sample:JSON.stringify(read('ui/example.md')).replace(/</g,'\\u003c')};
 const html=read('ui/page.html').replace(/%%(\w+)%%/g,(_,key)=>parts[key]);
 fs.writeFileSync(path.join(__dirname,'LXSectionArbor.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXSectionArbor.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

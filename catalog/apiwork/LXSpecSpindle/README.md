@@ -1,4 +1,7 @@
-# LXSpecSpindle 0.1.0
+# LXSpecSpindle 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Turn an OpenAPI document into a Postman v2.1 request collection and review updates without losing local request examples. Compare two files offline, retain old requests until you decide, then replay the same merge from a terminal.
 

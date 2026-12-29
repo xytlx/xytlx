@@ -1,8 +1,11 @@
 # LXClipReedlet · 网页文章转 Markdown
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 把网页正文或选中的一段文字整理成 Markdown 笔记。左栏核对正文，右栏直接改稿，确认后保存到本机。无需笔记账号、服务器或 AI 助手。
 
-[English](README.md) · 0.1.0 · [MIT 许可](LICENSE)
+[English](README.md) · 0.1.1 · [MIT 许可](LICENSE)
 
 ## 直接使用离线版
 

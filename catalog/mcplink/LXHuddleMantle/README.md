@@ -1,8 +1,11 @@
 # LXHuddleMantle
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Pass questions, replies and receipts between separate assistants without a shared server. Each exchange stays linked to its original question. Use a local browser tab as a manual relay or connect the optional MCP stdio adapter.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · Version 0.1.1 · [MIT](LICENSE)
 
 ![Sample room with four assistants and one linked conversation](docs/preview.png)
 

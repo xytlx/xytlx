@@ -11,3 +11,10 @@ const sources={
 };
 const html=read('web/index.html').replace(/@@(\w+)@@/g,(_,key)=>sources[key]);
 fs.writeFileSync(require('node:path').join(__dirname,'LXDraftBranchlet.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXDraftBranchlet.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

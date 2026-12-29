@@ -47,7 +47,7 @@ function dispatch(req) {
         typeof params.clientInfo?.version!=='string') return invalid()
     stage='negotiated'
     return ok({protocolVersion:version,capabilities:{tools:{}},
-      serverInfo:{name:'LXStreamLodestar',version:'0.1.0'}})
+      serverInfo:{name:'LXStreamLodestar',version:'0.1.1'}})
   }
   if (stage!=='ready') return failure(-32002,tr('Initialize first','请先初始化'),id)
   if (method==='tools/list') return ok({tools:[tool]})

@@ -9,3 +9,10 @@ const blocks={
 }
 const html=read('page.html').replace(/<!--(style|logo|script)-->/g,(_,k)=>blocks[k])
 fs.writeFileSync(path.join(__dirname,'LXHunkTrellis.html'),html)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXHunkTrellis.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

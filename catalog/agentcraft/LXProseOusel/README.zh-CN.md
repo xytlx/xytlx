@@ -1,5 +1,8 @@
 # LXProseOusel · 助手文案术语规范器
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 按项目词表校对助手写出的稿件。禁用词只出现一次也会标出来。逐处同意、略过或撤销，最后导出修订稿。[English](README.md)
 
 ## 日常校稿
@@ -58,4 +61,4 @@
 
 解压 **LXProseOusel-Source.zip**，在项目根目录执行 `node build.cjs` 重建单文件。执行 `node --test tests/core.cjs tests/adapter.cjs` 复验核心与适配器。见[测试说明](docs/testing.md)。本版仅实测 Windows 桌面 Chrome 和 Edge，未验证 macOS 真机。
 
-版本 0.1.0 · [MIT 许可](LICENSE) · [独立兼容说明](RIGHTS.md)
+版本 0.1.1 · [MIT 许可](LICENSE) · [独立兼容说明](RIGHTS.md)

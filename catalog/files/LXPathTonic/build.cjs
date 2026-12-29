@@ -16,3 +16,10 @@ const html = read('src/index.html').replace(/@@(\w+)@@/g, (_, k) => {
 const destination = path.join(__dirname,'LXPathTonic.html');
 fs.writeFileSync(destination,html);
 console.log('Built LXPathTonic.html');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXPathTonic.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

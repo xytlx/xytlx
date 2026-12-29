@@ -79,7 +79,7 @@ function connection(catalog) {
         !core.object(p.clientInfo) || typeof p.clientInfo.name!=='string'||typeof p.clientInfo.version!=='string') return bad();
       stage=1;
       return ok({protocolVersion:version,capabilities:{resources:{},tools:{}},
-        serverInfo:{name:'LXResourceCairnlet',version:'0.1.0'}});
+        serverInfo:{name:'LXResourceCairnlet',version:'0.1.1'}});
     }
     if(stage!==2) return fail(id,-32002,tr('Complete initialization first','请先完成初始化'));
     try {

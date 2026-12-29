@@ -11,3 +11,10 @@ const map={
 };
 const page=read('web/index.html').replace(/@@(\w+)@@/g,(_,key)=>map[key]);
 fs.writeFileSync(path.join(__dirname,'LXCommentLacuna.html'),page);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXCommentLacuna.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

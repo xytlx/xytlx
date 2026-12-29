@@ -1,8 +1,11 @@
 # LXClipReedlet
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Save a selected passage or the main article as an editable Markdown note. Review the cleaned text alongside the draft, adjust the source and save locally. No account, server or installation is needed for the offline edition.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · Version 0.1.1 · [MIT](LICENSE)
 
 ![The offline workspace with a sample article and editable Markdown](docs/preview.png)
 

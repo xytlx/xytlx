@@ -1,5 +1,8 @@
 # LXPactLinden
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 See what disappears when an MCP client reads only text or only structured data. Compare three views of one captured result, then create a reusable JSON copy with a text fallback.
 
 [简体中文](README.zh-CN.md) · [Adapter guide](adapter/README.md) · [Test notes](docs/testing.md) · [MIT](LICENSE)
@@ -65,7 +68,7 @@ Successful responses also include the same JSON serialized in a text block. The 
 - One CallToolResult or JSON-RPC 2.0 success envelope with a string or safe integer ID. Object-shaped structured data only. The utility checks channel shapes, without validating media or arbitrary extensions. Protocol errors and batches are unsupported.
 - Up to 256 KiB per record, 300 blocks, 48 levels of nesting and 512 KiB per MCP line. Duplicate object keys and unsafe numeric conversions are rejected. Use strings for exact large numbers. A draft that would exceed the limits is refused.
 - Projections and copies exclude non-text payloads, annotations, protocol metadata and extension fields. A nested `_meta` key inside the object withholds the object and prevents drafting. An empty result without usable text or an object cannot be exported. A copy keeps the response ID and explicit error flag. Literal text, including JSON already embedded in a string, and ordinary object fields are not scrubbed. Review before sharing.
-- First release 0.1.0. No migration or automatic setup. Retain originals to revert any changes you apply elsewhere.
+- First release 0.1.1. No migration or automatic setup. Retain originals to revert any changes you apply elsewhere.
 
 ## Rebuild and verify
 

@@ -60,7 +60,7 @@ test('real process responds without EOF, accepts fragmented and coalesced frames
 test('all three tools return real range, adjacent intervals and unchanged inclusive records',()=>{
   const [hello,a,b,c]=exchange([init,ready,call(2,'conversation_range',{transcript}),
     call(3,'conversation_gaps',{transcript}), call(4,'conversation_slice',{transcript,from:rows[1].timestamp,to:rows[1].timestamp})])
-  assert.equal(hello.result.serverInfo.version,'0.1.0')
+  assert.equal(hello.result.serverInfo.version,'0.1.1')
   const [range,gaps,slice]=[a,b,c].map(r=>{
     assert.equal(r.result.isError,false)
     assert.deepEqual(JSON.parse(r.result.content[0].text),r.result.structuredContent)

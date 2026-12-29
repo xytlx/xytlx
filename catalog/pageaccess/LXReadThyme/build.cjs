@@ -10,3 +10,10 @@ const html=read('desk.html')
   .replace('src="48.png"',()=> 'src="data:image/png;base64,'+read('48.png','base64')+'"')
   .replace(/<script src="([a-z]+\.js)"><\/script>/g,(_,file)=>'<script>\n'+read(file)+'</script>');
 fs.writeFileSync(path.join(__dirname,'LXReadThyme.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXReadThyme.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

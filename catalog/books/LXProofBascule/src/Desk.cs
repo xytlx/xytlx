@@ -17,8 +17,8 @@ using System.Web.Script.Serialization;
 using Microsoft.Win32;
 
 [assembly:AssemblyTitle("LXProofBascule")]
-[assembly:AssemblyVersion("0.1.0.0")]
-[assembly:AssemblyFileVersion("0.1.0.0")]
+[assembly:AssemblyVersion("0.1.1.0")]
+[assembly:AssemblyFileVersion("0.1.1.0")]
 [assembly:AssemblyCopyright("Copyright 2026 xytlx")]
 
 namespace Proof
@@ -239,7 +239,7 @@ namespace Proof
             }
             Text("Status",key==null ? line : T(key));
             Text("Secondary",key==null ? other : "");
-            Find<TextBlock>("Status").Foreground=Color(key==null?"#D0CEE7":key=="saved"?"#86EBCF":"#FFBCAB");
+            Find<TextBlock>("Status").Foreground=Color(key==null?"#D0CEE7":key=="saved"?"#86EBCF":"#DBC1F9");
         }
 
         void Panel(string mode)
@@ -358,7 +358,7 @@ namespace Proof
         string Title(Pair p) { return "A "+Number(p.A)+"   /   B "+Number(p.B); }
         static string Tint(Pair p)
         {
-            return p.State=="changed"?"#FFB382":p.State=="added"?"#7DE2EE":p.State=="removed"?"#FF96B5":"#B3B4D1";
+            return p.State=="changed"?"#ABC4F7":p.State=="added"?"#7DE2EE":p.State=="removed"?"#CBA5F7":"#B3B4D1";
         }
 
         FrameworkElement Tile(Imprint image, int index, string label)

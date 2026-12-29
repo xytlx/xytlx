@@ -1,5 +1,8 @@
 # LXFrameCensus 动画序列缺帧检查
 
+**0.1.1**  调整了窗口颜色，保留原有文件和偏好设置。
+
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [测试说明](docs/testing.md) · [许可证](LICENSE)
 
 合成视频前，检查 PNG 和 JPEG 渲染序列。选择镜头后，点击问题行即可在胶片条上查看相邻帧。一次导出全部镜头的重渲和复核任务。

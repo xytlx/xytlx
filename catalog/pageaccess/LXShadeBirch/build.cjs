@@ -62,3 +62,10 @@ function chunk(type,data) {
   return result;
 }
 fs.writeFileSync('extension/32.png',toolbarIcon(read('icon.svg')));
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXShadeBirch.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

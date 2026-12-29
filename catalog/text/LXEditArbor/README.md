@@ -1,5 +1,8 @@
 # LXEditArbor
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Review existing CriticMarkup edits in a local Markdown or text file. Compare the marked draft with a clean preview, decide one change at a time, and save a separate record of your decisions.
 
 [Read in Simplified Chinese](README.zh-CN.md) · [Testing and rebuilding](docs/testing.md) · [Release notes](CHANGELOG.md)

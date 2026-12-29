@@ -12,7 +12,7 @@ function Assert-Rejected([scriptblock]$action,[string]$code) {
 Add-Type -AssemblyName PresentationFramework,PresentationCore,System.IO.Compression.FileSystem,System.IO.Compression
 $exePath = (Resolve-Path -LiteralPath $Exe).ProviderPath
 $assembly = [Reflection.Assembly]::LoadFrom($exePath)
-Assert-True ($assembly.GetName().Version -eq [Version]'0.1.0.0') 'Version mismatch'
+Assert-True ($assembly.GetName().Version -eq [Version]'0.1.1.0') 'Version mismatch'
 $dir=Join-Path ([IO.Path]::GetTempPath()) ('page-test-'+[Guid]::NewGuid().ToString('N'))
 [void][IO.Directory]::CreateDirectory($dir)
 $none=[Threading.CancellationToken]::None
@@ -52,7 +52,7 @@ try {
             $stream=$zip.GetEntry(('page-{0:D3}.png' -f $n)).Open()
             $buf=[IO.MemoryStream]::new(); $stream.CopyTo($buf);$stream.Dispose()
             $image=[Windows.Media.Imaging.BitmapFrame]::Create([IO.MemoryStream]::new($buf.ToArray()))
-            Assert-True ($image.PixelHeight -eq 1200 -and $image.PixelWidth -eq 960) 'Dimensions'
+            Assert-True ($image.PixelHeight -eq 1200 -and $image.PixelWidth -eq 960) "Dimensions $($image.PixelWidth) x $($image.PixelHeight)"
             Assert-True ([Linq.Enumerable]::SequenceEqual($buf.ToArray(),$doc.Render($n,1200,$none))) 'Different page rendered'
         }
     } finally { $zip.Dispose() }

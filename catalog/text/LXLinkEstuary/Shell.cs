@@ -20,8 +20,8 @@ using LinePath = System.Windows.Shapes.Path;
 [assembly: AssemblyCompany("xytlx")]
 [assembly: AssemblyProduct("LXLinkEstuary")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 xytlx")]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyFileVersion("0.1.1.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 
 namespace Estuary
@@ -35,7 +35,7 @@ namespace Estuary
         public string Label { get { return Engine.Caption(Link.State,Zh); } }
         public string Spoken { get { return Literal+"   "+Position+"   "+Label; } }
         public string Ink { get {
-            return new[]{"#23604C","#A02C1F","#824707","#594678"}[(int)Link.State];
+            return new[]{"#23604C","#7327CA","#124dc2","#594678"}[(int)Link.State];
         }}
         public string Symbol { get {
             switch (Link.State) {
@@ -151,7 +151,7 @@ namespace Estuary
         void DrawContours()
         {
             var canvas=Find<Canvas>("Contours");
-            var ink=Color("#DED0B7");
+            var ink=Color("#C7D2E6");
             for (int ring=0;ring<11;ring++) {
                 var line=new Polyline { Stroke=ink,StrokeThickness=1 };
                 for (int a=0;a<=360;a+=2) {
@@ -216,8 +216,8 @@ namespace Estuary
 
         void Highlight(Button b,bool active,bool dark)
         {
-            b.Background=active ? Color(dark?"#313A32":"#F6DDCF") : Brushes.Transparent;
-            b.Foreground=active ? Color(dark?"#FFFFFF":"#8C2B1B") : Color("#464A41");
+            b.Background=active ? Color(dark?"#313A32":"#D8E2F8") : Brushes.Transparent;
+            b.Foreground=active ? Color(dark?"#FFFFFF":"#6723B4") : Color("#45494E");
             AutomationProperties.SetItemStatus(b,active?Say("Selected","已选中"):"");
         }
         void SetAction(string key,string label)
@@ -334,13 +334,13 @@ namespace Estuary
             foreach(string key in new[]{"Pick","Open","Save","Rescan"}) Button(key).IsEnabled=!Busy;
             var message=Text("Message");
             var symbol=Find<LinePath>("Signal");
-            string status,ink="#4D554D",bg="#F3EFE5";
+            string status,ink="#4D554D",bg="#EBEFF6";
             string path="M3 8 V6 A5 5 0 0 1 13 6 V8 M1 8 H15 V17 H1 Z M8 11 V14";
             if (Busy) {
                 status=saving ? Say("Checking originals and saving a copy…","正在复核原件并保存副本…") : Say("Reading notes and checking links…","正在读取笔记并检查链接…");
                 path="M1 3 H15 M1 9 H11 M1 15 H6";
             } else if (Error!=null) {
-                status=Error.Describe(Zh); ink="#912817"; bg="#FFE4D8";
+                status=Error.Describe(Zh); ink="#681ebe"; bg="#E0E9FC";
                 path="M8 1 L16 16 H0 Z M8 6 V11 M8 12 V14";
             } else if (Output!=null) {
                 status=Say("Saved all notes and report.txt in ","全部笔记和 report.txt 已保存至 ")+Path.GetFileName(Output);
@@ -363,7 +363,7 @@ namespace Estuary
             var line=new StackPanel { Orientation=Orientation.Horizontal };
             line.Children.Add(new LinePath {
                 Data=Geometry.Parse(folder?"M1 3 H7 L9 5 H17 V15 H1 Z M1 7 H17":"M3 1 H11 L15 5 V17 H3 Z M11 1 V5 H15 M6 9 H12 M6 12 H10"),
-                Stroke=Color(folder?"#925536":"#62675C"),StrokeThickness=1.3,StrokeLineJoin=PenLineJoin.Round,
+                Stroke=Color(folder?"#3f62aa":"#60656C"),StrokeThickness=1.3,StrokeLineJoin=PenLineJoin.Round,
                 VerticalAlignment=VerticalAlignment.Center, Width=19,Height=19 });
             line.Children.Add(new TextBlock {Text=label,Margin=new Thickness(7,0,0,0),VerticalAlignment=VerticalAlignment.Center,
                 FontWeight=folder?FontWeights.SemiBold:FontWeights.Normal});
@@ -436,7 +436,7 @@ namespace Estuary
         {
             var panel=new DockPanel();
             var mark=new LinePath { Data=Geometry.Parse(last?"M6 0 V7 Q6 13 12 13 H23":"M6 0 V26 M6 13 H23"),
-                Stroke=Color("#C75D41"),StrokeThickness=1.9, Width=30,Height=26, VerticalAlignment=VerticalAlignment.Top };
+                Stroke=Color("#9764D1"),StrokeThickness=1.9, Width=30,Height=26, VerticalAlignment=VerticalAlignment.Top };
             panel.Children.Add(mark);
             panel.Children.Add(new TextBlock {Text=path,FontFamily=new FontFamily("Consolas, Microsoft YaHei UI"),
                 TextWrapping=TextWrapping.Wrap,FontSize=15,Margin=new Thickness(1,3,0,2)});

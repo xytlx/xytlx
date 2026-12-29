@@ -13,7 +13,7 @@ for(let i=0;i<argv.length;i++){
 }
 const t=(en,zh)=>lang==='zh-CN'?zh:en
 const version='2025-11-25',limit=4000000
-const usage='LXFolderPuffin 0.1.0\nnode main.cjs [--lang en|zh-CN] [--cli [--json]]\n'+t(
+const usage='LXFolderPuffin 0.1.1\nnode main.cjs [--lang en|zh-CN] [--cli [--json]]\n'+t(
   'Default: MCP stdio. --cli reads UTF-8 stdin (JSON, CSV, links or tool arguments) to EOF and prints a Markdown directory. --json returns tree, unclassified, markdown and skipped. Only declared public rows qualify. Confirm plain links with confirmLinks in a JSON request.',
   '默认启动 MCP 标准输入输出服务。--cli 从标准输入读取 UTF-8 的 JSON、CSV、链接或工具参数，读完输出 Markdown 目录。--json 输出目录树、未归类、Markdown 和跳过数。只收录明确公开的仓库，裸链接需在 JSON 参数中设置 confirmLinks 确认。')
 const tool={
@@ -52,7 +52,7 @@ function reply(line){
   if(method==='initialize'){
     if(state!==0 || typeof params.protocolVersion!=='string' || !object(params.capabilities) || !object(params.clientInfo))return invalid()
     state=1
-    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXFolderPuffin',version:'0.1.0'}})
+    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXFolderPuffin',version:'0.1.1'}})
   }
   if(state!==2)return error(-32002,t('Complete initialization first','请先完成初始化'),id)
   if(method==='tools/list')return ok({tools:[tool]})

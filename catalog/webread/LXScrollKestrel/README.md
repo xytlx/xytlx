@@ -1,4 +1,7 @@
-# LXScrollKestrel 0.1.0
+# LXScrollKestrel 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Tune vertical wheel speed on one web page, pause instantly and try the same settings in an offline reader. Use a slower pace to follow a paragraph or speed up a long page without changing system settings.
 

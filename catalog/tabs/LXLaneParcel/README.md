@@ -1,8 +1,11 @@
 # LXLaneParcel
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Preview the exact order of selected tabs, append them to an existing window and undo the last move if both tab strips still match.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · MIT
+[简体中文](README.zh-CN.md) · Version 0.1.1 · MIT
 
 ![Practice workspace with two selected tabs](docs/preview.png)
 

@@ -1,8 +1,11 @@
 # LXSlidePeony
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Sort video cards already displayed on a page by date, duration or views. Pick a few, adjust their order and save a watchlist you can edit later. Your original page and account stay unchanged.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · Version 0.1.1 · [MIT](LICENSE)
 
 ![Sample video library and viewing order](docs/preview.png)
 

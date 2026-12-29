@@ -119,7 +119,7 @@ function serve(){
       const elicitation=p.capabilities.elicitation
       form=object(elicitation)&&(Object.keys(elicitation).length===0||object(elicitation.form))
       initialized=true
-      return ok(id,{protocolVersion:VERSION,capabilities:{tools:{}},serverInfo:{name:'LXClaspRosehip',version:'0.1.0'}})
+      return ok(id,{protocolVersion:VERSION,capabilities:{tools:{}},serverInfo:{name:'LXClaspRosehip',version:'0.1.1'}})
     }
     if(!ready) return err(id,-32002,t('Initialize and send notifications/initialized first','请先初始化并发送 notifications/initialized'))
     if(method==='tools/list'){

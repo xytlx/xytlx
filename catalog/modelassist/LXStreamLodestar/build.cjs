@@ -11,3 +11,10 @@ const output=read('ui/index.html')
   .replace('ICON_URL',()=> 'data:image/svg+xml;base64,'+Buffer.from(icon).toString('base64'))
   .replace('/*SCRIPT*/',()=>script)
 fs.writeFileSync(path.join(__dirname,'LXStreamLodestar.html'),output)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXStreamLodestar.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

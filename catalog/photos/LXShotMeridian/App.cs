@@ -11,8 +11,8 @@ using System.Runtime.Versioning;
 [assembly: AssemblyDescription("Read-only photo clock comparison")]
 [assembly: AssemblyCompany("xytlx")]
 [assembly: AssemblyCopyright("Copyright 2026 xytlx")]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyFileVersion("0.1.1.0")]
 [assembly: TargetFramework(".NETFramework,Version=v4.8")]
 
 namespace LXShotMeridian

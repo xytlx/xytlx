@@ -106,7 +106,7 @@ function renderWave(t){
   const n=Math.max(10,Math.floor(canvas.clientWidth/3.2)),step=w/n;
   for(let i=0;i<n;i++){
     const a=Math.max(2,levels[Math.floor(i*levels.length/n)]*h*.85);
-    ctx.fillStyle=i*step<px?'#fff3df':t.color;
+    ctx.fillStyle=i*step<px?'#f0f4fe':t.color;
     ctx.fillRect(i*step,(h-a)/2,Math.max(1,step*.62),a);
   }
   if(px>0){ctx.fillStyle='#fff';ctx.fillRect(px,0,2*devicePixelRatio,h)}

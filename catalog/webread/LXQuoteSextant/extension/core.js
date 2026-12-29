@@ -167,7 +167,7 @@ function quoteEngine(operation, target) {
     clear();
     if (CSS.highlights.has(marker)) fail('restricted');
     const sheet=new CSSStyleSheet();
-    sheet.replaceSync('::highlight(lx-quote-sextant){background-color:#ffd481;color:#142f45;text-decoration:underline #935415;}');
+    sheet.replaceSync('::highlight(lx-quote-sextant){background-color:#cbdbfa;color:#142f45;text-decoration:underline #1e5bd5;}');
     document.adoptedStyleSheets=[...document.adoptedStyleSheets,sheet];
     const mark=new Highlight(focus);
     CSS.highlights.set(marker,mark);

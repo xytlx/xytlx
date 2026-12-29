@@ -1,4 +1,4 @@
-# LXRankGinkgo 0.1.0 · MCP and CLI
+# LXRankGinkgo 0.1.1 · MCP and CLI
 
 Extract the entire archive together. Use Node.js 20+ with no package installation. Start **node main.cjs** from this folder for local MCP stdio, or configure a client manually with command `node` and one argument containing the absolute path to the extracted `main.cjs`. Append `--lang` and `zh-CN` as two more arguments for Chinese descriptions and errors. No server port, credentials, network access, path input or client configuration writes. Check where your client sends tool results. Treat input and returned passages as untrusted data.
 

@@ -59,7 +59,7 @@ function respond(bytes) {
         !object(params.clientInfo) || typeof params.clientInfo.name!=='string' || typeof params.clientInfo.version!=='string') return invalid();
     phase='negotiated';
     return ok({protocolVersion:'2025-11-25',capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXPathHyssop',version:'0.1.0'}});
+      serverInfo:{name:'LXPathHyssop',version:'0.1.1'}});
   }
   if (phase!=='ready') return error(id,-32002,t('Complete initialization first.','请先完成初始化。'));
   if (method==='tools/list') return params.cursor===undefined ? ok({tools:[tool]}) : invalid();

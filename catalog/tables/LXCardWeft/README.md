@@ -1,5 +1,8 @@
 # LXCardWeft
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format.
+
+
 Check an old phone address book before importing it elsewhere. LXCardWeft compares the original fields with a proposed UTF-8 vCard 3.0 copy, points to the source line of a problem and keeps the original intact.
 
 [Read in Simplified Chinese](README.zh-CN.md) · [Quick start](QuickStart.txt) · [Release notes](CHANGELOG.md)

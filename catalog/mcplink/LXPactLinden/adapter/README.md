@@ -1,4 +1,4 @@
-# LXPactLinden adapter 0.1.0
+# LXPactLinden adapter 0.1.1
 
 Inspect one MCP tool response locally or generate its text and JSON compatibility copy. Requires Node.js 20 or later. Keep all extracted files together. There are no npm runtime packages.
 

@@ -16,3 +16,10 @@ const html = read('src/page.html').replace(/{{(\w+)}}/g,(_,k)=>{
   return parts[k]
 })
 fs.writeFileSync(path.join(__dirname,'LXCitePebble.html'),html)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXCitePebble.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

@@ -76,11 +76,11 @@ namespace LXFrameCensus
                 g.Pop();
                 g.DrawEllipse(Ink("#13212A"),new Pen(Ink("#B9F5E4"),2),new Point(218,77),9,9);
                 g.DrawEllipse(Ink("#7AE3CA"),null,new Point(218,77),3,3);
-                var sunset=new LinearGradientBrush(Color.FromRgb(82,93,163), Color.FromRgb(247,146,108),90);
+                var sunset=new LinearGradientBrush(Color.FromRgb(82,93,163), Color.FromRgb(196,154,246),90);
                 g.PushClip(new RectangleGeometry(new Rect(219,111,166,67),4,4));
                 g.DrawRectangle(sunset,null,new Rect(219,111,166,67));
-                g.DrawEllipse(Ink("#FFDC9F"),null,new Point(325,142),21,21);
-                Shape(g,"#835574","M216 133L238 138L259 126L294 145L308 142L347 157L387 128V180H216Z");
+                g.DrawEllipse(Ink("#D4E1FB"),null,new Point(325,142),21,21);
+                Shape(g,"#705a8a","M216 133L238 138L259 126L294 145L308 142L347 157L387 128V180H216Z");
                 Shape(g,"#483F64","M215 139L241 151L271 139L309 161L334 153L357 135L366 139L388 120V181H215Z");
                 Shape(g,"#152434","M215 146L259 158L284 152L328 169L387 145V181H215Z");
                 g.Pop();

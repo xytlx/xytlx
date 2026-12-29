@@ -10,7 +10,7 @@ chrome.action.onClicked.addListener(async tab => {
   } catch {
     const title=zh?'此页受限，请在普通 HTTP 或 HTTPS 网页上重试。':'Restricted page. Try a regular HTTP or HTTPS page.';
     await chrome.action.setTitle({tabId,title:'LXSpotVetch · '+title});
-    await chrome.action.setBadgeBackgroundColor({tabId,color:'#ac341b'});
+    await chrome.action.setBadgeBackgroundColor({tabId,color:'#7d29dd'});
     await chrome.action.setBadgeText({tabId,text:'!'});
   }
 });

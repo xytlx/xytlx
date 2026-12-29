@@ -22,7 +22,7 @@ const fmt=x=>x==null?'—':esc(JSON.stringify(x));
 const ms=n=>n==null?'—':n<1000?n+' ms':+(n/1000).toFixed(3)+' s';
 const number=n=>n==null?'—':esc(n);
 const pad=n=>String(n).padStart(2,'0');
-const color=i=>['#b7a3ff','#ffbe72','#54ddc1','#81c7ff','#ee97c6'][i%5];
+const color=i=>['#b7a3ff','#b5cbf8','#54ddc1','#81c7ff','#c7a2f0'][i%5];
 const flagText=flags=>flags.map(t).join(' · ');
 const badEvent=e=>e.flags.length || ['orphan','duplicate','ambiguous','invalid','failed'].includes(e.type);
 function sample() {
@@ -144,7 +144,7 @@ function transport() {
   $('step').disabled=pos>=lines.length;$('export').disabled=!pos;
   const n=lines.length;
   $('ticks').innerHTML=full.events.filter((_,i)=>i%Math.ceil(n/200)===0).map(e=>
-    `<b style="left:${100*e.line/n}%;height:${e.type==='progress'?50:92}%;background:${e.line>pos?'#43455e':badEvent(e)?'#ffbe72':'#b7a3ff'}"></b>`).join('');
+    `<b style="left:${100*e.line/n}%;height:${e.type==='progress'?50:92}%;background:${e.line>pos?'#43455e':badEvent(e)?'#b5cbf8':'#b7a3ff'}"></b>`).join('');
 }
 function render() {
   const threshold=parseInt($('threshold').value)*1000;

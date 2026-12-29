@@ -1,4 +1,4 @@
-# LXSignalChive 0.1.0
+# LXSignalChive 0.1.1
 
 Analyze one redacted MCP startup exchange offline using the CLI or a local stdio server. The supported server revision is 2025-11-25.
 

@@ -14,3 +14,10 @@ const parts={
 const html=read('web/index.html').replace(/@@(\w+)@@/g,(_,name)=>parts[name])
   .replace(/\{icon:(\w+)\}/g,'<svg class="icon" aria-hidden="true"><use href="#i-$1"/></svg>');
 writeFileSync(join(__dirname,'LXIndentLark.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXIndentLark.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

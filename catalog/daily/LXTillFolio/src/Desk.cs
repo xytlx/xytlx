@@ -180,7 +180,7 @@ namespace Till
             Place(true);Summary();
         }
         void Notice(string en,string zh) {
-            El<Border>("Notice").Background=Ink("#FFE4A8");noticeEn=en;noticeZh=zh;Text("Message").Text=T(en,zh);
+            El<Border>("Notice").Background=Ink("#B0F2F8");noticeEn=en;noticeZh=zh;Text("Message").Text=T(en,zh);
             Show(El<Border>("Notice"),true);
         }
         void ClearNotice(){Show(El<Border>("Notice"),false);}
@@ -333,17 +333,17 @@ namespace Till
             };
             outer.Children.Add(number);
             var value=new TextBlock{Text=amount,FontFamily=new FontFamily("Consolas"),FontSize=small?15:17,
-                VerticalAlignment=VerticalAlignment.Center,Foreground=Ink(amount.StartsWith("-")?"#913D19":"#1A3D32"),
+                VerticalAlignment=VerticalAlignment.Center,Foreground=Ink(amount.StartsWith("-")?"#1F50B4":"#1A3D32"),
                 FontWeight=FontWeights.Bold,TextTrimming=TextTrimming.CharacterEllipsis,MaxWidth=small?95:148};
             DockPanel.SetDock(value,Dock.Right);outer.Children.Add(value);
-            var state=new TextBlock{Text=status,Foreground=Ink(row.Done?"#13674B":"#82480B"),
+            var state=new TextBlock{Text=status,Foreground=Ink(row.Done?"#13674B":"#124DC3"),
                 Width=small?78:121,VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(4,0,8,0),
                 FontSize=13,TextTrimming=TextTrimming.CharacterEllipsis};
             DockPanel.SetDock(state,Dock.Right);outer.Children.Add(state);
             var product=new TextBlock{Text=name,FontSize=small?14:15,FontWeight=FontWeights.SemiBold,
                 TextTrimming=TextTrimming.CharacterEllipsis,Foreground=Ink("#1E3E33"),VerticalAlignment=VerticalAlignment.Center};
             outer.Children.Add(product);
-            node.Content=new Border{Child=outer,BorderThickness=new Thickness(0,0,0,1),BorderBrush=Ink("#DBE1D5")};
+            node.Content=new Border{Child=outer,BorderThickness=new Thickness(0,0,0,1),BorderBrush=Ink("#DBE0E5")};
             Hint(node,String.Join("   ",(i+1).ToString(),name,status,amount)+(row.Source==""?"":"\n"+row.Source));
         }
         void Summary() {
@@ -361,14 +361,14 @@ namespace Till
             else if(!r.Done && !r.Box.IsEmpty)
                 reason.Text+=T("  ·  Compare with the image","  ·  对照原图");
             else if(r.Box.IsEmpty && !r.Done)reason.Text+=T("  ·  Qty and unit price are optional","  ·  数量和单价可一同留空");
-            reason.Foreground=Ink(r.Done?"#17604B":"#7D410C");
+            reason.Foreground=Ink(r.Done?"#17604B":"#1248B6");
             reason.ToolTip=reason.Text+"\n"+r.Source;
             var sum=Text("Sum");
             sum.Text=Book.Complete?Ledger.Money(Book.Sum):"—";
             sum.ToolTip=sum.Text;
             var total=Line.Number(Book.Total);
             var label=Text("Match");
-            label.Foreground=Ink("#853E13");
+            label.Foreground=Ink("#194BB0");
             if(!Book.Complete) label.Text=T("Fill in every line amount.","请补全每行小计。");
             else if(!total.HasValue) label.Text=T("Enter the total printed on the receipt.","请输入票面实付总额。");
             else if(total.Value!=Book.Sum)

@@ -1,4 +1,4 @@
-# LXRepoBoughlet CLI 0.1.0
+# LXRepoBoughlet CLI 0.1.1
 
 Extract the entire adapter into a separate directory. Run with Node.js 20+ in that directory. No install, Git, network or host setup is required. Use your own local project paths in place of the examples.
 

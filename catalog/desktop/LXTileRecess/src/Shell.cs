@@ -28,7 +28,7 @@ namespace Tile {
         int ticks;
         bool exiting,allowExit,updating;
         string notice="",mapKey,rendered;
-        readonly string[] accents={"#6FF4D6","#92B9FF","#C8AEFF","#FFD397","#FFAFC4","#9CE5FF"};
+        readonly string[] accents={"#6FF4D6","#92B9FF","#C8AEFF","#CBDBFA","#D7B9F8","#9CE5FF"};
 
         public Shell(string folder) {
             this.folder=folder;
@@ -224,7 +224,7 @@ namespace Tile {
             bool empty=plan.Count==0;
             bool arranging=live && plan.Any(x=>!x.Window.Touched);
             Label("Status",T(preview?"ready":live?(arranging?"working":"running"):mode));
-            Get<Ellipse>("Light").Fill=Ink(preview?"#92B9FF":live?"#65EDD2":"#FFBB95");
+            Get<Ellipse>("Light").Fill=Ink(preview?"#92B9FF":live?"#65EDD2":"#B4CAF8");
             string reason=Session.Reason;
             if(preview && Session.AwaitingWake>0)reason="asleep";
             if(normal && notice!="")reason=notice;

@@ -6,7 +6,7 @@ const flag=argv.indexOf('--lang');
 const language=flag===-1?'en':argv.splice(flag,2)[1];
 const zh=language==='zh-CN';
 const say=(en,cn)=>zh?cn:en;
-const usage='LXAssemblyRook 0.1.0\nnode main.cjs [--lang en|zh-CN] [--review | --help]\n'+say(
+const usage='LXAssemblyRook 0.1.1\nnode main.cjs [--lang en|zh-CN] [--review | --help]\n'+say(
   'Default: local MCP stdio. --review reads one JSON object (diff, threads) from stdin and writes Markdown. No file paths as input.',
   '默认启动本机 MCP 标准输入输出服务。--review 从标准输入读取一个含 diff 和 threads 的 JSON 对象，输出审阅清单。请勿传入文件路径。');
 if(argv.length>1||(argv.length&&!['--help','--review'].includes(argv[0]))){
@@ -64,7 +64,7 @@ function dispatch(req){
     if(phase||typeof p.protocolVersion!=='string'||!object(p.clientInfo)||!object(p.capabilities))return invalid();
     phase=1;
     return {result:{protocolVersion:version,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXAssemblyRook',version:'0.1.0'}}};
+      serverInfo:{name:'LXAssemblyRook',version:'0.1.1'}}};
   }
   if(req.method==='ping')return {result:{}};
   if(phase!==2)return fault(-32002,say('Initialize the session first','请先初始化会话'));

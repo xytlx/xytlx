@@ -52,7 +52,7 @@ function processLine(line){
     if(phase||typeof params.protocolVersion!=='string'||!object(params.clientInfo)||
       typeof params.clientInfo.name!=='string'||typeof params.clientInfo.version!=='string'||!object(params.capabilities))return bad();
     phase=1;
-    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXSchemaBelfry',version:'0.1.0'}});
+    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXSchemaBelfry',version:'0.1.1'}});
   }
   if(phase!==2)return error(id,-32002,t('Initialize the session first.','请先初始化会话。'));
   if(method==='tools/list')return ok({tools:[tool]});

@@ -1,5 +1,8 @@
 # LXParaReedlet
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format. Corrected fractional scaling at small window sizes.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md)
 
 Paste a long passage, skip code blocks and listen one paragraph at a time. The highlighted paragraph stays in view as playback advances. Select an earlier paragraph to hear it again.

@@ -1,4 +1,7 @@
-# LXRepoBoughlet 0.1.0
+# LXRepoBoughlet 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Bundle selected text from several local repositories into one Markdown file. Inspect exact UTF-8 costs, keep same-named files distinct by alias and download a separate JSON index explaining what made the cut.
 

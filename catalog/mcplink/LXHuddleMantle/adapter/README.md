@@ -1,4 +1,4 @@
-# LXHuddleMantle 0.1.0 · MCP stdio
+# LXHuddleMantle 0.1.1 · MCP stdio
 
 Extract the whole adapter folder. Node.js 20+ is required. No package installation, SDK or account is needed. In an MCP host, choose stdio, set the command to `node` and the first argument to the absolute path to this folder's `main.cjs`. Add `--lang` and `zh-CN` as separate arguments for Simplified Chinese descriptions and errors. Default and invalid preferences use English. The server never edits the host configuration.
 

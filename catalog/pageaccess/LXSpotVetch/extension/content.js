@@ -36,34 +36,34 @@
   style.textContent=`
     * {box-sizing:border-box}
     section {position:fixed;top:22px;right:22px;width:min(326px,calc(100vw - 44px));max-height:calc(100vh - 44px);overflow:auto;
-      background:#fffdf5;color:#1b2c40;box-shadow:0 7px 34px #162c4633,0 0 0 1px #142c451c;padding:19px;
+      background:#fcfdfe;color:#1b2c40;box-shadow:0 7px 34px #162c4633,0 0 0 1px #142c451c;padding:19px;
       pointer-events:auto;font:15px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;border-radius:9px}
     section.left{right:auto;left:22px}
     header,footer,.row,.count{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-    header{justify-content:space-between;border-bottom:1px solid #ccc9bd;padding-bottom:10px}
+    header{justify-content:space-between;border-bottom:1px solid #c4cad1;padding-bottom:10px}
     strong{font:bold 19px Georgia,serif;color:#174ba2}
     h2{font:600 23px/1.25 Georgia,"Microsoft YaHei",serif;margin:17px 0 8px}
     p{margin:0 0 14px;color:#495667}
     button{color:#233852;font:600 14px/1.25 "Segoe UI","Microsoft YaHei",sans-serif;background:transparent;cursor:pointer;
       border-radius:5px;min-height:37px;border:1px solid #a4adba;padding:7px 12px}
-    button:hover{background:#e9eff8}button:focus-visible{outline:3px solid #ab401d;outline-offset:2px}
+    button:hover{background:#e9eff8}button:focus-visible{outline:3px solid #8234dd;outline-offset:2px}
     [aria-pressed=true]{color:#174ba2;text-decoration:underline;text-underline-offset:4px}
     header button,footer button{border:0;min-height:32px;padding:4px;font-size:13px}
     footer{justify-content:space-between;margin-top:12px}
-    footer button:last-child{color:#973218}
-    .count{justify-content:space-between;font-weight:600;margin:16px 0;color:#af3618}
+    footer button:last-child{color:#7121cc}
+    .count{justify-content:space-between;font-weight:600;margin:16px 0;color:#802be2}
     .count b{font:bold 26px Georgia}
     .row button{flex:auto}
     .row button:first-child{background:#174ba2;color:white;border-color:transparent}
-    .row button[data-action=jump]{background:#b63919}
+    .row button[data-action=jump]{background:#8534e3}
     .row button:first-child:hover{filter:brightness(.88)}
     small{font-size:13px;color:#526172}
     .mark{position:fixed;pointer-events:none;box-shadow:inset 4px 0 #1959b4,inset 0 0 0 1px #1959b488;
       background:#317be510;border-radius:2px}
     .mark:before{content:'';position:absolute;left:0;top:0;width:19px;height:25px;
       background:#1959b4;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%)}
-    .mark.new{box-shadow:inset 4px 0 #b63919;background:#d54b1d12}
-    .mark.new:before{background:#b63919}`;
+    .mark.new{box-shadow:inset 4px 0 #8534e3;background:#9a56e812}
+    .mark.new:before{background:#8534e3}`;
   const panel=document.createElement('section');
   panel.setAttribute('aria-label','LXSpotVetch');
   const mark=document.createElement('div');

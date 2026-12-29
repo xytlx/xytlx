@@ -29,4 +29,4 @@ const html = read('src/index.html').replace(/\[\[(\w+)\]\]/g, (_,key)=>{
   if(!parts[key]) throw Error('Missing component '+key)
   return parts[key]
 })
-fs.writeFileSync(process.argv[2] || path.join(__dirname,'LXFeedTerrace.html'),html+'\n')
+fs.writeFileSync(process.argv[2] || path.join(__dirname,'LXFeedTerrace.html'),require('./workspace.cjs')(html+'\n'))

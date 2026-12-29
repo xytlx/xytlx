@@ -61,7 +61,7 @@ function respond(msg) {
       || typeof params.clientInfo.name!=='string'||typeof params.clientInfo.version!=='string') return bad();
     phase=1;
     return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXSchemaTruss',version:'0.1.0'}});
+      serverInfo:{name:'LXSchemaTruss',version:'0.1.1'}});
   }
   if (phase!==2) return fail(id,-32002,t('Initialize the session first.','请先初始化会话。'));
   if (method==='tools/list') return 'cursor' in params ? bad() : ok({tools:[tool]});

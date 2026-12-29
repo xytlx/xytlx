@@ -1,5 +1,8 @@
 # LXEditArbor · 文稿审阅意见逐条处理
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 [English](README.md) · [测试与重建](docs/testing.md)
 
 在本机打开带 CriticMarkup 修订的 Markdown 或文本文件，一边对照原稿和清稿，一边决定每条建议的去留。

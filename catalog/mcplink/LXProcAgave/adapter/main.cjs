@@ -49,7 +49,7 @@ function dispatch(req){
     if(state!=='new'||typeof p?.protocolVersion!=='string'||!p.protocolVersion||
        !object(p.capabilities)||typeof p.clientInfo?.name!=='string'||typeof p.clientInfo.version!=='string')return invalid();
     state='init';
-    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXProcAgave',version:'0.1.0'}});
+    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXProcAgave',version:'0.1.1'}});
   }
   if(state!=='ready')return error(-32002,tr('Initialize the server first.','请先初始化服务。'));
   if(method==='tools/list')return p?.cursor?invalid():ok({tools:[spec]});

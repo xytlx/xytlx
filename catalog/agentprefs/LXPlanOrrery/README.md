@@ -1,4 +1,7 @@
-# LXPlanOrrery 0.1.0
+# LXPlanOrrery 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Name Markdown plans consistently across projects, preview collisions and keep the next number in a portable index. [简体中文](README.zh-CN.md)
 

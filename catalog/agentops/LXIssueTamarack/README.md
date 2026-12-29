@@ -1,12 +1,15 @@
 # LXIssueTamarack
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Combine issues from several repositories into one release, check conflicting milestone dates and see exactly what remains open. Double-click **LXIssueTamarack.html** to work offline.
 
 [简体中文](README.zh-CN.md) · [CLI and MCP](adapter/README.md) · [Test evidence](docs/testing.md)
 
 ![Release board with four synthetic repositories](docs/preview.png)
 
-## First release • 0.1.0
+## First release • 0.1.1
 
 Use the HTML file alone in a modern desktop browser with JavaScript enabled. No installation, token, server or extension is needed. The optional Adapter ZIP is for Node.js clients. The Source ZIP includes the build and tests. Check downloaded files against SHA256SUMS.txt.
 
@@ -48,4 +51,4 @@ Expected results in `content[0].text` are 50% closed with a date conflict and a 
 
 The HTML processes selected files in memory and downloads only requested exports. It stores only an explicit language preference when browser storage is available. Default and invalid preferences use English. The Node adapter uses standard streams only. Neither component fetches repositories, writes issues, requests credentials nor sends telemetry. Review exported content and your assistant's privacy settings before sharing.
 
-Run `node build.cjs` from the source root to rebuild the standalone HTML from web/, icon.svg and adapter/core.cjs. Run `node --test tests/core.cjs tests/adapter.cjs` for dependency-free checks. Browser tests require separate local Playwright and desktop browsers. See [testing](docs/testing.md). Version 0.1.0 is the first release. Preserve original files and a JSON backup before changing versions. MIT © 2026 xytlx.
+Run `node build.cjs` from the source root to rebuild the standalone HTML from web/, icon.svg and adapter/core.cjs. Run `node --test tests/core.cjs tests/adapter.cjs` for dependency-free checks. Browser tests require separate local Playwright and desktop browsers. See [testing](docs/testing.md). Version 0.1.1 is the first release. Preserve original files and a JSON backup before changing versions. MIT © 2026 xytlx.

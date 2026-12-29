@@ -1,5 +1,8 @@
 # LXPanelHeather
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Use the keyboard to scroll a particular sidebar, table or code block without moving its neighbors. The browser extension numbers the panels currently in view. A separate offline practice page lets you try the controls with example data or your own text.
 
 [简体中文](README.zh-CN.md) · [Test evidence](docs/testing.md) · [Rights](RIGHTS.md)
@@ -39,13 +42,13 @@ The extension has no default global shortcut. It handles these keys only in an a
 - The extension targets visible native HTML scroll containers in the main document, ordered top-to-bottom and then left-to-right. It skips the document scroller, frames, form fields, recognized editors and interactive grids. No scanning inside shadow roots. Browser pages, protected sites, extension pages, file URLs and built-in document viewers are outside scope. Hidden or partly covered panes may be missed. Scroll snapping, transformed layouts, custom scrolling, virtualized widgets, sites that replace focus, and earlier keyboard handlers may affect results. Directional boundary isolation covers handled keyboard commands, not mouse wheels or site scripts.
 - For an empty result, bring a scrollable element into view and scan again. For restricted pages, switch to a normal website. If the current focus is in an editor, click a non-editable spot first. To remove, exit navigation and remove the extension on the extensions page. Refresh an affected tab if the extension was disabled mid-session.
 
-## Version 0.1.0
+## Version 0.1.1
 
 Initial release with a Manifest V3 extension and offline practice page. No installation of Node.js or packages is needed for normal use. Keep the extracted folder when using the extension. To roll back a future update, exit navigation, remove the updated unpacked copy and load the retained version. The source ZIP is for inspection and development. Compare each file's SHA-256 with `SHA256SUMS.txt` before use.
 
 ## Rebuild and test
 
-Extract **LXPanelHeather-Source.zip** and enter `LXPanelHeather-0.1.0`. Use Node.js 20+ for the built-in-only build and unit tests. The generated `LXPanelHeather.html` should match the supplied file byte for byte.
+Extract **LXPanelHeather-Source.zip** and enter `LXPanelHeather-0.1.1`. Use Node.js 20+ for the built-in-only build and unit tests. The generated `LXPanelHeather.html` should match the supplied file byte for byte.
 
 ```sh
 node build.cjs

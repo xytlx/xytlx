@@ -1,5 +1,8 @@
 # LXSymbolCairn｜编辑器符号索引桥
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 用本地快照区分同名函数、查看父子关系和复制定义位置。也可以让可信 MCP 客户端只读查询选定的快照。[English](README.md)
 
 ## 双击体验
@@ -30,4 +33,4 @@
 
 ## 源码与测试
 
-0.1.0 为首版本地交付。解压 **LXSymbolCairn-Source.zip** 后在源码根目录运行 `node build.cjs` 重建网页。可用 Python 3.10 或更高版本运行 `python build-vsix.py` 在空闲文件名下构建 VSIX。适配器包根目录直接放 adapter/ 内所有文件。运行 `node --test tests/core.cjs tests/adapter.cjs`。详见[测试记录](docs/testing.md)、[权利说明](RIGHTS.md)与 [MIT 许可](LICENSE)。
+0.1.1 为首版本地交付。解压 **LXSymbolCairn-Source.zip** 后在源码根目录运行 `node build.cjs` 重建网页。可用 Python 3.10 或更高版本运行 `python build-vsix.py` 在空闲文件名下构建 VSIX。适配器包根目录直接放 adapter/ 内所有文件。运行 `node --test tests/core.cjs tests/adapter.cjs`。详见[测试记录](docs/testing.md)、[权利说明](RIGHTS.md)与 [MIT 许可](LICENSE)。

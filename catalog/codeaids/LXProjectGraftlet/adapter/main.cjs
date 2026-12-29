@@ -71,7 +71,7 @@ function handle(message) {
       !object(params.clientInfo) || typeof params.clientInfo.name!=='string' ||
       typeof params.clientInfo.version!=='string') return bad();
     state='negotiated';
-    return ok({protocolVersion:version,capabilities:{tools:{}},serverInfo:{name:'LXProjectGraftlet',version:'0.1.0'}});
+    return ok({protocolVersion:version,capabilities:{tools:{}},serverInfo:{name:'LXProjectGraftlet',version:'0.1.1'}});
   }
   if (state!=='ready') return failure(id,-32002,msg('Initialize the session first','请先完成初始化'));
   if (method==='tools/list') return ok({tools:[tool]});

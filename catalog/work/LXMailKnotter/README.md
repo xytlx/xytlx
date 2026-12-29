@@ -1,5 +1,8 @@
 # LXMailKnotter
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md)
 
 Turn a batch of saved email messages into a task list. Review subjects, senders and sent dates side by side with editable tasks, then save a CSV or Markdown checklist. Everything runs in one offline HTML file.

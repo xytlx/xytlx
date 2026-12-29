@@ -20,7 +20,7 @@ function diagram(g,options={}){
     const words=parts.slice(0,lines)
     return words.map((w,i)=>`<text x="${x}" y="${y+(i-(words.length-1)/2)*(size+2)+size*.34}" fill="${fill}" font-size="${size}" font-weight="600">${esc(w)}</text>`).join('')
   }
-  const ink='#183f4a',line='#416f79',hot='#b44b10',green='#516f29'
+  const ink='#183f4a',line='#416f79',hot='#1d62ea',green='#2a7353'
   const marks=[line,hot,'#08736e'].map((color,i)=>`<marker id="arr${i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 10 5 0 10Z" fill="${color}"/></marker>`).join('')
   const bands=rows.map((r,i)=>{
     const y=r.y+r.h/2
@@ -54,7 +54,7 @@ function diagram(g,options={}){
     }
     if(e.guard){
       const w=Math.min(88,Math.max(42,units(e.guard)*14+18))
-      badges+=`<g><title>${esc(e.guard)}</title><rect x="${gx-w/2}" y="${gy-12}" width="${w}" height="24" rx="6" fill="#fff0d9" stroke="#e59e5d"/>${label(e.guard,gx,gy,5,14,'#8b3a0b',1)}</g>`
+      badges+=`<g><title>${esc(e.guard)}</title><rect x="${gx-w/2}" y="${gy-12}" width="${w}" height="24" rx="6" fill="#edf2fd" stroke="#8eaded"/>${label(e.guard,gx,gy,5,14,'#1149ba',1)}</g>`
     }
     return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${active?3.3:1.9}" stroke-linejoin="round" marker-end="url(#arr${idx})"/>`
   }).join('')
@@ -64,13 +64,13 @@ function diagram(g,options={}){
     const box=(width,h,r,fill,stroke,sw=1.8)=>`<rect x="${-width/2}" y="${-h/2}" width="${width}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
     let shape='',caption='',hh=56
     if(type==='activity'){
-      shape=box(w,56,13,'#e1edbc',green)
-      caption=label(n.label,0,0,7.2,15.5,'#2e461b')
+      shape=box(w,56,13,'#c9f1df',green)
+      caption=label(n.label,0,0,7.2,15.5,'#1c4734')
     }else if(type==='decision'||type==='merge'){
       const h=type==='decision'?42:24
       hh=h*2
-      shape=`<path d="M0 ${-h} L${w/2} 0 0 ${h} ${-w/2} 0Z" stroke-linejoin="round" fill="#ffe5bc" stroke="#c35b19" stroke-width="2.4"/>`
-      caption=type==='decision'?label(n.label,0,0,4.1,14.5,'#71300e'):label(n.label,0,43,7,14,ink)
+      shape=`<path d="M0 ${-h} L${w/2} 0 0 ${h} ${-w/2} 0Z" stroke-linejoin="round" fill="#dfe8fc" stroke="#3c74e6" stroke-width="2.4"/>`
+      caption=type==='decision'?label(n.label,0,0,4.1,14.5,'#123d94'):label(n.label,0,43,7,14,ink)
     }else{
       const bar=type==='fork'||type==='join'
       shape=bar?box(10,64,4,ink,ink,0):`<circle r="14" fill="${type==='end'?'#fff':ink}" stroke="${ink}" stroke-width="2.5"/>`+(type==='end'?`<circle r="9" fill="${ink}"/>`:'')
@@ -79,7 +79,7 @@ function diagram(g,options={}){
     }
     const seen=trace?.path.includes(id),problem=issues.some(i=>i.id===id)
     const focus=current||selectedNow?box(Math.max(w+16,40),hh+16,16,'none',current?'#007c74':'#14718a',2.5).replace('<rect ',`<rect ${current?'':'stroke-dasharray="5 4"'} `):''
-    const state=problem||seen||current?`<g transform="translate(${w/2} ${-hh/2-3})"><circle r="11" fill="${problem?'#a83320':'#08736e'}" stroke="white" stroke-width="2"/>${problem?label('!',0,0,2,14,'white'):current?'<path d="M-3 -5 5 0 -3 5Z" fill="white"/>':'<path d="M-5 0 -1 4 5 -4" stroke="white" stroke-width="2" fill="none"/>'}</g>`:''
+    const state=problem||seen||current?`<g transform="translate(${w/2} ${-hh/2-3})"><circle r="11" fill="${problem?'#7b2bd7':'#08736e'}" stroke="white" stroke-width="2"/>${problem?label('!',0,0,2,14,'white'):current?'<path d="M-3 -5 5 0 -3 5Z" fill="white"/>':'<path d="M-5 0 -1 4 5 -4" stroke="white" stroke-width="2" fill="none"/>'}</g>`:''
     const desc=esc(`${n.label} · ${translate(type)} · ${g.lanes.find(l=>l.id===n.lane).label} · ${id}`)
     return `<g transform="translate(${x} ${y})" ${ui?`data-node="${id}" tabindex="0" role="button" aria-pressed="${selectedNow}" aria-label="${desc}"`:''}><title>${desc}</title>
       ${box(Math.max(w,40),hh+10,8,'transparent','none',0)}${focus}${shape}${caption}${state}</g>`

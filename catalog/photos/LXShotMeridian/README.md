@@ -1,5 +1,8 @@
 # LXShotMeridian
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md)
 
 Compare two cameras’ JPEG timestamps offline. Check whether a difference comes from a recorded UTC offset, a date boundary or a possible clock mismatch. Preview a correction against a shared scene and save a text list of photos to review. Original files stay unchanged.
@@ -26,7 +29,7 @@ One pair can estimate a constant difference only. Matching two different moments
 
 ## Coverage and privacy
 
-- Version 0.1.0 reads JPEG EXIF DateTimeOriginal and OffsetTimeOriginal to whole seconds. Missing, malformed or ambiguous values can prevent conversion. RAW, video, sidecars, GPS and subseconds are outside this version.
+- Version 0.1.1 reads JPEG EXIF DateTimeOriginal and OffsetTimeOriginal to whole seconds. Missing, malformed or ambiguous values can prevent conversion. RAW, video, sidecars, GPS and subseconds are outside this version.
 - Offset conversion uses the installed Windows time zone rules. Historical rules can vary with system updates. A numeric offset alone cannot identify a region.
 - Only the selected files are used. The preview can be unavailable for large or unsupported JPEGs. The metadata scan is bounded. A preview may use the stored pixel orientation.
 - No network service or telemetry. The app stores only the explicit language choice in `%LOCALAPPDATA%\LXShotMeridian\language.txt`. If storage fails, the choice lasts for the session. Clear the workspace or close the app to discard selections. To remove it, delete the extracted folder and optionally that preference. Reports remain where you saved them.

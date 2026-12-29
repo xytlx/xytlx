@@ -1,4 +1,4 @@
-# LXResetGnomon 适配器 0.1.0
+# LXResetGnomon 适配器 0.1.1
 
 按明确提供的时刻计算重置券窗口、限流恢复倒计时，输出排程或日历文本。不会读取账户、代用额度或恢复任务。[English](README.md)
 

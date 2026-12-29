@@ -8,3 +8,10 @@ const html=read('src/page.html').replace(/\{\{(core|app|style|icon|favicon|licen
   return read('src/'+k+(k==='style'?'.css':'.js'));
 });
 fs.writeFileSync('LXWirePetal.html',html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXWirePetal.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

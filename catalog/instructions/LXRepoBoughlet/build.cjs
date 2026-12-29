@@ -10,3 +10,10 @@ const parts={
 }
 if(/<\/script/i.test(parts.JS)) throw Error('Unexpected closing script tag')
 fs.writeFileSync(path.join(__dirname,'LXRepoBoughlet.html'),read('web/index.html').replace(/\{\{([A-Z]+)\}\}/g,(_,key)=>parts[key]))
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXRepoBoughlet.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

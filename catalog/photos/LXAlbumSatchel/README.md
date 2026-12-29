@@ -1,5 +1,8 @@
 # LXAlbumSatchel
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format.
+
+
 English · [Simplified Chinese](README.zh-CN.md)
 
 Take a small photo collection to a computer with no internet connection. Arrange local JPEG and PNG files, add titles and export one ZIP. The recipient needs a desktop browser and the extracted files.

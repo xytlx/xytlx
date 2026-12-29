@@ -1,4 +1,7 @@
-# LXCallTrellor 0.1.0
+# LXCallTrellor 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Highlight one interaction in a sequence diagram, style individual participants and export the result as SVG or PNG. Keep the source and styles together in an editable project, entirely offline.
 

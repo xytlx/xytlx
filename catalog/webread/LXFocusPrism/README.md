@@ -1,4 +1,7 @@
-# LXFocusPrism 0.1.0
+# LXFocusPrism 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Read an article or a selected passage in a quiet local tab and go back to the original page without losing your place. The separate offline file also works with plain text, without installing the extension.
 

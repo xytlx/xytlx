@@ -83,7 +83,7 @@ namespace LXFrameCensus
                 {
                     code=Coral;
                     outline.BorderBrush=Coral;
-                    outline.Background=Art.Ink("#382429");
+                    outline.Background=Art.Ink("#2f253a");
                     var missing=Text(L("Missing","缺帧"),compact?12:14,Coral,true);
                     missing.HorizontalAlignment=HorizontalAlignment.Center;
                     box.Children.Add(missing);

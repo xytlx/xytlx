@@ -177,7 +177,7 @@ namespace LX {
             Label("State").Text=state=="ready"?L("Ready to play","可以播放"):
                 state=="muted"?L("Muted","已静音"):state=="zero"?L("Volume at zero","音量为零"):
                 state=="quiet"?L("Quiet hours active","安静时段生效中"):L("Check settings","请检查设置");
-            Label("State").Foreground=Part<Ellipse>("Dot").Fill=Ink(state=="ready"?"#69EFCA":"#FFD393");
+            Label("State").Foreground=Part<Ellipse>("Dot").Fill=Ink(state=="ready"?"#69EFCA":"#CBDBFA");
             Label("Percent").Text=o.Level.ToString(CultureInfo.InvariantCulture)+"%";
             quiet.Content=o.Quiet?L("On","开启"):L("Off","关闭");
             Label("DayText").Text=o.Start<0||o.End<0?L("Use 24-hour time, HH:mm.","请使用 24 小时制 HH:mm。"):
@@ -202,7 +202,7 @@ namespace LX {
             if (languageError) s+=L(" Language is temporary. Check write access."," 语言偏好无法保存，请检查写入权限。");
             Label("Feedback").Text=s;
             Label("Feedback").Foreground=Ink(languageError||Array.IndexOf(new[]{"storage","no-device","interval","same","time"},feedback)>=0?
-                "#FFD292":"#BBCDE0");
+                "#C9D9FA":"#BBCDE0");
         }
         async void Preview() {
             if (playing) return;
@@ -249,7 +249,7 @@ namespace LX {
                 info+=L(" No sound was played."," 本次模拟未播放声音。");
             }
             Label("Outcome").Text=title;
-            Label("Outcome").Foreground=Ink(outcome==null?"#F1F5FF":outcome=="would-play"?"#69EFCA":"#FFD292");
+            Label("Outcome").Foreground=Ink(outcome==null?"#F1F5FF":outcome=="would-play"?"#69EFCA":"#C9D9FA");
             Label("Detail").Text=info;
         }
 

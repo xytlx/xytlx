@@ -1,4 +1,4 @@
-# LXToolMarquetry 0.1.0 · CLI and stdio adapter
+# LXToolMarquetry 0.1.1 · CLI and stdio adapter
 
 Convert synthetic tool definitions locally and recover names from a saved map. Extract the adapter ZIP and run `node main.cjs --help` in its folder. Node.js 20+ is required. No packages, credentials, model or network connection are needed. The adapter reads stdin, writes stdout and never runs, forwards or configures another tool.
 

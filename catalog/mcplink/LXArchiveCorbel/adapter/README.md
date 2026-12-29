@@ -1,4 +1,4 @@
-# LXArchiveCorbel 0.1.0 · stdio
+# LXArchiveCorbel 0.1.1 · stdio
 
 Read a single ZIP without extracting its entries to disk. Keep all files together. Use Node.js 20 or newer. No dependencies or setup scripts are required.
 

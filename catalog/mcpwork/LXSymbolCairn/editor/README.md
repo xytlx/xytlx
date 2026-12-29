@@ -1,4 +1,4 @@
-# LXSymbolCairn 0.1.0
+# LXSymbolCairn 0.1.1
 
 Export symbol positions for offline navigation. In a trusted local folder, run **LXSymbolCairn: Export Symbol Snapshot** and select saved source files with an existing document symbol provider. Wait for language support if needed. Check the preview before choosing **Save snapshot as…** and a new local JSON filename. Esc cancels. Use **LXSymbolCairn: English / 简体中文** to change language.
 

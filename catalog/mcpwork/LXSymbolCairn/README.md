@@ -1,5 +1,8 @@
 # LXSymbolCairn
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Browse a selected editor symbol snapshot, distinguish same-named definitions and give a local MCP client read-only lookups without sharing source text. [简体中文](README.zh-CN.md)
 
 ![The Orbit Kit example in the offline explorer](docs/preview.png)
@@ -32,4 +35,4 @@ Extract **LXSymbolCairn-Adapter.zip**. Configure your trusted MCP client manuall
 
 ## Build and test
 
-Version 0.1.0 is the initial local distribution. **LXSymbolCairn-Source.zip** contains the source and tests. Run `node build.cjs` from its extracted root to reproduce the HTML. Build the optional VSIX with `python build-vsix.py` (Python 3.10+ and a fresh output filename). The adapter ZIP contains the files in adapter/ at archive root. No runtime packages or external scripts are needed. Run `node --test tests/core.cjs tests/adapter.cjs`. See [test evidence](docs/testing.md), [rights](RIGHTS.md) and [MIT license](LICENSE).
+Version 0.1.1 is the initial local distribution. **LXSymbolCairn-Source.zip** contains the source and tests. Run `node build.cjs` from its extracted root to reproduce the HTML. Build the optional VSIX with `python build-vsix.py` (Python 3.10+ and a fresh output filename). The adapter ZIP contains the files in adapter/ at archive root. No runtime packages or external scripts are needed. Run `node --test tests/core.cjs tests/adapter.cjs`. See [test evidence](docs/testing.md), [rights](RIGHTS.md) and [MIT license](LICENSE).

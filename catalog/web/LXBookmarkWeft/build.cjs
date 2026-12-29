@@ -18,3 +18,10 @@ const parts = {
 };
 const result = read('src/page.html').replace(/@([A-Z]+)@/g, (_,name) => parts[name]);
 fs.writeFileSync(path.join(__dirname,'LXBookmarkWeft.html'), result);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXBookmarkWeft.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

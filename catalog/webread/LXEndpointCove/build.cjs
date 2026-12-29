@@ -9,3 +9,10 @@ const html = get('index.html')
   .replace('src="icon48.png"','src="data:image/png;base64,'+icon+'"')
   .replace(/<script src="([\w.]+)"><\/script>/g,(_,name)=>'<script>\n'+get(name)+'</script>');
 fs.writeFileSync(path.join(__dirname,'LXEndpointCove.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXEndpointCove.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

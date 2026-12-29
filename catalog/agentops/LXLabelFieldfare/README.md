@@ -1,8 +1,11 @@
 # LXLabelFieldfare
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 See which issues would move, which rules would compete and where a chain would loop before changing a board. Replay the same event history with two rulesets, then export the evidence for review.
 
-[简体中文](README.zh-CN.md) · MIT · 0.1.0
+[简体中文](README.zh-CN.md) · MIT · 0.1.1
 
 ![Sample board and rule trace](docs/preview.png)
 

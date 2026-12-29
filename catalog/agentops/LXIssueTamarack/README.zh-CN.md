@@ -1,5 +1,8 @@
 # LXIssueTamarack · 跨仓库里程碑看板
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 把不同仓库里的里程碑和单独议题归入同一个发布目标，核对剩余工作、日期差异和重开事项。
 
 [English](README.md) · [命令行与 MCP](adapter/README.md) · [测试记录](docs/testing.md)
@@ -52,4 +55,4 @@ Get-Content -Raw -Encoding utf8 issues.csv | node main.cjs --cli --gaps --lang z
 
 ## 验证和版本
 
-0.1.0 为首版。可对照 SHA256SUMS.txt 检查文件。源码包根目录运行 `node build.cjs` 重建网页，`node --test tests/core.cjs tests/adapter.cjs` 运行核心与进程测试。浏览器测试需要另备 Playwright 和桌面浏览器。升级前保留原文件和 JSON 备份。MIT © 2026 xytlx。
+0.1.1 为首版。可对照 SHA256SUMS.txt 检查文件。源码包根目录运行 `node build.cjs` 重建网页，`node --test tests/core.cjs tests/adapter.cjs` 运行核心与进程测试。浏览器测试需要另备 Playwright 和桌面浏览器。升级前保留原文件和 JSON 备份。MIT © 2026 xytlx。

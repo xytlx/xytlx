@@ -56,7 +56,7 @@ function respond(request) {
     if(phase!=='new'||typeof params.protocolVersion!=='string'||!object(params.capabilities)||
       !object(params.clientInfo)||typeof params.clientInfo.name!=='string'||typeof params.clientInfo.version!=='string') return bad()
     phase='negotiated'
-    return ok({protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXResetGnomon',version:'0.1.0'}})
+    return ok({protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXResetGnomon',version:'0.1.1'}})
   }
   if(phase!=='ready') return fault(id,-32002,tr('Initialize the session first.','请先初始化会话。'))
   if(method==='tools/list') return ok({tools})

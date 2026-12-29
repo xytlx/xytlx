@@ -13,7 +13,7 @@ function exit(message,code){
   process.stderr.write(message+'\n');
   process.exitCode=code;
 }
-const info={name:'LXPromptTiller',version:'0.1.0'};
+const info={name:'LXPromptTiller',version:'0.1.1'};
 const capabilities={prompts:{listChanged:false}};
 const legacy=['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
 const modern='2026-07-28';

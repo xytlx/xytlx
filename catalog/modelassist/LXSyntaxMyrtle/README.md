@@ -1,5 +1,8 @@
 # LXSyntaxMyrtle
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Check a batch of model replies against one JSON schema, jump to each failing field and export the replies that passed. [简体中文](README.zh-CN.md)
 
 ## Start offline
@@ -68,6 +71,6 @@ The page limits imported files to 2 MiB and pasted batches to 524,288 units incl
 
 ## Source and checks
 
-Extract **LXSyntaxMyrtle-Source.zip**, open a terminal in the extracted project and run `node build.cjs` to recreate the HTML from the source. Run `node --test tests/core.cjs` and `node --test tests/adapter.cjs`. See [testing](docs/testing.md) for desktop checks. This is version 0.1.0. To remove it, close the page, remove any manual assistant entry and delete the files you extracted.
+Extract **LXSyntaxMyrtle-Source.zip**, open a terminal in the extracted project and run `node build.cjs` to recreate the HTML from the source. Run `node --test tests/core.cjs` and `node --test tests/adapter.cjs`. See [testing](docs/testing.md) for desktop checks. This is version 0.1.1. To remove it, close the page, remove any manual assistant entry and delete the files you extracted.
 
 [MIT](LICENSE) · [Rights and compatibility](RIGHTS.md)

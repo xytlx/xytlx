@@ -1,4 +1,7 @@
-# LXStripQuince 0.1.0
+# LXStripQuince 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Review tracking parameters one at a time and copy a share link you have checked. Each occurrence is independent, even if two fields have the same name.
 

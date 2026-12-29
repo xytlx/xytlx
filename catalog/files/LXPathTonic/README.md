@@ -1,5 +1,8 @@
 # LXPathTonic
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md) · [Release notes](CHANGELOG.md)
 
 Check a folder or a list of relative paths before handing files to a Windows user. Compare names, see which entries could collide, and export a review sheet. **The app never renames, moves or uploads files.**
@@ -32,7 +35,7 @@ The first proposal becomes `Audio/_CON (3).wav` because the simpler alternatives
 
 ## Scope and limits
 
-Version 0.1.0 screens common Windows device names, forbidden characters, trailing dots and spaces, direction controls, duplicate paths, file/folder conflicts and case or Unicode variants. A visible ␠ denotes a trailing space in the preview. Proposed paths use forward slashes and NFC normalization. The checker reserves existing sibling names before allocating suffixes and keeps shared directory changes consistent. Input order can break ties.
+Version 0.1.1 screens common Windows device names, forbidden characters, trailing dots and spaces, direction controls, duplicate paths, file/folder conflicts and case or Unicode variants. A visible ␠ denotes a trailing space in the preview. Proposed paths use forward slashes and NFC normalization. The checker reserves existing sibling names before allocating suffixes and keeps shared directory changes consistent. Input order can break ties.
 
 **Not sure** keeps every entry marked **To verify** using Windows rules as a reference. Absolute paths, drive prefixes and empty or traversal components require manual correction. Length warnings start at 260 UTF-16 units for a relative path or above 255 for a component. The checker cannot see the destination prefix, its existing files, application settings or volume-specific comparisons. Test important transfers on the receiving system.
 

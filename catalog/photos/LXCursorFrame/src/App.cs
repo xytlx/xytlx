@@ -14,9 +14,9 @@ using System.Windows.Threading;
 using R = System.Drawing.Rectangle;
 
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
-[assembly: AssemblyInformationalVersion("0.1.0")]
+[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyFileVersion("0.1.1.0")]
+[assembly: AssemblyInformationalVersion("0.1.1")]
 [assembly: AssemblyProduct("LXCursorFrame")]
 [assembly: AssemblyTitle("LXCursorFrame")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 xytlx")]
@@ -150,7 +150,7 @@ namespace Frame {
             ApplyZoom();
             Label("Status",status);
             bool warn=Array.IndexOf(new[]{"failed","badsize","saveerror","exists","pref","off"},status)>=0;
-            var color=new SolidColorBrush(warn?Color.FromRgb(255,213,147):Color.FromRgb(191,205,218));
+            var color=new SolidColorBrush(warn?Color.FromRgb(204,220,250):Color.FromRgb(191,205,218));
             Get<TextBlock>("Status").Foreground=color;
             Get<System.Windows.Shapes.Path>("Dot").Fill=warn?color:(Brush)Body.Resources["Cyan"];
         }

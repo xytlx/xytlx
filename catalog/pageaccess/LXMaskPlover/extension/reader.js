@@ -157,7 +157,7 @@
       transform:'translateX(-50%)','z-index':'2147483647',width:'max-content','max-width':'94vw'});
     const shadow=dock.attachShadow({mode:'open'});
     const sheet=new CSSStyleSheet();
-    sheet.replaceSync('section{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;background:#2d203c;color:#fff;font:15px/1.4 system-ui,sans-serif;padding:12px 15px;border-radius:16px;box-shadow:0 9px 30px #20052e33}strong{padding:0 12px 0 4px}output{color:#ead7ff;margin-right:14px}button{border:1px solid #826896;background:#453556;color:white;border-radius:7px;font:600 14px system-ui;padding:9px 13px;cursor:pointer}button:last-child{background:#ebd7ff;color:#2d1b3c}button:focus-visible{outline:3px solid #ffd393}button:hover{border-color:white}');
+    sheet.replaceSync('section{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;background:#2d203c;color:#fff;font:15px/1.4 system-ui,sans-serif;padding:12px 15px;border-radius:16px;box-shadow:0 9px 30px #20052e33}strong{padding:0 12px 0 4px}output{color:#ead7ff;margin-right:14px}button{border:1px solid #826896;background:#453556;color:white;border-radius:7px;font:600 14px system-ui;padding:9px 13px;cursor:pointer}button:last-child{background:#ebd7ff;color:#2d1b3c}button:focus-visible{outline:3px solid #cbdbfa}button:hover{border-color:white}');
     shadow.adoptedStyleSheets=[sheet];
     const bar=document.createElement('section');
     const brand=document.createElement('strong');

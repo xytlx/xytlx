@@ -238,13 +238,13 @@ function plot(){
 }
 const headers=a=>'<thead><tr>'+a.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead>';
 const cells=r=>r.counts.map(x=>'<td>'+numeral(x)+'</td>').join('');
-const color=m=>values('model').indexOf(m)%5;
-const modelName=m=>`<span class="modelName"><i style="--index:${color(m)}"></i>${label(m)}</span>`;
+const color=m=>['#0072b2','#d55e00','#009e73','#cc79a7','#e69f00','#56b4e9','#292929'][values('model').indexOf(m)%7];
+const modelName=m=>`<span class="modelName"><i style="--series:${color(m)}"></i>${label(m)}</span>`;
 function modelTable(){
   const body=current.models.map((r,i)=>{
     const share=(100*r.total/current.total).toFixed(1);
     return `<tr><td><button data-model="${i}" class="link">${modelName(r.model)}</button></td>
-      <td><div class="portion"><span><i style="width:${share}%;--index:${color(r.model)}"></i></span>${share}%</div></td>${cells(r)}<td><b>${numeral(r.total)}</b></td><td>${usd(r.cost)}</td></tr>`;
+      <td><div class="portion"><span><i style="width:${share}%;--series:${color(r.model)}"></i></span>${share}%</div></td>${cells(r)}<td><b>${numeral(r.total)}</b></td><td>${usd(r.cost)}</td></tr>`;
   }).join('');
   return `<section class="box tableBox"><div class="bar"><h2>${t('Model breakdown','模型分布')}</h2>${button('showRates',icon('rates')+t('Edit rates','编辑单价'),'link')}</div>
   <div class="scroll" tabindex="0" role="region" aria-label="${t('Models','模型')}"><table>${headers([t('Model','模型'),t('Share','占比'),...columns(),t('Total tokens','Token 总量'),t('Est. USD','估算美元')])}<tbody>${body}</tbody></table></div></section>`;

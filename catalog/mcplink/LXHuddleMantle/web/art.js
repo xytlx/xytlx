@@ -26,8 +26,8 @@ function icon(name){
 }
 function avatar(name){
   const n=info.roles.indexOf(name)%4;
-  const bg=['#bdd7ff','#ffcca9','#c9baff','#a7e5cd'][n];
-  const ink=['#173c9b','#8e3812','#4d3493','#155d53'][n];
+  const bg=['#bdd7ff','#c5d6fa','#c9baff','#a7e5cd'][n];
+  const ink=['#173c9b','#174bb5','#4d3493','#155d53'][n];
   const face=[
     '<rect x="7" y="12" width="26" height="19" rx="7"/><path d="M20 13V8" stroke="currentColor" stroke-width="2.6"/><circle cx="20" cy="7" r="2.5"/>',
     '<path d="M8 7l9 6h6l9-6v17c0 10-24 10-24 0z"/>',
@@ -41,4 +41,4 @@ const letter='<svg class="letter" viewBox="0 0 240 154" aria-hidden="true">'+
   '<g transform="rotate(-13 118 76)"><rect x="56" y="42" width="123" height="82" rx="9" fill="#1538b6"/><rect x="56" y="35" width="123" height="82" rx="9" fill="#a8caff"/>'+
   '<path d="M56 110 106 68h23l50 42q0 7-8 7H64q-8 0-8-7" fill="#d8e7ff"/><path d="M56 43q0-8 8-8h107q8 0 8 8l-54 41q-8 6-16 0z" fill="white"/>'+
   '<path d="M65 108h40m-36-6h19" stroke="#8bb0f9" stroke-width="2"/></g>'+
-  '<g transform="translate(162 94) rotate(12)"><circle r="30" fill="#ffcc49"/><circle r="24" stroke="#9a5b12" fill="none" stroke-dasharray="2 3" stroke-width="1.6"/><path d="m-12 0 8 8L12-9" fill="none" stroke="#233572" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g></svg>';
+  '<g transform="translate(162 94) rotate(12)"><circle r="30" fill="#63e5f0"/><circle r="24" stroke="#1e61e5" fill="none" stroke-dasharray="2 3" stroke-width="1.6"/><path d="m-12 0 8 8L12-9" fill="none" stroke="#233572" stroke-linejoin="round" stroke-linecap="round" stroke-width="5"/></g></svg>';

@@ -193,7 +193,7 @@ namespace LXShotMeridian
             RowLabel(8,"Review","需核对");
             for (int i=0;i<2;i++) {
                 for (int j=0;j<5;j++) {
-                    var value=Text("",j==4 ? 14 : 15,j==3 ? "#343BA4" : j==4 ? "#874212" : "#182243",j==3);
+                    var value=Text("",j==4 ? 14 : 15,j==3 ? "#343BA4" : j==4 ? "#184db8" : "#182243",j==3);
                     if (j!=4) value.FontFamily=new FontFamily("Consolas, Microsoft YaHei UI");
                     values[j,i]=value;
                     Cell(value,i+1,j+4);
@@ -243,9 +243,9 @@ namespace LXShotMeridian
                 thumbs[i]=new Image { Name="Photo"+id, Width=99,Height=62,Stretch=Stretch.Uniform,Margin=new Thickness(0,0,12,0) };
                 RegisterName(thumbs[i].Name,thumbs[i]);
                 Add(top,thumbs[i],0);
-                camera[i]=Text("",15,i==0?"#096A63":"#964619",true);
+                camera[i]=Text("",15,i==0?"#096A63":"#2057c3",true);
                 Add(top,camera[i],1);
-                load[i]=Btn("Load"+id,"","",delegate { Import(i); },i==0?"#146963":"#91481F");
+                load[i]=Btn("Load"+id,"","",delegate { Import(i); },i==0?"#146963":"#2758B8");
                 load[i].Padding=Gap(10,6);
                 Add(top,load[i],2);
                 Cell(top,i+1,0);

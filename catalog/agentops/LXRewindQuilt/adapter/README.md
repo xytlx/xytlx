@@ -1,4 +1,4 @@
-# LXRewindQuilt CLI · 0.1.0
+# LXRewindQuilt CLI · 0.1.1
 
 Capture selected pre-task bytes, compare later, then copy originals into a new directory for review. Extract this archive into its own directory and run Node.js 20+ there. No dependency installation or agent integration is required.
 

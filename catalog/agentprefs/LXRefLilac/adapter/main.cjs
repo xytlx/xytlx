@@ -39,7 +39,7 @@ function dispatch(msg){
     if(typeof params.protocolVersion!=='string'||!object(params.capabilities)||!object(params.clientInfo)||
       typeof params.clientInfo.name!=='string'||typeof params.clientInfo.version!=='string') return bad();
     phase='starting';
-    return ok({protocolVersion:version,capabilities:{tools:{}},serverInfo:{name:'LXRefLilac',version:'0.1.0'}});
+    return ok({protocolVersion:version,capabilities:{tools:{}},serverInfo:{name:'LXRefLilac',version:'0.1.1'}});
   }
   if(phase!=='ready') return error(id,-32002,say('Complete initialization first.','请先完成初始化。'));
   if(method==='tools/list') return ok({tools:[tool]});

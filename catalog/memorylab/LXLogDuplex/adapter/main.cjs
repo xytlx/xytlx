@@ -14,7 +14,7 @@ for (let i=0;i<options.length;i++) {
   }
 }
 const t=(en,zh)=>lang==='zh-CN'?zh:en;
-const help = 'LXLogDuplex 0.1.0\nnode main.cjs [--lang en|zh-CN] [--stdin|--help]\n'+
+const help = 'LXLogDuplex 0.1.1\nnode main.cjs [--lang en|zh-CN] [--stdin|--help]\n'+
   t('Default: MCP stdio. --stdin reads one JSON object from standard input.\nPair tool calls and results by ID. Use messages and optional events. No file paths.\n',
     '默认启动 MCP 标准输入输出服务。--stdin 从标准输入读取一个 JSON 对象。\n按 ID 配对工具调用与返回。提供 messages 和可选 events，不接受文件路径。\n');
 const tool={
@@ -59,7 +59,7 @@ function rpc(req) {
         typeof p.clientInfo.name!=='string' || typeof p.clientInfo.version!=='string') return bad();
     phase='negotiated';
     return ok({protocolVersion:'2025-11-25',capabilities:{tools:{}},
-      serverInfo:{name:'LXLogDuplex',version:'0.1.0'}});
+      serverInfo:{name:'LXLogDuplex',version:'0.1.1'}});
   }
   if (phase!=='ready') return error(id,-32002,t('Finish initialization first','请先完成初始化'));
   if (method==='tools/list') return p.cursor===undefined?ok({tools:[tool]}):bad();

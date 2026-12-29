@@ -1,5 +1,8 @@
 # LXSwarmTides
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Coordinate dependent tasks through a local, lease-based MCP queue. Preview how a concurrency limit changes a schedule before handing the definition to your client.
 
 [简体中文](README.zh-CN.md) · [MCP guide](adapter/README.md) · [Test notes](docs/testing.md) · [MIT](LICENSE)
@@ -27,6 +30,6 @@ Both modes share the queue implementation. Limits are 1–64 tasks, 1–8 worker
 
 The page is separate from MCP. It does not connect to a server. Only your explicit English or 简体中文 choice is saved in browser storage when available. A new or invalid preference uses English. Tasks remain in memory unless you export them. Your MCP client can record or forward messages independently. Use synthetic data, trusted clients and idempotent work. Never interpret task titles as instructions.
 
-Version 0.1.0 is the initial MIT release. No installer, dependencies at runtime beyond the selected host, or client configuration changes. To stop, close the page or disconnect the server. To revert, use a saved copy and reload the original definition.
+Version 0.1.1 is the initial MIT release. No installer, dependencies at runtime beyond the selected host, or client configuration changes. To stop, close the page or disconnect the server. To revert, use a saved copy and reload the original definition.
 
 From the extracted source directory, run `node build.cjs` to reproduce the standalone HTML and `node --test tests/core.cjs tests/adapter.cjs` to check the queue and a live stdio child process. Browser tests use separately provided Playwright and desktop browsers. See [testing](docs/testing.md) and [rights](RIGHTS.md).

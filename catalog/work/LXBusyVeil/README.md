@@ -1,5 +1,8 @@
 # LXBusyVeil
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 [Read in Simplified Chinese](README.zh-CN.md) · [Testing](docs/testing.md) · [Release notes](CHANGELOG.md)
 
 Share a one-time picture of when you are busy. Combine local calendar exports, check the time blocks and download a PNG. No account or network connection is required.

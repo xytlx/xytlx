@@ -33,3 +33,10 @@ const html=read('src/shell.html').replace(/\{\{([\w:]+)\}\}/g,(_,key)=>{
   return parts[key];
 });
 fs.writeFileSync(path.join(__dirname,'LXDiaryQuay.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXDiaryQuay.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

@@ -16,8 +16,8 @@ using Microsoft.Win32;
 [assembly: AssemblyTitle("LXAlbumSatchel")]
 [assembly: AssemblyProduct("LXAlbumSatchel")]
 [assembly: AssemblyCopyright("Copyright 2026 xytlx")]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyInformationalVersion("0.1.0")]
+[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyInformationalVersion("0.1.1")]
 
 namespace LXAlbumSatchel
 {
@@ -176,7 +176,7 @@ namespace LXAlbumSatchel
             {
                 bool active=(key=="Zh")==Chinese;
                 var b=Btn(key);
-                b.Background=Ink(active?"#D5E9DD":"#FAF8EF");
+                b.Background=Ink(active?"#D5E9DD":"#F5F8FB");
                 b.BorderBrush=Ink(active?"#1D665B":"#A0ADA6");
                 b.FontWeight=active?FontWeights.Bold:FontWeights.Normal;
                 Name(key,b.Content.ToString()+(active?L(" (selected)","（已选）"):""));
@@ -371,7 +371,7 @@ namespace LXAlbumSatchel
             Label("Total").ToolTip=bytes+L(" bytes"," 字节");
             var meter=Get<Border>("Meter");
             meter.Width=((Grid)meter.Parent).ActualWidth*Math.Min(1,fraction);
-            meter.Background=Ink(fraction>1?"#9A4125":"#176861");
+            meter.Background=Ink(fraction>1?"#7A31CD":"#176861");
             Label("Breakdown").Text=String.Format(L("Photos {0} MiB  ·  Thumbs {1} MiB","适屏图 {0} MiB  ·  缩略图 {1} MiB"),
                 MiB(package==null?0:package.Screen),MiB(package==null?0:package.Thumbs));
             string note;
@@ -398,7 +398,7 @@ namespace LXAlbumSatchel
             }
             if (noStorage) note+=L(" Language is temporary."," 语言偏好仅本次有效。");
             Label("Status").Text=note;
-            Label("Status").Foreground=Ink(warning?"#8E341B":"#1F514B");
+            Label("Status").Foreground=Ink(warning?"#6D24BF":"#1F514B");
         }
     }
 }

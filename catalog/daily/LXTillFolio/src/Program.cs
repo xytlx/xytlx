@@ -7,8 +7,8 @@ using System.Windows.Media.Imaging;
 [assembly: AssemblyTitle("LXTillFolio")]
 [assembly: AssemblyProduct("LXTillFolio")]
 [assembly: AssemblyCompany("xytlx")]
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyFileVersion("0.1.1.0")]
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
 namespace Till
 {

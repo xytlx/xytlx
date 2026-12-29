@@ -1,5 +1,8 @@
 # LXChapterFerry
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format.
+
+
 Turn separate Markdown chapters into one EPUB 3 book on Windows. Arrange the reading order, follow section links in a page proof, and locate missing images, chapters and heading anchors before saving.
 
 [Read in Simplified Chinese](README.zh-CN.md) · [Testing and build instructions](docs/testing.md) · [License](LICENSE)

@@ -39,7 +39,7 @@ function rpc(m) {
       typeof p.clientInfo.version!=='string') return invalid()
     initialized=true
     return ok({protocolVersion:version,capabilities:{tools:{}},
-      serverInfo:{name:'LXActionAsphodel',version:'0.1.0'}})
+      serverInfo:{name:'LXActionAsphodel',version:'0.1.1'}})
   }
   if(!initialized) return fail(-32002,tr('Initialize first','请先初始化'))
   if(m.method==='tools/list') return ok({tools:[tool]})

@@ -10,3 +10,10 @@ const parts={
 }
 const html=read('src/shell.html').replace(/<!--(\w+)-->/g,(_,key)=>parts[key])
 fs.writeFileSync(require('node:path').join(__dirname,'LXTimeBillet.html'),html+'\n')
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXTimeBillet.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

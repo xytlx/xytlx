@@ -1,5 +1,8 @@
 # LXPauseShoal
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md)
 
 Review quiet intervals in local recordings, listen to their surroundings and skip only the pauses you approve during playback. Export a CSV of original timestamps and decisions.
@@ -30,4 +33,4 @@ Only the selected language is saved locally where supported. Closing or reloadin
 
 ## Source
 
-Version 0.1.0. Extract **LXPauseShoal-Source.zip**, open its top-level folder and run `node build.cjs` with Node.js 24 to rebuild the single file. Run `node --test tests/core.cjs` for the core tests. See [Test procedures](docs/testing.md), [Release notes](CHANGELOG.md), [Rights and privacy](RIGHTS.md) and the [MIT License](LICENSE).
+Version 0.1.1. Extract **LXPauseShoal-Source.zip**, open its top-level folder and run `node build.cjs` with Node.js 24 to rebuild the single file. Run `node --test tests/core.cjs` for the core tests. See [Test procedures](docs/testing.md), [Release notes](CHANGELOG.md), [Rights and privacy](RIGHTS.md) and the [MIT License](LICENSE).

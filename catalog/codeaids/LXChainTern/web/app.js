@@ -100,7 +100,7 @@ function drawMap() {
   current.nodes.filter(n=>!n.branch).forEach(n=>place(n))
   current.nodes.forEach(n=>place(n))
   const offset=width<570?20:28
-  const colors=['#218966','#4779a7','#96662d']
+  const colors=['#218966','#4779a7','#416ec6']
   const lines=[],dots=[],rows=[]
   for (const {n,x,y,lane} of items) {
     const color=colors[lane]
@@ -112,7 +112,7 @@ function drawMap() {
       const route=returning?'M'+p.x+' '+p.y+' H8 V'+(y-14)+' Q8 '+(y-21)+' '+x+' '+(y-21)+' V'+y:
         explicit?'M'+p.x+' '+p.y+' H10 V'+y+' H'+x:
         'M'+p.x+' '+p.y+' V'+(y-21)+' Q'+p.x+' '+y+' '+(p.x+Math.min(x-p.x,20))+' '+y+' H'+x
-      lines.push('<path d="'+route+'" stroke="'+(returning && n.issues.includes('cycle')?'#b34a45':explicit?'#657995':color)+'" '+(explicit?'stroke-dasharray="5 5" stroke-width="2"':'')+'/>')
+      lines.push('<path d="'+route+'" stroke="'+(returning && n.issues.includes('cycle')?'#8553bd':explicit?'#657995':color)+'" '+(explicit?'stroke-dasharray="5 5" stroke-width="2"':'')+'/>')
     }
     const on=selected===n.id
     dots.push('<path d="M'+x+' '+y+'h'+offset+'" stroke="'+color+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(on?9:6)+'" fill="white" stroke="'+color+'"/>'+(on?'<circle cx="'+x+'" cy="'+y+'" r="5" fill="'+color+'" stroke="none"/>':''))

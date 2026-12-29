@@ -1,4 +1,4 @@
-# LXProseOusel 0.1.0 · MCP and command line
+# LXProseOusel 0.1.1 · MCP and command line
 
 Keep all extracted files together. Use Node.js 20 or newer. No installation, package manager or API key is needed. From the source checkout, first enter `adapter`. The separate web page works without Node.
 

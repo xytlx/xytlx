@@ -1,4 +1,4 @@
-# LXEvalSprig 0.1.0 · 命令行与 MCP
+# LXEvalSprig 0.1.1 · 命令行与 MCP
 
 本地比较两批助手调用记录。双击版网页单独提供。
 

@@ -7,8 +7,8 @@ const zh=index>=0 && args.splice(index,2)[1]==='zh-CN';
 const t=(en,cn)=>zh?cn:en;
 const v='2025-11-25';
 const help=t(
-  'LXToolBarbet 0.1.0\nnode main.cjs [--lang en|zh-CN] [--cli]\nDefault: MCP stdio server. --cli reads one JSON object from stdin and prints JSON.\nSend docstring and tool. Add accept pairs (target and one-based line) to produce a revision.',
-  'LXToolBarbet 0.1.0\nnode main.cjs [--lang en|zh-CN] [--cli]\n默认运行 MCP 标准输入输出服务。--cli 从标准输入读取一个 JSON 对象并输出 JSON。\n提供 docstring 和 tool，指定 accept 数组中的 target 与行号 line（从 1 开始）生成修订版。');
+  'LXToolBarbet 0.1.1\nnode main.cjs [--lang en|zh-CN] [--cli]\nDefault: MCP stdio server. --cli reads one JSON object from stdin and prints JSON.\nSend docstring and tool. Add accept pairs (target and one-based line) to produce a revision.',
+  'LXToolBarbet 0.1.1\nnode main.cjs [--lang en|zh-CN] [--cli]\n默认运行 MCP 标准输入输出服务。--cli 从标准输入读取一个 JSON 对象并输出 JSON。\n提供 docstring 和 tool，指定 accept 数组中的 target 与行号 line（从 1 开始）生成修订版。');
 const errors={
   doc:t('Provide a non-empty docstring up to 65,536 characters.','请提供非空文档字符串，最多 65,536 个字符。'),
   choice:t('Check target and line. Use each once and only fill empty fields.','请检查目标与行号，各限用一次，仅可补空说明。'),
@@ -62,7 +62,7 @@ function dispatch(m) {
       !record(p.capabilities) || !record(p.clientInfo) ||
       typeof p.clientInfo.name!=='string'|| typeof p.clientInfo.version!=='string') return paramsError();
     state='negotiated';
-    return ok({protocolVersion:v,capabilities:{tools:{}},serverInfo:{name:'LXToolBarbet',version:'0.1.0'}});
+    return ok({protocolVersion:v,capabilities:{tools:{}},serverInfo:{name:'LXToolBarbet',version:'0.1.1'}});
   }
   if (state!=='ready') return fail(-32002,t('Finish initialization first.','请先完成初始化。'));
   if (m.method==='tools/list') return ok({tools:[definition]});

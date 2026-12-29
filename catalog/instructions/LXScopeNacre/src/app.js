@@ -105,7 +105,7 @@ function sidebar(){
     <label class="search">${icon('search')}<input type="search" id="find" placeholder="${tr('find')}" aria-label="${tr('find')}" value="${esc(filter)}"></label>
     ${mode==='compare'?`<div class="assign">${tr('target')} ${['A','B'].map(s=>`<button data-target="${s}" aria-pressed="${s===focusSide}">${s}</button>`).join('')}</div>`:''}
     <div class="tree">${tree()}</div>
-    <div class="foot">${btn('restore')}<div>${icon('lock')}${tr('offline')}<span>v0.1.0</span></div></div>
+    <div class="foot">${btn('restore')}<div>${icon('lock')}${tr('offline')}<span>v0.1.1</span></div></div>
   </aside>`;
 }
 function header(){

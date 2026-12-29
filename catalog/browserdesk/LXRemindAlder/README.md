@@ -1,8 +1,11 @@
 # LXRemindAlder
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Set a time to revisit a web page or several tabs together. See what is due on the toolbar, then open one page at a time when you're ready. Existing tabs stay where you left them.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · [Test record](docs/testing.md)
+[简体中文](README.zh-CN.md) · Version 0.1.1 · [Test record](docs/testing.md)
 
 ![Offline example list with two outstanding reminders](docs/preview.png)
 

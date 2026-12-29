@@ -9,3 +9,10 @@ const parts={
 };
 const document=read('web/index.html').replace(/@@(\w+)@@/g,(_,key)=>parts[key]);
 fs.writeFileSync(__dirname+'/LXLogDuplex.html',document+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXLogDuplex.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

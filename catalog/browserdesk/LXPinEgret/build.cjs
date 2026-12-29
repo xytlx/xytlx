@@ -10,3 +10,10 @@ const result = read('popup.html')
   .replaceAll('\n  \n','\n\n')
   .replaceAll('128.png','data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'extension/128.png')).toString('base64'))
 fs.writeFileSync(path.join(__dirname,'LXPinEgret.html'),result)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXPinEgret.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

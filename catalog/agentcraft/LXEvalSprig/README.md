@@ -1,4 +1,7 @@
-# LXEvalSprig 0.1.0
+# LXEvalSprig 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Compare two sets of recorded assistant tool calls against the same rules. Find the first proven deviation and export evidence for each case, offline.
 

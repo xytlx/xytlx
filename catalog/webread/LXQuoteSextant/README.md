@@ -1,5 +1,8 @@
 # LXQuoteSextant
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Save a passage and your own margin note, then find it again on the same page. Preview how much of the passage a text fragment link reveals before you copy it.
 
 [简体中文](README.zh-CN.md) · [Test evidence](docs/testing.md) · [MIT license](LICENSE)
@@ -32,4 +35,4 @@ The interface starts in English. Choose **简体中文** or **English** at any t
 
 ## Build and test
 
-Version 0.1.0 is the first local release. The runtime is native HTML, CSS and JavaScript. From the extracted source root, use Node.js 20+ to run `node build.cjs` to regenerate the standalone HTML and `node --test tests/core.cjs` to test the shared engine. Neither needs packages. [Browser tests](docs/testing.md) separately use Playwright and installed desktop browsers. Windows desktop was exercised. macOS has not been verified.
+Version 0.1.1 is the first local release. The runtime is native HTML, CSS and JavaScript. From the extracted source root, use Node.js 20+ to run `node build.cjs` to regenerate the standalone HTML and `node --test tests/core.cjs` to test the shared engine. Neither needs packages. [Browser tests](docs/testing.md) separately use Playwright and installed desktop browsers. Windows desktop was exercised. macOS has not been verified.

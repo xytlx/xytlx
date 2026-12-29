@@ -1,5 +1,8 @@
 # LXDraftBranchlet · 对话分支试写
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 回到任意一轮改写问题，保留原路线。两条路线可以逐轮对照、接着写草稿，最后只导出一条路线，或保存整棵树供下次继续。
 
 [English](README.md) · [测试记录](docs/testing.md) · [MIT 许可](LICENSE)
@@ -49,4 +52,4 @@
 
 解压 **LXDraftBranchlet-Source.zip**，进入源码根目录，运行 `node build.cjs` 即可用内建模块重建相同的 HTML。运行 `node --test tests/core.cjs tests/adapter.cjs` 检查核心功能和适配器。浏览器复验另需 Playwright 和桌面浏览器，见[测试范围和命令](docs/testing.md)。
 
-0.1.0 为首版候选。更换版本请保留原件和整树备份。停用时移除客户端手动添加的服务条目并删除独立程序文件即可。[权益与兼容说明](RIGHTS.md)。
+0.1.1 为首版候选。更换版本请保留原件和整树备份。停用时移除客户端手动添加的服务条目并删除独立程序文件即可。[权益与兼容说明](RIGHTS.md)。

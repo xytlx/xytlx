@@ -1,8 +1,11 @@
 # LXWindowShoal
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Find an open web tab by title, domain, window, pin or sound, then activate it in its original window. Arrow keys let you compare matches before switching.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · Version 0.1.1 · [MIT](LICENSE)
 
 ![Offline practice with sample tabs](docs/preview.png)
 

@@ -1,4 +1,4 @@
-# LXQueryMarigold 0.1.0 · MCP stdio
+# LXQueryMarigold 0.1.1 · MCP stdio
 
 Use Node.js 20 or later. Extract all files together. From this directory run `node main.cjs --help`. A client should launch `node` with the absolute path to `main.cjs` as its first argument. Add separate arguments `--lang` and `zh-CN` for Chinese descriptions and messages. There is no package installation, port, persistent service or client configuration step performed by this program.
 

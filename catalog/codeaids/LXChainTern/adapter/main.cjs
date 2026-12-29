@@ -66,7 +66,7 @@ async function receive(line) {
     if(phase || typeof params.protocolVersion!=='string' || !obj(params.capabilities) ||
       !obj(params.clientInfo) || typeof params.clientInfo.name!=='string' || typeof params.clientInfo.version!=='string') return invalid()
     phase=1
-    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXChainTern',version:'0.1.0'}})
+    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXChainTern',version:'0.1.1'}})
   }
   if(phase!==2) return fail(id,-32002,t('Initialize the session first.','请先完成初始化。'))
   if(method==='tools/list') return ok({tools:[tool]})

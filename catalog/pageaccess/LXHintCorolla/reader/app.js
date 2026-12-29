@@ -131,7 +131,7 @@ function move(action){
   display();show()
   if(motion&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const k=document.querySelector('button[data-action="'+action+'"] kbd')
-    k?.animate([{background:'#ff8a42',color:'#181917',transform:'translateY(2px)'},{}],{duration:380,easing:'ease-out'})
+    k?.animate([{background:'#84aaf4',color:'#18181a',transform:'translateY(2px)'},{}],{duration:380,easing:'ease-out'})
   }
 }
 for(const b of document.querySelectorAll('[data-action]'))b.onclick=()=>move(b.dataset.action)

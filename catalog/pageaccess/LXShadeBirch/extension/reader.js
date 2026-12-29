@@ -43,15 +43,15 @@
   }
 
   const base='font:15px/1.45 "Segoe UI",system-ui,sans-serif;color:#273235;';
-  const common='*{box-sizing:border-box}button,select{font:inherit;color:inherit;background:white;border:1px solid #a1abaa;border-radius:5px;cursor:pointer;padding:6px 10px;min-height:34px}button:hover,select:hover{background:#f6e6d7}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #1674ab;outline-offset:2px}button:disabled{cursor:default;opacity:.58}';
+  const common='*{box-sizing:border-box}button,select{font:inherit;color:inherit;background:white;border:1px solid #a1abaa;border-radius:5px;cursor:pointer;padding:6px 10px;min-height:34px}button:hover,select:hover{background:#e2e9f8}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #1674ab;outline-offset:2px}button:disabled{cursor:default;opacity:.58}';
   const root=surface('panel','position:fixed!important;top:24px!important;right:24px!important;z-index:2147483647!important;width:min(368px,calc(100vw - 48px))!important;');
   const $=id=>root.getElementById(id);
   const panel=create('section',null,{role:'region'});
   root.append(create('style',common+
-    'section{'+base+'width:100%;max-height:calc(100vh - 48px);overflow:auto;background:#fffcf6;box-shadow:0 16px 46px #16273136;border:1px solid #a5a6a0;border-radius:10px}'+
-    'header,.line{display:flex;justify-content:space-between;align-items:center;gap:6px}header{background:#263335;color:white;padding:12px 16px;border-bottom:3px solid #df8650;font-size:16px}header b{margin-right:auto}header button{background:transparent;border:1px solid #97a5a5;padding:3px 8px;color:white}header button:hover{background:#415458}'+
-    '#body{padding:18px}h2{margin:0 0 9px;font: bold 26px Georgia,serif}.stats{color:#843d1e;font-weight:600}select{width:100%;margin-top:14px}#fold,#restore{width:100%;font-weight:600}#fold{margin-top:8px;background:#99421c;color:white;border-color:#99421c}#fold:hover{background:#793219}#list{max-height:31vh;overflow:auto;margin:10px 0}'+
-    '.card{border-bottom:1px solid #d3d6d2;padding:9px 2px;gap:10px}.card button{font-size:14px;flex:none}.card div{min-width:0;overflow-wrap:anywhere;font-weight:600}.card small{display:block;color:#526365;font-weight:400}p{font-size:13px;color:#495658;margin:9px 0}#notice:empty{display:none}#en,#zh{font-size:13px}button[aria-pressed=true]{background:#283739;color:white}#save{font-size:13px;color:#526062}#languages{margin-top:14px;justify-content:start}'),panel);
+    'section{'+base+'width:100%;max-height:calc(100vh - 48px);overflow:auto;background:#fcfcfe;box-shadow:0 16px 46px #16273136;border:1px solid #a3a6a9;border-radius:10px}'+
+    'header,.line{display:flex;justify-content:space-between;align-items:center;gap:6px}header{background:#263335;color:white;padding:12px 16px;border-bottom:3px solid #769be6;font-size:16px}header b{margin-right:auto}header button{background:transparent;border:1px solid #97a5a5;padding:3px 8px;color:white}header button:hover{background:#415458}'+
+    '#body{padding:18px}h2{margin:0 0 9px;font: bold 26px Georgia,serif}.stats{color:#244ea0;font-weight:600}select{width:100%;margin-top:14px}#fold,#restore{width:100%;font-weight:600}#fold{margin-top:8px;background:#2356be;color:white;border-color:#2356be}#fold:hover{background:#6022a7}#list{max-height:31vh;overflow:auto;margin:10px 0}'+
+    '.card{border-bottom:1px solid #d4d6d8;padding:9px 2px;gap:10px}.card button{font-size:14px;flex:none}.card div{min-width:0;overflow-wrap:anywhere;font-weight:600}.card small{display:block;color:#526365;font-weight:400}p{font-size:13px;color:#495658;margin:9px 0}#notice:empty{display:none}#en,#zh{font-size:13px}button[aria-pressed=true]{background:#283739;color:white}#save{font-size:13px;color:#526062}#languages{margin-top:14px;justify-content:start}'),panel);
   function btn(id,txt,fn){
     const button=create('button',txt,{id,type:'button'});
     button.onclick=e=>{if(e.isTrusted)fn()};
@@ -107,7 +107,7 @@
       if(el.matches('a'))el.focus({preventScroll:true});
     });
     line.append(a,expand);
-    row.append(create('style',common+'div{'+base+'display:flex;align-items:center;gap:12px;padding:7px 13px;margin:5px 0;background:#fffdf8;border:1px solid #c7c9c4;border-top:2px solid #b75a2a}a{color:#263638;display:flex;align-items:baseline;gap:14px;flex:1;min-width:0;flex-wrap:wrap;text-decoration:none;overflow-wrap:anywhere}a:hover b{text-decoration:underline}span{font-size:13px;color:#69412a}button{font-size:14px;color:#873914;border-color:#c8997c}'),line);
+    row.append(create('style',common+'div{'+base+'display:flex;align-items:center;gap:12px;padding:7px 13px;margin:5px 0;background:#fcfdfe;border:1px solid #c6c8cb;border-top:2px solid #3f71d3}a{color:#263638;display:flex;align-items:baseline;gap:14px;flex:1;min-width:0;flex-wrap:wrap;text-decoration:none;overflow-wrap:anywhere}a:hover b{text-decoration:underline}span{font-size:13px;color:#31497a}button{font-size:14px;color:#1a4bac;border-color:#8ea3cf}'),line);
     rowText(item);
     item.was=el.getAttribute('style');item.display=el.style.display;item.priority=el.style.getPropertyPriority('display');
     el.before(row.host);el.style.setProperty('display','none','important');item.mask=el.getAttribute('style');

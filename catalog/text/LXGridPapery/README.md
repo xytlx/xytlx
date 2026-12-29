@@ -1,5 +1,8 @@
 # LXGridPapery
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Make graph paper for a printer or a whiteboard in one offline HTML file. Export a true-size vector PDF and a transparent PNG from the same grid.
 
 [Instructions in Simplified Chinese](README.zh-CN.md) · [Testing](docs/testing.md) · [Release notes](docs/releases.md) · [MIT license](LICENSE)
@@ -8,7 +11,7 @@ Make graph paper for a printer or a whiteboard in one offline HTML file. Export 
 
 ## Open the app
 
-1. Save `LXGridPapery.html` from the version 0.1.0 distribution to a local folder. The source ZIP is for rebuilding.
+1. Save `LXGridPapery.html` from the version 0.1.1 distribution to a local folder. The source ZIP is for rebuilding.
 2. Double-click the HTML file. If it opens in an editor, use **Open with** and select a current desktop browser. The app needs JavaScript. No server, installation or account is required.
 3. Click **Export PDF** to try the A4 example. Look in your browser’s downloads. For a digital sheet, choose **Whiteboard** and click **Export PNG**.
 

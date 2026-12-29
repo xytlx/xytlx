@@ -41,7 +41,7 @@ function receive(bytes){
       return rpcError(id,-32602,local('Check initialization parameters and session state.','请检查初始化参数及会话状态。'));
     state='starting';
     return ok({protocolVersion:protocol,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXRefSedum',version:'0.1.0'}});
+      serverInfo:{name:'LXRefSedum',version:'0.1.1'}});
   }
   if(state!=='ready') return rpcError(id,-32002,local('Finish initialization first.','请先完成初始化。'));
   if(method==='tools/list') return params.cursor?invalid():ok({tools:[tool]});
@@ -95,7 +95,7 @@ function main(){
   if(!args.length) return server();
   if(args.length===1 && ['--expand','--json'].includes(args[0])) return cli(args[0]);
   if(args.length===1 && args[0]==='--help'){
-    console.log('LXRefSedum 0.1.0\nnode main.cjs [--lang en|zh-CN] [--expand | --json | --help]\n'+
+    console.log('LXRefSedum 0.1.1\nnode main.cjs [--lang en|zh-CN] [--expand | --json | --help]\n'+
       local('Default: MCP stdio. --expand reads UTF-8 block YAML on stdin and prints expanded YAML. --json includes the source table. Limit 64 KiB.',
         '默认运行 MCP 标准输入输出服务。--expand 从标准输入读取 UTF-8 块式 YAML 并打印展开稿。--json 另含来源表。上限 64 KiB。'));
   }else{

@@ -1,4 +1,4 @@
-LXPaneCamarine 0.1.0
+LXPaneCamarine 0.1.1
 
 Keep this folder. Go to chrome://extensions or edge://extensions in a desktop
 browser. Turn on Developer mode, choose Load unpacked and select this folder.

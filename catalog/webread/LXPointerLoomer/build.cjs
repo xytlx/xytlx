@@ -15,3 +15,10 @@ const script=[shared,js('motion'),js('lesson'),js('app')].join('\n');
 write('LXPointerLoomer.html',html.replace('MODE','desktop').replace('<!--PAD-->',read('src/pad.html'))
   .replace('<!--STYLE-->','<style>'+style+'</style>')
   .replace('<!--SCRIPT-->',()=>'<script>'+script+'</script>'));
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXPointerLoomer.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

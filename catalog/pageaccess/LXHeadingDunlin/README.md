@@ -1,6 +1,9 @@
 # LXHeadingDunlin
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · [MIT](LICENSE)
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
+[简体中文](README.zh-CN.md) · Version 0.1.1 · [MIT](LICENSE)
 
 Find a section on a long page, jump there and keep a copy of the complete
 outline. Use the extension for a live web page or open the single HTML file

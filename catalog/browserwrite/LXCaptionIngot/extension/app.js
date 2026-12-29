@@ -118,7 +118,7 @@ function localize(){
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
   $('close').setAttribute('aria-label',t('close'));
   $('manual').setAttribute('aria-label',t('manual'));
-  $('mode').textContent=t(isExtension?'extension':'mode')+'  /  0.1.0';
+  $('mode').textContent=t(isExtension?'extension':'mode')+'  /  0.1.1';
   drawCards();update(notice);
 }
 function drawCards(){

@@ -59,7 +59,7 @@ function handle(req) {
       typeof p.clientInfo.version !== 'string') return invalid()
     phase='starting'
     return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXPactLinden',version:'0.1.0'}})
+      serverInfo:{name:'LXPactLinden',version:'0.1.1'}})
   }
   if (phase !== 'ready') return rpcError(id,-32002,say('Complete initialization first.','请先完成初始化。'))
   if (method === 'tools/list') return p.cursor !== undefined ? invalid() : ok({tools})
@@ -95,7 +95,7 @@ async function run() {
     throw new Error('usage')
   }
   if (args[0]==='--help' || args[0]==='-h') {
-    console.log('LXPactLinden 0.1.0\nnode main.cjs [check|draft] [--lang en|zh-CN]\n'+
+    console.log('LXPactLinden 0.1.1\nnode main.cjs [check|draft] [--lang en|zh-CN]\n'+
       say('No command starts MCP stdio. Feed one UTF-8 tool result to stdin (256 KiB max).\ncheck   Inspect the three views.\ndraft   Output a public JSON copy without media or metadata. Review text first.',
       '省略命令启动 MCP 标准输入输出服务。通过标准输入传入单条 UTF-8 工具结果，最大 256 KiB。\ncheck   检查三种视图。\ndraft   输出排除媒体与元数据的 JSON 副本，请先审查正文。'))
     return

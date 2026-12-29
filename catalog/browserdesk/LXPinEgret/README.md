@@ -1,5 +1,8 @@
 # LXPinEgret
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Keep a separate set of frequently used links for each tab group and a shared row you can reach from every group. In the toolbar, one click returns to an exact match in the active group or opens one new tab there.
 
 [简体中文](README.zh-CN.md) · [Testing](docs/testing.md) · [MIT](LICENSE)
@@ -31,7 +34,7 @@ The extension uses Manifest V3 on current desktop Chromium browsers with tab gro
 
 Only ordinary HTTP(S) URLs without embedded credentials are accepted. Browser-internal, file, private browsing and supported browsers' extension store pages are excluded. Matching uses the browser's normalized full URL, including query and fragment. Never save sensitive links. Readable exports can contain private titles, query parameters and fragments. The list has a 1 MB compact JSON limit, up to 100 groups and 100 links per row, 80 characters per group name, 120 per title and 2,048 per normalized URL. A duplicate within one row is rejected.
 
-Local storage can depend on the file path, browser profile and privacy settings. Export before moving files, clearing data, changing versions or removing the extension. With storage blocked, use the offline editor and export before closing. Keep an earlier bundle and matching backup to revert. In 0.1.0 the list format is version 1.
+Local storage can depend on the file path, browser profile and privacy settings. Export before moving files, clearing data, changing versions or removing the extension. With storage blocked, use the offline editor and export before closing. Keep an earlier bundle and matching backup to revert. In 0.1.1 the list format is version 1.
 
 ## Source
 

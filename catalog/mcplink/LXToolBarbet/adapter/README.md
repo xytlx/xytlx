@@ -1,4 +1,4 @@
-# LXToolBarbet 0.1.0
+# LXToolBarbet 0.1.1
 
 Preview and selectively apply missing parameter descriptions from Python docstrings. MIT © 2026 xytlx.
 

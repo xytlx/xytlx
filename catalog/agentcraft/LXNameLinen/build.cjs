@@ -38,3 +38,10 @@ const html=read('web/page.html').replace(/\{\{(\w+)\}\}/g,(_,k)=>{
   return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
 });
 fs.writeFileSync(require('node:path').join(__dirname,'LXNameLinen.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXNameLinen.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

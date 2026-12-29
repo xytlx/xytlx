@@ -1,4 +1,4 @@
-# LXEffortLinnet 0.1.0
+# LXEffortLinnet 0.1.1
 
 An offline recommendation tool for comparing task constraints with a user-supplied model table. No provider calls or quota updates.
 

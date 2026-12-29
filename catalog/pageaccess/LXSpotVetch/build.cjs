@@ -11,3 +11,10 @@ const files={
 };
 const html=read('src/reader.html').replace(/@@(notice|styles|icon|logic)@@/g,(_,k)=>files[k]);
 fs.writeFileSync(path.join(__dirname,'LXSpotVetch.html'),html+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXSpotVetch.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

@@ -1,5 +1,8 @@
 # LXActionAsphodel · 流水线日志实时分段
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 按任务和步骤整理已有构建日志，跳到第一条警告或错误，保存问题前后的原文。日常排查只用单个网页。持续输入用命令行，接入助手用 MCP 服务。
 
 [English](README.md) · [测试记录](docs/testing.md) · [权利说明](RIGHTS.md)
@@ -56,4 +59,4 @@ node -e "console.log('Job: client');console.log('Step: test');setTimeout(()=>con
 
 ## 开发者复验
 
-版本 0.1.0，MIT，版权 2026 xytlx。源码包 **LXActionAsphodel-Source.zip** 解压后在根目录运行 `node build.cjs` 重建相同的 HTML，再运行 `node --test tests/core.cjs tests/adapter.cjs`。浏览器测试单独使用 Playwright，见[测试记录](docs/testing.md)。校验表 SHA256SUMS.txt 覆盖三个附件。
+版本 0.1.1，MIT，版权 2026 xytlx。源码包 **LXActionAsphodel-Source.zip** 解压后在根目录运行 `node build.cjs` 重建相同的 HTML，再运行 `node --test tests/core.cjs tests/adapter.cjs`。浏览器测试单独使用 Playwright，见[测试记录](docs/testing.md)。校验表 SHA256SUMS.txt 覆盖三个附件。

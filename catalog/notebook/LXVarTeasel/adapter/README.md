@@ -1,4 +1,4 @@
-# LXVarTeasel adapter 0.1.0
+# LXVarTeasel adapter 0.1.1
 
 Capture metadata in your own trusted CPython 3.10+ process and optionally compare it with Node.js 20+. No external packages, network access, editor integration or service setup. Keep all files together for the CLI. Python needs only `snapshot.py`.
 

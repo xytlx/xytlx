@@ -10,7 +10,7 @@ test('standalone HTML embeds the icon, version, license and no remote scripts', 
   const read = name => fs.readFileSync(path.join(__dirname, '..', name),'utf8').replace(/\r\n/g,'\n').trim()
   const html = read('LXMailKnotter.html')
   assert.ok(html.includes(read('icon.svg')))
-  assert.ok(html.includes('LXMailKnotter 0.1.0'))
+  assert.ok(html.includes('LXMailKnotter 0.1.1'))
   assert.ok(html.includes(read('LICENSE')))
   assert.doesNotMatch(html,/<(?:script|iframe|img)\b[^>]*\bsrc\s*=/i)
   assert.ok(html.includes("connect-src 'none'"))

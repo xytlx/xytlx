@@ -52,7 +52,7 @@ function dispatch(req){
     if(typeof params.protocolVersion!=='string'||!params.protocolVersion||!record(params.capabilities)||
        !record(params.clientInfo)||typeof params.clientInfo.name!=='string'||typeof params.clientInfo.version!=='string')return invalid();
     state='starting';
-    return ok({protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXQueryMarigold',version:'0.1.0'}});
+    return ok({protocolVersion,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXQueryMarigold',version:'0.1.1'}});
   }
   if(state!=='ready')return error(id,-32002,tr('Initialize the session first.','请先初始化会话。'));
   if(method==='tools/list')return ok({tools});

@@ -13,3 +13,10 @@ const resources={
 const page=read('web/page.html').replace(/@@(\w+)@@/g,(_,key)=>resources[key])+
   '\n<!--\n'+read('LICENSE')+'\n-->';
 fs.writeFileSync(path.join(__dirname,'LXProjectGraftlet.html'),page+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXProjectGraftlet.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

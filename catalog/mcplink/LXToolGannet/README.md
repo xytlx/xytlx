@@ -1,5 +1,8 @@
 # LXToolGannet
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Search exported MCP tool lists offline, spot missing pages and share just the tool definitions an assistant needs. [简体中文](README.zh-CN.md)
 
 ![The offline tool index with sample data](docs/preview.png)
@@ -92,4 +95,4 @@ Add `--lang zh-CN` before a subcommand or in the server arguments for Chinese he
 
 **LXToolGannet-Source.zip** contains the complete source and tests. At its root run `node build.cjs`, `node --test tests/core.cjs` and `node --test tests/adapter.cjs`. The build regenerates the standalone HTML using only Node built-ins. [Testing](docs/testing.md) covers browser checks and tested versions. Compare files with **SHA256SUMS.txt** before use.
 
-Version 0.1.0 is the first release. Keep earlier exports for rollback. Stop the process, remove its client entry and reopen a saved catalog to restore your data. [MIT license](LICENSE) · [Rights](RIGHTS.md)
+Version 0.1.1 is the first release. Keep earlier exports for rollback. Stop the process, remove its client entry and reopen a saved catalog to restore your data. [MIT license](LICENSE) · [Rights](RIGHTS.md)

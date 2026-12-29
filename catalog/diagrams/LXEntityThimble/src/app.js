@@ -42,7 +42,7 @@ const example='table teams\nkey id int\n\ntable members\nkey id int\nfield team_
 const names=()=>m.tables.map(t=>t.name);
 const active=i=>selected.includes(i);
 const cp=v=>structuredClone(v);
-const color=['#75baff','#b7a1ff','#66d4be','#f1a576','#74c4ff','#f093b2'];
+const color=['#75baff','#b7a1ff','#66d4be','#98b6f4','#74c4ff','#c59df1'];
 function notice(msg){
   clearTimeout(timer);$('#toast').textContent=msg;
   timer=setTimeout(()=>$('#toast').textContent='',2400);

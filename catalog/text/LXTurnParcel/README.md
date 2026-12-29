@@ -1,5 +1,8 @@
 # LXTurnParcel
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md)
 
 Turn a conversation into a handoff that another person or tool can use. Pick the turns that matter, remove private lines and add decisions and open items. Review the result before copying rich text or saving Markdown.
@@ -39,4 +42,4 @@ The limit per import is 32 files, 512 KiB total and 1,000 turns. The rich view s
 
 ## Source and verification
 
-Version 0.1.0. Run `node build.cjs` from the source directory to rebuild the single HTML file. No packages are needed to build. See [testing instructions](docs/testing.md), [release notes](docs/release.md), [rights and privacy](RIGHTS.md) and the [MIT license](LICENSE).
+Version 0.1.1. Run `node build.cjs` from the source directory to rebuild the single HTML file. No packages are needed to build. See [testing instructions](docs/testing.md), [release notes](docs/release.md), [rights and privacy](RIGHTS.md) and the [MIT license](LICENSE).

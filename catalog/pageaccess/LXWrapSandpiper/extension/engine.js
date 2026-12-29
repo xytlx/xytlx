@@ -52,11 +52,11 @@ async function wrapPage(request) {
     const style=new CSSStyleSheet();
     style.replaceSync(`
       :host{all:initial!important;position:fixed!important;left:14px!important;top:12px!important;z-index:2147483646!important;display:block!important;max-width:calc(100vw - 28px)!important;color-scheme:light!important}
-      section{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#282722;padding:6px;border:1px solid #504d45;border-radius:12px;box-shadow:0 4px 14px #16100830;color:#fffaf3;font:600 14px/1.4 "Segoe UI",sans-serif;direction:ltr}
-      button{background:#403e37;border:0;border-radius:7px;color:#fffdf8;font:inherit;cursor:pointer;padding:7px 11px}
-      button:hover{background:#56534a}button:focus-visible{outline:2px solid #fff;outline-offset:1px}
-      button:first-child{background:#ffb672;color:#241c13;font-size:18px;line-height:20px}
-      span{font-variant-numeric:tabular-nums}small{color:#ffca96;font:14px Consolas,monospace}
+      section{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#25272b;padding:6px;border:1px solid #484d54;border-radius:12px;box-shadow:0 4px 14px #0a111b30;color:#f9fafd;font:600 14px/1.4 "Segoe UI",sans-serif;direction:ltr}
+      button{background:#3a3e44;border:0;border-radius:7px;color:#fcfdfe;font:inherit;cursor:pointer;padding:7px 11px}
+      button:hover{background:#4e545b}button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+      button:first-child{background:#adc6f7;color:#171e2b;font-size:18px;line-height:20px}
+      span{font-variant-numeric:tabular-nums}small{color:#c2d5f9;font:14px Consolas,monospace}
       button:last-child{background:none;font-size:17px;padding:2px 6px}
     `);
     root.adoptedStyleSheets=[style];

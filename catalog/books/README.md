@@ -1,6 +1,6 @@
 # Books & reading
 
-[All categories](https://github.com/xytlx/xytlx) · [Alphabetical index](https://github.com/xytlx/xytlx/tree/main/catalog)
+[All categories](https://github.com/xytlx/xytlx) · [A–Z directory](https://github.com/xytlx/xytlx/tree/main/catalog) · [Complete offline library](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LX-Tools-215.zip) · [Checksums](https://github.com/xytlx/xytlx/releases/download/v1.5.0/SHA256SUMS.txt)
 
 Build an EPUB, organize books, compare PDFs and check citations.
 
@@ -8,11 +8,11 @@ Open the project name for instructions. Choose a download to get just that tool.
 
 | Guide and source | What it does | Download | Version |
 | --- | --- | --- | --- |
-| [LXChapterFerry](https://github.com/xytlx/xytlx/tree/main/catalog/books/LXChapterFerry) | Arrange Markdown chapters, check links and local images, and build a navigable EPUB. | [Windows ZIP](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXChapterFerry-Windows-x64.zip) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXChapterFerry-Source.zip) | [v0.1.0](https://github.com/xytlx/xytlx/releases/tag/v1.1.0) |
-| [LXCitePebble](https://github.com/xytlx/xytlx/tree/main/catalog/books/LXCitePebble) | Compare DOI and URL lists with a local bibliography before importing new references. | [HTML](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXCitePebble.html) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXCitePebble-Source.zip) | [v0.1.0](https://github.com/xytlx/xytlx/releases/tag/v1.1.0) |
-| [LXParaReedlet](https://github.com/xytlx/xytlx/tree/main/catalog/books/LXParaReedlet) | Read text and Markdown paragraph by paragraph with local voices and a highlighted reading view. | [Windows ZIP](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXParaReedlet-Windows-x64.zip) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXParaReedlet-Source.zip) | [v0.1.0](https://github.com/xytlx/xytlx/releases/tag/v1.1.0) |
-| [LXProofBascule](https://github.com/xytlx/xytlx/tree/main/catalog/books/LXProofBascule) | Align two local PDFs by page and compare rendered layouts with overlays and a change map. | [Windows ZIP](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXProofBascule-Windows-x64.zip) · [Source](https://github.com/xytlx/xytlx/releases/download/v1.1.0/LXProofBascule-Source.zip) | [v0.1.0](https://github.com/xytlx/xytlx/releases/tag/v1.1.0) |
-| [LXQuireCove](https://github.com/xytlx/LXQuireCove) | Browse unencrypted EPUB files across folders by author, series and volume without moving books. | [Windows ZIP](https://github.com/xytlx/LXQuireCove/releases/download/v0.1.0/LXQuireCove-Windows-x64.zip) | [v0.1.0](https://github.com/xytlx/LXQuireCove/releases/tag/v0.1.0) |
+| [LXChapterFerry](https://github.com/xytlx/xytlx/tree/main/catalog/books/LXChapterFerry) | Arrange Markdown chapters, check links and local images, and build a navigable EPUB. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXChapterFerry.zip) | [0.1.1](https://github.com/xytlx/xytlx/releases/tag/v1.5.0) |
+| [LXCitePebble](https://github.com/xytlx/xytlx/tree/main/catalog/books/LXCitePebble) | Compare DOI and URL lists with a local bibliography before importing new references. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXCitePebble.zip) | [0.1.1](https://github.com/xytlx/xytlx/releases/tag/v1.5.0) |
+| [LXParaReedlet](https://github.com/xytlx/xytlx/tree/main/catalog/books/LXParaReedlet) | Read text and Markdown paragraph by paragraph with local voices and a highlighted reading view. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXParaReedlet.zip) | [0.1.1](https://github.com/xytlx/xytlx/releases/tag/v1.5.0) |
+| [LXProofBascule](https://github.com/xytlx/xytlx/tree/main/catalog/books/LXProofBascule) | Align two local PDFs by page and compare rendered layouts with overlays and a change map. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXProofBascule.zip) | [0.1.1](https://github.com/xytlx/xytlx/releases/tag/v1.5.0) |
+| [LXQuireCove](https://github.com/xytlx/LXQuireCove) | Browse unencrypted EPUB files across folders by author, series and volume without moving books. | [Windows ZIP](https://github.com/xytlx/LXQuireCove/releases/download/v0.1.1/LXQuireCove-Windows-x64.zip) | [v0.1.1](https://github.com/xytlx/LXQuireCove/releases/tag/v0.1.1) |
 
 ## Before you start
 

@@ -1,5 +1,8 @@
 # LXScopeNacre
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Trace which AGENTS.md files reach a working folder, see why a file disappears and compare the resulting text for two starting directories. Everything runs offline in one HTML file.
 
 [简体中文](README.zh-CN.md) · [Test notes](docs/testing.md) · [MIT](LICENSE)
@@ -46,4 +49,4 @@ Use current desktop Chrome or Edge with JavaScript, directory selection and UTF-
 
 ## Rebuild and test
 
-From the extracted source root, use Node.js 20 or newer. `node build.cjs` rebuilds the self-contained root HTML using built-in modules. Run `node --test tests/core.cjs` without dependencies. Browser tests need Playwright and an installed browser. See [testing](docs/testing.md). The source and release HTML have the same bytes. Version 0.1.0 is the initial local build. Keep the HTML to reopen it, or remove it when no longer needed.
+From the extracted source root, use Node.js 20 or newer. `node build.cjs` rebuilds the self-contained root HTML using built-in modules. Run `node --test tests/core.cjs` without dependencies. Browser tests need Playwright and an installed browser. See [testing](docs/testing.md). The source and release HTML have the same bytes. Version 0.1.1 is the initial local build. Keep the HTML to reopen it, or remove it when no longer needed.

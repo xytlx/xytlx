@@ -175,7 +175,7 @@ class Checks {
         var w=new Studio("choice",s=>saved=s,()=>true);
         w.Show(); Pump();
         Check(!w.Chinese && !File.Exists("choice"),"fresh English");
-        Check(FileVersionInfo.GetVersionInfo(typeof(Studio).Assembly.Location).ProductVersion=="0.1.0","product version");
+        Check(FileVersionInfo.GetVersionInfo(typeof(Studio).Assembly.Location).ProductVersion=="0.1.1","product version");
         Shot(w,"en");
         w.Open(Path.GetFullPath("bad.png")); Check(w.Message=="badFile","broken image");
         var original=File.ReadAllBytes("mixed.png");

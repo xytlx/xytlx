@@ -1,4 +1,4 @@
-# LXEscapeKyanite 0.1.0 · Local MCP adapter
+# LXEscapeKyanite 0.1.1 · Local MCP adapter
 
 Inspect the spelling, decoded text and first mismatch of one JSON string. The service reads explicit text over stdin and returns data on stdout. It never opens user paths, runs a requested action, changes client settings or makes network requests. The client may share or retain inputs. Use synthetic or redacted text.
 

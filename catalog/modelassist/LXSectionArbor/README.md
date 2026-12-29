@@ -1,8 +1,11 @@
 # LXSectionArbor
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Split Markdown or structured sections into bounded retrieval passages, inspect the original lines behind each passage and export a reversible JSONL file. All processing runs locally.
 
-[简体中文](README.zh-CN.md) · 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · 0.1.1 · [MIT](LICENSE)
 
 ![Offline passage viewer with a heading tree and length rulers](docs/preview.png)
 

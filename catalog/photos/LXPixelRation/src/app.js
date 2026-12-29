@@ -35,7 +35,7 @@ function make(tag, parent, text='', className='') {
   parent.append(el)
   return el
 }
-const palette=['#7047de','#dc7148','#208878','#ad4a94','#2866b1']
+const palette=['#7047de','#aa77e5','#208878','#865ab9','#2866b1']
 let photos=[], demo=true, selected=0, hardest=0, state='busy', reason='loading'
 let generation=0, delay, active, plan=null, progress=0, notice='', modal=''
 let scale=0, point=[.5,.5], preview=null, drag
@@ -350,7 +350,7 @@ function gauge() {
   let from=0
   const blocked=plan.total>plan.cap
   if (blocked) {
-    $('arc').innerHTML='<path style="stroke:#bf4c2c" d="M44 170 A111 111 0 1 1 236 170"/>'
+    $('arc').innerHTML='<path style="stroke:#8f50d7" d="M44 170 A111 111 0 1 1 236 170"/>'
     return
   }
   const parts=plan.picks.map((pick,i)=>{

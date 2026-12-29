@@ -6,3 +6,10 @@ const parts={LICENSE:'<!--\n'+read('LICENSE')+'-->',ICON:Buffer.from(read('icon.
   CORE:read('adapter/core.cjs'),ART:read('web/art.js'),EDITOR:read('web/editor.js')};
 const html=read('web/index.html').replace(/<!--([A-Z]+)-->/g,(_,part)=>parts[part]);
 fs.writeFileSync(path.join(__dirname,'LXSkillParterre.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXSkillParterre.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

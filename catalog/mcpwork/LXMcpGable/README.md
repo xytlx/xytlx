@@ -1,4 +1,7 @@
-# LXMcpGable 0.1.0
+# LXMcpGable 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Convert selected MCP server definitions between JSON and TOML while reviewing what changes, what stays out and which values need replacing. The converter runs offline in a single desktop browser tab.
 
@@ -51,6 +54,6 @@ node --test tests/core.cjs
 node tests/browser.cjs "/absolute/path/to/LXMcpGable.html" msedge
 ```
 
-The build regenerates the root HTML from `index.html`, `style.css`, `icon.svg`, `core.js` and `app.js`. Compare the release file and source ZIP against SHA256SUMS.txt. Version 0.1.0 introduces this converter. Retain a prior HTML file to switch versions. No configuration migration is performed.
+The build regenerates the root HTML from `index.html`, `style.css`, `icon.svg`, `core.js` and `app.js`. Compare the release file and source ZIP against SHA256SUMS.txt. Version 0.1.1 introduces this converter. Retain a prior HTML file to switch versions. No configuration migration is performed.
 
 MIT © 2026 xytlx. See [RIGHTS.md](RIGHTS.md).

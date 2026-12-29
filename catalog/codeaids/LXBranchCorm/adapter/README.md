@@ -1,4 +1,4 @@
-# LXBranchCorm Adapter 0.1.0
+# LXBranchCorm Adapter 0.1.1
 
 Check planned Git worktrees using only the inventory you provide. This independent local utility uses Node built-ins. See LICENSE for MIT terms.
 

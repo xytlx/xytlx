@@ -34,3 +34,10 @@ ${read('web/app.js')}
 </body></html>
 `
 fs.writeFileSync(path.join(__dirname,'LXLabelFieldfare.html'),app)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXLabelFieldfare.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

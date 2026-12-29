@@ -1,4 +1,4 @@
-# LXCommentLacuna 0.1.0 · MCP stdio
+# LXCommentLacuna 0.1.1 · MCP stdio
 
 Extract **LXCommentLacuna-Adapter.zip** and keep the files together. Install nothing from the archive. In your MCP client's local stdio settings, choose `node` as the command, then supply the absolute path to the extracted `main.cjs` as one argument. Node.js 20+ must be on the client's PATH. For Chinese help, descriptions and errors, add `--lang` and `zh-CN` as two more arguments. English is the default. The adapter has no preference file.
 

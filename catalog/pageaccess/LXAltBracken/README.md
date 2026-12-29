@@ -1,8 +1,11 @@
 # LXAltBracken
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Read image descriptions in one place and temporarily fold feed entries that lack text. A browser extension works on the page you choose. A standalone file lets you inspect a snippet offline.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · Version 0.1.1 · [MIT](LICENSE)
 
 ![Offline reader with an illustrated sample and description index](docs/preview.png)
 

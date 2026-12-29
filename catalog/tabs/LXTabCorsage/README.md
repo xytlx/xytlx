@@ -1,4 +1,7 @@
-# LXTabCorsage 0.1.0
+# LXTabCorsage 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Find a native tab group by name and press Enter to jump to it. Move selected tabs together, change a group's name or color, and undo the last change in this window. [简体中文](README.zh-CN.md)
 

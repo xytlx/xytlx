@@ -6,3 +6,10 @@ if(/<\/script/i.test(code))throw Error('Invalid inline script');
 const html=read('web/page.html').replace('<!--ICON-->',()=>read('icon.svg'))
   .replace('/*STYLE*/',()=>read('web/page.css')).replace('/*SCRIPT*/',()=>code);
 fs.writeFileSync(path.join(__dirname,'LXAltBracken.html'),html);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXAltBracken.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

@@ -35,7 +35,7 @@
     .pair button{padding:4px 8px}
     .mini{background:#153faa;color:white;border-radius:8px;padding:9px 14px;box-shadow:0 3px 18px #16325f42}
     .mini:hover{background:#0e318f;color:white}
-    .warn{font-size:13px;color:#a22a25}
+    .warn{font-size:13px;color:#732dc3}
   `;
   const rowStyle=`:host{all:initial!important;display:block!important;direction:ltr!important}
     button{display:flex;align-items:center;gap:9px;width:100%;background:#f1f5fc;color:#1c3f95;box-sizing:border-box;padding:11px 16px;font:600 14px/1.4 "Segoe UI",Arial,sans-serif;border:1px solid #cedaf1;border-radius:6px;cursor:pointer;text-align:left}

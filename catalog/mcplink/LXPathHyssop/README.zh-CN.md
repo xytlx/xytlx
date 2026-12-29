@@ -1,5 +1,8 @@
 # LXPathHyssop｜助手命令查找路径诊断
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 同一个 npx，终端能找到，助手却找不到，或者两边选中了不同版本。把两份脱敏后的 PATH 和已知可执行文件清单放在一起，就能看到差异出在哪个目录、谁先命中，以及调整助手查找顺序后的结果。
 
 [English](README.md) · [适配器说明](adapter/README.md) · [测试记录](docs/testing.md)
@@ -57,4 +60,4 @@
 - 导入文件、单次命令行输入和每行协议均限 256 KiB。每份 PATH 最多 128 项、32,768 个字符，每个目录最多 1,024 个字符。文件清单最多 256 条，每条最多 1,024 个字符，合计最多 65,536 个字符。
 - **LXPathHyssop-Source.zip** 包含源码、网页、适配器和测试。源码根目录运行 `node build.cjs` 重建网页，运行 `node --test tests/core.cjs` 和 `node --test tests/adapter.cjs` 复验。SHA256SUMS.txt 用于核对三个附件。已在 Windows 桌面 Chrome 和 Edge 测试，未在 macOS 真机测试。
 
-0.1.0 为首版。停用时删除自己添加的客户端条目并移除本地文件即可。[MIT 许可证](LICENSE) · [独立兼容说明](RIGHTS.md)
+0.1.1 为首版。停用时删除自己添加的客户端条目并移除本地文件即可。[MIT 许可证](LICENSE) · [独立兼容说明](RIGHTS.md)

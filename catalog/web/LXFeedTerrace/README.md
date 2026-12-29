@@ -1,5 +1,8 @@
 # LXFeedTerrace
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md)
 
 Flatten nested RSS folders into one level of OPML categories. For example, a feed filed under **Science → Earth → Oceans** moves to a folder named **Science / Earth / Oceans**. Review repeated URLs and name collisions before moving to a new reader.

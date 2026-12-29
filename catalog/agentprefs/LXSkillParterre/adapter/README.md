@@ -1,4 +1,4 @@
-# LXSkillParterre adapter 0.1.0
+# LXSkillParterre adapter 0.1.1
 
 Run a read-only MCP stdio server with Node.js 20+. Keep all files together. No installation or network access is required. From this directory try `node main.cjs --catalog sample.json --role Reviewer`. Use `node main.cjs --help` for usage. The server waits silently for input.
 

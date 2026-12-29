@@ -101,7 +101,7 @@ try {
         $w.Content.LayoutTransform=[Windows.Media.ScaleTransform]::new($scale,$scale)
         $w.Width=980*$scale; $w.Height=650*$scale
         Wait-Desk
-        Assert-True ($w.FindName('Range').ActualWidth -gt 180 -and $w.FindName('Tile1').ActualWidth -gt 110) 'Scaled controls'
+        Assert-True ($w.FindName('Range').ActualWidth -gt 180 -and $w.FindName('Tile1').ActualWidth -gt 110) "Scaled controls $scale range $($w.FindName('Range').ActualWidth) tile $($w.FindName('Tile1').ActualWidth) screen $($w.ActualWidth) content $($w.Content.ActualWidth)"
         $w.FindName('Save').BringIntoView()
         Wait-Desk
     }

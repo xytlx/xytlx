@@ -9,3 +9,10 @@ const page=read('workbench.html')
   .replace('<link rel="stylesheet" href="style.css">',()=>'<style>'+read('style.css')+'</style>')
   .replace(/<script src="([a-z]+\.js)"><\/script>/g,(_,file)=>'<script>'+read(file)+'</script>');
 fs.writeFileSync(path.join(__dirname,'LXCaptionIngot.html'),page);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXCaptionIngot.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

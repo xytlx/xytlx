@@ -15,8 +15,8 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.Win32;
 
-[assembly: AssemblyVersion("0.1.0.0")]
-[assembly: AssemblyFileVersion("0.1.0.0")]
+[assembly: AssemblyVersion("0.1.1.0")]
+[assembly: AssemblyFileVersion("0.1.1.0")]
 [assembly: AssemblyProduct("LXFrameCensus")]
 [assembly: AssemblyTitle("LXFrameCensus")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 xytlx")]
@@ -84,7 +84,7 @@ namespace LXFrameCensus
         TextBlock pageLabel;
         Button back,forward;
         static readonly Brush Paper=Art.Ink("#F1F5FA"), Muted=Art.Ink("#B4C3CF"), Mint=Art.Ink("#74E7C9"),
-            Coral=Art.Ink("#FF988A"), Amber=Art.Ink("#FFD18C"), Base=Art.Ink("#131A21"), PanelInk=Art.Ink("#19222B"),
+            Coral=Art.Ink("#CAA4F7"), Amber=Art.Ink("#C8D9FA"), Base=Art.Ink("#131A21"), PanelInk=Art.Ink("#19222B"),
             Hair=Art.Ink("#33414D"), Night=Art.Ink("#0B1117");
         static readonly CultureInfo Inv=CultureInfo.InvariantCulture;
         static readonly FontFamily Mono=new FontFamily("Consolas, Microsoft YaHei UI");

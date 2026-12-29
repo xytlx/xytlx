@@ -12,3 +12,10 @@ const html = read('src/page.html').replace(/\{\{(\w+)\}\}/g, (_,key) => {
   return pieces[key]
 })
 fs.writeFileSync(path.join(__dirname,'LXMailKnotter.html'),html+'\n')
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXMailKnotter.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

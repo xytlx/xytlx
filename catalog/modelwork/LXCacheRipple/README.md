@@ -1,8 +1,11 @@
 # LXCacheRipple
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Find the first change between two model request prefixes and check it against recorded cache reads and writes. Try a local edit, compare the byte offset again and export positions without including prompt content.
 
-[简体中文](README.zh-CN.md) · Version 0.1.0 · [Testing](docs/testing.md) · [MIT](LICENSE)
+[简体中文](README.zh-CN.md) · Version 0.1.1 · [Testing](docs/testing.md) · [MIT](LICENSE)
 
 ## Start
 

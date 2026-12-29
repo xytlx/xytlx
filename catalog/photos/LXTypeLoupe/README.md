@@ -1,5 +1,8 @@
 # LXTypeLoupe
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format.
+
+
 Extract a region from a screenshot and check each line against the original before copying it. This portable Windows app keeps multiple selections from one image together.
 
 [English guide](README.md) · [Simplified Chinese guide](README.zh-CN.md) · [Testing and build instructions](docs/testing.md)

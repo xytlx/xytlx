@@ -57,7 +57,7 @@ function respond(req){
        typeof params.clientInfo.version!=='string') return bad();
     state='negotiated';
     return ok({protocolVersion,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXSeriesKestrel',version:'0.1.0'}});
+      serverInfo:{name:'LXSeriesKestrel',version:'0.1.1'}});
   }
   if(state!=='ready') return error(id,-32002,local('Initialize the session first.','请先初始化会话。'));
   if(method==='tools/list') return ok({tools:[tool]});

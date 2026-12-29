@@ -1,4 +1,7 @@
-# LXModelStarwort 0.1.0
+# LXModelStarwort 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Compare model weights, cache growth and concurrent sessions against the memory you can spare before you download a model. See the shortfall or remaining space for each scenario and how far you can extend the context.
 

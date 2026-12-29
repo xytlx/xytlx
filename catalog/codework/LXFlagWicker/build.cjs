@@ -7,3 +7,10 @@ const output=read('web/index.html')
   .replace('<!--MARK-->',()=>read('icon.svg'))
   .replace('/*SCRIPT*/',()=>read('adapter/core.cjs')+'\nconst words='+read('web/words.json')+';\n'+read('web/app.js'));
 fs.writeFileSync(path.join(__dirname,'LXFlagWicker.html'),output);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXFlagWicker.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

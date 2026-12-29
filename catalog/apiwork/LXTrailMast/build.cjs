@@ -10,3 +10,10 @@ const replacements={
 }
 const html=read('web/template.html').replace(/\{\{(ICON|JS|CSS)\}\}/g,(_,k)=>replacements[k])
 fs.writeFileSync('LXTrailMast.html',html)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXTrailMast.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

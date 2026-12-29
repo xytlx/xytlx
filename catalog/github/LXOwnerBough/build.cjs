@@ -15,4 +15,4 @@ const html = read('src/index.html').replace(/\{\{(\w+)\}\}/g,(_,name)=>{
 });
 const folder = process.argv[2] || __dirname;
 fs.mkdirSync(folder,{recursive:true});
-fs.writeFileSync(path.join(folder,'LXOwnerBough.html'),html);
+fs.writeFileSync(path.join(folder,'LXOwnerBough.html'),require('./workspace.cjs')(html));

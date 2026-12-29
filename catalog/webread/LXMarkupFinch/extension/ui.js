@@ -94,8 +94,8 @@ function langName(v){
 }
 function dot(v){
   const el=node('span','dot');
-  const colors={python:'#76b6ff',javascript:'#f8d45c',sql:'#c3a3fa',bash:'#53d7b4'};
-  el.style.backgroundColor=Object.hasOwn(colors,v)?colors[v]:'#faad7b';
+  const colors={python:'#76b6ff',javascript:'#74e8f2',sql:'#c3a3fa',bash:'#53d7b4'};
+  el.style.backgroundColor=Object.hasOwn(colors,v)?colors[v]:'#a3bef6';
   return el;
 }
 function tagName(v){

@@ -15,7 +15,7 @@
    button{font:inherit;font-weight:600;background:white;color:#153b58;border:1px solid #a7bfce;border-radius:9px;padding:8px 14px;cursor:pointer}
    button:hover{background:#e0f5ff}button:focus-visible,input:focus-visible{outline:3px solid #1470af}
    #hide{font-size:18px;padding:0 7px}#pause{background:#153b58;color:white}
-   input{width:100%;margin:7px 0 18px;accent-color:#bd442c;cursor:pointer}
+   input{width:100%;margin:7px 0 18px;accent-color:#8a4ad5;cursor:pointer}
    output{font:bold 34px/1.2 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
    #status{color:#08604d;font-weight:600} #status:before{content:"";display:inline-block;background:currentColor;width:7px;height:7px;border-radius:50%;margin-right:7px}
    #value{font:600 17px/1.6 Consolas,monospace;margin:3px 0 16px}

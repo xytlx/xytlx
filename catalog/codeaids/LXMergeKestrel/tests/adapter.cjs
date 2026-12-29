@@ -51,7 +51,7 @@ for(const lang of ['en','zh-CN']) test('interactive MCP decisions, rejected repl
     return JSON.parse(r.value);
   };
   const hello=await send(init);
-  a.equal(hello.result.serverInfo.version,'0.1.0');
+  a.equal(hello.result.serverInfo.version,'0.1.1');
   const list=(await send(ready,request('tools/list',2))).result.tools;
   a.deepEqual(list.map(x=>x.name),['inspect_conflicts','merge_conflicts']);
   a.match(list[0].description,lang==='en'?/conflict/:/冲突/);

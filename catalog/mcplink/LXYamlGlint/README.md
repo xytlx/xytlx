@@ -1,5 +1,8 @@
 # LXYamlGlint
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Convert a small configuration between YAML and JSON offline. See where a quoted identifier stays text, which comments will be lost and which line needs fixing. Every successful conversion is read back and checked for equal data and types.
 
 [简体中文](README.zh-CN.md) · [Test evidence](docs/testing.md) · [License](LICENSE)
@@ -44,4 +47,4 @@ For one-shot CLI use, pipe a document to `node adapter/main.cjs --from yaml` or 
 
 ## Source and tests
 
-Extract **LXYamlGlint-Source.zip**. In its project folder, `node build.cjs` rebuilds the standalone HTML with Node built-ins. Run `node --test tests/core.cjs tests/adapter.cjs`. For browser tests, see [testing](docs/testing.md). **SHA256SUMS.txt** covers the standalone page and both archives. Version 0.1.0 uses the [MIT license](LICENSE). See [rights and compatibility](RIGHTS.md).
+Extract **LXYamlGlint-Source.zip**. In its project folder, `node build.cjs` rebuilds the standalone HTML with Node built-ins. Run `node --test tests/core.cjs tests/adapter.cjs`. For browser tests, see [testing](docs/testing.md). **SHA256SUMS.txt** covers the standalone page and both archives. Version 0.1.1 uses the [MIT license](LICENSE). See [rights and compatibility](RIGHTS.md).

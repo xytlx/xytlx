@@ -1,5 +1,8 @@
 # LXProofBascule
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format. Improved text measurement on scaled monitors.
+
+
 Compare the layout of two exported PDFs on Windows. A paired thumbnail list keeps matching pages together when a revision adds or removes a page. Pick a pair to see changed pixels or inspect either version.
 
 [English](README.md) · [Simplified Chinese](README.zh-CN.md) · [Test notes](docs/testing.md) · [License](LICENSE)

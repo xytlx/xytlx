@@ -54,7 +54,7 @@ function dispatch(msg) {
         !record(p.capabilities)||!record(p.clientInfo)||typeof p.clientInfo.name!=='string'||
         typeof p.clientInfo.version!=='string')return invalid();
     state='negotiated';
-    return ok({protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'LXYamlGlint',version:'0.1.0'}});
+    return ok({protocolVersion:'2025-11-25',capabilities:{tools:{}},serverInfo:{name:'LXYamlGlint',version:'0.1.1'}});
   }
   if(state!=='ready')return failure(id,-32002,tr('Finish initialization first.','请先完成初始化。'));
   if(method==='tools/list')return ok({tools:[tool]});

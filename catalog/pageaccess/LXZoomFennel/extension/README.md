@@ -1,4 +1,4 @@
-# LXZoomFennel 0.1.0
+# LXZoomFennel 0.1.1
 
 Extract this folder. In chrome://extensions or edge://extensions enable Developer mode, choose Load unpacked and select this folder. On an ordinary web page click LXZoomFennel, choose Select an image and pick a numbered frame. Use the wheel, drag, 0 for fit, 1 for actual size and Esc to return.
 

@@ -1,4 +1,4 @@
-# LXBatchPinnace CLI 0.1.0
+# LXBatchPinnace CLI 0.1.1
 
 Build and check text batches offline with Node.js 20 or newer. Extract the whole archive. In that folder, try the following commands in a terminal. All example files are synthetic. No account, installation or key is needed.
 

@@ -1,4 +1,4 @@
-# LXModelStarwort 0.1.0
+# LXModelStarwort 0.1.1
 
 Compare explicit local model memory budgets without loading a model. Cache grows linearly across equal independent sessions. Unspecified overhead, allocation policies and model limits can change the outcome. English is the default. The language argument changes help, descriptions and explanatory text while JSON keys remain stable. MIT © 2026 xytlx. See LICENSE.
 

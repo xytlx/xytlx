@@ -1,4 +1,7 @@
-# LXToolMarquetry 0.1.0
+# LXToolMarquetry 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
 
 Convert grouped tool definitions into flat functions offline. Inspect renamed tools side by side, save a reversible map and trace a sample call back to its original name and position.
 

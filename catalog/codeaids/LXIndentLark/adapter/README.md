@@ -1,4 +1,4 @@
-# LXIndentLark 0.1.0 · Local adapter
+# LXIndentLark 0.1.1 · Local adapter
 
 Match a pasted block to the indentation of a target line without reading a file or rewriting its contents. Review the result before use. Multiline text detection is heuristic and can miss language-specific syntax.
 

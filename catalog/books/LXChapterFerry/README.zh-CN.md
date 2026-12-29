@@ -1,5 +1,8 @@
 # LXChapterFerry 分章文稿合成电子书
 
+**0.1.1**  调整了窗口颜色，保留原有文件和偏好设置。
+
+
 把分散的 Markdown 文稿合成一本带目录的 EPUB 3 电子书。导出前可以调序、翻页校样，按文件和行号核对缺图、漏章与错误锚点。
 
 [English](README.md) · [构建与测试](docs/testing.md) · [许可](LICENSE)

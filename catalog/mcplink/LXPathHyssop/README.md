@@ -1,5 +1,8 @@
 # LXPathHyssop
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Find out why a launcher such as npx is visible in a terminal but missing from an assistant, or why they choose different copies. Compare two sanitized PATH snapshots against known files, trace the first candidate and try a different order without touching your system.
 
 [简体中文](README.zh-CN.md) · [Adapter instructions](adapter/README.md) · [Test notes](docs/testing.md)
@@ -45,6 +48,6 @@ Only submitted strings are evaluated. Missing or unresolved data cannot prove a 
 
 ## Build and check
 
-From an extracted source directory, run `node build.cjs` to recreate LXPathHyssop.html with Node built-ins. Run `node --test tests/core.cjs` and `node --test tests/adapter.cjs`. See [testing](docs/testing.md) for browser checks and platform coverage. Version 0.1.0 is the initial release. Remove the local files and any manually added client entry to stop using it. There is no background service to uninstall.
+From an extracted source directory, run `node build.cjs` to recreate LXPathHyssop.html with Node built-ins. Run `node --test tests/core.cjs` and `node --test tests/adapter.cjs`. See [testing](docs/testing.md) for browser checks and platform coverage. Version 0.1.1 is the initial release. Remove the local files and any manually added client entry to stop using it. There is no background service to uninstall.
 
 [MIT License](LICENSE) · [Rights and compatibility](RIGHTS.md)

@@ -30,7 +30,7 @@ function plotFor(r,lang,t,metric,sample){
   const title=(sample?t('sample')+' · ':'')+metric+unit+' · '+t('plot');
   const description=t('algorithm')+'. '+r.groups.map(g=>g.name+' · '+t('count')+' '+g.n+' · '+
     [t('low'),'Q1',t('median'),'Q3',t('high'),t('outliers')].map((k,i)=>k+' '+([g.low,g.q1,g.median,g.q3,g.high,g.outlierCount][i]??'—')).join(', ')).join('. ');
-  let art='<rect width="100%" height="100%" fill="#fffefa"/>';
+  let art='<rect width="100%" height="100%" fill="#ffffff"/>';
   art+=txt(25,29,t('group'),13,600)+txt(left,29,shorten(metric+unit,48),13,600);
   const cols=[1020,1111,1192];
   [t('count'),t('median'),t('iqr')].forEach((k,i)=>{art+=txt(cols[i],29,k,13,600,dim,'end');});
@@ -43,7 +43,7 @@ function plotFor(r,lang,t,metric,sample){
     if(show.includes(v))art+=txt(x(v),bottom+24,precise?String(v):fmt(v),13,400,dim,'middle');
   }
   const dots=[];
-  const colors=[['#13624e','#a5d6c2'],['#a53154','#f2b2c2']];
+  const colors=[['#0072b2','#a5d5ef'],['#d55e00','#ffcf96']];
   r.groups.forEach((g,i)=>{
     const y=48+i*line+line/2, [color,fill]=colors[i%2];
     if(i)art+=rule(24,48+i*line,w-24,48+i*line,'#ecefe9');
@@ -63,7 +63,7 @@ function plotFor(r,lang,t,metric,sample){
       r.outliers.forEach((o,j)=>{
         if(o.group!==g.name)return;
         const px=x(o.value);
-        art+='<circle cx="'+px+'" cy="'+y+'" r="5.1" stroke="#a12d51" stroke-width="2.4" fill="#fffefa"/>';
+        art+='<circle cx="'+px+'" cy="'+y+'" r="5.1" stroke="#762a83" stroke-width="2.4" fill="#ffffff"/>';
         // The evidence table and next/previous controls keep coincident samples reachable.
         if(px-last>=24){
           dots.push('<button class="point" data-index="'+j+'" style="left:'+100*px/w+'%;top:'+100*y/h+'%" aria-label="'+
@@ -78,7 +78,7 @@ function plotFor(r,lang,t,metric,sample){
   const open='<svg xmlns="http://www.w3.org/2000/svg" xml:lang="'+lang+'" '+attr+' viewBox="0 0 '+w+' ';
   const live=open+h+'" role="img" aria-labelledby="chartTitle chartDesc"><title id="chartTitle">'+esc(title)+'</title><desc id="chartDesc">'+esc(description)+'</desc>'+art+'</svg>'+dots.join('');
   const svg=open+(h+70)+'" width="'+w+'" height="'+(h+70)+'" role="img" aria-labelledby="title desc"><title id="title">'+esc(title)+'</title><desc id="desc">'+
-    esc(description)+'</desc><rect width="100%" height="100%" fill="#fffefa"/>'+txt(24,28,shorten(title,90),20,600,ink)+
+    esc(description)+'</desc><rect width="100%" height="100%" fill="#ffffff"/>'+txt(24,28,shorten(title,90),20,600,ink)+
     txt(24,51,t('algorithm')+' · '+t('legendText'),14)+'<g transform="translate(0,70)">'+art+'</g></svg>';
   return {live,svg};
 }

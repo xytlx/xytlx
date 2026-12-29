@@ -142,7 +142,7 @@ const Quota = (() => {
   }
   function calendar(plan,lang='en') {
     if(!plan.events.length) return ''
-    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LXResetGnomon//Quota 0.1.0//EN','CALSCALE:GREGORIAN']
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LXResetGnomon//Quota 0.1.1//EN','CALSCALE:GREGORIAN']
     for(const e of plan.events) {
       const title=escape([e.service,e.label,msg(e.type,lang)].filter(Boolean).join(' · '))
       lines.push('BEGIN:VEVENT','UID:'+e.id+'.'+e.type+'@lxresetgnomon.invalid','DTSTAMP:'+stamp(plan.now),

@@ -1,5 +1,8 @@
 # LXYamlGlint｜配置数据双向转换
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 离线转换 YAML 子集和 JSON。可以检查编号是否仍是字符串，定位会丢失的注释，以及让转换中止的错误。每次成功转换都重新解析结果，核对结构、类型和值。
 
 [English](README.md) · [实测记录](docs/testing.md) · [许可](LICENSE)
@@ -42,4 +45,4 @@
 
 ## 源码与测试
 
-解压 **LXYamlGlint-Source.zip**，进入项目目录后执行 `node build.cjs` 即可重建同字节网页。用 `node --test tests/core.cjs tests/adapter.cjs` 重测。浏览器测试见[实测记录](docs/testing.md)。**SHA256SUMS.txt** 覆盖网页和两个压缩包。0.1.0 采用 [MIT 许可](LICENSE)。
+解压 **LXYamlGlint-Source.zip**，进入项目目录后执行 `node build.cjs` 即可重建同字节网页。用 `node --test tests/core.cjs tests/adapter.cjs` 重测。浏览器测试见[实测记录](docs/testing.md)。**SHA256SUMS.txt** 覆盖网页和两个压缩包。0.1.1 采用 [MIT 许可](LICENSE)。

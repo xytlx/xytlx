@@ -1,5 +1,8 @@
 # LXToolGannet · MCP 工具按需检索
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 把多份工具清单合成离线索引，核对漏页与重名，再把挑出的定义提供给助手。[English](README.md)
 
 ## 日常使用
@@ -88,4 +91,4 @@ node main.cjs --lang zh-CN --help
 
 ## 复测与回退
 
-按 **SHA256SUMS.txt** 核对附件。**LXToolGannet-Source.zip** 解压后在根目录运行 `node build.cjs` 重建网页，再执行 `node --test tests/core.cjs` 和 `node --test tests/adapter.cjs`。详见[测试记录](docs/testing.md)。0.1.0 为首版。保留原始快照，停用时结束进程并移除客户端条目，可重新导入旧快照。[MIT 许可](LICENSE) · [权利说明](RIGHTS.md)
+按 **SHA256SUMS.txt** 核对附件。**LXToolGannet-Source.zip** 解压后在根目录运行 `node build.cjs` 重建网页，再执行 `node --test tests/core.cjs` 和 `node --test tests/adapter.cjs`。详见[测试记录](docs/testing.md)。0.1.1 为首版。保留原始快照，停用时结束进程并移除客户端条目，可重新导入旧快照。[MIT 许可](LICENSE) · [权利说明](RIGHTS.md)

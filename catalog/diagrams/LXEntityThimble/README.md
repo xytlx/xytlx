@@ -1,10 +1,13 @@
 # LXEntityThimble
 
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
 Trace a foreign key to the exact field it references. This offline diagram editor draws each component of a composite relationship separately, highlights paths between tables and helps repair broken mappings before you share a diagram.
 
 [简体中文](README.zh-CN.md) · [Test evidence](docs/testing.md) · [License](LICENSE)
 
-**Double-click LXEntityThimble.html** in a current desktop browser with JavaScript enabled. The HTML is the whole application. Version 0.1.0 needs no account, local server, database or installation.
+**Double-click LXEntityThimble.html** in a current desktop browser with JavaScript enabled. The HTML is the whole application. Version 0.1.1 needs no account, local server, database or installation.
 
 ![The synthetic store schema in the English editor](docs/preview.png)
 

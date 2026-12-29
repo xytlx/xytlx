@@ -154,20 +154,20 @@ function draw(){
     for(const n of p.children){
       const hot=highlighted.has(n.id);
       (hot?lit:edges).push(svg('path',{d:connector(port(p,true),port(n,false)),fill:'none',
-        stroke:hot?'#b46b1c':'#407869','stroke-width':hot?3:1.9,'stroke-linejoin':'round'}));
+        stroke:hot?'#4478e2':'#407869','stroke-width':hot?3:1.9,'stroke-linejoin':'round'}));
     }
   }
   paper.append(...edges,...lit);
   for(const n of graph.nodes){
     const root=n.d===0,major=n.d===1,selected=n.id===state.selected,active=highlighted.has(n.id);
-    const ink=root?'#fffdf3':selected?'#77400e':'#173f35';
-    const fill=root?'#154f43':selected?'#ffedc9':major?'#dfede3':'#fffefa';
-    const stroke=selected||active&&!root?'#b46b1c':root?'#154f43':major?'#79a28b':'#a8bbac';
+    const ink=root?'#fcfcfe':selected?'#1447ab':'#173f35';
+    const fill=root?'#154f43':selected?'#cdf6fa':major?'#dfede3':'#fdfefe';
+    const stroke=selected||active&&!root?'#4478e2':root?'#154f43':major?'#79a28b':'#a8bbac';
     const g=svg('g',{class:'node',transform:'translate('+n.x+' '+n.y+')','data-node':n.id});
     g.append(svg('title',{},n.label+' · '+n.id));
     g.append(svg('rect',{width:n.w,height:n.h,rx:root?13:10,fill,stroke,'stroke-width':selected?2.5:active?1.8:1.25}));
     const s=root?25:major?22:18;
-    const pic=icon(symbol(n),s,root?'#f5d396':selected?'#975211':major?'#1c5b47':'#477960');
+    const pic=icon(symbol(n),s,root?'#c8d8fa':selected?'#195adc':major?'#1c5b47':'#477960');
     pic.setAttribute('x',root?17:15);pic.setAttribute('y',(n.h-s)/2);
     g.append(pic);
     n.lines.forEach((line,i)=>{
@@ -181,8 +181,8 @@ function draw(){
       const handle=svg('g',{class:'toggle','data-toggle':n.id,transform:'translate('+x+' '+y+')'});
       handle.append(svg('title',{},t(n.closed?'expand':'collapse',n.label)),
         svg('circle',{r:13,fill:'transparent'}),
-        svg('circle',{r:9,fill:'#fffef8',stroke:active?'#a55c16':'#4b806e','stroke-width':1.5}),
-        svg('path',{d:n.closed?'M-4 0h8M0-4v8':'M-4 0h8',stroke:active?'#9c5011':'#255b49','stroke-width':1.7,'stroke-linecap':'round'}));
+        svg('circle',{r:9,fill:'#fdfefe',stroke:active?'#2967e2':'#4b806e','stroke-width':1.5}),
+        svg('path',{d:n.closed?'M-4 0h8M0-4v8':'M-4 0h8',stroke:active?'#185adf':'#255b49','stroke-width':1.7,'stroke-linecap':'round'}));
       paper.append(handle);
     }
   }

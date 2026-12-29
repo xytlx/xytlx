@@ -1,4 +1,4 @@
-# LXTurnChronicle Adapter 0.1.0
+# LXTurnChronicle Adapter 0.1.1
 
 Use Node.js 20+ to run `node main.cjs` in the extracted folder. For help use `node main.cjs --help`. In a local MCP client select stdio, set the command to `node` and pass the absolute path to `main.cjs` as one argument. Optionally append `--lang` and `zh-CN` as two more arguments. Remove the client entry to disconnect. No package install, account or network access is required by the server.
 

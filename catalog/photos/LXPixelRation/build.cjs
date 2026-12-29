@@ -10,5 +10,5 @@ const blocks = {
   license:read('LICENSE')
 }
 const output = read('src/layout.html').replace(/@@(\w+)@@/g, (_,id)=>blocks[id])
-fs.writeFileSync(target, output)
+fs.writeFileSync(target,require('./workspace.cjs')( output))
 console.log('Built', path.basename(target), Buffer.byteLength(output), 'bytes')

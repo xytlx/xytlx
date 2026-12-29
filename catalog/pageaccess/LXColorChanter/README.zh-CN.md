@@ -1,5 +1,8 @@
 # LXColorChanter｜帖子代码语法着色
 
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 [English](README.md)
 
 扩展在原帖旁打开带行号的代码阅读窗，关闭即可回到原页。离线版用于粘贴代码、对照原文和导出静态 HTML。两个入口可以单独使用。
@@ -40,4 +43,4 @@ print("ready")
 
 ## 构建与测试
 
-版本 0.1.0。两个入口均无运行依赖。使用 Node.js 20+ 在源码根目录执行 `node build.cjs` 重建单文件，执行 `node --test tests/core.cjs` 运行基础测试。参阅[浏览器验收说明](docs/testing.md)、[权益说明](RIGHTS.md)与 [MIT 许可](LICENSE)。© 2026 xytlx。
+版本 0.1.1。两个入口均无运行依赖。使用 Node.js 20+ 在源码根目录执行 `node build.cjs` 重建单文件，执行 `node --test tests/core.cjs` 运行基础测试。参阅[浏览器验收说明](docs/testing.md)、[权益说明](RIGHTS.md)与 [MIT 许可](LICENSE)。© 2026 xytlx。

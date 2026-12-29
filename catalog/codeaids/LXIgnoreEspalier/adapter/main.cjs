@@ -45,7 +45,7 @@ function dispatch(message){
         typeof params.clientInfo?.name!=='string' || typeof params.clientInfo?.version!=='string')return bad();
     phase='starting';
     return result({protocolVersion:version,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXIgnoreEspalier',version:'0.1.0'}});
+      serverInfo:{name:'LXIgnoreEspalier',version:'0.1.1'}});
   }
   if(phase!=='ready')return error(id,-32002,tr('Complete initialization first.','请先完成初始化。'));
   if(method==='tools/list')return result({tools:[tool]});

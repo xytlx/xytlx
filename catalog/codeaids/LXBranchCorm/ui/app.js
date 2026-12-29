@@ -61,7 +61,7 @@ function el(tag,cls,text){
 function icon(name){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
  const path=document.createElementNS(svg.namespaceURI,'path')
- for(const [k,v] of Object.entries({viewBox:'0 0 24 24','aria-hidden':'true',fill:name==='folder'?'#725229':'none',stroke:'currentColor','stroke-linejoin':'round','stroke-linecap':'round','stroke-width':1.8}))svg.setAttribute(k,v)
+ for(const [k,v] of Object.entries({viewBox:'0 0 24 24','aria-hidden':'true',fill:name==='folder'?'#365697':'none',stroke:'currentColor','stroke-linejoin':'round','stroke-linecap':'round','stroke-width':1.8}))svg.setAttribute(k,v)
  path.setAttribute('d',paths[name])
  svg.append(path)
  return svg

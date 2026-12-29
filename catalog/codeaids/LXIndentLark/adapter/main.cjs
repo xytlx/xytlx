@@ -61,7 +61,7 @@ function dispatch(msg) {
     if (phase!=='new' || typeof params.protocolVersion!=='string' || !record(params.capabilities) ||
         !record(client) || typeof client.name!=='string' || typeof client.version!=='string') return invalid();
     phase='waiting';
-    return ok({protocolVersion:version,capabilities:{tools:{}},serverInfo:{name:'LXIndentLark',version:'0.1.0'}});
+    return ok({protocolVersion:version,capabilities:{tools:{}},serverInfo:{name:'LXIndentLark',version:'0.1.1'}});
   }
   if (phase!=='ready') return error(id,-32002,pick('Initialize first','请先初始化'));
   if (method==='tools/list') return ok({tools:[tool]});

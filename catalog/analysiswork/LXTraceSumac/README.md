@@ -1,4 +1,7 @@
-# LXTraceSumac 0.1.0
+# LXTraceSumac 0.1.1
+
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion. The comparison now uses distinct hues for the two distributions.
+
 
 Compare measured latency, throughput or other run metrics across groups and trace a suspicious point back to its source record. [简体中文](README.zh-CN.md)
 

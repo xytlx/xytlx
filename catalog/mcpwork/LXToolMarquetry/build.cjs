@@ -5,12 +5,12 @@ const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8').replace(/\r\n
 const logo=read('icon.svg')
 // Radial bookmatched veneers. Each leaf has two halves cut along its grain.
 function inlay() {
-  const colors=['#7560ad','#464479','#8f91d9','#544aa0','#5874b0','#354477','#dbad82','#946651']
+  const colors=['#7560ad','#464479','#8f91d9','#544aa0','#5874b0','#354477','#a0b6e4','#5871a1']
   const patterns=colors.map((color,i)=>{
     let grain=''
     for(let j=0;j<21;j++) {
       const y=1.5*j,x=8*Math.cos(j*7+i)
-      grain+='<path d="M-2 '+y+' q17 '+x/4+' 36 0t36 0" stroke="'+(j%2?'#120f29':'#ffe1c2')+'" stroke-width="'+(0.25+j%3/5)+'" opacity=".32" fill="none"/>'
+      grain+='<path d="M-2 '+y+' q17 '+x/4+' 36 0t36 0" stroke="'+(j%2?'#120f29':'#dce6fc')+'" stroke-width="'+(0.25+j%3/5)+'" opacity=".32" fill="none"/>'
     }
     return '<pattern id="g'+i+'" width="72" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate('+(i%2?68:-68)+')"><rect width="72" height="30" fill="'+color+'"/>'+grain+'</pattern>'
   }).join('')
@@ -27,3 +27,10 @@ const parts={logo,art:inlay(),favicon:'data:image/svg+xml,'+encodeURIComponent(l
   core:read('adapter/core.cjs'),messages:read('web/messages.json'),app:read('web/app.js')}
 const html=read('web/index.html').replace(/@@(\w+)@@/g,(_,k)=>parts[k])+'\n'
 fs.writeFileSync(path.join(__dirname,'LXToolMarquetry.html'),html)
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXToolMarquetry.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

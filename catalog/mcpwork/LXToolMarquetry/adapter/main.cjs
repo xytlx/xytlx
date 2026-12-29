@@ -59,7 +59,7 @@ function rpc(text) {
        !isObj(clientInfo)||typeof clientInfo.name!=='string'||typeof clientInfo.version!=='string') return invalid()
     stage='starting'
     return ok({protocolVersion:versions.includes(protocolVersion)?protocolVersion:versions[0],
-      capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXToolMarquetry',version:'0.1.0'}})
+      capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXToolMarquetry',version:'0.1.1'}})
   }
   if(stage!=='ready') return error(-32002,say('Initialize the session first.','请先初始化会话。'),id)
   if(method==='tools/list') return Object.keys(params).every(k=>k==='_meta')?ok({tools}):invalid()

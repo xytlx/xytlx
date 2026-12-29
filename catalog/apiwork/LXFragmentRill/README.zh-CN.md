@@ -1,4 +1,7 @@
-# LXFragmentRill 0.1.0 · GraphQL 片段编排
+# LXFragmentRill 0.1.1 · GraphQL 片段编排
+
+**0.1.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
 
 从多份本地文档中选择一个操作，自动带齐它直接和间接引用的片段。遇到缺失或循环引用，可以跳回原文件行修正。全程离线，不执行查询。
 
@@ -31,4 +34,4 @@
 
 解压源码包，在源码目录使用 Node.js 20 或以上版本运行 `node build.cjs`，用内建模块重建单文件 HTML。运行 `node --test tests/core.cjs` 无需额外依赖。Playwright 浏览器复测见[测试记录](docs/testing.md)。已测 Windows 桌面版，未测 macOS。
 
-0.1.0 为首次本地发行。升级前请保留 HTML 和文档库副本。SHA256SUMS.txt 包含 HTML 和源码 ZIP 的校验值。
+0.1.1 为首次本地发行。升级前请保留 HTML 和文档库副本。SHA256SUMS.txt 包含 HTML 和源码 ZIP 的校验值。

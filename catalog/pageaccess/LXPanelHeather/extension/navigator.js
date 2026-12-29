@@ -58,11 +58,11 @@
     css.replaceSync(`
       :host{all:initial!important;position:fixed!important;inset:0!important;pointer-events:none!important;z-index:2147483647!important;display:block!important;direction:ltr!important}
       *{box-sizing:border-box;font:600 14px/1.4 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:#172023;letter-spacing:normal}
-      .tag{position:absolute;background:#ffda36;padding:3px 8px;border:1px solid #202628;border-radius:5px;box-shadow:0 2px 5px #17262e30;font-weight:750;white-space:nowrap}
-      .tag[data-active]{background:#202628;color:#ffdf35;outline:2px solid #ffda36}
-      .ring{position:absolute;border:3px solid #ffda36;box-shadow:0 0 0 1px #34372a,inset 0 0 0 1px #34372a;border-radius:6px}
+      .tag{position:absolute;background:#8bebf4;padding:3px 8px;border:1px solid #202628;border-radius:5px;box-shadow:0 2px 5px #17262e30;font-weight:750;white-space:nowrap}
+      .tag[data-active]{background:#202628;color:#97eef5;outline:2px solid #8bebf4}
+      .ring{position:absolute;border:3px solid #8bebf4;box-shadow:0 0 0 1px #30373f,inset 0 0 0 1px #30373f;border-radius:6px}
       .bar{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:98%;background:#202628;color:white;padding:10px 16px;border-radius:9px;display:flex;align-items:center;gap:10px 17px;flex-wrap:wrap;box-shadow:0 5px 20px #18282d35;font-variant-numeric:tabular-nums}
-      b{color:#ffdf3d;font-weight:750}span{color:#edf1f1;white-space:pre-wrap}kbd{color:white;padding:1px 5px;border:1px solid #889390;border-radius:4px}
+      b{color:#98eef5;font-weight:750}span{color:#edf1f1;white-space:pre-wrap}kbd{color:white;padding:1px 5px;border:1px solid #889390;border-radius:4px}
       [hidden]{display:none}
     `);
     root.adoptedStyleSheets=[css];

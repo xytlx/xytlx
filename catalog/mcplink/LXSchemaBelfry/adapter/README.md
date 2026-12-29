@@ -1,4 +1,4 @@
-# LXSchemaBelfry 0.1.0 · MCP stdio
+# LXSchemaBelfry 0.1.1 · MCP stdio
 
 Extract all adapter files together. Use a local Node.js 20+ runtime. No packages are required. Add a **stdio** server manually in your MCP client. Set command to `node` and its first argument to the absolute path of the extracted `main.cjs`. Set optional arguments `--lang` and `zh-CN` for Chinese tool descriptions and actions. English is the default. The adapter never changes client settings. A client may send data to a model or keep logs, so use a trusted client and review inputs.
 

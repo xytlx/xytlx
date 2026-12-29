@@ -123,7 +123,7 @@ function draw() {
   $('links').append(graphic);
   function link(d){
     const a=order.get(d.initial)*66+33, b=(d.rank-1)*66+33;
-    const color=d.initial===d.rank?'#819d98':d.initial>d.rank?'#119c84':'#dc816c';
+    const color=d.initial===d.rank?'#819d98':d.initial>d.rank?'#119c84':'#b187e2';
     const g=svg('g',{stroke:color,fill:color,'data-id':d.initial});
     g.append(svg('path',{d:'M5 '+a+' C80 '+a+' 80 '+b+' 155 '+b}));
     for(const [cx,cy] of [[5,a],[155,b]]) g.append(svg('circle',{cx,cy,r:3.4,stroke:'white'}));

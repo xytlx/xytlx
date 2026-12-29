@@ -60,7 +60,7 @@ function respond(m) {
       return problem(id,-32602,badArgs);
     state='starting';
     return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXSectionArbor',version:'0.1.0'}});
+      serverInfo:{name:'LXSectionArbor',version:'0.1.1'}});
   }
   if(state!=='ready') return problem(id,-32002,say('Initialize the session first.','请先完成会话初始化。'));
   if(method==='tools/list') return ok({tools});

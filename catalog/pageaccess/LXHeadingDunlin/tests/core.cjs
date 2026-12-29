@@ -47,7 +47,7 @@ test('manifest has only gesture, scripting and local preference capabilities',()
   assert.ok(fs.existsSync(file('extension/manifest.json')),'provide MV3');
   const m = JSON.parse(fs.readFileSync(file('extension/manifest.json')));
   assert.equal(m.manifest_version,3);
-  assert.equal(m.version,'0.1.0');
+  assert.equal(m.version,'0.1.1');
   assert.deepEqual(m.permissions.slice().sort(),['activeTab','scripting','storage']);
   for(const key of ['host_permissions','optional_host_permissions','content_scripts','background','commands','externally_connectable','web_accessible_resources']) assert.ok(!(key in m));
   for(const [size,p] of Object.entries(m.icons)){

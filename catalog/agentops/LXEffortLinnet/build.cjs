@@ -30,3 +30,10 @@ ${read('web/panels.js')}
 </html>
 `;
 fs.writeFileSync(path.join(__dirname,'LXEffortLinnet.html'),page);
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXEffortLinnet.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

@@ -1,4 +1,4 @@
-# LXRefLilac 0.1.0 · MCP stdio
+# LXRefLilac 0.1.1 · MCP stdio
 
 Extract the complete archive. Use Node.js 20+ and no package installation. Register a local stdio server manually with command `node` and the absolute path to `main.cjs` as its first argument. Add `--lang` and `zh-CN` for Simplified Chinese prompts. Run `node main.cjs --help` for usage. Keep `core.cjs` beside the entry point.
 

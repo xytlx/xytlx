@@ -206,7 +206,7 @@ function landscape() {
   scene.setAttribute('aria-hidden','true')
   // Static original shoreline, separate from all user-supplied text.
   scene.innerHTML='<svg viewBox="0 0 280 200" fill="none" xmlns="http://www.w3.org/2000/svg">'+
-    '<circle cx="193" cy="67" r="30" fill="#f6d087"/>'+
+    '<circle cx="193" cy="67" r="30" fill="#c4d6f9"/>'+
     '<path fill="#d1ebe7" d="M0 85Q37 55 83 76T154 90Q192 74 220 87T280 55V200H0Z"/>'+
     '<path fill="#acd9d4" d="M0 66Q47 81 78 98T189 109Q251 101 280 79V200H0Z"/>'+
     '<path fill="#79bfba" d="M0 118L87 109L175 119L280 104V200H0Z"/>'+
@@ -215,7 +215,7 @@ function landscape() {
     '<path stroke="#144d54" stroke-width="2.4" d="M106 112l-4 32m16-32 6 30"/>'+
     '<path fill="#fcfffc" d="M59 116q24-26 63-25c14 0 12-9 3-17-29-25-7-53 15-43l8 8c-27-4-25 12-13 24 28 26 8 67-58 54l-30 10Z"/>'+
     '<path fill="#d6eeea" d="M52 124q49-43 73-24-21 17-73 24"/>'+
-    '<path fill="#e38e42" d="M145 35l33 9-34-4Z"/><circle cx="137" cy="34" r="1.9" fill="#164245"/>'+
+    '<path fill="#7ca1ec" d="M145 35l33 9-34-4Z"/><circle cx="137" cy="34" r="1.9" fill="#164245"/>'+
     '<path stroke="#357e81" stroke-width="2" d="M35 35q8 1 13 8 1-8 13-10m6-15 8 4 7-8m140 18 6 5 7-7"/>'+
     '<path fill="#176f70" d="M0 95l28 65-2-58 13 67 21-32-7 34q53 1 98 29H0Zm280 25-19 51 2-32-17 42 1-24-14 29-50 14h97Z"/></svg>'
   return scene

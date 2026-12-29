@@ -62,7 +62,7 @@ function makeServer(bound) {
         typeof p.clientInfo?.name!=='string' || typeof p.clientInfo?.version!=='string') return invalid();
       state=1;
       return {result:{protocolVersion:version,capabilities:{tools:{listChanged:false}},
-        serverInfo:{name:'LXRecallFresco',version:'0.1.0'}}};
+        serverInfo:{name:'LXRecallFresco',version:'0.1.1'}}};
     }
     if(state!==2) return fail(-32002,t('Finish initialization first.','请先完成初始化。'));
     if(method==='tools/list') return {result:{tools}};
@@ -120,7 +120,7 @@ async function serve(handle) {
 }
 async function main(){
   if(args.includes('--help')){
-    console.log('LXRecallFresco 0.1.0\nnode main.cjs [--archive FILE.json | --demo] [--lang en|zh-CN]\n'+
+    console.log('LXRecallFresco 0.1.1\nnode main.cjs [--archive FILE.json | --demo] [--lang en|zh-CN]\n'+
       t('Read one private archive once or pass an archive object per call. --demo uses synthetic text. MCP stdio only.',
         '只读一个私有归档，或在每次调用时传入归档对象。--demo 使用合成文本。仅通过 MCP 标准输入输出通信。'));
     return;

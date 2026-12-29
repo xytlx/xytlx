@@ -1,6 +1,9 @@
 # LXTimelineLapwing
 
-Draw digital timing diagrams offline, compare two edges and pin the interval to your figure. Version 0.1.0 · [简体中文](README.zh-CN.md)
+**0.1.1**  In the offline page, press **Alt + /** to find a button or field. Enter moves focus without activating it. Esc returns to your work. Keyboard focus is easier to see and the page respects reduced motion.
+
+
+Draw digital timing diagrams offline, compare two edges and pin the interval to your figure. Version 0.1.1 · [简体中文](README.zh-CN.md)
 
 **Double-click LXTimelineLapwing.html** in a current desktop browser. The HTML runs on its own. No installation, server, account or internet connection is required. If the file opens in a text editor, use **Open with** and choose a browser.
 

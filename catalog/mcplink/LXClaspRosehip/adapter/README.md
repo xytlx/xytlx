@@ -1,4 +1,4 @@
-# LXClaspRosehip adapter 0.1.0
+# LXClaspRosehip adapter 0.1.1
 
 Check a formatting form or explicitly ask for a decision over MCP. This directory contains both a server and a local terminal client.
 

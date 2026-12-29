@@ -44,7 +44,7 @@ function dispatch(msg) {
     state='waiting';
     // This server offers a single protocol revision, even when the peer proposes another.
     return ok({protocolVersion:protocol,capabilities:{tools:{listChanged:false}},
-      serverInfo:{name:'LXRankGinkgo',version:'0.1.0'}});
+      serverInfo:{name:'LXRankGinkgo',version:'0.1.1'}});
   }
   if(state!=='ready') return error(id,-32002,t('Complete initialization first','请先完成初始化'));
   if(method==='tools/list') return ok({tools:[tool]});

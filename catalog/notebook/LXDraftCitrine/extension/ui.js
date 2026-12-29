@@ -325,7 +325,9 @@ document.addEventListener('click',event=>{
   const b=event.target.closest('button')
   if(!b || b.disabled || busy)return
   if(actions[b.id])return actions[b.id]()
-  const i=Number(b.closest('article').dataset.i)
+  const article=b.closest('article')
+  if(!article)return
+  const i=Number(article.dataset.i)
   if(b.matches('.here')){at=i+1;drawPosition()}
   if(b.matches('.up'))move(i,i-1)
   if(b.matches('.down'))move(i,i+1)

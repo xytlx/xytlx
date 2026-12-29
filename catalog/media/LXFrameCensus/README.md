@@ -1,5 +1,8 @@
 # LXFrameCensus
 
+**0.1.1**  Updated window colors. Your files and saved preferences keep their existing format.
+
+
 [English](README.md) · [Simplified Chinese](README.zh-CN.md) · [Testing](docs/testing.md) · [License](LICENSE)
 
 Find missing PNG and JPEG frames before assembling a render. Inspect each shot in a filmstrip, jump from a problem to its neighboring frames, and export the repair list for the whole folder.

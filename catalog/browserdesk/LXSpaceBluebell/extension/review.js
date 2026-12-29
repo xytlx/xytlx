@@ -162,7 +162,7 @@
   };
   $('marks').onchange=()=>render();
   $('save').onclick=()=>{
-    const data={tool:'LXSpaceBluebell',version:'0.1.0',source,...report};
+    const data={tool:'LXSpaceBluebell',version:'0.1.1',source,...report};
     const anchor=make('a');
     anchor.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json'}));
     anchor.download='LXSpaceBluebell-report.json';

@@ -12,3 +12,10 @@ const html = read('src/index.html').replace(/@@([A-Z]+)@@/g,(_,key)=>{
   return inputs[key];
 });
 fs.writeFileSync(path.join(__dirname,'LXPauseShoal.html'),html+'\n');
+// Finalize only the standalone document, never the browser extension.
+;{
+  const localFS = require('node:fs');
+  const file = require('node:path').join(__dirname, 'LXPauseShoal.html');
+  const page = localFS.readFileSync(file, 'utf8');
+  localFS.writeFileSync(file, require('./workspace.cjs')(page));
+}

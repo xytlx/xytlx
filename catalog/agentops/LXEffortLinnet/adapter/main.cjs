@@ -38,7 +38,7 @@ function dispatch(req){
        typeof p.clientInfo.name!=='string'||typeof p.clientInfo.version!=='string') return paramsError();
     if(phase!=='new') return fail(-32600,tr('Already initialized','已初始化'));
     phase='starting';
-    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXEffortLinnet',version:'0.1.0'}});
+    return ok({protocolVersion:version,capabilities:{tools:{listChanged:false}},serverInfo:{name:'LXEffortLinnet',version:'0.1.1'}});
   }
   if(phase!=='ready') return fail(-32002,tr('Initialize the session first','请先初始化会话'));
   if(req.method==='tools/list'){
