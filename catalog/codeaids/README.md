@@ -1,8 +1,8 @@
 # Coding assistants
 
-Plan worktrees, compare revisions, resolve merge conflicts and review changes.
+Record edits, trace Python references, compare revisions and resolve conflicts.
 
-[All categories](https://github.com/xytlx/xytlx) · [A–Z directory](https://github.com/xytlx/xytlx/tree/main/catalog) · [New 50 tools](https://github.com/xytlx/xytlx/releases/download/v1.6.0/LX-Agent-50.zip) · [New checksums](https://github.com/xytlx/xytlx/releases/download/v1.6.0/SHA256SUMS.txt) · [Previous 215 tools](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LX-Tools-215.zip) · [Earlier checksums](https://github.com/xytlx/xytlx/releases/download/v1.5.0/SHA256SUMS.txt)
+[All categories](https://github.com/xytlx/xytlx) · [A–Z directory](https://github.com/xytlx/xytlx/tree/main/catalog) · [Five new projects](https://github.com/xytlx/xytlx/tree/main/workbench) · [Download all five](https://github.com/xytlx/xytlx/releases/download/v1.7.0/LX-Workbench-5.zip) · [Checksums](https://github.com/xytlx/xytlx/releases/download/v1.7.0/SHA256SUMS.txt) · [Previous 50 tools](https://github.com/xytlx/xytlx/releases/download/v1.6.0/LX-Agent-50.zip) · [1.6 checksums](https://github.com/xytlx/xytlx/releases/download/v1.6.0/SHA256SUMS.txt) · [Previous 215 tools](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LX-Tools-215.zip) · [Earlier checksums](https://github.com/xytlx/xytlx/releases/download/v1.5.0/SHA256SUMS.txt)
 
 | Project and guide | What it does | Downloads |
 | --- | --- | --- |
@@ -19,9 +19,11 @@ Plan worktrees, compare revisions, resolve merge conflicts and review changes.
 | [LXOrderSorrel](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids/LXOrderSorrel) | Compare two JSON documents under explicit ordering rules and explain hidden differences. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.6.0/LXOrderSorrel.zip) |
 | [LXPrintSedgelet](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids/LXPrintSedgelet) | Print source excerpts with stable line numbers, page breaks and file labels. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.6.0/LXPrintSedgelet.zip) |
 | [LXProjectGraftlet](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids/LXProjectGraftlet) | Create a focused TypeScript project file that retains the base settings for selected sources. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXProjectGraftlet.zip) |
+| [LXReachElm](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids/LXReachElm) | Trace Python references from entry points and review potentially unused code alongside coverage. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.7.0/LXReachElm.zip) |
 | [LXRefSedum](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids/LXRefSedum) | Expand YAML aliases and merge keys in supported files and trace inherited settings to their source lines. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXRefSedum.zip) |
 | [LXRemarkWinnow](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids/LXRemarkWinnow) | Review repetitive generated comments and export a selective edit while preserving protected directives. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXRemarkWinnow.zip) |
 | [LXReviewSedge](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids/LXReviewSedge) | Consolidate findings across repeated reviews and show what still needs a second pass. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXReviewSedge.zip) |
+| [LXStepMerlin](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids/LXStepMerlin) | Record an edit, preview it across selected lines and undo the entire batch in one step. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.7.0/LXStepMerlin.zip) |
 | [LXTypeFloret](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids/LXTypeFloret) | Generate literal TypeScript declarations and value unions from JSON configuration files. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXTypeFloret.zip) |
 
 Extract the full ZIP before use. Look for the HTML page or Windows executable beside the source archive. Optional adapters and extensions have their own instructions.

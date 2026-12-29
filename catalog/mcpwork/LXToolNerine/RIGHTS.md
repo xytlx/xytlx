@@ -1,0 +1,10 @@
+# Rights and distribution
+
+LXToolNerine 0.1.0 © 2026 xytlx. The workbench, original flower icon and line symbols, styles, text, examples, tests and benchmark are provided under the [MIT License](LICENSE). Preserve the notice when redistributing. No fonts, model weights, model manager, MCP SDK, vendor images or user documents are included.
+
+The source archive contains the independent client implementation. The Windows x64 archive additionally contains the following unmodified components.
+
+- Node.js 24.22.3 for Windows x64, `runtime/node.exe`, from the [official distribution](https://nodejs.org/dist/v24.22.3/). The accompanying `runtime/LICENSE` contains the Node.js license and component notices. See the [published checksums](https://nodejs.org/dist/v24.22.3/SHASUMS256.txt).
+- Three xytlx adapters, version 0.1.0, from the [catalog release](https://github.com/xytlx/xytlx/releases/tag/v1.6.0). Each includes its MIT license in its own folder. Sources at the reviewed revision are [LXOrderSorrel](https://github.com/xytlx/xytlx/tree/030148a2b69a7979e231268317fc736d899eaff1/catalog/codeaids/LXOrderSorrel/adapter), [LXBudgetTansy](https://github.com/xytlx/xytlx/tree/030148a2b69a7979e231268317fc736d899eaff1/catalog/modelassist/LXBudgetTansy/adapter) and [LXPromptAcanthus](https://github.com/xytlx/xytlx/tree/030148a2b69a7979e231268317fc736d899eaff1/catalog/agentcraft/LXPromptAcanthus/adapter).
+
+The [MCP tools](https://modelcontextprotocol.io/specification/2025-11-25/server/tools), [stdio](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports) and [Ollama tool calling](https://docs.ollama.com/capabilities/tool-calling) documentation informed interoperability. Names identify compatibility. No endorsement or affiliation is implied. Ollama, the separately tested [Qwen3 model](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507), desktop browsers and Playwright remain separate under their respective terms. Model and output rights are independent of this client. Use only material you have permission to process.

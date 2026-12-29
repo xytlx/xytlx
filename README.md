@@ -1,8 +1,14 @@
 # Tools by xytlx
 
-**265 free, open-source tools in 34 categories.** [Find a tool by name](https://github.com/xytlx/xytlx/tree/main/catalog) or choose a category below.
+**270 free, open-source tools in 34 categories.** [Find a tool by name](https://github.com/xytlx/xytlx/tree/main/catalog) or choose a category below.
 
-**[Download 50 new agent and browser tools](https://github.com/xytlx/xytlx/releases/download/v1.6.0/LX-Agent-50.zip)** · [Release notes](https://github.com/xytlx/xytlx/releases/tag/v1.6.0) · [Checksums](https://github.com/xytlx/xytlx/releases/download/v1.6.0/SHA256SUMS.txt)
+**[Download the five workbench tools](https://github.com/xytlx/xytlx/releases/download/v1.7.0/LX-Workbench-5.zip)** · [Individual downloads](https://github.com/xytlx/xytlx/tree/main/workbench) · [Release notes](https://github.com/xytlx/xytlx/releases/tag/v1.7.0) · [Checksums](https://github.com/xytlx/xytlx/releases/download/v1.7.0/SHA256SUMS.txt)
+
+[**LXToolNerine**](https://github.com/xytlx/xytlx/tree/main/catalog/mcpwork/LXToolNerine) lets you review a local model’s proposed MCP calls before running them. The collection also includes two VS Code extensions, a Python dependency planner and a read-only code analyzer.
+
+![LXToolNerine](workbench/preview.png)
+
+**[Download the 50 agent and browser tools](https://github.com/xytlx/xytlx/releases/download/v1.6.0/LX-Agent-50.zip)** · [1.6 release notes](https://github.com/xytlx/xytlx/releases/tag/v1.6.0) · [1.6 checksums](https://github.com/xytlx/xytlx/releases/download/v1.6.0/SHA256SUMS.txt)
 
 These 50 projects each have an offline page. For an optional integration, choose from 30 local MCP servers and 20 browser extensions. Unzip the collection and open **Open.html**. You can search by task or filter by type. Each source ZIP includes setup instructions.
 
@@ -24,7 +30,7 @@ Windows tools come in separate unsigned ZIPs inside the collection. Extract the 
 | [Agent task control](https://github.com/xytlx/xytlx/tree/main/catalog/agentops) | Manage task queues, plan model usage and turn issues into actionable work. | 10 |
 | [Models & retrieval](https://github.com/xytlx/xytlx/tree/main/catalog/modelassist) | Inspect model files, estimate memory, check structured output and trace citations. | 10 |
 | [Local MCP tools](https://github.com/xytlx/xytlx/tree/main/catalog/mcplink) | Find tools, test data formats and diagnose local MCP connections. | 20 |
-| [Coding assistants](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids) | Plan worktrees, compare revisions, resolve merge conflicts and review changes. | 17 |
+| [Coding assistants](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids) | Record edits, trace Python references, compare revisions and resolve conflicts. | 19 |
 | [Chart generation](https://github.com/xytlx/xytlx/tree/main/catalog/analysiswork) | Visualize tabular data and explore timing distributions and outliers. | 2 |
 | [Browser workspace](https://github.com/xytlx/xytlx/tree/main/catalog/browserdesk) | Arrange tabs, control their lifecycle and keep up with page changes. | 16 |
 | [Reading & playback](https://github.com/xytlx/xytlx/tree/main/catalog/pageaccess) | Navigate long pages, focus on code or images and control video playback. | 28 |
@@ -33,13 +39,13 @@ Windows tools come in separate unsigned ZIPs inside the collection. Extract the 
 | [Dialogue & memory](https://github.com/xytlx/xytlx/tree/main/catalog/memorylab) | Trace a summary to its source, explore a branch or compare dialogue timing. | 4 |
 | [Agent context & preferences](https://github.com/xytlx/xytlx/tree/main/catalog/instructions) | Prepare project rules, skills and selected files for an assistant. | 5 |
 | [Session history & usage](https://github.com/xytlx/xytlx/tree/main/catalog/traces) | Review conversations, recorded file access and model usage. | 7 |
-| [MCP connections & tools](https://github.com/xytlx/xytlx/tree/main/catalog/mcpwork) | Map connections, prompts, code symbols and tool definitions. | 4 |
+| [MCP connections & tools](https://github.com/xytlx/xytlx/tree/main/catalog/mcpwork) | Connect a local model to tools and work with prompts, symbols and tool definitions. | 5 |
 | [Model requests & caching](https://github.com/xytlx/xytlx/tree/main/catalog/modelwork) | Prepare asynchronous batches and compare cached request prefixes. | 3 |
-| [Developer workspace](https://github.com/xytlx/xytlx/tree/main/catalog/codework) | Review patches, extension changes, editor rules and userscripts. | 4 |
+| [Developer workspace](https://github.com/xytlx/xytlx/tree/main/catalog/codework) | Review patches, editor rules and extension changes, or test Python dependency upgrades. | 5 |
 | [API collections & data](https://github.com/xytlx/xytlx/tree/main/catalog/apiwork) | Organize request collections and work with schemas and message formats. | 11 |
 | [Tabs & windows](https://github.com/xytlx/xytlx/tree/main/catalog/tabs) | Navigate related tabs, move them between windows and organize groups. | 6 |
 | [Browser reading & navigation](https://github.com/xytlx/xytlx/tree/main/catalog/webread) | Read pages, collect quotations, inspect documentation and adjust page controls. | 9 |
-| [Notebooks & Python](https://github.com/xytlx/xytlx/tree/main/catalog/notebook) | Convert scripts, manage scratch cells and share selected results. | 4 |
+| [Notebooks & Python](https://github.com/xytlx/xytlx/tree/main/catalog/notebook) | Trace notebook results, convert scripts and share selected outputs. | 5 |
 | [Technical diagrams](https://github.com/xytlx/xytlx/tree/main/catalog/diagrams) | Draw sequences, components, activities, trees, data relationships and waveforms. | 10 |
 | [Text & writing](https://github.com/xytlx/xytlx/tree/main/catalog/text) | Clean up text, package Markdown, check note links or make graph paper. | 11 |
 | [Books & reading](https://github.com/xytlx/xytlx/tree/main/catalog/books) | Build an EPUB, organize books, compare PDFs and check citations. | 5 |
