@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>LXScrollPlover · 0.1.0</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#152747;background:#f1f5fc;font:16px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:794px;margin:40px auto;background:white;border:1px solid #d7e3f4;border-radius:14px;padding:32px 48px}
+header,header strong,.choice{display:flex;align-items:center;gap:12px}header{justify-content:space-between}
+strong{font-size:20px;letter-spacing:-.02em}
+h1{font-size:32px;letter-spacing:-.03em;margin:30px 0 4px}p{margin:6px 0 18px}
+select,button,a{color:inherit;background:none;font:inherit;padding:9px 16px;border-radius:7px;border:1px solid #adbed5;cursor:pointer}
+button:hover,select:hover{border-color:#2055cb}a{display:inline-block;text-decoration:none;font-weight:600}
+button[aria-pressed=true],a{background:#1d4ecd;color:white;border-color:transparent}a:hover{background:#163799}
+:focus-visible{outline:3px solid #528ef7;outline-offset:3px}
+ol{padding-left:24px}li{margin:18px 0;padding-left:8px}li::marker{color:#2154c6;font-weight:700}
+code{font:16px Consolas,monospace;user-select:all;background:#edf4ff;color:#143a7c;padding:4px 8px;border-radius:4px}
+aside{margin-top:24px;padding-top:16px;border-top:1px solid #d5e0f2}
+aside p{margin:8px 0}small{font-size:14px;color:#465a74}
+@media(prefers-color-scheme:dark){body{background:#0c1729;color:#e5efff}main,select{background:#16253d;border-color:#3a506b}small,li::marker{color:#bcdaff}}
+</style>
+</head>
+<body hidden>
+<main>
+<header><strong><svg width="36" height="36" viewBox="0 0 128 128" aria-hidden="true"><rect width="128" height="128" rx="30" fill="#1948ca"/><path fill="#fff" d="M26 22h63l13 13v16H88V37H40v16H26zM26 76h14v15h48V75h14v30H26z"/><path fill="#79f1eb" d="M14 55l41 7 24-18 36 12-32 2-26 25z"/><circle cx="81" cy="51" r="3" fill="#17348a"/></svg>LXScrollPlover <small>0.1.0</small></strong>
+<select id="language" aria-label="Language"><option value="en">English</option><option value="zh-CN">简体中文</option></select></header>
+<h1 data-zh="安装滚动截图扩展">Install the scrolling screenshot extension</h1>
+<p data-zh="请将本页和扩展压缩包放在同一文件夹。安装只需一次。">Keep this guide and the extension ZIP together. Install once.</p>
+<div class="choice"><button aria-pressed="true" id="chrome">Chrome</button><button aria-pressed="false" id="edge">Edge</button></div>
+<ol>
+<li><p data-zh="解压以下文件，保留解压后的文件夹。">Extract the ZIP below. Keep the extracted folder.</p>
+<a href="./LXScrollPlover-Extension.zip" download>LXScrollPlover-Extension.zip</a></li>
+<li><span data-zh="复制此地址并粘贴到浏览器地址栏，按回车。">Copy this address into the browser address bar and press Enter.</span>
+<p><code id="url">chrome://extensions/</code></p></li>
+<li data-zh="开启“开发者模式”，选择“加载已解压的扩展程序”，选中直接包含 manifest.json 的文件夹。">Turn on Developer mode. Choose Load unpacked and select the folder containing manifest.json.</li>
+<li data-zh="打开普通网页，从扩展菜单选择 LXScrollPlover。截取整页，或点选完整可见的滚动面板。">Open a regular web page and choose LXScrollPlover from Extensions. Capture the page or select a fully visible scrolling panel.</li>
+</ol>
+<aside><p data-zh="请保持标签页在前台，按 Esc 可取消。检查拼接处后保存 PNG。超长图请逐片保存，关闭预览后无法恢复。">Stay on the tab. Esc cancels. Check the joins and save your PNG. Save long images one part at a time before closing the preview.</p>
+<small data-zh="仅截取有权使用的内容。截图在本机处理。请只加载可信文件夹，移除时在扩展管理页选择“删除”。">Capture only material you may use. Processing stays local. Load only a trusted folder. To uninstall, choose Remove on the extensions page.</small></aside>
+</main>
+<script>
+const language=document.querySelector('select')
+const nodes=[...document.querySelectorAll('[data-zh]')]
+for(const el of nodes)el.dataset.en=el.textContent
+function apply(value){
+  const zh=value==='zh-CN'
+  document.documentElement.lang=language.value=zh?'zh-CN':'en'
+  language.setAttribute('aria-label',zh?'语言':'Language')
+  for(const el of nodes)el.textContent=zh?el.dataset.zh:el.dataset.en
+  document.body.hidden=false
+}
+let preferred
+try{preferred=localStorage.getItem('LXScrollPlover.guide')}catch{}
+apply(preferred)
+language.onchange=()=>{
+  apply(language.value)
+  try{localStorage.setItem('LXScrollPlover.guide',language.value)}catch{}
+}
+for(const button of document.querySelectorAll('button'))button.onclick=()=>{
+  document.getElementById('url').textContent=button.id+'://extensions/'
+  for(const el of document.querySelectorAll('button'))el.setAttribute('aria-pressed',el===button)
+}
+</script>
+</body></html>

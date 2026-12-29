@@ -1,0 +1,77 @@
+<!doctype html><meta charset="utf-8"><title>Altitude · Field Journal</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;color:#142e43;background:#fff;font:20px "Segoe UI",sans-serif}
+#sheet{height:3637px;position:relative}#stripe{image-rendering:pixelated;position:absolute;left:0;top:0;width:6px;z-index:10}
+#nav{height:74px;position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:0 7%;background:#fff;font-weight:650;z-index:2}
+#nav span{font-size:17px;color:#405d72} #fixed{position:fixed;z-index:4;top:22px;right:2%;background:#116954;height:24px;width:24px;border-radius:4px}
+#panel{width:760px;height:512px;overflow:auto;border:4px solid #20364c;margin:90px auto} #panel[hidden]{display:none}
+#panel #hero{height:auto;aspect-ratio:1440 / 548}
+#panel article{padding:32px 7%;grid-template-columns:1fr 3fr}
+#panel h2{font-size:30px}#panel p{font-size:19px}
+#panel #nav{font-size:17px}#panel #nav span{font-size:15px}
+#hero{display:block;width:100%;height:548px;background:#123a59}
+article{padding:60px 8%;display:grid;grid-template-columns:1fr 2fr;gap:5%}h2{margin:0;font:600 40px Georgia;color:#123054}
+p{margin:12px 0;font-size:23px;line-height:1.65;color:#354f65}b{color:#087965}
+</style>
+<div id="panel" hidden></div>
+<div id="sheet">
+<header id="nav">△ &nbsp; Altitude &nbsp; / &nbsp; Field Journal <span>Routes &nbsp; &nbsp; &nbsp; Logbook &nbsp; &nbsp; &nbsp; Atlas</span></header>
+<svg id="hero" viewBox="0 0 1440 548" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="sky" x2="0.9" y2="0.3"><stop stop-color="#092e4b"/><stop offset="1" stop-color="#69c9db"/></linearGradient>
+<linearGradient id="peak" x2=".18" y2="1"><stop stop-color="#ceeef2"/><stop offset="1" stop-color="#30749a"/></linearGradient>
+<linearGradient id="pond" x2="0" y2="1"><stop stop-color="#62bcc2"/><stop offset="1" stop-color="#1e627b"/></linearGradient>
+<path id="fir" d="M0 0l-4 13h2l-6 10h4l-7 13h22L4 23h4L2 13h2Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0H1440V548H0Z"/>
+<circle cx="1116" cy="163" r="92" fill="#cef8f3"/>
+<path fill="#8bd3dd" d="M579 370l106-93 92-14 40-47 90-41 86 75 163-10 80-62 67 39 77-55 60 11V435H500Z"/>
+<path fill="url(#peak)" d="M346 420l350-142 61 18 142-98 24 2 68-95 34 29 21 3 82 96 65 13 92 86 155-47v158Z"/>
+<path fill="#f0ffff" d="M836 243l63-45 24 2 68-95 34 29 21 3 82 96-74-62 17 39-61-51-19 16-18-9-46 61 6-31-51 42 13-21Z"/>
+<path fill="#326989" d="M991 105l-22 79 44 58-11 32 76 61-173-78-93 76-155 17 241-134 31-11Z"/>
+<path fill="#204c6d" d="M1440 183l-112 69-58 5-94 61-63-16-96 52-197 72h620Z"/>
+<path fill="#176071" d="M0 282l280 39 135-16 95 56 151-43 81 31 93-17 136 59 110-13 78 36H0Z"/>
+<path fill="url(#pond)" d="M0 416H1440V548H0Z"/>
+<g id="waves"></g>
+<path fill="#082f46" d="M0 289L189 346 345 361 547 438 790 468 318 480 0 548ZM1440 327L980 450 1230 459 1080 491 1440 517Z"/>
+<g id="trees" fill="#082f46"></g>
+<text x="105" y="122" font-family="Segoe UI" font-size="19" letter-spacing="5" fill="#b8f8ff">TRAIL NOTES  /  07</text>
+<text x="100" y="227" font-family="Georgia" font-size="88" fill="white">The high lakes</text>
+<text x="106" y="282" font-family="Segoe UI" font-size="26" fill="#e3fcff">A walk along the northern divide</text>
+</svg>
+<section id="notes"></section>
+<canvas id="stripe" width="6"></canvas>
+</div><div id="foot" style="position:fixed;bottom:4px;right:34px;background:#324c91;width:17px;height:19px"></div><div id="fixed"></div>
+<script>
+const mode=location.search.slice(1)
+if(mode==='zoom')stripe.style.imageRendering='pixelated'
+const height=mode==='split'?9231:mode==='panel'?1713:mode==='zoom'?2160:3637
+sheet.style.height=height+'px'
+if(mode==='panel'){panel.hidden=false;panel.append(sheet);document.body.style.height='1200px'}
+window.paintRows=function(){
+stripe.style.height=height+'px'
+stripe.height=Math.round(height*devicePixelRatio)
+const ctx=stripe.getContext('2d')
+for(let i=0;i<stripe.height;i++){
+  ctx.fillStyle='rgb('+[20+i%171,50+Math.floor(i/171),160+i%79]+')'
+  ctx.fillRect(0,i,6,1)
+}
+}
+paintRows()
+let forest=''
+for(let i=0;i<185;i++){
+  const x=i*3.1,s=.36+Math.abs(Math.sin(i*i))*1.65,y=321+x*.223
+  forest+='<use href="#fir" transform="translate('+x+' '+(y-32*s)+') scale('+s+')"/>'
+}
+trees.innerHTML=forest
+let lines=''
+for(let i=0;i<76;i++)lines+='<path stroke="#bfeef2" opacity=".42" d="M'+(420+i*251%1000)+' '+(418+i*59%129)+'h'+(27+i*77%120)+'"/>'
+waves.innerHTML=lines
+const chapters=[['Morning light','The first bend opens onto a shelf of blue water. A narrow path runs east between the shore and a wall of pale stone.'],['At the saddle','From the ridge, three small tarns line up with the pass. Wind lifts a ribbon of mist from the basin below.'],['Return trail','The way down follows the creek through a stand of firs. The footbridge comes into view just before the last turn.']]
+for(let i=0;i<3;i++)notes.innerHTML+='<article><b>0'+(i+1)+' &nbsp; / &nbsp; '+['06:40','09:15','13:20'][i]+'</b><div><h2>'+chapters[i][0]+'</h2><p>'+chapters[i][1]+'</p></div></article>'
+const scroller=mode==='panel'?panel:document.scrollingElement
+scroller.scrollTop=123
+window.testReady=true
+window.steps=[]
+addEventListener('scroll',()=>{steps.push([performance.now(),scroller.scrollTop])},true)
+</script>

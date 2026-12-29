@@ -1,8 +1,8 @@
 # Coding assistants
 
-Record edits, trace Python references, compare revisions and resolve conflicts.
+Recover editing branches, check TypeScript projects and trace code changes.
 
-[All categories](https://github.com/xytlx/xytlx) · [A–Z directory](https://github.com/xytlx/xytlx/tree/main/catalog) · [Five new projects](https://github.com/xytlx/xytlx/tree/main/workbench) · [Download all five](https://github.com/xytlx/xytlx/releases/download/v1.7.0/LX-Workbench-5.zip) · [Checksums](https://github.com/xytlx/xytlx/releases/download/v1.7.0/SHA256SUMS.txt) · [Previous 50 tools](https://github.com/xytlx/xytlx/releases/download/v1.6.0/LX-Agent-50.zip) · [1.6 checksums](https://github.com/xytlx/xytlx/releases/download/v1.6.0/SHA256SUMS.txt) · [Previous 215 tools](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LX-Tools-215.zip) · [Earlier checksums](https://github.com/xytlx/xytlx/releases/download/v1.5.0/SHA256SUMS.txt)
+[All categories](https://github.com/xytlx/xytlx) · [A–Z directory](https://github.com/xytlx/xytlx/tree/main/catalog) · [Ten new tools](https://github.com/xytlx/xytlx/tree/main/studio) · [Download all ten](https://github.com/xytlx/xytlx/releases/download/v1.8.0/LX-Studio-10.zip) · [Checksums](https://github.com/xytlx/xytlx/releases/download/v1.8.0/SHA256SUMS.txt) · [Earlier releases](https://github.com/xytlx/xytlx/releases)
 
 | Project and guide | What it does | Downloads |
 | --- | --- | --- |
@@ -25,5 +25,7 @@ Record edits, trace Python references, compare revisions and resolve conflicts.
 | [LXReviewSedge](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids/LXReviewSedge) | Consolidate findings across repeated reviews and show what still needs a second pass. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXReviewSedge.zip) |
 | [LXStepMerlin](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids/LXStepMerlin) | Record an edit, preview it across selected lines and undo the entire batch in one step. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.7.0/LXStepMerlin.zip) |
 | [LXTypeFloret](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids/LXTypeFloret) | Generate literal TypeScript declarations and value unions from JSON configuration files. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXTypeFloret.zip) |
+| [LXTypeHeron](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids/LXTypeHeron) | Check unopened TypeScript files and separate new diagnostics from existing issues. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.8.0/LXTypeHeron.zip) |
+| [LXUndoSiskin](https://github.com/xytlx/xytlx/tree/main/catalog/codeaids/LXUndoSiskin) | Show the paths left behind after undo. Compare and restore a previous edit without losing the current branch. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.8.0/LXUndoSiskin.zip) |
 
 Extract the full ZIP before use. Look for the HTML page or Windows executable beside the source archive. Optional adapters and extensions have their own instructions.

@@ -1,8 +1,8 @@
 # Browser reading & navigation
 
-Read pages, collect quotations, inspect documentation and adjust page controls.
+Capture scrolling pages, read documentation and adjust page controls.
 
-[All categories](https://github.com/xytlx/xytlx) · [A–Z directory](https://github.com/xytlx/xytlx/tree/main/catalog) · [New 50 tools](https://github.com/xytlx/xytlx/releases/download/v1.6.0/LX-Agent-50.zip) · [New checksums](https://github.com/xytlx/xytlx/releases/download/v1.6.0/SHA256SUMS.txt) · [Previous 215 tools](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LX-Tools-215.zip) · [Earlier checksums](https://github.com/xytlx/xytlx/releases/download/v1.5.0/SHA256SUMS.txt)
+[All categories](https://github.com/xytlx/xytlx) · [A–Z directory](https://github.com/xytlx/xytlx/tree/main/catalog) · [Ten new tools](https://github.com/xytlx/xytlx/tree/main/studio) · [Download all ten](https://github.com/xytlx/xytlx/releases/download/v1.8.0/LX-Studio-10.zip) · [Checksums](https://github.com/xytlx/xytlx/releases/download/v1.8.0/SHA256SUMS.txt) · [Earlier releases](https://github.com/xytlx/xytlx/releases)
 
 | Project and guide | What it does | Downloads |
 | --- | --- | --- |
@@ -15,5 +15,6 @@ Read pages, collect quotations, inspect documentation and adjust page controls.
 | [LXPruneHarebell](https://github.com/xytlx/xytlx/tree/main/catalog/webread/LXPruneHarebell) | Temporarily hide selected page sections, review the print layout and undo each change. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.6.0/LXPruneHarebell.zip) |
 | [LXQuoteSextant](https://github.com/xytlx/xytlx/tree/main/catalog/webread/LXQuoteSextant) | Save selected quotations with local notes and generate links back to the quoted text. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXQuoteSextant.zip) |
 | [LXScrollKestrel](https://github.com/xytlx/xytlx/tree/main/catalog/webread/LXScrollKestrel) | Adjust wheel scrolling on the current page and test speed in a local reading strip. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.5.0/LXScrollKestrel.zip) |
+| [LXScrollPlover](https://github.com/xytlx/xytlx/tree/main/catalog/webread/LXScrollPlover) | Capture a page or scrolling panel in one image and review the joins before saving. | [Full ZIP](https://github.com/xytlx/xytlx/releases/download/v1.8.0/LXScrollPlover.zip) |
 
 Download the HTML file and open it in your browser, or extract a Windows ZIP and follow its quick start guide. Each optional component has separate setup instructions in the project guide.
